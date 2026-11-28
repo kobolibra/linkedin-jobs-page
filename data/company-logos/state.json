@@ -13116,5 +13116,34 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHUxeQl_hZoEg/company-logo_100_100/B4EZork_4pJ0AU-/0/1761667711230/thredd_logo?e=2147483647&v=beta&t=BTiLvguddf3YtGmoueBT9WkCX04R1Xe5vKNHq8F8eQs",
     "companyUrl": "https://uk.linkedin.com/company/thredd",
     "sourceJobId": "4495848478"
+  },
+  "spacex": {
+    "name": "SpaceX",
+    "checkedAt": "2026-11-28T22:02:05.792552+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4488458928",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4488458928",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4488458928",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4488458928",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4488458928",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.54487018244428,
+        "deferred": true
+      }
+    ]
   }
 }
