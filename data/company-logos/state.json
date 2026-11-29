@@ -13145,5 +13145,34 @@
         "deferred": true
       }
     ]
+  },
+  "national university centre for oral health, singapore (nucohs)": {
+    "name": "National University Centre for Oral Health, Singapore (NUCOHS)",
+    "checkedAt": "2026-11-29T04:02:16.752427+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4490192823",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4490192823",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4490192823",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4490192823",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4490192823",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.01157541103763,
+        "deferred": true
+      }
+    ]
   }
 }
