@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = "kobolibra/linkedin-jobs-page"
 REMOTE = "https://github.com/" + REPO + ".git"
 CONFIG = Path("/workspace/config.json")
+# The scheduler's tempfile.mkdtemp(prefix="run.") can generate underscores.
+RUN_ID_PATTERN = re.compile(r"run\.[A-Za-z0-9_]+")
 sys.path.insert(0, str(ROOT / "scripts"))
 from trae_bootstrap import git_env, load_config as bootstrap_config
 KEY_FILES = (
@@ -94,12 +96,12 @@ def child_env(run_dir, config=CONFIG):
 def check_layout(root, run_dir):
     if root != run_dir / "repo" or root.parent != run_dir:
         raise ValueError("Use the fresh run directory created by the scheduler")
+    if not RUN_ID_PATTERN.fullmatch(run_dir.name):
+        raise ValueError("Invalid run ID")
     if git(root, "rev-parse", "--show-toplevel") != str(root):
         raise ValueError("Incorrect Git checkout")
     if git(root, "remote", "get-url", "origin") != REMOTE:
         raise ValueError("Incorrect Git remote")
-    if run_dir.name.startswith("run.") is False:
-        raise ValueError("Expected a dedicated run.* directory")
 
 
 def check_code(root, manifest):
@@ -264,6 +266,9 @@ def checked_arguments(action, args, root, run_dir):
 
 
 def publish_audit(root, run_dir, manifest):
+    run_id = run_dir.name
+    if manifest.get("runId") != run_id or not RUN_ID_PATTERN.fullmatch(run_id):
+        raise ValueError("Invalid run ID")
     check_code(root, manifest)
     # Import only from the verified checkout; config is never committed.
     sys.path.insert(0, str(root))
@@ -275,12 +280,10 @@ def publish_audit(root, run_dir, manifest):
     if cfg.get("proxy"):
         handlers.append(urllib.request.ProxyHandler(dict.fromkeys(("http", "https"), cfg["proxy"])))
     manifest["auditPublishedAt"] = utc()
-    path = "reports/agent-runs/" + manifest["runId"] + ".json"
-    if not re.fullmatch(r"reports/agent-runs/run\.[A-Za-z0-9]+\.json", path):
-        raise ValueError("Invalid run ID")
+    path = f"reports/agent-runs/{run_id}.json"
     body = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     Repo(cfg["github_token"], REPO, "main", urllib.request.build_opener(*handlers)).transact(
-        lambda read_file: {path: body}, "Record TRAE company review execution " + manifest["runId"])
+        lambda read_file: {path: body}, "Record TRAE company review execution " + run_id)
     save(run_dir / "execution-manifest.json", manifest)
     print("AUDIT_PATH=" + path)
 

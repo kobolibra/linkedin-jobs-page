@@ -12,7 +12,7 @@ from scripts import trae_company_review as entry
 class TraeEntrypointTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.run = Path(self.tmp.name) / "run.test"
+        self.run = Path(self.tmp.name).resolve() / "run.h_4zej5f"
         self.root = self.run / "repo"
         self.root.mkdir(parents=True)
         self.cfg = self.run / "config.json"
@@ -112,7 +112,7 @@ class TraeEntrypointTest(unittest.TestCase):
 
     def test_real_sparse_checkout_and_remote_version_guard(self):
         subprocess.run(["git", "-C", str(self.root), "branch", "-M", "main"], check=True)
-        other = Path(self.tmp.name) / "run.integration"
+        other = self.run.parent / "run.integration_1"
         other.mkdir()
         clone = other / "repo"
         remote = self.root.as_uri()
@@ -137,17 +137,49 @@ class TraeEntrypointTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "GitHub business code changed"):
             entry.refresh(clone, other, self.manifest)
 
-    def test_prepare_runs_only_queue_and_atomic_checkpoint(self):
+    def test_prepare_publishes_audit_for_scheduler_id_with_underscore(self):
+        manifest_path = self.run / "execution-manifest.json"
+        expected_path = "reports/agent-runs/run.h_4zej5f.json"
+        published = {}
+
+        def transact(build_changes, message):
+            self.assertNotIn("auditPublishedAt", entry.read(manifest_path))
+            self.assertEqual(message, "Record TRAE company review execution run.h_4zej5f")
+            published.update(build_changes(lambda path: None))
+
         with patch.object(entry, "git", side_effect=[self.sha, "", self.sha, ""]), \
                 patch.object(entry, "check_code"), patch.object(entry, "build_queue") as build, \
-                patch.object(entry, "apply_review") as apply, patch.object(entry, "publish_audit") as audit:
+                patch.object(entry, "apply_review") as apply, patch("reclassify.Repo") as repo:
+            repo.return_value.transact.side_effect = transact
             entry.prepare(self.root, self.run)
             build.assert_called_once()
             apply.assert_called_once()
             self.assertTrue(apply.call_args.kwargs["preparing"])
-            audit.assert_called_once()
-            manifest = json.loads((self.run / "execution-manifest.json").read_text())
+            repo.return_value.transact.assert_called_once()
+            manifest = entry.read(manifest_path)
             self.assertIn("preparedAt", manifest)
+            self.assertIn("auditPublishedAt", manifest)
+            self.assertEqual(published.keys(), {expected_path})
+            self.assertEqual(json.loads(published[expected_path]), manifest)
+
+    def test_audit_rejects_invalid_or_mismatched_run_ids_before_publish(self):
+        for run_id in ("run.", "run.foo/bar", r"run.foo\bar", "run...evil",
+                       "run.with space", "run.another_safe_id"):
+            with self.subTest(run_id=run_id), patch("reclassify.Repo") as repo:
+                manifest = {**self.manifest, "runId": run_id}
+                with self.assertRaisesRegex(ValueError, "Invalid run ID"):
+                    entry.publish_audit(self.root, self.run, manifest)
+                repo.assert_not_called()
+                self.assertNotIn("auditPublishedAt", manifest)
+
+    def test_layout_rejects_invalid_run_directory_before_git(self):
+        with patch.object(entry, "git") as git:
+            for name in ("run.", "run..other", "run.bad name", "other"):
+                with self.subTest(name=name):
+                    run = self.run.parent / name
+                    with self.assertRaisesRegex(ValueError, "Invalid run ID"):
+                        entry.check_layout(run / "repo", run)
+            git.assert_not_called()
 
     def test_build_queue_only_scans_one_worklist(self):
         with patch.object(entry, "execute") as execute:
