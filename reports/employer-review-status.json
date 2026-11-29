@@ -1,22 +1,157 @@
 {
   "version": 1,
-  "sourceCommit": "f5708a35fa63eeb7314f5d54aea23f5207df25d8",
+  "sourceCommit": "03953b7d30e7bc6e00fe40d52f3efe81d4e563f9",
   "summary": {
-    "canonicalJobs": 15167,
-    "indexJobs": 15167,
-    "websiteJobs": 6199,
-    "trackedCompanies": 289,
-    "reviewQueue": 0,
+    "canonicalJobs": 15184,
+    "indexJobs": 15184,
+    "websiteJobs": 6174,
+    "trackedCompanies": 294,
+    "reviewQueue": 5,
     "deferredCompanies": 1,
     "deferredByStatus": {
       "inconclusive": 1
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 5
+    },
+    "queueBySource": {
+      "unlisted": 5
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "National University Centre for Oral Health, Singapore (NUCOHS)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-29",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-29",
+      "observedJobIds": [
+        "4490192823"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4490192823"
+      ],
+      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+    },
+    {
+      "company": "SpaceX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-29",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-29",
+      "observedJobIds": [
+        "4488458928"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4488458928"
+      ],
+      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+    },
+    {
+      "company": "Thredd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-29",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-29",
+      "observedJobIds": [
+        "4495848478"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495848478"
+      ],
+      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+    },
+    {
+      "company": "北京中科晶上科技股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-29",
+      "observedFirstOn": "2026-11-28",
+      "observedLastOn": "2026-11-28",
+      "observedJobIds": [
+        "4494220709"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494220709"
+      ],
+      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+    },
+    {
+      "company": "北京奥维市场咨询股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-29",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-29",
+      "observedJobIds": [
+        "4494262861"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494262861"
+      ],
+      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -10177,6 +10312,32 @@
       }
     },
     {
+      "company": "National University Centre for Oral Health, Singapore (NUCOHS)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-29",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-29",
+      "observedJobIds": [
+        "4490192823"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4490192823"
+      ],
+      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+    },
+    {
       "company": "NeoRecruit",
       "sourceStatuses": [
         "resolved_observation",
@@ -13352,6 +13513,32 @@
       ]
     },
     {
+      "company": "SpaceX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-29",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-29",
+      "observedJobIds": [
+        "4488458928"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4488458928"
+      ],
+      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+    },
+    {
       "company": "SPH Media",
       "sourceStatuses": [
         "resolved_observation",
@@ -14260,6 +14447,32 @@
       }
     },
     {
+      "company": "Thredd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-29",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-29",
+      "observedJobIds": [
+        "4495848478"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495848478"
+      ],
+      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+    },
+    {
       "company": "Topin Recruitment",
       "sourceStatuses": [
         "resolved_observation",
@@ -14551,11 +14764,14 @@
     {
       "company": "UX Group Holding Limited",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-28"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -14574,7 +14790,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-11-28T04:05:30.879392+00:00",
+      "observationAt": "2026-11-29T04:05:46.087940+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -15461,6 +15677,58 @@
       "observedJobs": []
     },
     {
+      "company": "北京中科晶上科技股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-29",
+      "observedFirstOn": "2026-11-28",
+      "observedLastOn": "2026-11-28",
+      "observedJobIds": [
+        "4494220709"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494220709"
+      ],
+      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+    },
+    {
+      "company": "北京奥维市场咨询股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-29",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-29",
+      "observedJobIds": [
+        "4494262861"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494262861"
+      ],
+      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+    },
+    {
       "company": "株式会社精研",
       "sourceStatuses": [
         "resolved_observation",
@@ -15565,5 +15833,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-28T04:10:13.198145+00:00"
+  "generatedAt": "2026-11-29T04:05:54.989317+00:00"
 }

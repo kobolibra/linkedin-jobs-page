@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-29",
+  "filter_window": "2026-11-28 12:05 ~ 2026-11-29 12:05 (Beijing)",
+  "target_companies": [
+    {
+      "company": "北京中科晶上科技股份有限公司",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-11-28T10:01:44.344Z"
+    },
+    {
+      "company": "Thredd",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-11-28T16:01:36.461Z"
+    },
+    {
+      "company": "SpaceX",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-11-28T22:01:28.530Z"
+    },
+    {
+      "company": "北京奥维市场咨询股份有限公司",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-11-29T04:01:40.507Z"
+    },
+    {
+      "company": "National University Centre for Oral Health, Singapore (NUCOHS)",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-11-29T04:01:40.507Z"
+    }
+  ],
+  "excluded_companies": [
+    {
+      "company": "Deutsche Bank",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-29"
+    },
+    {
+      "company": "Goldman Sachs",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-29"
+    },
+    {
+      "company": "HSBC",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-29"
+    },
+    {
+      "company": "Invesco",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-29"
+    },
+    {
+      "company": "Mastercard",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-29"
+    },
+    {
+      "company": "Morgan Stanley",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-29"
+    },
+    {
+      "company": "BlackRock",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-29"
+    },
+    {
+      "company": "State Street",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-29"
+    },
+    {
+      "company": "JPMorganChase",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-28T09:49:04Z"
+    },
+    {
+      "company": "平安国际融资租赁有限公司",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-28T10:01:44.344Z"
+    },
+    {
+      "company": "Michael Page",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-28T10:01:44.344Z"
+    },
+    {
+      "company": "Euroclear",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-28T10:01:44.344Z"
+    },
+    {
+      "company": "China Construction Bank (Asia)",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-28T10:01:44.344Z"
+    },
+    {
+      "company": "LSEG",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-28T16:01:36.461Z"
+    },
+    {
+      "company": "SS&C Technologies",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-28T16:01:36.461Z"
+    },
+    {
+      "company": "Nomura",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-28T22:01:28.530Z"
+    },
+    {
+      "company": "Parich Group Limited",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-28T22:01:28.530Z"
+    },
+    {
+      "company": "Achieve Group",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-28T22:01:28.530Z"
+    },
+    {
+      "company": "渣打环球商业服务有限公司",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-11-29T04:01:40.507Z"
+    }
+  ],
+  "total_target": 5,
+  "total_excluded": 19,
+  "total_today_jobs": 67,
+  "total_all_jobs": 15184
+}
