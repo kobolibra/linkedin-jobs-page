@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "03953b7d30e7bc6e00fe40d52f3efe81d4e563f9",
+  "sourceCommit": "3990523c8f29ec709536dc599b0970c481ac1079",
   "summary": {
     "canonicalJobs": 15184,
     "indexJobs": 15184,
@@ -15,6 +15,7 @@
       "not_started": 5
     },
     "queueBySource": {
+      "historical_pending": 5,
       "unlisted": 5
     },
     "stagingNotCanonical": 0,
@@ -24,11 +25,14 @@
     {
       "company": "National University Centre for Oral Health, Singapore (NUCOHS)",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-29"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -45,16 +49,19 @@
       "candidateJobIds": [
         "4490192823"
       ],
-      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00"
     },
     {
       "company": "SpaceX",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-29"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -71,16 +78,19 @@
       "candidateJobIds": [
         "4488458928"
       ],
-      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00"
     },
     {
       "company": "Thredd",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-29"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -97,16 +107,19 @@
       "candidateJobIds": [
         "4495848478"
       ],
-      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00"
     },
     {
       "company": "北京中科晶上科技股份有限公司",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-29"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -115,7 +128,7 @@
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-11-29",
       "observedFirstOn": "2026-11-28",
-      "observedLastOn": "2026-11-28",
+      "observedLastOn": "2026-11-29",
       "observedJobIds": [
         "4494220709"
       ],
@@ -123,16 +136,19 @@
       "candidateJobIds": [
         "4494220709"
       ],
-      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00"
     },
     {
       "company": "北京奥维市场咨询股份有限公司",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-29"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -149,7 +165,7 @@
       "candidateJobIds": [
         "4494262861"
       ],
-      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00"
     }
   ],
   "companies": [
@@ -10314,11 +10330,14 @@
     {
       "company": "National University Centre for Oral Health, Singapore (NUCOHS)",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-29"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -10335,7 +10354,7 @@
       "candidateJobIds": [
         "4490192823"
       ],
-      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00"
     },
     {
       "company": "NeoRecruit",
@@ -13515,11 +13534,14 @@
     {
       "company": "SpaceX",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-29"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -13536,7 +13558,7 @@
       "candidateJobIds": [
         "4488458928"
       ],
-      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00"
     },
     {
       "company": "SPH Media",
@@ -14449,11 +14471,14 @@
     {
       "company": "Thredd",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-29"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -14470,7 +14495,7 @@
       "candidateJobIds": [
         "4495848478"
       ],
-      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00"
     },
     {
       "company": "Topin Recruitment",
@@ -14790,7 +14815,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-11-29T04:05:46.087940+00:00",
+      "observationAt": "2026-11-29T07:30:14.208089+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -15679,11 +15704,14 @@
     {
       "company": "北京中科晶上科技股份有限公司",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-29"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -15692,7 +15720,7 @@
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-11-29",
       "observedFirstOn": "2026-11-28",
-      "observedLastOn": "2026-11-28",
+      "observedLastOn": "2026-11-29",
       "observedJobIds": [
         "4494220709"
       ],
@@ -15700,16 +15728,19 @@
       "candidateJobIds": [
         "4494220709"
       ],
-      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00"
     },
     {
       "company": "北京奥维市场咨询股份有限公司",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-29"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -15726,7 +15757,7 @@
       "candidateJobIds": [
         "4494262861"
       ],
-      "observationAt": "2026-11-29T04:05:46.087940+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00"
     },
     {
       "company": "株式会社精研",
@@ -15833,5 +15864,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-29T04:05:54.989317+00:00"
+  "generatedAt": "2026-11-29T07:30:23.375297+00:00"
 }
