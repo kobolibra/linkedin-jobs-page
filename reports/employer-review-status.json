@@ -6,168 +6,17 @@
     "indexJobs": 15184,
     "websiteJobs": 6174,
     "trackedCompanies": 294,
-    "reviewQueue": 5,
+    "reviewQueue": 0,
     "deferredCompanies": 1,
     "deferredByStatus": {
       "inconclusive": 1
     },
-    "queueByStatus": {
-      "not_started": 5
-    },
-    "queueBySource": {
-      "historical_pending": 5,
-      "unlisted": 5
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "National University Centre for Oral Health, Singapore (NUCOHS)",
-      "sourceStatuses": [
-        "historical_pending",
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [
-        "2026-11-29"
-      ],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-29",
-      "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-11-29",
-      "observedJobIds": [
-        "4490192823"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4490192823"
-      ],
-      "observationAt": "2026-11-29T07:30:14.208089+00:00"
-    },
-    {
-      "company": "SpaceX",
-      "sourceStatuses": [
-        "historical_pending",
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [
-        "2026-11-29"
-      ],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-29",
-      "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-11-29",
-      "observedJobIds": [
-        "4488458928"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4488458928"
-      ],
-      "observationAt": "2026-11-29T07:30:14.208089+00:00"
-    },
-    {
-      "company": "Thredd",
-      "sourceStatuses": [
-        "historical_pending",
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [
-        "2026-11-29"
-      ],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-29",
-      "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-11-29",
-      "observedJobIds": [
-        "4495848478"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495848478"
-      ],
-      "observationAt": "2026-11-29T07:30:14.208089+00:00"
-    },
-    {
-      "company": "北京中科晶上科技股份有限公司",
-      "sourceStatuses": [
-        "historical_pending",
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [
-        "2026-11-29"
-      ],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-29",
-      "observedFirstOn": "2026-11-28",
-      "observedLastOn": "2026-11-29",
-      "observedJobIds": [
-        "4494220709"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4494220709"
-      ],
-      "observationAt": "2026-11-29T07:30:14.208089+00:00"
-    },
-    {
-      "company": "北京奥维市场咨询股份有限公司",
-      "sourceStatuses": [
-        "historical_pending",
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [
-        "2026-11-29"
-      ],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-29",
-      "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-11-29",
-      "observedJobIds": [
-        "4494262861"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4494262861"
-      ],
-      "observationAt": "2026-11-29T07:30:14.208089+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -10341,20 +10190,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "口腔医疗（医疗健康）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-29",
       "observedFirstOn": "2026-11-29",
       "observedLastOn": "2026-11-29",
       "observedJobIds": [
         "4490192823"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4490192823"
+      ],
       "candidateJobIds": [
         "4490192823"
       ],
-      "observationAt": "2026-11-29T07:30:14.208089+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00",
+      "queries": [
+        "WebSearch: National University Centre for Oral Health Singapore NUCOHS official",
+        "https://www.nucohs.com.sg/about-nucohs"
+      ],
+      "lastReviewedOn": "2026-11-29",
+      "identityStatus": "confirmed",
+      "industry": "口腔医疗（医疗健康）",
+      "industryEvidence": [
+        {
+          "url": "https://www.nucohs.com.sg/about-nucohs",
+          "note": "官网确认 NUCOHS 为新加坡国立大学口腔医学中心，属国家专科口腔医疗中心，提供口腔、牙科及颌面疾病的综合诊疗服务，隶属 NUHS/NUS 学术健康体系，非金融或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "NeoRecruit",
@@ -13545,20 +13409,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "航空航天",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-29",
       "observedFirstOn": "2026-11-29",
       "observedLastOn": "2026-11-29",
       "observedJobIds": [
         "4488458928"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4488458928"
+      ],
       "candidateJobIds": [
         "4488458928"
       ],
-      "observationAt": "2026-11-29T07:30:14.208089+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00",
+      "queries": [
+        "WebSearch: SpaceX aerospace manufacturer space transportation company",
+        "https://spacex.com"
+      ],
+      "lastReviewedOn": "2026-11-29",
+      "identityStatus": "confirmed",
+      "industry": "航空航天",
+      "industryEvidence": [
+        {
+          "url": "https://spacex.com",
+          "note": "官网确认 SpaceX（Space Exploration Technologies Corp.）设计、制造并发射火箭与航天器，主营航空航天发射与太空运输服务，非金融或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "SPH Media",
@@ -14481,21 +14360,54 @@
       ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Thredd",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.thredd.ai/geographies/uk-and-europe",
+          "reviewedOn": "2026-11-29",
+          "note": "官网确认 Thredd 为 AI-first 发卡处理商（issuer processor），为预付费、借记卡和信用卡提供单一支付处理平台及增值服务，属金融科技支付服务，自营招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-11-29",
       "observedFirstOn": "2026-11-29",
       "observedLastOn": "2026-11-29",
       "observedJobIds": [
         "4495848478"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495848478"
+      ],
       "candidateJobIds": [
         "4495848478"
       ],
-      "observationAt": "2026-11-29T07:30:14.208089+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00",
+      "queries": [
+        "WebSearch: Thredd payments processor company business",
+        "https://www.thredd.ai/geographies/uk-and-europe"
+      ],
+      "lastReviewedOn": "2026-11-29",
+      "identityStatus": "confirmed",
+      "industry": "支付处理（金融科技）",
+      "industryEvidence": [
+        {
+          "url": "https://www.thredd.ai/geographies/uk-and-europe",
+          "note": "官网确认 Thredd 为 AI-first 发卡处理商（issuer processor），为预付费、借记卡和信用卡提供单一支付处理平台及增值服务，属金融科技支付服务，自营招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Thredd",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.thredd.ai/geographies/uk-and-europe",
+          "reviewedOn": "2026-11-29",
+          "note": "官网确认 Thredd 为 AI-first 发卡处理商（issuer processor），为预付费、借记卡和信用卡提供单一支付处理平台及增值服务，属金融科技支付服务，自营招聘。"
+        }
+      }
     },
     {
       "company": "Topin Recruitment",
@@ -15715,20 +15627,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "通信芯片（半导体）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-29",
       "observedFirstOn": "2026-11-28",
       "observedLastOn": "2026-11-29",
       "observedJobIds": [
         "4494220709"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4494220709"
+      ],
       "candidateJobIds": [
         "4494220709"
       ],
-      "observationAt": "2026-11-29T07:30:14.208089+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00",
+      "queries": [
+        "WebSearch: 北京中科晶上科技股份有限公司 主营业务",
+        "https://www.sylincom.com/"
+      ],
+      "lastReviewedOn": "2026-11-29",
+      "identityStatus": "confirmed",
+      "industry": "通信芯片（半导体）",
+      "industryEvidence": [
+        {
+          "url": "https://www.sylincom.com/",
+          "note": "官网确认公司为以高端通信芯片研发为核心的硬科技公司，研发通信专用 DSP、移动通信终端基带芯片、天通卫星移动通信终端基带芯片及星闪短距通信芯片等，面向卫星互联网、工业互联网等领域，非金融或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "北京奥维市场咨询股份有限公司",
@@ -15744,20 +15671,40 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "市场咨询（大数据）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-29",
       "observedFirstOn": "2026-11-29",
       "observedLastOn": "2026-11-29",
       "observedJobIds": [
         "4494262861"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4494262861"
+      ],
       "candidateJobIds": [
         "4494262861"
       ],
-      "observationAt": "2026-11-29T07:30:14.208089+00:00"
+      "observationAt": "2026-11-29T07:30:14.208089+00:00",
+      "queries": [
+        "WebSearch: 北京奥维市场咨询股份有限公司 主营业务",
+        "WebSearch: \"北京奥维市场咨询股份有限公司\"",
+        "https://www.avc-mr.com/"
+      ],
+      "lastReviewedOn": "2026-11-29",
+      "identityStatus": "confirmed",
+      "industry": "市场咨询（大数据）",
+      "industryEvidence": [
+        {
+          "url": "https://www.avc-mr.com/",
+          "note": "奥维云网官网确认其主营智慧家庭领域家电、3C、家居等品类的大数据与市场咨询服务。"
+        },
+        {
+          "url": "https://www.qcc.com/firm/0a0e2244995e6b6750f703b797242ef0.html",
+          "note": "企查查确认「北京奥维市场咨询股份有限公司」为「北京奥维云网大数据科技股份有限公司」的曾用名（2014年更名），主营技术服务、数据处理、市场调查及企业管理咨询等，非金融或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "株式会社精研",
@@ -15864,5 +15811,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-29T07:30:23.375297+00:00"
+  "generatedAt": "2026-11-29T07:32:13.370899+00:00"
 }
