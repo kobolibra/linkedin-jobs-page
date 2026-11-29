@@ -13232,5 +13232,34 @@
         "deferred": true
       }
     ]
+  },
+  "hactl - hong kong air cargo terminals limited": {
+    "name": "Hactl - Hong Kong Air Cargo Terminals Limited",
+    "checkedAt": "2026-11-29T22:02:06.720635+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495624025",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495624025",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4495624025",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495624025",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495624025",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.21221654995967,
+        "deferred": true
+      }
+    ]
   }
 }
