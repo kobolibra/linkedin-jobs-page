@@ -13203,5 +13203,34 @@
         "deferred": true
       }
     ]
+  },
+  "cedar lane limited": {
+    "name": "Cedar Lane Limited",
+    "checkedAt": "2026-11-29T16:02:09.579328+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4494291100",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4494291100",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4494291100",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4494291100",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4494291100",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.18209602192725,
+        "deferred": true
+      }
+    ]
   }
 }
