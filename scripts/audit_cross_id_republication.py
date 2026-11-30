@@ -201,7 +201,15 @@ def main():
                     alternatives.append({"id": id, "start": row.get("firstSeen"),
                                          "close": row.get("expiredAt"),
                                          "oldCloseToStart": (old_close.toordinal() - started.toordinal()) if old_close else None,
-                                         "replacement": links_after.get(id)})
+                                         "replacement": links_after.get(id),
+                                         "beforeLineage": row.get("crossIdRepost"),
+                                         "oldCloseToPriorCycleStart": (
+                                             old_close.toordinal() - posting_day(
+                                                 (row.get("crossIdRepost") or {}).get("postDate") or
+                                                 row.get("firstSeen")).toordinal()
+                                             if old_close and posting_day(
+                                                 (row.get("crossIdRepost") or {}).get("postDate") or
+                                                 row.get("firstSeen")) else None)})
         bridges.append({"old": item["oldId"], "new": item["newId"],
                         "oldClose": item["oldClose"],
                         "newStart": item["directListingStart"],
