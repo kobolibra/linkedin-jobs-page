@@ -146,6 +146,32 @@ class CrossIdRepostsTests(unittest.TestCase):
                 self.assertEqual(doc["linkedinJobReplacements"], {"4000000000": "4000000001"})
                 self.assertEqual(newer["postingLastDate"], "2026-11-11")
 
+    def test_already_closed_job_followed_by_new_id_three_days_later(self):
+        # The old ID is already closed in the baseline before the new RSS ID arrives.
+        # This must confirm immediately, without a provisional active overlap.
+        old = listing("4000000000", "2026-10-28", "2026-11-18T08:00:00Z",
+                      expiredReason="linkedin_closed")
+        fresh = listing("4000000001", "2026-11-21",
+                        postingLastDate="2026-11-21", pushTime="2026-11-21T05:00:00Z")
+        baseline = {"jobs": [old], "count": 1}
+        merged = merge_documents(baseline, {"generatedAt": "2026-11-21T05:00:00Z",
+                                            "jobs": [fresh]})
+        self.assertEqual(len(merged["jobs"]), 2)
+        self.assertEqual(merged["jobs"][0]["jobStatus"], "expired")
+        reconcile(merged, "2026-11-21T06:00:00Z")
+        self.assertEqual(len(merged["jobs"]), 1)
+        survivor = merged["jobs"][0]
+        self.assertEqual(survivor["sourceJobId"], "li-4000000001")
+        self.assertEqual(survivor["rolePostDate"], "2026-10-28")
+        self.assertFalse(survivor["crossIdRepost"]["pending"])
+        self.assertEqual(survivor["postingLastDate"], "2026-11-21")
+        self.assertEqual(survivor["pushTime"], "2026-11-21T05:00:00Z")
+        self.assertEqual(merged["supersededLinkedInIds"], ["4000000000"])
+        self.assertEqual(merged["linkedinJobReplacements"], {"4000000000": "4000000001"})
+        self.assertEqual([r["sourceJobId"] for r in merge_documents(
+            merged, {"generatedAt": "2026-11-22", "jobs": [old]})["jobs"]],
+            ["li-4000000001"])
+
     def test_four_day_boundaries_do_not_merge(self):
         for close in ("2026-11-07", "2026-11-15"):
             with self.subTest(close=close):
