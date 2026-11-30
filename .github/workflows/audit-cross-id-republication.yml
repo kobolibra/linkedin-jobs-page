@@ -1,0 +1,45 @@
+name: Audit cross-ID three-day rollout
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_cross_id_republication.py'
+      - '.github/workflows/audit-cross-id-republication.yml'
+  workflow_dispatch:
+    inputs:
+      before_sha:
+        description: Canonical baseline SHA
+        required: false
+        type: string
+      after_sha:
+        description: Canonical republished SHA
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compare canonical replacement lineage and historical cohorts
+        env:
+          AUDIT_BEFORE: ${{ inputs.before_sha || 'a82fad4f907478dfd3a722751d641f81b6e5140b' }}
+          AUDIT_AFTER: ${{ inputs.after_sha || 'c5d78bc36d23b2472b43b8976888c56675fe3517' }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$AUDIT_BEFORE" "$AUDIT_AFTER"
+          PYTHONPATH=scripts/jobspy python scripts/audit_cross_id_republication.py \
+            --before "$AUDIT_BEFORE" --after "$AUDIT_AFTER" --output /tmp/cross-id-republication-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-id-republication-audit
+          path: /tmp/cross-id-republication-audit.json
+          if-no-files-found: ignore
