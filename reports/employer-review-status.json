@@ -1,22 +1,343 @@
 {
   "version": 1,
-  "sourceCommit": "3990523c8f29ec709536dc599b0970c481ac1079",
+  "sourceCommit": "6e510cb4ce6c3a566fa97a20ad043455539742d7",
   "summary": {
-    "canonicalJobs": 15184,
-    "indexJobs": 15184,
-    "websiteJobs": 6174,
-    "trackedCompanies": 294,
-    "reviewQueue": 0,
+    "canonicalJobs": 15226,
+    "indexJobs": 15226,
+    "websiteJobs": 6028,
+    "trackedCompanies": 306,
+    "reviewQueue": 12,
     "deferredCompanies": 1,
     "deferredByStatus": {
       "inconclusive": 1
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 12
+    },
+    "queueBySource": {
+      "unlisted": 12
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Global ReachNetworks Co Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 2,
+      "websiteJobsForKey": 2,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4496068563",
+        "4496083045"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496068563",
+        "4496083045"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
+      "company": "Time Auction",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 2,
+      "websiteJobsForKey": 2,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-29",
+      "observedJobIds": [
+        "4495390483",
+        "4495394406"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495390483",
+        "4495394406"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
+      "company": "Cedar Lane Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4494291100"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494291100"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
+      "company": "Gardens by the Bay",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4486552769"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4486552769"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
+      "company": "Hactl - Hong Kong Air Cargo Terminals Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495624025"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495624025"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
+      "company": "Kemsys Technologies",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495393986"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495393986"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
+      "company": "Langham Hospitality Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4487093886"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4487093886"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
+      "company": "Octavius Finance",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495608879"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495608879"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
+      "company": "RubberWay",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495674418"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495674418"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
+      "company": "Shutterstock",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4480556655"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4480556655"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
+      "company": "SITA",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4477397986"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4477397986"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
+      "company": "The Hong Kong Polytechnic University",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495671302"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495671302"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -3641,6 +3962,32 @@
       ]
     },
     {
+      "company": "Cedar Lane Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4494291100"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494291100"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
       "company": "CFTE - Centre for Finance, Technology and Entrepreneurship",
       "sourceStatuses": [
         "resolved_observation",
@@ -6066,6 +6413,32 @@
       ]
     },
     {
+      "company": "Gardens by the Bay",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4486552769"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4486552769"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
       "company": "Genesis Connect",
       "sourceStatuses": [
         "resolved_observation",
@@ -6121,6 +6494,34 @@
           "note": "Exact original vacancy describes Genesis Connect acting as recruitment partner for a client consultancy."
         }
       }
+    },
+    {
+      "company": "Global ReachNetworks Co Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 2,
+      "websiteJobsForKey": 2,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4496068563",
+        "4496083045"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496068563",
+        "4496083045"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
     },
     {
       "company": "Global Sage",
@@ -6624,6 +7025,32 @@
           "note": "MAS lists GTN Asia Financial Services as capital markets services licensee."
         }
       }
+    },
+    {
+      "company": "Hactl - Hong Kong Air Cargo Terminals Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495624025"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495624025"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
     },
     {
       "company": "Hamsa",
@@ -8629,6 +9056,32 @@
       }
     },
     {
+      "company": "Kemsys Technologies",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495393986"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495393986"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
       "company": "Kennedys",
       "sourceStatuses": [
         "resolved_observation",
@@ -8994,6 +9447,32 @@
       "investigationSummary": "官网 About 与帮助中心均确认生命科学产品电商平台，原始客户管理职位符合直接 marketplace 业务；未发现金融或招聘服务属性。",
       "remainingQuestion": null,
       "lastReviewedOn": "2026-11-26"
+    },
+    {
+      "company": "Langham Hospitality Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4487093886"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4487093886"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
     },
     {
       "company": "LIM Advisors",
@@ -10480,6 +10959,32 @@
           "note": "Official bank identifies retail, agricultural finance and investment business."
         }
       }
+    },
+    {
+      "company": "Octavius Finance",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495608879"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495608879"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
     },
     {
       "company": "Oliver Wyman",
@@ -12994,6 +13499,32 @@
       ]
     },
     {
+      "company": "RubberWay",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495674418"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495674418"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
       "company": "Scovai",
       "sourceStatuses": [
         "resolved_observation",
@@ -13153,6 +13684,32 @@
       }
     },
     {
+      "company": "Shutterstock",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4480556655"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4480556655"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
       "company": "SINDA CORPORATION",
       "sourceStatuses": [
         "resolved_observation",
@@ -13209,6 +13766,32 @@
           "note": "Official notice confirms exact trading brand and TCSP licence; observed account manager role covers trust, banking and cross-border structuring."
         }
       }
+    },
+    {
+      "company": "SITA",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4477397986"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4477397986"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
     },
     {
       "company": "Sitecore",
@@ -14232,6 +14815,32 @@
       }
     },
     {
+      "company": "The Hong Kong Polytechnic University",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495671302"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495671302"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+    },
+    {
       "company": "The Premier Consultants ( Recruitment Company )",
       "sourceStatuses": [
         "resolved_observation",
@@ -14408,6 +15017,34 @@
           "note": "官网确认 Thredd 为 AI-first 发卡处理商（issuer processor），为预付费、借记卡和信用卡提供单一支付处理平台及增值服务，属金融科技支付服务，自营招聘。"
         }
       }
+    },
+    {
+      "company": "Time Auction",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 2,
+      "websiteJobsForKey": 2,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-11-30",
+      "observedFirstOn": "2026-11-29",
+      "observedLastOn": "2026-11-29",
+      "observedJobIds": [
+        "4495390483",
+        "4495394406"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495390483",
+        "4495394406"
+      ],
+      "observationAt": "2026-11-30T04:05:50.590241+00:00"
     },
     {
       "company": "Topin Recruitment",
@@ -14727,7 +15364,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-11-29T07:30:14.208089+00:00",
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -15811,5 +16448,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-29T07:32:13.370899+00:00"
+  "generatedAt": "2026-11-30T04:05:59.552248+00:00"
 }

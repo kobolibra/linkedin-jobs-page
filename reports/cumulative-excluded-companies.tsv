@@ -1,7 +1,7 @@
 公司名	排除原因	首次出现	最近出现
 Space Executive	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-21
 Retu Management Consulting Limited	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-21
-Goldman Sachs	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-29
+Goldman Sachs	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-30
 HSBC	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-29
 BlackRock	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-29
 Schroders	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-26
@@ -9,12 +9,12 @@ JPMorgan Chase	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-2
 Morgan Stanley	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-29
 Deutsche Bank	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-29
 BNP Paribas	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-28
-DBS Bank	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-28
-State Street	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-29
+DBS Bank	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-30
+State Street	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-30
 Standard Chartered	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-28
 Broadridge	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-21
 Argyll Scott	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-25
-Alpha Access Limited	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-21
+Alpha Access Limited	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-30
 Millennium	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-27
 LSEG	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-29
 Amicorp Group	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-26
@@ -35,7 +35,7 @@ finexis advisory Pte Ltd	blacklist exact match (financial/headhunter)	2026-11-21
 Barclays	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-28
 Natixis Corporate & Investment Banking	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-28
 BNP Paribas Asset Management	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-26
-Selby Jennings	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-28
+Selby Jennings	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-30
 CICC	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-25
 Nomura	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-29
 Osmium Consulting Group	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-21
@@ -46,7 +46,7 @@ Tri-Cap Consulting Pte. Ltd.	blacklist exact match (financial/headhunter)	2026-1
 Bank of China (Hong Kong)	blacklist exact match (financial/headhunter)	2026-11-21	2026-11-26
 Bonhill Partners	blacklist exact match (financial/headhunter)	2026-11-22	2026-11-22
 Aster Recruiting	blacklist exact match (financial/headhunter)	2026-11-22	2026-11-24
-Santander	blacklist exact match (financial/headhunter)	2026-11-22	2026-11-22
+Santander	blacklist exact match (financial/headhunter)	2026-11-22	2026-11-30
 GRIT	blacklist exact match (financial/headhunter)	2026-11-22	2026-11-26
 Bank of Communications Co.,Ltd.	blacklist exact match (financial/headhunter)	2026-11-22	2026-11-22
 Achieve Group	blacklist exact match (financial/headhunter)	2026-11-22	2026-11-29
@@ -55,16 +55,16 @@ Ambition	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-27
 KOS International Holdings Limited	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-28
 Manulife	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-27
 ACCA Careers	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-23
-Mizuho	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-27
-BBVA	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-26
+Mizuho	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-30
+BBVA	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-30
 CCB International (Holdings) Limited	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-24
-Hays	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-28
+Hays	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-30
 Robert Half	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-26
 Bo Le Associates	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-23
 CITIC Securities International	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-26
 LVI Associates	blacklist exact match (financial/headhunter)	2026-11-23	2026-11-23
 Breeze	financial blacklist (reclassified from target)	2026-11-22	2026-11-22
-Parich Group Limited	agent-verified financial (reclassified from target)	2026-11-23	2026-11-29
+Parich Group Limited	agent-verified financial (reclassified from target)	2026-11-23	2026-11-30
 兴业数字金融服务(上海)股份有限公司	agent-verified financial (reclassified from target)	2026-11-23	2026-11-23
 Invesco	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-29
 UBS	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-27
@@ -73,8 +73,8 @@ AMS	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-25
 Dexian Asia Pacific	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
 AP Capital	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
 Olive Asset Management	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
-VISTRA	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-27
-Hong Kong Exchanges and Clearing Limited (HKEX)	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-27
+VISTRA	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-30
+Hong Kong Exchanges and Clearing Limited (HKEX)	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-30
 Aden Financial Holdings Limited	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-27
 China Merchants Bank	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-25
 China CITIC Bank International Limited	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
@@ -82,7 +82,7 @@ PERSOL APAC	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
 Morgan McKinley	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
 FactSet	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-27
 Ethos BeathChapman	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-26
-Michael Page	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-29
+Michael Page	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-30
 Societe Generale	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-28
 Oliver James	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
 Pinpoint Asia	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
@@ -95,17 +95,17 @@ Trustmoore	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-28
 Ebury	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
 HornbyChapman Ltd	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
 法国兴业银行(中国)有限公司	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
-JustOneGalaxy Recruitment	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
+JustOneGalaxy Recruitment	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-30
 Deutsche Börse Group	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-27
 Chandler Macleod	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
 Robert Walters	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-26
 Bolder Group	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
 Saxo Singapore	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
 Azimut Investment Management Singapore Ltd.	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-24
-PFCC Talent Solutions	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-25
-Fidelity International	blacklist exact match (financial/headhunter)	2026-11-25	2026-11-28
+PFCC Talent Solutions	blacklist exact match (financial/headhunter)	2026-11-24	2026-11-30
+Fidelity International	blacklist exact match (financial/headhunter)	2026-11-25	2026-11-30
 Bank of America	blacklist exact match (financial/headhunter)	2026-11-25	2026-11-26
-FP Global	blacklist exact match (financial/headhunter)	2026-11-25	2026-11-25
+FP Global	blacklist exact match (financial/headhunter)	2026-11-25	2026-11-30
 TEKsystems	blacklist exact match (financial/headhunter)	2026-11-25	2026-11-25
 Cantor Fitzgerald	blacklist exact match (financial/headhunter)	2026-11-25	2026-11-25
 Pasona Singapore Pte. Ltd.	blacklist exact match (financial/headhunter)	2026-11-25	2026-11-25
@@ -125,7 +125,7 @@ Fullerton Fund Management	blacklist exact match (financial/headhunter)	2026-11-2
 aimHigher Consultancy Limited	verified financial/headhunter (reclassified)	2026-11-25	2026-11-25
 Orion James Limited	verified financial/headhunter (reclassified)	2026-11-25	2026-11-25
 JPMorganChase	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-29
-China Construction Bank (Asia)	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-29
+China Construction Bank (Asia)	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-30
 Mastercard	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-29
 晨星资讯(深圳)有限公司	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-26
 Randstad Singapore	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-26
@@ -140,7 +140,7 @@ First Sentier Group	verified financial/headhunter (reclassified)	2026-11-26	2026
 AMBR (Nasdaq: AMBR)	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-26
 Trulyyy	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-26
 ConnectedSolutions	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-26
-The Edge Partnership - The Edge in Asia	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-27
+The Edge Partnership - The Edge in Asia	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-30
 Green Lake Executive Search	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-27
 Endeavour Search Limited	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-27
 Eastspring Investments	blacklist exact match (financial/headhunter)	2026-11-26	2026-11-27
@@ -151,7 +151,7 @@ BEA Union Investment 東亞聯豐	verified financial/headhunter (reclassified)	2
 GoNetZero™	verified financial/headhunter (reclassified)	2026-09-28	2026-09-28
 Matthews Asia	verified financial/headhunter (reclassified)	2026-08-14	2026-08-15
 STX Group	verified financial/headhunter (reclassified)	2026-06-28	2026-07-20
-WilliamSELECT	verified financial/headhunter (reclassified)	2026-07-17	2026-07-18
+WilliamSELECT	verified financial/headhunter (reclassified)	2026-07-17	2026-11-30
 Brunswick Investor Brand	verified financial/headhunter (reclassified)	2026-08-18	2026-08-18
 Hire Feed	verified financial/headhunter (reclassified)	2026-08-31	2026-08-31
 Nexxus Capital Management	verified financial/headhunter (reclassified)	2026-08-24	2026-08-24
@@ -181,7 +181,7 @@ Arta Finance	verified financial/headhunter (reclassified)	2026-06-18	2026-07-31
 fileAI	verified financial/headhunter (reclassified)	2026-08-20	2026-08-21
 Nexus Corporation	verified financial/headhunter (reclassified)	2026-10-05	2026-10-08
 Alta Exchange	verified financial/headhunter (reclassified)	2026-08-03	2026-10-06
-Hex Trust	verified financial/headhunter (reclassified)	2026-07-16	2026-10-06
+Hex Trust	verified financial/headhunter (reclassified)	2026-07-16	2026-11-30
 Blue Insurance Hong Kong	verified financial/headhunter (reclassified)	2026-09-28	2026-09-28
 DIGITEC Financial Technologies and Services	verified financial/headhunter (reclassified)	2026-10-15	2026-10-15
 Fenergo	verified financial/headhunter (reclassified)	2026-08-26	2026-11-02
@@ -367,7 +367,7 @@ Profile Executive Search	blacklist exact match (financial/headhunter)	2026-11-28
 Hong Kong Investment Corporation Limited (HKIC)	blacklist exact match (financial/headhunter)	2026-11-28	2026-11-28
 Aquis Search	blacklist exact match (financial/headhunter)	2026-11-28	2026-11-28
 Securities and Futures Commission (SFC)	blacklist exact match (financial/headhunter)	2026-11-28	2026-11-28
-Industrial Bank Co., Ltd. Hong Kong Branch	blacklist exact match (financial/headhunter)	2026-11-28	2026-11-28
+Industrial Bank Co., Ltd. Hong Kong Branch	blacklist exact match (financial/headhunter)	2026-11-28	2026-11-30
 Jupiter Wealth Advisors Limited	blacklist exact match (financial/headhunter)	2026-11-28	2026-11-28
 Lion Global Investors	blacklist exact match (financial/headhunter)	2026-11-28	2026-11-28
 平安国际融资租赁有限公司	blacklist exact match (financial/headhunter)	2026-11-28	2026-11-29
@@ -377,3 +377,10 @@ Black Swan Group	blacklist exact match (financial/headhunter)	2026-11-28	2026-11
 GLAS	blacklist exact match (financial/headhunter)	2026-11-28	2026-11-28
 Euroclear	blacklist exact match (financial/headhunter)	2026-11-29	2026-11-29
 Thredd	verified financial/headhunter (reclassified)	2026-11-29	2026-11-29
+Monetary Authority of Singapore (MAS)	blacklist exact match (financial/headhunter)	2026-11-30	2026-11-30
+Blackstone Recruitment®	blacklist exact match (financial/headhunter)	2026-11-30	2026-11-30
+ICE	blacklist exact match (financial/headhunter)	2026-11-30	2026-11-30
+Hudson Pacific Group Ltd	blacklist exact match (financial/headhunter)	2026-11-30	2026-11-30
+FortisHill Consulting	blacklist exact match (financial/headhunter)	2026-11-30	2026-11-30
+MUFG	blacklist exact match (financial/headhunter)	2026-11-30	2026-11-30
+Anradus Pte Ltd	blacklist exact match (financial/headhunter)	2026-11-30	2026-11-30
