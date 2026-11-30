@@ -6,338 +6,17 @@
     "indexJobs": 15226,
     "websiteJobs": 6028,
     "trackedCompanies": 306,
-    "reviewQueue": 12,
-    "deferredCompanies": 1,
+    "reviewQueue": 0,
+    "deferredCompanies": 3,
     "deferredByStatus": {
-      "inconclusive": 1
+      "inconclusive": 3
     },
-    "queueByStatus": {
-      "not_started": 12
-    },
-    "queueBySource": {
-      "unlisted": 12
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Global ReachNetworks Co Ltd",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 2,
-      "websiteJobsForKey": 2,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4496068563",
-        "4496083045"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496068563",
-        "4496083045"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    },
-    {
-      "company": "Time Auction",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 2,
-      "websiteJobsForKey": 2,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-11-29",
-      "observedJobIds": [
-        "4495390483",
-        "4495394406"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495390483",
-        "4495394406"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    },
-    {
-      "company": "Cedar Lane Limited",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4494291100"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4494291100"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    },
-    {
-      "company": "Gardens by the Bay",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4486552769"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4486552769"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    },
-    {
-      "company": "Hactl - Hong Kong Air Cargo Terminals Limited",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4495624025"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495624025"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    },
-    {
-      "company": "Kemsys Technologies",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4495393986"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495393986"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    },
-    {
-      "company": "Langham Hospitality Group",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4487093886"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4487093886"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    },
-    {
-      "company": "Octavius Finance",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4495608879"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495608879"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    },
-    {
-      "company": "RubberWay",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4495674418"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495674418"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    },
-    {
-      "company": "Shutterstock",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4480556655"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4480556655"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    },
-    {
-      "company": "SITA",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4477397986"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4477397986"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    },
-    {
-      "company": "The Hong Kong Polytechnic University",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-11-30",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4495671302"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495671302"
-      ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -3973,7 +3652,7 @@
       "indexNotCanonical": false,
       "existingRecord": null,
       "existingIndustry": null,
-      "investigationStatus": "not_started",
+      "investigationStatus": "inconclusive",
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-30",
@@ -3981,11 +3660,22 @@
       "observedJobIds": [
         "4494291100"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4494291100"
+      ],
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
+        "WebSearch: \"Cedar Lane Limited\" Hong Kong",
+        "WebSearch: \"Cedar Lane Limited\" jobsdb managing consultant institutional distribution",
+        "WebSearch: Cedar Lane Limited Hong Kong official website consulting institutional research distribution firm",
+        "WebFetch: https://hk.linkedin.com/company/cdrlanehk (HTTP 451 被拦截)"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "remainingQuestion": "无法确认香港「Cedar Lane Limited」的准确主体与主营业务。职位聚合站显示其招聘「Managing Consultant – Research and Institutional Distribution」（分类为咨询与战略，月薪 $55k–70k），疑似面向机构/金融客户的咨询或资本引介类公司，但无官网或可靠登记信息可确认其实际业务与服务模式，也未确认是否为招聘/猎头机构。"
     },
     {
       "company": "CFTE - Centre for Finance, Technology and Entrepreneurship",
@@ -6423,20 +6113,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "城市园艺/景点运营",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-11-30",
       "observedJobIds": [
         "4486552769"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4486552769"
+      ],
       "candidateJobIds": [
         "4486552769"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebSearch: Gardens by the Bay Singapore about organisation nature attraction"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "identityStatus": "confirmed",
+      "industry": "城市园艺/景点运营",
+      "industryEvidence": [
+        {
+          "url": "https://www.gardensbythebay.com.sg/en/about-us/our-gardens-story/our-story.html",
+          "note": "官网确认 Gardens by the Bay 是负责开发与运营新加坡滨海湾花园景点的独立组织，主营园艺/景点运营，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Genesis Connect",
@@ -6507,7 +6211,7 @@
       "indexNotCanonical": false,
       "existingRecord": null,
       "existingIndustry": null,
-      "investigationStatus": "not_started",
+      "investigationStatus": "inconclusive",
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-29",
@@ -6516,12 +6220,24 @@
         "4496068563",
         "4496083045"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496068563",
+        "4496083045"
+      ],
       "candidateJobIds": [
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
+        "WebSearch: \"Global ReachNetworks Co Ltd\"",
+        "WebSearch: \"Global ReachNetworks\" CFO recruitment executive search asset management investment",
+        "WebSearch: Global ReachNetworks Co Ltd company website fund management China",
+        "WebFetch: https://www.linkedin.com/company/global-reachnetworks-co-ltd (HTTP 451 被拦截)"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "remainingQuestion": "无法确认「Global ReachNetworks Co Ltd」的准确招聘发布主体与主营业务。其公开招聘职位均为金融投资/高管岗（Director/Executive Director (FOF)、Director/Executive Director – Healthcare Investments (RMB Fund)、印尼区域 CFO），可能为基金管理公司，也可能是代客户发布高管职位的金融猎头；但官网、监管登记与企业 LinkedIn 主页均无法确认实际主体与服务模式，故无法判定 protect 与 employerType。"
     },
     {
       "company": "Global Sage",
@@ -7037,20 +6753,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "航空货运站运营",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-11-30",
       "observedJobIds": [
         "4495624025"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495624025"
+      ],
       "candidateJobIds": [
         "4495624025"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebSearch: Hactl Hong Kong Air Cargo Terminals Limited about company"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "identityStatus": "confirmed",
+      "industry": "航空货运站运营",
+      "industryEvidence": [
+        {
+          "url": "https://www.hactl.com/en/about-us/",
+          "note": "官网确认 Hactl（香港空运货站有限公司）是香港国际机场最大的独立航空货运站运营商，主营航空货运处理，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Hamsa",
@@ -9066,20 +8796,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "物联网与软件技术服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-29",
       "observedLastOn": "2026-11-30",
       "observedJobIds": [
         "4495393986"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495393986"
+      ],
       "candidateJobIds": [
         "4495393986"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebSearch: Kemsys Technologies company India software IT services"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "identityStatus": "confirmed",
+      "industry": "物联网与软件技术服务",
+      "industryEvidence": [
+        {
+          "url": "https://kemsys.com/about-kemsys/",
+          "note": "官网确认 Kemsys Technologies 是一家提供物联网(IoT)与人工智能解决方案、嵌入式系统设计及企业移动应用开发的技术服务公司，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Kennedys",
@@ -9459,20 +9203,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "酒店运营管理",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-11-30",
       "observedJobIds": [
         "4487093886"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4487093886"
+      ],
       "candidateJobIds": [
         "4487093886"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebSearch: Langham Hospitality Group hotel company about"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "identityStatus": "confirmed",
+      "industry": "酒店运营管理",
+      "industryEvidence": [
+        {
+          "url": "https://www.langhamhospitalitygroup.com/en/media/latest-news/michel-roux-leads-london-culinary-journey-for-the-langham/",
+          "note": "官网「关于朗廷酒店集团」说明其为鹰君集团全资子公司，是全球酒店/度假村/公寓运营商，旗下拥有朗廷、康得思等酒店品牌，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "LIM Advisors",
@@ -10970,21 +10728,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Octavius Finance",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.octaviusfinance.com/",
+          "reviewedOn": "2026-11-30",
+          "note": "官网确认 Octavius Finance 是一家专注全球金融市场的精品猎头公司，核心业务为金融行业（投研、投资、量化交易等中高层岗位）的招聘与寻访服务，符合项目范围内招聘服务公司，分类为 recruitment_agency。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-11-30",
       "observedJobIds": [
         "4495608879"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495608879"
+      ],
       "candidateJobIds": [
         "4495608879"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebSearch: Octavius Finance recruitment agency financial services London"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "identityStatus": "confirmed",
+      "industry": "金融行业人才猎头/招聘服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.octaviusfinance.com/",
+          "note": "官网确认 Octavius Finance 是一家专注全球金融市场的精品猎头公司，核心业务为金融行业（投研、投资、量化交易等中高层岗位）的招聘与寻访服务，符合项目范围内招聘服务公司，分类为 recruitment_agency。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Octavius Finance",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.octaviusfinance.com/",
+          "reviewedOn": "2026-11-30",
+          "note": "官网确认 Octavius Finance 是一家专注全球金融市场的精品猎头公司，核心业务为金融行业（投研、投资、量化交易等中高层岗位）的招聘与寻访服务，符合项目范围内招聘服务公司，分类为 recruitment_agency。"
+        }
+      }
     },
     {
       "company": "Oliver Wyman",
@@ -13509,20 +13299,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "天然橡胶供应链可持续性技术服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-11-30",
       "observedJobIds": [
         "4495674418"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495674418"
+      ],
       "candidateJobIds": [
         "4495674418"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebSearch: RubberWay rubber supply chain sustainability technology",
+        "WebFetch: https://www.rubberway.tech/about-us/"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "identityStatus": "confirmed",
+      "industry": "天然橡胶供应链可持续性技术服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.rubberway.tech/about-us/",
+          "note": "官网确认 RubberWay 提供天然橡胶供应链透明度与可持续性解决方案（风险测绘与地理测绘/EUDR 合规），属农业供应链技术服务公司，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Scovai",
@@ -13694,20 +13499,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "创意内容平台/图库授权",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-11-30",
       "observedJobIds": [
         "4480556655"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4480556655"
+      ],
       "candidateJobIds": [
         "4480556655"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebSearch: Shutterstock company about stock photos content licensing"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "identityStatus": "confirmed",
+      "industry": "创意内容平台/图库授权",
+      "industryEvidence": [
+        {
+          "url": "https://shutterstock.gcs-web.com/node/14666/html",
+          "note": "SEC 文件确认 Shutterstock 是一家连接品牌与高质量创意内容（图片/视频/音乐）的全球创意内容平台，主营内容授权，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "SINDA CORPORATION",
@@ -13778,20 +13597,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "航空运输信息技术服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-11-30",
       "observedJobIds": [
         "4477397986"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4477397986"
+      ],
       "candidateJobIds": [
         "4477397986"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebFetch: https://www.sita.aero/about-us/"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "identityStatus": "confirmed",
+      "industry": "航空运输信息技术服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.sita.aero/about-us/",
+          "note": "官网确认 SITA 是航空运输行业的信息技术骨干服务商，为航空公司、机场提供通信与 IT 解决方案，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Sitecore",
@@ -14825,20 +14658,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "高等教育",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-11-30",
       "observedJobIds": [
         "4495671302"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495671302"
+      ],
       "candidateJobIds": [
         "4495671302"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebSearch: The Hong Kong Polytechnic University about university"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "identityStatus": "confirmed",
+      "industry": "高等教育",
+      "industryEvidence": [
+        {
+          "url": "https://www.polyu.edu.hk/ar/staff/publications/university-calendar/the-university/introduction/",
+          "note": "校方官网确认香港理工大学是一所提供应用型教育、科研与知识转移的公立大学，主营高等教育，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "The Premier Consultants ( Recruitment Company )",
@@ -15029,9 +14876,9 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "慈善/志愿服务组织",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-29",
       "observedLastOn": "2026-11-29",
@@ -15039,12 +14886,28 @@
         "4495390483",
         "4495394406"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495390483",
+        "4495394406"
+      ],
       "candidateJobIds": [
         "4495390483",
         "4495394406"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00"
+      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "queries": [
+        "WebSearch: Time Auction Hong Kong charity volunteering platform",
+        "WebFetch: https://www.timeauction.org/about (安全验证拦截)"
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "identityStatus": "confirmed",
+      "industry": "慈善/志愿服务组织",
+      "industryEvidence": [
+        {
+          "url": "https://www.idealist.org/en/nonprofit/9c58c118eab14675abb7ecb5f2003765-time-auction-tsim-sha-tsui",
+          "note": "第三方公益机构目录确认 Time Auction 是一家以鼓励志愿服务为核心、通过志愿时数换取与名人/导师交流体验的注册慈善机构，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Topin Recruitment",
@@ -16448,5 +16311,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-30T04:05:59.552248+00:00"
+  "generatedAt": "2026-11-30T04:12:18.843670+00:00"
 }
