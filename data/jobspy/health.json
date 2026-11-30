@@ -2,43 +2,6 @@
   "schemaVersion": "1.0",
   "runs": [
     {
-      "runId": "logos:45836491302:1",
-      "task": "logos",
-      "workflowStatus": "success",
-      "observedAt": "2026-11-26T14:12:18.645839+00:00",
-      "rateLimitWaits": {
-        "serverHints": 0,
-        "clientFallbacks": 0,
-        "deferredQueries": 0
-      },
-      "requests": 5,
-      "retries": 0,
-      "httpStatuses": {
-        "200": 1,
-        "404": 4
-      },
-      "outcomes": {
-        "response": 5
-      },
-      "stages": {
-        "logos": 5
-      },
-      "detailEndpoints": {},
-      "queries": {},
-      "searchTransport": {},
-      "cooldowns": {},
-      "livenessTransport": {},
-      "logos": {
-        "candidates": 3,
-        "downloaded": 0,
-        "missing": 3,
-        "placeholders": 0,
-        "blocked": 0,
-        "reusedSources": 0,
-        "httpRetries": 0
-      }
-    },
-    {
       "runId": "jobs:45848029148:1",
       "task": "jobs",
       "workflowStatus": "success",
@@ -7659,6 +7622,43 @@
           "SG": 0
         },
         "selectorGuardTripped": false
+      }
+    },
+    {
+      "runId": "logos:46457199397:1",
+      "task": "logos",
+      "workflowStatus": "success",
+      "observedAt": "2026-11-30T16:03:32.565016+00:00",
+      "rateLimitWaits": {
+        "serverHints": 0,
+        "clientFallbacks": 0,
+        "deferredQueries": 0
+      },
+      "requests": 13,
+      "retries": 0,
+      "httpStatuses": {
+        "200": 11,
+        "404": 2
+      },
+      "outcomes": {
+        "response": 13
+      },
+      "stages": {
+        "logos": 13
+      },
+      "detailEndpoints": {},
+      "queries": {},
+      "searchTransport": {},
+      "cooldowns": {},
+      "livenessTransport": {},
+      "logos": {
+        "candidates": 7,
+        "downloaded": 5,
+        "missing": 2,
+        "placeholders": 1,
+        "blocked": 0,
+        "reusedSources": 0,
+        "httpRetries": 0
       }
     }
   ],

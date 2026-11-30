@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-11-30T10:02:26.405194+00:00",
+    "checkedAt": "2026-11-30T16:03:26.592404+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-11-30T10:02:23.418002+00:00",
+    "checkedAt": "2026-11-30T16:03:23.697844+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -13383,5 +13383,65 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQFpQIB6ASts-Q/company-logo_100_100/company-logo_100_100/0/1631352033468?e=2147483647&v=beta&t=mLEffSd59FrpkTdWf9P4RdBov221gNdXALVltfuSVCE",
     "companyUrl": "https://www.linkedin.com/company/seko-logistics",
     "sourceJobId": "4495931283"
+  },
+  "altus advisory limited": {
+    "name": "ALTUS ADVISORY LIMITED",
+    "checkedAt": "2026-11-30T16:03:10.371469+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/altus-advisory-limited",
+    "sourceJobId": "4495931174"
+  },
+  "ef": {
+    "name": "EF",
+    "checkedAt": "2026-11-30T16:03:11.698625+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "124e6b2fbdbc08ba01c7ece4.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQF3QaWfBzdZBQ/company-logo_100_100/company-logo_100_100/0/1727533371139/ef_education_first_logo?e=2147483647&v=beta&t=Iw0mUIN0lH3cg1LsBPyXmvn8kpH3XnjHbUYl5-ObgTc",
+    "companyUrl": "https://ch.linkedin.com/company/ef-education-first",
+    "sourceJobId": "4495932312"
+  },
+  "plexus resource solutions": {
+    "name": "Plexus Resource Solutions",
+    "checkedAt": "2026-11-30T16:03:14.730597+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "ef66994eb4a18fcfbf3b7d10.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQFxzYd5FT2Rhg/company-logo_100_100/company-logo_100_100/0/1691077258758/plexus_resource_solutions_logo?e=2147483647&v=beta&t=kzOeuqB0IhDJ35WkcZ5bBFOJx73J-MH1K93fUFWNMVA",
+    "companyUrl": "https://uk.linkedin.com/company/plexus-resource-solutions",
+    "sourceJobId": "4494525329"
+  },
+  "synergy financial advisers ltd": {
+    "name": "Synergy Financial Advisers Ltd",
+    "checkedAt": "2026-11-30T16:03:17.671654+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "98bf93689df7dfb2b7575d30.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQEeoAfmqmvV7w/company-logo_100_100/company-logo_100_100/0/1630570149753/synergyifa_logo?e=2147483647&v=beta&t=h2bVzk7Lvx2aA6otvAgrBp3kOqq061UROdmjWsgbCa0",
+    "companyUrl": "https://sg.linkedin.com/company/synergyfinancialadvisers",
+    "sourceJobId": "4495989155"
+  },
+  "the holograil": {
+    "name": "The HoloGrail",
+    "checkedAt": "2026-11-30T16:03:20.672688+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "56a750844196086ea06e57ca.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQGf8PIy5p1fhw/company-logo_100_100/company-logo_100_100/0/1630564568086/the_holograil_logo?e=2147483647&v=beta&t=lC0OmuUxpvs5TfLSIHspR8o4u95VrBGN1rudBXpHFMg",
+    "companyUrl": "https://sg.linkedin.com/company/theholograil",
+    "sourceJobId": "4495915819"
   }
 }
