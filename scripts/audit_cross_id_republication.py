@@ -63,7 +63,7 @@ def main():
 
     # Compare each NEW edge to the direct successor at the time of the
     # publication, not the ultimate terminal ID. Multi-ID chains may span weeks.
-    offsets, listing_offsets, companies = Counter(), Counter(), Counter()
+    offsets, listing_offsets, validated_offsets, companies = Counter(), Counter(), Counter(), Counter()
     ambiguities, questionable, details = [], [], []
     final_targets_missing = []
     direct_missing = []
@@ -89,8 +89,29 @@ def main():
         effective_offset = (old_closed.toordinal() - effective_day.toordinal()
                             if old_closed and effective_day else None)
         listing_offset = days_apart(old_row, direct) if old_row and direct else None
+        # A direct successor may itself have been linked to another current ID
+        # in this same replay; its original recruitment cycle can start weeks
+        # earlier than its own listing firstSeen. Check that intermediate ID's
+        # PRE-PUBLICATION cycle start, not just the terminal ID's start.
+        bridge_ids = []
+        validated_offset = effective_offset
+        if old_closed and (effective_offset is None or abs(effective_offset) > 3):
+            for intermediate_id, row in before.items():
+                if (intermediate_id == predecessor or
+                        links_after.get(intermediate_id) != successor or
+                        (direct and role_key(row) != role_key(direct))):
+                    continue
+                intermediate_start = posting_day(
+                    (row.get("crossIdRepost") or {}).get("postDate") or row.get("firstSeen"))
+                if not intermediate_start:
+                    continue
+                candidate_offset = old_closed.toordinal() - intermediate_start.toordinal()
+                if abs(candidate_offset) <= 3:
+                    bridge_ids.append(intermediate_id)
+                    validated_offset = candidate_offset
         offsets[str(effective_offset) if effective_offset is not None else "unknown"] += 1
         listing_offsets[str(listing_offset) if listing_offset is not None else "unknown"] += 1
+        validated_offsets[str(validated_offset) if validated_offset is not None else "unknown"] += 1
         company = (newer or old_row or {}).get("company", "<not-retained>")
         companies[company] += 1
         # Count ALTERNATIVE closed predecessors that also qualify for exactly
@@ -111,7 +132,7 @@ def main():
                       if min(len(old_text), len(new_text)) >= 120 else None)
         mismatch = (old_row is not None and direct is not None and
                     role_key(old_row) != role_key(direct))
-        out_of_window = effective_offset is not None and abs(effective_offset) > 3
+        out_of_window = validated_offset is None or abs(validated_offset) > 3
         record = dict(
             oldId=predecessor, newId=successor, terminalId=terminal_id,
             directSuccessorAvailable=direct is not None,
@@ -123,9 +144,10 @@ def main():
             newOriginalCycleStart=original_start or (direct or {}).get("firstSeen"),
             directListingStart=(direct or {}).get("firstSeen"),
             effectiveOffset=effective_offset, directListingOffset=listing_offset,
+            validatedOffset=validated_offset, viaIntermediateIds=bridge_ids,
             alternativePredecessorCount=len(matching), alternativePredecessorIds=matching[:15],
             jdSimilarity=similarity, roleKeyMismatch=bool(mismatch),
-            outsideEffectiveWindow=out_of_window)
+            outsideValidatedWindow=out_of_window)
         details.append(record)
         if matching:
             ambiguities.append(record)
@@ -156,10 +178,17 @@ def main():
                          "newSuperseded": len(new_superseded-old_superseded),
                          "effectiveCycleStartOffsets": dict(sorted(offsets.items())),
                          "directListingStartOffsets": dict(sorted(listing_offsets.items())),
+                         "validatedCycleStartOffsets": dict(sorted(validated_offsets.items())),
+                         "bridgedViaPreexistingCycle": sum(bool(r["viaIntermediateIds"]) for r in details),
+                         "outOfWindowAfterBridge": sum(r["outsideValidatedWindow"] for r in details),
                          "directSuccessorUnavailable": len(direct_missing),
                          "topCompanies": companies.most_common(30),
                          "ambiguousAlternativePredecessors": len(ambiguities),
-                         "lowJdSimilarityOrEffectiveOffsetMismatch": len(questionable),
+                         "lowJdSimilarityOrValidatedOffsetMismatch": len(questionable),
+                         "lowJdSimilarity": sum(r["jdSimilarity"] is not None and r["jdSimilarity"] < 0.3 for r in details),
+                         "ambiguousWithLowJdSimilarity": sum(r["alternativePredecessorCount"] > 0 and
+                                                             r["jdSimilarity"] is not None and
+                                                             r["jdSimilarity"] < 0.3 for r in details),
                          "danglingFinalTargets": final_targets_missing},
         "events": {"before": len(before_events), "after": len(after_events),
                    "net": len(after_events)-len(before_events),
@@ -184,7 +213,7 @@ def main():
     # a reviewer can distinguish a legitimate multi-hop chain from a bad link.
     bridges = []
     for item in details:
-        if not item["outsideEffectiveWindow"]:
+        if not item["viaIntermediateIds"] and not item["outsideValidatedWindow"]:
             continue
         old_row = before.get(item["oldId"])
         direct = before.get(item["newId"])
@@ -216,6 +245,12 @@ def main():
                         "newAfterLineage": (after.get(item["newId"]) or {}).get("crossIdRepost"),
                         "intermediateCandidates": alternatives[:30]})
     print("AUDIT OUTSIDE-WINDOW BRIDGES", json.dumps(bridges, ensure_ascii=False))
+    # A validated replacement must be connected either directly or through
+    # a previously confirmed intermediate cycle. Fail loudly in an audit run.
+    invalid = [r for r in details if r["outsideValidatedWindow"] or r["roleKeyMismatch"]]
+    if invalid or final_targets_missing:
+        raise SystemExit(f"Cross-ID audit failed: {len(invalid)} invalid links, "
+                         f"{len(final_targets_missing)} dangling terminal IDs")
 
 
 
