@@ -381,7 +381,8 @@ class RssPublicationTests(unittest.TestCase):
         self.assertIn('force_rss=true',compatibility)
         self.assertIn('group: cloudflare-site',workflow)
         # Matcher changes must trigger a new publication and be exercised on deploy.
-        self.assertIn("'scripts/jobspy/cross_id_reposts.py'",workflow)
+        for name in ('cross_id_reposts.py','company_identity.py','posting_dates.py','linkedin_ids.py'):
+            self.assertIn("'scripts/jobspy/"+name+"'",workflow)
         self.assertIn('scripts/jobspy/test_cross_id_reposts.py',workflow)
         self.assertLess(workflow.index('id: publication'),workflow.index('id: logos'))
         self.assertLess(workflow.index('id: logos'),workflow.index('name: Commit merged jobs'))
@@ -402,6 +403,8 @@ class RssPublicationTests(unittest.TestCase):
             rule=root/'scripts/jobspy/cross_id_reposts.py'
             rule.parent.mkdir(parents=True,exist_ok=True)
             rule.write_text('CROSS_ID_MAX_DAY_GAP = 3\n',encoding='utf-8')
+            for dependency in ('company_identity.py','posting_dates.py','linkedin_ids.py'):
+                (rule.parent/dependency).write_text('# baseline\n',encoding='utf-8')
             original=fingerprint(root)
             self.assertIn('scripts/jobspy/cross_id_reposts.py',original)
             self.write(root,STAMP,{'version':1,'classificationCommit':'a'*40,'inputs':original})
@@ -413,6 +416,13 @@ class RssPublicationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'advanced'):
                 require_capture(root,captured)
             rule.write_text('CROSS_ID_MAX_DAY_GAP = 3\n',encoding='utf-8')
+            self.assertTrue(current(root))
+            helper=rule.parent/'company_identity.py'
+            helper.write_text('# revised alias mapping\n',encoding='utf-8')
+            self.assertFalse(current(root))
+            with self.assertRaisesRegex(ValueError,'advanced'):
+                require_capture(root,captured)
+            helper.write_text('# baseline\n',encoding='utf-8')
             self.assertTrue(current(root))
             self.write(root,'data/n8n/rss-latest.json',{'jobs':[self.job('100000001')]})
             self.assertFalse(current(root))
