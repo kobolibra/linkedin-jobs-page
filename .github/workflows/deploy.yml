@@ -10,6 +10,8 @@ on:
       - 'scripts/publication_state.py'
       - 'scripts/rss_publication.py'
       - 'scripts/jobspy/cross_id_reposts.py'
+      - 'scripts/jobspy/company_identity.py'
+      - 'scripts/jobspy/posting_dates.py'
       - 'scripts/reconcile_classification.py'
       - 'reclassify.py'
       - '.github/workflows/publish-n8n-rss.yml'
