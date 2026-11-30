@@ -61,50 +61,88 @@ def main():
         if key is not None and row.get("jobStatus") == "expired" and posting_day(row.get("expiredAt")):
             candidates[key].append((job_id, row))
 
-    offsets, companies, ambiguities, questionable, details = Counter(), Counter(), [], [], []
+    # Compare each NEW edge to the direct successor at the time of the
+    # publication, not the ultimate terminal ID. Multi-ID chains may span weeks.
+    offsets, listing_offsets, companies = Counter(), Counter(), Counter()
+    ambiguities, questionable, details = [], [], []
     final_targets_missing = []
+    direct_missing = []
     for predecessor, successor in sorted(added.items()):
-        a = before.get(predecessor)
-        cur = successor
+        old_row = before.get(predecessor)
+        direct = before.get(successor) or after.get(successor)
+        terminal_id = successor
         visited = set()
-        while cur in links_after and cur not in visited:
-            visited.add(cur)
-            cur = links_after[cur]
-        b = after.get(cur) or after.get(successor)
-        if b is None:
-            final_targets_missing.append((predecessor, successor, cur))
-        off = days_apart(a, b) if a and b else None
-        offsets[str(off) if off is not None else "unknown"] += 1
-        company = (b or a or {}).get("company", "<not-retained>")
+        while terminal_id in links_after and terminal_id not in visited:
+            visited.add(terminal_id)
+            terminal_id = links_after[terminal_id]
+        terminal = after.get(terminal_id)
+        if terminal is None:
+            final_targets_missing.append((predecessor, successor, terminal_id))
+        if direct is None:
+            direct_missing.append((predecessor, successor, terminal_id))
+        newer = direct or terminal
+        # An already-consolidated successor represents a recruitment cycle
+        # beginning at postDate, which may predate its current LinkedIn ID.
+        original_start = (direct.get("crossIdRepost") or {}).get("postDate") if direct else None
+        old_closed = posting_day((old_row or {}).get("expiredAt"))
+        effective_day = posting_day(original_start or (direct or {}).get("firstSeen"))
+        effective_offset = (old_closed.toordinal() - effective_day.toordinal()
+                            if old_closed and effective_day else None)
+        listing_offset = days_apart(old_row, direct) if old_row and direct else None
+        offsets[str(effective_offset) if effective_offset is not None else "unknown"] += 1
+        listing_offsets[str(listing_offset) if listing_offset is not None else "unknown"] += 1
+        company = (newer or old_row or {}).get("company", "<not-retained>")
         companies[company] += 1
+        # Count ALTERNATIVE closed predecessors that also qualify for exactly
+        # this direct cycle. The actual selected predecessor is not an alternative.
         matching = []
-        if b:
-            day = posting_day(b.get("firstSeen"))
-            key = role_key(b)
-            if day and key:
-                matching = [job_id for job_id, r in candidates.get(key, [])
-                            if job_id != cur and days_apart(r, b) is not None
-                            and abs(days_apart(r, b)) <= 3]
-        a_text, b_text = jd_text(a or {}), jd_text(b or {})
-        similarity = (round(SequenceMatcher(None, a_text, b_text, autojunk=True).ratio(), 3)
-                      if min(len(a_text), len(b_text)) >= 120 else None)
-        record = dict(oldId=predecessor, newId=successor, terminalId=cur, company=company,
-                      title=(b or a or {}).get("title", ""), city=(b or a or {}).get("city", ""),
-                      oldStatus=(a or {}).get("jobStatus"),
-                      oldClose=(a or {}).get("expiredAt"), newStart=(b or {}).get("firstSeen"),
-                      offset=off, candidateCount=len(matching),
-                      candidateIds=matching[:12], jdSimilarity=similarity)
+        if direct and effective_day:
+            key = role_key(direct)
+            if key:
+                matching = [job_id for job_id, row in candidates.get(key, [])
+                            if job_id != predecessor
+                            and posting_day(row.get("expiredAt"))
+                            and abs(posting_day(row["expiredAt"]).toordinal()
+                                    - effective_day.toordinal()) <= 3]
+        old_text, new_text = jd_text(old_row or {}), jd_text(direct or {})
+        similarity = (round(SequenceMatcher(None, old_text, new_text, autojunk=True).ratio(), 3)
+                      if min(len(old_text), len(new_text)) >= 120 else None)
+        mismatch = (old_row is not None and direct is not None and
+                    role_key(old_row) != role_key(direct))
+        out_of_window = effective_offset is not None and abs(effective_offset) > 3
+        record = dict(
+            oldId=predecessor, newId=successor, terminalId=terminal_id,
+            directSuccessorAvailable=direct is not None,
+            company=company,
+            title=(newer or old_row or {}).get("title", ""),
+            city=(newer or old_row or {}).get("city", ""),
+            oldStatus=(old_row or {}).get("jobStatus"),
+            oldClose=(old_row or {}).get("expiredAt"),
+            newOriginalCycleStart=original_start or (direct or {}).get("firstSeen"),
+            directListingStart=(direct or {}).get("firstSeen"),
+            effectiveOffset=effective_offset, directListingOffset=listing_offset,
+            alternativePredecessorCount=len(matching), alternativePredecessorIds=matching[:15],
+            jdSimilarity=similarity, roleKeyMismatch=bool(mismatch),
+            outsideEffectiveWindow=out_of_window)
         details.append(record)
-        if len(matching) > 1:
+        if matching:
             ambiguities.append(record)
-        if similarity is not None and similarity < 0.3:
-            questionable.append(record)
-        if a and b and (role_key(a) != role_key(b) or off is None or abs(off) > 3):
+        if (similarity is not None and similarity < 0.3) or mismatch or out_of_window:
             questionable.append(record)
 
     missing_event_ids = {e[0] for e in before_events - after_events}
     added_event_ids = {e[0] for e in after_events - before_events}
     removed_ids = set(before) - set(after)
+    removed_event_jobs = {identity[3:] for identity in missing_event_ids
+                          if identity.startswith("ln:")}
+    removed_roots_from_deleted_ids = len(removed_event_jobs & removed_ids)
+    removed_roots_of_retained_ids = len(removed_event_jobs - removed_ids)
+    before_pending = sum(bool((row.get("crossIdRepost") or {}).get("pending"))
+                         for row in before.values())
+    after_pending = sum(bool((row.get("crossIdRepost") or {}).get("pending"))
+                        for row in after.values())
+    # Collapsed cohorts may include provisional links and roots that remain
+    # present as a listing; do not equate ledger removals to deletions.
     report = {
         "before": args.before, "after": args.after,
         "jobs": {"before": len(before), "after": len(after), "delta": len(after)-len(before),
@@ -114,15 +152,20 @@ def main():
         "replacements": {"before": len(links_before), "after": len(links_after),
                          "newOrChangedEdges": len(added),
                          "newSuperseded": len(new_superseded-old_superseded),
-                         "offsets": dict(sorted(offsets.items())),
+                         "effectiveCycleStartOffsets": dict(sorted(offsets.items())),
+                         "directListingStartOffsets": dict(sorted(listing_offsets.items())),
+                         "directSuccessorUnavailable": len(direct_missing),
                          "topCompanies": companies.most_common(30),
-                         "ambiguousMultipleCandidates": len(ambiguities),
-                         "lowJdSimilarityOrOffsetMismatch": len({r['oldId'] for r in questionable}),
+                         "ambiguousAlternativePredecessors": len(ambiguities),
+                         "lowJdSimilarityOrEffectiveOffsetMismatch": len(questionable),
                          "danglingFinalTargets": final_targets_missing},
         "events": {"before": len(before_events), "after": len(after_events),
                    "net": len(after_events)-len(before_events),
                    "removed": len(before_events-after_events), "added": len(after_events-before_events),
-                   "removedIds": len(missing_event_ids), "addedIds": len(added_event_ids)},
+                   "removedIds": len(missing_event_ids), "addedIds": len(added_event_ids),
+                   "removedRootsFromRemovedJobs": removed_roots_from_deleted_ids,
+                   "removedRootsWithRetainedJobs": removed_roots_of_retained_ids,
+                   "pendingRowsBefore": before_pending, "pendingRowsAfter": after_pending},
         "details": details,
         "ambiguous": ambiguities,
         "questionable": list({r["oldId"]:r for r in questionable}.values())
@@ -132,6 +175,7 @@ def main():
     print("AUDIT SUMMARY", json.dumps({k: v for k, v in report.items() if k not in ("details", "ambiguous", "questionable")}, ensure_ascii=False))
     print("AUDIT AMBIGUOUS", json.dumps(ambiguities[:30], ensure_ascii=False))
     print("AUDIT QUESTIONABLE", json.dumps(report["questionable"][:30], ensure_ascii=False))
+    print("AUDIT ROOT CHANGES", json.dumps(sorted(missing_event_ids - {'ln:'+k for k in removed_ids})[:35], ensure_ascii=False))
 
 
 if __name__ == "__main__":
