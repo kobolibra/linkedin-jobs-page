@@ -75,8 +75,9 @@ class CrossIdRepostsTests(unittest.TestCase):
         reconcile(doc, "2026-11-12")
         self.assertTrue(later["crossIdRepost"]["pending"])
 
-        earlier.update(jobStatus="expired", expiredAt="2026-11-12T16:01:00Z")
-        reconcile(doc, "2026-11-13")
+        # Closure four days after the successor is outside the +/-3-day window.
+        earlier.update(jobStatus="expired", expiredAt="2026-11-15T16:01:00Z")
+        reconcile(doc, "2026-11-16")
         self.assertEqual(doc["jobs"], [earlier, later])
         self.assertNotIn("crossIdRepost", later)
         self.assertNotIn("rolePostDate", earlier)
@@ -127,6 +128,102 @@ class CrossIdRepostsTests(unittest.TestCase):
                 self.assertEqual(doc["supersededLinkedInIds"], ["4000000000", "4000000001", "4000000002"])
                 self.assertEqual(doc["linkedinJobReplacements"], {"4000000001": "4000000003"})
 
+
+    def test_all_seven_allowed_local_day_offsets_are_inclusive(self):
+        # Successor begins 11 Nov; predecessor can close from 8 through 14 Nov.
+        from datetime import date, timedelta
+        for offset in range(-3, 4):
+            with self.subTest(day_offset=offset):
+                close = (date(2026, 11, 11) + timedelta(days=offset)).isoformat()
+                older = listing("4000000000", "2026-11-01", close)
+                newer = listing("4000000001", "2026-11-11", postingLastDate="2026-11-11")
+                doc = {"jobs": [newer, older], "count": 2}
+                reconcile(doc, "2026-11-15")
+                self.assertEqual(doc["jobs"], [newer])
+                self.assertEqual(newer["rolePostDate"], "2026-11-01")
+                self.assertEqual(newer["crossIdRepost"]["pending"], False)
+                self.assertEqual(doc["supersededLinkedInIds"], ["4000000000"])
+                self.assertEqual(doc["linkedinJobReplacements"], {"4000000000": "4000000001"})
+                self.assertEqual(newer["postingLastDate"], "2026-11-11")
+
+    def test_already_closed_job_followed_by_new_id_three_days_later(self):
+        # The old ID is already closed in the baseline before the new RSS ID arrives.
+        # This must confirm immediately, without a provisional active overlap.
+        old = listing("4000000000", "2026-10-28", "2026-11-18T08:00:00Z",
+                      expiredReason="linkedin_closed")
+        fresh = listing("4000000001", "2026-11-21",
+                        postingLastDate="2026-11-21", pushTime="2026-11-21T05:00:00Z")
+        baseline = {"jobs": [old], "count": 1}
+        merged = merge_documents(baseline, {"generatedAt": "2026-11-21T05:00:00Z",
+                                            "jobs": [fresh]})
+        self.assertEqual(len(merged["jobs"]), 2)
+        self.assertEqual(merged["jobs"][0]["jobStatus"], "expired")
+        reconcile(merged, "2026-11-21T06:00:00Z")
+        self.assertEqual(len(merged["jobs"]), 1)
+        survivor = merged["jobs"][0]
+        self.assertEqual(survivor["sourceJobId"], "li-4000000001")
+        self.assertEqual(survivor["rolePostDate"], "2026-10-28")
+        self.assertFalse(survivor["crossIdRepost"]["pending"])
+        self.assertEqual(survivor["postingLastDate"], "2026-11-21")
+        self.assertEqual(survivor["pushTime"], "2026-11-21T05:00:00Z")
+        self.assertEqual(merged["supersededLinkedInIds"], ["4000000000"])
+        self.assertEqual(merged["linkedinJobReplacements"], {"4000000000": "4000000001"})
+        self.assertEqual([r["sourceJobId"] for r in merge_documents(
+            merged, {"generatedAt": "2026-11-22", "jobs": [old]})["jobs"]],
+            ["li-4000000001"])
+
+    def test_four_day_boundaries_do_not_merge(self):
+        for close in ("2026-11-07", "2026-11-15"):
+            with self.subTest(close=close):
+                older = listing("4000000000", "2026-11-01", close)
+                newer = listing("4000000001", "2026-11-11")
+                doc = {"jobs": [older, newer], "count": 2}
+                before = copy.deepcopy(doc)
+                reconcile(doc, "2026-11-16")
+                self.assertEqual(doc, before)
+
+    def test_pending_three_day_window_confirm_and_expire(self):
+        for close, confirmed in (("2026-11-08", True), ("2026-11-14", True),
+                                 ("2026-11-15", False)):
+            with self.subTest(close=close):
+                older = listing("4000000000", "2026-11-01")
+                newer = listing("4000000001", "2026-11-11")
+                doc = {"jobs": [older, newer], "count": 2}
+                for current in ("2026-11-11", "2026-11-12", "2026-11-14"):
+                    reconcile(doc, current)
+                    self.assertTrue(newer["crossIdRepost"]["pending"])
+                    self.assertNotIn("linkedinJobReplacements", doc)
+                older.update(jobStatus="expired", expiredAt=close)
+                reconcile(doc, "2026-11-15")
+                if confirmed:
+                    self.assertEqual(doc["jobs"], [newer])
+                    self.assertFalse(newer["crossIdRepost"]["pending"])
+                    self.assertEqual(newer["rolePostDate"], "2026-11-01")
+                else:
+                    self.assertEqual(doc["jobs"], [older, newer])
+                    self.assertNotIn("crossIdRepost", newer)
+                    self.assertNotIn("rolePostDate", older)
+                    self.assertNotIn("linkedinJobReplacements", doc)
+
+    def test_surviving_cycles_link_at_both_new_three_day_edges(self):
+        for closed in ("2026-11-03", "2026-11-09"):
+            with self.subTest(closed=closed):
+                older = listing("4000000001", "2026-11-02", closed, crossIdRepost={
+                    "rootId": "4000000000", "previousId": "4000000000",
+                    "postDate": "2026-11-01", "pending": False,
+                })
+                newer = listing("4000000003", "2026-11-12", "2026-11-13", crossIdRepost={
+                    "rootId": "4000000002", "previousId": "4000000002",
+                    "postDate": "2026-11-06", "pending": False,
+                })
+                doc = {"jobs": [older, newer],
+                       "supersededLinkedInIds": ["4000000000", "4000000002"]}
+                reconcile(doc, "2026-11-15")
+                self.assertEqual(doc["jobs"], [newer])
+                self.assertEqual(newer["rolePostDate"], "2026-11-01")
+                self.assertEqual(newer["crossIdRepost"]["rootId"], "4000000000")
+                self.assertEqual(doc["linkedinJobReplacements"]["4000000001"], "4000000003")
+
     def test_jpmorgan_spelling_variants_share_one_closed_recruitment_cycle(self):
         title = "China Securities Company - Global Employee Lifecycle & Access Management(GLAM) Relationship Specialist"
         older = listing("4484452096", "2026-10-28", "2026-11-24T21:46:30Z",
@@ -159,7 +256,9 @@ class CrossIdRepostsTests(unittest.TestCase):
         doc = {"jobs": [earlier, later]}
         reconcile(doc, "2026-11-11")
         self.assertTrue(later["crossIdRepost"]["pending"])
-        reconcile(doc, "2026-11-13")
+        reconcile(doc, "2026-11-14")
+        self.assertTrue(later["crossIdRepost"]["pending"])
+        reconcile(doc, "2026-11-15")
         self.assertNotIn("crossIdRepost", later)
         reconcile(doc, "2026-11-11")
         self.assertNotIn("crossIdRepost", later)
@@ -181,15 +280,15 @@ class CrossIdRepostsTests(unittest.TestCase):
         self.assertEqual(doc["jobs"], [later])
         self.assertEqual(later["crossIdRepost"]["previousId"], "4000000001")
 
-    def test_only_same_title_company_city_within_one_day(self):
+    def test_only_same_title_company_city_within_three_days(self):
         for updates, close in (
             ({"title": "Advisory Sales - Equity Broker"}, "2026-11-11"),
             ({"company": "HSBC"}, "2026-11-11"),
             ({"city": "Beijing"}, "2026-11-11"),
             ({"city": "", "locationRaw": "China"}, "2026-11-11"),
             ({"location": "HK"}, "2026-11-11"),
-            ({}, "2026-11-09"),
-            ({}, "2026-11-13"),
+            ({}, "2026-11-07"),
+            ({}, "2026-11-15"),
         ):
             with self.subTest(updates=updates, close=close):
                 earlier = listing("4000000000", "2026-11-01", close)
