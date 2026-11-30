@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-11-30T04:02:47.836422+00:00",
+    "checkedAt": "2026-11-30T04:13:09.519463+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -2705,23 +2705,12 @@
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
         "jobId": "4461002131",
-        "reason": "rate_limited",
+        "reason": "http_error",
         "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 62.27423620663228,
-        "deferred": true
       }
     ]
   },
@@ -5409,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-11-30T04:02:46.595091+00:00",
+    "checkedAt": "2026-11-30T04:13:08.178659+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -13188,61 +13177,27 @@
   },
   "global reachnetworks co ltd": {
     "name": "Global ReachNetworks Co Ltd",
-    "checkedAt": "2026-11-29T10:02:09.895788+00:00",
-    "status": "missing",
+    "checkedAt": "2026-11-30T04:13:04.154234+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496083045",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496083045",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4496083045",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496083045",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496083045",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 62.61543752281132,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "e9ed422c952b530e0a25960c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGrrcw6LmlCOw/company-logo_100_100/B56aG48smiHsAM-/0/1794104281774/global_reachnetworks_co_ltd_logo?e=2147483647&v=beta&t=YVU75nIA8-5--HG753KUzhmRLSRRuOK3ceG7eRo5mTQ",
+    "companyUrl": "https://www.linkedin.com/company/global-reachnetworks-co-ltd",
+    "sourceJobId": "4496068563"
   },
   "cedar lane limited": {
     "name": "Cedar Lane Limited",
-    "checkedAt": "2026-11-29T16:02:09.579328+00:00",
-    "status": "missing",
+    "checkedAt": "2026-11-30T04:13:05.304179+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4494291100",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4494291100",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4494291100",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4494291100",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4494291100",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.18209602192725,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "b7a70ecfb69a563c2c7c7c1a.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQH8fdXIWyfHOg/company-logo_100_100/B4DaInTuM3KkAI-/0/1795955811336?e=2147483647&v=beta&t=D79PdGoZMMBnxqILSjaTNLfCSvMIkLxZgiSjQqGXUpw",
+    "companyUrl": "https://hk.linkedin.com/company/cdrlanehk",
+    "sourceJobId": "4494291100"
   },
   "hactl - hong kong air cargo terminals limited": {
     "name": "Hactl - Hong Kong Air Cargo Terminals Limited",
