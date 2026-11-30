@@ -100,7 +100,9 @@ def main():
             key = role_key(direct)
             if key:
                 matching = [job_id for job_id, row in candidates.get(key, [])
-                            if job_id != predecessor
+                            if job_id not in (predecessor, successor)
+                            and posting_day(row.get("firstSeen"))
+                            and posting_day(row["firstSeen"]) <= posting_day(direct["firstSeen"])
                             and posting_day(row.get("expiredAt"))
                             and abs(posting_day(row["expiredAt"]).toordinal()
                                     - effective_day.toordinal()) <= 3]
@@ -176,6 +178,37 @@ def main():
     print("AUDIT AMBIGUOUS", json.dumps(ambiguities[:30], ensure_ascii=False))
     print("AUDIT QUESTIONABLE", json.dumps(report["questionable"][:30], ensure_ascii=False))
     print("AUDIT ROOT CHANGES", json.dumps(sorted(missing_event_ids - {'ln:'+k for k in removed_ids})[:35], ensure_ascii=False))
+
+    # Effective-offset anomalies can arise from an intermediate fresh chain
+    # connected earlier in this batch. Print all candidate bridging links so
+    # a reviewer can distinguish a legitimate multi-hop chain from a bad link.
+    bridges = []
+    for item in details:
+        if not item["outsideEffectiveWindow"]:
+            continue
+        old_row = before.get(item["oldId"])
+        direct = before.get(item["newId"])
+        incoming_start = posting_day((direct or {}).get("firstSeen"))
+        old_close = posting_day((old_row or {}).get("expiredAt"))
+        alternatives = []
+        for id, row in before.items():
+            if not direct or id == item["oldId"] or role_key(row) != role_key(direct):
+                continue
+            ended = posting_day(row.get("expiredAt"))
+            started = posting_day(row.get("firstSeen"))
+            if row.get("jobStatus") == "expired" and ended and started and incoming_start:
+                if abs(ended.toordinal() - incoming_start.toordinal()) <= 3:
+                    alternatives.append({"id": id, "start": row.get("firstSeen"),
+                                         "close": row.get("expiredAt"),
+                                         "oldCloseToStart": (old_close.toordinal() - started.toordinal()) if old_close else None,
+                                         "replacement": links_after.get(id)})
+        bridges.append({"old": item["oldId"], "new": item["newId"],
+                        "oldClose": item["oldClose"],
+                        "newStart": item["directListingStart"],
+                        "newAfterLineage": (after.get(item["newId"]) or {}).get("crossIdRepost"),
+                        "intermediateCandidates": alternatives[:30]})
+    print("AUDIT OUTSIDE-WINDOW BRIDGES", json.dumps(bridges, ensure_ascii=False))
+
 
 
 if __name__ == "__main__":
