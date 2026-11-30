@@ -1,6 +1,6 @@
 """Publication watermark and fail-closed validation for the single deploy pipeline.
 
-RSS, classification sources and the cross-ID lifecycle rule are tracked.
+RSS, classification sources and cross-ID lifecycle code/dependencies are tracked.
 Revising the role matching rule must republish canonical data even without
 new RSS rows, so account favorites and frontend cohorts see updated IDs.
 JobSpy snapshots retain their existing contract: they become canonical on
@@ -23,7 +23,10 @@ from reclassify import BLACKLIST, TARGET, requester_excluded_names, validate_bla
 
 STAMP = "data/publication-state.json"
 SOURCES = ("data/n8n/rss-latest.json", TARGET, BLACKLIST,
-           "scripts/jobspy/cross_id_reposts.py")
+           "scripts/jobspy/cross_id_reposts.py",
+           "scripts/jobspy/company_identity.py",
+           "scripts/jobspy/posting_dates.py",
+           "scripts/jobspy/linkedin_ids.py")
 
 
 def fingerprint(root: Path) -> dict[str, str]:
