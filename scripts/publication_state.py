@@ -1,8 +1,11 @@
 """Publication watermark and fail-closed validation for the single deploy pipeline.
 
-Only RSS and classification sources are tracked. JobSpy snapshots retain their
-existing contract: they become canonical on the next RSS/target publication.
-The watermark is validation metadata, not another classification source.
+RSS, classification sources and cross-ID lifecycle code/dependencies are tracked.
+Revising the role matching rule must republish canonical data even without
+new RSS rows, so account favorites and frontend cohorts see updated IDs.
+JobSpy snapshots retain their existing contract: they become canonical on
+the next publication. The watermark is validation metadata, not another
+classification source.
 """
 from __future__ import annotations
 
@@ -19,7 +22,11 @@ sys.path.insert(0, str(ROOT))
 from reclassify import BLACKLIST, TARGET, requester_excluded_names, validate_blacklist_transition
 
 STAMP = "data/publication-state.json"
-SOURCES = ("data/n8n/rss-latest.json", TARGET, BLACKLIST)
+SOURCES = ("data/n8n/rss-latest.json", TARGET, BLACKLIST,
+           "scripts/jobspy/cross_id_reposts.py",
+           "scripts/jobspy/company_identity.py",
+           "scripts/jobspy/posting_dates.py",
+           "scripts/jobspy/linkedin_ids.py")
 
 
 def fingerprint(root: Path) -> dict[str, str]:
@@ -84,7 +91,7 @@ def main():
         validate(args.root)
     elif args.check:
         if not current(args.root):
-            sys.exit("RSS/classification inputs have not been published")
+            sys.exit("RSS/classification/lifecycle inputs have not been published")
     elif args.record:
         record(args.root)
     elif args.capture:

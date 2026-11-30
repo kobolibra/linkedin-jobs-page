@@ -9,6 +9,9 @@ on:
       - 'reports/cumulative-target-companies.tsv'
       - 'scripts/publication_state.py'
       - 'scripts/rss_publication.py'
+      - 'scripts/jobspy/cross_id_reposts.py'
+      - 'scripts/jobspy/company_identity.py'
+      - 'scripts/jobspy/posting_dates.py'
       - 'scripts/reconcile_classification.py'
       - 'reclassify.py'
       - '.github/workflows/publish-n8n-rss.yml'
@@ -110,7 +113,7 @@ jobs:
           python -m py_compile auto-daily-companies.py reclassify.py scripts/reconcile_classification.py scripts/rss_publication.py scripts/jobspy/*.py
           python scripts/jobspy/jev_preprocess.py
           python scripts/jobspy/build_frontend_payload.py --self-test
-          PYTHONPATH=scripts/jobspy python -m unittest scripts/jobspy/test_merge_n8n_incremental.py scripts/jobspy/test_track_jd_changes.py scripts/jobspy/test_liveness.py scripts/jobspy/test_reconcile_full_snapshots.py
+          PYTHONPATH=scripts/jobspy python -m unittest scripts/jobspy/test_merge_n8n_incremental.py scripts/jobspy/test_track_jd_changes.py scripts/jobspy/test_liveness.py scripts/jobspy/test_reconcile_full_snapshots.py scripts/jobspy/test_cross_id_reposts.py
           PYTHONPATH=scripts python -m unittest scripts/test_company_logos.py scripts/test_rss_publication.py scripts/test_posting_event_history.py scripts/test_agent_reclassification.py
       - name: Freeze publication inputs and merge jobs before logo collection
         if: steps.publication.outputs.required == 'true'
