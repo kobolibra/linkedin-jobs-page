@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-11-30T08:31:52.373532+00:00",
+    "checkedAt": "2026-11-30T10:02:26.405194+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-11-30T08:31:51.091290+00:00",
+    "checkedAt": "2026-11-30T10:02:23.418002+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -13335,5 +13335,53 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQEyNGFqFE1w_w/company-logo_100_100/company-logo_100_100/0/1630582794936/time_auction_logo?e=2147483647&v=beta&t=Pnx_xAGQAVtzLERY5bM0c39pdM4zQPwomyp1BGGa-R8",
     "companyUrl": "https://hk.linkedin.com/company/time-auction",
     "sourceJobId": "4495394406"
+  },
+  "ci&t": {
+    "name": "CI&T",
+    "checkedAt": "2026-11-30T10:02:13.120976+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "dab117c95dcfba7be7c3f478.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHeZyGQWQJb7g/company-logo_100_100/B4EZ89lXBZJEAI-/0/1783444632002/ciandt_logo?e=2147483647&v=beta&t=mS-q3cpxrt7YKBXB1MkW9-k8C1-EKJlkJ490I4XWG7w",
+    "companyUrl": "https://www.linkedin.com/company/ciandt",
+    "sourceJobId": "4494292723"
+  },
+  "peak3": {
+    "name": "Peak3",
+    "checkedAt": "2026-11-30T10:02:14.493050+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "72b56736ce3746c26f39498f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEovxPnDNFhaw/company-logo_100_100/company-logo_100_100/0/1718758349985/peak_three_logo?e=2147483647&v=beta&t=DHtVskv_XCK8ThJl47h4la6KiEJ1J3DQSKJXf2fEcSA",
+    "companyUrl": "https://sg.linkedin.com/company/peak-three",
+    "sourceJobId": "4495908453"
+  },
+  "screame pte ltd": {
+    "name": "SCREAME PTE LTD",
+    "checkedAt": "2026-11-30T10:02:17.451738+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "b9efcdbf6d22f1473386571f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQF6-Xry7SwEyg/company-logo_100_100/company-logo_100_100/0/1630567228262?e=2147483647&v=beta&t=3Na9N1s4KyTmr7NxXHKcpcca8KfLqdY6Jrki4XePIRA",
+    "companyUrl": "https://sg.linkedin.com/company/screame-pte-ltd",
+    "sourceJobId": "4495697771"
+  },
+  "seko logistics": {
+    "name": "SEKO Logistics",
+    "checkedAt": "2026-11-30T10:02:20.453311+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "2f562208c167a70bf910551a.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQFpQIB6ASts-Q/company-logo_100_100/company-logo_100_100/0/1631352033468?e=2147483647&v=beta&t=mLEffSd59FrpkTdWf9P4RdBov221gNdXALVltfuSVCE",
+    "companyUrl": "https://www.linkedin.com/company/seko-logistics",
+    "sourceJobId": "4495931283"
   }
 }
