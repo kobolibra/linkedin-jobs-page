@@ -131,6 +131,44 @@ class RssPublicationTests(unittest.TestCase):
             self.assertEqual(card['postingLastDate'], '2026-11-24')
             self.assertEqual(payload['postingHistoryDaily'], {'2026-11-23': {'CN': 1}})
 
+    def test_closed_three_days_before_new_id_publishes_a_single_favoritable_role(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);inputs=root/'inputs';out=root/'jobs.json.out'
+            old=self.job('4000000000',city='Shanghai',firstSeen='2026-11-01',
+                         jobStatus='expired',expiredReason='linkedin_closed',
+                         expiredAt='2026-11-18T12:00:00Z')
+            fresh=self.job('4000000001',city='Shanghai',firstSeen='2026-11-21',
+                           datePosted='2026-11-21',pushTime='2026-11-21T06:00:00Z',
+                           postingLastDate='2026-11-21')
+            self.write(root,'jobs.json',{'jobs':[old],'count':1})
+            self.write(root,'data/n8n/rss-latest.json',{
+                'generatedAt':'2026-11-21T06:00:00Z','jobs':[fresh]})
+            capture(root,inputs);merge(root,inputs,out)
+            result=json.loads(out.read_text())
+            self.assertEqual(result['count'],1)
+            self.assertEqual(result['supersededLinkedInIds'],['4000000000'])
+            self.assertEqual(result['linkedinJobReplacements'],{'4000000000':'4000000001'})
+            survivor=result['jobs'][0]
+            self.assertEqual(survivor['sourceJobId'],'li-4000000001')
+            self.assertEqual(survivor['rolePostDate'],'2026-11-01')
+            self.assertFalse(survivor['crossIdRepost']['pending'])
+            self.assertEqual(survivor['pushTime'],'2026-11-21T06:00:00Z')
+            self.assertEqual(daily_counts(reconcile({'events':[]},result['jobs'])),
+                             {'2026-11-01':{'CN':1}})
+            # The frontend replacement map is what account-sync.js uses to
+            # preserve old-ID favorites, applications and employer classification.
+            builder=Path(__file__).resolve().parent/'jobspy/build_frontend_payload.py'
+            index=root/'jobs-index.json'
+            subprocess.run([sys.executable,str(builder),'--source',str(out),
+                            '--index',str(index),
+                            '--details',str(root/'jobs-details.json')],
+                           check=True,capture_output=True)
+            frontend=json.loads(index.read_text())
+            self.assertEqual(frontend['linkedinJobReplacements'],
+                             {'ln:4000000000':'ln:4000000001'})
+            self.assertEqual(frontend['jobs'][0]['firstSeen'],'2026-11-01')
+            self.assertEqual(frontend['jobs'][0]['postingLastDate'],'2026-11-21')
+
     def test_completed_jobspy_and_liveness_are_merged_without_altering_source_snapshots(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);inputs=root/'inputs';out=root/'merged.json'
@@ -342,6 +380,9 @@ class RssPublicationTests(unittest.TestCase):
         self.assertNotIn('push:',compatibility)
         self.assertIn('force_rss=true',compatibility)
         self.assertIn('group: cloudflare-site',workflow)
+        # Matcher changes must trigger a new publication and be exercised on deploy.
+        self.assertIn("'scripts/jobspy/cross_id_reposts.py'",workflow)
+        self.assertIn('scripts/jobspy/test_cross_id_reposts.py',workflow)
         self.assertLess(workflow.index('id: publication'),workflow.index('id: logos'))
         self.assertLess(workflow.index('id: logos'),workflow.index('name: Commit merged jobs'))
         shell=workflow[workflow.index('name: Commit merged jobs'):]
@@ -358,10 +399,21 @@ class RssPublicationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
             self.write(root,'data/n8n/rss-latest.json',{'jobs':[]})
+            rule=root/'scripts/jobspy/cross_id_reposts.py'
+            rule.parent.mkdir(parents=True,exist_ok=True)
+            rule.write_text('CROSS_ID_MAX_DAY_GAP = 3\n',encoding='utf-8')
             original=fingerprint(root)
+            self.assertIn('scripts/jobspy/cross_id_reposts.py',original)
             self.write(root,STAMP,{'version':1,'classificationCommit':'a'*40,'inputs':original})
             self.assertTrue(current(root))
             captured=self.write(root,'capture.json',original)
+            # Changing only the lifecycle matching rule invalidates the watermark.
+            rule.write_text('CROSS_ID_MAX_DAY_GAP = 4\n',encoding='utf-8')
+            self.assertFalse(current(root))
+            with self.assertRaisesRegex(ValueError,'advanced'):
+                require_capture(root,captured)
+            rule.write_text('CROSS_ID_MAX_DAY_GAP = 3\n',encoding='utf-8')
+            self.assertTrue(current(root))
             self.write(root,'data/n8n/rss-latest.json',{'jobs':[self.job('100000001')]})
             self.assertFalse(current(root))
             with self.assertRaisesRegex(ValueError,'advanced'):
