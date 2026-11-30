@@ -13443,5 +13443,46 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQGf8PIy5p1fhw/company-logo_100_100/company-logo_100_100/0/1630564568086/the_holograil_logo?e=2147483647&v=beta&t=lC0OmuUxpvs5TfLSIHspR8o4u95VrBGN1rudBXpHFMg",
     "companyUrl": "https://sg.linkedin.com/company/theholograil",
     "sourceJobId": "4495915819"
+  },
+  "ebara elliott energy": {
+    "name": "Ebara Elliott Energy",
+    "checkedAt": "2026-11-30T22:02:12.865758+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "19beeb9d06f69ecbb8d3d982.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEd0vm3TskkPA/company-logo_100_100/company-logo_100_100/0/1724253187750/elliott_company_logo?e=2147483647&v=beta&t=nJ4758W4XjasOEyrFpt0gkbFKDxl3p18I8FaExZG0kI",
+    "companyUrl": "https://www.linkedin.com/company/ebara-elliott-energy",
+    "sourceJobId": "4493000272"
+  },
+  "otc markets group": {
+    "name": "OTC Markets Group",
+    "checkedAt": "2026-11-30T22:02:14.345685+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496362960",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496362960",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4496362960",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496362960",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496362960",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.436474801843076,
+        "deferred": true
+      }
+    ]
   }
 }
