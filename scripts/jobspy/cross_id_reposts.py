@@ -15,6 +15,11 @@ else:
     from posting_dates import posting_day
 
 
+# Inclusive difference in UTC+8 calendar days between an older listing's
+# confirmed closure and the successor's first appearance.
+CROSS_ID_MAX_DAY_GAP = 3
+
+
 def linkedin_id(row):
     return linkedin_job_id(row.get("sourceJobId")) or linkedin_job_id(row.get("link"))
 
@@ -106,9 +111,13 @@ def connect_surviving_cycles(group, removed, replacements):
                 return positions[candidate[2]] < root_position
             return candidate[:2] < (cycle_start, root)
 
-        # A retained cycle can inherit an older one in any of the three
-        # allowed day positions. Compare to the newer cycle's original ID.
-        for days in ((cycle_start, cycle_start + 1), (cycle_start - 1,)):
+        # Compare closures to the newer cycle's ORIGINAL start date.
+        # Preserve the existing preference for overlapping/same-day closures
+        # over earlier closures while extending both sides to +/- 3 days.
+        for days in (
+            range(cycle_start, cycle_start + CROSS_ID_MAX_DAY_GAP + 1),
+            range(cycle_start - 1, cycle_start - CROSS_ID_MAX_DAY_GAP - 1, -1),
+        ):
             eligible = ((positions[candidate[2]], day, candidate) for day in days
                         for candidate in closed[day] if precedes_root(candidate))
             choice = max(eligible, default=None)
@@ -127,10 +136,10 @@ def connect_surviving_cycles(group, removed, replacements):
 
 
 def reconcile(doc, observed_at=None):
-    """Link a closed predecessor within one local calendar day of a repost.
+    """Link a predecessor closing within +/- 3 UTC+8 days of a successor.
 
-    Keep a provisional link during the overlap window. Its independent dates
-    remain available if the predecessor stays open past the following day.
+    Keep a provisional link for up to three days while both IDs are active.
+    If closure is not confirmed within the window, keep independent dates.
     """
     rows = doc.get("jobs", [])
     removed = superseded_ids(doc)
@@ -168,8 +177,11 @@ def reconcile(doc, observed_at=None):
         closed = defaultdict(list)
         for position, (started, _, job_id, row) in enumerate(group):
             if not row.get("crossIdRepost"):
-                prior_close = max((day for day in (started, started + 1) if closed[day]),
-                                  key=lambda day: closed[day][-1], default=None)
+                prior_close = max(
+                    (day for day in range(started - CROSS_ID_MAX_DAY_GAP,
+                                          started + CROSS_ID_MAX_DAY_GAP + 1) if closed[day]),
+                    key=lambda day: closed[day][-1], default=None,
+                )
                 if prior_close is not None:
                     previous_id, previous = group[closed[prior_close].pop()][2:]
                     link_repost(previous, previous_id, row)
@@ -178,15 +190,15 @@ def reconcile(doc, observed_at=None):
             if ended := closing_day(row, started):
                 closed[ended].append(position)
 
-        # Revisit retained cycles using their original dates, including the
-        # case where the next ID appeared a day after a predecessor closed.
+        # Revisit retained cycles using their original dates, including
+        # successors appearing up to three days after a predecessor closed.
         connect_surviving_cycles(group, removed, replacements)
 
         previous_active = None
         for started, _, job_id, row in group:
             if job_id in removed or row.get("jobStatus") != "active":
                 continue
-            if previous_active and not row.get("crossIdRepost") and 0 <= today - started <= 1:
+            if previous_active and not row.get("crossIdRepost") and 0 <= today - started <= CROSS_ID_MAX_DAY_GAP:
                 link_repost(previous_active[1], previous_active[0], row, pending=True)
                 previous_active = None
                 pending = True
