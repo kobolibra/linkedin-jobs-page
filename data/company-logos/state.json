@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-11-29T07:32:50.378524+00:00",
+    "checkedAt": "2026-11-30T04:02:47.836422+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -2705,12 +2705,23 @@
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "status": 404,
-        "contentType": "",
+        "status": 429,
+        "contentType": "text/html",
         "attempt": 1,
         "jobId": "4461002131",
-        "reason": "http_error",
+        "reason": "rate_limited",
         "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.27423620663228,
+        "deferred": true
       }
     ]
   },
@@ -5398,7 +5409,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-11-29T07:32:48.992813+00:00",
+    "checkedAt": "2026-11-30T04:02:46.595091+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -13261,5 +13272,113 @@
         "deferred": true
       }
     ]
+  },
+  "gardens by the bay": {
+    "name": "Gardens by the Bay",
+    "checkedAt": "2026-11-30T04:02:21.148429+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "d7c73bd4f9481b115114a1d8.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQERPLtP1cUsNA/company-logo_100_100/company-logo_100_100/0/1631350506286?e=2147483647&v=beta&t=d4ulODsMQLxQ3f2-0Y3vDtL7wc7nJCNOJ4BPi6AVCWE",
+    "companyUrl": "https://sg.linkedin.com/company/gardens-by-the-bay",
+    "sourceJobId": "4486552769"
+  },
+  "kemsys technologies": {
+    "name": "Kemsys Technologies",
+    "checkedAt": "2026-11-30T04:02:22.571582+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "9f23e7c8830d70f9451dbb4a.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQEgCxnNguxSYw/company-logo_100_100/company-logo_100_100/0/1670997341426/kemsys_logo?e=2147483647&v=beta&t=044RM4ojk0_D5VI9PH_5iFa4qeg_w7THL9wgYi0NRJo",
+    "companyUrl": "https://in.linkedin.com/company/kemsys",
+    "sourceJobId": "4495393986"
+  },
+  "langham hospitality group": {
+    "name": "Langham Hospitality Group",
+    "checkedAt": "2026-11-30T04:02:25.489932+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "f8bf554945856e5340114756.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFLMhoe0xJNWg/company-logo_100_100/company-logo_100_100/0/1630670505945?e=2147483647&v=beta&t=7v7UmEs7JSb9pJEWBA3cX1rOs05g5RdIDuR4De5x9HY",
+    "companyUrl": "https://hk.linkedin.com/company/langham-hospitality-group",
+    "sourceJobId": "4487093886"
+  },
+  "octavius finance": {
+    "name": "Octavius Finance",
+    "checkedAt": "2026-11-30T04:02:28.493976+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "9e8ea4846f49dfdcf8e30f0b.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQG8e3i-EPUk5g/company-logo_100_100/company-logo_100_100/0/1631371961519?e=2147483647&v=beta&t=g5flf_gZWXBGwNGxxYyZq5IujFf3_z96fXhvZm7GIYo",
+    "companyUrl": "https://www.linkedin.com/company/octaviusfinance",
+    "sourceJobId": "4495608879"
+  },
+  "rubberway": {
+    "name": "RubberWay",
+    "checkedAt": "2026-11-30T04:02:31.489934+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "18204f5dc489acc74920e0f0.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQEsjBcfrJmdRA/company-logo_100_100/company-logo_100_100/0/1630639056950?e=2147483647&v=beta&t=tF0pFSDDl0dQBR4tIQDpAtdq9GhgI1brYXRrgUpMS5o",
+    "companyUrl": "https://sg.linkedin.com/company/rubberway",
+    "sourceJobId": "4495674418"
+  },
+  "shutterstock": {
+    "name": "Shutterstock",
+    "checkedAt": "2026-11-30T04:02:34.564888+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "68238f4d08d76bd6c0b94b2e.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHiW469FFcGpw/company-logo_100_100/B4EZc7J4BiH0AY-/0/1749044134280/shutterstock_logo?e=2147483647&v=beta&t=7ObuvWms11Mu9UL9zi_3QTydJ_A1CyEy1P6Zi-yPi_E",
+    "companyUrl": "https://www.linkedin.com/company/shutterstock",
+    "sourceJobId": "4480556655"
+  },
+  "sita": {
+    "name": "SITA",
+    "checkedAt": "2026-11-30T04:02:37.491743+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "247522506edd4119a9495c81.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQEct2bplOS3Uw/company-logo_100_100/company-logo_100_100/0/1713242143215/sita_logo?e=2147483647&v=beta&t=-LX3bXxbUr6yY93vt-_FgHfTZvIJ4FCWggo6WjTR1Yg",
+    "companyUrl": "https://ch.linkedin.com/company/sita",
+    "sourceJobId": "4477397986"
+  },
+  "the hong kong polytechnic university": {
+    "name": "The Hong Kong Polytechnic University",
+    "checkedAt": "2026-11-30T04:02:40.489288+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "97f16c21b887290d0b98673b.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHy9nzQQImOyA/company-logo_100_100/B56aDBbTchI4AI-/0/1789951555567/hong_kong_polytechnic_university_logo?e=2147483647&v=beta&t=h6KzsUntEOLMP5_nerFG6fkpGKexfP75UjB0i92cnD0",
+    "companyUrl": "https://hk.linkedin.com/school/hong-kong-polytechnic-university/",
+    "sourceJobId": "4495671302"
+  },
+  "time auction": {
+    "name": "Time Auction",
+    "checkedAt": "2026-11-30T04:02:43.492693+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "7e28da3b59a5a67ca5c0ba72.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQEyNGFqFE1w_w/company-logo_100_100/company-logo_100_100/0/1630582794936/time_auction_logo?e=2147483647&v=beta&t=Pnx_xAGQAVtzLERY5bM0c39pdM4zQPwomyp1BGGa-R8",
+    "companyUrl": "https://hk.linkedin.com/company/time-auction",
+    "sourceJobId": "4495394406"
   }
 }
