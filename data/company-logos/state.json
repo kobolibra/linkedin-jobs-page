@@ -5409,7 +5409,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-01T04:10:51.706298+00:00",
+    "checkedAt": "2026-12-01T22:02:28.768229+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5431,7 +5431,7 @@
         "status": 429,
         "contentType": "text/html",
         "attempt": 1,
-        "waitSeconds": 62.718680476073196,
+        "waitSeconds": 60.32392825789031,
         "deferred": true
       }
     ]
