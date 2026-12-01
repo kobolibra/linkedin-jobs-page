@@ -1,22 +1,469 @@
 {
   "version": 1,
-  "sourceCommit": "6e510cb4ce6c3a566fa97a20ad043455539742d7",
+  "sourceCommit": "e1ca74db4907e46e45c1005177560cb1cacfbd69",
   "summary": {
-    "canonicalJobs": 15226,
-    "indexJobs": 15226,
-    "websiteJobs": 6028,
-    "trackedCompanies": 306,
-    "reviewQueue": 0,
+    "canonicalJobs": 15087,
+    "indexJobs": 15087,
+    "websiteJobs": 6049,
+    "trackedCompanies": 323,
+    "reviewQueue": 17,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 17
+    },
+    "queueBySource": {
+      "unlisted": 17
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Adviscent AG",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496237494"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496237494"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "ALTUS ADVISORY LIMITED",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495931174"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495931174"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "CI&T",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4494292723"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494292723"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "Ebara Elliott Energy",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4493000272"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4493000272"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "EF",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495932312"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495932312"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "EVOL",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496241747"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496241747"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "Excellent Capital",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496242682"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496242682"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "Fosun Pharma",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496256363"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496256363"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "Olam Agri",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495911065"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495911065"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "OTC Markets Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496362960"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496362960"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "Peak3",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495908453"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495908453"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "Plexus Resource Solutions",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4494525329"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494525329"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "SCREAME PTE LTD",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495697771"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495697771"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "SEKO Logistics",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495931283"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495931283"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "Synergy Financial Advisers Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495989155"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495989155"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "The HoloGrail",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495915819"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495915819"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
+      "company": "北京宝克测试系统有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4494816139"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494816139"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -391,6 +838,32 @@
           "note": "Official company profile describes Atome Financial, Kredit Pintar and fintech solutions across Asia."
         }
       }
+    },
+    {
+      "company": "Adviscent AG",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496237494"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496237494"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
     },
     {
       "company": "Aeveyn Group",
@@ -1096,6 +1569,32 @@
           "note": "SEC annual-report business description identifies global wealth management, investment advisory and family-office services."
         }
       }
+    },
+    {
+      "company": "ALTUS ADVISORY LIMITED",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495931174"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495931174"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
     },
     {
       "company": "Alumni Services",
@@ -3643,11 +4142,14 @@
     {
       "company": "Cedar Lane Limited",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-30"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -3666,7 +4168,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -3904,6 +4406,32 @@
           "note": "Exact CFO posting explicitly recruits for a client family office; official Chesterton Hong Kong site describes recruitment."
         }
       }
+    },
+    {
+      "company": "CI&T",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4494292723"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494292723"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
     },
     {
       "company": "Cintra Consultancy",
@@ -4884,6 +5412,32 @@
       }
     },
     {
+      "company": "Ebara Elliott Energy",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4493000272"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4493000272"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
       "company": "EDX Markets",
       "sourceStatuses": [
         "resolved_observation",
@@ -4940,6 +5494,32 @@
           "note": "Official launch confirms Singapore affiliate operates institutional digital asset settlement platform."
         }
       }
+    },
+    {
+      "company": "EF",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495932312"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495932312"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
     },
     {
       "company": "EFICYENT",
@@ -5271,6 +5851,32 @@
       }
     },
     {
+      "company": "EVOL",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496241747"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496241747"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
       "company": "Exail",
       "sourceStatuses": [
         "resolved_observation",
@@ -5310,6 +5916,32 @@
           "jobStatus": "active"
         }
       ]
+    },
+    {
+      "company": "Excellent Capital",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496242682"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496242682"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
     },
     {
       "company": "FastCo",
@@ -6062,6 +6694,32 @@
       }
     },
     {
+      "company": "Fosun Pharma",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496256363"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496256363"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
       "company": "GAIA Culinary",
       "sourceStatuses": [
         "resolved_observation",
@@ -6202,11 +6860,14 @@
     {
       "company": "Global ReachNetworks Co Ltd",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 2,
       "websiteJobsForKey": 2,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-11-30"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -6215,7 +6876,7 @@
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-11-30",
+      "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4496068563",
         "4496083045"
@@ -6228,7 +6889,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -10777,6 +11438,32 @@
       }
     },
     {
+      "company": "Olam Agri",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495911065"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495911065"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
       "company": "Oliver Wyman",
       "sourceStatuses": [
         "resolved_observation",
@@ -11217,6 +11904,32 @@
           "note": "Official Hong Kong contact identifies agency licence 82232; existing Orion James Limited record already protected."
         }
       }
+    },
+    {
+      "company": "OTC Markets Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496362960"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496362960"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
     },
     {
       "company": "PAN & COMPANY | HEADHUNTER",
@@ -11675,6 +12388,32 @@
       }
     },
     {
+      "company": "Peak3",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495908453"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495908453"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
       "company": "Pegasystems",
       "sourceStatuses": [
         "resolved_observation",
@@ -11977,6 +12716,32 @@
           "note": "Own profile identifies trust, VCC, estate and asset structuring; exact observed role handles wealth solutions for clients."
         }
       }
+    },
+    {
+      "company": "Plexus Resource Solutions",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4494525329"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494525329"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
     },
     {
       "company": "Ploomo",
@@ -13387,6 +14152,32 @@
       }
     },
     {
+      "company": "SCREAME PTE LTD",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-11-30",
+      "observedJobIds": [
+        "4495697771"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495697771"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
       "company": "Securitas Hong Kong",
       "sourceStatuses": [
         "historical_pending",
@@ -13429,6 +14220,32 @@
           "jobStatus": "expired"
         }
       ]
+    },
+    {
+      "company": "SEKO Logistics",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-11-30",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495931283"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495931283"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
     },
     {
       "company": "Shikhara Investment Management",
@@ -14039,6 +14856,32 @@
       ]
     },
     {
+      "company": "Synergy Financial Advisers Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495989155"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495989155"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
       "company": "Tabono Capital",
       "sourceStatuses": [
         "resolved_observation",
@@ -14589,6 +15432,32 @@
           "jobStatus": "active"
         }
       ]
+    },
+    {
+      "company": "The HoloGrail",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495915819"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495915819"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
     },
     {
       "company": "The Hong Kong Institute of Bankers",
@@ -15227,7 +16096,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-11-30T04:05:50.590241+00:00",
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -16207,6 +17076,32 @@
       ]
     },
     {
+      "company": "北京宝克测试系统有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-01",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4494816139"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494816139"
+      ],
+      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+    },
+    {
       "company": "株式会社精研",
       "sourceStatuses": [
         "resolved_observation",
@@ -16311,5 +17206,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-30T04:12:18.843670+00:00"
+  "generatedAt": "2026-12-01T04:05:44.345245+00:00"
 }
