@@ -13548,5 +13548,46 @@
     "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
     "companyUrl": "https://cn.linkedin.com/company/%E5%8C%97%E4%BA%AC%E5%AE%9D%E5%85%8B%E6%B5%8B%E8%AF%95%E7%B3%BB%E7%BB%9F%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4494816139"
+  },
+  "airrowes global pte. ltd": {
+    "name": "AIRROWES GLOBAL PTE. LTD",
+    "checkedAt": "2026-12-01T10:02:19.526625+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "452566e1ac560ea31c6deb0d.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEhTkNiUdiyfw/company-logo_100_100/B56ZZWCzQdHQAQ-/0/1745200299444?e=2147483647&v=beta&t=512hK1tMJCAePmnCDQoE6e66_CfmNHUYk7ZQvt14nj8",
+    "companyUrl": "https://sg.linkedin.com/company/airrowes-global-sg",
+    "sourceJobId": "4496272939"
+  },
+  "winton capital us llc": {
+    "name": "Winton Capital US LLC",
+    "checkedAt": "2026-12-01T10:02:20.959248+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495972802",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495972802",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4495972802",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495972802",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495972802",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.60267268641802,
+        "deferred": true
+      }
+    ]
   }
 }
