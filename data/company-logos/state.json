@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-11-30T16:03:26.592404+00:00",
+    "checkedAt": "2026-12-01T04:02:47.775155+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-11-30T16:03:23.697844+00:00",
+    "checkedAt": "2026-12-01T04:02:44.670333+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -13458,31 +13458,86 @@
   },
   "otc markets group": {
     "name": "OTC Markets Group",
-    "checkedAt": "2026-11-30T22:02:14.345685+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-01T04:02:53.645201+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496362960",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496362960",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4496362960",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496362960",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496362960",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 62.436474801843076,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "6f16dcba7abb4325d248ad76.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQHoXd1cYb-vcg/company-logo_100_100/company-logo_100_100/0/1631724503849/otc_markets_group_logo?e=2147483647&v=beta&t=I2S82Bo-B98NtAP-lhb_Yv5ypPTSwB-_OTDjYY1aUng",
+    "companyUrl": "https://www.linkedin.com/company/otc-markets-group",
+    "sourceJobId": "4496362960"
+  },
+  "adviscent ag": {
+    "name": "Adviscent AG",
+    "checkedAt": "2026-12-01T04:02:28.420712+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "27b5272f2f8950733dc383b3.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQE-ml3DIfHgXg/company-logo_100_100/B4EZrZA7OUHoAQ-/0/1764577490179/adviscent_ag_logo?e=2147483647&v=beta&t=qm3jvkM-FkG2GcA4tZUFgVstuDgqRbxaLdueUnOEufU",
+    "companyUrl": "https://www.linkedin.com/company/adviscent-ag",
+    "sourceJobId": "4496237494"
+  },
+  "evol": {
+    "name": "EVOL",
+    "checkedAt": "2026-12-01T04:02:31.508193+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "7d638ef0bdb49789dd689904.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQHrEGrQgEPhyg/company-logo_100_100/company-logo_100_100/0/1630645851362?e=2147483647&v=beta&t=hlN0wemA2-ILrC0j6mFEj4OqH7pH_6bDlhjxnr0o3G8",
+    "companyUrl": "https://sg.linkedin.com/company/evol-advisory",
+    "sourceJobId": "4496241747"
+  },
+  "excellent capital": {
+    "name": "Excellent Capital",
+    "checkedAt": "2026-12-01T04:02:32.822736+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/excellent-capital-management",
+    "sourceJobId": "4496242682"
+  },
+  "fosun pharma": {
+    "name": "Fosun Pharma",
+    "checkedAt": "2026-12-01T04:02:35.828002+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "28f9832fb8943b839827347c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQHTbKxW-lxXtA/company-logo_100_100/B4DZ4.CIZ2HAAI-/0/1779157206935/fosunpharma_logo?e=2147483647&v=beta&t=panaILTvhqxzaoVlETFrmRHW84jbAav1uiiPnBZleZc",
+    "companyUrl": "https://cn.linkedin.com/company/fosunpharma",
+    "sourceJobId": "4496256363"
+  },
+  "olam agri": {
+    "name": "Olam Agri",
+    "checkedAt": "2026-12-01T04:02:38.875912+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "3d0070085a2d87f60aff400a.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQE7kj825QsZFQ/company-logo_100_100/company-logo_100_100/0/1682665655109/olam_agri_logo?e=2147483647&v=beta&t=OURls3_AwzFIOqSS6Teg3UCvraGNH-tS6UwfvJgDJgo",
+    "companyUrl": "https://sg.linkedin.com/company/olam-agri",
+    "sourceJobId": "4495911065"
+  },
+  "北京宝克测试系统有限公司": {
+    "name": "北京宝克测试系统有限公司",
+    "checkedAt": "2026-12-01T04:02:41.792410+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://cn.linkedin.com/company/%E5%8C%97%E4%BA%AC%E5%AE%9D%E5%85%8B%E6%B5%8B%E8%AF%95%E7%B3%BB%E7%BB%9F%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4494816139"
   }
 }
