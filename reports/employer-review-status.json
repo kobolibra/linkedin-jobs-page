@@ -6,464 +6,17 @@
     "indexJobs": 15087,
     "websiteJobs": 6049,
     "trackedCompanies": 323,
-    "reviewQueue": 17,
+    "reviewQueue": 0,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {
-      "not_started": 17
-    },
-    "queueBySource": {
-      "unlisted": 17
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Adviscent AG",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4496237494"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496237494"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "ALTUS ADVISORY LIMITED",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4495931174"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495931174"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "CI&T",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4494292723"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4494292723"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "Ebara Elliott Energy",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4493000272"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4493000272"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "EF",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4495932312"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495932312"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "EVOL",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4496241747"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496241747"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "Excellent Capital",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4496242682"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496242682"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "Fosun Pharma",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4496256363"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496256363"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "Olam Agri",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4495911065"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495911065"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "OTC Markets Group",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4496362960"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496362960"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "Peak3",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4495908453"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495908453"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "Plexus Resource Solutions",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4494525329"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4494525329"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "SCREAME PTE LTD",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-11-30",
-      "observedJobIds": [
-        "4495697771"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495697771"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "SEKO Logistics",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-11-30",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4495931283"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495931283"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "Synergy Financial Advisers Ltd",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4495989155"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495989155"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "The HoloGrail",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4495915819"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495915819"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    },
-    {
-      "company": "北京宝克测试系统有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-01",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4494816139"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4494816139"
-      ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -849,21 +402,59 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Adviscent AG",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.temenos.com/provider_category/wealth-management/",
+          "reviewedOn": "2026-12-01",
+          "note": "Temenos 合作伙伴页确认 Adviscent 开发 Interactive Advisor 内容中枢，为财富管理客户提供用户导向内容解决方案，属财富管理科技供应商。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4496237494"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496237494"
+      ],
       "candidateJobIds": [
         "4496237494"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: Adviscent AG company what does it do",
+        "WebSearch: \"Adviscent\" consultancy company Switzerland Asia Pacific",
+        "WebSearch: Adviscent wealth management content solutions official website"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "金融科技（财富管理内容解决方案）",
+      "industryEvidence": [
+        {
+          "url": "https://www.temenos.com/provider_category/wealth-management/",
+          "note": "Temenos 合作伙伴页确认 Adviscent 开发 Interactive Advisor 内容中枢，为财富管理客户提供用户导向内容解决方案，属财富管理科技供应商。"
+        },
+        {
+          "url": "https://www.avaloq.com/insights/news",
+          "note": "Avaloq 官方新闻确认与 Adviscent 合作，为财富管理机构和私人银行提供智能内容解决方案。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Adviscent AG",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.temenos.com/provider_category/wealth-management/",
+          "reviewedOn": "2026-12-01",
+          "note": "Temenos 合作伙伴页确认 Adviscent 开发 Interactive Advisor 内容中枢，为财富管理客户提供用户导向内容解决方案，属财富管理科技供应商。"
+        }
+      }
     },
     {
       "company": "Aeveyn Group",
@@ -1580,21 +1171,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "ALTUS ADVISORY LIMITED",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://glints.com/companies/altus-advisory/93abc456-6638-40ef-9e65-5c96b68473ae",
+          "reviewedOn": "2026-12-01",
+          "note": "Glints 企业页确认 Altus Advisory 为新加坡领先金融理财顾问公司，与 HSBC Life Singapore 等平台合作，提供财富管理、保险、投资与传承规划，行业为金融服务，并列出同名 Wealth Solutions Manager 职位。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4495931174"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495931174"
+      ],
       "candidateJobIds": [
         "4495931174"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: ALTUS ADVISORY LIMITED Singapore wealth management company",
+        "WebSearch: \"ALTUS ADVISORY LIMITED\" Hong Kong financial advisory",
+        "WebSearch: Altus Advisory Singapore MAS licensed financial adviser HSBC Life",
+        "WebSearch: \"Altus Advisory\" Singapore HSBC Life financial advisory group",
+        "WebFetch: https://glints.com/companies/altus-advisory/93abc456-6638-40ef-9e65-5c96b68473ae"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "金融理财顾问（财富管理）",
+      "industryEvidence": [
+        {
+          "url": "https://glints.com/companies/altus-advisory/93abc456-6638-40ef-9e65-5c96b68473ae",
+          "note": "Glints 企业页确认 Altus Advisory 为新加坡领先金融理财顾问公司，与 HSBC Life Singapore 等平台合作，提供财富管理、保险、投资与传承规划，行业为金融服务，并列出同名 Wealth Solutions Manager 职位。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "ALTUS ADVISORY LIMITED",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://glints.com/companies/altus-advisory/93abc456-6638-40ef-9e65-5c96b68473ae",
+          "reviewedOn": "2026-12-01",
+          "note": "Glints 企业页确认 Altus Advisory 为新加坡领先金融理财顾问公司，与 HSBC Life Singapore 等平台合作，提供财富管理、保险、投资与传承规划，行业为金融服务，并列出同名 Wealth Solutions Manager 职位。"
+        }
+      }
     },
     {
       "company": "Alumni Services",
@@ -4418,20 +4045,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "信息技术服务（IT/数字化解决方案）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-11-30",
       "observedJobIds": [
         "4494292723"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4494292723"
+      ],
       "candidateJobIds": [
         "4494292723"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: CI&T digital technology services company"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "信息技术服务（IT/数字化解决方案）",
+      "industryEvidence": [
+        {
+          "url": "https://ciandt.com/en-gb/about-us",
+          "note": "官网确认 CI&T 为全球技术整合型业务解决方案伙伴，主营 IT 服务与数字化/AI 解决方案，非金融或招聘行业。"
+        }
+      ]
     },
     {
       "company": "Cintra Consultancy",
@@ -5422,20 +5063,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "能源装备制造（涡轮机械）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4493000272"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4493000272"
+      ],
       "candidateJobIds": [
         "4493000272"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: Ebara Elliott Energy turbomachinery company"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "能源装备制造（涡轮机械）",
+      "industryEvidence": [
+        {
+          "url": "https://www.elliott-turbo.com/about-elliott",
+          "note": "官网确认 Ebara Elliott Energy 为 Ebara 集团旗下全球涡轮机械业务，制造离心/轴流压缩机、汽轮机、涡轮膨胀机等旋转设备，属能源装备制造，非金融或招聘行业。"
+        }
+      ]
     },
     {
       "company": "EDX Markets",
@@ -5506,20 +5161,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "教育",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4495932312"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495932312"
+      ],
       "candidateJobIds": [
         "4495932312"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: EF Education First company education travel"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "教育",
+      "industryEvidence": [
+        {
+          "url": "https://www.ef.com/wwen/about-us/",
+          "note": "官网确认 EF 即 EF Education First，为全球教育公司，主营语言培训、游学、文化交流与学术项目，非金融或招聘行业。"
+        }
+      ]
     },
     {
       "company": "EFICYENT",
@@ -5860,21 +5529,59 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "EVOL",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://evol.sg/",
+          "reviewedOn": "2026-12-01",
+          "note": "官网确认 EVOL 为新加坡退休与传承规划领域的领先理财机构，为家庭与高净值客户提供退休收入、财富保护与传承规划。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4496241747"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496241747"
+      ],
       "candidateJobIds": [
         "4496241747"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: EVOL Singapore wealth solutions insurance advisory company",
+        "WebSearch: \"EVOL\" Singapore wealth solutions financial advisory Pte Ltd",
+        "WebSearch: EVOL Singapore financial advisory HSBC Life evol.sg"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "金融理财顾问（退休与传承规划）",
+      "industryEvidence": [
+        {
+          "url": "https://evol.sg/",
+          "note": "官网确认 EVOL 为新加坡退休与传承规划领域的领先理财机构，为家庭与高净值客户提供退休收入、财富保护与传承规划。"
+        },
+        {
+          "url": "https://evol.sg/calvinlee/",
+          "note": "官网确认创始人为 EΛOL (HSBC Life) 的 Wealth Solutions Director，团队为 HSBC Life Singapore 理财顾问，属金融理财顾问业务。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "EVOL",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://evol.sg/",
+          "reviewedOn": "2026-12-01",
+          "note": "官网确认 EVOL 为新加坡退休与传承规划领域的领先理财机构，为家庭与高净值客户提供退休收入、财富保护与传承规划。"
+        }
+      }
     },
     {
       "company": "Exail",
@@ -5928,20 +5635,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "加密货币交易",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4496242682"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496242682"
+      ],
       "candidateJobIds": [
         "4496242682"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: Excellent Capital crypto prop trading wallet custody",
+        "WebSearch: \"Excellent Capital\" crypto proprietary trading firm"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "加密货币交易",
+      "industryEvidence": [
+        {
+          "url": "https://www.tokenjobs.io/companies/Excellent-Capital",
+          "note": "TokenJobs 企业页显示 Excellent Capital 招聘区块链市场 Execution Trader、Crypto Trader 等职位，标签为 crypto_trading、spot_trading、derivatives、perpetual_contracts，结合在招 Wallet Custody Engineer (Rust) - Prop Trading 职位，确认主营加密货币自营交易。"
+        }
+      ]
     },
     {
       "company": "FastCo",
@@ -6704,20 +6426,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "医药健康",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4496256363"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496256363"
+      ],
       "candidateJobIds": [
         "4496256363"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: Fosun Pharma 复星医药 pharmaceutical company"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "医药健康",
+      "industryEvidence": [
+        {
+          "url": "https://www.fosunpharma.com/en/about/",
+          "note": "官网确认 Fosun Pharma（复星医药）为创新驱动的全球化医药健康产业集团，主营制药、医疗器械、医学诊断与医疗服务，非金融或招聘行业。"
+        }
+      ]
     },
     {
       "company": "GAIA Culinary",
@@ -11448,20 +11184,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "农业（食品/饲料/纤维）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4495911065"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495911065"
+      ],
       "candidateJobIds": [
         "4495911065"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: Olam Agri agribusiness food agriculture commodities company"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "农业（食品/饲料/纤维）",
+      "industryEvidence": [
+        {
+          "url": "https://www.olamagri.com/about-us",
+          "note": "官网确认 Olam Agri 为领先的食品、饲料与纤维农业企业，全球采购与加工农产品，属农业行业，非金融或招聘行业。"
+        }
+      ]
     },
     {
       "company": "Oliver Wyman",
@@ -11915,21 +11665,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "OTC Markets Group",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.otcmarkets.com/stock/OTCM/profile",
+          "reviewedOn": "2026-12-01",
+          "note": "官网确认 OTC Markets Group 运营受监管证券市场（OTCQX/OTCQB/OTCID/Pink），其 OTC Link 另类交易系统提供关键市场基础设施，属金融市场运营机构，自营招聘 APAC 客户关系与业务发展岗位。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4496362960"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496362960"
+      ],
       "candidateJobIds": [
         "4496362960"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: OTC Markets Group OTCQX OTCQB financial markets operator company"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "金融市场运营",
+      "industryEvidence": [
+        {
+          "url": "https://www.otcmarkets.com/stock/OTCM/profile",
+          "note": "官网确认 OTC Markets Group 运营受监管证券市场（OTCQX/OTCQB/OTCID/Pink），其 OTC Link 另类交易系统提供关键市场基础设施，属金融市场运营机构，自营招聘 APAC 客户关系与业务发展岗位。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "OTC Markets Group",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.otcmarkets.com/stock/OTCM/profile",
+          "reviewedOn": "2026-12-01",
+          "note": "官网确认 OTC Markets Group 运营受监管证券市场（OTCQX/OTCQB/OTCID/Pink），其 OTC Link 另类交易系统提供关键市场基础设施，属金融市场运营机构，自营招聘 APAC 客户关系与业务发展岗位。"
+        }
+      }
     },
     {
       "company": "PAN & COMPANY | HEADHUNTER",
@@ -12397,21 +12179,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Peak3",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://peak3.com/company/about",
+          "reviewedOn": "2026-12-01",
+          "note": "官网确认 Peak3 为保险业提供保险核心系统、AI 与编排软件解决方案，总部位于新加坡，属保险科技（InsurTech）公司。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4495908453"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495908453"
+      ],
       "candidateJobIds": [
         "4495908453"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: Peak3 insurance technology company Singapore Hong Kong"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "保险科技（InsurTech）",
+      "industryEvidence": [
+        {
+          "url": "https://peak3.com/company/about",
+          "note": "官网确认 Peak3 为保险业提供保险核心系统、AI 与编排软件解决方案，总部位于新加坡，属保险科技（InsurTech）公司。"
+        },
+        {
+          "url": "https://www.peak3.com/resources/news/msig-asia-advances-its-digital-strategy-with-peak3-as-strategic-platform-partner",
+          "note": "官网新闻确认 Peak3 为全球保险业数字与 AI 软件解决方案供应商，服务保险公司、MGA 与中介机构。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Peak3",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://peak3.com/company/about",
+          "reviewedOn": "2026-12-01",
+          "note": "官网确认 Peak3 为保险业提供保险核心系统、AI 与编排软件解决方案，总部位于新加坡，属保险科技（InsurTech）公司。"
+        }
+      }
     },
     {
       "company": "Pegasystems",
@@ -12727,21 +12545,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Plexus Resource Solutions",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://plexusrs.com/services-old/",
+          "reviewedOn": "2026-12-01",
+          "note": "官网确认 Plexus 自 2017 年起专注于 Web3 领域招聘，拥有全球最大的加密货币招聘团队，核心业务为替客户招聘人才。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4494525329"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4494525329"
+      ],
       "candidateJobIds": [
         "4494525329"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: Plexus Resource Solutions recruitment agency company"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "招聘服务（Web3/加密货币人才）",
+      "industryEvidence": [
+        {
+          "url": "https://plexusrs.com/services-old/",
+          "note": "官网确认 Plexus 自 2017 年起专注于 Web3 领域招聘，拥有全球最大的加密货币招聘团队，核心业务为替客户招聘人才。"
+        },
+        {
+          "url": "https://icoholder.com/en/companies/plexus-resource-solutions-29951",
+          "note": "第三方企业页确认 Plexus Resource Solutions 为英国招聘机构，专注 Web3、加密货币与区块链人才。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Plexus Resource Solutions",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://plexusrs.com/services-old/",
+          "reviewedOn": "2026-12-01",
+          "note": "官网确认 Plexus 自 2017 年起专注于 Web3 领域招聘，拥有全球最大的加密货币招聘团队，核心业务为替客户招聘人才。"
+        }
+      }
     },
     {
       "company": "Ploomo",
@@ -14162,20 +14016,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "广告传媒",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-11-30",
       "observedJobIds": [
         "4495697771"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495697771"
+      ],
       "candidateJobIds": [
         "4495697771"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: SCREAME PTE LTD Singapore media company"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "广告传媒",
+      "industryEvidence": [
+        {
+          "url": "https://rocketreach.co/screame-pte-ltd-profile_b7f1d003c25c0f4c",
+          "note": "企业信息页确认 SCREAME PTE LTD 行业为 Advertising Services（广告服务），结合在招 Senior Media Planner / Media Account Manager 职位，属广告传媒行业，非金融或招聘行业。"
+        }
+      ]
     },
     {
       "company": "Securitas Hong Kong",
@@ -14232,20 +14100,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "物流与供应链",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-11-30",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4495931283"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495931283"
+      ],
       "candidateJobIds": [
         "4495931283"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: SEKO Logistics supply chain logistics company"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "物流与供应链",
+      "industryEvidence": [
+        {
+          "url": "https://www.sekologistics.com/en/about/",
+          "note": "官网确认 SEKO Logistics 为全球物流与供应链服务商，主营运输、货运代理、仓储与供应链解决方案，非金融或招聘行业。"
+        }
+      ]
     },
     {
       "company": "Shikhara Investment Management",
@@ -14865,21 +14747,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Synergy Financial Advisers Ltd",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://eservices.mas.gov.sg/fid/institution?term=Financial",
+          "reviewedOn": "2026-12-01",
+          "note": "新加坡金管局（MAS）金融机构目录确认 SYNERGY FINANCIAL ADVISERS LTD. 为资本市场服务持牌机构、持牌理财顾问与豁免保险经纪。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4495989155"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495989155"
+      ],
       "candidateJobIds": [
         "4495989155"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: Synergy Financial Advisers Ltd Singapore financial advisory"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "金融理财顾问",
+      "industryEvidence": [
+        {
+          "url": "https://eservices.mas.gov.sg/fid/institution?term=Financial",
+          "note": "新加坡金管局（MAS）金融机构目录确认 SYNERGY FINANCIAL ADVISERS LTD. 为资本市场服务持牌机构、持牌理财顾问与豁免保险经纪。"
+        },
+        {
+          "url": "https://synergy.com.sg/",
+          "note": "官网确认 Synergy 为获奖金融理财顾问公司，提供保险、投资与财务规划解决方案。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Synergy Financial Advisers Ltd",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://eservices.mas.gov.sg/fid/institution?term=Financial",
+          "reviewedOn": "2026-12-01",
+          "note": "新加坡金管局（MAS）金融机构目录确认 SYNERGY FINANCIAL ADVISERS LTD. 为资本市场服务持牌机构、持牌理财顾问与豁免保险经纪。"
+        }
+      }
     },
     {
       "company": "Tabono Capital",
@@ -15444,20 +15362,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "活动摄影（照相亭租赁）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4495915819"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495915819"
+      ],
       "candidateJobIds": [
         "4495915819"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: The HoloGrail Singapore company what does it do"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "活动摄影（照相亭租赁）",
+      "industryEvidence": [
+        {
+          "url": "https://theholograil.com/services/",
+          "note": "官网确认 The HoloGrail 提供活动摄影/视频照相亭租赁服务（全息照相亭、360 度视频亭等），结合在招 Client Servicing & Event Executive 职位，属活动摄影服务，非金融或招聘行业。"
+        }
+      ]
     },
     {
       "company": "The Hong Kong Institute of Bankers",
@@ -17086,20 +17018,38 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "测试设备制造（专用设备）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-01",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4494816139"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4494816139"
+      ],
       "candidateJobIds": [
         "4494816139"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00"
+      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "queries": [
+        "WebSearch: 北京宝克测试系统有限公司 汽车 测试设备 公司"
+      ],
+      "lastReviewedOn": "2026-12-01",
+      "identityStatus": "confirmed",
+      "industry": "测试设备制造（专用设备）",
+      "industryEvidence": [
+        {
+          "url": "https://www.tianyancha.com/company/23824226",
+          "note": "天眼查确认北京宝克测试系统有限公司为北京博科测试系统股份有限公司曾用名，属专用设备制造业，主营伺服液压/电动测试系统与汽车测试试验设备。"
+        },
+        {
+          "url": "https://m.qcc.com/firm/bffafc49681990e6d471eb2306cb2f85.html",
+          "note": "企查查确认经营范围含专用设备制造、试验机制造、新能源汽车生产测试设备销售等，属测试设备制造，非金融或招聘行业。"
+        }
+      ]
     },
     {
       "company": "株式会社精研",
@@ -17206,5 +17156,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-01T04:05:44.345245+00:00"
+  "generatedAt": "2026-12-01T04:10:08.705658+00:00"
 }
