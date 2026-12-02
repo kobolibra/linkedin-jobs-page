@@ -13669,5 +13669,34 @@
         "deferred": true
       }
     ]
+  },
+  "hydra host": {
+    "name": "Hydra Host",
+    "checkedAt": "2026-12-02T22:01:53.908555+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495102244",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495102244",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4495102244",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495102244",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495102244",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.46710809602053,
+        "deferred": true
+      }
+    ]
   }
 }
