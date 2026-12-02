@@ -1,22 +1,183 @@
 {
   "version": 1,
-  "sourceCommit": "e1ca74db4907e46e45c1005177560cb1cacfbd69",
+  "sourceCommit": "718aa4f5ec0ff192b19ad06a10b0112a6dcc2dde",
   "summary": {
-    "canonicalJobs": 15087,
-    "indexJobs": 15087,
-    "websiteJobs": 6049,
-    "trackedCompanies": 323,
-    "reviewQueue": 0,
+    "canonicalJobs": 15195,
+    "indexJobs": 15195,
+    "websiteJobs": 5974,
+    "trackedCompanies": 329,
+    "reviewQueue": 6,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 6
+    },
+    "queueBySource": {
+      "unlisted": 6
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "AIRROWES GLOBAL PTE. LTD",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496272939"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496272939"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+    },
+    {
+      "company": "Anaplan",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4496597445"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496597445"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+    },
+    {
+      "company": "Ramsey Portia",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4497096609"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497096609"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+    },
+    {
+      "company": "Ternary Fund Management",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4497274364"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497274364"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+    },
+    {
+      "company": "Winton Capital US LLC",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495972802"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495972802"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+    },
+    {
+      "company": "康师傅 (KangShiFu)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4495125107"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495125107"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -507,6 +668,32 @@
           "note": "Published role explicitly recruits for a client investment bank; recruiter uses PFCC Group email and describes placement of technical talent at financial clients. Classify agency, not the client bank."
         }
       }
+    },
+    {
+      "company": "AIRROWES GLOBAL PTE. LTD",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4496272939"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496272939"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
     },
     {
       "company": "Akamai Technologies",
@@ -1357,6 +1544,32 @@
           "note": "Official group describes institutional and individual investment management."
         }
       }
+    },
+    {
+      "company": "Anaplan",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4496597445"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496597445"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
     },
     {
       "company": "Angel Hive Recruitment",
@@ -3795,7 +4008,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "observationAt": "2026-12-02T04:06:22.940312+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -6612,7 +6825,7 @@
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-12-01",
+      "observedLastOn": "2026-12-02",
       "observedJobIds": [
         "4496068563",
         "4496083045"
@@ -6625,7 +6838,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "observationAt": "2026-12-02T04:06:22.940312+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -13399,6 +13612,32 @@
       }
     },
     {
+      "company": "Ramsey Portia",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4497096609"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497096609"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+    },
+    {
       "company": "Recruit Haus Pte Ltd",
       "sourceStatuses": [
         "resolved_observation",
@@ -15116,6 +15355,32 @@
       }
     },
     {
+      "company": "Ternary Fund Management",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4497274364"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497274364"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+    },
+    {
       "company": "The Access Bank UK Limited",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -16028,7 +16293,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-01T04:05:36.558175+00:00",
+      "observationAt": "2026-12-02T04:06:22.940312+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -16721,6 +16986,32 @@
       "existingIndustry": null
     },
     {
+      "company": "Winton Capital US LLC",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-01",
+      "observedLastOn": "2026-12-01",
+      "observedJobIds": [
+        "4495972802"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495972802"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+    },
+    {
       "company": "Wirgem",
       "sourceStatuses": [
         "resolved_observation",
@@ -17052,6 +17343,32 @@
       ]
     },
     {
+      "company": "康师傅 (KangShiFu)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-02",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4495125107"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495125107"
+      ],
+      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+    },
+    {
       "company": "株式会社精研",
       "sourceStatuses": [
         "resolved_observation",
@@ -17156,5 +17473,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-01T04:10:08.705658+00:00"
+  "generatedAt": "2026-12-02T04:06:31.461404+00:00"
 }
