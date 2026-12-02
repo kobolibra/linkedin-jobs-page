@@ -6,6 +6,10 @@
 @media (min-width:721px) {
   .job-meta-line { align-items:center;column-gap:10px;row-gap:4px;padding-right:0; }
   .job-sub { flex:0 1 auto;min-width:0;max-width:min(52%,400px); }
+  /* Let the full-width JD and analysis blocks join the flex layout directly.
+     The native content box otherwise takes its own place on the metadata row. */
+  .job-jd::details-content { display:contents; }
+  .job-jd .jev-analysis-tools:has(> .jev-result[hidden]) { display:none; }
   .status-expired-company {
     position:absolute;
     right:8px;

@@ -13,7 +13,7 @@ const out=resolve(root,'artifacts/homepage-interaction');mkdirSync(out,{recursiv
 const mime={'.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
 const evidence=[];
 
-async function open(browser,{width,theme='light',touch=false,reducedMotion='no-preference'}){
+async function open(browser,{width,theme='light',touch=false,reducedMotion='no-preference',jobIndex=index}){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,colorScheme:theme,locale:'zh-CN',timezoneId:'Asia/Shanghai',hasTouch:touch,isMobile:touch&&width<=720,reducedMotion});
  await context.addInitScript(t=>{try{localStorage.setItem('theme',t);}catch{}},theme);
  const page=await context.newPage(),errors=[];
@@ -33,8 +33,8 @@ async function open(browser,{width,theme='light',touch=false,reducedMotion='no-p
   const json=body=>route.fulfill({contentType:'application/json',body:JSON.stringify(body)});
   if(path==='/auth/session')return json({enabled:true,user:{id:'interaction-test',name:'Regression'},csrf:'test-only'});
   if(path==='/auth/preferences')return json({userId:'interaction-test',entries:[],cursor:0,more:false,acknowledged:[]});
-  if(path==='/jobs-index.json')return json(index);
-  if(path==='/jobs-version.json')return json({dataVersion:index.dataVersion});
+  if(path==='/jobs-index.json')return json(jobIndex);
+  if(path==='/jobs-version.json')return json({dataVersion:jobIndex.dataVersion});
   if(path==='/')return route.fulfill({contentType:'text/html',body:html.replace('<html lang="zh-CN">','<html lang="zh-CN" data-auth-state="authenticated">')});
   const file=resolve(root,'.'+decodeURIComponent(path));
   if(file.startsWith(root+'/')&&existsSync(file))return route.fulfill({contentType:mime[extname(file)]||'application/octet-stream',body:readFileSync(file)});
@@ -421,10 +421,57 @@ async function narrowPlayback(browser,engine){
   evidence.push({engine,width:320,theme:'dark',touch:true,timing,reducedMotionBounds:bounds});
  }finally{await context.close();}
 }
+async function jdDisclosure(browser,engine){
+ const width=800,id='ln:4444304387';
+ const job={title:'Global Transaction Banking, Business Execution Manager',company:'BBVA',
+  link:'https://www.linkedin.com/jobs/view/4444304387',location:'CN',city:'Shanghai',
+  firstSeen:'2026-07-24',pushTime:'2026-10-21',jobStatus:'active',employerType:'direct_employer',hasJd:true};
+ const jobIndex={...index,jobs:[job]};
+ const {context,page,errors,timing}=await open(browser,{width,reducedMotion:'reduce',jobIndex});
+ try{
+  await page.route('**/jd-parts/*.json',route=>route.fulfill({json:{details:{[id]:{
+   descriptionHtml:'<p>'+('Review transaction banking activity and coordinate business execution across regional teams. ').repeat(35)+'</p>'
+  }}}}));
+  const card=page.locator('.job[data-id="'+id+'"]');
+  const toggle=card.locator('summary');
+  const body=card.locator('.job-jd-text');
+  const analytics=card.locator('.job-jd-analytics');
+  const positions=()=>card.evaluate(el=>{
+   const row=el.getBoundingClientRect();
+   const rect=selector=>el.querySelector(selector).getBoundingClientRect();
+   return {
+    metadata:['.job-sub','.job-city','summary','.job-meta-end'].map(selector=>{
+     const box=rect(selector);return {left:box.left-row.left,top:box.top-row.top,bottom:box.bottom-row.top};
+    }),
+    detailsTop:rect('.job-jd-text').top-row.top,
+    analyticsMiddle:rect('.job-jd-analytics').top+rect('.job-jd-analytics').height/2-row.top
+   };
+  });
+  await toggle.scrollIntoViewIfNeeded();
+  const collapsed=await positions();
+  await toggle.press('Enter');
+  await card.locator('.job-jd-text[data-loaded="true"]').waitFor();
+  const expanded=await positions();
+  assert.deepEqual(expanded.metadata,collapsed.metadata,'expanding JD keeps company, city, toggle and actions in place');
+  assert.ok(expanded.detailsTop>Math.max(...expanded.metadata.map(box=>box.bottom)),'JD follows the metadata');
+  const summary=expanded.metadata[2];
+  assert.ok(await analytics.isVisible()&&expanded.analyticsMiddle>=summary.top&&expanded.analyticsMiddle<=summary.bottom);
+  await toggle.press('Enter');
+  await body.waitFor({state:'hidden'});
+  await analytics.waitFor({state:'hidden'});
+  await toggle.press('Enter');
+  await body.waitFor();
+  assert.deepEqual((await positions()).metadata,collapsed.metadata,'reopening cached JD keeps the same layout');
+  assert.deepEqual(errors,[]);
+  evidence.push({engine,width,case:'jd-disclosure',timing});
+ }finally{await context.close();}
+}
+
 const engines=(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',');
 for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>engines.includes(name))){
  const browser=await type.launch({headless:true});
  try{
+  await jdDisclosure(browser,engine);
   for(const theme of ['light','dark'])await desktop(browser,engine,theme);
   for(const theme of ['light','dark'])await phone(browser,engine,theme);
   await narrowPlayback(browser,engine);
