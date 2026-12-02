@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.2",
   "source": "n8n-rss",
-  "generatedAt": "2026-12-02T04:01:14.201Z",
-  "count": 145,
+  "generatedAt": "2026-12-02T10:01:08.302Z",
+  "count": 154,
   "jobs": [
     {
       "source": "n8n-rss",
@@ -10,10 +10,10 @@
       "sourceJobId": "li-%E4%B8%9A%E5%8A%A1%E5%BC%80%E5%8F%91%E7%BB%8F%E7%90%86-at-%E5%8C%97%E4%BA%AC%E5%AE%9D%E5%85%8B%E6%B5%8B%E8%AF%95%E7%B3%BB%E7%BB%9F%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4494816139",
       "title": "业务开发经理",
       "company": "北京宝克测试系统有限公司",
-      "link": "https://cn.linkedin.com/jobs/view/%E4%B8%9A%E5%8A%A1%E5%BC%80%E5%8F%91%E7%BB%8F%E7%90%86-at-%E5%8C%97%E4%BA%AC%E5%AE%9D%E5%85%8B%E6%B5%8B%E8%AF%95%E7%B3%BB%E7%BB%9F%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4494816139?position=1&pageNum=0&refId=T7JUNxhy9%2FhX6yOregtvGw%3D%3D&trackingId=t3oTvd7K80p6nHc%2F5M%2Fh%2BQ%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/%E4%B8%9A%E5%8A%A1%E5%BC%80%E5%8F%91%E7%BB%8F%E7%90%86-at-%E5%8C%97%E4%BA%AC%E5%AE%9D%E5%85%8B%E6%B5%8B%E8%AF%95%E7%B3%BB%E7%BB%9F%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4494816139?position=1&pageNum=0&refId=w0SEI9vnRRXo%2FZmVIjFLTA%3D%3D&trackingId=4mpq4eJ6Vi7Go38M0Ywwyw%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -24,10 +24,10 @@
       "sourceJobId": "li-business-development-manager-ai-tech-saas-well-funded-ai-product-0-1-hyper-growth-stage-highly-ownership-at-dada-consultants-4496253977",
       "title": "Business Development Manager -AI Tech (SaaS, well-funded AI Product, 0-1, hyper-growth stage, highly ownership)",
       "company": "Dada Consultants",
-      "link": "https://cn.linkedin.com/jobs/view/business-development-manager-ai-tech-saas-well-funded-ai-product-0-1-hyper-growth-stage-highly-ownership-at-dada-consultants-4496253977?position=5&pageNum=0&refId=T7JUNxhy9%2FhX6yOregtvGw%3D%3D&trackingId=KqQMRWuu1K4DJyc6pFkU%2FA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/business-development-manager-ai-tech-saas-well-funded-ai-product-0-1-hyper-growth-stage-highly-ownership-at-dada-consultants-4496253977?position=5&pageNum=0&refId=w0SEI9vnRRXo%2FZmVIjFLTA%3D%3D&trackingId=tLz%2BuAPNfjJLFQudyYYK4w%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -38,10 +38,10 @@
       "sourceJobId": "li-associate-asset-strategy-investment-manager-at-blackrock-4488719866",
       "title": "Associate, Asset/Strategy Investment Manager",
       "company": "BlackRock",
-      "link": "https://cn.linkedin.com/jobs/view/associate-asset-strategy-investment-manager-at-blackrock-4488719866?position=7&pageNum=0&refId=VvdLCebzc3R7pLU1%2FieFhw%3D%3D&trackingId=GsPT6c%2FpHQM%2FG2r5ytq4PQ%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/associate-asset-strategy-investment-manager-at-blackrock-4488719866?position=1&pageNum=0&refId=v6kIx9ogs%2BWgLvCqD7R%2B8w%3D%3D&trackingId=KEZ%2FcZswfz%2F8VQ%2FM34YBvA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -52,10 +52,10 @@
       "sourceJobId": "li-associate-product-manager-at-blackrock-4442455641",
       "title": "Associate, Product Manager",
       "company": "BlackRock",
-      "link": "https://cn.linkedin.com/jobs/view/associate-product-manager-at-blackrock-4442455641?position=2&pageNum=0&refId=uH1I%2BZlGMCeJRsDbzdKJFA%3D%3D&trackingId=omeTBnha2eeagID1342DiQ%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/associate-product-manager-at-blackrock-4442455641?position=2&pageNum=0&refId=v6kIx9ogs%2BWgLvCqD7R%2B8w%3D%3D&trackingId=PnWqA%2BYF0R08Nto9QZq%2BLQ%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -66,10 +66,10 @@
       "sourceJobId": "li-full-stack-engineer-lead-at-%E6%B8%A3%E6%89%93%E7%8E%AF%E7%90%83%E5%95%86%E4%B8%9A%E6%9C%8D%E5%8A%A1%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4494271342",
       "title": "Full-Stack Engineer Lead",
       "company": "渣打环球商业服务有限公司",
-      "link": "https://cn.linkedin.com/jobs/view/full-stack-engineer-lead-at-%E6%B8%A3%E6%89%93%E7%8E%AF%E7%90%83%E5%95%86%E4%B8%9A%E6%9C%8D%E5%8A%A1%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4494271342?position=6&pageNum=0&refId=uH1I%2BZlGMCeJRsDbzdKJFA%3D%3D&trackingId=GaikDGh9NnDiw%2F486aJeZw%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/full-stack-engineer-lead-at-%E6%B8%A3%E6%89%93%E7%8E%AF%E7%90%83%E5%95%86%E4%B8%9A%E6%9C%8D%E5%8A%A1%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4494271342?position=6&pageNum=0&refId=v6kIx9ogs%2BWgLvCqD7R%2B8w%3D%3D&trackingId=zu0rcs2GUATlspZzF2oELg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -80,10 +80,10 @@
       "sourceJobId": "li-si-solutions-fic-proxy-voting-analyst-at-fidelity-international-4451382893",
       "title": "SI Solutions - FIC Proxy Voting Analyst",
       "company": "Fidelity International",
-      "link": "https://cn.linkedin.com/jobs/view/si-solutions-fic-proxy-voting-analyst-at-fidelity-international-4451382893?position=1&pageNum=0&refId=WEHgy6H%2FEEs5w3n3kU8Q%2Fg%3D%3D&trackingId=qFJzDphvNMYrsAU1Frt9og%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/si-solutions-fic-proxy-voting-analyst-at-fidelity-international-4451382893?position=2&pageNum=0&refId=UYk4ydBg5nhWRVcT3we3Kw%3D%3D&trackingId=YHzE7E0r6Qs0D5P80gl5iA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -94,10 +94,10 @@
       "sourceJobId": "li-associate-china-equities-1-yr-contract-at-gic-4476029993",
       "title": "Associate, China Equities (1 Yr Contract)",
       "company": "GIC",
-      "link": "https://cn.linkedin.com/jobs/view/associate-china-equities-1-yr-contract-at-gic-4476029993?position=8&pageNum=0&refId=uH1I%2BZlGMCeJRsDbzdKJFA%3D%3D&trackingId=vxqg73xAa3669Tow%2Fg%2BU7g%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/associate-china-equities-1-yr-contract-at-gic-4476029993?position=8&pageNum=0&refId=v6kIx9ogs%2BWgLvCqD7R%2B8w%3D%3D&trackingId=TNurbDkivQXH3vuwmAIaaA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -108,10 +108,10 @@
       "sourceJobId": "li-asset-management-senior-data-engineer-vp-at-jpmorganchase-4404581184",
       "title": "Asset Management - Senior Data Engineer - VP",
       "company": "JPMorgan Chase",
-      "link": "https://cn.linkedin.com/jobs/view/asset-management-senior-data-engineer-vp-at-jpmorganchase-4404581184?position=9&pageNum=0&refId=uH1I%2BZlGMCeJRsDbzdKJFA%3D%3D&trackingId=vRVaS%2Bi0VEEQGfoqYN5grg%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/asset-management-senior-data-engineer-vp-at-jpmorganchase-4404581184?position=1&pageNum=0&refId=jjttU9PsF7Zte65gZfosnQ%3D%3D&trackingId=JdoIwdjF6Jgf78vsbKvyiA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -122,10 +122,10 @@
       "sourceJobId": "li-associate-content-analyst-korean-at-lseg-4495974299",
       "title": "Associate Content Analyst, Korean",
       "company": "LSEG",
-      "link": "https://cn.linkedin.com/jobs/view/associate-content-analyst-korean-at-lseg-4495974299?position=10&pageNum=0&refId=uH1I%2BZlGMCeJRsDbzdKJFA%3D%3D&trackingId=dKb0q6QuYQLxkV%2BeywS%2FEg%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/associate-content-analyst-korean-at-lseg-4495974299?position=10&pageNum=0&refId=v6kIx9ogs%2BWgLvCqD7R%2B8w%3D%3D&trackingId=1pX8QZerefgqtoqhy4KPYg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -136,10 +136,10 @@
       "sourceJobId": "li-project-manager-korean-language-proficiency-required-at-thomson-reuters-4495030720",
       "title": "Project Manager (Korean Language Proficiency Required)",
       "company": "Thomson Reuters",
-      "link": "https://cn.linkedin.com/jobs/view/project-manager-korean-language-proficiency-required-at-thomson-reuters-4495030720?position=1&pageNum=0&refId=dXpo5EJ6UcUQWY0X5%2F8glQ%3D%3D&trackingId=yQvVHzOCDVMGPtP8FV%2FNqw%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/project-manager-korean-language-proficiency-required-at-thomson-reuters-4495030720?position=1&pageNum=0&refId=I2qBnnYBKlyaa1NluVdWEA%3D%3D&trackingId=2HwfV5Ci5AAYDPThp9xNeA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -150,10 +150,10 @@
       "sourceJobId": "li-customer-success-manager-corporate-gc-at-thomson-reuters-4495082866",
       "title": "Customer Success Manager - Corporate GC",
       "company": "Thomson Reuters",
-      "link": "https://cn.linkedin.com/jobs/view/customer-success-manager-corporate-gc-at-thomson-reuters-4495082866?position=2&pageNum=0&refId=dXpo5EJ6UcUQWY0X5%2F8glQ%3D%3D&trackingId=REkqr2Qg54k%2Bom0RPhfJTQ%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/customer-success-manager-corporate-gc-at-thomson-reuters-4495082866?position=2&pageNum=0&refId=I2qBnnYBKlyaa1NluVdWEA%3D%3D&trackingId=x6q68wq9eRX0qR%2FCvzlbBQ%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -164,10 +164,10 @@
       "sourceJobId": "li-segment-specialist-indirect-tax-at-thomson-reuters-4487679847",
       "title": "Segment Specialist, Indirect Tax",
       "company": "Thomson Reuters",
-      "link": "https://cn.linkedin.com/jobs/view/segment-specialist-indirect-tax-at-thomson-reuters-4487679847?position=3&pageNum=0&refId=dXpo5EJ6UcUQWY0X5%2F8glQ%3D%3D&trackingId=KLahGrLwhOOzr5hEQJj%2Fww%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/segment-specialist-indirect-tax-at-thomson-reuters-4487679847?position=3&pageNum=0&refId=I2qBnnYBKlyaa1NluVdWEA%3D%3D&trackingId=leVCokO8ytx1nQbvOEaNGA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -178,10 +178,10 @@
       "sourceJobId": "li-customer-success-manager-strategic-accounts-at-thomson-reuters-4490256465",
       "title": "Customer Success Manager - Strategic Accounts",
       "company": "Thomson Reuters",
-      "link": "https://cn.linkedin.com/jobs/view/customer-success-manager-strategic-accounts-at-thomson-reuters-4490256465?position=4&pageNum=0&refId=dXpo5EJ6UcUQWY0X5%2F8glQ%3D%3D&trackingId=9f%2F1PZudWy7Hy4up6SZ4Fw%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/customer-success-manager-strategic-accounts-at-thomson-reuters-4490256465?position=4&pageNum=0&refId=I2qBnnYBKlyaa1NluVdWEA%3D%3D&trackingId=qFGyi6VLWvFNDWHw1hjtcw%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -192,10 +192,10 @@
       "sourceJobId": "li-segment-specialist-indirect-tax-at-thomson-reuters-4487677958",
       "title": "Segment Specialist, Indirect Tax",
       "company": "Thomson Reuters",
-      "link": "https://cn.linkedin.com/jobs/view/segment-specialist-indirect-tax-at-thomson-reuters-4487677958?position=5&pageNum=0&refId=dXpo5EJ6UcUQWY0X5%2F8glQ%3D%3D&trackingId=roXrQ3RzNVvxn3CzXNOO9g%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/segment-specialist-indirect-tax-at-thomson-reuters-4487677958?position=5&pageNum=0&refId=I2qBnnYBKlyaa1NluVdWEA%3D%3D&trackingId=9DaycuGAnUrVgjsD5%2FYRkA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -206,10 +206,10 @@
       "sourceJobId": "li-senior-solution-architect-at-thomson-reuters-4484832675",
       "title": "Senior Solution Architect",
       "company": "Thomson Reuters",
-      "link": "https://cn.linkedin.com/jobs/view/senior-solution-architect-at-thomson-reuters-4484832675?position=6&pageNum=0&refId=dXpo5EJ6UcUQWY0X5%2F8glQ%3D%3D&trackingId=ax69%2BT%2BfdN3FJ5P0kbmELg%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/senior-solution-architect-at-thomson-reuters-4484832675?position=6&pageNum=0&refId=I2qBnnYBKlyaa1NluVdWEA%3D%3D&trackingId=MtpN1V%2FzSEkCpXzjWQjktQ%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -220,10 +220,108 @@
       "sourceJobId": "li-senior-solution-architect-at-thomson-reuters-4484829745",
       "title": "Senior Solution Architect",
       "company": "Thomson Reuters",
-      "link": "https://cn.linkedin.com/jobs/view/senior-solution-architect-at-thomson-reuters-4484829745?position=7&pageNum=0&refId=dXpo5EJ6UcUQWY0X5%2F8glQ%3D%3D&trackingId=9%2FCfHvhdeSMC042wqpjNkw%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/senior-solution-architect-at-thomson-reuters-4484829745?position=7&pageNum=0&refId=I2qBnnYBKlyaa1NluVdWEA%3D%3D&trackingId=EzcaC%2BTHNRBS22BTfYNaDA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-terminal-sales-sell-side-account-manager-at-bloomberg-4493811676",
+      "title": "Terminal Sales - Sell-side Account Manager",
+      "company": "Bloomberg",
+      "link": "https://cn.linkedin.com/jobs/view/terminal-sales-sell-side-account-manager-at-bloomberg-4493811676?position=1&pageNum=0&refId=i84x%2Blgbrnpq5%2BoFwLo%2FWg%3D%3D&trackingId=3BnaM9mo%2FYftNkJpLxUbig%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-global-financial-crimes-specialist-china-at-bank-of-america-4488728545",
+      "title": "Global Financial Crimes Specialist, China",
+      "company": "Bank of America",
+      "link": "https://cn.linkedin.com/jobs/view/global-financial-crimes-specialist-china-at-bank-of-america-4488728545?position=2&pageNum=0&refId=r6BftisqqveJoWbvkXs2OA%3D%3D&trackingId=k4bG2r5MArgAIYYe7oN5Ag%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-director-head-of-trade-china-global-payments-solutions-shanghai-beijing-at-bank-of-america-4488188825",
+      "title": "Director, Head of Trade China - Global Payments Solutions, Shanghai / Beijing",
+      "company": "Bank of America",
+      "link": "https://cn.linkedin.com/jobs/view/director-head-of-trade-china-global-payments-solutions-shanghai-beijing-at-bank-of-america-4488188825?position=3&pageNum=0&refId=r6BftisqqveJoWbvkXs2OA%3D%3D&trackingId=%2F%2BuCjOoYAsjnB2bCs5gTgw%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-director-head-of-trade-china-global-payments-solutions-shanghai-beijing-at-bank-of-america-4488197525",
+      "title": "Director, Head of Trade China - Global Payments Solutions, Shanghai / Beijing",
+      "company": "Bank of America",
+      "link": "https://cn.linkedin.com/jobs/view/director-head-of-trade-china-global-payments-solutions-shanghai-beijing-at-bank-of-america-4488197525?position=4&pageNum=0&refId=r6BftisqqveJoWbvkXs2OA%3D%3D&trackingId=SwGj%2FLn%2FEgVLuJWpETvDPQ%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-regulatory-reporting-operations-analyst-at-bank-of-america-4489984552",
+      "title": "Regulatory Reporting Operations Analyst",
+      "company": "Bank of America",
+      "link": "https://cn.linkedin.com/jobs/view/regulatory-reporting-operations-analyst-at-bank-of-america-4489984552?position=5&pageNum=0&refId=r6BftisqqveJoWbvkXs2OA%3D%3D&trackingId=jJv2PcwwKhbTccImybzqXg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-vp-investment-manager-pam-multi-asset-fi-at-alliancebernstein-4419416879",
+      "title": "VP/Investment Manager, PAM, Multi-asset & FI",
+      "company": "AllianceBernstein",
+      "link": "https://cn.linkedin.com/jobs/view/vp-investment-manager-pam-multi-asset-fi-at-alliancebernstein-4419416879?position=1&pageNum=0&refId=mt8RcuTJLo%2B73n5tB8re9g%3D%3D&trackingId=TlKRwYYkLLoLV16S8abHxg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-compliance-advisory-manager-at-anz-4496791392",
+      "title": "Compliance Advisory Manager",
+      "company": "ANZ",
+      "link": "https://cn.linkedin.com/jobs/view/compliance-advisory-manager-at-anz-4496791392?position=10&pageNum=0&refId=r6BftisqqveJoWbvkXs2OA%3D%3D&trackingId=BKp3am%2Fn1yHISZEyp9Utcg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -234,10 +332,10 @@
       "sourceJobId": "li-china-irau-credit-analyst-office-icm-at-citi-4496635560",
       "title": "China IRAU - Credit Analyst, Office - ICM",
       "company": "Citi",
-      "link": "https://cn.linkedin.com/jobs/view/china-irau-credit-analyst-office-icm-at-citi-4496635560?position=1&pageNum=0&refId=p2UBlPqtQgNgfcVPG%2BxmCg%3D%3D&trackingId=QPaMXfFZ3g9b9NDWlJQ29w%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/china-irau-credit-analyst-office-icm-at-citi-4496635560?position=1&pageNum=0&refId=yhQv5Jncm1wvCJrgcy5klg%3D%3D&trackingId=LWxhIk7AtrptYPyZTpFLTg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -248,10 +346,10 @@
       "sourceJobId": "li-client-onboarding-sr-analyst-c12-shanghai-at-citi-4496633551",
       "title": "Client Onboarding Sr Analyst - C12 - SHANGHAI",
       "company": "Citi",
-      "link": "https://cn.linkedin.com/jobs/view/client-onboarding-sr-analyst-c12-shanghai-at-citi-4496633551?position=2&pageNum=0&refId=p2UBlPqtQgNgfcVPG%2BxmCg%3D%3D&trackingId=ZHUhMECd04YBe%2Fs%2B2NyzxA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/client-onboarding-sr-analyst-c12-shanghai-at-citi-4496633551?position=2&pageNum=0&refId=yhQv5Jncm1wvCJrgcy5klg%3D%3D&trackingId=BO298WgwVaWoCIzxWUlNFg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -262,10 +360,10 @@
       "sourceJobId": "li-local-fund-custody-team-head-at-citi-4486914710",
       "title": "Local Fund Custody Team Head",
       "company": "Citi",
-      "link": "https://cn.linkedin.com/jobs/view/local-fund-custody-team-head-at-citi-4486914710?position=1&pageNum=0&refId=asy1fUBbPa1YGbd9W7XNmA%3D%3D&trackingId=7ALesJVR5PLh8VgrgoIv9w%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/local-fund-custody-team-head-at-citi-4486914710?position=1&pageNum=0&refId=hKB6hMqmmrbKkWgEKFcpkg%3D%3D&trackingId=gPGQhX%2BJ9p9TPZsNKv7syg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -276,10 +374,10 @@
       "sourceJobId": "li-cash-securities-settlement-china-securities-newco-at-citi-4486926325",
       "title": "Cash Securities Settlement - China Securities NewCo",
       "company": "Citi",
-      "link": "https://cn.linkedin.com/jobs/view/cash-securities-settlement-china-securities-newco-at-citi-4486926325?position=2&pageNum=0&refId=asy1fUBbPa1YGbd9W7XNmA%3D%3D&trackingId=y3BuxsSZpZK9V1TJ8rLCqg%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/cash-securities-settlement-china-securities-newco-at-citi-4486926325?position=2&pageNum=0&refId=hKB6hMqmmrbKkWgEKFcpkg%3D%3D&trackingId=RhwbIRmGmV0Th7CLHOPa%2FA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -290,10 +388,10 @@
       "sourceJobId": "li-assistant-manager-fund-fiduciary-ops-china-at-standard-chartered-4493490584",
       "title": "Assistant Manager, Fund & Fiduciary Ops, China",
       "company": "Standard Chartered",
-      "link": "https://cn.linkedin.com/jobs/view/assistant-manager-fund-fiduciary-ops-china-at-standard-chartered-4493490584?position=8&pageNum=0&refId=p%2BcqNWADPEYPgj6RjpwiYQ%3D%3D&trackingId=19nVrEjQbFtdJhZIS5MOtA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/assistant-manager-fund-fiduciary-ops-china-at-standard-chartered-4493490584?position=3&pageNum=0&refId=hKB6hMqmmrbKkWgEKFcpkg%3D%3D&trackingId=jTybFTWDczGZmyxx8mPKnA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -304,10 +402,10 @@
       "sourceJobId": "li-%E8%AF%81%E5%88%B8%E4%BA%8B%E5%8A%A1%E4%BB%A3%E8%A1%A8%E5%8A%A9%E7%90%86-at-%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E7%B2%BE%E7%A0%94-4493471925",
       "title": "证券事务代表助理",
       "company": "株式会社精研",
-      "link": "https://cn.linkedin.com/jobs/view/%E8%AF%81%E5%88%B8%E4%BA%8B%E5%8A%A1%E4%BB%A3%E8%A1%A8%E5%8A%A9%E7%90%86-at-%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E7%B2%BE%E7%A0%94-4493471925?position=4&pageNum=0&refId=asy1fUBbPa1YGbd9W7XNmA%3D%3D&trackingId=%2BtaN7BioQriYoJFJzXotaA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/%E8%AF%81%E5%88%B8%E4%BA%8B%E5%8A%A1%E4%BB%A3%E8%A1%A8%E5%8A%A9%E7%90%86-at-%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E7%B2%BE%E7%A0%94-4493471925?position=4&pageNum=0&refId=hKB6hMqmmrbKkWgEKFcpkg%3D%3D&trackingId=%2BEDFxgChrUijJDi4xT9ngw%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -318,10 +416,10 @@
       "sourceJobId": "li-asset-management-operations-transfer-agent-analyst-vice-president-associate-at-jpmorganchase-4495274691",
       "title": "Asset Management - Operations - Transfer Agent Analyst - Vice President/Associate",
       "company": "JPMorgan Chase",
-      "link": "https://cn.linkedin.com/jobs/view/asset-management-operations-transfer-agent-analyst-vice-president-associate-at-jpmorganchase-4495274691?position=5&pageNum=0&refId=asy1fUBbPa1YGbd9W7XNmA%3D%3D&trackingId=n3474Epq6VrwoOv7S6AJzA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/asset-management-operations-transfer-agent-analyst-vice-president-associate-at-jpmorganchase-4495274691?position=8&pageNum=0&refId=BYo2aFPF617466lcSNmb3A%3D%3D&trackingId=sndfNfwJl58QkQew%2FDz1Ow%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -332,10 +430,10 @@
       "sourceJobId": "li-alternative-ops-clearance-settlement-trading-ops-associate2-at-state-street-4495252881",
       "title": "Alternative Ops Clearance, Settlement, & Trading Ops, Associate2",
       "company": "State Street",
-      "link": "https://cn.linkedin.com/jobs/view/alternative-ops-clearance-settlement-trading-ops-associate2-at-state-street-4495252881?position=6&pageNum=0&refId=asy1fUBbPa1YGbd9W7XNmA%3D%3D&trackingId=q5eKSrUQGsLXH%2BTNpjuj1g%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/alternative-ops-clearance-settlement-trading-ops-associate2-at-state-street-4495252881?position=6&pageNum=0&refId=hKB6hMqmmrbKkWgEKFcpkg%3D%3D&trackingId=WGZD80URUTo5lgAcnJ0HnQ%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -343,13 +441,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-teller-at-standard-chartered-4494780629",
-      "title": "Teller",
-      "company": "Standard Chartered",
-      "link": "https://cn.linkedin.com/jobs/view/teller-at-standard-chartered-4494780629?position=10&pageNum=0&refId=asy1fUBbPa1YGbd9W7XNmA%3D%3D&trackingId=5n151qBF0T7qUGM2xMaIUg%3D%3D",
+      "sourceJobId": "li-client-implementation-service-associate-2-at-state-street-4488121270",
+      "title": "Client Implementation & Service, Associate 2",
+      "company": "State Street",
+      "link": "https://cn.linkedin.com/jobs/view/client-implementation-service-associate-2-at-state-street-4488121270?position=7&pageNum=0&refId=hKB6hMqmmrbKkWgEKFcpkg%3D%3D&trackingId=ZQNYiNDyzFPxexQSjSi2aw%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -360,10 +458,10 @@
       "sourceJobId": "li-tsco-branch-operations-operator-associate-at-deutsche-bank-4496333922",
       "title": "TSCO - Branch Operations Operator - Associate",
       "company": "Deutsche Bank",
-      "link": "https://cn.linkedin.com/jobs/view/tsco-branch-operations-operator-associate-at-deutsche-bank-4496333922?position=1&pageNum=0&refId=veMgX1XJhuSpup57UAw8rg%3D%3D&trackingId=sZLyrzd3AxmlRb7TzJY8eQ%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/tsco-branch-operations-operator-associate-at-deutsche-bank-4496333922?position=1&pageNum=0&refId=BYo2aFPF617466lcSNmb3A%3D%3D&trackingId=GmF3rDLktY6uWEnr0g3BxQ%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -374,10 +472,10 @@
       "sourceJobId": "li-ib-fixed-income-trading-credit-trader-analyst-associate-at-deutsche-bank-4445213201",
       "title": "IB - Fixed Income Trading, Credit Trader - Analyst/Associate",
       "company": "Deutsche Bank",
-      "link": "https://cn.linkedin.com/jobs/view/ib-fixed-income-trading-credit-trader-analyst-associate-at-deutsche-bank-4445213201?position=2&pageNum=0&refId=veMgX1XJhuSpup57UAw8rg%3D%3D&trackingId=wnKtFUTuNPt5kE3egZX5oQ%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/ib-fixed-income-trading-credit-trader-analyst-associate-at-deutsche-bank-4445213201?position=2&pageNum=0&refId=BYo2aFPF617466lcSNmb3A%3D%3D&trackingId=BWkXL2FbNE2gI4uR1%2Bhqlg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -388,10 +486,10 @@
       "sourceJobId": "li-corporate-bank-trade-finance-lending-sales-originator-director-at-deutsche-bank-4452435776",
       "title": "Corporate Bank - Trade Finance & Lending, Sales/Originator - Director",
       "company": "Deutsche Bank",
-      "link": "https://cn.linkedin.com/jobs/view/corporate-bank-trade-finance-lending-sales-originator-director-at-deutsche-bank-4452435776?position=3&pageNum=0&refId=veMgX1XJhuSpup57UAw8rg%3D%3D&trackingId=azpSDjjDI1X%2F9VDSrRooJA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/corporate-bank-trade-finance-lending-sales-originator-director-at-deutsche-bank-4452435776?position=3&pageNum=0&refId=BYo2aFPF617466lcSNmb3A%3D%3D&trackingId=cFo5JoZFwpIriOqH5r6mnA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -402,10 +500,10 @@
       "sourceJobId": "li-data-scientist-ai-agent-development-vp-t-d-t-o-at-dbs-bank-4495580369",
       "title": "Data Scientist, AI agent development, VP, T&D, T&O",
       "company": "DBS Bank",
-      "link": "https://cn.linkedin.com/jobs/view/data-scientist-ai-agent-development-vp-t-d-t-o-at-dbs-bank-4495580369?position=4&pageNum=0&refId=veMgX1XJhuSpup57UAw8rg%3D%3D&trackingId=G5MQqBYjJRR5dDZ8E%2BMFtA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/data-scientist-ai-agent-development-vp-t-d-t-o-at-dbs-bank-4495580369?position=4&pageNum=0&refId=BYo2aFPF617466lcSNmb3A%3D%3D&trackingId=GWHLgXpBNxMYMKDjVkL36g%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -416,10 +514,10 @@
       "sourceJobId": "li-global-banking-markets-investment-banking-a-share-representative-associate-vice-president-beijing-at-goldman-sachs-4480421686",
       "title": "Global Banking & Markets, Investment Banking, A Share Representative, Associate / Vice President, Beijing",
       "company": "Goldman Sachs",
-      "link": "https://cn.linkedin.com/jobs/view/global-banking-markets-investment-banking-a-share-representative-associate-vice-president-beijing-at-goldman-sachs-4480421686?position=1&pageNum=0&refId=pYHXmsfpUD1S1JZhnPq%2FpA%3D%3D&trackingId=COaHwhiY1cfRl7bv4uNaYw%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/global-banking-markets-investment-banking-a-share-representative-associate-vice-president-beijing-at-goldman-sachs-4480421686?position=1&pageNum=0&refId=mWDnvO3%2B7uHzcp%2B5Ve1k4w%3D%3D&trackingId=mT1P18dOlamYID8jihoKfg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -430,10 +528,10 @@
       "sourceJobId": "li-global-banking-markets-operations-listed-derivatives-local-markets-associate-shenzhen-at-goldman-sachs-4486975871",
       "title": "Global Banking & Markets, Operations Listed Derivatives, Local Markets, Associate, Shenzhen",
       "company": "Goldman Sachs",
-      "link": "https://cn.linkedin.com/jobs/view/global-banking-markets-operations-listed-derivatives-local-markets-associate-shenzhen-at-goldman-sachs-4486975871?position=3&pageNum=0&refId=p%2BcqNWADPEYPgj6RjpwiYQ%3D%3D&trackingId=8YGkyB5F%2BjGaGahwR3avNg%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/global-banking-markets-operations-listed-derivatives-local-markets-associate-shenzhen-at-goldman-sachs-4486975871?position=3&pageNum=0&refId=F1f2NstOKDa9xQzcPL5YnQ%3D%3D&trackingId=cfzMGfLxsWnloV9TdSkayg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -444,10 +542,10 @@
       "sourceJobId": "li-engineering-squad-lead-channels-wealth-management-at-dbs-bank-4495807255",
       "title": "Engineering Squad Lead, Channels, Wealth Management",
       "company": "DBS Bank",
-      "link": "https://cn.linkedin.com/jobs/view/engineering-squad-lead-channels-wealth-management-at-dbs-bank-4495807255?position=4&pageNum=0&refId=p%2BcqNWADPEYPgj6RjpwiYQ%3D%3D&trackingId=wAZSJq7xk%2FeasZCmav%2B0kw%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/engineering-squad-lead-channels-wealth-management-at-dbs-bank-4495807255?position=4&pageNum=0&refId=F1f2NstOKDa9xQzcPL5YnQ%3D%3D&trackingId=3O0Sac8tp7LY5Qn%2FWJFDfA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -455,83 +553,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-%E5%9B%BD%E9%99%85%E8%B4%A2%E5%AF%8C%E4%B8%AD%E5%BF%83%E4%B8%9A%E5%8A%A1%E5%89%AF%E6%80%BB%E7%9B%91-asdr-at-dbs-bank-4495285478",
-      "title": "国际财富中心业务副总监(ASDR)",
+      "sourceJobId": "li-java-developer-frt-at-dbs-bank-4495153165",
+      "title": "Java Developer, FRT",
       "company": "DBS Bank",
-      "link": "https://cn.linkedin.com/jobs/view/%E5%9B%BD%E9%99%85%E8%B4%A2%E5%AF%8C%E4%B8%AD%E5%BF%83%E4%B8%9A%E5%8A%A1%E5%89%AF%E6%80%BB%E7%9B%91-asdr-at-dbs-bank-4495285478?position=10&pageNum=0&refId=veMgX1XJhuSpup57UAw8rg%3D%3D&trackingId=IaUkSecdHQUpQodwmJd5OQ%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/java-developer-frt-at-dbs-bank-4495153165?position=10&pageNum=0&refId=BYo2aFPF617466lcSNmb3A%3D%3D&trackingId=sCXq%2F%2B%2F0Fb%2B4EOktZBrf0w%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-java-software-engineer-workflow-engineering-ib-agency-trading-at-ubs-4494798795",
-      "title": "Java Software engineer, Workflow Engineering, IB Agency Trading",
-      "company": "UBS",
-      "link": "https://cn.linkedin.com/jobs/view/java-software-engineer-workflow-engineering-ib-agency-trading-at-ubs-4494798795?position=3&pageNum=0&refId=WxLa6KiJ%2FrHnvNxryHoo0g%3D%3D&trackingId=pOHzHKsDBVAO0Y2FsY4STg%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-dynamic-graphic-designer-srassc-at-state-street-4496747786",
-      "title": "Dynamic Graphic Designer, SrAssc",
-      "company": "State Street",
-      "link": "https://cn.linkedin.com/jobs/view/dynamic-graphic-designer-srassc-at-state-street-4496747786?position=4&pageNum=0&refId=WxLa6KiJ%2FrHnvNxryHoo0g%3D%3D&trackingId=6Vj5yMjCvVSwycgwfM2hqg%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-supervisory-analyst-editor-designated-quality-review-officer-shanghai-at-citi-4486909830",
-      "title": "Supervisory Analyst / Editor / Designated Quality Review Officer - Shanghai",
-      "company": "Citi",
-      "link": "https://cn.linkedin.com/jobs/view/supervisory-analyst-editor-designated-quality-review-officer-shanghai-at-citi-4486909830?position=5&pageNum=0&refId=WxLa6KiJ%2FrHnvNxryHoo0g%3D%3D&trackingId=KLgcssPZEUVw8wVKnbGPAQ%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-investment-performance-analysis-senior-associate-at-state-street-4489459592",
-      "title": "Investment Performance Analysis, Senior Associate",
-      "company": "State Street",
-      "link": "https://cn.linkedin.com/jobs/view/investment-performance-analysis-senior-associate-at-state-street-4489459592?position=6&pageNum=0&refId=WxLa6KiJ%2FrHnvNxryHoo0g%3D%3D&trackingId=FkBBmRiKokxFezRnYkPw9w%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-execution-services-%E2%80%93-agency-trading-%E2%80%93-apac-algorithmic-trading-java-de-at-ubs-4360981138",
-      "title": "Execution Services – Agency Trading – APAC Algorithmic Trading Java De",
-      "company": "UBS",
-      "link": "https://cn.linkedin.com/jobs/view/execution-services-%E2%80%93-agency-trading-%E2%80%93-apac-algorithmic-trading-java-de-at-ubs-4360981138?position=9&pageNum=0&refId=WxLa6KiJ%2FrHnvNxryHoo0g%3D%3D&trackingId=m5htHfXlCfGVd75gZp357g%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -542,10 +570,10 @@
       "sourceJobId": "li-manager-global-capability-hub-at-fidelity-international-4496724883",
       "title": "Manager - Global Capability Hub",
       "company": "Fidelity International",
-      "link": "https://cn.linkedin.com/jobs/view/manager-global-capability-hub-at-fidelity-international-4496724883?position=2&pageNum=0&refId=WEHgy6H%2FEEs5w3n3kU8Q%2Fg%3D%3D&trackingId=Ir7yEdvVLeQtlVOSu0DUdA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/manager-global-capability-hub-at-fidelity-international-4496724883?position=2&pageNum=0&refId=xY7Fj6dUOfJePLQ%2F8cahXg%3D%3D&trackingId=LDOAxBklrWV06gSJ2apEkg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -556,10 +584,10 @@
       "sourceJobId": "li-senior-manager-gch-at-fidelity-international-4454013059",
       "title": "Senior Manager - GCH",
       "company": "Fidelity International",
-      "link": "https://cn.linkedin.com/jobs/view/senior-manager-gch-at-fidelity-international-4454013059?position=3&pageNum=0&refId=WEHgy6H%2FEEs5w3n3kU8Q%2Fg%3D%3D&trackingId=tBGGFuz3xQS0EgRbKNY12w%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/senior-manager-gch-at-fidelity-international-4454013059?position=3&pageNum=0&refId=xY7Fj6dUOfJePLQ%2F8cahXg%3D%3D&trackingId=FLZvZmbdV7ZU6NWzY3%2B%2Bdg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -570,38 +598,10 @@
       "sourceJobId": "li-society-relations-director-china-at-cfa-institute-4441440931",
       "title": "Society Relations Director, China",
       "company": "CFA Institute",
-      "link": "https://cn.linkedin.com/jobs/view/society-relations-director-china-at-cfa-institute-4441440931?position=2&pageNum=0&refId=NzW0wPjl4Krep65BVlJLFQ%3D%3D&trackingId=B1BfbEK5dKsyJCarn8uS4w%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/society-relations-director-china-at-cfa-institute-4441440931?position=2&pageNum=0&refId=p%2BcGyH%2F4X9RrXjo3md%2B2PA%3D%3D&trackingId=cWhqDN5kzDYJMXzAjHtqnQ%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-director-executive-director-fof-at-global-reachnetworks-co-ltd-4496083045",
-      "title": "Director/Executive Director (FOF)",
-      "company": "Global ReachNetworks Co Ltd",
-      "link": "https://cn.linkedin.com/jobs/view/director-executive-director-fof-at-global-reachnetworks-co-ltd-4496083045?position=4&pageNum=0&refId=bjr1GvesqE9oIBmgCIDgXQ%3D%3D&trackingId=2mB%2Fs3cI2YbIbkuTiC4QTg%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-quant-research-engineer-at-millennium-4444657634",
-      "title": "Quant Research Engineer",
-      "company": "Millennium",
-      "link": "https://cn.linkedin.com/jobs/view/quant-research-engineer-at-millennium-4444657634?position=9&pageNum=0&refId=bjr1GvesqE9oIBmgCIDgXQ%3D%3D&trackingId=GV5aBP2gSOy486VJCuK12w%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -612,10 +612,10 @@
       "sourceJobId": "li-global-banking-markets-electronic-market-making-quant-trader-associate-vice-president-hong-kong-shanghai-at-goldman-sachs-4444583297",
       "title": "Global Banking & Markets, Electronic Market Making Quant Trader, Associate/ Vice President, Hong Kong/ Shanghai",
       "company": "Goldman Sachs",
-      "link": "https://cn.linkedin.com/jobs/view/global-banking-markets-electronic-market-making-quant-trader-associate-vice-president-hong-kong-shanghai-at-goldman-sachs-4444583297?position=2&pageNum=0&refId=pYHXmsfpUD1S1JZhnPq%2FpA%3D%3D&trackingId=ZRkdGwrRmN%2FltEQumXca5A%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/global-banking-markets-electronic-market-making-quant-trader-associate-vice-president-hong-kong-shanghai-at-goldman-sachs-4444583297?position=2&pageNum=0&refId=mWDnvO3%2B7uHzcp%2B5Ve1k4w%3D%3D&trackingId=IxfNlMRI4GtDAmo%2FQh3E4Q%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -626,10 +626,10 @@
       "sourceJobId": "li-human-capital-management-china-campus-recruiter-associate-beijing-at-goldman-sachs-4452948152",
       "title": "Human Capital Management, China Campus Recruiter, Associate, Beijing",
       "company": "Goldman Sachs",
-      "link": "https://cn.linkedin.com/jobs/view/human-capital-management-china-campus-recruiter-associate-beijing-at-goldman-sachs-4452948152?position=4&pageNum=0&refId=pYHXmsfpUD1S1JZhnPq%2FpA%3D%3D&trackingId=wtrQMdYPWdq5JmNAb9aKRA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/human-capital-management-china-campus-recruiter-associate-beijing-at-goldman-sachs-4452948152?position=4&pageNum=0&refId=mWDnvO3%2B7uHzcp%2B5Ve1k4w%3D%3D&trackingId=O6dzThaeH%2FbQVHlNqMX%2B8A%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -640,10 +640,10 @@
       "sourceJobId": "li-asset-wealth-management-private-wealth-management-product-assessment-vice-president-executive-director-shenzhen-shanghai-at-goldman-sachs-4479346673",
       "title": "Asset & Wealth Management, Private Wealth Management, Product Assessment, Vice President/Executive Director, Shenzhen/Shanghai",
       "company": "Goldman Sachs",
-      "link": "https://cn.linkedin.com/jobs/view/asset-wealth-management-private-wealth-management-product-assessment-vice-president-executive-director-shenzhen-shanghai-at-goldman-sachs-4479346673?position=9&pageNum=0&refId=1fMFZwHQjeesWF1%2FEGbrvQ%3D%3D&trackingId=x%2BaSUdNtqfb8ZJcjBTm%2BLg%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/asset-wealth-management-private-wealth-management-product-assessment-vice-president-executive-director-shenzhen-shanghai-at-goldman-sachs-4479346673?position=10&pageNum=0&refId=YIIszDaL00yzKal27dQrRg%3D%3D&trackingId=K6xMrNmFFURtF%2BMFbL0suQ%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -654,10 +654,10 @@
       "sourceJobId": "li-global-banking-markets-equity-sales-trader-analyst-associate-shanghai-at-goldman-sachs-4496299825",
       "title": "Global Banking & Markets, Equity Sales Trader, Analyst/Associate, Shanghai",
       "company": "Goldman Sachs",
-      "link": "https://cn.linkedin.com/jobs/view/global-banking-markets-equity-sales-trader-analyst-associate-shanghai-at-goldman-sachs-4496299825?position=6&pageNum=0&refId=pYHXmsfpUD1S1JZhnPq%2FpA%3D%3D&trackingId=YGX3o0rgBRsiMiZqzcz7fg%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/global-banking-markets-equity-sales-trader-analyst-associate-shanghai-at-goldman-sachs-4496299825?position=6&pageNum=0&refId=mWDnvO3%2B7uHzcp%2B5Ve1k4w%3D%3D&trackingId=dYVVC49n7gLhllce1BnOXQ%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -668,10 +668,10 @@
       "sourceJobId": "li-global-banking-markets-investment-banking-technology-media-and-telecommunications-tmt-analyst-associate-beijing-at-goldman-sachs-4485434784",
       "title": "Global Banking & Markets, Investment Banking, Technology, Media and Telecommunications (TMT), Analyst/Associate, Beijing",
       "company": "Goldman Sachs",
-      "link": "https://cn.linkedin.com/jobs/view/global-banking-markets-investment-banking-technology-media-and-telecommunications-tmt-analyst-associate-beijing-at-goldman-sachs-4485434784?position=7&pageNum=0&refId=pYHXmsfpUD1S1JZhnPq%2FpA%3D%3D&trackingId=LJ%2Bu8ez0ix8ONkfKFvAcXw%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/global-banking-markets-investment-banking-technology-media-and-telecommunications-tmt-analyst-associate-beijing-at-goldman-sachs-4485434784?position=7&pageNum=0&refId=mWDnvO3%2B7uHzcp%2B5Ve1k4w%3D%3D&trackingId=LjBE4Rrv1nAM5iDbPfhD%2FQ%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -682,10 +682,10 @@
       "sourceJobId": "li-asset-wealth-management-external-investing-group-xig-private-alternatives-investment-associate-vp-beijing-at-goldman-sachs-4486774972",
       "title": "Asset & Wealth Management, External Investing Group (XIG) - Private Alternatives Investment, Associate/VP, Beijing",
       "company": "Goldman Sachs",
-      "link": "https://cn.linkedin.com/jobs/view/asset-wealth-management-external-investing-group-xig-private-alternatives-investment-associate-vp-beijing-at-goldman-sachs-4486774972?position=8&pageNum=0&refId=pYHXmsfpUD1S1JZhnPq%2FpA%3D%3D&trackingId=k8IRRN1cd%2BzUGA31CxDfWA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/asset-wealth-management-external-investing-group-xig-private-alternatives-investment-associate-vp-beijing-at-goldman-sachs-4486774972?position=8&pageNum=0&refId=mWDnvO3%2B7uHzcp%2B5Ve1k4w%3D%3D&trackingId=cjukjT0MPtMwDAaEMo3gDA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -696,10 +696,10 @@
       "sourceJobId": "li-msim-china-aml-kyc-operations-director-shenzhen-shanghai-at-morgan-stanley-4492174953",
       "title": "MSIM China, AML&KYC Operations, Director, Shenzhen /Shanghai",
       "company": "Morgan Stanley",
-      "link": "https://cn.linkedin.com/jobs/view/msim-china-aml-kyc-operations-director-shenzhen-shanghai-at-morgan-stanley-4492174953?position=9&pageNum=0&refId=pYHXmsfpUD1S1JZhnPq%2FpA%3D%3D&trackingId=GywwVrjlem%2FZ0OyX%2FKEZKQ%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/msim-china-aml-kyc-operations-director-shenzhen-shanghai-at-morgan-stanley-4492174953?position=9&pageNum=0&refId=mWDnvO3%2B7uHzcp%2B5Ve1k4w%3D%3D&trackingId=vEhoUZfboesq3K9w29HoVw%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -710,10 +710,24 @@
       "sourceJobId": "li-msim-china-institutional-sales-vp-beijing-at-morgan-stanley-4490430825",
       "title": "MSIM China, Institutional Sales, VP, Beijing",
       "company": "Morgan Stanley",
-      "link": "https://cn.linkedin.com/jobs/view/msim-china-institutional-sales-vp-beijing-at-morgan-stanley-4490430825?position=10&pageNum=0&refId=pYHXmsfpUD1S1JZhnPq%2FpA%3D%3D&trackingId=QGO2dXT4eUItJXm70JNH1w%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/msim-china-institutional-sales-vp-beijing-at-morgan-stanley-4490430825?position=10&pageNum=0&refId=mWDnvO3%2B7uHzcp%2B5Ve1k4w%3D%3D&trackingId=%2BnejnXgNK96KhYjuaFLHfA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-manager-cdd-sme-banking-at-standard-chartered-4497608395",
+      "title": "Manager, CDD, SME Banking",
+      "company": "Standard Chartered",
+      "link": "https://cn.linkedin.com/jobs/view/manager-cdd-sme-banking-at-standard-chartered-4497608395?position=5&pageNum=0&refId=F1f2NstOKDa9xQzcPL5YnQ%3D%3D&trackingId=ESKajseqXeXlxnOZly%2BS9A%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -724,10 +738,10 @@
       "sourceJobId": "li-senior-software-engineer-distributed-systems-singapore-china-at-standard-chartered-4496215033",
       "title": "Senior Software Engineer Distributed Systems (Singapore / China)",
       "company": "Standard Chartered",
-      "link": "https://cn.linkedin.com/jobs/view/senior-software-engineer-distributed-systems-singapore-china-at-standard-chartered-4496215033?position=5&pageNum=0&refId=p%2BcqNWADPEYPgj6RjpwiYQ%3D%3D&trackingId=fYT00qtURsMd8r4T%2FmYmXQ%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/senior-software-engineer-distributed-systems-singapore-china-at-standard-chartered-4496215033?position=6&pageNum=0&refId=F1f2NstOKDa9xQzcPL5YnQ%3D%3D&trackingId=bYX5m2CcQBu8lpzymEZO2w%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -738,10 +752,10 @@
       "sourceJobId": "li-markets-operations-head-china-securities-newco-at-citi-4486922428",
       "title": "Markets Operations Head - China Securities NewCo",
       "company": "Citi",
-      "link": "https://cn.linkedin.com/jobs/view/markets-operations-head-china-securities-newco-at-citi-4486922428?position=6&pageNum=0&refId=p%2BcqNWADPEYPgj6RjpwiYQ%3D%3D&trackingId=4Cms2MzGcso1ipiZnSrMSw%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/markets-operations-head-china-securities-newco-at-citi-4486922428?position=7&pageNum=0&refId=F1f2NstOKDa9xQzcPL5YnQ%3D%3D&trackingId=TYJzZ2a1tlYcWcTgYnhkSg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -752,10 +766,10 @@
       "sourceJobId": "li-principal-engineer-group-ai-platforms-at-hsbc-4484459557",
       "title": "Principal Engineer (Group AI Platforms)",
       "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/principal-engineer-group-ai-platforms-at-hsbc-4484459557?position=9&pageNum=0&refId=p%2BcqNWADPEYPgj6RjpwiYQ%3D%3D&trackingId=tSaViZLOmYm9oaUL9lobdg%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/principal-engineer-group-ai-platforms-at-hsbc-4484459557?position=9&pageNum=0&refId=F1f2NstOKDa9xQzcPL5YnQ%3D%3D&trackingId=8qlQyOAERIOZ%2BE2KSCJ3Rw%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -766,10 +780,10 @@
       "sourceJobId": "li-principal-engineer-group-ai-platforms-at-hsbc-4484465376",
       "title": "Principal Engineer (Group AI Platforms)",
       "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/principal-engineer-group-ai-platforms-at-hsbc-4484465376?position=10&pageNum=0&refId=p%2BcqNWADPEYPgj6RjpwiYQ%3D%3D&trackingId=t%2BD0wkcX%2Bh5oU7%2FTJf43Hw%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/principal-engineer-group-ai-platforms-at-hsbc-4484465376?position=10&pageNum=0&refId=F1f2NstOKDa9xQzcPL5YnQ%3D%3D&trackingId=cG7UzSk3BGAbVDd%2BVHrI5Q%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -777,13 +791,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-senior-analyst-strategic-merchants-market-development-at-mastercard-4493084732",
-      "title": "Senior Analyst, Strategic Merchants, Market Development",
-      "company": "Mastercard",
-      "link": "https://cn.linkedin.com/jobs/view/senior-analyst-strategic-merchants-market-development-at-mastercard-4493084732?position=1&pageNum=0&refId=0WmNfgQGhb7Fsj5waQ3rfg%3D%3D&trackingId=xW1xhodSwLiKYZgQico8nA%3D%3D",
+      "sourceJobId": "li-lead-rotating-equipment-engineer-at-ineos-4495579318",
+      "title": "Lead Rotating Equipment Engineer",
+      "company": "INEOS",
+      "link": "https://cn.linkedin.com/jobs/view/lead-rotating-equipment-engineer-at-ineos-4495579318?position=1&pageNum=0&refId=UYk4ydBg5nhWRVcT3we3Kw%3D%3D&trackingId=0B%2FgGvomi0TfPLQDklj6wQ%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -791,13 +805,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-director-product-management-customer-acquisition-and-engagement-at-mastercard-4466903836",
-      "title": "Director, Product Management, Customer Acquisition and Engagement",
-      "company": "Mastercard",
-      "link": "https://cn.linkedin.com/jobs/view/director-product-management-customer-acquisition-and-engagement-at-mastercard-4466903836?position=2&pageNum=0&refId=0WmNfgQGhb7Fsj5waQ3rfg%3D%3D&trackingId=QBflsdbmlT8xzmGi9DgouA%3D%3D",
+      "sourceJobId": "li-senior-associate-investment-fund-analyst-at-fidelity-international-4489936841",
+      "title": "Senior Associate - Investment Fund Analyst",
+      "company": "Fidelity International",
+      "link": "https://cn.linkedin.com/jobs/view/senior-associate-investment-fund-analyst-at-fidelity-international-4489936841?position=5&pageNum=0&refId=UYk4ydBg5nhWRVcT3we3Kw%3D%3D&trackingId=jYB0sbE8KPKLQG88mU8osA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -805,13 +819,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-manager-specialist-sales-at-mastercard-4476409812",
-      "title": "Manager, Specialist Sales",
-      "company": "Mastercard",
-      "link": "https://cn.linkedin.com/jobs/view/manager-specialist-sales-at-mastercard-4476409812?position=3&pageNum=0&refId=0WmNfgQGhb7Fsj5waQ3rfg%3D%3D&trackingId=z2JToz8KQ6cg7W9u8WlqhA%3D%3D",
+      "sourceJobId": "li-lead-rotating-equipment-engineer-at-ineos-aromatics-4493865576",
+      "title": "Lead Rotating Equipment Engineer",
+      "company": "INEOS Aromatics",
+      "link": "https://cn.linkedin.com/jobs/view/lead-rotating-equipment-engineer-at-ineos-aromatics-4493865576?position=7&pageNum=0&refId=UYk4ydBg5nhWRVcT3we3Kw%3D%3D&trackingId=%2BofpljfoRGtlvKTfvXvi3Q%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -819,657 +833,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-manager-transfer-solutions-at-mastercard-4447399155",
-      "title": "Manager, Transfer Solutions",
-      "company": "Mastercard",
-      "link": "https://cn.linkedin.com/jobs/view/manager-transfer-solutions-at-mastercard-4447399155?position=4&pageNum=0&refId=0WmNfgQGhb7Fsj5waQ3rfg%3D%3D&trackingId=mUtPXmdwLxIh29GdZC%2BrlA%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-director-services-business-development-at-mastercard-4484310636",
-      "title": "Director, Services Business Development",
-      "company": "Mastercard",
-      "link": "https://cn.linkedin.com/jobs/view/director-services-business-development-at-mastercard-4484310636?position=5&pageNum=0&refId=0WmNfgQGhb7Fsj5waQ3rfg%3D%3D&trackingId=4qtNTbZJXBRBeKmmP%2FDWbg%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-senior-analyst-meeting-travel-services-at-mastercard-4478668798",
-      "title": "Senior Analyst, Meeting & Travel Services",
-      "company": "Mastercard",
-      "link": "https://cn.linkedin.com/jobs/view/senior-analyst-meeting-travel-services-at-mastercard-4478668798?position=6&pageNum=0&refId=0WmNfgQGhb7Fsj5waQ3rfg%3D%3D&trackingId=HipMrNlHnLsDu3%2BOHuJR2A%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-wealth-planner-fiduciary-trust-at-gravitas-recruitment-group-global-ltd-4495687462",
-      "title": "Wealth Planner - Fiduciary Trust",
-      "company": "Gravitas Recruitment Group (Global) Ltd",
-      "link": "https://cn.linkedin.com/jobs/view/wealth-planner-fiduciary-trust-at-gravitas-recruitment-group-global-ltd-4495687462?position=4&pageNum=0&refId=1fMFZwHQjeesWF1%2FEGbrvQ%3D%3D&trackingId=eTacFm06HxJb6g5kRdHZ9A%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-%E8%B5%84%E6%B7%B1%E8%B4%A2%E5%AF%8C%E5%8F%8A%E8%B4%A2%E5%8A%A1%E8%A7%84%E5%88%92%E6%80%BB%E7%9B%91-experienced-wealth-and-financial-specialist-5f-at-hsbc-4487763255",
-      "title": "资深财富及财务规划总监 Experienced Wealth and Financial Specialist (5F)",
-      "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/%E8%B5%84%E6%B7%B1%E8%B4%A2%E5%AF%8C%E5%8F%8A%E8%B4%A2%E5%8A%A1%E8%A7%84%E5%88%92%E6%80%BB%E7%9B%91-experienced-wealth-and-financial-specialist-5f-at-hsbc-4487763255?position=3&pageNum=0&refId=1fMFZwHQjeesWF1%2FEGbrvQ%3D%3D&trackingId=NFL4XNt27%2BFdofZncJbh2Q%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-%E8%B4%A2%E5%AF%8C%E5%8F%8A%E8%B4%A2%E5%8A%A1%E8%A7%84%E5%88%92%E6%80%BB%E7%9B%91-senior-wealth-and-financial-specialist-6e-at-hsbc-4487766041",
-      "title": "财富及财务规划总监 Senior Wealth and Financial Specialist (6E)",
-      "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/%E8%B4%A2%E5%AF%8C%E5%8F%8A%E8%B4%A2%E5%8A%A1%E8%A7%84%E5%88%92%E6%80%BB%E7%9B%91-senior-wealth-and-financial-specialist-6e-at-hsbc-4487766041?position=2&pageNum=0&refId=1fMFZwHQjeesWF1%2FEGbrvQ%3D%3D&trackingId=t0jJrA%2B4Rg4Gc9plCPLqBg%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-senior-investment-advisor-at-standard-chartered-4496609487",
-      "title": "Senior Investment Advisor",
-      "company": "Standard Chartered",
-      "link": "https://cn.linkedin.com/jobs/view/senior-investment-advisor-at-standard-chartered-4496609487?position=9&pageNum=0&refId=6PKAE%2FRJ81I3V5Ymm08qWQ%3D%3D&trackingId=k%2BzxcjyUQmcAxLnnoUQ%2BEw%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-%E9%9B%B6%E9%A3%9F%E6%B8%A0%E9%81%93%E5%AE%A2%E6%88%B7%E7%BB%8F%E7%90%86-at-%E5%BA%B7%E5%B8%88%E5%82%85-kangshifu-4495125107",
-      "title": "零食渠道客户经理",
-      "company": "康师傅 (KangShiFu)",
-      "link": "https://cn.linkedin.com/jobs/view/%E9%9B%B6%E9%A3%9F%E6%B8%A0%E9%81%93%E5%AE%A2%E6%88%B7%E7%BB%8F%E7%90%86-at-%E5%BA%B7%E5%B8%88%E5%82%85-kangshifu-4495125107?position=6&pageNum=0&refId=NzW0wPjl4Krep65BVlJLFQ%3D%3D&trackingId=pIeVTpp4gxLyjOxxgghrAQ%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-%E7%BB%8F%E7%90%86%EF%BC%8C%E5%85%A8%E5%9B%BD%E9%87%8D%E7%82%B9%E5%AE%A2%E6%88%B7-%E4%B8%8A%E6%B5%B7-at-%E7%AC%AC%E4%B8%80%E4%B8%89%E5%85%B1-4493494091",
-      "title": "经理，全国重点客户-上海",
-      "company": "第一三共",
-      "link": "https://cn.linkedin.com/jobs/view/%E7%BB%8F%E7%90%86%EF%BC%8C%E5%85%A8%E5%9B%BD%E9%87%8D%E7%82%B9%E5%AE%A2%E6%88%B7-%E4%B8%8A%E6%B5%B7-at-%E7%AC%AC%E4%B8%80%E4%B8%89%E5%85%B1-4493494091?position=7&pageNum=0&refId=NzW0wPjl4Krep65BVlJLFQ%3D%3D&trackingId=MMiMikqbjuey%2BUCegijAJQ%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-software-engineer-china-connectivity-ib-agency-trading-at-ubs-4483845174",
-      "title": "Software Engineer, China, Connectivity, IB Agency Trading",
-      "company": "UBS",
-      "link": "https://cn.linkedin.com/jobs/view/software-engineer-china-connectivity-ib-agency-trading-at-ubs-4483845174?position=2&pageNum=0&refId=l0S5%2BJkYE4zVQFtAxSTsCQ%3D%3D&trackingId=tFUKrcO915qu6qfrqsW17Q%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-ib-operations-securities-specialist-at-ubs-4486022606",
-      "title": "IB Operations - Securities Specialist",
-      "company": "UBS",
-      "link": "https://cn.linkedin.com/jobs/view/ib-operations-securities-specialist-at-ubs-4486022606?position=3&pageNum=0&refId=l0S5%2BJkYE4zVQFtAxSTsCQ%3D%3D&trackingId=MigsWTIcHdRfdEpGdlm%2FCA%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-ib-operations-middle-office-specialist-at-ubs-4486017771",
-      "title": "IB operations-Middle Office specialist",
-      "company": "UBS",
-      "link": "https://cn.linkedin.com/jobs/view/ib-operations-middle-office-specialist-at-ubs-4486017771?position=4&pageNum=0&refId=l0S5%2BJkYE4zVQFtAxSTsCQ%3D%3D&trackingId=XSKCTD05Z259nZftkg8ERA%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-icls-client-maintenance-pkr-specialist-at-ubs-4486028695",
-      "title": "ICLS - Client Maintenance - PKR Specialist",
-      "company": "UBS",
-      "link": "https://cn.linkedin.com/jobs/view/icls-client-maintenance-pkr-specialist-at-ubs-4486028695?position=6&pageNum=0&refId=l0S5%2BJkYE4zVQFtAxSTsCQ%3D%3D&trackingId=hs84zl0THq7ANmT2scBexw%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-quant-ai-developer-global-markets-at-ubs-4486353987",
-      "title": "Quant/AI Developer, Global Markets",
-      "company": "UBS",
-      "link": "https://cn.linkedin.com/jobs/view/quant-ai-developer-global-markets-at-ubs-4486353987?position=7&pageNum=0&refId=l0S5%2BJkYE4zVQFtAxSTsCQ%3D%3D&trackingId=EdVVlgwva35A3kvXlc2KWw%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-icls-client-maintenance-pkr-specialist-at-ubs-4486033593",
-      "title": "ICLS - Client Maintenance - PKR Specialist",
-      "company": "UBS",
-      "link": "https://cn.linkedin.com/jobs/view/icls-client-maintenance-pkr-specialist-at-ubs-4486033593?position=8&pageNum=0&refId=l0S5%2BJkYE4zVQFtAxSTsCQ%3D%3D&trackingId=JH%2FQbzZRcogAOU4WCH7ezA%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-quantitative-analyst-cross-asset-financing-at-ubs-4480236800",
-      "title": "Quantitative Analyst - Cross Asset Financing",
-      "company": "UBS",
-      "link": "https://cn.linkedin.com/jobs/view/quantitative-analyst-cross-asset-financing-at-ubs-4480236800?position=9&pageNum=0&refId=l0S5%2BJkYE4zVQFtAxSTsCQ%3D%3D&trackingId=chjRihT%2F0u5Rop%2BCRsBt7Q%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-quantitative-analyst-cross-asset-financing-at-ubs-4480252011",
-      "title": "Quantitative Analyst - Cross Asset Financing",
-      "company": "UBS",
-      "link": "https://cn.linkedin.com/jobs/view/quantitative-analyst-cross-asset-financing-at-ubs-4480252011?position=10&pageNum=0&refId=l0S5%2BJkYE4zVQFtAxSTsCQ%3D%3D&trackingId=N0x8KYupKt7kteiOyHyq0A%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-consultant-talent-acquisition-at-visa-4496345327",
-      "title": "Consultant, Talent Acquisition",
-      "company": "Visa",
-      "link": "https://cn.linkedin.com/jobs/view/consultant-talent-acquisition-at-visa-4496345327?position=1&pageNum=0&refId=4QaEdzoYTHir4g4IZK7XXQ%3D%3D&trackingId=OHZv3hiTXWdN5qs6tLQVDw%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-director-consumer-marketing-china-at-visa-4495253749",
-      "title": "Director, Consumer Marketing, China",
-      "company": "Visa",
-      "link": "https://cn.linkedin.com/jobs/view/director-consumer-marketing-china-at-visa-4495253749?position=2&pageNum=0&refId=4QaEdzoYTHir4g4IZK7XXQ%3D%3D&trackingId=de3%2FzCtT7XLRiJXec3CkKw%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-senior-director-ecosystem-products-china-at-visa-4489943394",
-      "title": "Senior Director, Ecosystem Products, China",
-      "company": "Visa",
-      "link": "https://cn.linkedin.com/jobs/view/senior-director-ecosystem-products-china-at-visa-4489943394?position=3&pageNum=0&refId=4QaEdzoYTHir4g4IZK7XXQ%3D%3D&trackingId=29hOdDgqldfgFcJPTvYsXQ%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-director-core-payment-processing-products-china-at-visa-4489933651",
-      "title": "Director, Core Payment & Processing Products, China",
-      "company": "Visa",
-      "link": "https://cn.linkedin.com/jobs/view/director-core-payment-processing-products-china-at-visa-4489933651?position=4&pageNum=0&refId=4QaEdzoYTHir4g4IZK7XXQ%3D%3D&trackingId=nD2cnPfRLnFdzoz6KhPxfw%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-director-consumer-value-proposition-growth-china-at-visa-4489941462",
-      "title": "Director, Consumer Value Proposition & Growth, China",
-      "company": "Visa",
-      "link": "https://cn.linkedin.com/jobs/view/director-consumer-value-proposition-growth-china-at-visa-4489941462?position=5&pageNum=0&refId=4QaEdzoYTHir4g4IZK7XXQ%3D%3D&trackingId=18uUQTa7IVjZQPiVlqd1yw%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-asset-wealth-management-private-wealth-management-portfolio-management-group-vice-president-hong-kong-at-goldman-sachs-4496610336",
-      "title": "Asset & Wealth Management, Private Wealth Management, Portfolio Management Group, Vice President, Hong Kong",
-      "company": "Goldman Sachs",
-      "link": "https://hk.linkedin.com/jobs/view/asset-wealth-management-private-wealth-management-portfolio-management-group-vice-president-hong-kong-at-goldman-sachs-4496610336?position=1&pageNum=0&refId=B4LyXoT9ftdzeQiXZamWpA%3D%3D&trackingId=m%2B%2BvPdbJyjgQFFEfmnEX8Q%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-asset-wealth-management-fixed-income-custom-fixed-income-and-wealth-solutions-client-portfolio-manager-vice-president-hong-kong-at-goldman-sachs-4496605643",
-      "title": "Asset & Wealth Management, Fixed Income, Custom Fixed Income and Wealth Solutions, Client Portfolio Manager, Vice President, Hong Kong",
-      "company": "Goldman Sachs",
-      "link": "https://hk.linkedin.com/jobs/view/asset-wealth-management-fixed-income-custom-fixed-income-and-wealth-solutions-client-portfolio-manager-vice-president-hong-kong-at-goldman-sachs-4496605643?position=2&pageNum=0&refId=B4LyXoT9ftdzeQiXZamWpA%3D%3D&trackingId=hfDHydypvvGR1d6%2BHwnCBg%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-external-asset-manager-at-ips-group-4480739876",
-      "title": "External Asset Manager",
-      "company": "IPS Group",
-      "link": "https://hk.linkedin.com/jobs/view/external-asset-manager-at-ips-group-4480739876?position=3&pageNum=0&refId=B4LyXoT9ftdzeQiXZamWpA%3D%3D&trackingId=RHGf6TXsGPUACLlxdfjnYg%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-investment-counsellor-private-banking-vp-ed-at-hays-4497279209",
-      "title": "Investment Counsellor - Private Banking (VP-ED)",
-      "company": "Hays",
-      "link": "https://hk.linkedin.com/jobs/view/investment-counsellor-private-banking-vp-ed-at-hays-4497279209?position=4&pageNum=0&refId=B4LyXoT9ftdzeQiXZamWpA%3D%3D&trackingId=I%2B5oAe09NfQGylfpUpNmLA%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-portfolio-performance-associate-private-equity-asia-at-manulife-4496292564",
-      "title": "Portfolio Performance Associate, Private Equity Asia",
-      "company": "Manulife",
-      "link": "https://hk.linkedin.com/jobs/view/portfolio-performance-associate-private-equity-asia-at-manulife-4496292564?position=8&pageNum=0&refId=IQ1UOo0KYoZXjFiAa9r0SQ%3D%3D&trackingId=J6k1hD0TeYaKxwjQ7VRDnw%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-quant-trader-quant-portfolio-manager-crypto-us-equities-at-adecco-4496273543",
-      "title": "Quant Trader / Quant Portfolio Manager (Crypto & US Equities)",
-      "company": "Adecco",
-      "link": "https://hk.linkedin.com/jobs/view/quant-trader-quant-portfolio-manager-crypto-us-equities-at-adecco-4496273543?position=6&pageNum=0&refId=B4LyXoT9ftdzeQiXZamWpA%3D%3D&trackingId=7%2BYgYFbWeouv14ksx0O7xg%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-fixed-income-specialist-at-julius-baer-4489432036",
-      "title": "Fixed Income Specialist",
-      "company": "Julius Baer",
-      "link": "https://hk.linkedin.com/jobs/view/fixed-income-specialist-at-julius-baer-4489432036?position=7&pageNum=0&refId=B4LyXoT9ftdzeQiXZamWpA%3D%3D&trackingId=q%2BpYjOCVEW3HdyfD4j2s%2Fw%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-leading-asset-manager-director-investment-operations-at-robert-half-4497271156",
-      "title": "Leading Asset Manager - Director, Investment Operations",
-      "company": "Robert Half",
-      "link": "https://hk.linkedin.com/jobs/view/leading-asset-manager-director-investment-operations-at-robert-half-4497271156?position=2&pageNum=0&refId=rjrjRB0ADOf2qjsHrjzWzg%3D%3D&trackingId=Va5M%2FqlX3F3uV717ERWG4A%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-growing-hedge-fund-fund-ops-1-5mil-for-top-performers-at-robert-half-4497258890",
-      "title": "Growing Hedge Fund - Fund Ops | 1.5mil for top performers",
-      "company": "Robert Half",
-      "link": "https://hk.linkedin.com/jobs/view/growing-hedge-fund-fund-ops-1-5mil-for-top-performers-at-robert-half-4497258890?position=1&pageNum=0&refId=IQ1UOo0KYoZXjFiAa9r0SQ%3D%3D&trackingId=KvFE1Pnlcp%2Bv4h4YPdijcA%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-senior-operations-manager-at-yg-links-4496717111",
-      "title": "Senior Operations Manager",
-      "company": "YG LINKS",
-      "link": "https://hk.linkedin.com/jobs/view/senior-operations-manager-at-yg-links-4496717111?position=9&pageNum=0&refId=rjrjRB0ADOf2qjsHrjzWzg%3D%3D&trackingId=KaeZYVJtB%2F9EtPe%2Fei%2F3gw%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-client-associate-fund-management-at-fis-4496725500",
-      "title": "Client Associate, Fund Management",
-      "company": "FIS",
-      "link": "https://hk.linkedin.com/jobs/view/client-associate-fund-management-at-fis-4496725500?position=4&pageNum=0&refId=IQ1UOo0KYoZXjFiAa9r0SQ%3D%3D&trackingId=LSVEKMU6U11LAC04B15k7Q%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-operation-associate-for-ficc-at-alpha-access-limited-4496295307",
-      "title": "Operation Associate for FICC",
-      "company": "Alpha Access Limited",
-      "link": "https://hk.linkedin.com/jobs/view/operation-associate-for-ficc-at-alpha-access-limited-4496295307?position=5&pageNum=0&refId=IQ1UOo0KYoZXjFiAa9r0SQ%3D%3D&trackingId=JcEurhnJz%2Fs9VmS%2Bpw04ig%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-middle-office-specialist-at-charterhouse-partnership-4495128428",
-      "title": "Middle Office Specialist",
-      "company": "Charterhouse Partnership",
-      "link": "https://hk.linkedin.com/jobs/view/middle-office-specialist-at-charterhouse-partnership-4495128428?position=6&pageNum=0&refId=IQ1UOo0KYoZXjFiAa9r0SQ%3D%3D&trackingId=gyIC8Niqc0UF%2BmnaFzVcXg%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-senior-finance-manager-private-equity-at-vox-partners-group-4496278652",
-      "title": "Senior Finance Manager - Private Equity",
-      "company": "Vox Partners Group",
-      "link": "https://hk.linkedin.com/jobs/view/senior-finance-manager-private-equity-at-vox-partners-group-4496278652?position=7&pageNum=0&refId=IQ1UOo0KYoZXjFiAa9r0SQ%3D%3D&trackingId=mQHydAhZi6SzLbBf343PcA%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-vice-president-equities-delta-one-middle-office-senior-manager-at-citi-4496623929",
-      "title": "Vice President, Equities Delta One Middle Office Senior Manager",
-      "company": "Citi",
-      "link": "https://hk.linkedin.com/jobs/view/vice-president-equities-delta-one-middle-office-senior-manager-at-citi-4496623929?position=3&pageNum=0&refId=rjrjRB0ADOf2qjsHrjzWzg%3D%3D&trackingId=eCgCsP55jPpOc7yTQPiEyg%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-director-equities-post-trade-product-at-barclays-4494875618",
-      "title": "Director - Equities Post Trade Product",
-      "company": "Barclays",
-      "link": "https://hk.linkedin.com/jobs/view/director-equities-post-trade-product-at-barclays-4494875618?position=4&pageNum=0&refId=rjrjRB0ADOf2qjsHrjzWzg%3D%3D&trackingId=oBa2mtGolb%2FkmB%2F2ERBoAA%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-vp-head-of-synthetic-etf-d1-middle-office-at-barclays-4493896918",
-      "title": "VP - Head of Synthetic, ETF & D1 Middle Office",
-      "company": "Barclays",
-      "link": "https://hk.linkedin.com/jobs/view/vp-head-of-synthetic-etf-d1-middle-office-at-barclays-4493896918?position=5&pageNum=0&refId=rjrjRB0ADOf2qjsHrjzWzg%3D%3D&trackingId=5FU0JuE2LpN8GSNG%2B1NaBA%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-assistant-vice-president-equities-delta-one-middle-office-senior-analyst-at-citi-4496629774",
-      "title": "Assistant Vice President, Equities Delta One Middle Office Senior Analyst",
-      "company": "Citi",
-      "link": "https://hk.linkedin.com/jobs/view/assistant-vice-president-equities-delta-one-middle-office-senior-analyst-at-citi-4496629774?position=8&pageNum=0&refId=rjrjRB0ADOf2qjsHrjzWzg%3D%3D&trackingId=iFV5niZ2XqrMJqusDD3LpQ%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-institutional-relationship-manager-at-ramsey-portia-4497096609",
-      "title": "Institutional Relationship Manager",
-      "company": "Ramsey Portia",
-      "link": "https://hk.linkedin.com/jobs/view/institutional-relationship-manager-at-ramsey-portia-4497096609?position=1&pageNum=0&refId=ZDCxhvEEz5qRmWIwedlIbQ%3D%3D&trackingId=F6R4zS17U%2BMllolNd7jUFg%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-vice-president-director-equity-research-product-management-at-jefferies-4496270844",
-      "title": "Vice President / Director, Equity Research Product Management",
-      "company": "Jefferies",
-      "link": "https://hk.linkedin.com/jobs/view/vice-president-director-equity-research-product-management-at-jefferies-4496270844?position=9&pageNum=0&refId=g8tVbKJ3gZWDu8svyrk6yA%3D%3D&trackingId=Un%2Bg1jMTC%2BHg3b2juzO%2BRw%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-client-servicing-manager-institutional-clients-korean-speaking-%E2%80%93-global-asset-manager-at-profile-executive-search-4497287004",
-      "title": "Client Servicing Manager, Institutional Clients (Korean Speaking) – Global Asset Manager",
-      "company": "Profile Executive Search",
-      "link": "https://hk.linkedin.com/jobs/view/client-servicing-manager-institutional-clients-korean-speaking-%E2%80%93-global-asset-manager-at-profile-executive-search-4497287004?position=3&pageNum=0&refId=77wpXIYClW98OhBlVu5HYQ%3D%3D&trackingId=EoYg2j0aHQrpwK2nSSiOow%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-client-success-analyst-at-nasdaq-4489460161",
-      "title": "Client Success Analyst",
-      "company": "Nasdaq",
-      "link": "https://hk.linkedin.com/jobs/view/client-success-analyst-at-nasdaq-4489460161?position=10&pageNum=0&refId=77wpXIYClW98OhBlVu5HYQ%3D%3D&trackingId=jiilZY01Zy9yW8LKMHGPkw%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-asset-management-global-client-group-regional-head-of-insurance-solutions-at-bnp-paribas-asset-management-4493635431",
-      "title": "Asset Management - Global Client Group - Regional Head of Insurance Solutions",
-      "company": "BNP Paribas Asset Management",
-      "link": "https://hk.linkedin.com/jobs/view/asset-management-global-client-group-regional-head-of-insurance-solutions-at-bnp-paribas-asset-management-4493635431?position=5&pageNum=0&refId=ZDCxhvEEz5qRmWIwedlIbQ%3D%3D&trackingId=EW5BwiYK1orE1SbAZXSSvQ%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-principal-bxci-insurance-sales-at-blackstone-4496266078",
-      "title": "Principal, BXCI Insurance Sales",
-      "company": "Blackstone",
-      "link": "https://hk.linkedin.com/jobs/view/principal-bxci-insurance-sales-at-blackstone-4496266078?position=9&pageNum=0&refId=ZDCxhvEEz5qRmWIwedlIbQ%3D%3D&trackingId=eSzc173U7BoqVZasjBiXBQ%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-international-private-bank-relationship-partner-hong-kong-market-at-jpmorganchase-4436925384",
-      "title": "International Private Bank, Relationship Partner - Hong Kong Market",
+      "sourceJobId": "li-amc-head-of-client-technology-vp-at-jpmorganchase-4422333879",
+      "title": "AMC - Head of Client Technology - VP",
       "company": "JPMorgan Chase",
-      "link": "https://hk.linkedin.com/jobs/view/international-private-bank-relationship-partner-hong-kong-market-at-jpmorganchase-4436925384?position=1&pageNum=0&refId=77wpXIYClW98OhBlVu5HYQ%3D%3D&trackingId=5olJxbCWQIIhV%2Btdua1wbw%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "link": "https://cn.linkedin.com/jobs/view/amc-head-of-client-technology-vp-at-jpmorganchase-4422333879?position=2&pageNum=0&refId=jjttU9PsF7Zte65gZfosnQ%3D%3D&trackingId=8S89ceI7A4HZU%2B%2FGChJREw%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1477,13 +847,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-assistant-manager-customer-service-rm-support-nbfi-corporate-banking-at-cornerstone-global-partners-cgp-group-4471384086",
-      "title": "Assistant Manager (Customer Service / RM Support), NBFI Corporate Banking",
-      "company": "Cornerstone Global Partners (CGP Group)",
-      "link": "https://hk.linkedin.com/jobs/view/assistant-manager-customer-service-rm-support-nbfi-corporate-banking-at-cornerstone-global-partners-cgp-group-4471384086?position=5&pageNum=0&refId=77wpXIYClW98OhBlVu5HYQ%3D%3D&trackingId=qopSCwEEJjwCOtXBKwPzGA%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-amc-senior-quantitative-researcher-head-of-quant-research-executive-director-at-jpmorganchase-4496335441",
+      "title": "AMC-Senior Quantitative Researcher/Head of Quant Research-Executive Director",
+      "company": "JPMorgan Chase",
+      "link": "https://cn.linkedin.com/jobs/view/amc-senior-quantitative-researcher-head-of-quant-research-executive-director-at-jpmorganchase-4496335441?position=3&pageNum=0&refId=jjttU9PsF7Zte65gZfosnQ%3D%3D&trackingId=Q4GiTK6TXZDGVPsWJ%2Bsqsg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1491,13 +861,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-senior-manager-client-service-hsbc-global-asset-management-at-hsbc-4489463600",
-      "title": "Senior Manager, Client Service - HSBC Global Asset Management",
-      "company": "HSBC",
-      "link": "https://hk.linkedin.com/jobs/view/senior-manager-client-service-hsbc-global-asset-management-at-hsbc-4489463600?position=6&pageNum=0&refId=77wpXIYClW98OhBlVu5HYQ%3D%3D&trackingId=Sr9C%2FADImGqVcmZ6J8ZlRw%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-asset-management-data-engineer-investment-at-jpmorganchase-4318292247",
+      "title": "Asset Management - Data Engineer, Investment",
+      "company": "JPMorgan Chase",
+      "link": "https://cn.linkedin.com/jobs/view/asset-management-data-engineer-investment-at-jpmorganchase-4318292247?position=4&pageNum=0&refId=jjttU9PsF7Zte65gZfosnQ%3D%3D&trackingId=IOmtWP8d6Fo6GUWlFB8OdA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1505,13 +875,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-assistant-relationship-manager-global-private-banking-at-hays-4496712395",
-      "title": "Assistant Relationship Manager, Global Private Banking",
-      "company": "Hays",
-      "link": "https://hk.linkedin.com/jobs/view/assistant-relationship-manager-global-private-banking-at-hays-4496712395?position=9&pageNum=0&refId=77wpXIYClW98OhBlVu5HYQ%3D%3D&trackingId=CNeEetWrCwLcfMUtSWbebw%3D%3D",
-      "location": "HK",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-compliance-and-operational-risk-technology-testing-specialist-senior-associate-at-jpmorganchase-4496338208",
+      "title": "Compliance and Operational Risk Technology Testing Specialist - Senior Associate",
+      "company": "JPMorgan Chase",
+      "link": "https://cn.linkedin.com/jobs/view/compliance-and-operational-risk-technology-testing-specialist-senior-associate-at-jpmorganchase-4496338208?position=5&pageNum=0&refId=jjttU9PsF7Zte65gZfosnQ%3D%3D&trackingId=C%2Ff%2B7ppyPEteDmmccARgTA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1519,13 +889,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-director-custody-lead-securities-services-ops-transformation-at-standard-chartered-singapore-4496257817",
-      "title": "Director, Custody Lead, Securities Services Ops Transformation",
-      "company": "Standard Chartered Singapore",
-      "link": "https://sg.linkedin.com/jobs/view/director-custody-lead-securities-services-ops-transformation-at-standard-chartered-singapore-4496257817?position=10&pageNum=0&refId=%2FeKhTeRLuWTUJrvYdNylyg%3D%3D&trackingId=s%2BY%2F0TBzxsdBanzEfMpAkA%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-asset-management-ai-algorithm-engineer-associate-vp-at-jpmorganchase-4419971314",
+      "title": "Asset Management - AI Algorithm Engineer - Associate/VP",
+      "company": "JPMorgan Chase",
+      "link": "https://cn.linkedin.com/jobs/view/asset-management-ai-algorithm-engineer-associate-vp-at-jpmorganchase-4419971314?position=6&pageNum=0&refId=jjttU9PsF7Zte65gZfosnQ%3D%3D&trackingId=%2Bj37Kz8fC3pZFvIdOUfDng%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1533,13 +903,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-securities-transfer-specialist-at-julius-baer-4480901851",
-      "title": "Securities Transfer Specialist",
-      "company": "Julius Baer",
-      "link": "https://sg.linkedin.com/jobs/view/securities-transfer-specialist-at-julius-baer-4480901851?position=9&pageNum=0&refId=%2FeKhTeRLuWTUJrvYdNylyg%3D%3D&trackingId=VbVs4rEfUxfUIwe4IJW1bg%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-amc-quantitative-researcher-vp-at-jpmorganchase-4488148016",
+      "title": "AMC-Quantitative Researcher -VP",
+      "company": "JPMorgan Chase",
+      "link": "https://cn.linkedin.com/jobs/view/amc-quantitative-researcher-vp-at-jpmorganchase-4488148016?position=7&pageNum=0&refId=jjttU9PsF7Zte65gZfosnQ%3D%3D&trackingId=WoHdWxaHu2XlX9QuLCqHrg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1547,279 +917,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-specialist-markets-client-onboarding-manager-at-standard-chartered-4497286010",
-      "title": "Specialist, Markets Client Onboarding Manager",
-      "company": "Standard Chartered",
-      "link": "https://sg.linkedin.com/jobs/view/specialist-markets-client-onboarding-manager-at-standard-chartered-4497286010?position=7&pageNum=0&refId=H2QPsi70lQlS%2Futzisbvng%3D%3D&trackingId=XksPnAYKrMNwNCGDdOWJvA%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-associate-investment-operations-fixed-income-at-gravitas-recruitment-group-global-ltd-4496290093",
-      "title": "Associate, Investment Operations (Fixed Income)",
-      "company": "Gravitas Recruitment Group (Global) Ltd",
-      "link": "https://sg.linkedin.com/jobs/view/associate-investment-operations-fixed-income-at-gravitas-recruitment-group-global-ltd-4496290093?position=1&pageNum=0&refId=%2FeKhTeRLuWTUJrvYdNylyg%3D%3D&trackingId=i2jBo0IWrYPigwDDGHnZRw%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-analyst-compliance-officer-compliance-at-citic-securities-international-4477985420",
-      "title": "Analyst, Compliance Officer, Compliance",
-      "company": "CITIC Securities International",
-      "link": "https://sg.linkedin.com/jobs/view/analyst-compliance-officer-compliance-at-citic-securities-international-4477985420?position=10&pageNum=0&refId=H2QPsi70lQlS%2Futzisbvng%3D%3D&trackingId=d6aKJhjmYHHOS2A6SYQLuA%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-customer-support-specialist-hong-kong-or-singapore-at-fitch-solutions-4488325299",
-      "title": "Customer Support Specialist, Hong Kong or Singapore",
-      "company": "Fitch Solutions",
-      "link": "https://sg.linkedin.com/jobs/view/customer-support-specialist-hong-kong-or-singapore-at-fitch-solutions-4488325299?position=5&pageNum=0&refId=7f6J3E%2BySOjUmLhZ0MyKeA%3D%3D&trackingId=1b4z7DATxl5Hh2c%2F7yXI8w%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-customer-support-specialist-singapore-or-hong-kong-at-fitch-solutions-4489199950",
-      "title": "Customer Support Specialist, Singapore or Hong Kong",
-      "company": "Fitch Solutions",
-      "link": "https://sg.linkedin.com/jobs/view/customer-support-specialist-singapore-or-hong-kong-at-fitch-solutions-4489199950?position=7&pageNum=0&refId=7f6J3E%2BySOjUmLhZ0MyKeA%3D%3D&trackingId=UeH3A%2FA816xHDw8Dgm8XkQ%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-avp-central-reference-data-management-at-gic-4406065629",
-      "title": "AVP, Central Reference Data Management",
-      "company": "GIC",
-      "link": "https://sg.linkedin.com/jobs/view/avp-central-reference-data-management-at-gic-4406065629?position=7&pageNum=0&refId=%2FeKhTeRLuWTUJrvYdNylyg%3D%3D&trackingId=TpGTPD%2Fuiwz9sFEn0O6OjQ%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-director-institutional-distribution-%E2%80%93-connectivity-platform-sales-at-salient-group-4494952980",
-      "title": "Director, Institutional Distribution – Connectivity & Platform Sales",
-      "company": "Salient Group",
-      "link": "https://sg.linkedin.com/jobs/view/director-institutional-distribution-%E2%80%93-connectivity-platform-sales-at-salient-group-4494952980?position=3&pageNum=0&refId=%2Fg0YxsT%2FQDCyvtgRXvSzwA%3D%3D&trackingId=4wilRK9cxmhlM0Oxx4xaHw%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-director-counterparty-credit-risk-lead-asia-at-ing-wholesale-banking-4494816479",
-      "title": "Director, Counterparty Credit Risk Lead - Asia",
-      "company": "ING Wholesale Banking",
-      "link": "https://sg.linkedin.com/jobs/view/director-counterparty-credit-risk-lead-asia-at-ing-wholesale-banking-4494816479?position=3&pageNum=0&refId=k0zZFoFUEK%2BvAGAKToBshA%3D%3D&trackingId=mCvM%2BVAiKp9kRROMXdYFQA%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-apac-rates-trading-middle-office-analyst-at-citi-4496613285",
-      "title": "APAC Rates Trading Middle Office Analyst",
-      "company": "Citi",
-      "link": "https://sg.linkedin.com/jobs/view/apac-rates-trading-middle-office-analyst-at-citi-4496613285?position=7&pageNum=0&refId=k0zZFoFUEK%2BvAGAKToBshA%3D%3D&trackingId=LngwtdBkyP7lrTorAJwl8A%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-operations-manager-at-ternary-fund-management-4497274364",
-      "title": "Operations Manager",
-      "company": "Ternary Fund Management",
-      "link": "https://sg.linkedin.com/jobs/view/operations-manager-at-ternary-fund-management-4497274364?position=3&pageNum=0&refId=%2FeKhTeRLuWTUJrvYdNylyg%3D%3D&trackingId=e%2F15Y869hGn4QrkJ%2BHTIPg%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-valuations-analyst-at-charterhouse-partnership-4490287197",
-      "title": "Valuations Analyst",
-      "company": "Charterhouse Partnership",
-      "link": "https://sg.linkedin.com/jobs/view/valuations-analyst-at-charterhouse-partnership-4490287197?position=5&pageNum=0&refId=E9tVp4simCHY2K%2BJj6hOfQ%3D%3D&trackingId=1vexu42cpMbIyEGDMWVsoA%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-officer-markets-support-analyst-apac-funding-cash-management-global-markets-operations-at-bank-of-america-4481208567",
-      "title": "Officer, Markets Support Analyst (APAC Funding & Cash Management), Global Markets Operations",
-      "company": "Bank of America",
-      "link": "https://sg.linkedin.com/jobs/view/officer-markets-support-analyst-apac-funding-cash-management-global-markets-operations-at-bank-of-america-4481208567?position=8&pageNum=0&refId=%2FeKhTeRLuWTUJrvYdNylyg%3D%3D&trackingId=oIFCWshXH5SzqPMFdQZ1iQ%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-account-director-strategic-accounts-and-enterprise-growth-asia-pacific-at-adviscent-ag-4496237494",
-      "title": "Account Director- Strategic Accounts and Enterprise Growth | Asia Pacific",
-      "company": "Adviscent AG",
-      "link": "https://sg.linkedin.com/jobs/view/account-director-strategic-accounts-and-enterprise-growth-asia-pacific-at-adviscent-ag-4496237494?position=1&pageNum=0&refId=%2Fg0YxsT%2FQDCyvtgRXvSzwA%3D%3D&trackingId=Fl1Npc5%2BIs41h8UapNpvJw%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-fx-sales-key-account-director-funds-at-ebury-4497000595",
-      "title": "FX Sales / Key Account Director - Funds",
-      "company": "Ebury",
-      "link": "https://sg.linkedin.com/jobs/view/fx-sales-key-account-director-funds-at-ebury-4497000595?position=2&pageNum=0&refId=%2Fg0YxsT%2FQDCyvtgRXvSzwA%3D%3D&trackingId=uLTZZPk5GgZyAlthkoSKdg%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-business-development-director-corporate-services-at-iq-eq-4478391534",
-      "title": "Business Development Director - Corporate Services",
-      "company": "IQ-EQ",
-      "link": "https://sg.linkedin.com/jobs/view/business-development-director-corporate-services-at-iq-eq-4478391534?position=5&pageNum=0&refId=%2Fg0YxsT%2FQDCyvtgRXvSzwA%3D%3D&trackingId=xnVQ8RqrKAUHdec0NhKWCA%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-sales-director-at-plexus-resource-solutions-4494826567",
-      "title": "Sales Director",
-      "company": "Plexus Resource Solutions",
-      "link": "https://sg.linkedin.com/jobs/view/sales-director-at-plexus-resource-solutions-4494826567?position=6&pageNum=0&refId=%2Fg0YxsT%2FQDCyvtgRXvSzwA%3D%3D&trackingId=zpn0QGg331frmtF1YAzWIg%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-fx-sales-director-key-account-director-at-ebury-4497010258",
-      "title": "FX Sales Director / Key Account Director",
-      "company": "Ebury",
-      "link": "https://sg.linkedin.com/jobs/view/fx-sales-director-key-account-director-at-ebury-4497010258?position=7&pageNum=0&refId=%2Fg0YxsT%2FQDCyvtgRXvSzwA%3D%3D&trackingId=ogaunzl3cJykfOAsGGOBOg%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-executive-director-alternate-solutions-group-at-cibc-4489934589",
-      "title": "Executive Director, Alternate Solutions Group",
-      "company": "CIBC",
-      "link": "https://sg.linkedin.com/jobs/view/executive-director-alternate-solutions-group-at-cibc-4489934589?position=8&pageNum=0&refId=%2Fg0YxsT%2FQDCyvtgRXvSzwA%3D%3D&trackingId=VVFfEcFB2qZhmr8T6us2rw%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-vice-president-client-services-cash-management-transaction-banking-for-asia-at-mufg-4496593328",
-      "title": "Vice President, Client Services - Cash Management - Transaction Banking for Asia",
-      "company": "MUFG",
-      "link": "https://sg.linkedin.com/jobs/view/vice-president-client-services-cash-management-transaction-banking-for-asia-at-mufg-4496593328?position=9&pageNum=0&refId=%2Fg0YxsT%2FQDCyvtgRXvSzwA%3D%3D&trackingId=4Kl3vKWvIRg%2B4I4UR2%2BP6Q%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
-      "dataSources": [
-        "n8n-rss"
-      ]
-    },
-    {
-      "source": "n8n-rss",
-      "sourceSite": "linkedin",
-      "sourceJobId": "li-director-customer-success-south-east-asia-at-anaplan-4496597445",
-      "title": "Director, Customer Success, South East Asia",
-      "company": "Anaplan",
-      "link": "https://sg.linkedin.com/jobs/view/director-customer-success-south-east-asia-at-anaplan-4496597445?position=10&pageNum=0&refId=%2Fg0YxsT%2FQDCyvtgRXvSzwA%3D%3D&trackingId=5tWMNeukDYiOVGA5fYgfhw%3D%3D",
-      "location": "SG",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-asset-management-ai-systems-engineer-associate-vp-at-jpmorganchase-4419961602",
+      "title": "Asset Management - AI Systems Engineer - Associate/VP",
+      "company": "JPMorgan Chase",
+      "link": "https://cn.linkedin.com/jobs/view/asset-management-ai-systems-engineer-associate-vp-at-jpmorganchase-4419961602?position=8&pageNum=0&refId=jjttU9PsF7Zte65gZfosnQ%3D%3D&trackingId=Nthe0fkpHrmwB8jgSHRZXA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1830,10 +934,10 @@
       "sourceJobId": "li-asset-management-fof-portfolio-manager-fof%E5%9F%BA%E9%87%91%E7%BB%8F%E7%90%86-at-jpmorganchase-4402029656",
       "title": "Asset Management - FOF Portfolio Manager/FOF基金经理",
       "company": "JPMorgan Chase",
-      "link": "https://cn.linkedin.com/jobs/view/asset-management-fof-portfolio-manager-fof%E5%9F%BA%E9%87%91%E7%BB%8F%E7%90%86-at-jpmorganchase-4402029656?position=1&pageNum=0&refId=VvdLCebzc3R7pLU1%2FieFhw%3D%3D&trackingId=rhfJxJ%2FqN018%2Bolp1cZccA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/asset-management-fof-portfolio-manager-fof%E5%9F%BA%E9%87%91%E7%BB%8F%E7%90%86-at-jpmorganchase-4402029656?position=9&pageNum=0&refId=jjttU9PsF7Zte65gZfosnQ%3D%3D&trackingId=UKCQ%2B%2FCXraXrJj2so%2BU4Kg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1841,13 +945,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-asset-management-fixed-income-portfolio-manager-shanghai-at-jpmorganchase-4207825008",
-      "title": "Asset Management - Fixed Income Portfolio Manager - Shanghai",
+      "sourceJobId": "li-asset-management-social-media-marketing-manager-vp-at-jpmorganchase-4394937782",
+      "title": "Asset Management - Social Media Marketing Manager - VP",
       "company": "JPMorgan Chase",
-      "link": "https://cn.linkedin.com/jobs/view/asset-management-fixed-income-portfolio-manager-shanghai-at-jpmorganchase-4207825008?position=3&pageNum=0&refId=VvdLCebzc3R7pLU1%2FieFhw%3D%3D&trackingId=eIVYO%2BKrnChmZnQE9GePEA%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/asset-management-social-media-marketing-manager-vp-at-jpmorganchase-4394937782?position=10&pageNum=0&refId=jjttU9PsF7Zte65gZfosnQ%3D%3D&trackingId=vM%2F867RIUYNF4h6Utmvr1A%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1855,13 +959,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-associate-senior-associate-investment-china-shanghai-shenzhen-at-temasek-4493405966",
-      "title": "Associate/Senior Associate, Investment (China, Shanghai/Shenzhen)",
-      "company": "Temasek",
-      "link": "https://cn.linkedin.com/jobs/view/associate-senior-associate-investment-china-shanghai-shenzhen-at-temasek-4493405966?position=8&pageNum=0&refId=VvdLCebzc3R7pLU1%2FieFhw%3D%3D&trackingId=gabF5WOWPV3l55WyzG4JOA%3D%3D",
+      "sourceJobId": "li-senior-analyst-strategic-merchants-market-development-at-mastercard-4493084732",
+      "title": "Senior Analyst, Strategic Merchants, Market Development",
+      "company": "Mastercard",
+      "link": "https://cn.linkedin.com/jobs/view/senior-analyst-strategic-merchants-market-development-at-mastercard-4493084732?position=1&pageNum=0&refId=v4PlgfZa8FxqGO%2Fhw3P5%2Bg%3D%3D&trackingId=8KwuhZMRyzgyg%2B9NawFOTg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1869,13 +973,391 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-%E6%91%A9%E6%A0%B9%E8%B5%84%E7%AE%A1-fof-%E5%9F%BA%E9%87%91%E7%BB%8F%E7%90%86-at-%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A%E4%BA%9A%E6%B4%B2%E5%92%A8%E8%AF%A2-%E5%8C%97%E4%BA%AC-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4493856540",
-      "title": "摩根资管-FOF 基金经理",
-      "company": "摩根大通亚洲咨询(北京)有限公司",
-      "link": "https://cn.linkedin.com/jobs/view/%E6%91%A9%E6%A0%B9%E8%B5%84%E7%AE%A1-fof-%E5%9F%BA%E9%87%91%E7%BB%8F%E7%90%86-at-%E6%91%A9%E6%A0%B9%E5%A4%A7%E9%80%9A%E4%BA%9A%E6%B4%B2%E5%92%A8%E8%AF%A2-%E5%8C%97%E4%BA%AC-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4493856540?position=9&pageNum=0&refId=VvdLCebzc3R7pLU1%2FieFhw%3D%3D&trackingId=57gwP1sXd4o%2FjLlNO32q3g%3D%3D",
+      "sourceJobId": "li-director-product-management-customer-acquisition-and-engagement-at-mastercard-4466903836",
+      "title": "Director, Product Management, Customer Acquisition and Engagement",
+      "company": "Mastercard",
+      "link": "https://cn.linkedin.com/jobs/view/director-product-management-customer-acquisition-and-engagement-at-mastercard-4466903836?position=2&pageNum=0&refId=v4PlgfZa8FxqGO%2Fhw3P5%2Bg%3D%3D&trackingId=G8Ggpx0kulsEosfbPwHGsg%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-manager-specialist-sales-at-mastercard-4476409812",
+      "title": "Manager, Specialist Sales",
+      "company": "Mastercard",
+      "link": "https://cn.linkedin.com/jobs/view/manager-specialist-sales-at-mastercard-4476409812?position=3&pageNum=0&refId=v4PlgfZa8FxqGO%2Fhw3P5%2Bg%3D%3D&trackingId=htDYo2eXRFXX9WBq%2BEfifw%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-manager-transfer-solutions-at-mastercard-4447399155",
+      "title": "Manager, Transfer Solutions",
+      "company": "Mastercard",
+      "link": "https://cn.linkedin.com/jobs/view/manager-transfer-solutions-at-mastercard-4447399155?position=4&pageNum=0&refId=v4PlgfZa8FxqGO%2Fhw3P5%2Bg%3D%3D&trackingId=6ODYYWcNE9zHN3dA9vnl8g%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-director-services-business-development-at-mastercard-4484310636",
+      "title": "Director, Services Business Development",
+      "company": "Mastercard",
+      "link": "https://cn.linkedin.com/jobs/view/director-services-business-development-at-mastercard-4484310636?position=5&pageNum=0&refId=v4PlgfZa8FxqGO%2Fhw3P5%2Bg%3D%3D&trackingId=kTmEYRE%2Fg%2BEFgFoofqSqRw%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-senior-analyst-meeting-travel-services-at-mastercard-4478668798",
+      "title": "Senior Analyst, Meeting & Travel Services",
+      "company": "Mastercard",
+      "link": "https://cn.linkedin.com/jobs/view/senior-analyst-meeting-travel-services-at-mastercard-4478668798?position=6&pageNum=0&refId=v4PlgfZa8FxqGO%2Fhw3P5%2Bg%3D%3D&trackingId=MWsltF5tun9D3ZX58IsZ9Q%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-director-services-business-development-at-mastercard-4484318418",
+      "title": "Director, Services Business Development",
+      "company": "Mastercard",
+      "link": "https://cn.linkedin.com/jobs/view/director-services-business-development-at-mastercard-4484318418?position=7&pageNum=0&refId=v4PlgfZa8FxqGO%2Fhw3P5%2Bg%3D%3D&trackingId=ALcX3lEM3RdxvTdtIjCNvA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-associate-global-markets-operations-at-natixis-corporate-investment-banking-4491825354",
+      "title": "Associate Global Markets Operations",
+      "company": "Natixis Corporate & Investment Banking",
+      "link": "https://cn.linkedin.com/jobs/view/associate-global-markets-operations-at-natixis-corporate-investment-banking-4491825354?position=1&pageNum=0&refId=j4ic9saoQtho7awnzzDHiQ%3D%3D&trackingId=TUffMlvlyNcnuZxT0BRvzA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-relationship-manager-coverage-at-natixis-corporate-investment-banking-4476283095",
+      "title": "Relationship Manager, Coverage",
+      "company": "Natixis Corporate & Investment Banking",
+      "link": "https://cn.linkedin.com/jobs/view/relationship-manager-coverage-at-natixis-corporate-investment-banking-4476283095?position=2&pageNum=0&refId=j4ic9saoQtho7awnzzDHiQ%3D%3D&trackingId=TyPgrMBM1kp9Bgsro8TWNA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-trade-and-working-capital-product-head-services-director-china-at-citi-4486922399",
+      "title": "Trade and Working Capital Product Head, Services, Director - China",
+      "company": "Citi",
+      "link": "https://cn.linkedin.com/jobs/view/trade-and-working-capital-product-head-services-director-china-at-citi-4486922399?position=4&pageNum=0&refId=j4ic9saoQtho7awnzzDHiQ%3D%3D&trackingId=lH2ty0kqZ124MOtc32Mbgg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-associate-client-support-group-kyc-team-at-natixis-corporate-investment-banking-4469421925",
+      "title": "Associate - Client Support Group, KYC Team",
+      "company": "Natixis Corporate & Investment Banking",
+      "link": "https://cn.linkedin.com/jobs/view/associate-client-support-group-kyc-team-at-natixis-corporate-investment-banking-4469421925?position=6&pageNum=0&refId=j4ic9saoQtho7awnzzDHiQ%3D%3D&trackingId=lhzj%2FFmHkafzc3ORmmMpxg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-trainee-corporate-coverage-beijing-at-natixis-corporate-investment-banking-4434392951",
+      "title": "Trainee Corporate Coverage, Beijing",
+      "company": "Natixis Corporate & Investment Banking",
+      "link": "https://cn.linkedin.com/jobs/view/trainee-corporate-coverage-beijing-at-natixis-corporate-investment-banking-4434392951?position=8&pageNum=0&refId=j4ic9saoQtho7awnzzDHiQ%3D%3D&trackingId=nuMOJolsMWHvNVEmjvLxUg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-trainee-corporate-coverage-shanghai-at-natixis-corporate-investment-banking-4451176590",
+      "title": "Trainee, Corporate Coverage, Shanghai",
+      "company": "Natixis Corporate & Investment Banking",
+      "link": "https://cn.linkedin.com/jobs/view/trainee-corporate-coverage-shanghai-at-natixis-corporate-investment-banking-4451176590?position=9&pageNum=0&refId=j4ic9saoQtho7awnzzDHiQ%3D%3D&trackingId=QiHuNT4Fin%2BKTxB%2BVLkh3w%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-wealth-planner-fiduciary-trust-at-gravitas-recruitment-group-global-ltd-4495687462",
+      "title": "Wealth Planner - Fiduciary Trust",
+      "company": "Gravitas Recruitment Group (Global) Ltd",
+      "link": "https://cn.linkedin.com/jobs/view/wealth-planner-fiduciary-trust-at-gravitas-recruitment-group-global-ltd-4495687462?position=4&pageNum=0&refId=YIIszDaL00yzKal27dQrRg%3D%3D&trackingId=s1A1pymRQK7BifKjjVoJqg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-%E8%B5%84%E6%B7%B1%E8%B4%A2%E5%AF%8C%E5%8F%8A%E8%B4%A2%E5%8A%A1%E8%A7%84%E5%88%92%E6%80%BB%E7%9B%91-experienced-wealth-and-financial-specialist-5f-at-hsbc-4487763255",
+      "title": "资深财富及财务规划总监 Experienced Wealth and Financial Specialist (5F)",
+      "company": "HSBC",
+      "link": "https://cn.linkedin.com/jobs/view/%E8%B5%84%E6%B7%B1%E8%B4%A2%E5%AF%8C%E5%8F%8A%E8%B4%A2%E5%8A%A1%E8%A7%84%E5%88%92%E6%80%BB%E7%9B%91-experienced-wealth-and-financial-specialist-5f-at-hsbc-4487763255?position=3&pageNum=0&refId=YIIszDaL00yzKal27dQrRg%3D%3D&trackingId=TIYR6l6gUmrNl3AljFAkfg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-%E8%B4%A2%E5%AF%8C%E5%8F%8A%E8%B4%A2%E5%8A%A1%E8%A7%84%E5%88%92%E6%80%BB%E7%9B%91-senior-wealth-and-financial-specialist-6e-at-hsbc-4487766041",
+      "title": "财富及财务规划总监 Senior Wealth and Financial Specialist (6E)",
+      "company": "HSBC",
+      "link": "https://cn.linkedin.com/jobs/view/%E8%B4%A2%E5%AF%8C%E5%8F%8A%E8%B4%A2%E5%8A%A1%E8%A7%84%E5%88%92%E6%80%BB%E7%9B%91-senior-wealth-and-financial-specialist-6e-at-hsbc-4487766041?position=2&pageNum=0&refId=YIIszDaL00yzKal27dQrRg%3D%3D&trackingId=K0VQR1VcwWf561LFSzREtg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-senior-investment-advisor-at-standard-chartered-4496609487",
+      "title": "Senior Investment Advisor",
+      "company": "Standard Chartered",
+      "link": "https://cn.linkedin.com/jobs/view/senior-investment-advisor-at-standard-chartered-4496609487?position=10&pageNum=0&refId=Hjtmk4%2BmTnC1pLMBZt73Ag%3D%3D&trackingId=JiKNRrW6iifNGx%2BNbhsdDg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-%E9%9B%B6%E9%A3%9F%E6%B8%A0%E9%81%93%E5%AE%A2%E6%88%B7%E7%BB%8F%E7%90%86-at-%E5%BA%B7%E5%B8%88%E5%82%85-kangshifu-4495125107",
+      "title": "零食渠道客户经理",
+      "company": "康师傅 (KangShiFu)",
+      "link": "https://cn.linkedin.com/jobs/view/%E9%9B%B6%E9%A3%9F%E6%B8%A0%E9%81%93%E5%AE%A2%E6%88%B7%E7%BB%8F%E7%90%86-at-%E5%BA%B7%E5%B8%88%E5%82%85-kangshifu-4495125107?position=6&pageNum=0&refId=p%2BcGyH%2F4X9RrXjo3md%2B2PA%3D%3D&trackingId=tftDxlkP2Zjb5n8IDgU5ZQ%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-%E7%BB%8F%E7%90%86%EF%BC%8C%E5%85%A8%E5%9B%BD%E9%87%8D%E7%82%B9%E5%AE%A2%E6%88%B7-%E4%B8%8A%E6%B5%B7-at-%E7%AC%AC%E4%B8%80%E4%B8%89%E5%85%B1-4493494091",
+      "title": "经理，全国重点客户-上海",
+      "company": "第一三共",
+      "link": "https://cn.linkedin.com/jobs/view/%E7%BB%8F%E7%90%86%EF%BC%8C%E5%85%A8%E5%9B%BD%E9%87%8D%E7%82%B9%E5%AE%A2%E6%88%B7-%E4%B8%8A%E6%B5%B7-at-%E7%AC%AC%E4%B8%80%E4%B8%89%E5%85%B1-4493494091?position=7&pageNum=0&refId=p%2BcGyH%2F4X9RrXjo3md%2B2PA%3D%3D&trackingId=vW%2F5xB4s1y9JdtlHPPoKGg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-execution-services-%E2%80%93-agency-trading-%E2%80%93-apac-algorithmic-trading-java-de-at-ubs-4360981138",
+      "title": "Execution Services – Agency Trading – APAC Algorithmic Trading Java De",
+      "company": "UBS",
+      "link": "https://cn.linkedin.com/jobs/view/execution-services-%E2%80%93-agency-trading-%E2%80%93-apac-algorithmic-trading-java-de-at-ubs-4360981138?position=9&pageNum=0&refId=3VZzoTdihEbcye%2BhHCR6cQ%3D%3D&trackingId=mbUOs%2B9k2t5fEgIHqpVDlQ%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-software-engineer-china-connectivity-ib-agency-trading-at-ubs-4483845174",
+      "title": "Software Engineer, China, Connectivity, IB Agency Trading",
+      "company": "UBS",
+      "link": "https://cn.linkedin.com/jobs/view/software-engineer-china-connectivity-ib-agency-trading-at-ubs-4483845174?position=2&pageNum=0&refId=1OoT%2BdBuYfd%2FsvuM6zdF2Q%3D%3D&trackingId=WJPo14%2FUng5OvWU0jdxv1g%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-ib-operations-securities-specialist-at-ubs-4486022606",
+      "title": "IB Operations - Securities Specialist",
+      "company": "UBS",
+      "link": "https://cn.linkedin.com/jobs/view/ib-operations-securities-specialist-at-ubs-4486022606?position=3&pageNum=0&refId=1OoT%2BdBuYfd%2FsvuM6zdF2Q%3D%3D&trackingId=nZXKP59eVQ4Vq%2FkzqoKZog%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-ib-operations-middle-office-specialist-at-ubs-4486017771",
+      "title": "IB operations-Middle Office specialist",
+      "company": "UBS",
+      "link": "https://cn.linkedin.com/jobs/view/ib-operations-middle-office-specialist-at-ubs-4486017771?position=4&pageNum=0&refId=1OoT%2BdBuYfd%2FsvuM6zdF2Q%3D%3D&trackingId=m0dWhiTnmtas3sT%2BZQUjqQ%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-java-software-engineer-workflow-engineering-ib-agency-trading-at-ubs-4494798795",
+      "title": "Java Software engineer, Workflow Engineering, IB Agency Trading",
+      "company": "UBS",
+      "link": "https://cn.linkedin.com/jobs/view/java-software-engineer-workflow-engineering-ib-agency-trading-at-ubs-4494798795?position=3&pageNum=0&refId=3VZzoTdihEbcye%2BhHCR6cQ%3D%3D&trackingId=1yd5d40vKN%2FPzzrmOYuKGg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-icls-client-maintenance-pkr-specialist-at-ubs-4486028695",
+      "title": "ICLS - Client Maintenance - PKR Specialist",
+      "company": "UBS",
+      "link": "https://cn.linkedin.com/jobs/view/icls-client-maintenance-pkr-specialist-at-ubs-4486028695?position=6&pageNum=0&refId=1OoT%2BdBuYfd%2FsvuM6zdF2Q%3D%3D&trackingId=urGepxDPtyshnKEJk9wlqg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-quant-ai-developer-global-markets-at-ubs-4486353987",
+      "title": "Quant/AI Developer, Global Markets",
+      "company": "UBS",
+      "link": "https://cn.linkedin.com/jobs/view/quant-ai-developer-global-markets-at-ubs-4486353987?position=7&pageNum=0&refId=1OoT%2BdBuYfd%2FsvuM6zdF2Q%3D%3D&trackingId=2ISTdO0qwnLCYFGpyXN%2FBQ%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-icls-client-maintenance-pkr-specialist-at-ubs-4486033593",
+      "title": "ICLS - Client Maintenance - PKR Specialist",
+      "company": "UBS",
+      "link": "https://cn.linkedin.com/jobs/view/icls-client-maintenance-pkr-specialist-at-ubs-4486033593?position=8&pageNum=0&refId=1OoT%2BdBuYfd%2FsvuM6zdF2Q%3D%3D&trackingId=S%2FFbTfo9IGnpsVI12ACwDA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-quantitative-analyst-cross-asset-financing-at-ubs-4480236800",
+      "title": "Quantitative Analyst - Cross Asset Financing",
+      "company": "UBS",
+      "link": "https://cn.linkedin.com/jobs/view/quantitative-analyst-cross-asset-financing-at-ubs-4480236800?position=9&pageNum=0&refId=1OoT%2BdBuYfd%2FsvuM6zdF2Q%3D%3D&trackingId=B7PJjsCou3puz1wbxsRixw%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-quantitative-analyst-cross-asset-financing-at-ubs-4480252011",
+      "title": "Quantitative Analyst - Cross Asset Financing",
+      "company": "UBS",
+      "link": "https://cn.linkedin.com/jobs/view/quantitative-analyst-cross-asset-financing-at-ubs-4480252011?position=10&pageNum=0&refId=1OoT%2BdBuYfd%2FsvuM6zdF2Q%3D%3D&trackingId=1RbngPatc4Ta6lJqWwPPBA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1886,10 +1368,10 @@
       "sourceJobId": "li-supplier-quality-manager-at-fellow-4494542995",
       "title": "Supplier Quality Manager",
       "company": "Fellow",
-      "link": "https://cn.linkedin.com/jobs/view/supplier-quality-manager-at-fellow-4494542995?position=8&pageNum=0&refId=BVx0uxHNkybo%2Fd7Nk1KFcw%3D%3D&trackingId=vAqishYnmsgeCjQaKkyQQQ%3D%3D",
+      "link": "https://cn.linkedin.com/jobs/view/supplier-quality-manager-at-fellow-4494542995?position=8&pageNum=0&refId=Ha36gbXm7T%2B9ic9z3J3GbQ%3D%3D&trackingId=u0xTFY7%2FoSgFf1Pf0EPp3A%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1897,13 +1379,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-director-group-ai-platform-engineering-at-hsbc-4461087315",
-      "title": "Director Group AI Platform Engineering",
-      "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/director-group-ai-platform-engineering-at-hsbc-4461087315?position=1&pageNum=0&refId=sNuc5YLoakz6INFrnXbokQ%3D%3D&trackingId=wV1OWTrxbjzVh61ZX0wrhA%3D%3D",
+      "sourceJobId": "li-director-executive-director-fof-at-global-reachnetworks-co-ltd-4496083045",
+      "title": "Director/Executive Director (FOF)",
+      "company": "Global ReachNetworks Co Ltd",
+      "link": "https://cn.linkedin.com/jobs/view/director-executive-director-fof-at-global-reachnetworks-co-ltd-4496083045?position=4&pageNum=0&refId=rd%2BdRJRWZam3cJZ3VixnaA%3D%3D&trackingId=Xr8n6EBqxF82XCp%2FkLu%2BzA%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1911,13 +1393,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-director-group-ai-platform-engineering-at-hsbc-4452434963",
-      "title": "Director Group AI Platform Engineering",
-      "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/director-group-ai-platform-engineering-at-hsbc-4452434963?position=2&pageNum=0&refId=sNuc5YLoakz6INFrnXbokQ%3D%3D&trackingId=O%2BUxTWa60knUFUm5n8be%2Bw%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-asset-wealth-management-private-wealth-management-portfolio-management-group-vice-president-hong-kong-at-goldman-sachs-4496610336",
+      "title": "Asset & Wealth Management, Private Wealth Management, Portfolio Management Group, Vice President, Hong Kong",
+      "company": "Goldman Sachs",
+      "link": "https://hk.linkedin.com/jobs/view/asset-wealth-management-private-wealth-management-portfolio-management-group-vice-president-hong-kong-at-goldman-sachs-4496610336?position=1&pageNum=0&refId=5V9eyi8o%2BEHMl%2FHNGIS4OQ%3D%3D&trackingId=QiDGs%2FcnnipNV7lhIkSKew%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1925,13 +1407,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-director-group-ai-platform-engineering-at-hsbc-4452436900",
-      "title": "Director Group AI Platform Engineering",
-      "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/director-group-ai-platform-engineering-at-hsbc-4452436900?position=3&pageNum=0&refId=sNuc5YLoakz6INFrnXbokQ%3D%3D&trackingId=brRHCvfe261yRZ4nPP6Vpg%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-asset-wealth-management-fixed-income-custom-fixed-income-and-wealth-solutions-client-portfolio-manager-vice-president-hong-kong-at-goldman-sachs-4496605643",
+      "title": "Asset & Wealth Management, Fixed Income, Custom Fixed Income and Wealth Solutions, Client Portfolio Manager, Vice President, Hong Kong",
+      "company": "Goldman Sachs",
+      "link": "https://hk.linkedin.com/jobs/view/asset-wealth-management-fixed-income-custom-fixed-income-and-wealth-solutions-client-portfolio-manager-vice-president-hong-kong-at-goldman-sachs-4496605643?position=2&pageNum=0&refId=5V9eyi8o%2BEHMl%2FHNGIS4OQ%3D%3D&trackingId=OGYx3UtgLiyTQSMBBpl59A%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1939,13 +1421,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-associate-director-software-engineering-knowledge-rag-platform-engineering-lead-at-hsbc-4496582936",
-      "title": "Associate Director, Software Engineering (Knowledge & RAG Platform Engineering Lead)",
-      "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/associate-director-software-engineering-knowledge-rag-platform-engineering-lead-at-hsbc-4496582936?position=4&pageNum=0&refId=sNuc5YLoakz6INFrnXbokQ%3D%3D&trackingId=HRVLuvJr5S4uWOmcM3JN9w%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-external-asset-manager-at-ips-group-4480739876",
+      "title": "External Asset Manager",
+      "company": "IPS Group",
+      "link": "https://hk.linkedin.com/jobs/view/external-asset-manager-at-ips-group-4480739876?position=4&pageNum=0&refId=5V9eyi8o%2BEHMl%2FHNGIS4OQ%3D%3D&trackingId=%2BHBNo%2B1AmCTiRjAdVUV8IQ%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1953,13 +1435,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-associate-director-software-engineering-knowledge-rag-platform-engineering-lead-at-hsbc-4496585913",
-      "title": "Associate Director, Software Engineering (Knowledge & RAG Platform Engineering Lead)",
-      "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/associate-director-software-engineering-knowledge-rag-platform-engineering-lead-at-hsbc-4496585913?position=5&pageNum=0&refId=sNuc5YLoakz6INFrnXbokQ%3D%3D&trackingId=gnVY%2B8xDrYVGqAt1j%2BEt2Q%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-investment-counsellor-private-banking-vp-ed-at-hays-4497279209",
+      "title": "Investment Counsellor - Private Banking (VP-ED)",
+      "company": "Hays",
+      "link": "https://hk.linkedin.com/jobs/view/investment-counsellor-private-banking-vp-ed-at-hays-4497279209?position=5&pageNum=0&refId=5V9eyi8o%2BEHMl%2FHNGIS4OQ%3D%3D&trackingId=r%2FmjCC00z8ANfGoH90yVRQ%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1967,13 +1449,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-associate-director-software-engineering-knowledge-rag-platform-engineering-lead-at-hsbc-4496581945",
-      "title": "Associate Director, Software Engineering (Knowledge & RAG Platform Engineering Lead)",
-      "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/associate-director-software-engineering-knowledge-rag-platform-engineering-lead-at-hsbc-4496581945?position=6&pageNum=0&refId=sNuc5YLoakz6INFrnXbokQ%3D%3D&trackingId=RQoRhGnruJsXi6UtDR1saQ%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-portfolio-performance-associate-private-equity-asia-at-manulife-4496292564",
+      "title": "Portfolio Performance Associate, Private Equity Asia",
+      "company": "Manulife",
+      "link": "https://hk.linkedin.com/jobs/view/portfolio-performance-associate-private-equity-asia-at-manulife-4496292564?position=6&pageNum=0&refId=5V9eyi8o%2BEHMl%2FHNGIS4OQ%3D%3D&trackingId=YUkH5PPYx9m1fSTBap%2FALA%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1981,13 +1463,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-consultant-specialist-at-hsbc-4496749274",
-      "title": "Consultant Specialist",
-      "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/consultant-specialist-at-hsbc-4496749274?position=7&pageNum=0&refId=sNuc5YLoakz6INFrnXbokQ%3D%3D&trackingId=%2FHlM2qFmreZd%2FGr%2FEAqlOQ%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-investment-portfolio-consultant-ic-at-bank-of-china-hong-kong-4413559448",
+      "title": "Investment Portfolio Consultant (IC)",
+      "company": "Bank of China (Hong Kong)",
+      "link": "https://hk.linkedin.com/jobs/view/investment-portfolio-consultant-ic-at-bank-of-china-hong-kong-4413559448?position=7&pageNum=0&refId=5V9eyi8o%2BEHMl%2FHNGIS4OQ%3D%3D&trackingId=g7iT2DoNeqvV0UxJmaZ0LQ%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -1995,13 +1477,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-sr-associate-director-software-engineering-model-hosting-pod-tech-lead-at-hsbc-4496581974",
-      "title": "Sr. Associate Director, Software Engineering (Model Hosting Pod Tech Lead)",
-      "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/sr-associate-director-software-engineering-model-hosting-pod-tech-lead-at-hsbc-4496581974?position=8&pageNum=0&refId=sNuc5YLoakz6INFrnXbokQ%3D%3D&trackingId=SaViLzRsqTxnNmee2WcrwQ%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-fixed-income-specialist-at-julius-baer-4489432036",
+      "title": "Fixed Income Specialist",
+      "company": "Julius Baer",
+      "link": "https://hk.linkedin.com/jobs/view/fixed-income-specialist-at-julius-baer-4489432036?position=8&pageNum=0&refId=5V9eyi8o%2BEHMl%2FHNGIS4OQ%3D%3D&trackingId=hkZqp1SncsQ6lkrlQ9EfGA%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -2009,13 +1491,13 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-senior-consultant-specialist-at-hsbc-4483568104",
-      "title": "Senior Consultant Specialist",
-      "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/senior-consultant-specialist-at-hsbc-4483568104?position=9&pageNum=0&refId=sNuc5YLoakz6INFrnXbokQ%3D%3D&trackingId=BB%2F6N%2BvDCA2Aj3K%2F%2Fj5iEg%3D%3D",
-      "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "sourceJobId": "li-eb-operations-analyst-income-pre-payment-at-euroclear-4471327053",
+      "title": "EB Operations Analyst - Income Pre-Payment",
+      "company": "Euroclear",
+      "link": "https://hk.linkedin.com/jobs/view/eb-operations-analyst-income-pre-payment-at-euroclear-4471327053?position=3&pageNum=0&refId=ZxyRa5ygW7xqr5bn4IK2jA%3D%3D&trackingId=PqpZMaAR3PFSbWksW4F9dA%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -2023,13 +1505,657 @@
     {
       "source": "n8n-rss",
       "sourceSite": "linkedin",
-      "sourceJobId": "li-vp-tno-analytics-gra-at-hsbc-4481558976",
-      "title": "VP, TnO Analytics, GRA",
+      "sourceJobId": "li-middle-office-specialist-at-charterhouse-partnership-4495128428",
+      "title": "Middle Office Specialist",
+      "company": "Charterhouse Partnership",
+      "link": "https://hk.linkedin.com/jobs/view/middle-office-specialist-at-charterhouse-partnership-4495128428?position=4&pageNum=0&refId=ZxyRa5ygW7xqr5bn4IK2jA%3D%3D&trackingId=h0vN93Wm0Qz%2FYDjHh9W7zQ%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-aej-collateral-management-ftc-at-nomura-4495129288",
+      "title": "AEJ Collateral Management FTC",
+      "company": "Nomura",
+      "link": "https://hk.linkedin.com/jobs/view/aej-collateral-management-ftc-at-nomura-4495129288?position=9&pageNum=0&refId=ZxyRa5ygW7xqr5bn4IK2jA%3D%3D&trackingId=tP1tnQXWNtO5RGcaf2cEmg%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-senior-custody-manager-project-management-at-bank-of-china-hong-kong-4448727492",
+      "title": "(Senior) Custody Manager, Project Management",
+      "company": "Bank of China (Hong Kong)",
+      "link": "https://hk.linkedin.com/jobs/view/senior-custody-manager-project-management-at-bank-of-china-hong-kong-4448727492?position=10&pageNum=0&refId=ZxyRa5ygW7xqr5bn4IK2jA%3D%3D&trackingId=VXadmFY1SiQqe%2BiPHb4XFQ%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-institutional-relationship-manager-at-ramsey-portia-4497096609",
+      "title": "Institutional Relationship Manager",
+      "company": "Ramsey Portia",
+      "link": "https://hk.linkedin.com/jobs/view/institutional-relationship-manager-at-ramsey-portia-4497096609?position=1&pageNum=0&refId=81oaF3RhdIUHVTONsGFj7w%3D%3D&trackingId=qpzHObF%2FqNpV80iPFKV5VQ%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-institutional-sales-manager-senior-institutional-sales-manager-at-webull-securities-limited-4497616536",
+      "title": "Institutional Sales Manager / Senior Institutional Sales Manager",
+      "company": "Webull Securities Limited",
+      "link": "https://hk.linkedin.com/jobs/view/institutional-sales-manager-senior-institutional-sales-manager-at-webull-securities-limited-4497616536?position=8&pageNum=0&refId=81oaF3RhdIUHVTONsGFj7w%3D%3D&trackingId=HkmkeffGlL1ANZu%2FO0eqIA%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-corporate-sales-at-societe-generale-4475894090",
+      "title": "Corporate Sales",
+      "company": "Societe Generale",
+      "link": "https://hk.linkedin.com/jobs/view/corporate-sales-at-societe-generale-4475894090?position=10&pageNum=0&refId=Rx4bSo2j5hTjfKYaNabWpw%3D%3D&trackingId=O1h3TDXBDinBxah3%2F%2BmpgQ%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-client-servicing-manager-institutional-clients-korean-speaking-%E2%80%93-global-asset-manager-at-profile-executive-search-4497287004",
+      "title": "Client Servicing Manager, Institutional Clients (Korean Speaking) – Global Asset Manager",
+      "company": "Profile Executive Search",
+      "link": "https://hk.linkedin.com/jobs/view/client-servicing-manager-institutional-clients-korean-speaking-%E2%80%93-global-asset-manager-at-profile-executive-search-4497287004?position=2&pageNum=0&refId=I0aXPY7OHr%2FgF1JALrIqMg%3D%3D&trackingId=5nbMjphvmortJ2mJakT28A%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-client-success-analyst-at-nasdaq-4489460161",
+      "title": "Client Success Analyst",
+      "company": "Nasdaq",
+      "link": "https://hk.linkedin.com/jobs/view/client-success-analyst-at-nasdaq-4489460161?position=10&pageNum=0&refId=I0aXPY7OHr%2FgF1JALrIqMg%3D%3D&trackingId=Py58fyznsjMpbuR6S9rWCw%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-asset-management-global-client-group-regional-head-of-insurance-solutions-at-bnp-paribas-asset-management-4493635431",
+      "title": "Asset Management - Global Client Group - Regional Head of Insurance Solutions",
+      "company": "BNP Paribas Asset Management",
+      "link": "https://hk.linkedin.com/jobs/view/asset-management-global-client-group-regional-head-of-insurance-solutions-at-bnp-paribas-asset-management-4493635431?position=5&pageNum=0&refId=81oaF3RhdIUHVTONsGFj7w%3D%3D&trackingId=6yL5C5KDQs7xH9HyH5Q1zw%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-client-associate-fund-management-at-fis-4496725500",
+      "title": "Client Associate, Fund Management",
+      "company": "FIS",
+      "link": "https://hk.linkedin.com/jobs/view/client-associate-fund-management-at-fis-4496725500?position=10&pageNum=0&refId=81oaF3RhdIUHVTONsGFj7w%3D%3D&trackingId=Hd1OjaInqsXWhoinLdCm7Q%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-assistant-manager-customer-service-rm-support-nbfi-corporate-banking-at-cornerstone-global-partners-cgp-group-4471384086",
+      "title": "Assistant Manager (Customer Service / RM Support), NBFI Corporate Banking",
+      "company": "Cornerstone Global Partners (CGP Group)",
+      "link": "https://hk.linkedin.com/jobs/view/assistant-manager-customer-service-rm-support-nbfi-corporate-banking-at-cornerstone-global-partners-cgp-group-4471384086?position=4&pageNum=0&refId=I0aXPY7OHr%2FgF1JALrIqMg%3D%3D&trackingId=3BNq2WE4BCasmMbzzV0kbA%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-senior-manager-client-service-hsbc-global-asset-management-at-hsbc-4489463600",
+      "title": "Senior Manager, Client Service - HSBC Global Asset Management",
       "company": "HSBC",
-      "link": "https://cn.linkedin.com/jobs/view/vp-tno-analytics-gra-at-hsbc-4481558976?position=10&pageNum=0&refId=sNuc5YLoakz6INFrnXbokQ%3D%3D&trackingId=O1l1ByGIumgX%2BURoNRf55Q%3D%3D",
+      "link": "https://hk.linkedin.com/jobs/view/senior-manager-client-service-hsbc-global-asset-management-at-hsbc-4489463600?position=5&pageNum=0&refId=I0aXPY7OHr%2FgF1JALrIqMg%3D%3D&trackingId=sTRUoYUM3SWwz0kzkSXvwg%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-assistant-relationship-manager-global-private-banking-at-hays-4496712395",
+      "title": "Assistant Relationship Manager, Global Private Banking",
+      "company": "Hays",
+      "link": "https://hk.linkedin.com/jobs/view/assistant-relationship-manager-global-private-banking-at-hays-4496712395?position=9&pageNum=0&refId=I0aXPY7OHr%2FgF1JALrIqMg%3D%3D&trackingId=fXT3MREmDkppEw7XobyJbg%3D%3D",
+      "location": "HK",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-securities-transfer-specialist-at-julius-baer-4480901851",
+      "title": "Securities Transfer Specialist",
+      "company": "Julius Baer",
+      "link": "https://sg.linkedin.com/jobs/view/securities-transfer-specialist-at-julius-baer-4480901851?position=8&pageNum=0&refId=%2FrepBy93r%2FtRzBedxilCyw%3D%3D&trackingId=wWkIC55WE7geuLv54iQHLA%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-fund-accountant-at-hsbc-4497295534",
+      "title": "Fund Accountant",
+      "company": "HSBC",
+      "link": "https://sg.linkedin.com/jobs/view/fund-accountant-at-hsbc-4497295534?position=5&pageNum=0&refId=O%2BD63YULUxCPvMhplxYsng%3D%3D&trackingId=FurQMmQ%2F69y6Qtr4uODL5A%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-avp-sa-listing-compliance-at-sgx-group-4497629005",
+      "title": "AVP/SA, Listing Compliance",
+      "company": "SGX Group",
+      "link": "https://sg.linkedin.com/jobs/view/avp-sa-listing-compliance-at-sgx-group-4497629005?position=3&pageNum=0&refId=qdjjVZJ556z4lhxipRULCg%3D%3D&trackingId=R%2F7sJXibGbr27uPHprOZCw%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-control-room-compliance-at-randstad-singapore-4495164264",
+      "title": "Control Room Compliance",
+      "company": "Randstad Singapore",
+      "link": "https://sg.linkedin.com/jobs/view/control-room-compliance-at-randstad-singapore-4495164264?position=7&pageNum=0&refId=qdjjVZJ556z4lhxipRULCg%3D%3D&trackingId=9BBL4eltvUZVo9clh50ksw%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-specialist-markets-client-onboarding-manager-at-standard-chartered-4497286010",
+      "title": "Specialist, Markets Client Onboarding Manager",
+      "company": "Standard Chartered",
+      "link": "https://sg.linkedin.com/jobs/view/specialist-markets-client-onboarding-manager-at-standard-chartered-4497286010?position=9&pageNum=0&refId=qdjjVZJ556z4lhxipRULCg%3D%3D&trackingId=3RkbG0DdYxrDorZgcQIQPw%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-senior-associate-avp-fund-structurer-global-financial-markets-at-dbs-bank-4495169450",
+      "title": "Senior Associate / AVP , Fund Structurer, Global Financial Markets",
+      "company": "DBS Bank",
+      "link": "https://sg.linkedin.com/jobs/view/senior-associate-avp-fund-structurer-global-financial-markets-at-dbs-bank-4495169450?position=10&pageNum=0&refId=qdjjVZJ556z4lhxipRULCg%3D%3D&trackingId=m7BEetdytmk%2FNNQ2O8njJQ%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-customer-support-specialist-hong-kong-or-singapore-at-fitch-solutions-4488325299",
+      "title": "Customer Support Specialist, Hong Kong or Singapore",
+      "company": "Fitch Solutions",
+      "link": "https://sg.linkedin.com/jobs/view/customer-support-specialist-hong-kong-or-singapore-at-fitch-solutions-4488325299?position=6&pageNum=0&refId=1AerWPuxwakwXhGyUH5HJg%3D%3D&trackingId=PjxgVqiL5HqIkeCPbXJtoA%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-customer-support-specialist-singapore-or-hong-kong-at-fitch-solutions-4489199950",
+      "title": "Customer Support Specialist, Singapore or Hong Kong",
+      "company": "Fitch Solutions",
+      "link": "https://sg.linkedin.com/jobs/view/customer-support-specialist-singapore-or-hong-kong-at-fitch-solutions-4489199950?position=8&pageNum=0&refId=1AerWPuxwakwXhGyUH5HJg%3D%3D&trackingId=6IefKhuPfk%2BAoBAt4BiNTQ%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-avp-central-reference-data-management-at-gic-4406065629",
+      "title": "AVP, Central Reference Data Management",
+      "company": "GIC",
+      "link": "https://sg.linkedin.com/jobs/view/avp-central-reference-data-management-at-gic-4406065629?position=6&pageNum=0&refId=%2FrepBy93r%2FtRzBedxilCyw%3D%3D&trackingId=XWaLhDLyrs1862wvtQTBaA%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-apac-rates-trading-middle-office-analyst-at-citi-4496613285",
+      "title": "APAC Rates Trading Middle Office Analyst",
+      "company": "Citi",
+      "link": "https://sg.linkedin.com/jobs/view/apac-rates-trading-middle-office-analyst-at-citi-4496613285?position=6&pageNum=0&refId=xR6q6uebWW75XnIcfyersg%3D%3D&trackingId=vWRy7s6ycgzAya%2FT%2BpyuBQ%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-trade-analyst-at-agrocorp-international-4489453753",
+      "title": "Trade Analyst",
+      "company": "Agrocorp International",
+      "link": "https://sg.linkedin.com/jobs/view/trade-analyst-at-agrocorp-international-4489453753?position=10&pageNum=0&refId=xR6q6uebWW75XnIcfyersg%3D%3D&trackingId=O7wvEWoVhorcOi6KLqDDNw%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-operations-manager-at-ternary-fund-management-4497274364",
+      "title": "Operations Manager",
+      "company": "Ternary Fund Management",
+      "link": "https://sg.linkedin.com/jobs/view/operations-manager-at-ternary-fund-management-4497274364?position=2&pageNum=0&refId=%2FrepBy93r%2FtRzBedxilCyw%3D%3D&trackingId=QkVyNvvA1Tj%2By%2F6LbFWvSg%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-senior-associate-assistant-vice-president-finance-reporting-insights-assurance-at-temasek-4497293635",
+      "title": "Senior Associate/Assistant Vice President, Finance (Reporting Insights & Assurance)",
+      "company": "Temasek",
+      "link": "https://sg.linkedin.com/jobs/view/senior-associate-assistant-vice-president-finance-reporting-insights-assurance-at-temasek-4497293635?position=6&pageNum=0&refId=O%2BD63YULUxCPvMhplxYsng%3D%3D&trackingId=dTmIKpJt1FItZw1rVohzZg%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-valuations-analyst-at-charterhouse-partnership-4490287197",
+      "title": "Valuations Analyst",
+      "company": "Charterhouse Partnership",
+      "link": "https://sg.linkedin.com/jobs/view/valuations-analyst-at-charterhouse-partnership-4490287197?position=7&pageNum=0&refId=O%2BD63YULUxCPvMhplxYsng%3D%3D&trackingId=HJSORLrmmFfdCu3skK7c%2FA%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-officer-markets-support-analyst-apac-funding-cash-management-global-markets-operations-at-bank-of-america-4481208567",
+      "title": "Officer, Markets Support Analyst (APAC Funding & Cash Management), Global Markets Operations",
+      "company": "Bank of America",
+      "link": "https://sg.linkedin.com/jobs/view/officer-markets-support-analyst-apac-funding-cash-management-global-markets-operations-at-bank-of-america-4481208567?position=7&pageNum=0&refId=%2FrepBy93r%2FtRzBedxilCyw%3D%3D&trackingId=RnXr1aa%2BYX7o5sz9tJizJA%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-business-development-director-corporate-services-at-iq-eq-4478391534",
+      "title": "Business Development Director - Corporate Services",
+      "company": "IQ-EQ",
+      "link": "https://sg.linkedin.com/jobs/view/business-development-director-corporate-services-at-iq-eq-4478391534?position=3&pageNum=0&refId=Dsj%2BQGBEPQYsER6gTXMa5w%3D%3D&trackingId=zvaddAVrc%2BTAwJpakdMJVg%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-sales-director-at-plexus-resource-solutions-4494826567",
+      "title": "Sales Director",
+      "company": "Plexus Resource Solutions",
+      "link": "https://sg.linkedin.com/jobs/view/sales-director-at-plexus-resource-solutions-4494826567?position=4&pageNum=0&refId=Dsj%2BQGBEPQYsER6gTXMa5w%3D%3D&trackingId=3rGs8Vo%2Bb2Nckqzwhu03GQ%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-executive-director-alternate-solutions-group-at-cibc-4489934589",
+      "title": "Executive Director, Alternate Solutions Group",
+      "company": "CIBC",
+      "link": "https://sg.linkedin.com/jobs/view/executive-director-alternate-solutions-group-at-cibc-4489934589?position=6&pageNum=0&refId=Dsj%2BQGBEPQYsER6gTXMa5w%3D%3D&trackingId=VUv6Y6M2wfhC9GdC8zLlmw%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-senior-coverage-specialist-southeast-asia-institutional-client-coverage-at-deutsche-asset-management-4492663696",
+      "title": "Senior Coverage Specialist, Southeast Asia Institutional Client Coverage",
+      "company": "Deutsche Asset Management",
+      "link": "https://sg.linkedin.com/jobs/view/senior-coverage-specialist-southeast-asia-institutional-client-coverage-at-deutsche-asset-management-4492663696?position=7&pageNum=0&refId=Dsj%2BQGBEPQYsER6gTXMa5w%3D%3D&trackingId=GOVTbj%2BUBT0%2BuqHQOypwAw%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-principal-technical-customer-manager-%E2%80%94-singapore-thai-native-speaker-required-at-qualtrics-4497294372",
+      "title": "Principal Technical Customer Manager — Singapore (Thai native speaker required)",
+      "company": "Qualtrics",
+      "link": "https://sg.linkedin.com/jobs/view/principal-technical-customer-manager-%E2%80%94-singapore-thai-native-speaker-required-at-qualtrics-4497294372?position=10&pageNum=0&refId=Dsj%2BQGBEPQYsER6gTXMa5w%3D%3D&trackingId=y3kmM8Aez0SZfg%2FJCrb0Nw%3D%3D",
+      "location": "SG",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-dynamic-graphic-designer-srassc-at-state-street-4496747786",
+      "title": "Dynamic Graphic Designer, SrAssc",
+      "company": "State Street",
+      "link": "https://cn.linkedin.com/jobs/view/dynamic-graphic-designer-srassc-at-state-street-4496747786?position=4&pageNum=0&refId=3VZzoTdihEbcye%2BhHCR6cQ%3D%3D&trackingId=2P%2BoAVH4PiL3XEb03esQKw%3D%3D",
       "location": "CN",
-      "observedAt": "2026-12-02T04:01:14.201Z",
-      "pushTime": "2026-12-02T04:01:14.201Z",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-supervisory-analyst-editor-designated-quality-review-officer-shanghai-at-citi-4486909830",
+      "title": "Supervisory Analyst / Editor / Designated Quality Review Officer - Shanghai",
+      "company": "Citi",
+      "link": "https://cn.linkedin.com/jobs/view/supervisory-analyst-editor-designated-quality-review-officer-shanghai-at-citi-4486909830?position=5&pageNum=0&refId=3VZzoTdihEbcye%2BhHCR6cQ%3D%3D&trackingId=IZvS5OiGBG9oYS6ExgTwkA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-investment-performance-analysis-senior-associate-at-state-street-4489459592",
+      "title": "Investment Performance Analysis, Senior Associate",
+      "company": "State Street",
+      "link": "https://cn.linkedin.com/jobs/view/investment-performance-analysis-senior-associate-at-state-street-4489459592?position=6&pageNum=0&refId=3VZzoTdihEbcye%2BhHCR6cQ%3D%3D&trackingId=C6ozbKMMqrzHRjIE4ciVhA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-quant-research-engineer-at-millennium-4444657634",
+      "title": "Quant Research Engineer",
+      "company": "Millennium",
+      "link": "https://cn.linkedin.com/jobs/view/quant-research-engineer-at-millennium-4444657634?position=9&pageNum=0&refId=rd%2BdRJRWZam3cJZ3VixnaA%3D%3D&trackingId=yUM35Gi2dcQpUF5xZPaXxA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-quantitative-researcher-%E2%80%93-cta-systematic-macro-at-man-group-4479058352",
+      "title": "Quantitative Researcher – CTA / Systematic Macro",
+      "company": "Man Group",
+      "link": "https://cn.linkedin.com/jobs/view/quantitative-researcher-%E2%80%93-cta-systematic-macro-at-man-group-4479058352?position=1&pageNum=0&refId=vu021K3mVI%2Fu7afcUxxUGw%3D%3D&trackingId=OOoukvy7SfeXL7bw5ZYUhw%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-quantitative-researcher-mid-frequency-intraday-signals-at-man-group-4479048701",
+      "title": "Quantitative Researcher - Mid Frequency Intraday Signals",
+      "company": "Man Group",
+      "link": "https://cn.linkedin.com/jobs/view/quantitative-researcher-mid-frequency-intraday-signals-at-man-group-4479048701?position=2&pageNum=0&refId=vu021K3mVI%2Fu7afcUxxUGw%3D%3D&trackingId=uKgYOdVnHnov0VGsKIDNhA%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-quantitative-researcher-ml-at-man-group-4487299030",
+      "title": "Quantitative Researcher - ML",
+      "company": "Man Group",
+      "link": "https://cn.linkedin.com/jobs/view/quantitative-researcher-ml-at-man-group-4487299030?position=3&pageNum=0&refId=vu021K3mVI%2Fu7afcUxxUGw%3D%3D&trackingId=s%2BxLEbcQsQkHDI0yHws0kw%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-quantitative-developer-systematic-at-man-group-4433349793",
+      "title": "Quantitative Developer - Systematic",
+      "company": "Man Group",
+      "link": "https://cn.linkedin.com/jobs/view/quantitative-developer-systematic-at-man-group-4433349793?position=4&pageNum=0&refId=vu021K3mVI%2Fu7afcUxxUGw%3D%3D&trackingId=x4girBKwq0EAT%2BquhIJqGw%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-senior-software-engineer-at-man-group-4433591824",
+      "title": "Senior Software Engineer",
+      "company": "Man Group",
+      "link": "https://cn.linkedin.com/jobs/view/senior-software-engineer-at-man-group-4433591824?position=5&pageNum=0&refId=vu021K3mVI%2Fu7afcUxxUGw%3D%3D&trackingId=ey2SZDSEA2F1%2FOJD%2B4%2BBRg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-investment-operations-specialist-at-man-group-4468381959",
+      "title": "Investment Operations Specialist",
+      "company": "Man Group",
+      "link": "https://cn.linkedin.com/jobs/view/investment-operations-specialist-at-man-group-4468381959?position=6&pageNum=0&refId=vu021K3mVI%2Fu7afcUxxUGw%3D%3D&trackingId=nJ6tN%2B3RVX2DVQKJBE5dLQ%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-quant-research-analyst-intern-at-man-group-4468563119",
+      "title": "Quant Research Analyst Intern",
+      "company": "Man Group",
+      "link": "https://cn.linkedin.com/jobs/view/quant-research-analyst-intern-at-man-group-4468563119?position=7&pageNum=0&refId=vu021K3mVI%2Fu7afcUxxUGw%3D%3D&trackingId=HIPln8faQt7uLf93qIrKDw%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-quant-research-analyst-intern-at-man-group-4405629462",
+      "title": "Quant Research Analyst, Intern",
+      "company": "Man Group",
+      "link": "https://cn.linkedin.com/jobs/view/quant-research-analyst-intern-at-man-group-4405629462?position=8&pageNum=0&refId=vu021K3mVI%2Fu7afcUxxUGw%3D%3D&trackingId=3Lt3rpX%2BcB%2BO%2BR1a%2FzUWew%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-vp-avp-risk-manager-at-alliancebernstein-4426340175",
+      "title": "VP/AVP/Risk Manager",
+      "company": "AllianceBernstein",
+      "link": "https://cn.linkedin.com/jobs/view/vp-avp-risk-manager-at-alliancebernstein-4426340175?position=2&pageNum=0&refId=mt8RcuTJLo%2B73n5tB8re9g%3D%3D&trackingId=VFutqlAylBDlW9pnTOXJIg%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
+      "dataSources": [
+        "n8n-rss"
+      ]
+    },
+    {
+      "source": "n8n-rss",
+      "sourceSite": "linkedin",
+      "sourceJobId": "li-avp-senior-channel-manager-at-alliancebernstein-4426330793",
+      "title": "AVP/Senior Channel Manager",
+      "company": "AllianceBernstein",
+      "link": "https://cn.linkedin.com/jobs/view/avp-senior-channel-manager-at-alliancebernstein-4426330793?position=3&pageNum=0&refId=mt8RcuTJLo%2B73n5tB8re9g%3D%3D&trackingId=HoNm%2BQdhPcBi2SQqr8angw%3D%3D",
+      "location": "CN",
+      "observedAt": "2026-12-02T10:01:08.302Z",
+      "pushTime": "2026-12-02T10:01:08.302Z",
       "dataSources": [
         "n8n-rss"
       ]
@@ -9165,6 +9291,21 @@
       "Company": "HSBC",
       "Title": "AVP - GM Product Control ID223430",
       "Location": "25-35k"
+    },
+    {
+      "Company": "DBS Bank",
+      "Title": "FI Sales (VP, GTS)",
+      "Location": "40-60k"
+    },
+    {
+      "Company": "Standard Chartered",
+      "Title": "AD, Relationship Manager, CIB",
+      "Location": "20-40k"
+    },
+    {
+      "Company": "Citi",
+      "Title": "Network Infrastructure Technology AVP - Securities NewCo",
+      "Location": "30-50k"
     }
   ],
   "blocklist": [
@@ -12444,6 +12585,7 @@
     "AMBR (Nasdaq: AMBR)",
     "Thredd",
     "Link",
-    "Industrial Bank Co., Ltd. Hong Kong Branch"
+    "Industrial Bank Co., Ltd. Hong Kong Branch",
+    "Ebury"
   ]
 }
