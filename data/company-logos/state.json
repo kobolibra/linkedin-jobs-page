@@ -2688,39 +2688,29 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-01T16:04:29.791890+00:00",
+    "checkedAt": "2026-12-02T04:02:08.622416+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 404,
-        "contentType": "",
-        "attempt": 1,
-        "jobId": "4461013126",
-        "reason": "http_error",
-        "stage": "job"
-      },
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
         "status": 429,
         "contentType": "text/html",
         "attempt": 1,
-        "jobId": "4461002131",
+        "jobId": "4461013126",
         "reason": "rate_limited",
         "stage": "job"
       }
     ],
     "httpRetries": [
       {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
         "status": 429,
         "contentType": "text/html",
         "attempt": 1,
-        "waitSeconds": 60.32292627596049,
+        "waitSeconds": 61.563800133377285,
         "deferred": true
       }
     ]
@@ -13574,31 +13564,62 @@
   },
   "winton capital us llc": {
     "name": "Winton Capital US LLC",
-    "checkedAt": "2026-12-01T10:02:20.959248+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-02T04:02:05.570116+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495972802",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495972802",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4495972802",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495972802",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495972802",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.60267268641802,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "1601c2f8bb8f9186fb75d2c8.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQEVTbzwD7p-7g/company-logo_100_100/B4EZp3aW5eKMAI-/0/1762939990108/winton_capital_us_logo?e=2147483647&v=beta&t=x5zxmTYtVFGPVog1wDlx3ek9McbXbd0fc7Tzb9TmaU0",
+    "companyUrl": "https://www.linkedin.com/company/winton-capital-us",
+    "sourceJobId": "4495972802"
+  },
+  "anaplan": {
+    "name": "Anaplan",
+    "checkedAt": "2026-12-02T04:01:55.163255+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "63acf5e285c37631b0749b14.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGYt40mQR_WYw/company-logo_100_100/B56ZUXZoi4GsAc-/0/1739854350849/anaplan_logo?e=2147483647&v=beta&t=qMwo3nEnzo-dANobLdoE6ftrMvm68YL-vsNsXlXntVU",
+    "companyUrl": "https://www.linkedin.com/company/anaplan",
+    "sourceJobId": "4496597445"
+  },
+  "ramsey portia": {
+    "name": "Ramsey Portia",
+    "checkedAt": "2026-12-02T04:01:56.642509+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "e52d5f5e501255185c227704.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQF-lp5lLz31QQ/company-logo_100_100/B4DZ5F1p0TI4AI-/0/1779288153617/ramsey_portia_logo?e=2147483647&v=beta&t=vzXyHJ3DF4iqjTd8pU8xBa1dlP9Lz0GQMoAzqMjJxOc",
+    "companyUrl": "https://uk.linkedin.com/company/ramsey-portia",
+    "sourceJobId": "4497096609"
+  },
+  "ternary fund management": {
+    "name": "Ternary Fund Management",
+    "checkedAt": "2026-12-02T04:01:59.559365+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "049cf2f4c5b40b3af8f85f1b.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQGn5gE4KwtYQw/company-logo_100_100/company-logo_100_100/0/1639109696442?e=2147483647&v=beta&t=hWkgT90EuIcHO-LoWuSrzDI94RXz1k0Mpd6aiqnYHzU",
+    "companyUrl": "https://sg.linkedin.com/company/ternaryfmc",
+    "sourceJobId": "4497274364"
+  },
+  "康师傅 (kangshifu)": {
+    "name": "康师傅 (KangShiFu)",
+    "checkedAt": "2026-12-02T04:02:02.606988+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "d6ec8daa77ae113edc4c3375.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQGqRT0F4OGFuw/company-logo_100_100/company-logo_100_100/0/1631331961685?e=2147483647&v=beta&t=R1T3k01EcFwHsA4wLwbW9otQpBWjVahsycnRLFjQnNE",
+    "companyUrl": "https://cn.linkedin.com/company/%E5%BA%B7%E5%B8%88%E5%82%85%E6%8E%A7%E8%82%A1%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4495125107"
   }
 }
