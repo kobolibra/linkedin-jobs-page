@@ -13640,5 +13640,34 @@
         "deferred": true
       }
     ]
+  },
+  "control union sri lanka": {
+    "name": "Control Union Sri Lanka",
+    "checkedAt": "2026-12-02T16:02:14.736281+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497250554",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497250554",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4497250554",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497250554",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497250554",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.04134010121358,
+        "deferred": true
+      }
+    ]
   }
 }
