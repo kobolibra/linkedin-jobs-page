@@ -2,50 +2,6 @@
   "schemaVersion": "1.0",
   "runs": [
     {
-      "runId": "logos:46074020618:1",
-      "task": "logos",
-      "workflowStatus": "success",
-      "observedAt": "2026-11-27T22:02:12.784692+00:00",
-      "rateLimitWaits": {
-        "serverHints": 0,
-        "clientFallbacks": 0,
-        "deferredQueries": 0
-      },
-      "requests": 1,
-      "retries": 0,
-      "httpStatuses": {
-        "429": 1
-      },
-      "outcomes": {
-        "rate_limited": 1
-      },
-      "stages": {
-        "logos": 1
-      },
-      "detailEndpoints": {},
-      "queries": {},
-      "searchTransport": {},
-      "cooldowns": {
-        "linkedin.com": {
-          "cooldownUntil": 1795816994.8747733,
-          "stopUntil": 1795816994.8747733,
-          "reason": "HTTP 429"
-        }
-      },
-      "livenessTransport": {},
-      "logos": {
-        "candidates": 5,
-        "downloaded": 0,
-        "missing": 1,
-        "placeholders": 0,
-        "blocked": 1,
-        "reusedSources": 0,
-        "httpRetries": 0,
-        "stoppedReason": "RSS logo HTTP 429 deferred to the next publication; cooldown 62.2s",
-        "deferred": 4
-      }
-    },
-    {
       "runId": "jobs:46102341933:1",
       "task": "jobs",
       "workflowStatus": "success",
@@ -7709,6 +7665,43 @@
         "httpRetries": 0,
         "stoppedReason": "RSS logo HTTP 429 deferred to the next publication; cooldown 61.6s",
         "deferred": 1
+      }
+    },
+    {
+      "runId": "logos:46807794885:1",
+      "task": "logos",
+      "workflowStatus": "success",
+      "observedAt": "2026-12-02T04:10:06.286019+00:00",
+      "rateLimitWaits": {
+        "serverHints": 0,
+        "clientFallbacks": 0,
+        "deferredQueries": 0
+      },
+      "requests": 3,
+      "retries": 0,
+      "httpStatuses": {
+        "200": 1,
+        "404": 2
+      },
+      "outcomes": {
+        "response": 3
+      },
+      "stages": {
+        "logos": 3
+      },
+      "detailEndpoints": {},
+      "queries": {},
+      "searchTransport": {},
+      "cooldowns": {},
+      "livenessTransport": {},
+      "logos": {
+        "candidates": 2,
+        "downloaded": 0,
+        "missing": 2,
+        "placeholders": 0,
+        "blocked": 0,
+        "reusedSources": 0,
+        "httpRetries": 0
       }
     }
   ],
