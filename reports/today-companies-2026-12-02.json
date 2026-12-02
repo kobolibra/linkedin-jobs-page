@@ -3,39 +3,21 @@
   "filter_window": "2026-12-01 12:06 ~ 2026-12-02 12:06 (Beijing)",
   "target_companies": [
     {
-      "company": "Winton Capital US LLC",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-01T10:01:31.183Z"
-    },
-    {
       "company": "AIRROWES GLOBAL PTE. LTD",
       "category": "target",
-      "reason": "待查证",
+      "reason": "物流/货运代理（Freight forwarding）",
       "pushTime": "2026-12-01T10:01:31.183Z"
     },
     {
       "company": "康师傅 (KangShiFu)",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-02T04:01:14.201Z"
-    },
-    {
-      "company": "Ramsey Portia",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-02T04:01:14.201Z"
-    },
-    {
-      "company": "Ternary Fund Management",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "食品饮料（方便面及饮品）",
       "pushTime": "2026-12-02T04:01:14.201Z"
     },
     {
       "company": "Anaplan",
       "category": "target",
-      "reason": "待查证",
+      "reason": "企业规划软件/SaaS（Enterprise planning software）",
       "pushTime": "2026-12-02T04:01:14.201Z"
     }
   ],
@@ -309,10 +291,28 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-02T04:01:14.201Z"
+    },
+    {
+      "company": "Winton Capital US LLC",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-01T10:01:31.183Z"
+    },
+    {
+      "company": "Ramsey Portia",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-02T04:01:14.201Z"
+    },
+    {
+      "company": "Ternary Fund Management",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-02T04:01:14.201Z"
     }
   ],
-  "total_target": 6,
-  "total_excluded": 45,
+  "total_target": 3,
+  "total_excluded": 48,
   "total_today_jobs": 146,
   "total_all_jobs": 15195
 }

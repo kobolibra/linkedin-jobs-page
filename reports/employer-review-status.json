@@ -6,178 +6,17 @@
     "indexJobs": 15195,
     "websiteJobs": 5974,
     "trackedCompanies": 329,
-    "reviewQueue": 6,
+    "reviewQueue": 0,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {
-      "not_started": 6
-    },
-    "queueBySource": {
-      "unlisted": 6
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "AIRROWES GLOBAL PTE. LTD",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-02",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4496272939"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496272939"
-      ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
-    },
-    {
-      "company": "Anaplan",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-02",
-      "observedFirstOn": "2026-12-02",
-      "observedLastOn": "2026-12-02",
-      "observedJobIds": [
-        "4496597445"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496597445"
-      ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
-    },
-    {
-      "company": "Ramsey Portia",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-02",
-      "observedFirstOn": "2026-12-02",
-      "observedLastOn": "2026-12-02",
-      "observedJobIds": [
-        "4497096609"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497096609"
-      ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
-    },
-    {
-      "company": "Ternary Fund Management",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-02",
-      "observedFirstOn": "2026-12-02",
-      "observedLastOn": "2026-12-02",
-      "observedJobIds": [
-        "4497274364"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497274364"
-      ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
-    },
-    {
-      "company": "Winton Capital US LLC",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-02",
-      "observedFirstOn": "2026-12-01",
-      "observedLastOn": "2026-12-01",
-      "observedJobIds": [
-        "4495972802"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495972802"
-      ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
-    },
-    {
-      "company": "康师傅 (KangShiFu)",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-02",
-      "observedFirstOn": "2026-12-02",
-      "observedLastOn": "2026-12-02",
-      "observedJobIds": [
-        "4495125107"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495125107"
-      ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -680,20 +519,41 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "物流/货运代理（Freight forwarding）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-02",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4496272939"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496272939"
+      ],
       "candidateJobIds": [
         "4496272939"
       ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+      "observationAt": "2026-12-02T04:06:22.940312+00:00",
+      "queries": [
+        "WebSearch: AIRROWES GLOBAL PTE LTD Singapore company business",
+        "WebSearch: \"Airrowes\" Singapore company website",
+        "WebSearch: AIRROWES GLOBAL PTE LTD console customer service gaming logistics"
+      ],
+      "lastReviewedOn": "2026-12-02",
+      "investigationSummary": "新加坡货运代理/物流公司（LinkedIn 职位「Senior console customer service」为货代合并/拼箱客服），非金融或招聘服务，属非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "物流/货运代理（Freight forwarding）",
+      "industryEvidence": [
+        {
+          "url": "https://www.sgpbusiness.com/company/Airrowes-Global-Pte-Ltd",
+          "note": "新加坡公司登记（注册号 200408668N，2004 年成立）显示主营为货运代理、包装及装箱服务，非金融/招聘企业。"
+        },
+        {
+          "url": "https://www.dnb.com/business-directory/company-profiles.airrowes_global_pte_ltd.9bb05851429f068627131984738d7781.html",
+          "note": "Dun & Bradstreet 公司档案确认其行业为货运代理/运输仓储（Freight forwarding, Transportation and Warehousing）。"
+        }
+      ]
     },
     {
       "company": "Akamai Technologies",
@@ -1556,20 +1416,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "企业规划软件/SaaS（Enterprise planning software）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-02",
       "observedFirstOn": "2026-12-02",
       "observedLastOn": "2026-12-02",
       "observedJobIds": [
         "4496597445"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496597445"
+      ],
       "candidateJobIds": [
         "4496597445"
       ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+      "observationAt": "2026-12-02T04:06:22.940312+00:00",
+      "queries": [
+        "WebSearch: Anaplan company enterprise planning software"
+      ],
+      "lastReviewedOn": "2026-12-02",
+      "investigationSummary": "美国企业规划 SaaS 软件公司，非金融/金融科技/招聘服务，属非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "企业规划软件/SaaS（Enterprise planning software）",
+      "industryEvidence": [
+        {
+          "url": "https://www.anaplan.com/",
+          "note": "官网确认 Anaplan 主营企业决策/规划平台（整合财务、供应链、零售、销售等规划场景的 SaaS），为软件公司而非金融机构或招聘服务商。"
+        }
+      ]
     },
     {
       "company": "Angel Hive Recruitment",
@@ -13621,21 +13496,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Ramsey Portia",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://ramseyportia.com/",
+          "reviewedOn": "2026-12-02",
+          "note": "官网确认 Ramsey Portia 为专注金融服务行业的人才招聘/猎头公司（\"Financial Services Recruitment\"），总部伦敦，2013 年成立，核心业务为代客户招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-02",
       "observedFirstOn": "2026-12-02",
       "observedLastOn": "2026-12-02",
       "observedJobIds": [
         "4497096609"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497096609"
+      ],
       "candidateJobIds": [
         "4497096609"
       ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+      "observationAt": "2026-12-02T04:06:22.940312+00:00",
+      "queries": [
+        "WebSearch: Ramsey Portia Hong Kong company recruitment"
+      ],
+      "lastReviewedOn": "2026-12-02",
+      "investigationSummary": "专注金融行业的招聘/猎头机构，核心业务为代客户招聘，属 recruitment_agency。",
+      "identityStatus": "confirmed",
+      "industry": "金融行业招聘/猎头（Financial services recruitment）",
+      "industryEvidence": [
+        {
+          "url": "https://ramseyportia.com/",
+          "note": "官网确认 Ramsey Portia 为专注金融服务行业的人才招聘/猎头公司（\"Financial Services Recruitment\"），总部伦敦，2013 年成立，核心业务为代客户招聘。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Ramsey Portia",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://ramseyportia.com/",
+          "reviewedOn": "2026-12-02",
+          "note": "官网确认 Ramsey Portia 为专注金融服务行业的人才招聘/猎头公司（\"Financial Services Recruitment\"），总部伦敦，2013 年成立，核心业务为代客户招聘。"
+        }
+      }
     },
     {
       "company": "Recruit Haus Pte Ltd",
@@ -15364,21 +15272,58 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Ternary Fund Management",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.ternaryfmc.com/team-4",
+          "reviewedOn": "2026-12-02",
+          "note": "官网确认 Ternary Fund Management Pte Ltd 为新加坡金管局（MAS）持牌的资本市场服务基金管理公司（CMS Licensed Fund Management Company / LFMC），与基金经理合作设立对冲/私募/风投/量化基金。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-02",
       "observedFirstOn": "2026-12-02",
       "observedLastOn": "2026-12-02",
       "observedJobIds": [
         "4497274364"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497274364"
+      ],
       "candidateJobIds": [
         "4497274364"
       ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+      "observationAt": "2026-12-02T04:06:22.940312+00:00",
+      "queries": [
+        "WebSearch: Ternary Fund Management Singapore"
+      ],
+      "lastReviewedOn": "2026-12-02",
+      "investigationSummary": "新加坡 MAS 持牌基金管理公司，自营基金管理业务，属 direct_employer。",
+      "identityStatus": "confirmed",
+      "industry": "基金管理/资产管理（Fund management）",
+      "industryEvidence": [
+        {
+          "url": "https://www.ternaryfmc.com/team-4",
+          "note": "官网确认 Ternary Fund Management Pte Ltd 为新加坡金管局（MAS）持牌的资本市场服务基金管理公司（CMS Licensed Fund Management Company / LFMC），与基金经理合作设立对冲/私募/风投/量化基金。"
+        },
+        {
+          "url": "https://eservices.mas.gov.sg/fid/institution?term=licensed+fund+management+license",
+          "note": "MAS 金融机构名录确认 TERNARY FUND MANAGEMENT PRIVATE LIMITED 持有资本市场服务牌照（Fund Management）。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Ternary Fund Management",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.ternaryfmc.com/team-4",
+          "reviewedOn": "2026-12-02",
+          "note": "官网确认 Ternary Fund Management Pte Ltd 为新加坡金管局（MAS）持牌的资本市场服务基金管理公司（CMS Licensed Fund Management Company / LFMC），与基金经理合作设立对冲/私募/风投/量化基金。"
+        }
+      }
     },
     {
       "company": "The Access Bank UK Limited",
@@ -16995,21 +16940,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Winton Capital US LLC",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.winton.com/about",
+          "reviewedOn": "2026-12-02",
+          "note": "官网确认 Winton 为量化投资管理公司，研究与交易系统性投资策略（多策略对冲基金、趋势跟踪 CTA），1997 年由 David Harding 创立，自营资管业务。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-02",
       "observedFirstOn": "2026-12-01",
       "observedLastOn": "2026-12-01",
       "observedJobIds": [
         "4495972802"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495972802"
+      ],
       "candidateJobIds": [
         "4495972802"
       ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+      "observationAt": "2026-12-02T04:06:22.940312+00:00",
+      "queries": [
+        "WebSearch: Winton Capital US LLC quantitative investment management hedge fund"
+      ],
+      "lastReviewedOn": "2026-12-02",
+      "investigationSummary": "量化投资管理/对冲基金公司，自营资管业务，属 direct_employer。",
+      "identityStatus": "confirmed",
+      "industry": "量化投资管理/对冲基金（Quantitative investment management）",
+      "industryEvidence": [
+        {
+          "url": "https://www.winton.com/about",
+          "note": "官网确认 Winton 为量化投资管理公司，研究与交易系统性投资策略（多策略对冲基金、趋势跟踪 CTA），1997 年由 David Harding 创立，自营资管业务。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Winton Capital US LLC",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.winton.com/about",
+          "reviewedOn": "2026-12-02",
+          "note": "官网确认 Winton 为量化投资管理公司，研究与交易系统性投资策略（多策略对冲基金、趋势跟踪 CTA），1997 年由 David Harding 创立，自营资管业务。"
+        }
+      }
     },
     {
       "company": "Wirgem",
@@ -17353,20 +17331,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "食品饮料（方便面及饮品）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-02",
       "observedFirstOn": "2026-12-02",
       "observedLastOn": "2026-12-02",
       "observedJobIds": [
         "4495125107"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495125107"
+      ],
       "candidateJobIds": [
         "4495125107"
       ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00"
+      "observationAt": "2026-12-02T04:06:22.940312+00:00",
+      "queries": [
+        "WebSearch: 康师傅 Tingyi Master Kong 食品饮料 公司"
+      ],
+      "lastReviewedOn": "2026-12-02",
+      "investigationSummary": "康师傅控股为食品饮料（方便面及饮品）生产销售企业，属非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "食品饮料（方便面及饮品）",
+      "industryEvidence": [
+        {
+          "url": "https://www.masterkong.com.cn/trends/introduction/",
+          "note": "官网确认康师傅控股有限公司及其附属公司主要从事方便面及饮品生产与销售，属食品饮料行业，非金融或招聘服务。"
+        }
+      ]
     },
     {
       "company": "株式会社精研",
@@ -17473,5 +17466,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T04:06:31.461404+00:00"
+  "generatedAt": "2026-12-02T04:09:10.703332+00:00"
 }
