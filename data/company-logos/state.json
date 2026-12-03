@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-03T10:02:03.424372+00:00",
+    "checkedAt": "2026-12-03T16:02:21.445773+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-03T10:02:00.708040+00:00",
+    "checkedAt": "2026-12-03T16:02:18.701994+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -13755,5 +13755,17 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHROQ7bgGjIVg/company-logo_100_100/company-logo_100_100/0/1719844908297/waters_logo?e=2147483647&v=beta&t=CrxszJyClh9_0cCNIgiD-D8tb5lpBnphfFiApZAOyGU",
     "companyUrl": "https://www.linkedin.com/company/waters",
     "sourceJobId": "4498112284"
+  },
+  "straitsx": {
+    "name": "StraitsX",
+    "checkedAt": "2026-12-03T16:02:17.162531+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "faae0bea2c9770569ef5dd15.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEzo-2vZadrfA/company-logo_100_100/B56ZcVaqleG0AQ-/0/1748411001766/straitsx_logo?e=2147483647&v=beta&t=a6HI4z7sBN12CKiKbr3I32Xy-cqA7gyfvzKMs9YJwxA",
+    "companyUrl": "https://sg.linkedin.com/company/straitsx",
+    "sourceJobId": "4497129693"
   }
 }
