@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-03T16:02:21.445773+00:00",
+    "checkedAt": "2026-12-03T22:02:46.581160+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-03T16:02:18.701994+00:00",
+    "checkedAt": "2026-12-03T22:02:43.689118+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -13767,5 +13767,17 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEzo-2vZadrfA/company-logo_100_100/B56ZcVaqleG0AQ-/0/1748411001766/straitsx_logo?e=2147483647&v=beta&t=a6HI4z7sBN12CKiKbr3I32Xy-cqA7gyfvzKMs9YJwxA",
     "companyUrl": "https://sg.linkedin.com/company/straitsx",
     "sourceJobId": "4497129693"
+  },
+  "bosch rexroth uk": {
+    "name": "Bosch Rexroth UK",
+    "checkedAt": "2026-12-03T22:02:42.353180+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "126dc26e22ab695479c8272d.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQE0pSHFgrcMRg/company-logo_100_100/company-logo_100_100/0/1631355096333/bosch_rexroth_uk_logo?e=2147483647&v=beta&t=SfTjEojiMSHTzLUs3NnzTUDh4HzH_k6WyMZb38TW-rE",
+    "companyUrl": "https://uk.linkedin.com/company/bosch-rexroth-uk",
+    "sourceJobId": "4498173503"
   }
 }
