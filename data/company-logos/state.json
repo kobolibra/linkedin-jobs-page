@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-02T04:10:00.452774+00:00",
+    "checkedAt": "2026-12-03T04:02:59.853293+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-02T04:09:59.076538+00:00",
+    "checkedAt": "2026-12-03T04:02:58.585997+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -13614,89 +13614,122 @@
   },
   "agrocorp international": {
     "name": "Agrocorp International",
-    "checkedAt": "2026-12-02T10:01:48.762993+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-03T04:03:05.998609+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4489453753",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4489453753",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4489453753",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4489453753",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4489453753",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.61086751055224,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "8621fff2bf32c4d5781596cd.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQFxwtOCss78rA/company-logo_100_100/company-logo_100_100/0/1631351725474?e=2147483647&v=beta&t=LzQaEgYomQ6oldPbvwG2FGLgY1XCBJHshIKUqnbhoXM",
+    "companyUrl": "https://sg.linkedin.com/company/agrocorp-international",
+    "sourceJobId": "4489453753"
   },
   "control union sri lanka": {
     "name": "Control Union Sri Lanka",
-    "checkedAt": "2026-12-02T16:02:14.736281+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-03T04:03:07.013764+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497250554",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497250554",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4497250554",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497250554",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497250554",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.04134010121358,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "baadb056a346b51e49842cc9.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQERh6xzd1xC1w/company-logo_100_100/company-logo_100_100/0/1631432565442/control_union_sri_lanka_logo?e=2147483647&v=beta&t=7CbT6xv7oO5qhPw9kuDcVKviWXVayhu6CRBPozOj3EU",
+    "companyUrl": "https://lk.linkedin.com/company/control-union-sri-lanka",
+    "sourceJobId": "4497250554"
   },
   "hydra host": {
     "name": "Hydra Host",
-    "checkedAt": "2026-12-02T22:01:53.908555+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-03T04:03:10.021285+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495102244",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495102244",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4495102244",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495102244",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4495102244",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 60.46710809602053,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "19fb230521248773963c093c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQFMxFdhPsUDDw/company-logo_100_100/B4EZwgWH31KgAQ-/0/1770069197196/hydrahost_logo?e=2147483647&v=beta&t=pUsQXmZ1KQITzpUOGecA1_WuFjN85krtlq0P_spyMLo",
+    "companyUrl": "https://www.linkedin.com/company/hydrahost",
+    "sourceJobId": "4495102244"
+  },
+  "bureau veritas": {
+    "name": "Bureau Veritas",
+    "checkedAt": "2026-12-03T04:02:39.157077+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "b0eb072019a98cdf52010b47.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQEVKSA5-tbKwQ/company-logo_100_100/company-logo_100_100/0/1713518738324/bureau_veritas_group_logo?e=2147483647&v=beta&t=8ZRFlRoIQOlnc57kpliU1d0tlWrRLZPIVFAAhaz_REA",
+    "companyUrl": "https://fr.linkedin.com/company/bureau-veritas-group",
+    "sourceJobId": "4496987769"
+  },
+  "impact": {
+    "name": "IMPACT",
+    "checkedAt": "2026-12-03T04:02:40.650489+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "df64a29a327202a5edb6607d.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFVwPPBWgTSuw/company-logo_100_100/B56ZZRt37dGcAU-/0/1745127702700/impactcreationindia_logo?e=2147483647&v=beta&t=vaQAUkKCkuqrcwLZyaxTLqlb4ztS6RdvknFDHXrR4vs",
+    "companyUrl": "https://in.linkedin.com/company/impactcreationindia",
+    "sourceJobId": "4495452240"
+  },
+  "momenta": {
+    "name": "Momenta",
+    "checkedAt": "2026-12-03T04:02:43.556051+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "de7459020149491abec91e5b.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQHSsczVwQLuoA/company-logo_100_100/company-logo_100_100/0/1649842076367/momentaai_logo?e=2147483647&v=beta&t=NQ-EDjy0GnZAmirDNy3Ipc8QD7JinMF8F3zUDhtkBSE",
+    "companyUrl": "https://cn.linkedin.com/company/momenta-ai",
+    "sourceJobId": "4494221701"
+  },
+  "pinpoint asset management": {
+    "name": "Pinpoint Asset Management",
+    "checkedAt": "2026-12-03T04:02:46.551848+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "5833009493fc13caf7c48f8a.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFgcLZPNRUHvQ/company-logo_100_100/company-logo_100_100/0/1658465884360/pinpoint_asset_management_limited_logo?e=2147483647&v=beta&t=zBz8kJq-U23hiD_ijutbkN8nhW6KrsJswJM8oNSemO4",
+    "companyUrl": "https://sg.linkedin.com/company/pinpoint-asset-management-group",
+    "sourceJobId": "4497884557"
+  },
+  "qualtrics": {
+    "name": "Qualtrics",
+    "checkedAt": "2026-12-03T04:02:49.731009+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "66c492729ac10657f749440f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQEDC3pyTSfIkg/company-logo_100_100/B4EZ6UI5mGGwAI-/0/1780601821848/qualtrics_logo?e=2147483647&v=beta&t=eMKOMYyxIKEIEBdrUnP0a42QjsZ11Ckw-AH6JNYO_O0",
+    "companyUrl": "https://www.linkedin.com/company/qualtrics",
+    "sourceJobId": "4497294372"
+  },
+  "中国贵州茅台酒厂(集团)有限责任公司": {
+    "name": "中国贵州茅台酒厂(集团)有限责任公司",
+    "checkedAt": "2026-12-03T04:02:52.563053+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "2b6eb701f97cf5da6a6eae13.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHRhO8vFxtWfA/company-logo_100_100/company-logo_100_100/0/1735645534980?e=2147483647&v=beta&t=PBcEABATY60sBM7hhqRRXV3tmSW2g22tsy-13jimuj4",
+    "companyUrl": "https://www.linkedin.com/company/%E4%B8%AD%E5%9B%BD%E8%B4%B5%E5%B7%9E%E8%8C%85%E5%8F%B0%E9%85%92%E5%8E%82-%E9%9B%86%E5%9B%A2-%E6%9C%89%E9%99%90%E8%B4%A3%E4%BB%BB%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4496994525"
+  },
+  "浙商银行股份有限公司": {
+    "name": "浙商银行股份有限公司",
+    "checkedAt": "2026-12-03T04:02:55.566783+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "73a3f98b2d0743b907f3cb1a.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQEUItEnt1Gm0Q/company-logo_100_100/company-logo_100_100/0/1630666363412/_logo?e=2147483647&v=beta&t=T1ysh-49pZ6-daydGwj0qge5kt74QeKGg5O1xJGqc-g",
+    "companyUrl": "https://www.linkedin.com/company/%E6%B5%99%E5%95%86%E9%93%B6%E8%A1%8C%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4495456252"
   }
 }
