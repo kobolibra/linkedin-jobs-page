@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-03T04:10:24.512816+00:00",
+    "checkedAt": "2026-12-03T10:02:03.424372+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-03T04:10:23.188020+00:00",
+    "checkedAt": "2026-12-03T10:02:00.708040+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -13731,5 +13731,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQEUItEnt1Gm0Q/company-logo_100_100/company-logo_100_100/0/1630666363412/_logo?e=2147483647&v=beta&t=T1ysh-49pZ6-daydGwj0qge5kt74QeKGg5O1xJGqc-g",
     "companyUrl": "https://www.linkedin.com/company/%E6%B5%99%E5%95%86%E9%93%B6%E8%A1%8C%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4495456252"
+  },
+  "als international": {
+    "name": "ALS International",
+    "checkedAt": "2026-12-03T10:01:56.200796+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "ae593bb77600eda1678bb752.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQFGqq0Qtl_aDA/company-logo_100_100/company-logo_100_100/0/1630609345037/als_international_logo?e=2147483647&v=beta&t=MxnjoAt2MlTJXhNu9kO6FN70Yc6U8T-jkn3lf2tNs8I",
+    "companyUrl": "https://hk.linkedin.com/company/als-international",
+    "sourceJobId": "4498129342"
+  },
+  "waters corporation": {
+    "name": "Waters Corporation",
+    "checkedAt": "2026-12-03T10:01:57.794159+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "8234df86e5f51401bf51e21f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHROQ7bgGjIVg/company-logo_100_100/company-logo_100_100/0/1719844908297/waters_logo?e=2147483647&v=beta&t=CrxszJyClh9_0cCNIgiD-D8tb5lpBnphfFiApZAOyGU",
+    "companyUrl": "https://www.linkedin.com/company/waters",
+    "sourceJobId": "4498112284"
   }
 }
