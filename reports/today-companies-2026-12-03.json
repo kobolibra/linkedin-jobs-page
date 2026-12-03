@@ -5,61 +5,49 @@
     {
       "company": "Agrocorp International",
       "category": "target",
-      "reason": "待查证",
+      "reason": "农产品大宗商品贸易",
       "pushTime": "2026-12-02T10:01:08.302Z"
     },
     {
       "company": "Qualtrics",
       "category": "target",
-      "reason": "待查证",
+      "reason": "软件服务（体验管理）",
       "pushTime": "2026-12-02T10:01:08.302Z"
     },
     {
       "company": "Hydra Host",
       "category": "target",
-      "reason": "待查证",
+      "reason": "云主机与基础设施托管",
       "pushTime": "2026-12-02T16:01:28.555Z"
     },
     {
       "company": "Control Union Sri Lanka",
       "category": "target",
-      "reason": "待查证",
+      "reason": "检验检测认证服务",
       "pushTime": "2026-12-02T16:01:28.555Z"
     },
     {
       "company": "Momenta",
       "category": "target",
-      "reason": "待查证",
+      "reason": "自动驾驶技术",
       "pushTime": "2026-12-02T22:01:10.746Z"
-    },
-    {
-      "company": "Pinpoint Asset Management",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-03T04:01:57.473Z"
     },
     {
       "company": "IMPACT",
       "category": "target",
-      "reason": "待查证",
+      "reason": "生物医药",
       "pushTime": "2026-12-03T04:01:57.473Z"
     },
     {
       "company": "中国贵州茅台酒厂(集团)有限责任公司",
       "category": "target",
-      "reason": "待查证",
+      "reason": "白酒酿造",
       "pushTime": "2026-12-03T04:01:57.473Z"
     },
     {
       "company": "Bureau Veritas",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-03T04:01:57.473Z"
-    },
-    {
-      "company": "浙商银行股份有限公司",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "检验检测认证服务",
       "pushTime": "2026-12-03T04:01:57.473Z"
     }
   ],
@@ -339,10 +327,22 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-03T04:01:57.473Z"
+    },
+    {
+      "company": "Pinpoint Asset Management",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-03T04:01:57.473Z"
+    },
+    {
+      "company": "浙商银行股份有限公司",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-03T04:01:57.473Z"
     }
   ],
-  "total_target": 10,
-  "total_excluded": 46,
+  "total_target": 8,
+  "total_excluded": 48,
   "total_today_jobs": 153,
   "total_all_jobs": 15285
 }

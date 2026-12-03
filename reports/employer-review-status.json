@@ -6,282 +6,17 @@
     "indexJobs": 15285,
     "websiteJobs": 5982,
     "trackedCompanies": 339,
-    "reviewQueue": 10,
+    "reviewQueue": 0,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {
-      "not_started": 10
-    },
-    "queueBySource": {
-      "unlisted": 10
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Agrocorp International",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-03",
-      "observedFirstOn": "2026-12-02",
-      "observedLastOn": "2026-12-02",
-      "observedJobIds": [
-        "4489453753"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4489453753"
-      ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
-    },
-    {
-      "company": "Bureau Veritas",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-03",
-      "observedFirstOn": "2026-12-03",
-      "observedLastOn": "2026-12-03",
-      "observedJobIds": [
-        "4496987769"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496987769"
-      ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
-    },
-    {
-      "company": "Control Union Sri Lanka",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-03",
-      "observedFirstOn": "2026-12-03",
-      "observedLastOn": "2026-12-03",
-      "observedJobIds": [
-        "4497250554"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497250554"
-      ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
-    },
-    {
-      "company": "Hydra Host",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-03",
-      "observedFirstOn": "2026-12-03",
-      "observedLastOn": "2026-12-03",
-      "observedJobIds": [
-        "4495102244"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495102244"
-      ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
-    },
-    {
-      "company": "IMPACT",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-03",
-      "observedFirstOn": "2026-12-03",
-      "observedLastOn": "2026-12-03",
-      "observedJobIds": [
-        "4495452240"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495452240"
-      ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
-    },
-    {
-      "company": "Momenta",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-03",
-      "observedFirstOn": "2026-12-03",
-      "observedLastOn": "2026-12-03",
-      "observedJobIds": [
-        "4494221701"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4494221701"
-      ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
-    },
-    {
-      "company": "Pinpoint Asset Management",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-03",
-      "observedFirstOn": "2026-12-03",
-      "observedLastOn": "2026-12-03",
-      "observedJobIds": [
-        "4497884557"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497884557"
-      ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
-    },
-    {
-      "company": "Qualtrics",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-03",
-      "observedFirstOn": "2026-12-02",
-      "observedLastOn": "2026-12-02",
-      "observedJobIds": [
-        "4497294372"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497294372"
-      ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
-    },
-    {
-      "company": "中国贵州茅台酒厂(集团)有限责任公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-03",
-      "observedFirstOn": "2026-12-03",
-      "observedLastOn": "2026-12-03",
-      "observedJobIds": [
-        "4496994525"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496994525"
-      ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
-    },
-    {
-      "company": "浙商银行股份有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-03",
-      "observedFirstOn": "2026-12-03",
-      "observedLastOn": "2026-12-03",
-      "observedJobIds": [
-        "4495456252"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495456252"
-      ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -784,20 +519,40 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "农产品大宗商品贸易",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-03",
       "observedFirstOn": "2026-12-02",
       "observedLastOn": "2026-12-02",
       "observedJobIds": [
         "4489453753"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4489453753"
+      ],
       "candidateJobIds": [
         "4489453753"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "queries": [
+        "WebSearch: Agrocorp International Singapore agricultural commodities trading company",
+        "jobs.json 原始职位: Trade Analyst (Agrocorp International, SG)"
+      ],
+      "lastReviewedOn": "2026-12-03",
+      "investigationSummary": "新加坡农产品大宗商品贸易商，属非目标行业，删除。",
+      "identityStatus": "confirmed",
+      "industry": "农产品大宗商品贸易",
+      "industryEvidence": [
+        {
+          "url": "https://www.moe.gov.sg/sgis/sponsoring-organisations/industries/international-trade/agrocorp-international-pte-ltd",
+          "note": "新加坡教育部 SGIS 企业页确认 Agrocorp International 为总部位于新加坡的全球农产品大宗商品贸易与加工公司，1990 年成立，主营豆类、谷物、糖、棉花、食用油等采购、运输与分销，非金融/金融科技/招聘服务行业。"
+        },
+        {
+          "url": "https://www.sgpbusiness.com/company/Agrocorp-International-Pte-Ltd",
+          "note": "新加坡公司登记显示 Agrocorp International Pte Ltd 主要业务为农产品原料批发，自营招聘（如 Trade Analyst 职位），非目标行业。"
+        }
+      ]
     },
     {
       "company": "AIRROWES GLOBAL PTE. LTD",
@@ -3733,20 +3488,36 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "检验检测认证服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-03",
       "observedFirstOn": "2026-12-03",
       "observedLastOn": "2026-12-03",
       "observedJobIds": [
         "4496987769"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496987769"
+      ],
       "candidateJobIds": [
         "4496987769"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "queries": [
+        "WebSearch: Bureau Veritas testing inspection certification company",
+        "jobs.json 原始职位: Business Development Manager (Agriculture) Asia Pacific (Bureau Veritas, SG)"
+      ],
+      "lastReviewedOn": "2026-12-03",
+      "investigationSummary": "全球检测检验认证公司，属非目标行业，删除。",
+      "identityStatus": "confirmed",
+      "industry": "检验检测认证服务",
+      "industryEvidence": [
+        {
+          "url": "https://group.bureauveritas.com/group",
+          "note": "Bureau Veritas 官网确认其为全球领先的实验室检测、检验与认证（TIC）服务公司，1828 年成立，帮助客户在质量、健康安全、环保等方面满足标准法规，非金融/金融科技/招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Cana Consulting",
@@ -4910,20 +4681,36 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "检验检测认证服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-03",
       "observedFirstOn": "2026-12-03",
       "observedLastOn": "2026-12-03",
       "observedJobIds": [
         "4497250554"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497250554"
+      ],
       "candidateJobIds": [
         "4497250554"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "queries": [
+        "WebSearch: Control Union certifications inspection commodities company",
+        "jobs.json 原始职位: Business Development & Sales Manager – Commodities Inspection (Control Union Sri Lanka, SG)"
+      ],
+      "lastReviewedOn": "2026-12-03",
+      "investigationSummary": "商品检验认证公司（斯里兰卡分支），属非目标行业，删除。",
+      "identityStatus": "confirmed",
+      "industry": "检验检测认证服务",
+      "industryEvidence": [
+        {
+          "url": "https://controlunion.com",
+          "note": "Control Union 官网确认其为覆盖 80 多个国家的测试、检验与认证（TIC）服务商，主营大宗商品检验、认证与可持续发展认证，Control Union Sri Lanka 为其斯里兰卡分支，非金融/金融科技/招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Covalent Capital",
@@ -8540,20 +8327,36 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "云主机与基础设施托管",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-03",
       "observedFirstOn": "2026-12-03",
       "observedLastOn": "2026-12-03",
       "observedJobIds": [
         "4495102244"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495102244"
+      ],
       "candidateJobIds": [
         "4495102244"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "queries": [
+        "WebSearch: Hydra Host bare metal cloud hosting company",
+        "jobs.json 原始职位: Trade Compliance Specialist (Hydra Host, SG)"
+      ],
+      "lastReviewedOn": "2026-12-03",
+      "investigationSummary": "裸金属 GPU 云主机/基础设施托管公司，属非目标行业，删除。",
+      "identityStatus": "confirmed",
+      "industry": "云主机与基础设施托管",
+      "industryEvidence": [
+        {
+          "url": "https://gethydrahost.com/",
+          "note": "Hydra Host 官网确认其为提供裸金属 GPU 与可扩展云主机/服务器托管的基础设施公司，聚合数据中心资源提供计算托管，非金融/金融科技/招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "ib vogt GmbH",
@@ -8649,20 +8452,41 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "生物医药",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-03",
       "observedFirstOn": "2026-12-03",
       "observedLastOn": "2026-12-03",
       "observedJobIds": [
         "4495452240"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495452240"
+      ],
       "candidateJobIds": [
         "4495452240"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "queries": [
+        "WebSearch: IMPACT company China IT infrastructure LinkedIn 招聘 IT Infrastructure 工程师",
+        "WebSearch: \"IMPACT\" 公司 信息技术 IT 基础设施 招聘 上海 北京",
+        "WebSearch: 英派药业 IMPACT Therapeutics 生物医药 上海 肿瘤 新药"
+      ],
+      "lastReviewedOn": "2026-12-03",
+      "investigationSummary": "发布主体为英派药业（IMPACT Therapeutics），生物医药公司，属非目标行业，删除。",
+      "identityStatus": "confirmed",
+      "industry": "生物医药",
+      "industryEvidence": [
+        {
+          "url": "https://www.impacttherapeutics.com/en/about",
+          "note": "英派药业（IMPACT Therapeutics）官网确认其为一家生物技术/制药公司，专注基于合成致死机制的靶向抗癌疗法研发与商业化（PARP 抑制剂 Senaparib 等），非金融/金融科技/招聘服务行业。"
+        },
+        {
+          "url": "https://m.liepin.com/company-jobs/12456265/",
+          "note": "猎聘页面显示「英派药业IMPACT」为制药公司（50-99 人），招聘岗位含「IT Infrastructure 工程师」（上海），与 LinkedIn 原始职位「IT Infrastructure 工程师」一致，确认发布主体为英派药业。"
+        }
+      ]
     },
     {
       "company": "Impact Investment Exchange (IIX)",
@@ -11130,20 +10954,40 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "自动驾驶技术",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-03",
       "observedFirstOn": "2026-12-03",
       "observedLastOn": "2026-12-03",
       "observedJobIds": [
         "4494221701"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4494221701"
+      ],
       "candidateJobIds": [
         "4494221701"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "queries": [
+        "WebSearch: Momenta autonomous driving company 魔门塔 自动驾驶",
+        "jobs.json 原始职位: ESG经理 (Momenta, CN)"
+      ],
+      "lastReviewedOn": "2026-12-03",
+      "investigationSummary": "自动驾驶/物理 AI 科技公司，属非目标行业，删除。",
+      "identityStatus": "confirmed",
+      "industry": "自动驾驶技术",
+      "industryEvidence": [
+        {
+          "url": "https://momenta.ai/",
+          "note": "Momenta（魔门塔）官网确认其为全球领先的物理 AI / 自动驾驶技术公司，以世界模型为基座、量产与规模化无人业务并行，非金融/金融科技/招聘服务行业。"
+        },
+        {
+          "url": "https://www.momenta.cn/article/581.html",
+          "note": "官网确认 Momenta 2016 年成立，为自动驾驶/物理 AI 公司，已于港交所上市，主营智驾系统研发与量产，非目标行业。"
+        }
+      ]
     },
     {
       "company": "Moon Talent",
@@ -13054,21 +12898,59 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Pinpoint Asset Management",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://sfcradar.com/en/corp/AVI120",
+          "reviewedOn": "2026-12-03",
+          "note": "香港证监会（SFC）持牌机构记录显示 Pinpoint Asset Management Limited（保银资产管理有限公司）持牌编号 AVI120，获发第 9 类（资产管理）牌照，当前有效，确认其为受监管的资产管理公司。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-03",
       "observedFirstOn": "2026-12-03",
       "observedLastOn": "2026-12-03",
       "observedJobIds": [
         "4497884557"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497884557"
+      ],
       "candidateJobIds": [
         "4497884557"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "queries": [
+        "WebSearch: Pinpoint Asset Management Hong Kong investment management firm",
+        "jobs.json 原始职位: Portfolio Manager (Pinpoint Asset Management, CN)"
+      ],
+      "lastReviewedOn": "2026-12-03",
+      "investigationSummary": "香港证监会持牌资产管理公司，自营招聘，保护并归类为 direct_employer。",
+      "identityStatus": "confirmed",
+      "industry": "资产管理",
+      "industryEvidence": [
+        {
+          "url": "https://sfcradar.com/en/corp/AVI120",
+          "note": "香港证监会（SFC）持牌机构记录显示 Pinpoint Asset Management Limited（保银资产管理有限公司）持牌编号 AVI120，获发第 9 类（资产管理）牌照，当前有效，确认其为受监管的资产管理公司。"
+        },
+        {
+          "url": "https://www.pinpointfund.com/about/",
+          "note": "官网确认 Pinpoint 为多基金经理、多策略投资公司，专注亚洲市场，自营招聘（如 Portfolio Manager 职位），属金融行业自营业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Pinpoint Asset Management",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://sfcradar.com/en/corp/AVI120",
+          "reviewedOn": "2026-12-03",
+          "note": "香港证监会（SFC）持牌机构记录显示 Pinpoint Asset Management Limited（保银资产管理有限公司）持牌编号 AVI120，获发第 9 类（资产管理）牌照，当前有效，确认其为受监管的资产管理公司。"
+        }
+      }
     },
     {
       "company": "Plexus Resource Solutions",
@@ -13746,20 +13628,36 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "软件服务（体验管理）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-03",
       "observedFirstOn": "2026-12-02",
       "observedLastOn": "2026-12-02",
       "observedJobIds": [
         "4497294372"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497294372"
+      ],
       "candidateJobIds": [
         "4497294372"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "queries": [
+        "WebSearch: Qualtrics experience management software company XM",
+        "jobs.json 原始职位: Principal Technical Customer Manager (Qualtrics, SG)"
+      ],
+      "lastReviewedOn": "2026-12-03",
+      "investigationSummary": "体验管理软件/SaaS 公司，属非目标行业，删除。",
+      "identityStatus": "confirmed",
+      "industry": "软件服务（体验管理）",
+      "industryEvidence": [
+        {
+          "url": "https://www.qualtrics.com/",
+          "note": "Qualtrics 官网确认其为体验管理（XM）软件/SaaS 平台公司，帮助企业采集与分析客户与员工体验数据，非金融/金融科技/招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Quann Prestige Pte Ltd",
@@ -17635,20 +17533,36 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "白酒酿造",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-03",
       "observedFirstOn": "2026-12-03",
       "observedLastOn": "2026-12-03",
       "observedJobIds": [
         "4496994525"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496994525"
+      ],
       "candidateJobIds": [
         "4496994525"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "queries": [
+        "WebSearch: 中国贵州茅台酒厂集团有限责任公司 主营业务 白酒",
+        "jobs.json 原始职位: 茅台（贵州）私募基金管理有限公司2023年社会招聘公告 (中国贵州茅台酒厂(集团)有限责任公司, CN)"
+      ],
+      "lastReviewedOn": "2026-12-03",
+      "investigationSummary": "发布主体为白酒酿造企业（贵州茅台集团），主体业务为白酒，属非目标行业，删除。",
+      "identityStatus": "confirmed",
+      "industry": "白酒酿造",
+      "industryEvidence": [
+        {
+          "url": "https://www.moutai.com.cn/mtjt/xxgk/jtjs/index.html",
+          "note": "茅台集团官网「集团介绍」确认其围绕酒产业、酒旅康养、产业链金融三大主业发展，主导产品贵州茅台酒为大曲酱香型白酒鼻祖，核心业务为白酒酿造与销售；尽管含证券/保险/银行等金融板块，但主体为白酒企业，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "亚能生物技术（深圳）有限公司",
@@ -17902,21 +17816,55 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "浙商银行股份有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.czbank.com/cn/investor/financial_info/reports_3904/2025new/2025new/202603/P020260506400682686360.pdf",
+          "reviewedOn": "2026-12-03",
+          "note": "浙商银行 2025 年度报告确认其为十二家全国性股份制商业银行之一，2004 年开业、总部杭州，A+H 上市、国内系统重要性银行，提供综合金融服务，属金融行业，自营招聘（如理财专员职位）。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-03",
       "observedFirstOn": "2026-12-03",
       "observedLastOn": "2026-12-03",
       "observedJobIds": [
         "4495456252"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495456252"
+      ],
       "candidateJobIds": [
         "4495456252"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "queries": [
+        "WebSearch: 浙商银行 股份有限公司 银行 主营业务",
+        "jobs.json 原始职位: 理财专员 (浙商银行股份有限公司, CN)"
+      ],
+      "lastReviewedOn": "2026-12-03",
+      "investigationSummary": "全国性股份制商业银行，自营招聘，保护并归类为 direct_employer。",
+      "identityStatus": "confirmed",
+      "industry": "银行",
+      "industryEvidence": [
+        {
+          "url": "https://www.czbank.com/cn/investor/financial_info/reports_3904/2025new/2025new/202603/P020260506400682686360.pdf",
+          "note": "浙商银行 2025 年度报告确认其为十二家全国性股份制商业银行之一，2004 年开业、总部杭州，A+H 上市、国内系统重要性银行，提供综合金融服务，属金融行业，自营招聘（如理财专员职位）。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "浙商银行股份有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.czbank.com/cn/investor/financial_info/reports_3904/2025new/2025new/202603/P020260506400682686360.pdf",
+          "reviewedOn": "2026-12-03",
+          "note": "浙商银行 2025 年度报告确认其为十二家全国性股份制商业银行之一，2004 年开业、总部杭州，A+H 上市、国内系统重要性银行，提供综合金融服务，属金融行业，自营招聘（如理财专员职位）。"
+        }
+      }
     },
     {
       "company": "第一三共",
@@ -17991,5 +17939,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-03T04:05:54.448132+00:00"
+  "generatedAt": "2026-12-03T04:09:31.497487+00:00"
 }
