@@ -1,22 +1,287 @@
 {
   "version": 1,
-  "sourceCommit": "718aa4f5ec0ff192b19ad06a10b0112a6dcc2dde",
+  "sourceCommit": "c6a0f9b772c93335fe9b5cc73734ade61805fdc9",
   "summary": {
-    "canonicalJobs": 15195,
-    "indexJobs": 15195,
-    "websiteJobs": 5974,
-    "trackedCompanies": 329,
-    "reviewQueue": 0,
+    "canonicalJobs": 15285,
+    "indexJobs": 15285,
+    "websiteJobs": 5982,
+    "trackedCompanies": 339,
+    "reviewQueue": 10,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 10
+    },
+    "queueBySource": {
+      "unlisted": 10
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Agrocorp International",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4489453753"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4489453753"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
+      "company": "Bureau Veritas",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4496987769"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496987769"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
+      "company": "Control Union Sri Lanka",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4497250554"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497250554"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
+      "company": "Hydra Host",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4495102244"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495102244"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
+      "company": "IMPACT",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4495452240"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495452240"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
+      "company": "Momenta",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4494221701"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494221701"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
+      "company": "Pinpoint Asset Management",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4497884557"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497884557"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
+      "company": "Qualtrics",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4497294372"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497294372"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
+      "company": "中国贵州茅台酒厂(集团)有限责任公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4496994525"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496994525"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
+      "company": "浙商银行股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4495456252"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495456252"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -507,6 +772,32 @@
           "note": "Published role explicitly recruits for a client investment bank; recruiter uses PFCC Group email and describes placement of technical talent at financial clients. Classify agency, not the client bank."
         }
       }
+    },
+    {
+      "company": "Agrocorp International",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4489453753"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4489453753"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
     },
     {
       "company": "AIRROWES GLOBAL PTE. LTD",
@@ -3432,6 +3723,32 @@
       "existingIndustry": null
     },
     {
+      "company": "Bureau Veritas",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4496987769"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496987769"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
       "company": "Cana Consulting",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -3883,7 +4200,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00",
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -4581,6 +4898,32 @@
           "note": "Exact company page labels Human Resources Services and explicitly advertises recruitment for an automotive client. Direct evidence of third-party recruitment."
         }
       }
+    },
+    {
+      "company": "Control Union Sri Lanka",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4497250554"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497250554"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
     },
     {
       "company": "Covalent Capital",
@@ -6700,7 +7043,7 @@
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-12-02",
+      "observedLastOn": "2026-12-03",
       "observedJobIds": [
         "4496068563",
         "4496083045"
@@ -6713,7 +7056,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00",
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -8187,6 +8530,32 @@
       }
     },
     {
+      "company": "Hydra Host",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4495102244"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495102244"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
       "company": "ib vogt GmbH",
       "sourceStatuses": [
         "resolved_observation",
@@ -8268,6 +8637,32 @@
       "investigationSummary": "精确法人资料与 IDC 中国及全球官网相互印证，主营业务是 ICT 市场情报、咨询和活动，而非金融或招聘。服务对象包括投资界不改变其科技研究行业属性。",
       "remainingQuestion": null,
       "lastReviewedOn": "2026-11-26"
+    },
+    {
+      "company": "IMPACT",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4495452240"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495452240"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
     },
     {
       "company": "Impact Investment Exchange (IIX)",
@@ -10725,6 +11120,32 @@
       }
     },
     {
+      "company": "Momenta",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4494221701"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4494221701"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
       "company": "Moon Talent",
       "sourceStatuses": [
         "resolved_observation",
@@ -12624,6 +13045,32 @@
       }
     },
     {
+      "company": "Pinpoint Asset Management",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4497884557"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497884557"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
       "company": "Plexus Resource Solutions",
       "sourceStatuses": [
         "unlisted"
@@ -13287,6 +13734,32 @@
           "note": "MAS lists exact Singapore entity as fund management licensee."
         }
       }
+    },
+    {
+      "company": "Qualtrics",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-02",
+      "observedLastOn": "2026-12-02",
+      "observedJobIds": [
+        "4497294372"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497294372"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
     },
     {
       "company": "Quann Prestige Pte Ltd",
@@ -16238,7 +16711,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-02T04:06:22.940312+00:00",
+      "observationAt": "2026-12-03T04:05:44.475355+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -17152,6 +17625,32 @@
       }
     },
     {
+      "company": "中国贵州茅台酒厂(集团)有限责任公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4496994525"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496994525"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
       "company": "亚能生物技术（深圳）有限公司",
       "sourceStatuses": [
         "resolved_observation",
@@ -17394,6 +17893,32 @@
       "observedJobs": []
     },
     {
+      "company": "浙商银行股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-03",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4495456252"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495456252"
+      ],
+      "observationAt": "2026-12-03T04:05:44.475355+00:00"
+    },
+    {
       "company": "第一三共",
       "sourceStatuses": [
         "resolved_observation",
@@ -17466,5 +17991,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-02T04:09:10.703332+00:00"
+  "generatedAt": "2026-12-03T04:05:54.448132+00:00"
 }
