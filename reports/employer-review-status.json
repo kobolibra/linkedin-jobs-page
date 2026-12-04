@@ -1,22 +1,131 @@
 {
   "version": 1,
-  "sourceCommit": "c6a0f9b772c93335fe9b5cc73734ade61805fdc9",
+  "sourceCommit": "72cb71e827b145dfb50f9e03d33b8a53e07c7570",
   "summary": {
-    "canonicalJobs": 15285,
-    "indexJobs": 15285,
-    "websiteJobs": 5982,
-    "trackedCompanies": 339,
-    "reviewQueue": 0,
+    "canonicalJobs": 15388,
+    "indexJobs": 15388,
+    "websiteJobs": 6037,
+    "trackedCompanies": 343,
+    "reviewQueue": 4,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 4
+    },
+    "queueBySource": {
+      "unlisted": 4
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "ALS International",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-04",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4498129342"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498129342"
+      ],
+      "observationAt": "2026-12-04T04:05:36.917641+00:00"
+    },
+    {
+      "company": "Bosch Rexroth UK",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-04",
+      "observedFirstOn": "2026-12-04",
+      "observedLastOn": "2026-12-04",
+      "observedJobIds": [
+        "4498173503"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498173503"
+      ],
+      "observationAt": "2026-12-04T04:05:36.917641+00:00"
+    },
+    {
+      "company": "StraitsX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-04",
+      "observedFirstOn": "2026-12-04",
+      "observedLastOn": "2026-12-04",
+      "observedJobIds": [
+        "4497129693"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497129693"
+      ],
+      "observationAt": "2026-12-04T04:05:36.917641+00:00"
+    },
+    {
+      "company": "Waters Corporation",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-04",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4498112284"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498112284"
+      ],
+      "observationAt": "2026-12-04T04:05:36.917641+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1015,6 +1124,32 @@
           "note": "Official company describes financial-services specialist consulting, consistent with observed asset and wealth management consulting role."
         }
       }
+    },
+    {
+      "company": "ALS International",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-04",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4498129342"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498129342"
+      ],
+      "observationAt": "2026-12-04T04:05:36.917641+00:00"
     },
     {
       "company": "Alstom Grid",
@@ -3354,6 +3489,32 @@
       }
     },
     {
+      "company": "Bosch Rexroth UK",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-04",
+      "observedFirstOn": "2026-12-04",
+      "observedLastOn": "2026-12-04",
+      "observedJobIds": [
+        "4498173503"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498173503"
+      ],
+      "observationAt": "2026-12-04T04:05:36.917641+00:00"
+    },
+    {
       "company": "Brunel",
       "sourceStatuses": [
         "resolved_observation",
@@ -3971,7 +4132,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "observationAt": "2026-12-04T04:05:36.917641+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -6830,7 +6991,7 @@
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-12-03",
+      "observedLastOn": "2026-12-04",
       "observedJobIds": [
         "4496068563",
         "4496083045"
@@ -6843,7 +7004,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "observationAt": "2026-12-04T04:05:36.917641+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -15172,6 +15333,32 @@
       }
     },
     {
+      "company": "StraitsX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-04",
+      "observedFirstOn": "2026-12-04",
+      "observedLastOn": "2026-12-04",
+      "observedJobIds": [
+        "4497129693"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497129693"
+      ],
+      "observationAt": "2026-12-04T04:05:36.917641+00:00"
+    },
+    {
       "company": "STX Group",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -16609,7 +16796,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-03T04:05:44.475355+00:00",
+      "observationAt": "2026-12-04T04:05:36.917641+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -17040,6 +17227,32 @@
           "note": "Official company identifies endowment asset management and investment/property financing, in addition to development services."
         }
       }
+    },
+    {
+      "company": "Waters Corporation",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-04",
+      "observedFirstOn": "2026-12-03",
+      "observedLastOn": "2026-12-03",
+      "observedJobIds": [
+        "4498112284"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498112284"
+      ],
+      "observationAt": "2026-12-04T04:05:36.917641+00:00"
     },
     {
       "company": "WeAreAspire",
@@ -17939,5 +18152,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-03T04:09:31.497487+00:00"
+  "generatedAt": "2026-12-04T04:05:46.342036+00:00"
 }
