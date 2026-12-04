@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-04T04:02:43.399310+00:00",
+    "checkedAt": "2026-12-04T10:02:03.520987+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,30 +5398,21 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-04T04:07:40.618352+00:00",
+    "checkedAt": "2026-12-04T10:02:09.357797+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
         "attempt": 1,
         "jobId": "4467705418",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 60.8449173898993,
-        "deferred": true
+        "reason": "no_employer",
+        "stage": "job",
+        "observedName": "",
+        "companyUrl": ""
       }
     ]
   },
@@ -13788,5 +13779,41 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQE0pSHFgrcMRg/company-logo_100_100/company-logo_100_100/0/1631355096333/bosch_rexroth_uk_logo?e=2147483647&v=beta&t=SfTjEojiMSHTzLUs3NnzTUDh4HzH_k6WyMZb38TW-rE",
     "companyUrl": "https://uk.linkedin.com/company/bosch-rexroth-uk",
     "sourceJobId": "4498173503"
+  },
+  "alētheia capital": {
+    "name": "Alētheia Capital",
+    "checkedAt": "2026-12-04T10:01:56.233740+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "8952c50aa806722126817b62.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQE1iPeRThlrkQ/company-logo_100_100/company-logo_100_100/0/1630627259139/aletheiacapital_logo?e=2147483647&v=beta&t=9PjCMvG2DzncoP-BZPkKOThwfgL6esuMNO_bZG58Vo8",
+    "companyUrl": "https://hk.linkedin.com/company/aletheiacapital",
+    "sourceJobId": "4498296833"
+  },
+  "atomic recruitment sea": {
+    "name": "Atomic Recruitment SEA",
+    "checkedAt": "2026-12-04T10:01:57.593587+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "4b1495a6d912e95e1005825a.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQG53kI8oOmceg/company-logo_100_100/company-logo_100_100/0/1691042400206/atomic_recruitment_singapore_logo?e=2147483647&v=beta&t=dSgYCqXTke4BnIN9maPmbrR-cvCrNP2Odgmh1kpUrnI",
+    "companyUrl": "https://sg.linkedin.com/company/atomic-recruitment-sea",
+    "sourceJobId": "4496289029"
+  },
+  "ly itech": {
+    "name": "LY iTECH",
+    "checkedAt": "2026-12-04T10:02:00.500657+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "5297a1e56c80f57a42de8290.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQHQiDTj9EOC9A/company-logo_100_100/company-logo_100_100/0/1630579471596/lingyi_itech_guangdong_company_logo?e=2147483647&v=beta&t=owX9J4azwrQRx77EeQAoh8_XXZnUYc5pXPSPsOrqPG0",
+    "companyUrl": "https://cn.linkedin.com/company/lingyi-itech-guangdong-company",
+    "sourceJobId": "4497141461"
   }
 }
