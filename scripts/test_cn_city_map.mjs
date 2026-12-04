@@ -81,3 +81,31 @@ test('company totals use the app canonical employer names when available',()=>{
   assert.equal(s.counts.get('210200'),3);assert.equal(s.companies.get('210200').size,2);
  }finally{if(saved===undefined)delete globalThis.canonicalCompany;else globalThis.canonicalCompany=saved;}
 });
+
+test('ranking composition: every city splits into exclusive and shared roles that add up exactly',()=>{
+ const s=summarize([
+  job('Guangzhou-Foshan Metropolitan Area',{company:'HSBC'}),job('Guangzhou-Foshan Metropolitan Area',{company:'HSBC'}),
+  job('Guangzhou',{company:'Citi'}),job('Foshan',{company:'Citi'}),job('Shanghai',{company:'HSBC'}),
+  job('Changzhou-Wuxi-Suzhou Metropolitan Area',{company:'UBS'})
+ ],atlas);
+ for(const [id,count] of s.counts){
+  const own=s.exclusive.get(id)||0,shared=[...(s.partners.get(id)||new Map()).values()];
+  assert.ok(own<=count,id);
+  assert.equal([...(s.companyCounts.get(id)||new Map()).values()].reduce((a,b)=>a+b,0),count,'institution counts add up to the city count: '+id);
+  if(own<count)assert.ok(shared.length>0,'a city with shared roles names its partner cities: '+id);
+ }
+ assert.equal(s.exclusive.get('440100'),1);assert.equal(s.counts.get('440100'),3);
+ assert.equal(s.partners.get('440100').get('440600'),2,'Guangzhou shares exactly the two metro roles with Foshan');
+ assert.equal(s.partners.get('440600').get('440100'),2,'partner counts are symmetric');
+ assert.equal(s.partners.get('320400').get('320200'),1);assert.equal(s.partners.get('320400').get('320500'),1);
+ assert.equal(s.exclusive.get('310000'),1);assert.equal(s.partners.has('310000'),false);
+ assert.equal(s.companyCounts.get('440100').get('HSBC'),2);
+});
+
+test('Citywalk discloses unlocated roles and keeps a constant detail structure',()=>{
+ const script=readFileSync(new URL('../cn-city-map.js',import.meta.url),'utf8');
+ assert.match(script,/只标注到省份或“中国”，未计入地图与排名/);
+ assert.match(script,/for\(let k=0;k<3;k\+\+\)/,'three institution slots for every city');
+ assert.match(script,/fact\('仅此城市',number\(own\)\)/,'the exclusive-role fact is always present');
+ assert.match(script,/cn-map-rank-shared/);assert.match(script,/cn-map-rank-more/);
+});
