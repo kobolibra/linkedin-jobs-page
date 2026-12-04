@@ -571,3 +571,84 @@
   .cn-map-rank,.cn-map-rank[class]{font-size:13px;min-height:40px;padding:9px 4px}
 }
 @media (prefers-reduced-motion:reduce){.cn-map-rank{transition:none}}
+
+/* =====================================================================
+   Site-wide legibility and touch pass (measured).
+   Every value below was chosen against WCAG 2.1 AA (4.5:1 for body text)
+   on the surface it actually sits on, in both themes. Layout is unchanged:
+   touch targets grow through invisible hit areas, not larger chrome.
+   ===================================================================== */
+:root{
+  /* 2.54:1 → 4.58:1 on the page background (list ages, counts, captions). */
+  --ink-faint:#656e6e;
+  /* 2.92:1 → 4.77:1 on chart panels (encodings, rank numbers, sources). */
+  --h-faint:#64737c;
+  /* Secondary copy: 4.50:1 / 4.44:1 → 4.84:1 / 4.79:1 on the page. */
+  --h-muted:#5a6b75;
+  --ink-soft:#626b6c;
+}
+[data-theme="dark"]{
+  /* 3.85:1 → 5.50:1 on panels; 4.24:1 → 6.07:1 on the page. */
+  --ink-faint:#93a2a9;
+  --h-faint:#93a2a9;
+  /* Same-specificity :root overrides above are light-only; restore dark. */
+  --h-muted:#a9b8be;
+  --ink-soft:#afbabd;
+}
+
+/* Job list metadata: readable without changing row height. */
+.age{font-size:11px;letter-spacing:0}
+.co-count{font-size:11px;cursor:help}
+.tag,.job .tag{font-size:10px;letter-spacing:.04em}
+/* Region badges use the AA region inks; the shared --hk/--sg remain for fills. */
+.job[data-region="HK"] .tag{color:var(--r-hk-ink)}
+.job[data-region="SG"] .tag{color:var(--r-sg-ink)}
+.job[data-region="CN"] .tag{color:var(--r-cn-ink)}
+.day-meta,.count{color:var(--h-muted)}
+.count b{color:var(--h-ink)}
+.nj-source,.nj-data-intro,.nj-masthead-folio{font-size:11px}
+.cn-map-source{font-size:11px;color:var(--h-muted)}
+
+/* Masthead: the quiet counter and the "/" separator reach AA. */
+.nj-market-count,.nj-source span{color:var(--h-muted)}
+.stats .stat .k,.stat-note,.stat-status .status-label{color:var(--h-muted)}
+
+/* JD disclosure: a clear 24px hit area around the 5px triangle. */
+.job-jd summary{position:relative}
+.job-jd summary::after{content:"";position:absolute;inset:-8px -10px}
+
+/* Phones: every interactive control reaches a ≥40px touch area. */
+@media (max-width:720px) and (pointer:coarse){
+  .seg,.city-filter,.mw-tab,.top50-tab,.mw-nav,.cn-map-rank-more,.nj-browse-roles,
+  .active-only-toggle,.cn-map-source,.job-jd summary,.job-jd-toggle{position:relative}
+  .seg::after,.city-filter::after,.mw-tab::after,.top50-tab::after,.mw-nav::after,
+  .cn-map-rank-more::after,.nj-browse-roles::after,.active-only-toggle::after,.cn-map-source::after{
+    content:"";position:absolute;left:0;right:0;top:50%;height:40px;transform:translateY(-50%);
+  }
+  .job-jd summary::after,.job-jd-toggle::after{content:"";position:absolute;inset:-13px -14px}
+  /* The tab rail clipped its own hit areas; the segmented pill keeps its radius. */
+  .top50-tabs,.top50-tabs[class]{overflow:visible}
+  /* A <select> cannot carry a pseudo hit area; give it the strip's full height. */
+  #regions .city-filter{align-self:stretch;height:auto;min-height:34px;margin:-3px 0}
+}
+/* Phones: the three utility controls share one row instead of two. */
+@media (max-width:720px){
+  .toolbar-inner #favToggle,.toolbar-inner #densityToggle,.toolbar-inner #kwToggle{flex:1 1 calc(33.333% - 6px);min-width:0}
+}
+
+/* Company Insight speaks the homepage's numeral voice. */
+.co-name{color:var(--h-ink)}
+.co-v{color:var(--h-ink);font:400 30px/1.05 var(--h-serif);font-optical-sizing:auto;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.co-v small{font-family:var(--sans);font-size:11px;color:var(--h-muted)}
+.co-kpi-fresh .co-v{color:var(--h-up)}
+.co-k,.co-close-metrics dt,.co-range,.co-quality,.co-hint{color:var(--h-muted)}
+.co-h{color:var(--h-ink)}
+.co-close-metrics dd{font-family:var(--h-serif);font-weight:400;font-size:22px;color:var(--h-ink)}
+body.compact .co-v{font-size:26px}
+@media (max-width:720px){.co-v{font-size:26px}}
+
+/* Salary reference chips: 9.5px at 3.8:1 → 10.5px at AA. Higher specificity
+   than the chip's own injected stylesheet. */
+.job .salary-ref{font-size:10.5px;color:#76541a}
+[data-theme="dark"] .job .salary-ref{color:var(--gold-hi)}
+body.compact .job .salary-ref{font-size:10px}
