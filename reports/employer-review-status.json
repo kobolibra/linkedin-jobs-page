@@ -6,126 +6,17 @@
     "indexJobs": 15388,
     "websiteJobs": 6037,
     "trackedCompanies": 343,
-    "reviewQueue": 4,
+    "reviewQueue": 0,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {
-      "not_started": 4
-    },
-    "queueBySource": {
-      "unlisted": 4
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "ALS International",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-04",
-      "observedFirstOn": "2026-12-03",
-      "observedLastOn": "2026-12-03",
-      "observedJobIds": [
-        "4498129342"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498129342"
-      ],
-      "observationAt": "2026-12-04T04:05:36.917641+00:00"
-    },
-    {
-      "company": "Bosch Rexroth UK",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-04",
-      "observedFirstOn": "2026-12-04",
-      "observedLastOn": "2026-12-04",
-      "observedJobIds": [
-        "4498173503"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498173503"
-      ],
-      "observationAt": "2026-12-04T04:05:36.917641+00:00"
-    },
-    {
-      "company": "StraitsX",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-04",
-      "observedFirstOn": "2026-12-04",
-      "observedLastOn": "2026-12-04",
-      "observedJobIds": [
-        "4497129693"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497129693"
-      ],
-      "observationAt": "2026-12-04T04:05:36.917641+00:00"
-    },
-    {
-      "company": "Waters Corporation",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-04",
-      "observedFirstOn": "2026-12-03",
-      "observedLastOn": "2026-12-03",
-      "observedJobIds": [
-        "4498112284"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498112284"
-      ],
-      "observationAt": "2026-12-04T04:05:36.917641+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -1135,21 +1026,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "ALS International",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://alsrecruit.com/zh-hans/about/history/",
+          "reviewedOn": "2026-12-04",
+          "note": "官网确认 ALS International 于2002年由 Andrew Skinner 及 Anthony Lewis 创办，是一家领先的猎头公司，专注于金融服务、法律及商业行业的高级人才寻访；核心业务为代客户开展猎头招聘，属 recruitment_agency。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-04",
       "observedFirstOn": "2026-12-03",
       "observedLastOn": "2026-12-03",
       "observedJobIds": [
         "4498129342"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498129342"
+      ],
       "candidateJobIds": [
         "4498129342"
       ],
-      "observationAt": "2026-12-04T04:05:36.917641+00:00"
+      "observationAt": "2026-12-04T04:05:36.917641+00:00",
+      "queries": [
+        "WebSearch: ALS International recruitment agency company"
+      ],
+      "lastReviewedOn": "2026-12-04",
+      "identityStatus": "confirmed",
+      "industry": "猎头招聘（金融服务、法律及商业高级人才寻访）",
+      "industryEvidence": [
+        {
+          "url": "https://alsrecruit.com/zh-hans/about/history/",
+          "note": "官网确认 ALS International 于2002年由 Andrew Skinner 及 Anthony Lewis 创办，是一家领先的猎头公司，专注于金融服务、法律及商业行业的高级人才寻访；核心业务为代客户开展猎头招聘，属 recruitment_agency。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "ALS International",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://alsrecruit.com/zh-hans/about/history/",
+          "reviewedOn": "2026-12-04",
+          "note": "官网确认 ALS International 于2002年由 Andrew Skinner 及 Anthony Lewis 创办，是一家领先的猎头公司，专注于金融服务、法律及商业行业的高级人才寻访；核心业务为代客户开展猎头招聘，属 recruitment_agency。"
+        }
+      }
     },
     {
       "company": "Alstom Grid",
@@ -3499,20 +3422,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "工业自动化与液压驱动（工业制造）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-04",
       "observedFirstOn": "2026-12-04",
       "observedLastOn": "2026-12-04",
       "observedJobIds": [
         "4498173503"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498173503"
+      ],
       "candidateJobIds": [
         "4498173503"
       ],
-      "observationAt": "2026-12-04T04:05:36.917641+00:00"
+      "observationAt": "2026-12-04T04:05:36.917641+00:00",
+      "queries": [
+        "WebSearch: Bosch Rexroth UK company what does it do"
+      ],
+      "lastReviewedOn": "2026-12-04",
+      "identityStatus": "confirmed",
+      "industry": "工业自动化与液压驱动（工业制造）",
+      "industryEvidence": [
+        {
+          "url": "https://www.boschrexroth.com/en/gb/",
+          "note": "官网确认 Bosch Rexroth Great Britain 为博世集团旗下工业技术企业，主营液压、电驱动、线性运动与装配技术，服务工厂自动化与移动机械；属非金融/非加密的工业制造企业，自营招聘。"
+        }
+      ]
     },
     {
       "company": "Brunel",
@@ -15343,20 +15280,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "加密货币与数字资产（稳定币与数字支付基础设施）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-04",
       "observedFirstOn": "2026-12-04",
       "observedLastOn": "2026-12-04",
       "observedJobIds": [
         "4497129693"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497129693"
+      ],
       "candidateJobIds": [
         "4497129693"
       ],
-      "observationAt": "2026-12-04T04:05:36.917641+00:00"
+      "observationAt": "2026-12-04T04:05:36.917641+00:00",
+      "queries": [
+        "WebSearch: StraitsX company Singapore digital asset stablecoin"
+      ],
+      "lastReviewedOn": "2026-12-04",
+      "identityStatus": "confirmed",
+      "industry": "加密货币与数字资产（稳定币与数字支付基础设施）",
+      "industryEvidence": [
+        {
+          "url": "https://straitsx.com",
+          "note": "官网确认 StraitsX 为新加坡受 MAS 监管的数字支付与稳定币基础设施平台，发行 XSGD、XUSD 等稳定币，主营数字资产/加密货币支付服务，属非目标行业的加密/数字资产公司。"
+        }
+      ]
     },
     {
       "company": "STX Group",
@@ -17239,20 +17190,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "分析仪器（色谱与质谱科学仪器）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-04",
       "observedFirstOn": "2026-12-03",
       "observedLastOn": "2026-12-03",
       "observedJobIds": [
         "4498112284"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498112284"
+      ],
       "candidateJobIds": [
         "4498112284"
       ],
-      "observationAt": "2026-12-04T04:05:36.917641+00:00"
+      "observationAt": "2026-12-04T04:05:36.917641+00:00",
+      "queries": [
+        "WebSearch: Waters Corporation company analytical instruments"
+      ],
+      "lastReviewedOn": "2026-12-04",
+      "identityStatus": "confirmed",
+      "industry": "分析仪器（色谱与质谱科学仪器）",
+      "industryEvidence": [
+        {
+          "url": "https://www.waters.com/nextgen/ca/en/about-waters.html",
+          "note": "官网确认 Waters Corporation 为全球领先的专用测量/科学仪器公司，主营液相色谱、质谱、精密化学与信息学软件；属非金融/非加密的分析仪器制造企业，自营招聘。"
+        }
+      ]
     },
     {
       "company": "WeAreAspire",
@@ -18152,5 +18117,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-04T04:05:46.342036+00:00"
+  "generatedAt": "2026-12-04T04:07:00.716404+00:00"
 }

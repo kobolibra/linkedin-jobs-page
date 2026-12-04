@@ -3,27 +3,21 @@
   "filter_window": "2026-12-03 12:05 ~ 2026-12-04 12:05 (Beijing)",
   "target_companies": [
     {
-      "company": "ALS International",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-03T10:01:15.672Z"
-    },
-    {
       "company": "Waters Corporation",
       "category": "target",
-      "reason": "待查证",
+      "reason": "分析仪器（色谱与质谱科学仪器）",
       "pushTime": "2026-12-03T10:01:15.672Z"
     },
     {
       "company": "StraitsX",
       "category": "target",
-      "reason": "待查证",
+      "reason": "加密货币与数字资产（稳定币与数字支付基础设施）",
       "pushTime": "2026-12-03T16:01:32.834Z"
     },
     {
       "company": "Bosch Rexroth UK",
       "category": "target",
-      "reason": "待查证",
+      "reason": "工业自动化与液压驱动（工业制造）",
       "pushTime": "2026-12-03T22:01:55.719Z"
     }
   ],
@@ -279,10 +273,16 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-04T04:02:01.793Z"
+    },
+    {
+      "company": "ALS International",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-03T10:01:15.672Z"
     }
   ],
-  "total_target": 4,
-  "total_excluded": 42,
+  "total_target": 3,
+  "total_excluded": 43,
   "total_today_jobs": 169,
   "total_all_jobs": 15388
 }
