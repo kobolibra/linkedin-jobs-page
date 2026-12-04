@@ -120,6 +120,27 @@
     svg.append(node('text',{x:824.5,y:582,'text-anchor':'middle',class:'cn-map-inset-label'},'南海诸岛'));
     const taiwan=atlas.cities.find(c=>c.id==='710000');
     if(taiwan)svg.append(node('text',{x:taiwan.point[0]+19,y:taiwan.point[1]+3,class:'cn-map-place-label'},'台湾'));
+    // Name the five busiest cities directly on the map, so the darkest
+    // shapes are identified without a hover. Labels never take pointer events.
+    // Neighbouring cities (Guangzhou and Foshan) try right, left, above and
+    // below; a label that cannot be placed cleanly is left to the ranking.
+    const marks=node('g',{class:'cn-map-city-marks','aria-hidden':'true'});
+    const top=s.ranked.slice(0,5).map(([id,count])=>({city:s.index.byId.get(id),count})).filter(c=>c.city?.point);
+    const boxes=top.map(({city})=>({x:city.point[0]-3,y:city.point[1]-3,w:6,h:6}));
+    const hits=(a,b)=>a.x<b.x+b.w+2&&a.x+a.w+2>b.x&&a.y<b.y+b.h+2&&a.y+a.h+2>b.y;
+    for(const {city,count} of top){
+      const [x,y]=city.point,text=city.name.replace(/市$/,'')+' '+number(count);
+      const w=[...text].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?11:6.2),0),h=12;
+      const options=[[x+6,y+4,'start',{x:x+5,y:y-7,w,h}],[x-6,y+4,'end',{x:x-5-w,y:y-7,w,h}],
+        [x,y-8,'middle',{x:x-w/2,y:y-19,w,h}],[x,y+16,'middle',{x:x-w/2,y:y+5,w,h}]];
+      const own=boxes.find(b=>b.x===x-3&&b.y===y-3);
+      const pick=options.find(([, , ,box])=>box.x>=0&&box.x+box.w<=atlas.viewBox[2]&&!boxes.some(b=>b!==own&&hits(box,b)));
+      marks.append(node('circle',{cx:x,cy:y,r:2.2,class:'cn-map-city-dot'}));
+      if(!pick)continue;
+      boxes.push(pick[3]);
+      marks.append(node('text',{x:pick[0],y:pick[1],'text-anchor':pick[2],class:'cn-map-city-label'},text));
+    }
+    svg.append(marks);
     stage.append(svg);layout.append(stage);
     const aside=html('aside','cn-map-aside'),detail=html('div','cn-map-detail');detail.setAttribute('aria-live','polite');
     const detailName=html('h4',''),detailCount=html('p','cn-map-detail-count'),detailHint=html('p','cn-map-detail-hint','悬浮、轻点或使用键盘查看城市');detail.append(detailName,detailCount,detailHint);aside.append(detail);

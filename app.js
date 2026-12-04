@@ -677,7 +677,7 @@ async function renderJobScope(raw,mode){
     // below explain the three final regional intervals.
     const gridTicks=regionTicks.map(v=>
       '<text class="region-spark-value" x="'+(left-9)+'" y="'+(trendY(v)+3).toFixed(2)+
-      '" text-anchor="end">'+v+'</text>'
+      '" text-anchor="end">'+v.toLocaleString('en-US')+'</text>'
     ).join('');
     const regionTickFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Singapore'});
     // This Date-only chart helper must NEVER shadow the ISO-safe list dayLabel.

@@ -68,7 +68,8 @@ async function renderLeft(page,chartData,theme){
   const bars=[...document.querySelectorAll('#spark .rhythm-bar')];
   const hits=[...document.querySelectorAll('#dist .region-spark-hit')];
   const scale=selector=>[...document.querySelectorAll(selector)].map(node=>({
-   value:Number(node.textContent),y:Number(node.getAttribute('y'))
+   // Axis labels are printed with thousands separators ("6,000").
+   value:Number(node.textContent.replace(/,/g,'')),y:Number(node.getAttribute('y')),text:node.textContent
   }));
   const series=Object.fromEntries(['cn','hk','sg'].map(r=>
    [r,getComputedStyle(document.querySelector('#dist .region-series.'+r+' .region-spark-line')).stroke]));
@@ -290,6 +291,8 @@ async function renderLeft(page,chartData,theme){
  assert.equal(heights.length,nonempty,'one separate height indication for each nonempty region');
  assert.equal(levels.length,nonempty+1,
   'only short dotted marks at 0 and nonempty cumulative boundaries');
+ assert.ok(quality.regionTicks.every(t=>t.text===t.value.toLocaleString('en-US')),
+  'regional axis prints grouped thousands: '+JSON.stringify(quality.regionTicks.map(t=>t.text)));
  const y0=quality.regionTicks.find(t=>t.value===0).y-3;
  const firstPositive=quality.regionTicks.find(t=>t.value>0);
  const unitHeight=(y0-(firstPositive.y-3))/firstPositive.value;

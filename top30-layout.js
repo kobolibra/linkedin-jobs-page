@@ -8,15 +8,40 @@
       tooltip still identify it), because stacked unreadable text is worse than none.
    Exported for Node so the layout can be regression-tested headlessly. */
 (() => {
-  const MARK = 'accurate-v21-global-market-mix';
+  const MARK = 'accurate-v22-legible-labels';
   const g = typeof window !== 'undefined' ? window : globalThis;
 
   const escSvg = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[m]));
+  // Chart labels use the name a finance reader recognises; the full legal
+  // name stays in the tooltip, aria-label and drill-down. Never cut a word or
+  // a parenthesis in half: prefer a published acronym, then drop legal
+  // suffixes, then end on a whole word with an ellipsis.
+  const LABEL_ALIASES = {
+    'industrial and commercial bank of china': 'ICBC',
+    'bank of china (hong kong)': 'BOCHK',
+    'natixis corporate & investment banking': 'Natixis CIB',
+    'citic securities international': 'CITIC Securities Intl',
+    'standard chartered singapore': 'Standard Chartered SG',
+    'china construction bank (asia)': 'CCB (Asia)'
+  };
+  const LABEL_MAX = 22;
   const companyLabel = (name) => {
-    const short = String(name || '').trim().split(/\s+/).slice(0, 4).join(' ');
-    return short.length > 24 ? short.slice(0, 23) + '\u2026' : short;
+    const full = String(name || '').trim().replace(/\s+/g, ' ');
+    const alias = LABEL_ALIASES[full.toLowerCase()];
+    if (alias) return alias;
+    const acronym = full.match(/\(([A-Z][A-Z0-9&]{1,7})\)\s*$/);
+    if (acronym && full.length > LABEL_MAX) return acronym[1];
+    let short = full;
+    if (short.length > LABEL_MAX) short = short.replace(/\s*\([^)]*\)/g, '');
+    if (short.length > LABEL_MAX) short = short.replace(/^The\s+/i, '')
+      .replace(/(?:\s+(?:Group|Limited|Ltd\.?|Inc\.?|Pte\.?|LLC|Co\.?|Corporation))+$/i, '');
+    if (short.length <= LABEL_MAX) return short;
+    const words = short.split(' ');
+    let out = '';
+    for (const word of words) { if ((out + ' ' + word).trim().length > LABEL_MAX - 1) break; out = (out + ' ' + word).trim(); }
+    return (out || short.slice(0, LABEL_MAX - 1)).replace(/[\s,&-]+$/, '') + '\u2026';
   };
   const labelWidth = (s) => [...String(s || '')].reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? 7.2 : 4.3), 0);
   const LABEL_H = 10;
@@ -200,9 +225,16 @@
     const diagonal = '<line class="bubble-diagonal" x1="' + x(diagStart).toFixed(1) + '" y1="' + y(diagStart).toFixed(1)
       + '" x2="' + x(diagEnd).toFixed(1) + '" y2="' + y(diagEnd).toFixed(1) + '"/>';
 
-    // Paint smaller bubbles first so larger, higher-volume bubbles remain
-    // visually dominant when their true data circles overlap.
-    const pointMarkup = [...points].sort((a, b) => a.total - b.total || a.i - b.i).map((p) => {
+    // Paint the largest bubbles first. A small institution drawn under a
+    // large one disappears (its count and hit target are covered); drawn on
+    // top, with its panel-coloured outline, every institution stays visible
+    // and the larger area still reads as larger.
+    const paintOrder = [...points].sort((a, b) => b.total - a.total || b.i - a.i);
+    // A count is printed only when it fits its circle and no circle painted
+    // later covers it; the exact figure always remains in the tooltip.
+    const countVisible = (p, index) => String(p.total).length * 4.7 <= p.r * 2 - 1.5
+      && !paintOrder.slice(index + 1).some((q) => Math.hypot(q.px - p.px, q.py - p.py) < q.r + String(p.total).length * 2.6 + 1);
+    const pointMarkup = paintOrder.map((p, index) => {
       const regionClass = ' region-' + String(p.region || 'MIX').toLowerCase();
       const displaced = Math.hypot(p.px - p.rawX, p.py - p.rawY) > 3;
       const positionLeader = displaced
@@ -230,8 +262,10 @@
         + '" role="button" tabindex="0" aria-label="' + title + '. Show these roles">' + positionLeader + labelMarkup
         + '<circle class="bubble-point' + overlapClass + '" cx="' + p.px.toFixed(1) + '" cy="' + p.py.toFixed(1) + '" r="' + p.r.toFixed(1)
         + '"></circle>'
-        + '<text class="bubble-total" x="' + p.px.toFixed(1)
-        + '" y="' + (p.py + 2.5).toFixed(1) + '" text-anchor="middle">' + p.total + '</text></g>';
+        + (countVisible(p, index)
+          ? '<text class="bubble-total" x="' + p.px.toFixed(1)
+            + '" y="' + (p.py + 2.5).toFixed(1) + '" text-anchor="middle">' + p.total + '</text>'
+          : '') + '</g>';
     }).join('');
 
     return '<svg class="top20-svg bubble-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Top 30 '
@@ -245,7 +279,7 @@
   };
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { computeLayout, buildSvg, labelWidth, LABEL_H, DOMINANT_SHARE };
+    module.exports = { computeLayout, buildSvg, labelWidth, companyLabel, LABEL_H, DOMINANT_SHARE };
   }
   if (typeof document === 'undefined') return;
 
