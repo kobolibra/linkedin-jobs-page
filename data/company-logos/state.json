@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-04T16:02:07.895151+00:00",
+    "checkedAt": "2026-12-04T22:02:07.653497+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-04T16:02:12.074630+00:00",
+    "checkedAt": "2026-12-04T22:02:13.473563+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -13815,5 +13815,17 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQHQiDTj9EOC9A/company-logo_100_100/company-logo_100_100/0/1630579471596/lingyi_itech_guangdong_company_logo?e=2147483647&v=beta&t=owX9J4azwrQRx77EeQAoh8_XXZnUYc5pXPSPsOrqPG0",
     "companyUrl": "https://cn.linkedin.com/company/lingyi-itech-guangdong-company",
     "sourceJobId": "4497141461"
+  },
+  "gcm grosvenor": {
+    "name": "GCM Grosvenor",
+    "checkedAt": "2026-12-04T22:02:06.300129+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "14a73eab9d2922b10285c2be.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQEC-7mVACI7TQ/company-logo_100_100/company-logo_100_100/0/1704934959562/gcmgrosvenor_logo?e=2147483647&v=beta&t=_ahudYPXNI2HlHc8tpUcfqL5a55dHCTXbCng5cFbsCs",
+    "companyUrl": "https://www.linkedin.com/company/gcmgrosvenor",
+    "sourceJobId": "4498561338"
   }
 }
