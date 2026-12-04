@@ -67,6 +67,9 @@
   }
   function summarize(rows,atlas) {
     const index=buildIndex(atlas),counts=new Map(),companies=new Map(),memo=new Map();let total=0,mapped=0,multi=0,mentions=0;
+    // Per city: roles located only there, roles shared with named partner
+    // cities, and roles per institution. These explain every ranking bar.
+    const exclusive=new Map(),partners=new Map(),companyCounts=new Map();
     // Keep exactly the app's canonical ID deduplication when available.
     const data=typeof keepLatestSameCityTitle==='function'?keepLatestSameCityTitle(rows):rows;
     for(const job of data) {
@@ -78,11 +81,16 @@
       const company=typeof canonicalCompany==='function'?canonicalCompany(job.company):String(job.company||'').trim();
       for(const id of ids){
         counts.set(id,(counts.get(id)||0)+1);mentions++;
-        if(company){if(!companies.has(id))companies.set(id,new Set());companies.get(id).add(company);}
+        if(ids.length===1)exclusive.set(id,(exclusive.get(id)||0)+1);
+        else{if(!partners.has(id))partners.set(id,new Map());const own=partners.get(id);for(const other of ids)if(other!==id)own.set(other,(own.get(other)||0)+1);}
+        if(company){
+          if(!companies.has(id))companies.set(id,new Set());companies.get(id).add(company);
+          if(!companyCounts.has(id))companyCounts.set(id,new Map());const own=companyCounts.get(id);own.set(company,(own.get(company)||0)+1);
+        }
       }
     }
     const ranked=[...counts].sort((a,b)=>b[1]-a[1]||index.byId.get(a[0]).name.localeCompare(index.byId.get(b[0]).name,'zh-CN'));
-    return {total,mapped,multi,mentions,unmapped:total-mapped,counts,companies,ranked,index,max:ranked[0]?.[1]||0};
+    return {total,mapped,multi,mentions,unmapped:total-mapped,counts,companies,ranked,index,max:ranked[0]?.[1]||0,exclusive,partners,companyCounts};
   }
   const bucket=(count,max)=>!count?0:Math.min(5,Math.max(1,Math.ceil(Math.sqrt(count/Math.max(1,max))*5)));
   const api={simplify,buildIndex,locate,summarize,bucket};
@@ -99,10 +107,15 @@
   function render(atlas,rows) {
     const s=summarize(rows,atlas);panel.replaceChildren();
     const summary=html('div','cn-map-summary');
-    for(const [n,label]of [[s.mapped,'职位'],[s.counts.size,'城市'],[s.multi,'跨城职位']]) {
+    for(const [n,label]of [[s.mapped,'可定位职位'],[s.counts.size,'城市'],[s.multi,'跨城职位']]) {
       const item=html('div','cn-map-metric');item.append(html('strong','',number(n)),html('span','',label));summary.append(item);
     }
     panel.append(summary);
+    // Say what the map leaves out: roles listed only as a province or "China".
+    if(s.unmapped){
+      const share=s.total?Math.round(s.unmapped/s.total*100):0;
+      panel.append(html('p','cn-map-coverage','共 '+number(s.total)+' 个 CN 有效职位，其中 '+number(s.unmapped)+' 个（'+share+'%）只标注到省份或“中国”，未计入地图与排名。'));
+    }
     const layout=html('div','cn-map-layout'),stage=html('div','cn-map-stage');
     const svg=node('svg',{viewBox:atlas.viewBox.join(' '),class:'cn-map-svg',role:'group','aria-label':'中国城市职位分布图，含台湾。颜色深浅区分涉及职位数量，详见图例。'});
     svg.append(node('title',{},'CN active roles by city'),node('desc',{},'按地级市展示有效CN职位；跨城职位分别计入明确涉及的城市。台湾保留整体轮廓。'));
@@ -142,36 +155,101 @@
     }
     svg.append(marks);
     stage.append(svg);layout.append(stage);
-    const aside=html('aside','cn-map-aside'),detail=html('div','cn-map-detail');detail.setAttribute('aria-live','polite');
-    const detailName=html('h4',''),detailCount=html('p','cn-map-detail-count'),detailHint=html('p','cn-map-detail-hint','悬浮、轻点或使用键盘查看城市');detail.append(detailName,detailCount,detailHint);aside.append(detail);
-    const rank=html('ol','cn-map-ranking');rank.setAttribute('aria-label','职位最多的城市');
-    const rankButtons=new Map();
-    for(const [id,count]of s.ranked.slice(0,6)) {
-      const item=html('li',''),button=html('button','cn-map-rank');button.type='button';button.dataset.cityId=id;
-      button.style.setProperty('--city-share',String(count/s.max));
-      button.append(html('span','cn-map-rank-name',s.index.byId.get(id).name.replace(/市$/,'')),html('strong','',number(count)));item.append(button);rank.append(item);rankButtons.set(id,button);
+    /* City ranking. Every city with a located role is ranked by the roles
+       that name it. A role listed for a metropolitan area counts in each named
+       city, so each bar shows that composition: the solid part is roles only
+       in this city, the striped part roles shared with other cities. Bars are
+       scaled to the leading city. */
+    const aside=html('aside','cn-map-aside');
+    const detail=html('div','cn-map-detail');detail.setAttribute('aria-live','polite');
+    aside.append(detail);
+    const shortName=id=>s.index.byId.get(id).name.replace(/市$/,'');
+    const rankHead=html('div','cn-map-rank-head');
+    rankHead.append(html('span','cn-map-rank-title','城市排名'),html('span','cn-map-rank-unit','涉及职位'));
+    const rank=html('ol','cn-map-ranking');rank.setAttribute('aria-label','按涉及职位数排列的城市');
+    const rankButtons=new Map(),COLLAPSED=6;
+    s.ranked.forEach(([id,count],i)=>{
+      const own=s.exclusive.get(id)||0,shared=count-own;
+      const item=html('li','cn-map-rank-item'+(i>=COLLAPSED?' is-extra':''));
+      const button=html('button','cn-map-rank');button.type='button';button.dataset.cityId=id;
+      button.setAttribute('aria-pressed','false');
+      button.setAttribute('aria-label','第'+(i+1)+'名 '+shortName(id)+'，'+number(count)+' 个职位'+(shared?'，其中 '+number(shared)+' 个跨城共享':''));
+      button.style.setProperty('--own',String(own/Math.max(1,s.max)));
+      button.style.setProperty('--shared',String(shared/Math.max(1,s.max)));
+      const bar=html('span','cn-map-rank-bar');bar.setAttribute('aria-hidden','true');
+      bar.append(html('i','cn-map-rank-own'),html('i','cn-map-rank-shared'));
+      button.append(html('span','cn-map-rank-index',String(i+1).padStart(2,'0')),html('span','cn-map-rank-name',shortName(id)),
+        html('strong','cn-map-rank-count',number(count)),bar);
+      item.append(button);rank.append(item);rankButtons.set(id,button);
+    });
+    aside.append(rankHead,rank);
+    const foot=html('div','cn-map-rank-foot');
+    if(s.multi){
+      const key=html('span','cn-map-rank-key');key.setAttribute('aria-hidden','true');
+      key.append(html('i','cn-map-key-own'),document.createTextNode('仅此城市'),html('i','cn-map-key-shared'),document.createTextNode('跨城共享'));
+      foot.append(key);
     }
-    aside.append(rank);layout.append(aside);panel.append(layout);
+    let showAll=false;
+    if(s.ranked.length>COLLAPSED){
+      const more=html('button','cn-map-rank-more');more.type='button';more.setAttribute('aria-expanded','false');
+      const label=()=>{more.textContent=showAll?'收起':'全部 '+s.ranked.length+' 个城市';more.setAttribute('aria-expanded',String(showAll));rank.classList.toggle('is-expanded',showAll);};
+      more.addEventListener('click',()=>{showAll=!showAll;label();});label();foot.append(more);
+    }
+    if(foot.childNodes.length)aside.append(foot);
+    layout.append(aside);panel.append(layout);
     const legend=html('div','cn-map-legend');legend.setAttribute('aria-label','色阶图例，0至'+number(s.max)+'职位');
     legend.append(html('span','','0'));
     for(let b=0;b<=5;b++)legend.append(html('i','heat-'+b));
-    legend.append(html('span','',number(s.max)),html('span','cn-map-legend-label','职位数'));panel.append(legend);
+    legend.append(html('span','',number(s.max)),html('span','cn-map-legend-label','职位数'));stage.append(legend);
     const source=html('a','cn-map-source','地图数据来源与许可');source.href='assets/maps/NOTICE.txt';source.target='_blank';source.rel='noopener';panel.append(source);
     let selected='';
-    function select(id) {
+    const pct=n=>(n*100).toFixed(1)+'%';
+    function select(id,{reveal=false}={}) {
       if(!s.index.byId.has(id)||selected===id)return;
       paths.get(selected)?.classList.remove('is-selected');rankButtons.get(selected)?.setAttribute('aria-pressed','false');
-      selected=id;paths.get(id)?.classList.add('is-selected');rankButtons.get(id)?.setAttribute('aria-pressed','true');
-      detailName.textContent=s.index.byId.get(id).name;
-      const jobsMetric=html('span','cn-map-detail-metric'),companyMetric=html('span','cn-map-detail-metric cn-map-company-count');
-      jobsMetric.append(html('strong','',number(s.counts.get(id)||0)),document.createTextNode('职位'));
-      companyMetric.append(html('strong','',number(s.companies.get(id)?.size||0)),document.createTextNode('公司'));
-      detailCount.replaceChildren(jobsMetric,companyMetric);
+      selected=id;paths.get(id)?.classList.add('is-selected');
+      const row=rankButtons.get(id);row?.setAttribute('aria-pressed','true');
+      // A city chosen on the map that sits below the fold of the list is revealed.
+      if(reveal&&row?.closest('.is-extra')&&!showAll)aside.querySelector('.cn-map-rank-more')?.click();
+      const city=s.index.byId.get(id),count=s.counts.get(id)||0,own=s.exclusive.get(id)||0;
+      const head=html('div','cn-map-detail-head');
+      const position=s.ranked.findIndex(([key])=>key===id);
+      head.append(html('h4','',shortName(id)),html('span','cn-map-detail-en',city.en||''),
+        html('span','cn-map-detail-rank',position>=0?'第 '+(position+1)+' / '+s.ranked.length:''));
+      const figures=html('p','cn-map-detail-count');
+      const jobs=html('span','cn-map-detail-metric'),firms=html('span','cn-map-detail-metric cn-map-company-count');
+      jobs.append(html('strong','',number(count)),document.createTextNode('职位'));
+      firms.append(html('strong','',number(s.companies.get(id)?.size||0)),document.createTextNode('家机构'));
+      figures.append(jobs,firms);
+      const facts=html('dl','cn-map-detail-facts');
+      const fact=(k,v)=>{const d=html('div','');d.append(html('dt','',k),html('dd','',v));facts.append(d);};
+      fact('占可定位职位',s.mapped?pct(count/s.mapped):'—');
+      const partners=[...(s.partners.get(id)||new Map())].sort((a,b)=>b[1]-a[1]);
+      fact('跨城共享',partners.length?partners.slice(0,2).map(([other,n])=>shortName(other)+' '+number(n)).join(' · ')+(partners.length>2?' 等':''):'无');
+      fact('仅此城市',number(own));
+      // Constant structure: three facts and three institution slots for every
+      // city, so moving between rows never shifts the ranking under the pointer.
+      const firmsList=html('ol','cn-map-detail-firms');
+      const top=[...(s.companyCounts.get(id)||new Map())].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,3);
+      for(let k=0;k<3;k++){
+        const li=html('li',top[k]?'':'is-empty');
+        if(top[k])li.append(html('span','',top[k][0]),html('strong','',number(top[k][1])));
+        else li.append(html('span','','—'));
+        firmsList.append(li);
+      }
+      detail.replaceChildren(head,figures,facts,html('p','cn-map-detail-label','主要招聘机构'),firmsList);
     }
-    const inspect=e=>{const target=e.target.closest('[data-city-id]');if(target)select(target.dataset.cityId);};
+    const inspect=e=>{const target=e.target.closest('[data-city-id]');if(target)select(target.dataset.cityId,{reveal:!target.closest('.cn-map-ranking')});};
     for(const event of ['pointerover','focusin','click'])layout.addEventListener(event,inspect);
     svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(e);}});
-    if(s.ranked.length)select(s.ranked[0][0]);else{detailName.textContent='暂无可定位职位';detailCount.textContent='有明确城市的有效CN职位会显示在这里。';}
+    // The ranking is one list: arrow keys, Home and End move between cities.
+    rank.addEventListener('keydown',e=>{
+      const buttons=[...rank.querySelectorAll('.cn-map-rank')].filter(b=>b.offsetParent!==null),at=buttons.indexOf(document.activeElement);
+      if(at<0)return;
+      const to=e.key==='ArrowDown'?at+1:e.key==='ArrowUp'?at-1:e.key==='Home'?0:e.key==='End'?buttons.length-1:null;
+      if(to===null||to<0||to>=buttons.length)return;e.preventDefault();buttons[to].focus();
+    });
+    if(s.ranked.length)select(s.ranked[0][0]);else{detail.replaceChildren(html('h4','','暂无可定位职位'),html('p','cn-map-detail-count','有明确城市的有效CN职位会显示在这里。'));}
   }
   async function load() {
     if(ready||pending)return pending;
