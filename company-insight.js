@@ -107,7 +107,7 @@
     const s=summarize(records);
     if(!comp||!s.total){panel.classList.remove('on','in');document.body.classList.remove('co-open');return;}
     $('coName').textContent=comp;$('coName').title=comp;
-    $('coRegions').innerHTML=['CN','HK','SG','OTHER'].filter(k=>s.regions[k]).map(k=>'<span class="co-chip" data-region="'+k+'"><i></i>'+k+' '+s.regions[k]+'</span>').join('');
+    $('coRegions').innerHTML=['CN','HK','SG','OTHER'].filter(k=>s.regions[k]).map(k=>'<span class="co-chip" data-region="'+k+'" title="'+k+' 全部记录 '+s.regions[k]+' 个（含已关闭）"><i></i>'+k+' '+s.regions[k]+'</span>').join('');
     $('coStatus').innerHTML='<span class="co-status-active">有效 <b>'+s.active+'</b></span><span class="co-status-expired">关闭 <b>'+s.expired+'</b></span>';
     $('coCount').textContent=s.active;
     $('coFresh').textContent=s.weeks[0].added;
