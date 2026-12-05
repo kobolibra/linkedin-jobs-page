@@ -13892,5 +13892,34 @@
     "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
     "companyUrl": "https://www.linkedin.com/company/%E5%A8%81%E5%B7%B4%E5%85%8B-%E4%B8%8A%E6%B5%B7-%E8%B4%B8%E6%98%93%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4496160352"
+  },
+  "antares management services": {
+    "name": "Antares Management Services",
+    "checkedAt": "2026-12-05T16:02:08.777373+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498878112",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498878112",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4498878112",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498878112",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498878112",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.93532069355978,
+        "deferred": true
+      }
+    ]
   }
 }
