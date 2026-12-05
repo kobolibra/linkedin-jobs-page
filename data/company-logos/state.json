@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-05T10:02:13.394724+00:00",
+    "checkedAt": "2026-12-05T22:02:19.732847+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-05T10:02:19.213187+00:00",
+    "checkedAt": "2026-12-05T22:02:25.576913+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -13895,31 +13895,122 @@
   },
   "antares management services": {
     "name": "Antares Management Services",
-    "checkedAt": "2026-12-05T16:02:08.777373+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-05T22:02:28.691249+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498878112",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498878112",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4498878112",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498878112",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498878112",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.93532069355978,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "61011464dc52167d96bb6312.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFBP89U5MFJ5g/company-logo_100_100/B56ZjzXr3DHUAQ-/0/1756429729654?e=2147483647&v=beta&t=-9JWMDje9OcPmAV1GzqRKlsrG-i0o2nV_5LKCCZN6Xs",
+    "companyUrl": "https://www.linkedin.com/company/antares-management-services",
+    "sourceJobId": "4498878112"
+  },
+  "anuvu": {
+    "name": "Anuvu",
+    "checkedAt": "2026-12-05T22:01:54.472400+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "35a4495e7e81e23edf8b7339.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHnxByP_fpoaQ/company-logo_100_100/company-logo_100_100/0/1685597972297/anuvu_logo?e=2147483647&v=beta&t=cf97Me8wlFPbOurOE6l0vnYLDq0WKSAKU4VtSX-KOA8",
+    "companyUrl": "https://www.linkedin.com/company/anuvu",
+    "sourceJobId": "4496128696"
+  },
+  "aurora energy research": {
+    "name": "Aurora Energy Research",
+    "checkedAt": "2026-12-05T22:01:55.785521+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "1608f16eeaf3d03dc33530f5.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQGunROSOIBalw/company-logo_100_100/company-logo_100_100/0/1630523347649/aurora_energy_research_limited_logo?e=2147483647&v=beta&t=-fTsiOxzOgvpyzqH04tHbM-bNoHQE8cMRTvg6uK8vtU",
+    "companyUrl": "https://uk.linkedin.com/company/aurora-energy-research-limited",
+    "sourceJobId": "4486969021"
+  },
+  "competition commission": {
+    "name": "Competition Commission",
+    "checkedAt": "2026-12-05T22:01:58.753683+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "2723685f494787fd0287f9bc.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQF79DD03jXDTw/company-logo_100_100/B56aC_lmQnJIAM-/0/1789920699702/competition_commission_logo?e=2147483647&v=beta&t=gPblPN74loiPtSDLSgal1wVjOTYA3Y3KwuzreqUmun4",
+    "companyUrl": "https://hk.linkedin.com/company/competition-commission",
+    "sourceJobId": "4497375656"
+  },
+  "hb ventures/ 木槿资本": {
+    "name": "HB Ventures/ 木槿资本",
+    "checkedAt": "2026-12-05T22:02:01.734426+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "58502f174915e459c376fdd9.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQHHsWwRfCzHUg/company-logo_100_100/company-logo_100_100/0/1630622124250/hb_ventures_logo?e=2147483647&v=beta&t=A3E69GPKYmBc9WCqNWcXf0dI0mYcUE-3tvIgCM058PM",
+    "companyUrl": "https://hk.linkedin.com/company/hb-ventures",
+    "sourceJobId": "4497734387"
+  },
+  "k2 strategic": {
+    "name": "K2 STRATEGIC",
+    "checkedAt": "2026-12-05T22:02:04.732876+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "884ef29cf956753302d4a59d.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFoke-idc4FXA/company-logo_100_100/company-logo_100_100/0/1688548408126/k2_data_centres_logo?e=2147483647&v=beta&t=tXTjmf1qcbL0MX0x3Qrth6fUq7-jJRD9BZqb-ndoLOA",
+    "companyUrl": "https://sg.linkedin.com/company/k2-data-centres",
+    "sourceJobId": "4482840462"
+  },
+  "liberty mutual insurance": {
+    "name": "Liberty Mutual Insurance",
+    "checkedAt": "2026-12-05T22:02:07.737310+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "042e747a6b3fa5f147f79776.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFQ4BDi2WFLoA/company-logo_100_100/company-logo_100_100/0/1630623768743/liberty_mutual_insurance_logo?e=2147483647&v=beta&t=scvZidgTVY3FahDM7lujYB2YsM-SaqcGUd5uXgpBxRw",
+    "companyUrl": "https://www.linkedin.com/company/liberty-mutual-insurance",
+    "sourceJobId": "4491574242"
+  },
+  "taikang insurance group inc.": {
+    "name": "Taikang Insurance Group Inc.",
+    "checkedAt": "2026-12-05T22:02:10.735240+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "c51cb7b74fac24b155efc44c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQG3xIYIW-bvng/company-logo_100_100/company-logo_100_100/0/1631320646900?e=2147483647&v=beta&t=M-e4TLIFIZhVYvaYnMajtFyrHuGv3t1hFdf81aoy_3I",
+    "companyUrl": "https://cn.linkedin.com/company/taikang-life-insurance",
+    "sourceJobId": "4498883407"
+  },
+  "technologyadvice": {
+    "name": "TechnologyAdvice",
+    "checkedAt": "2026-12-05T22:02:13.732336+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "2bebc97866511d0f13b11591.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFFaa0nOgt00A/company-logo_100_100/company-logo_100_100/0/1657827645647/technologyadvice_logo?e=2147483647&v=beta&t=0MpHdsB86I_PuA3JYHkOzNv7fshWuDTJvnrWrP4kE7A",
+    "companyUrl": "https://www.linkedin.com/company/technologyadvice",
+    "sourceJobId": "4496162229"
+  },
+  "transaction network services (tns)": {
+    "name": "Transaction Network Services (TNS)",
+    "checkedAt": "2026-12-05T22:02:16.734693+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "2b8d5781052c3798ae7db235.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQEW75wGK-HHeA/company-logo_100_100/company-logo_100_100/0/1638451891537/tns_logo?e=2147483647&v=beta&t=6g5kcE8S-w4yWqs5gfiHNslwC31xkqbapgylhbm3hRA",
+    "companyUrl": "https://www.linkedin.com/company/tns",
+    "sourceJobId": "4496138414"
   }
 }
