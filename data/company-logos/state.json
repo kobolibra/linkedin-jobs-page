@@ -13827,5 +13827,46 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQEC-7mVACI7TQ/company-logo_100_100/company-logo_100_100/0/1704934959562/gcmgrosvenor_logo?e=2147483647&v=beta&t=_ahudYPXNI2HlHc8tpUcfqL5a55dHCTXbCng5cFbsCs",
     "companyUrl": "https://www.linkedin.com/company/gcmgrosvenor",
     "sourceJobId": "4498561338"
+  },
+  "star global recruitment agency": {
+    "name": "Star Global Recruitment Agency",
+    "checkedAt": "2026-12-05T04:02:44.737004+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "268d6e04315652dfed3271c6.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHUxpHI6bVDCQ/company-logo_100_100/B56Z33jW2IIsAQ-/0/1777974736649/starglobalrecruitmentagency_logo?e=2147483647&v=beta&t=fKk9rigPmwJMHzaSw9VSDyN45RSJy29FwpuyizvZSpU",
+    "companyUrl": "https://my.linkedin.com/company/starglobalrecruitmentagency",
+    "sourceJobId": "4498524349"
+  },
+  "vodafone": {
+    "name": "Vodafone",
+    "checkedAt": "2026-12-05T04:02:46.245072+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496130190",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496130190",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4496130190",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496130190",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496130190",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.184531815717385,
+        "deferred": true
+      }
+    ]
   }
 }
