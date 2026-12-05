@@ -5,37 +5,13 @@
     {
       "company": "LY iTECH",
       "category": "target",
-      "reason": "待查证",
+      "reason": "精密智能制造",
       "pushTime": "2026-12-04T10:01:23.173Z"
-    },
-    {
-      "company": "Atomic Recruitment SEA",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-04T10:01:23.173Z"
-    },
-    {
-      "company": "Alētheia Capital",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-04T10:01:23.173Z"
-    },
-    {
-      "company": "GCM Grosvenor",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-04T22:01:29.525Z"
-    },
-    {
-      "company": "Star Global Recruitment Agency",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-05T04:02:05.239Z"
     },
     {
       "company": "Vodafone",
       "category": "target",
-      "reason": "待查证",
+      "reason": "电信",
       "pushTime": "2026-12-05T04:02:05.239Z"
     }
   ],
@@ -243,10 +219,34 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-05T04:02:05.239Z"
+    },
+    {
+      "company": "Atomic Recruitment SEA",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-04T10:01:23.173Z"
+    },
+    {
+      "company": "Alētheia Capital",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-04T10:01:23.173Z"
+    },
+    {
+      "company": "GCM Grosvenor",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-04T22:01:29.525Z"
+    },
+    {
+      "company": "Star Global Recruitment Agency",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-05T04:02:05.239Z"
     }
   ],
-  "total_target": 6,
-  "total_excluded": 34,
+  "total_target": 2,
+  "total_excluded": 38,
   "total_today_jobs": 117,
   "total_all_jobs": 15453
 }

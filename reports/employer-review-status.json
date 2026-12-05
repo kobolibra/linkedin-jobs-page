@@ -6,178 +6,17 @@
     "indexJobs": 15453,
     "websiteJobs": 5950,
     "trackedCompanies": 349,
-    "reviewQueue": 6,
+    "reviewQueue": 0,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {
-      "not_started": 6
-    },
-    "queueBySource": {
-      "unlisted": 6
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Alētheia Capital",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-05",
-      "observedFirstOn": "2026-12-04",
-      "observedLastOn": "2026-12-04",
-      "observedJobIds": [
-        "4498296833"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498296833"
-      ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
-    },
-    {
-      "company": "Atomic Recruitment SEA",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-05",
-      "observedFirstOn": "2026-12-04",
-      "observedLastOn": "2026-12-05",
-      "observedJobIds": [
-        "4496289029"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496289029"
-      ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
-    },
-    {
-      "company": "GCM Grosvenor",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-05",
-      "observedFirstOn": "2026-12-05",
-      "observedLastOn": "2026-12-05",
-      "observedJobIds": [
-        "4498561338"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498561338"
-      ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
-    },
-    {
-      "company": "LY iTECH",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-05",
-      "observedFirstOn": "2026-12-04",
-      "observedLastOn": "2026-12-04",
-      "observedJobIds": [
-        "4497141461"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497141461"
-      ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
-    },
-    {
-      "company": "Star Global Recruitment Agency",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-05",
-      "observedFirstOn": "2026-12-05",
-      "observedLastOn": "2026-12-05",
-      "observedJobIds": [
-        "4498524349"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498524349"
-      ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
-    },
-    {
-      "company": "Vodafone",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-05",
-      "observedFirstOn": "2026-12-05",
-      "observedLastOn": "2026-12-05",
-      "observedJobIds": [
-        "4496130190"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496130190"
-      ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -1586,21 +1425,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Alētheia Capital",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.aletheia-capital.com/",
+          "reviewedOn": "2026-12-05",
+          "note": "官网确认 Alētheia Capital 为亚太区独立投资研究/顾问公司，自营招聘分析师与研究员。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-05",
       "observedFirstOn": "2026-12-04",
       "observedLastOn": "2026-12-04",
       "observedJobIds": [
         "4498296833"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498296833"
+      ],
       "candidateJobIds": [
         "4498296833"
       ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
+      "observationAt": "2026-12-05T04:06:34.740141+00:00",
+      "queries": [
+        "WebSearch: Aletheia Capital Asia independent equity research firm Hong Kong"
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "identityStatus": "confirmed",
+      "industry": "独立投资研究与顾问",
+      "industryEvidence": [
+        {
+          "url": "https://www.aletheia-capital.com/",
+          "note": "官网确认 Alētheia Capital 为亚太区独立投资研究/顾问公司，自营招聘分析师与研究员。"
+        },
+        {
+          "url": "https://www.caproasia.com/2023/04/20/alta-aletheia-capital-private-credit-sector-report-private-credit-market-a-growing-asset-class-with-1-2-trillion-global-aum/",
+          "note": "第三方确认其为亚洲最大独立投资顾问公司、亚洲第一独立投资研究公司，服务 2500 家客户。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Alētheia Capital",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.aletheia-capital.com/",
+          "reviewedOn": "2026-12-05",
+          "note": "官网确认 Alētheia Capital 为亚太区独立投资研究/顾问公司，自营招聘分析师与研究员。"
+        }
+      }
     },
     {
       "company": "Ampol",
@@ -2759,21 +2634,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Atomic Recruitment SEA",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.atomicgroup.sg/",
+          "reviewedOn": "2026-12-05",
+          "note": "Atomic Group 官网确认其核心业务为招聘服务（executive search、staffing、RPO），Atomic Recruitment SEA 为其新加坡分支。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-05",
       "observedFirstOn": "2026-12-04",
       "observedLastOn": "2026-12-05",
       "observedJobIds": [
         "4496289029"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496289029"
+      ],
       "candidateJobIds": [
         "4496289029"
       ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
+      "observationAt": "2026-12-05T04:06:34.740141+00:00",
+      "queries": [
+        "WebSearch: Atomic Recruitment SEA recruitment agency Singapore"
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "identityStatus": "confirmed",
+      "industry": "招聘服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.atomicgroup.sg/",
+          "note": "Atomic Group 官网确认其核心业务为招聘服务（executive search、staffing、RPO），Atomic Recruitment SEA 为其新加坡分支。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Atomic Recruitment SEA",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.atomicgroup.sg/",
+          "reviewedOn": "2026-12-05",
+          "note": "Atomic Group 官网确认其核心业务为招聘服务（executive search、staffing、RPO），Atomic Recruitment SEA 为其新加坡分支。"
+        }
+      }
     },
     {
       "company": "Auspac Investment Management",
@@ -7075,21 +6982,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "GCM Grosvenor",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.gcmgrosvenor.com/",
+          "reviewedOn": "2026-12-05",
+          "note": "官网确认 GCM Grosvenor（Nasdaq: GCMG）为全球另类资产管理解决方案提供商（私募股权、基础设施、地产、信贷、绝对收益），自营业务招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-05",
       "observedFirstOn": "2026-12-05",
       "observedLastOn": "2026-12-05",
       "observedJobIds": [
         "4498561338"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498561338"
+      ],
       "candidateJobIds": [
         "4498561338"
       ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
+      "observationAt": "2026-12-05T04:06:34.740141+00:00",
+      "queries": [
+        "WebSearch: GCM Grosvenor global alternative asset management firm"
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "identityStatus": "confirmed",
+      "industry": "另类资产管理",
+      "industryEvidence": [
+        {
+          "url": "https://www.gcmgrosvenor.com/",
+          "note": "官网确认 GCM Grosvenor（Nasdaq: GCMG）为全球另类资产管理解决方案提供商（私募股权、基础设施、地产、信贷、绝对收益），自营业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "GCM Grosvenor",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.gcmgrosvenor.com/",
+          "reviewedOn": "2026-12-05",
+          "note": "官网确认 GCM Grosvenor（Nasdaq: GCMG）为全球另类资产管理解决方案提供商（私募股权、基础设施、地产、信贷、绝对收益），自营业务招聘。"
+        }
+      }
     },
     {
       "company": "Genesis Connect",
@@ -10565,20 +10504,36 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "精密智能制造",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-05",
       "observedFirstOn": "2026-12-04",
       "observedLastOn": "2026-12-04",
       "observedJobIds": [
         "4497141461"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497141461"
+      ],
       "candidateJobIds": [
         "4497141461"
       ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
+      "observationAt": "2026-12-05T04:06:34.740141+00:00",
+      "queries": [
+        "WebSearch: LY iTECH company LinkedIn",
+        "WebSearch: 领益智造 Lingyi iTech LY iTECH 精密制造 官网 lingyiitech.com",
+        "WebSearch: Lingyi iTech Guangdong company precision manufacturing consumer electronics"
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "identityStatus": "confirmed",
+      "industry": "精密智能制造",
+      "industryEvidence": [
+        {
+          "url": "https://www.lingyiitech.com/en/index.html",
+          "note": "官网确认 LY iTECH 即广东领益智造股份有限公司（股票代码 002600），为消费电子/AI 终端精密功能件、结构件、模组的一站式智能制造供应商，属制造业，非目标行业。"
+        }
+      ]
     },
     {
       "company": "LyGH Capital",
@@ -15486,21 +15441,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Star Global Recruitment Agency",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.starglobalrecruitment.com.my/",
+          "reviewedOn": "2026-12-05",
+          "note": "官网确认 Star Global Sdn Bhd 为马来西亚招聘公司，核心业务为代招聘（猎头/人才对接），横跨东南亚及更广地区。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-05",
       "observedFirstOn": "2026-12-05",
       "observedLastOn": "2026-12-05",
       "observedJobIds": [
         "4498524349"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498524349"
+      ],
       "candidateJobIds": [
         "4498524349"
       ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
+      "observationAt": "2026-12-05T04:06:34.740141+00:00",
+      "queries": [
+        "WebSearch: Star Global Recruitment Agency company"
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "identityStatus": "confirmed",
+      "industry": "招聘服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.starglobalrecruitment.com.my/",
+          "note": "官网确认 Star Global Sdn Bhd 为马来西亚招聘公司，核心业务为代招聘（猎头/人才对接），横跨东南亚及更广地区。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Star Global Recruitment Agency",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.starglobalrecruitment.com.my/",
+          "reviewedOn": "2026-12-05",
+          "note": "官网确认 Star Global Sdn Bhd 为马来西亚招聘公司，核心业务为代招聘（猎头/人才对接），横跨东南亚及更广地区。"
+        }
+      }
     },
     {
       "company": "Stavian Talent",
@@ -17423,20 +17410,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "电信",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-05",
       "observedFirstOn": "2026-12-05",
       "observedLastOn": "2026-12-05",
       "observedJobIds": [
         "4496130190"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496130190"
+      ],
       "candidateJobIds": [
         "4496130190"
       ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00"
+      "observationAt": "2026-12-05T04:06:34.740141+00:00",
+      "queries": [
+        "WebSearch: Vodafone telecommunications company"
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "identityStatus": "confirmed",
+      "industry": "电信",
+      "industryEvidence": [
+        {
+          "url": "https://www.vodafone.com/our-company/vodafone-at-a-glance",
+          "note": "官网确认 Vodafone 为欧洲及非洲最大电信运营商之一，主营移动与宽带连接服务，非金融/招聘行业。"
+        }
+      ]
     },
     {
       "company": "Warees Investments",
@@ -18434,5 +18435,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T04:06:42.559281+00:00"
+  "generatedAt": "2026-12-05T04:08:29.681898+00:00"
 }
