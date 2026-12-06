@@ -83,6 +83,18 @@ test('guestbook storage failures do not disable reading or posting',()=>{
   assert.doesNotThrow(()=>context.storeSet('gbLikes','[]'));
   assert.doesNotThrow(()=>context.storeRemove('gbAdminKey'));
 });
+test('job titles render Standard Chartered bands and Managing Director while escaping the title',()=>{
+  const context={};vm.createContext(context);
+  vm.runInContext(source.slice(source.indexOf('const esc='),source.indexOf('function safeJobLink(')),context);
+  const title='<Senior & Analyst>';
+  const base='<span class="job-title-text">&lt;Senior &amp; Analyst&gt;</span>';
+  for(const grade of ['Band 7','Band 8 / 9','Band 7 / 8 / 10','Managing Director','Band 7 / Managing Director']){
+    assert.equal(context.jobTitleHtml({title,globalGrade:grade}),base+' · '+grade);
+  }
+  for(const grade of [undefined,'Other','Band 7 / Other','<script>']){
+    assert.equal(context.jobTitleHtml({title,globalGrade:grade}),base);
+  }
+});
 test('job links allow HTTPS LinkedIn hosts and reject executable or spoofed links',()=>{
   const context={URL};vm.createContext(context);
   vm.runInContext(source.slice(source.indexOf('function safeJobLink('),source.indexOf('function safeJdHtml(')),context);

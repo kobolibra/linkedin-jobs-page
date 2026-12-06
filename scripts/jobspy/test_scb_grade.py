@@ -34,22 +34,36 @@ class ScbGradesTest(unittest.TestCase):
                 official('6', 'Shanghai', 'Band 8'),
                 official('7', 'Beijing', 'Other'),
                 official('8', 'Wuhan', 'Band 9', enabled=False),
+                official('9', 'Shanghai', 'Band 10'),
+                official('10', 'Nanjing', 'Managing   Director'),
+                official('11', 'Dalian', 'Band 7'),
+                official('12', 'Dalian', 'Other'),
+                official('13', 'Suzhou', 'BAND 5'),
+                official('14', 'Suzhou', 'Managing Director'),
             ])
             grades = load_grades(root)
             self.assertEqual(grade_for_job(listing('天津', title=' analyst '), grades), 'Band 4')
             self.assertEqual(grade_for_job(listing('Downtown Core', 'SG', 'Standard Chartered Singapore'), grades), 'Band 5')
             self.assertEqual(grade_for_job(listing('Kwun Tong', 'HK'), grades), 'Band 6')
-            for job in (listing('Bukit Jalil KL'), listing('Guangzhou'), listing('Shanghai'),
+            self.assertEqual(grade_for_job(listing('Shanghai'), grades), 'Band 7 / 8 / 10')
+            self.assertEqual(grade_for_job(listing('Nanjing'), grades), 'Managing Director')
+            self.assertEqual(grade_for_job(listing('Dalian'), grades), 'Band 7')
+            self.assertEqual(grade_for_job(listing('Suzhou'), grades), 'Band 5 / Managing Director')
+            for job in (listing('Bukit Jalil KL'), listing('Guangzhou'),
                         listing('Beijing'), listing('Wuhan'), listing('', title='Analyst'),
                         listing('Tianjin', title='Senior Analyst'), listing('Tianjin', company='HSBC')):
                 self.assertIsNone(grade_for_job(job, grades), job)
 
             source, index, details = (root / name for name in ('jobs.json', 'jobs-index.json', 'jobs-details.json'))
-            source.write_text(json.dumps({'jobs': [listing('Tianjin'), listing('Shanghai')]}), encoding='utf-8')
+            source.write_text(json.dumps({'jobs': [listing('Tianjin'), listing('Shanghai'), listing('Nanjing'),
+                                                  listing('Dalian'), listing('Beijing')]}), encoding='utf-8')
             build(source, index, details)
             rows = json.loads(index.read_text())['jobs']
             self.assertEqual((rows[0]['title'], rows[0]['globalGrade']), ('Analyst', 'Band 4'))
-            self.assertNotIn('globalGrade', rows[1])
+            self.assertEqual(rows[1]['globalGrade'], 'Band 7 / 8 / 10')
+            self.assertEqual(rows[2]['globalGrade'], 'Managing Director')
+            self.assertEqual(rows[3]['globalGrade'], 'Band 7')
+            self.assertNotIn('globalGrade', rows[4])
 
     def test_duplicate_requisition_fails_the_build(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -1,4 +1,4 @@
-"""Project unambiguous Standard Chartered bands into the browser index."""
+"""Project Standard Chartered grade labels into the browser index."""
 
 import json
 import re
@@ -79,17 +79,23 @@ def load_grades(root):
             raise ValueError(f'Invalid or duplicate SCB grade row: {req!r}')
         seen.add(req)
         if enabled:
-            value = ' '.join(grade.strip().split())
+            value = ' '.join(grade.casefold().split())
             for city in cities(market, row.get('city')):
                 candidates[(title, city)].add(value)
 
     grades = {}
     for key, values in candidates.items():
-        if len(values) == 1:
-            value = next(iter(values))
-            band = re.fullmatch(r'band ([1-9][0-9]*)', value, flags=re.IGNORECASE)
-            if band:
-                grades[key] = f'Band {band[1]}'
+        bands = sorted(
+            (match[1] for value in values if (match := re.fullmatch(r'band ([1-9][0-9]*)', value))),
+            key=lambda number: (len(number), number),
+        )
+        labels = []
+        if bands:
+            labels.append('Band ' + ' / '.join(bands))
+        if 'managing director' in values:
+            labels.append('Managing Director')
+        if labels:
+            grades[key] = ' / '.join(labels)
     return grades
 
 
