@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-06T08:03:25.995971+00:00",
+    "checkedAt": "2026-12-06T10:01:58.663315+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-06T08:03:30.161773+00:00",
+    "checkedAt": "2026-12-06T10:02:04.501215+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14012,5 +14012,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQEW75wGK-HHeA/company-logo_100_100/company-logo_100_100/0/1638451891537/tns_logo?e=2147483647&v=beta&t=6g5kcE8S-w4yWqs5gfiHNslwC31xkqbapgylhbm3hRA",
     "companyUrl": "https://www.linkedin.com/company/tns",
     "sourceJobId": "4496138414"
+  },
+  "capbridge": {
+    "name": "CapBridge",
+    "checkedAt": "2026-12-06T10:01:54.209274+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "dc48b5ad2a453129c341c40a.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFZqTiVr1-TPg/company-logo_100_100/company-logo_100_100/0/1630669549658/capbridge_sg_logo?e=2147483647&v=beta&t=hN59pdAGhCC_Ou-iW6dPYoK0oPhOhCmoyeXPvqMQIvg",
+    "companyUrl": "https://sg.linkedin.com/company/capbridge-financial",
+    "sourceJobId": "4496199118"
+  },
+  "windward": {
+    "name": "Windward",
+    "checkedAt": "2026-12-06T10:01:55.686591+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "283c7150e3cee18fa3d7653d.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQGErhIkAeLkhQ/company-logo_100_100/B4DZ83JtZlGwAI-/0/1783336720223/windward_ltd__logo?e=2147483647&v=beta&t=zhSBC2DFRI0qaZIVljSSxGx07q7dn9-e7SygTF1NycE",
+    "companyUrl": "https://www.linkedin.com/company/windward-ltd-",
+    "sourceJobId": "4498952710"
   }
 }
