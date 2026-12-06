@@ -1,22 +1,365 @@
 {
   "version": 1,
-  "sourceCommit": "32276aab6dadb26ad7c9019de39dd2cae7765d85",
+  "sourceCommit": "6971e86411d65da84b83369df8e6bf3f2b7b7265",
   "summary": {
-    "canonicalJobs": 15453,
-    "indexJobs": 15453,
-    "websiteJobs": 5950,
-    "trackedCompanies": 349,
-    "reviewQueue": 0,
+    "canonicalJobs": 15492,
+    "indexJobs": 15492,
+    "websiteJobs": 6032,
+    "trackedCompanies": 362,
+    "reviewQueue": 13,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 13
+    },
+    "queueBySource": {
+      "unlisted": 13
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Antares Management Services",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4498878112"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498878112"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "Anuvu",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4496128696"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496128696"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "Aurora Energy Research",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4486969021"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4486969021"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "Competition Commission",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4497375656"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497375656"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "HB Ventures/ 木槿资本",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4497734387"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497734387"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "K2 STRATEGIC",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4482840462"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4482840462"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "Liberty Mutual Insurance",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4491574242"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4491574242"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "Outset Global",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-05",
+      "observedLastOn": "2026-12-05",
+      "observedJobIds": [
+        "4498560538"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498560538"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "StepStone Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4455437423"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4455437423"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "Taikang Insurance Group Inc.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4498883407"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498883407"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "TechnologyAdvice",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4496162229"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496162229"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "Transaction Network Services (TNS)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4496138414"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496138414"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "威巴克(上海)贸易有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-05",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4496160352"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496160352"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1745,6 +2088,58 @@
       }
     },
     {
+      "company": "Antares Management Services",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4498878112"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498878112"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
+      "company": "Anuvu",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4496128696"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496128696"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
       "company": "AP Executive - Global Executive Search Agency",
       "sourceStatuses": [
         "resolved_observation",
@@ -2681,6 +3076,32 @@
           "note": "Atomic Group 官网确认其核心业务为招聘服务（executive search、staffing、RPO），Atomic Recruitment SEA 为其新加坡分支。"
         }
       }
+    },
+    {
+      "company": "Aurora Energy Research",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4486969021"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4486969021"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
     },
     {
       "company": "Auspac Investment Management",
@@ -4189,7 +4610,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00",
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -4825,6 +5246,32 @@
           "jobStatus": "expired"
         }
       ]
+    },
+    {
+      "company": "Competition Commission",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4497375656"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497375656"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
     },
     {
       "company": "Connect to the opportunity",
@@ -7106,7 +7553,7 @@
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-11-30",
       "observedFirstOn": "2026-11-29",
-      "observedLastOn": "2026-12-05",
+      "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4496068563",
         "4496083045"
@@ -7119,7 +7566,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00",
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -7950,6 +8397,32 @@
           "jobStatus": "active"
         }
       ]
+    },
+    {
+      "company": "HB Ventures/ 木槿资本",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4497734387"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497734387"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
     },
     {
       "company": "Henderson Scott",
@@ -9650,6 +10123,32 @@
       }
     },
     {
+      "company": "K2 STRATEGIC",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4482840462"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4482840462"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
       "company": "Kaishi Partners",
       "sourceStatuses": [
         "resolved_observation",
@@ -10211,6 +10710,32 @@
           "note": "官网「关于朗廷酒店集团」说明其为鹰君集团全资子公司，是全球酒店/度假村/公寓运营商，旗下拥有朗廷、康得思等酒店品牌，非金融或招聘服务公司。"
         }
       ]
+    },
+    {
+      "company": "Liberty Mutual Insurance",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4491574242"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4491574242"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
     },
     {
       "company": "LIM Advisors",
@@ -12383,6 +12908,32 @@
           "note": "官网确认 OTC Markets Group 运营受监管证券市场（OTCQX/OTCQB/OTCID/Pink），其 OTC Link 另类交易系统提供关键市场基础设施，属金融市场运营机构，自营招聘 APAC 客户关系与业务发展岗位。"
         }
       }
+    },
+    {
+      "company": "Outset Global",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-05",
+      "observedLastOn": "2026-12-05",
+      "observedJobIds": [
+        "4498560538"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498560538"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
     },
     {
       "company": "PAN & COMPANY | HEADHUNTER",
@@ -15548,6 +16099,32 @@
       }
     },
     {
+      "company": "StepStone Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4455437423"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4455437423"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
       "company": "StraitsX",
       "sourceStatuses": [
         "unlisted"
@@ -15792,6 +16369,32 @@
       }
     },
     {
+      "company": "Taikang Insurance Group Inc.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4498883407"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498883407"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
       "company": "TalentHero",
       "sourceStatuses": [
         "resolved_observation",
@@ -15949,6 +16552,32 @@
           "note": "Official company identifies client talent sourcing, staffing and placement."
         }
       }
+    },
+    {
+      "company": "TechnologyAdvice",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4496162229"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496162229"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
     },
     {
       "company": "Temasek Foundation",
@@ -16766,6 +17395,32 @@
       }
     },
     {
+      "company": "Transaction Network Services (TNS)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4496138414"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496138414"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
       "company": "Trevose Partners",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -17025,7 +17680,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-05T04:06:34.740141+00:00",
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -18230,6 +18885,32 @@
       ]
     },
     {
+      "company": "威巴克(上海)贸易有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-06",
+      "observedFirstOn": "2026-12-05",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4496160352"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496160352"
+      ],
+      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+    },
+    {
       "company": "康师傅 (KangShiFu)",
       "sourceStatuses": [
         "unlisted"
@@ -18435,5 +19116,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T04:08:29.681898+00:00"
+  "generatedAt": "2026-12-06T04:06:18.591107+00:00"
 }

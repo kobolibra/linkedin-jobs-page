@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-06",
+  "filter_window": "2026-12-05 12:06 ~ 2026-12-06 12:06 (Beijing)",
+  "target_companies": [
+    {
+      "company": "威巴克(上海)贸易有限公司",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T10:01:30.510Z"
+    },
+    {
+      "company": "Outset Global",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T10:01:30.510Z"
+    },
+    {
+      "company": "HB Ventures/ 木槿资本",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "Liberty Mutual Insurance",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "Anuvu",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "TechnologyAdvice",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "Transaction Network Services (TNS)",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "Antares Management Services",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "Aurora Energy Research",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "Competition Commission",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "Taikang Insurance Group Inc.",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "K2 STRATEGIC",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T22:01:09.925Z"
+    },
+    {
+      "company": "StepStone Group",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-05T22:01:09.925Z"
+    }
+  ],
+  "excluded_companies": [
+    {
+      "company": "HSBC",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06"
+    },
+    {
+      "company": "Fidelity International",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06"
+    },
+    {
+      "company": "Deutsche Bank",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06"
+    },
+    {
+      "company": "Morgan Stanley",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06"
+    },
+    {
+      "company": "BNP Paribas",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06"
+    },
+    {
+      "company": "Citi",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06"
+    },
+    {
+      "company": "BlackRock",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06"
+    },
+    {
+      "company": "Hong Kong Exchanges and Clearing Limited (HKEX)",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T10:01:30.510Z"
+    },
+    {
+      "company": "GLAS",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T10:01:30.510Z"
+    },
+    {
+      "company": "CITIC Securities International",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T10:01:30.510Z"
+    },
+    {
+      "company": "晨星资讯(深圳)有限公司",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "finexis advisory Pte Ltd",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "DBS Bank",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T21:43:20Z"
+    },
+    {
+      "company": "Standard Chartered",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T21:43:20Z"
+    },
+    {
+      "company": "IQ-EQ",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T22:01:09.925Z"
+    },
+    {
+      "company": "Cohen & Steers",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T22:01:09.925Z"
+    },
+    {
+      "company": "Cover Genius",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T22:01:09.925Z"
+    },
+    {
+      "company": "Achieve Group",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T22:01:09.925Z"
+    },
+    {
+      "company": "Barrington James",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-05T22:01:09.925Z"
+    },
+    {
+      "company": "华美银行（中国）有限公司",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T04:01:18.711Z"
+    }
+  ],
+  "total_target": 13,
+  "total_excluded": 20,
+  "total_today_jobs": 59,
+  "total_all_jobs": 15492
+}
