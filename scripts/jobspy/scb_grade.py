@@ -9,6 +9,7 @@ from company_identity import normalize_company
 
 
 SNAPSHOT = 'data/scb/global-grades.json'
+RSS_STAGING = 'data/n8n/rss-latest.json'
 MARKET_LABELS = {'HK': 'Hong Kong', 'SG': 'Singapore'}
 CHINA_CITIES = {
     'Beijing': '北京', 'Shanghai': '上海', 'Tianjin': '天津', 'Guangzhou': '广州',
@@ -51,9 +52,16 @@ def cities(market, location):
 
 def load_grades(root):
     path = root / SNAPSHOT
-    if not path.is_file():
-        return {}
-    document = json.loads(path.read_text(encoding='utf-8'))
+    staging = root / RSS_STAGING
+    document = None
+    if staging.is_file():
+        document = json.loads(staging.read_text(encoding='utf-8')).get('scbGlobalGrades')
+        if document is not None:
+            path = staging
+    if document is None:
+        if not path.is_file():
+            return {}
+        document = json.loads(path.read_text(encoding='utf-8'))
     if document.get('schemaVersion') != 1 or not isinstance(document.get('jobs'), list) or not document['jobs']:
         raise ValueError(f'Invalid or empty SCB grade snapshot: {path}')
 

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from build_frontend_payload import build
-from scb_grade import SNAPSHOT, grade_for_job, load_grades
+from scb_grade import RSS_STAGING, SNAPSHOT, grade_for_job, load_grades
 
 
 def official(req, city, grade, market='CN', title='Analyst', enabled=True):
@@ -58,3 +58,16 @@ class ScbGradesTest(unittest.TestCase):
             self.write_snapshot(root, [row, row])
             with self.assertRaisesRegex(ValueError, 'duplicate SCB grade'):
                 load_grades(root)
+
+    def test_jobs_staging_takes_precedence_over_bootstrap(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.write_snapshot(root, [official('1', 'Tianjin', 'Band 5')])
+            staging = root / RSS_STAGING
+            staging.parent.mkdir(parents=True)
+            staging.write_text(json.dumps({'jobs': []}), encoding='utf-8')
+            self.assertEqual(grade_for_job(listing('Tianjin'), load_grades(root)), 'Band 5')
+            staging.write_text(json.dumps({'jobs': [], 'scbGlobalGrades': {'schemaVersion': 1, 'jobs': [
+                official('1', 'Tianjin', 'Band 4'),
+            ]}}), encoding='utf-8')
+            self.assertEqual(grade_for_job(listing('Tianjin'), load_grades(root)), 'Band 4')
