@@ -5,79 +5,37 @@
     {
       "company": "威巴克(上海)贸易有限公司",
       "category": "target",
-      "reason": "待查证",
+      "reason": "汽车NVH减震振动控制零部件贸易",
       "pushTime": "2026-12-05T10:01:30.510Z"
-    },
-    {
-      "company": "Outset Global",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-05T10:01:30.510Z"
-    },
-    {
-      "company": "HB Ventures/ 木槿资本",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-05T16:01:30.527Z"
-    },
-    {
-      "company": "Liberty Mutual Insurance",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-05T16:01:30.527Z"
     },
     {
       "company": "Anuvu",
       "category": "target",
-      "reason": "待查证",
+      "reason": "航空机载连接与娱乐",
       "pushTime": "2026-12-05T16:01:30.527Z"
     },
     {
       "company": "TechnologyAdvice",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-05T16:01:30.527Z"
-    },
-    {
-      "company": "Transaction Network Services (TNS)",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-05T16:01:30.527Z"
-    },
-    {
-      "company": "Antares Management Services",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "B2B科技媒体与需求生成",
       "pushTime": "2026-12-05T16:01:30.527Z"
     },
     {
       "company": "Aurora Energy Research",
       "category": "target",
-      "reason": "待查证",
+      "reason": "能源市场研究与咨询",
       "pushTime": "2026-12-05T16:01:30.527Z"
     },
     {
       "company": "Competition Commission",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-05T16:01:30.527Z"
-    },
-    {
-      "company": "Taikang Insurance Group Inc.",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "政府法定机构（竞争事务）",
       "pushTime": "2026-12-05T16:01:30.527Z"
     },
     {
       "company": "K2 STRATEGIC",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-05T22:01:09.925Z"
-    },
-    {
-      "company": "StepStone Group",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "数据中心/数字基础设施",
       "pushTime": "2026-12-05T22:01:09.925Z"
     }
   ],
@@ -201,10 +159,52 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-06T04:01:18.711Z"
+    },
+    {
+      "company": "Outset Global",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-05T10:01:30.510Z"
+    },
+    {
+      "company": "HB Ventures/ 木槿资本",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "Liberty Mutual Insurance",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "Transaction Network Services (TNS)",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "Antares Management Services",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "Taikang Insurance Group Inc.",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-05T16:01:30.527Z"
+    },
+    {
+      "company": "StepStone Group",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-05T22:01:09.925Z"
     }
   ],
-  "total_target": 13,
-  "total_excluded": 20,
+  "total_target": 6,
+  "total_excluded": 27,
   "total_today_jobs": 59,
   "total_all_jobs": 15492
 }

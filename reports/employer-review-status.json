@@ -6,360 +6,17 @@
     "indexJobs": 15492,
     "websiteJobs": 6032,
     "trackedCompanies": 362,
-    "reviewQueue": 13,
+    "reviewQueue": 0,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {
-      "not_started": 13
-    },
-    "queueBySource": {
-      "unlisted": 13
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Antares Management Services",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4498878112"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498878112"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "Anuvu",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4496128696"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496128696"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "Aurora Energy Research",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4486969021"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4486969021"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "Competition Commission",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4497375656"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497375656"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "HB Ventures/ 木槿资本",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4497734387"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497734387"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "K2 STRATEGIC",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4482840462"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4482840462"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "Liberty Mutual Insurance",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4491574242"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4491574242"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "Outset Global",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-05",
-      "observedLastOn": "2026-12-05",
-      "observedJobIds": [
-        "4498560538"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498560538"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "StepStone Group",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4455437423"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4455437423"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "Taikang Insurance Group Inc.",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4498883407"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498883407"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "TechnologyAdvice",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4496162229"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496162229"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "Transaction Network Services (TNS)",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4496138414"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496138414"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    },
-    {
-      "company": "威巴克(上海)贸易有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-06",
-      "observedFirstOn": "2026-12-05",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4496160352"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496160352"
-      ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -2097,21 +1754,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Antares Management Services",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://antares.com.sg/",
+          "reviewedOn": "2026-12-06",
+          "note": "官网自述为 GB Helios 旗下子公司，定位 'Your Manpower Solutions Partner'，提供端到端招聘（recruitment）、BPO 业务流程外包及市场准入服务，核心业务为代招聘与人力外包。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4498878112"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498878112"
+      ],
       "candidateJobIds": [
         "4498878112"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: Antares Management Services Singapore company business"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "人力资源与招聘外包",
+      "industryEvidence": [
+        {
+          "url": "https://antares.com.sg/",
+          "note": "官网自述为 GB Helios 旗下子公司，定位 'Your Manpower Solutions Partner'，提供端到端招聘（recruitment）、BPO 业务流程外包及市场准入服务，核心业务为代招聘与人力外包。"
+        },
+        {
+          "url": "https://antares.com.sg/terms-of-service",
+          "note": "服务条款明确其服务为 staffing and recruitment，包括 manpower recruitment、BPO 等。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Antares Management Services",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://antares.com.sg/",
+          "reviewedOn": "2026-12-06",
+          "note": "官网自述为 GB Helios 旗下子公司，定位 'Your Manpower Solutions Partner'，提供端到端招聘（recruitment）、BPO 业务流程外包及市场准入服务，核心业务为代招聘与人力外包。"
+        }
+      }
     },
     {
       "company": "Anuvu",
@@ -2124,20 +1817,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "航空机载连接与娱乐",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4496128696"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496128696"
+      ],
       "candidateJobIds": [
         "4496128696"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: Anuvu company in-flight connectivity entertainment business"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "航空机载连接与娱乐",
+      "industryEvidence": [
+        {
+          "url": "https://www.anuvu.com/",
+          "note": "官网确认 Anuvu 主营航空机载连接（connectivity）与机载娱乐（entertainment）解决方案，服务于航空公司乘客，属航空/传媒行业，非金融或招聘服务。"
+        }
+      ]
     },
     {
       "company": "AP Executive - Global Executive Search Agency",
@@ -3088,20 +2795,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "能源市场研究与咨询",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4486969021"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4486969021"
+      ],
       "candidateJobIds": [
         "4486969021"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: Aurora Energy Research company business energy market analytics"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "能源市场研究与咨询",
+      "industryEvidence": [
+        {
+          "url": "https://auroraer.com/company/about",
+          "note": "官网确认 Aurora 为起源于牛津的能源市场情报/分析公司，提供能源市场预测、软件与战略咨询，属能源研究与咨询行业，非金融或招聘服务。"
+        }
+      ]
     },
     {
       "company": "Auspac Investment Management",
@@ -5258,20 +4979,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "政府法定机构（竞争事务）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4497375656"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497375656"
+      ],
       "candidateJobIds": [
         "4497375656"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: Hong Kong Competition Commission statutory body government"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "政府法定机构（竞争事务）",
+      "industryEvidence": [
+        {
+          "url": "https://www.compcomm.hk/en/about/comm/role_functions.html",
+          "note": "官网确认其为根据《竞争条例》(第619章)成立的独立法定机构，负责竞争事务执法，属政府/法定机构，非金融或招聘服务。"
+        }
+      ]
     },
     {
       "company": "Connect to the opportunity",
@@ -8408,21 +8143,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "HB Ventures/ 木槿资本",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.hb-ventures.net/zh/home/",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认木槿资本为专注亚洲高成长、高科技企业的风险投资公司，投资阶段覆盖 Seed 至 Pre-IPO，核心业务为自有风险投资，属金融投资行业。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4497734387"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497734387"
+      ],
       "candidateJobIds": [
         "4497734387"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: HB Ventures 木槿资本 香港 投资 基金"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "风险投资",
+      "industryEvidence": [
+        {
+          "url": "https://www.hb-ventures.net/zh/home/",
+          "note": "官网确认木槿资本为专注亚洲高成长、高科技企业的风险投资公司，投资阶段覆盖 Seed 至 Pre-IPO，核心业务为自有风险投资，属金融投资行业。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "HB Ventures/ 木槿资本",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.hb-ventures.net/zh/home/",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认木槿资本为专注亚洲高成长、高科技企业的风险投资公司，投资阶段覆盖 Seed 至 Pre-IPO，核心业务为自有风险投资，属金融投资行业。"
+        }
+      }
     },
     {
       "company": "Henderson Scott",
@@ -10133,20 +9900,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "数据中心/数字基础设施",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4482840462"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4482840462"
+      ],
       "candidateJobIds": [
         "4482840462"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: K2 STRATEGIC Singapore company business"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "数据中心/数字基础设施",
+      "industryEvidence": [
+        {
+          "url": "https://k2strategic.co/10th-anniversary/",
+          "note": "官网确认 K2 Strategic 于2016年在新加坡成立，专注建设、拥有并运营关键数字基础设施（超大规模数据中心），属数字基础设施行业，非金融或招聘服务。"
+        }
+      ]
     },
     {
       "company": "Kaishi Partners",
@@ -10721,21 +10502,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Liberty Mutual Insurance",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.libertymutualgroup.com/about-lm",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认 Liberty Mutual Insurance 为保险集团，通过美国零售市场、全球风险解决方案及 Liberty Mutual Investments 三大业务单元提供财产与意外险、再保险等，属保险金融机构。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4491574242"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4491574242"
+      ],
       "candidateJobIds": [
         "4491574242"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: Liberty Mutual Insurance company business insurance"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "保险",
+      "industryEvidence": [
+        {
+          "url": "https://www.libertymutualgroup.com/about-lm",
+          "note": "官网确认 Liberty Mutual Insurance 为保险集团，通过美国零售市场、全球风险解决方案及 Liberty Mutual Investments 三大业务单元提供财产与意外险、再保险等，属保险金融机构。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Liberty Mutual Insurance",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.libertymutualgroup.com/about-lm",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认 Liberty Mutual Insurance 为保险集团，通过美国零售市场、全球风险解决方案及 Liberty Mutual Investments 三大业务单元提供财产与意外险、再保险等，属保险金融机构。"
+        }
+      }
     },
     {
       "company": "LIM Advisors",
@@ -12919,21 +12732,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Outset Global",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://outsetglobal.com/",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认 Outset Global 为全球领先的外包交易解决方案公司，为对冲基金、资产管理公司及家族办公室提供买方交易执行服务，属金融服务行业，自营招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-05",
       "observedLastOn": "2026-12-05",
       "observedJobIds": [
         "4498560538"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498560538"
+      ],
       "candidateJobIds": [
         "4498560538"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: Outset Global Hong Kong outsourced trading execution services"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "金融服务（外包交易执行）",
+      "industryEvidence": [
+        {
+          "url": "https://outsetglobal.com/",
+          "note": "官网确认 Outset Global 为全球领先的外包交易解决方案公司，为对冲基金、资产管理公司及家族办公室提供买方交易执行服务，属金融服务行业，自营招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Outset Global",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://outsetglobal.com/",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认 Outset Global 为全球领先的外包交易解决方案公司，为对冲基金、资产管理公司及家族办公室提供买方交易执行服务，属金融服务行业，自营招聘。"
+        }
+      }
     },
     {
       "company": "PAN & COMPANY | HEADHUNTER",
@@ -16108,21 +15953,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "StepStone Group",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.stepstonegroup.com/what-we-do/",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认 StepStone Group Inc.（Nasdaq: STEP）为全球私募市场投资公司，提供定制化投资解决方案、咨询与数据服务，管理约9580亿美元资本，属资产管理行业。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4455437423"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4455437423"
+      ],
       "candidateJobIds": [
         "4455437423"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: StepStone Group private markets investment firm business"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "私募市场投资/资产管理",
+      "industryEvidence": [
+        {
+          "url": "https://www.stepstonegroup.com/what-we-do/",
+          "note": "官网确认 StepStone Group Inc.（Nasdaq: STEP）为全球私募市场投资公司，提供定制化投资解决方案、咨询与数据服务，管理约9580亿美元资本，属资产管理行业。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "StepStone Group",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.stepstonegroup.com/what-we-do/",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认 StepStone Group Inc.（Nasdaq: STEP）为全球私募市场投资公司，提供定制化投资解决方案、咨询与数据服务，管理约9580亿美元资本，属资产管理行业。"
+        }
+      }
     },
     {
       "company": "StraitsX",
@@ -16378,21 +16255,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Taikang Insurance Group Inc.",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.taikang.com/about/ceostatement-zh_cn.html",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认泰康保险集团业务涵盖人身保险、互联网财险、资产管理、企业年金、医疗养老、健康管理等，为大型保险金融集团。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4498883407"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498883407"
+      ],
       "candidateJobIds": [
         "4498883407"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: Taikang Insurance Group 泰康保险 集团 业务"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "保险",
+      "industryEvidence": [
+        {
+          "url": "https://www.taikang.com/about/ceostatement-zh_cn.html",
+          "note": "官网确认泰康保险集团业务涵盖人身保险、互联网财险、资产管理、企业年金、医疗养老、健康管理等，为大型保险金融集团。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Taikang Insurance Group Inc.",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.taikang.com/about/ceostatement-zh_cn.html",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认泰康保险集团业务涵盖人身保险、互联网财险、资产管理、企业年金、医疗养老、健康管理等，为大型保险金融集团。"
+        }
+      }
     },
     {
       "company": "TalentHero",
@@ -16564,20 +16473,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "B2B科技媒体与需求生成",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4496162229"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496162229"
+      ],
       "candidateJobIds": [
         "4496162229"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: TechnologyAdvice company B2B technology media lead generation"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "B2B科技媒体与需求生成",
+      "industryEvidence": [
+        {
+          "url": "https://solutions.technologyadvice.com/",
+          "note": "官网确认 TechnologyAdvice 为 B2B 科技媒体与需求生成（demand generation）公司，帮助科技买卖双方连接，属媒体营销行业，非金融或招聘服务。"
+        }
+      ]
     },
     {
       "company": "Temasek Foundation",
@@ -17404,21 +17327,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Transaction Network Services (TNS)",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://tnsi.com/about/",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认 TNS 为支付与金融市场提供基础设施即服务（IaaS）解决方案，承接、连接并安全处理全球支付交易，属金融科技/支付基础设施行业。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4496138414"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496138414"
+      ],
       "candidateJobIds": [
         "4496138414"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: Transaction Network Services TNS payments network fintech"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "金融科技/支付基础设施",
+      "industryEvidence": [
+        {
+          "url": "https://tnsi.com/about/",
+          "note": "官网确认 TNS 为支付与金融市场提供基础设施即服务（IaaS）解决方案，承接、连接并安全处理全球支付交易，属金融科技/支付基础设施行业。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Transaction Network Services (TNS)",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://tnsi.com/about/",
+          "reviewedOn": "2026-12-06",
+          "note": "官网确认 TNS 为支付与金融市场提供基础设施即服务（IaaS）解决方案，承接、连接并安全处理全球支付交易，属金融科技/支付基础设施行业。"
+        }
+      }
     },
     {
       "company": "Trevose Partners",
@@ -18895,20 +18850,39 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "汽车NVH减震振动控制零部件贸易",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-06",
       "observedFirstOn": "2026-12-05",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4496160352"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496160352"
+      ],
       "candidateJobIds": [
         "4496160352"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00"
+      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "queries": [
+        "WebSearch: 威巴克 上海 贸易有限公司 Vibac 包装 业务",
+        "WebSearch: \"威巴克\" Vibracoustic 减震 Freudenberg 汽车 上海 贸易"
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "identityStatus": "confirmed",
+      "industry": "汽车NVH减震振动控制零部件贸易",
+      "industryEvidence": [
+        {
+          "url": "https://www.freudenberg.com.cn/company/company-structure.html",
+          "note": "科德宝(Freudenberg)官网确认威巴克(Vibracoustic)为全球汽车 NVH（噪声、振动与声震粗糙度）专家，提供减震振动控制解决方案，属汽车零部件行业。"
+        },
+        {
+          "url": "https://m.qcc.com/firm/3237c6439d0a5b1a8116220cb3ab698f.html",
+          "note": "企查查显示威巴克(上海)贸易有限公司股东为 Vibracoustic SE & Co. KG，从事批发和零售业，系 Vibracoustic 在华贸易子公司。"
+        }
+      ]
     },
     {
       "company": "康师傅 (KangShiFu)",
@@ -19116,5 +19090,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-06T04:06:18.591107+00:00"
+  "generatedAt": "2026-12-06T04:10:00.145767+00:00"
 }
