@@ -1,0 +1,60 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from build_frontend_payload import build
+from scb_grade import SNAPSHOT, grade_for_job, load_grades
+
+
+def official(req, city, grade, market='CN', title='Analyst', enabled=True):
+    return dict(requisitionNo=req, title=title, market=market, city=city, globalGrade=grade, enabled=enabled)
+
+
+def listing(city, market='CN', company='Standard Chartered', title='Analyst'):
+    return dict(title=title, city=city, location=market, company=company,
+                link='https://www.linkedin.com/jobs/view/1234567')
+
+
+class ScbGradesTest(unittest.TestCase):
+    def write_snapshot(self, root, rows):
+        snapshot = root / SNAPSHOT
+        snapshot.parent.mkdir(parents=True, exist_ok=True)
+        snapshot.write_text(json.dumps({'schemaVersion': 1, 'jobs': rows}), encoding='utf-8')
+
+    def test_exact_title_city_projection(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.write_snapshot(root, [
+                official('1', 'Bukit Jalil KL, MYS | Tianjin', 'Band 4'),
+                official('2', '天津市', 'Band 4'),
+                official('3', 'Guangzhou, CHN | Singapore', 'Band 5', 'SG'),
+                official('4', 'Shanghai, CHN | Central', 'Band 6', 'HK'),
+                official('5', 'Shanghai', 'Band 7'),
+                official('6', 'Shanghai', 'Band 8'),
+                official('7', 'Beijing', 'Other'),
+                official('8', 'Wuhan', 'Band 9', enabled=False),
+            ])
+            grades = load_grades(root)
+            self.assertEqual(grade_for_job(listing('天津', title=' analyst '), grades), 'Band 4')
+            self.assertEqual(grade_for_job(listing('Downtown Core', 'SG', 'Standard Chartered Singapore'), grades), 'Band 5')
+            self.assertEqual(grade_for_job(listing('Kwun Tong', 'HK'), grades), 'Band 6')
+            for job in (listing('Bukit Jalil KL'), listing('Guangzhou'), listing('Shanghai'),
+                        listing('Beijing'), listing('Wuhan'), listing('', title='Analyst'),
+                        listing('Tianjin', title='Senior Analyst'), listing('Tianjin', company='HSBC')):
+                self.assertIsNone(grade_for_job(job, grades), job)
+
+            source, index, details = (root / name for name in ('jobs.json', 'jobs-index.json', 'jobs-details.json'))
+            source.write_text(json.dumps({'jobs': [listing('Tianjin'), listing('Shanghai')]}), encoding='utf-8')
+            build(source, index, details)
+            rows = json.loads(index.read_text())['jobs']
+            self.assertEqual((rows[0]['title'], rows[0]['globalGrade']), ('Analyst', 'Band 4'))
+            self.assertNotIn('globalGrade', rows[1])
+
+    def test_duplicate_requisition_fails_the_build(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            row = official('1', 'Tianjin', 'Band 4')
+            self.write_snapshot(root, [row, row])
+            with self.assertRaisesRegex(ValueError, 'duplicate SCB grade'):
+                load_grades(root)

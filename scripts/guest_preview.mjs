@@ -69,6 +69,7 @@ function basePublicPreviewPayload(data,index){
   if(original.pushTime)job.pushTime=original.pushTime;
   if(original.postingLastDate)job.postingLastDate=original.postingLastDate;
   if(original.salary!=null)job.salary=original.salary;
+  if(original.globalGrade)job.globalGrade=original.globalGrade;
   jobs.push(job);selected.delete(id);
   const key=preview.company.toLowerCase(),asset=index.companyLogos?.[key];if(/^assets\/company-logos\/[a-f0-9]{24}\.(svg|webp)$/.test(asset||''))companyLogos[key]=asset;
  }
