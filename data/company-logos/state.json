@@ -14037,5 +14037,34 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQGErhIkAeLkhQ/company-logo_100_100/B4DZ83JtZlGwAI-/0/1783336720223/windward_ltd__logo?e=2147483647&v=beta&t=zhSBC2DFRI0qaZIVljSSxGx07q7dn9-e7SygTF1NycE",
     "companyUrl": "https://www.linkedin.com/company/windward-ltd-",
     "sourceJobId": "4498952710"
+  },
+  "crowne plaza hong kong causeway bay": {
+    "name": "Crowne Plaza Hong Kong Causeway Bay",
+    "checkedAt": "2026-12-06T22:02:17.577330+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497797570",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497797570",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4497797570",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497797570",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497797570",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.204119973183566,
+        "deferred": true
+      }
+    ]
   }
 }
