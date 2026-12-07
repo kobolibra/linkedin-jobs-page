@@ -58,33 +58,73 @@
 [data-region="SG"]{--r-ink:var(--r-sg-ink);--r-dot:var(--r-sg-dot)}
 [data-region="MIX"]{--r-ink:var(--r-mix-ink);--r-dot:var(--r-mix-dot)}
 
-/* ---------- Masthead ---------- */
-.nj-hero-grid{grid-template-columns:minmax(0,1.5fr) minmax(250px,.82fr);gap:clamp(32px,5vw,72px);align-items:stretch;padding:40px 0 32px}
-.masthead .nj-title{margin-top:22px;font-size:clamp(44px,6vw,80px);line-height:1.02}
-@media (min-width:761px){
-  /* Anchor both column labels at the top and the final lines at the foot. */
-  .nj-hero-left{display:flex;flex-direction:column;justify-content:space-between}
-  .nj-eyebrow,.nj-market-heading{font-size:11px;line-height:16px;letter-spacing:.035em}
-  .masthead .nj-title{font-size:clamp(48px,6.3vw,86px);line-height:.98;letter-spacing:-.044em}
+/* ---------- First-screen grid ----------
+   One measure (the 1016px content width) in four equal columns carries the
+   whole first screen: the hero splits 3:1, the numbers 1:1:1:1 and the
+   figures below 2:2, so every vertical rule and every column of text lands
+   on the same three lines. Type follows the measure rather than the
+   viewport, so 1280, 1440 and 1920 compose identically. */
+:root{
+  --nj-measure:min(1016px,calc(100vw - 79px));
+  --nj-cell-pad:20px;
+  --nj-hero-foot:32px;
+  --nj-title-fs:clamp(48px,calc(25.6px + .0673 * var(--nj-measure)),94px);
+  --nj-statement-fs:17px;
+  /* Statement line-height and its baseline-to-foot distance, (lh + .335 - 1.036) / 2. */
+  --nj-statement-lh:1.4;--nj-statement-foot:.3495;
 }
-.nj-market-panel{padding-left:28px;border-left:1px solid var(--h-rule)}
-.nj-market-heading{margin-bottom:6px}
+@media (min-width:1000px) and (max-width:1099px){:root{--nj-statement-fs:16px}}
+@media (min-width:761px) and (max-width:999px){:root{--nj-statement-fs:15px;--nj-cell-pad:14px}}
+@media (min-width:761px) and (max-width:899px){:root{--nj-statement-lh:1.35;--nj-statement-foot:.3245}}
+
+/* ---------- Masthead ---------- */
+.nj-hero-grid{align-items:stretch;padding:40px 0 32px}
+.masthead .nj-title{margin-top:22px;font-size:clamp(44px,6vw,80px);line-height:1.02}
+.nj-market-panel{padding-left:var(--nj-cell-pad);border-left:1px solid var(--h-rule)}
+.nj-market-heading{margin-bottom:4px}
+.nj-market-count{line-height:16px}
 .nj-market-row{
   appearance:none;position:relative;display:grid;width:100%;
   grid-template-columns:3ch minmax(0,1fr);grid-template-rows:auto;
   column-gap:12px;row-gap:0;align-items:baseline;
-  margin:0;padding:10px 0 9px;border:0;border-bottom:1px solid var(--h-rule-soft);border-radius:0;
+  margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--h-rule-soft);border-radius:0;
   background:transparent;color:var(--h-body);font:500 14px/1.4 var(--sans);text-align:left;cursor:pointer;
   transition:color .18s var(--ease);
 }
 .nj-market-row .nj-market-index{grid-row:1}
 .nj-market-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nj-market-row:hover,.nj-market-row:focus-visible{color:var(--r-ink)}
-.nj-market-row:hover .nj-market-name::after,.nj-market-row:focus-visible .nj-market-name::after{content:" →";color:var(--r-ink)}
+/* A row jumps down to the filtered list, like "Browse all roles". */
+.nj-market-row:hover .nj-market-name::after,.nj-market-row:focus-visible .nj-market-name::after{content:" ↓";color:var(--r-ink)}
 .nj-market-row:focus-visible{outline:2px solid var(--h-accent);outline-offset:3px;border-radius:2px}
 .nj-market-statement{margin-top:16px}
-/* A direct route to the working job list, on the existing folio baseline.
-   Avoid adding another hero row and another screen of scrolling on phones. */
+@media (min-width:761px){
+  /* Both columns share a top line (kicker, panel heading) and a foot line
+     (the headline's last baseline is the statement's last baseline). The
+     headline is sized so the columns are equally tall: the kicker sits at
+     the intended distance instead of drifting with the panel's height. */
+  .nj-hero-grid,.nj-hero-grid[class]{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;padding:40px 0 0}
+  .nj-hero-left{display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:0 40px var(--nj-hero-foot) 0}
+  .nj-eyebrow,.nj-market-heading{font-size:11px;line-height:16px;letter-spacing:.035em}
+  .masthead .nj-title{margin:0;font-size:var(--nj-title-fs);line-height:.98;letter-spacing:-.044em}
+  /* Baseline to line-box foot in Next Journey Serif (ascent 1.036em, descent
+     .335em, every face): .1395em at the headline's line-height of .98. */
+  .nj-market-panel{display:flex;flex-direction:column;padding-bottom:calc(var(--nj-hero-foot) + var(--nj-title-fs) * .1395 - var(--nj-statement-fs) * var(--nj-statement-foot))}
+  .nj-market-statement{margin-top:auto;padding-top:16px;font-size:var(--nj-statement-fs);line-height:var(--nj-statement-lh)}
+  .nj-market-statement span{white-space:nowrap}
+  /* The folio titles the numbers; its action sits in the panel's column. */
+  .nj-masthead-folio{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:baseline;gap:0;padding:0}
+  .nj-masthead-folio > .nj-data-intro{grid-column:1;justify-self:start;padding:12px 0}
+  .nj-masthead-folio > .nj-browse-roles{grid-column:2;justify-self:start;margin:0 0 12px calc(var(--nj-cell-pad) + 1px)}
+}
+@media (min-width:761px) and (max-width:999px){.nj-market-list .nj-market-row{padding:6px 0}}
+@media (min-width:761px) and (max-width:899px){.nj-market-list .nj-market-row{padding:5px 0}.nj-market-statement{padding-top:12px}}
+@media (min-width:1000px){
+  .nj-hero-grid,.nj-hero-grid[class],.nj-masthead-folio{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+}
+.nj-data-intro{color:var(--h-ink);font:600 12px/16px var(--sans);letter-spacing:.035em}
+.nj-data-intro span{color:var(--h-accent)}
+/* A direct route to the working job list. */
 .nj-browse-roles{
   flex:none;margin-left:auto;color:var(--h-ink);font:600 12px/1.4 var(--sans);
   text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;
@@ -95,40 +135,48 @@
 #roles{scroll-margin-top:12px}
 #roles:focus{outline:none}
 
-/* ---------- Metric band ---------- */
+/* ---------- Metric band ----------
+   The Landscape in Numbers: four equal columns in the page's quiet fine-line
+   system. Column rules stand on the hero's rule and the figures' divider, and
+   span exactly the text block; each column's text starts on the same line as
+   the text above and below it. Provenance (source, freshness, visits) is a
+   footnote under the ledger. */
 .masthead:has(> .nj-masthead-top) > .stats,
 .stats{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) max-content;gap:0;
-  margin:6px 0 0;padding:0;overflow:visible;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  margin:0;padding:0;overflow:visible;
   border:0;border-top:1px solid var(--h-rule);border-bottom:1px solid var(--h-rule);border-radius:0;
   background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 .stats .stat{
   position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:0;
-  height:auto;min-height:0;max-height:none;padding:15px 16px 16px;overflow:visible;
+  height:auto;min-height:0;max-height:none;padding:16px var(--nj-cell-pad) 18px calc(var(--nj-cell-pad) + 1px);overflow:visible;
   border:0;border-radius:0;background:transparent;box-shadow:none;transform:none;color:var(--h-ink);
 }
 .stats .stat:first-child{padding-left:0}
-.stats .stat + .stat::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:1px;background:var(--h-rule)}
-.stats .stat .k{position:static;margin:0;color:var(--h-muted);font:600 11.5px/1.4 var(--sans);letter-spacing:.02em;white-space:nowrap}
+.stats .stat + .stat::before{content:"";position:absolute;left:0;top:16px;bottom:18px;width:1px;background:var(--h-rule)}
+.stats .stat .k{position:static;margin:0;color:var(--h-body);font:600 12px/16px var(--sans);letter-spacing:.02em;white-space:nowrap}
+/* Figures hang by their side bearing so the ink starts on the label's edge. */
 .stats .stat .v{
-  display:block;height:auto;margin:8px 0 0;color:var(--h-ink);
-  font:400 42px/1 var(--h-serif);font-optical-sizing:auto;letter-spacing:-.025em;
+  display:block;height:auto;margin:12px 0 0 -.03em;color:var(--h-ink);
+  font:400 clamp(40px,calc(.0512 * var(--nj-measure)),52px)/1 var(--h-serif);font-optical-sizing:auto;letter-spacing:-.03em;
   font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;
 }
 .stats .stat .k{order:0}
 .stats .stat .v{order:1}
-.stat-note{order:2;margin:8px 0 0;color:var(--h-muted);font:400 12px/1.45 var(--sans);text-wrap:pretty}
-.stat-note[data-trend="up"]{color:var(--h-up)}
-.stat-note[data-trend="down"]{color:var(--h-down)}
-.stats .stat-meta-group{justify-content:center;gap:12px;padding-right:0}
-.stat-status .status-label{display:inline-flex;align-items:center;gap:6px}
-.stat-meta-group > div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.stats .stat.stat-meta-group .v{margin:0;font:500 13px/1.3 var(--mono);letter-spacing:0;color:var(--h-body)}
-.stats .stat .live{width:6px;height:6px;margin:0;border-radius:50%;background:#3f9a62;box-shadow:0 0 0 3px rgba(63,154,98,.16)}
+.stat-note{order:2;margin:10px 0 0;color:var(--h-muted);font:400 12.5px/1.45 var(--sans);text-wrap:pretty}
+.stat-delta{font-weight:600;font-variant-numeric:tabular-nums}
+.stat-note[data-trend="up"] .stat-delta{color:var(--h-up)}
+.stat-note[data-trend="down"] .stat-delta{color:var(--h-down)}
+.nj-numbers-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;margin:0;padding:11px 0 0;color:var(--h-muted);font:600 11px/16px var(--sans);letter-spacing:.035em}
+.nj-numbers-foot > span{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+.nj-numbers-foot .k{display:inline-flex;align-items:center;gap:6px}
+.nj-numbers-foot .v{color:var(--h-body);font:500 11px/16px var(--mono);letter-spacing:0;font-variant-numeric:tabular-nums}
+.nj-numbers-foot .live{flex:none;width:6px;height:6px;border-radius:50%;background:#2f9d5c;box-shadow:0 0 0 3px rgba(47,157,92,.18)}
+[data-theme="dark"] .nj-numbers-foot .live{background:#5fcf8c;box-shadow:0 0 0 3px rgba(95,207,140,.2)}
 
 /* ---------- Figure frame ---------- */
-.analytics{margin-top:22px}
+.analytics{margin-top:20px}
 .analytics-card,[data-theme="dark"] .analytics-card{
   overflow:hidden;border:1px solid var(--h-panel-edge);border-radius:18px;
   background:var(--h-panel);box-shadow:var(--h-panel-shadow);
@@ -269,7 +317,7 @@
   .mw-date-nav output{width:76px;min-width:76px;max-width:76px;font-size:9.5px}
   .mw-nav{width:21px}
 }
-@media(max-width:560px){.nj-data-intro{display:none}}
+@media(max-width:359px){.nj-data-intro{display:none}}
 
 /* ---------- Fig. 04 · institutions ---------- */
 .top50-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px 24px;margin:0;flex-wrap:nowrap}
@@ -319,12 +367,6 @@
 .cn-map-head .top50-toggle{margin-top:0}
 
 /* ---------- Responsive ---------- */
-@media (max-width:1000px){
-  .stats,.masthead:has(> .nj-masthead-top) > .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .stats .stat-meta-group{grid-column:1 / -1;flex-direction:row;justify-content:space-between;gap:24px;padding:12px 0;border-top:1px solid var(--h-rule)}
-  .stats .stat-meta-group::before{display:none}
-  .stats .stat .v{font-size:38px}
-}
 /* Tablet headings retain the same editorial hierarchy as other figures. */
 @media (min-width:721px) and (max-width:1100px){
   .analytics-card > .ac-col-market .mw-topline h3{font-size:17px!important}
@@ -341,7 +383,6 @@
   .stats .stat:nth-child(odd)::before{display:none}
   .stats .stat:nth-child(n+3){border-top:1px solid var(--h-rule-soft)}
   .stats .stat .v{font-size:34px}
-  .stats .stat-meta-group{grid-column:1 / -1;flex-direction:column;gap:6px;padding:12px 0}
   .analytics{margin-top:20px}
   .analytics-card,[data-theme="dark"] .analytics-card{border-radius:14px}
   .analytics-left > .ac-col,.analytics-card > .ac-col-market{padding:20px 15px 18px}
@@ -395,8 +436,6 @@
   .stats .stat:nth-child(odd){padding-left:0}
   .stats .stat .v{font-size:32px;margin-top:6px}
   .stats .stat .stat-note:not(#stat-week-note){display:none}
-  .stats .stat-meta-group{flex-direction:row;justify-content:space-between;padding:10px 0}
-  .stat-meta-group > div{gap:8px}
 }
 
 /* Keep mobile figure titles and their controls in separate, readable rows. */
@@ -487,9 +526,6 @@
 }
 .cn-map-city-marks{pointer-events:none}
 
-/* Live status reads as live at a glance. */
-.stats .stat .live{background:#2f9d5c;box-shadow:0 0 0 3px rgba(47,157,92,.18)}
-[data-theme="dark"] .stats .stat .live{background:#5fcf8c;box-shadow:0 0 0 3px rgba(95,207,140,.2)}
 @media (max-width:720px){.cn-map-city-label{display:none}}
 
 /* =====================================================================
@@ -606,12 +642,12 @@
 .job[data-region="CN"] .tag{color:var(--r-cn-ink)}
 .day-meta,.count{color:var(--h-muted)}
 .count b{color:var(--h-ink)}
-.nj-source,.nj-data-intro,.nj-masthead-folio{font-size:11px}
+.nj-source,.nj-masthead-folio{font-size:11px}
 .cn-map-source{font-size:11px;color:var(--h-muted)}
 
 /* Masthead: the quiet counter and the "/" separator reach AA. */
 .nj-market-count,.nj-source span{color:var(--h-muted)}
-.stats .stat .k,.stat-note,.stat-status .status-label{color:var(--h-muted)}
+.stat-note,.nj-numbers-foot .k{color:var(--h-muted)}
 
 /* JD disclosure: a clear 24px hit area around the 5px triangle. */
 .job-jd summary{position:relative}
@@ -659,7 +695,6 @@ body.compact .job .salary-ref{font-size:10px}
    cut the metric band in half. Same content, same order of meaning:
    the statement reads as the headline's standfirst, and the three markets
    become one tappable index strip directly above the data they filter.
-   Desktop composition is unchanged.
    ===================================================================== */
 .nj-market-list{display:block}
 @media (max-width:760px){
@@ -677,10 +712,14 @@ body.compact .job .salary-ref{font-size:10px}
   .nj-market-list .nj-market-name{white-space:normal;overflow:visible;text-wrap:balance;line-height:1.3}
   .nj-market-list .nj-market-row:hover .nj-market-name::after,
   .nj-market-list .nj-market-row:focus-visible .nj-market-name::after{content:none}
-  .nj-masthead-folio{padding-top:12px}
-  .masthead:has(> .nj-masthead-top) > .stats{margin-top:8px}
+  .nj-masthead-folio{align-items:baseline;padding:12px 0 10px}
+  .nj-data-intro{font-size:11.5px;gap:6px}
+  .masthead:has(> .nj-masthead-top) > .stats{margin-top:0}
   .stats .stat{padding-top:11px;padding-bottom:11px}
+  .stats .stat + .stat::before{top:11px;bottom:11px}
   .stats .stat .v{margin-top:4px}
+  .nj-numbers-foot{gap:4px 14px;padding-top:10px;letter-spacing:.02em}
+  .nj-numbers-foot .nj-source span{margin:0 4px}
 }
 @media (max-width:360px){
   .nj-market-list .nj-market-row{padding-inline:8px;font-size:13px}
