@@ -2688,30 +2688,29 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-06T16:02:09.895498+00:00",
+    "checkedAt": "2026-12-07T04:02:54.653028+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
         "jobId": "4461013126",
-        "reason": "rate_limited",
+        "reason": "http_error",
         "stage": "job"
-      }
-    ],
-    "httpRetries": [
+      },
       {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
-        "waitSeconds": 62.67414677748548,
-        "deferred": true
+        "jobId": "4461002131",
+        "reason": "http_error",
+        "stage": "job"
       }
     ]
   },
@@ -5399,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-06T10:02:04.501215+00:00",
+    "checkedAt": "2026-12-07T04:02:51.664890+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14040,31 +14039,98 @@
   },
   "crowne plaza hong kong causeway bay": {
     "name": "Crowne Plaza Hong Kong Causeway Bay",
-    "checkedAt": "2026-12-06T22:02:17.577330+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-07T04:03:00.564765+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497797570",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497797570",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4497797570",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497797570",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497797570",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 62.204119973183566,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "4933c1cce8640a3ddeb486ce.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQHBJqqU4LotKQ/company-logo_100_100/company-logo_100_100/0/1650421336319?e=2147483647&v=beta&t=5CRBQfZyuDzmhp0TAn-Gs2fY_FziroUW6UXHNB3rXvo",
+    "companyUrl": "https://hk.linkedin.com/company/crowne-plaza-hong-kong-causeway-bay",
+    "sourceJobId": "4497797570"
+  },
+  "aglaia family office": {
+    "name": "Aglaia Family Office",
+    "checkedAt": "2026-12-07T04:02:32.401962+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "801a95cce07da880a7e7b55f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQFzKgyeqk5UsQ/company-logo_100_100/company-logo_100_100/0/1630606537399/aglaia_investment_management_logo?e=2147483647&v=beta&t=Vu5FWnA2m9WmPrjMeokvJr-6BmIDvvYV1P4C2hA8qlU",
+    "companyUrl": "https://sg.linkedin.com/company/aglaia-family-office",
+    "sourceJobId": "4498038435"
+  },
+  "alpine investment": {
+    "name": "Alpine Investment",
+    "checkedAt": "2026-12-07T04:02:33.713082+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "e4d909b2df35c46d0a5a50ec.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFqqS40YDdZUQ/company-logo_100_100/B56aHoBxZDIsAI-/0/1794894141210?e=2147483647&v=beta&t=uiBt01YE6xHSrLxxXE0OLmQj5Enbzuag7ElIVo0rMa8",
+    "companyUrl": "https://hk.linkedin.com/company/alpineim",
+    "sourceJobId": "4497386819"
+  },
+  "core collective": {
+    "name": "Core Collective",
+    "checkedAt": "2026-12-07T04:02:36.664642+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "02b72a1694159130b5f359e3.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQFm3LJ4dNpILA/company-logo_100_100/company-logo_100_100/0/1630531903072/corecollectivesg_logo?e=2147483647&v=beta&t=_f2weqH2iAxeVlX8nRcoKMm7-2mP-KfRBkfQYaOWxbI",
+    "companyUrl": "https://sg.linkedin.com/company/corecollectivesg",
+    "sourceJobId": "4439145742"
+  },
+  "first commercial bank (fcb)": {
+    "name": "First Commercial Bank (FCB)",
+    "checkedAt": "2026-12-07T04:02:39.670332+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "a1920a6283fe46a96b6cfc10.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQHfiPyEIuH5Pw/company-logo_100_100/company-logo_100_100/0/1670203572888/_firstbank_logo?e=2147483647&v=beta&t=Hj_aM7CTPumOiUf8WENwk7kJWfJBW0RWLxPb8oAHXi4",
+    "companyUrl": "https://tw.linkedin.com/company/%E7%AC%AC%E4%B8%80%E9%8A%80%E8%A1%8C-firstbank",
+    "sourceJobId": "4490285208"
+  },
+  "rsm stone forest": {
+    "name": "RSM Stone Forest",
+    "checkedAt": "2026-12-07T04:02:42.684379+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "b58ec02ffabcfc1cced316e7.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQF_J5tCMLHtew/company-logo_100_100/company-logo_100_100/0/1709254984884/stoneforest_logo?e=2147483647&v=beta&t=BDLuq35dmneEcwmxdn54eBn1s0ugo8BZ-M_GTmFIqVg",
+    "companyUrl": "https://sg.linkedin.com/company/rsmstoneforest",
+    "sourceJobId": "4498043095"
+  },
+  "securitas group": {
+    "name": "Securitas Group",
+    "checkedAt": "2026-12-07T04:02:45.698268+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "3a3f834bcc9df7a2f544b6c1.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQHVMGG84wmjxg/company-logo_100_100/company-logo_100_100/0/1630617477839/securitas_group_logo?e=2147483647&v=beta&t=NrPMkoB4p0eOHJlOxNNAFZjSAyUtcGfJByzhYxuLeLc",
+    "companyUrl": "https://se.linkedin.com/company/securitas-group",
+    "sourceJobId": "4499211595"
+  },
+  "高迪安集团": {
+    "name": "高迪安集团",
+    "checkedAt": "2026-12-07T04:02:48.667821+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "b86770c83174bd599537ce0c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQH3o70Oh-qOWw/company-logo_100_100/company-logo_100_100/0/1637829435631/gold_taiyuen_group_logo?e=2147483647&v=beta&t=u9hLWLKbR8XqM1YZgdwpYpqmcCKl7z374k8h3Zzyo9U",
+    "companyUrl": "https://cn.linkedin.com/company/gold-taiyuen-group",
+    "sourceJobId": "4498034469"
   }
 }
