@@ -192,8 +192,8 @@
     /* City ranking. Every city with a located role is ranked by the roles
        that name it. A role listed for a metropolitan area counts in each named
        city, so each bar shows that composition: the solid part is roles only
-       in this city, the striped part roles shared with other cities. Bars are
-       scaled to the leading city. */
+       in this city, the outlined part roles shared with other cities. Bars are
+       scaled to the leading city. One row per city: rank, name, bar, count. */
     const aside=html('aside','cn-map-aside');
     const detail=html('div','cn-map-detail');detail.setAttribute('aria-live','polite');
     aside.append(detail);
@@ -201,35 +201,48 @@
     const rankHead=html('div','cn-map-rank-head');
     rankHead.append(html('span','cn-map-rank-title','城市排名'),html('span','cn-map-rank-unit','涉及职位'));
     const rank=html('ol','cn-map-ranking');rank.setAttribute('aria-label','按涉及职位数排列的城市');
-    const rankButtons=new Map(),COLLAPSED=6;
+    const table=html('div','cn-map-rank-table');
+    const rankButtons=new Map(),COLLAPSED=8;
+    // Cities with the same count share a place (1, 2, 3, 3, 5); the list
+    // order within a tie stays alphabetical, as summarize() sorts it.
+    const places=[],tied=new Set();
     s.ranked.forEach(([id,count],i)=>{
-      const own=s.exclusive.get(id)||0,shared=count-own;
+      const prev=s.ranked[i-1];places.push(prev&&prev[1]===count?places[i-1]:i+1);
+      if(prev&&prev[1]===count){tied.add(id);tied.add(prev[0]);}
+    });
+    // Columns line up across rows: the longest name and count set their width.
+    table.style.setProperty('--name-ch',String(Math.max(2,...s.ranked.map(([id])=>[...shortName(id)].length))));
+    table.style.setProperty('--count-ch',String(Math.max(1,...s.ranked.map(([,count])=>number(count).length))));
+    table.style.setProperty('--place-ch',String(String(s.ranked.length).length));
+    s.ranked.forEach(([id,count],i)=>{
+      const own=s.exclusive.get(id)||0,shared=count-own,place=(tied.has(id)?'并列':'')+'第'+places[i]+'名';
       const item=html('li','cn-map-rank-item'+(i>=COLLAPSED?' is-extra':''));
       const button=html('button','cn-map-rank');button.type='button';button.dataset.cityId=id;
       button.setAttribute('aria-pressed','false');
-      button.setAttribute('aria-label','第'+(i+1)+'名 '+shortName(id)+'，'+number(count)+' 个职位'+(shared?'，其中 '+number(shared)+' 个跨城共享':''));
-      button.style.setProperty('--own',String(own/Math.max(1,s.max)));
-      button.style.setProperty('--shared',String(shared/Math.max(1,s.max)));
+      button.setAttribute('aria-label',place+' '+shortName(id)+'，'+number(count)+' 个职位'+(shared?'，其中 '+number(shared)+' 个跨城共享':''));
+      // A part that exists stays visible: at least a 2px solid sliver or a 3px outlined box.
+      button.style.setProperty('--own',String(own/Math.max(1,s.max)));button.style.setProperty('--own-min',own?'2px':'0px');
+      button.style.setProperty('--shared',String(shared/Math.max(1,s.max)));button.style.setProperty('--shared-min',shared?'3px':'0px');
       const bar=html('span','cn-map-rank-bar');bar.setAttribute('aria-hidden','true');
       bar.append(html('i','cn-map-rank-own'),html('i','cn-map-rank-shared'));
-      button.append(html('span','cn-map-rank-index',String(i+1).padStart(2,'0')),html('span','cn-map-rank-name',shortName(id)),
-        html('strong','cn-map-rank-count',number(count)),bar);
+      // Names longer than the column (four characters) end in an ellipsis and keep a tooltip.
+      const name=html('span','cn-map-rank-name',shortName(id));if([...shortName(id)].length>4)name.title=shortName(id);
+      button.append(html('span','cn-map-rank-index',String(places[i])),name,bar,html('strong','cn-map-rank-count',number(count)));
       item.append(button);rank.append(item);rankButtons.set(id,button);
     });
-    aside.append(rankHead,rank);
-    const foot=html('div','cn-map-rank-foot');
-    if(s.multi){
-      const key=html('span','cn-map-rank-key');key.setAttribute('aria-hidden','true');
-      key.append(html('i','cn-map-key-own'),document.createTextNode('仅此城市'),html('i','cn-map-key-shared'),document.createTextNode('跨城共享'));
-      foot.append(key);
-    }
+    // The table: header rule, rows, the full-list toggle in the name column,
+    // closing rule. The bar key is in the city detail above (仅此城市 / 跨城共享).
+    table.append(rankHead,rank);
     let showAll=false;
     if(s.ranked.length>COLLAPSED){
       const more=html('button','cn-map-rank-more');more.type='button';more.setAttribute('aria-expanded','false');
-      const label=()=>{more.textContent=showAll?'收起':'全部 '+s.ranked.length+' 个城市';more.setAttribute('aria-expanded',String(showAll));rank.classList.toggle('is-expanded',showAll);};
-      more.addEventListener('click',()=>{showAll=!showAll;label();});label();foot.append(more);
+      const labelEl=html('span','cn-map-rank-more-label'),text=html('span','cn-map-rank-more-text');
+      const chevron=node('svg',{class:'cn-map-rank-chevron',viewBox:'0 0 10 6','aria-hidden':'true',focusable:'false'});
+      chevron.append(node('path',{d:'M1 1l4 4 4-4'}));labelEl.append(text,chevron);more.append(labelEl);
+      const label=()=>{text.textContent=showAll?'收起':'全部 '+s.ranked.length+' 个城市';more.setAttribute('aria-expanded',String(showAll));rank.classList.toggle('is-expanded',showAll);};
+      more.addEventListener('click',()=>{showAll=!showAll;label();});label();table.append(more);
     }
-    if(foot.childNodes.length)aside.append(foot);
+    if(s.ranked.length)aside.append(table);
     layout.append(aside);panel.append(layout);
     const legend=html('div','cn-map-legend');legend.setAttribute('aria-label','色阶图例，0至'+number(s.max)+'职位');
     legend.append(html('span','','0'));
@@ -249,26 +262,30 @@
       const head=html('div','cn-map-detail-head');
       const position=s.ranked.findIndex(([key])=>key===id);
       head.append(html('h4','',shortName(id)),html('span','cn-map-detail-en',city.en||''),
-        html('span','cn-map-detail-rank',position>=0?'第 '+(position+1)+' / '+s.ranked.length:''));
+        html('span','cn-map-detail-rank',position>=0?(tied.has(id)?'并列第 ':'第 ')+places[position]+' / '+s.ranked.length:''));
       const figures=html('p','cn-map-detail-count');
       const jobs=html('span','cn-map-detail-metric'),firms=html('span','cn-map-detail-metric cn-map-company-count');
       jobs.append(html('strong','',number(count)),document.createTextNode('职位'));
       firms.append(html('strong','',number(s.companies.get(id)?.size||0)),document.createTextNode('家机构'));
       figures.append(jobs,firms);
       const facts=html('dl','cn-map-detail-facts');
-      const fact=(k,v)=>{const d=html('div','');d.append(html('dt','',k),html('dd','',v));facts.append(d);};
+      // The two parts of a ranking bar carry their swatch here, in the bar's
+      // left-to-right order, so the detail doubles as the ranking's key.
+      const keyOf={'仅此城市':'own','跨城共享':'shared'};
+      const fact=(k,v)=>{const d=html('div','');if(s.multi&&keyOf[k])d.dataset.key=keyOf[k];d.append(html('dt','',k),html('dd','',v));facts.append(d);};
       fact('占可定位职位',s.mapped?pct(count/s.mapped):'—');
+      fact('仅此城市',number(own));
       const partners=[...(s.partners.get(id)||new Map())].sort((a,b)=>b[1]-a[1]);
       fact('跨城共享',partners.length?partners.slice(0,2).map(([other,n])=>shortName(other)+' '+number(n)).join(' · ')+(partners.length>2?' 等':''):'无');
-      fact('仅此城市',number(own));
       // Constant structure: three facts and three institution slots for every
       // city, so moving between rows never shifts the ranking under the pointer.
       const firmsList=html('ol','cn-map-detail-firms');
       const top=[...(s.companyCounts.get(id)||new Map())].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,3);
+      // A city with fewer than three institutions keeps the empty rows' height.
       for(let k=0;k<3;k++){
         const li=html('li',top[k]?'':'is-empty');
         if(top[k])li.append(html('span','',top[k][0]),html('strong','',number(top[k][1])));
-        else li.append(html('span','','—'));
+        else li.setAttribute('aria-hidden','true');
         firmsList.append(li);
       }
       detail.replaceChildren(head,figures,facts,html('p','cn-map-detail-label','主要招聘机构'),firmsList);
