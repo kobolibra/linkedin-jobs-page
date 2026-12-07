@@ -9,10 +9,23 @@ import json
 import re
 import time
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ORIGIN = 'https://linkedin.claudecowork.workers.dev'
+# A new Worker version takes seconds to reach every Cloudflare location
+# ("deployment propagation"); until then the edge serving this runner can
+# return the previous build. Polling only ~5 s failed 4 of 100 deploys, each
+# with the previous app.js or dataset still live. Wait for propagation with
+# backoff, but never past this bound.
+PROPAGATION_DEADLINE_S = 180
+PROPAGATION_BACKOFF_S = (2, 3, 5, 8, 13, 20, 30)
+
+
+class StillPropagating(RuntimeError):
+    """Production still serves the previous build; retry until the deadline."""
+
+
 # The default Python-urllib User-Agent is blocked by workers.dev Browser
 # Integrity Check (Cloudflare 1010). Use a truthful, descriptive verifier UA.
 HEADERS = {'Cache-Control': 'no-cache', 'User-Agent': 'NextJourney-DeployVerifier/1.0'}
@@ -52,9 +65,9 @@ def _verify():
         expected = (root / name).read_bytes()
         digest = hashlib.sha256(expected).hexdigest()
         with urlopen(request(f'{ORIGIN}/{name}?verify={digest}'), timeout=20) as response:
-            actual = response.read()
-            if response.status != 200 or hashlib.sha256(actual).hexdigest() != digest:
-                raise RuntimeError(f'Production asset mismatch: {name}')
+            actual = hashlib.sha256(response.read()).hexdigest()
+            if response.status != 200 or actual != digest:
+                raise StillPropagating(f'Production asset mismatch: {name} (live sha256 {actual[:12]}, release {digest[:12]})')
 
     local_page = (root / 'index.html').read_text('utf-8')
     with urlopen(request(ORIGIN + '/'), timeout=20) as response:
@@ -63,8 +76,10 @@ def _verify():
             raise RuntimeError('Production homepage is unavailable')
         for name in tracked_assets:
             reference = re.search(re.escape(name) + r'\?v=[A-Za-z0-9._-]+', local_page)
-            if not reference or reference.group(0) not in page:
-                raise RuntimeError(f'Production homepage asset reference mismatch: {name}')
+            if not reference:
+                raise RuntimeError(f'Local homepage has no versioned reference for {name}')
+            if reference.group(0) not in page:
+                raise StillPropagating(f'Production homepage asset reference mismatch: {name} (expected {reference.group(0)})')
 
     # This endpoint is expressly public and exposes no protected job index.
     # Exact version and eligible-role count prove the deployment contains the
@@ -76,7 +91,8 @@ def _verify():
         jobs = preview.get('jobs')
         overview = preview.get('previewOverview') or {}
         if preview.get('dataVersion') != 'preview-' + version:
-            raise RuntimeError('Production jobs version does not match the canonical RSS index')
+            live = str(preview.get('dataVersion') or '')[8:24]
+            raise StillPropagating(f'Production jobs version does not match the canonical RSS index (live {live}, release {version[:16]})')
         if not isinstance(jobs, list) or not 0 < len(jobs) <= 12:
             raise RuntimeError('Production jobs preview is empty or exceeds its public limit')
         if overview.get('total') != expected_total:
@@ -116,14 +132,38 @@ def verify(report=print):
         raise
 
 
-if __name__ == '__main__':
-    for attempt in range(3):
+def wait_for_release(check=verify, deadline_s=PROPAGATION_DEADLINE_S, backoff=PROPAGATION_BACKOFF_S,
+                     sleep=time.sleep, clock=time.monotonic, report=print):
+    """Re-check production until it serves this release, within a fixed bound.
+
+    Only conditions that propagation explains are retried: the previous build's
+    bytes, homepage or dataset, network errors and 5xx/429 responses. A broken
+    privacy boundary, a wrong count for the released dataset or any other 4xx
+    fails at once.
+    """
+    started, attempt = clock(), 0
+    while True:
+        attempt += 1
         try:
-            if not verify():
-                raise RuntimeError('Live RSS payload verification blocked by Cloudflare')
-            print('Production application assets AND published RSS job data verified.')
-            break
-        except Exception:
-            if attempt == 2:
+            if check(report):
+                return attempt, clock() - started
+            error = RuntimeError('Live RSS payload verification blocked by Cloudflare')
+        except StillPropagating as exc:
+            error = exc
+        except HTTPError as exc:
+            if exc.code < 500 and exc.code != 429:
                 raise
-            time.sleep(2)
+            error = exc
+        except (URLError, TimeoutError, ConnectionError) as exc:
+            error = exc
+        elapsed = clock() - started
+        wait = backoff[min(attempt - 1, len(backoff) - 1)]
+        if elapsed + wait > deadline_s:
+            raise RuntimeError(f'{error}; production still did not serve this release after {attempt} checks in {elapsed:.0f}s') from error
+        report(f'Check {attempt} at {elapsed:.0f}s: {error}. Rechecking in {wait}s while the deployment propagates.')
+        sleep(wait)
+
+
+if __name__ == '__main__':
+    checks, elapsed = wait_for_release()
+    print(f'Production application assets AND published RSS job data verified (check {checks}, {elapsed:.0f}s after verification began).')
