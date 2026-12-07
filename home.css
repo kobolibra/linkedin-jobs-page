@@ -516,14 +516,12 @@
 /* Fig. 05: city figures share the masthead's serif numerals. */
 .cn-map-metric strong{color:var(--h-ink);font:400 30px/1.05 var(--h-serif);font-optical-sizing:auto;letter-spacing:-.02em}
 .cn-map-metric span{color:var(--h-muted);font:500 11px/1.4 var(--sans)}
-.cn-map-city-dot{fill:var(--h-ink);stroke:var(--h-panel);stroke-width:1;vector-effect:non-scaling-stroke}
 .cn-map-city-label{
   fill:var(--h-ink);font:600 11px var(--sans);font-variant-numeric:tabular-nums;
   paint-order:stroke;stroke:var(--h-panel);stroke-width:3px;stroke-linejoin:round;pointer-events:none;
 }
 .cn-map-city-marks{pointer-events:none}
 
-@media (max-width:720px){.cn-map-city-label{display:none}}
 
 /* =====================================================================
    Fig. 05 · Citywalk city detail and ranking
@@ -537,7 +535,6 @@
 .cn-map-layout{grid-template-columns:minmax(0,1fr) 248px;gap:32px;align-items:start}
 .cn-map-coverage{margin:6px 0 0;color:var(--h-muted);font:400 12px/1.5 var(--sans)}
 .cn-map-aside{display:flex;flex-direction:column;min-width:0;padding-top:6px}
-.cn-map-stage .cn-map-legend{margin:10px 0 0}
 
 /* Detail: a constant structure, so moving between cities never shifts the
    ranking under the pointer. */
@@ -609,7 +606,6 @@
 .cn-map-rank-more:focus-visible{outline:2px solid var(--h-accent);outline-offset:-2px}
 @media (max-width:720px){
   .cn-map-layout{grid-template-columns:minmax(0,1fr);gap:12px}
-  .cn-map-legend{margin-right:0}
   .cn-map-rank{min-height:40px;font-size:13px}
   .cn-map-rank-more{min-height:40px;font-size:13px}
 }
@@ -755,4 +751,4 @@ body.compact .job .salary-ref{font-size:10px}
 .bubble-svg .bubble-total,[data-theme="dark"] .bubble-svg .bubble-total{font-size:calc(var(--chart-count) * var(--u,1))}
 .bubble-svg .bubble-x-title,.bubble-svg .bubble-y-title,
 [data-theme="dark"] .bubble-svg .bubble-x-title,[data-theme="dark"] .bubble-svg .bubble-y-title,
-.cn-map-inset-label,.cn-map-place-label{font-size:calc(var(--chart-title) * var(--u,1))}
+.cn-map-inset-label,.cn-map-place-label,.cn-map-size-label,.cn-map-size-title{font-size:calc(var(--chart-title) * var(--u,1))}
