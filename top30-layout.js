@@ -3,7 +3,10 @@
    1. Padded, non-zero axis domain scaled to the visible spread, so a tight cluster (CN)
       fills the plot instead of collapsing into one corner of a 0..max axis.
    2. Bubbles are separated by a relaxation pass; no bubble-bubble overlap.
-   3. Labels are placed only in slots that collide with NO bubble and NO other label.
+   3. Labels are placed only in slots that collide with NO bubble and NO other label,
+      at their true rendered size, and that a reader cannot give to another
+      institution: no other bubble as near to the label, no leader passing under
+      another bubble, across another label or across another leader.
       If a point has no clean slot, its label is dropped (the in-bubble count and the
       tooltip still identify it), because stacked unreadable text is worse than none.
    Exported for Node so the layout can be regression-tested headlessly. */
@@ -49,17 +52,55 @@
 
   const rectsOverlap = (a, b, pad = 3) =>
     a.x < b.x + b.w + pad && a.x + a.w + pad > b.x && a.y < b.y + b.h + pad && a.y + a.h + pad > b.y;
+  // Distance from a point to a segment: a leader must not pass through
+  // another institution's bubble.
+  const segmentDistance = (px, py, ax, ay, bx, by) => {
+    const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy;
+    const t = len ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len)) : 0;
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  };
+  const segmentHitsRect = (ax, ay, bx, by, box, pad = 0) => {
+    for (let i = 1; i < 24; i++) {
+      const t = i / 24, x = ax + (bx - ax) * t, y = ay + (by - ay) * t;
+      if (x > box.x - pad && x < box.x + box.w + pad && y > box.y - pad && y < box.y + box.h + pad) return true;
+    }
+    return false;
+  };
+  // Gap between a circle's edge and a box (negative when they overlap).
+  const rectGap = (cx, cy, r, box) => Math.hypot(cx - Math.max(box.x, Math.min(cx, box.x + box.w)),
+    cy - Math.max(box.y, Math.min(cy, box.y + box.h))) - r;
+  // Two leaders that cross read as a knot; neither may cross another.
+  const segmentsCross = (a, b) => {
+    const side = (px, py, qx, qy, rx, ry) => Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px));
+    return side(a[0], a[1], a[2], a[3], b[0], b[1]) * side(a[0], a[1], a[2], a[3], b[2], b[3]) < 0
+      && side(b[0], b[1], b[2], b[3], a[0], a[1]) * side(b[0], b[1], b[2], b[3], a[2], a[3]) < 0;
+  };
   const circleHitsRect = (cx, cy, r, box) => {
     const nx = Math.max(box.x, Math.min(cx, box.x + box.w));
     const ny = Math.max(box.y, Math.min(cy, box.y + box.h));
     return (cx - nx) * (cx - nx) + (cy - ny) * (cy - ny) < r * r;
   };
 
+  // Rendered CSS sizes of the chart text (home.css "Chart type"). Layout works in
+  // user units, so every text box is measured at size * u, where u is user units
+  // per CSS pixel for the width the chart is actually drawn at.
+  const TEXT_PX = { label: 11.5, count: 10, tick: 11, title: 10 };
+  const PHONE_TEXT_PX = { label: 11, count: 10, tick: 10.5, title: 10 };
   // entries: [[name, {total, ages:[days]}], ...] already sorted by total desc, max 30
-  const computeLayout = (entries) => {
+  const computeLayout = (entries, opts = {}) => {
     // Compact editorial frame: reclaim the former outer whitespace for the
     // data field while leaving a measured 20–22 unit title-to-axis rhythm.
-    const W = 820, H = 700, left = 46, plotRight = 774, plotTop = 28, plotBottom = 652;
+    const W = 820, H = 700, plotRight = 774, plotTop = 28, plotBottom = 652;
+    const u = opts.width > 0 ? W / opts.width : 1;
+    const px = opts.phone ? PHONE_TEXT_PX : TEXT_PX;
+    const labelScale = px.label * u / 8.4, countScale = px.count * u / 8;
+    // Label boxes cover the whole glyph cell (ascent + descent, 1.37em).
+    // In the browser, label widths come from the real font (opts.measure, CSS px);
+    // the character-count estimate remains for headless use.
+    const em = px.label * u;
+    const textWidth = (label) => (opts.measure ? opts.measure(label) * u : labelWidth(label) * labelScale);
+    // Room for the rotated axis title and three-digit ticks at their true size.
+    const left = Math.max(46, Math.ceil(4 + px.title * u * 1.25 + 6 + 3 * 0.6 * px.tick * u + 10));
     const stats = entries.map(([, d]) => {
       const ages = [...d.ages].sort((a, b) => a - b), n = ages.length;
       return {
@@ -117,7 +158,8 @@
     for (let v = Math.ceil(domainMin / tickStep) * tickStep; v <= tickTop + 1e-6; v += tickStep) {
       ticks.push(Number(v.toFixed(2)));
     }
-    if (!ticks.length || ticks[0] > domainMin) ticks.unshift(domainMin);
+    // Labels follow one regular step. An off-step domain minimum is drawn as
+    // the unlabeled plot frame instead of a 10, 20, 40, 60 sequence.
     if (ticks[ticks.length - 1] !== tickTop) ticks.push(tickTop);
     if (broken) ticks.push(domainMax);
 
@@ -169,14 +211,21 @@
     // may move around the points to resolve collisions.
 
     // Label slots: must clear every bubble and every placed label.
+    // Preferred slots first (right, left, above, below, then diagonals and finer
+    // turns); a crowded institution may take a further slot rather than a
+    // leader through a bubble.
     const dirs = [
       [1, 0], [-1, 0], [0, -1], [0, 1],
-      [0.86, -0.5], [0.86, 0.5], [-0.86, -0.5], [-0.86, 0.5]
+      [0.86, -0.5], [0.86, 0.5], [-0.86, -0.5], [-0.86, 0.5],
+      [0.5, -0.86], [0.5, 0.86], [-0.5, -0.86], [-0.5, 0.86],
+      [0.97, -0.26], [0.97, 0.26], [-0.97, -0.26], [-0.97, 0.26],
+      [0.71, -0.71], [0.71, 0.71], [-0.71, -0.71], [-0.71, 0.71],
+      [0.26, -0.97], [0.26, 0.97], [-0.26, -0.97], [-0.26, 0.97]
     ];
-    const gaps = [5, 12, 20, 30, 42, 56];
-    const placed = [];
-    [...points].sort((a, b) => b.total - a.total || a.i - b.i).forEach((p) => {
-      const w = labelWidth(p.label);
+    const gaps = [5, 9, 14, 20, 27, 35, 44, 56];
+    const placed = [], leaders = [];
+    const slotFor = (p) => {
+      const w = p.labelW;
       let best = null;
       for (let gi = 0; gi < gaps.length && !best; gi++) {
         const candidates = [];
@@ -185,34 +234,81 @@
           const cx = p.px + ux * (p.r + gaps[gi]);
           const cy = p.py + uy * (p.r + gaps[gi]);
           const anchor = ux > 0.3 ? 'start' : ux < -0.3 ? 'end' : 'middle';
-          const ly = cy + (uy > 0.3 ? LABEL_H * 0.8 : uy < -0.3 ? -2 : 3.4);
+          // Alphabetic baseline; the glyph cell is ascent 1.07em, descent .3em.
+          // Side labels centre their capitals on the slot; others clear it.
+          const ly = cy + (uy > 0.3 ? 1.07 * em : uy < -0.3 ? -0.3 * em : 0.36 * em);
           const bx = anchor === 'start' ? cx : anchor === 'end' ? cx - w : cx - w / 2;
-          const box = { x: bx, y: ly - LABEL_H * 0.78, w, h: LABEL_H };
+          const box = { x: bx, y: ly - 1.07 * em, w, h: 1.37 * em };
           if (box.x < left + 2 || box.x + box.w > plotRight - 2) continue;
           if (box.y < plotTop + 1 || box.y + box.h > plotBottom - 1) continue;
           if (points.some((q) => circleHitsRect(q.px, q.py, q.r + 2.5, box))) continue;
           if (placed.some((o) => rectsOverlap(box, o))) continue;
-          candidates.push({ lx: cx, ly, anchor, box, cost: gaps[gi] + di * 0.6 });
+          if (leaders.some((s) => segmentHitsRect(s[0], s[1], s[2], s[3], box, 0.3 * em))) continue;
+          // A reader gives a label to the nearest bubble, so every other bubble
+          // stays clearly farther from it than its own (by half an em) or 1.5em clear.
+          const ownGap = rectGap(p.px, p.py, p.r, box);
+          if (points.some((q) => q !== p && rectGap(q.px, q.py, q.r, box) < Math.min(ownGap + 0.5 * em, 1.5 * em))) continue;
+          const ax = anchor === 'start' ? cx - 2 : anchor === 'end' ? cx + 2 : cx;
+          const ay = uy > 0.3 ? ly - 1.07 * em : uy < -0.3 ? ly + 0.1 * em : ly - 0.36 * em;
+          // Only the visible part of the leader counts: from the bubble's edge.
+          const reach = Math.hypot(ax - p.px, ay - p.py) || 1;
+          const sx = p.px + (ax - p.px) / reach * p.r, sy = p.py + (ay - p.py) / reach * p.r;
+          // A leader is painted under every smaller bubble: passing under one, it
+          // would appear to start there and name the wrong institution. It may
+          // cross a larger bubble only where that bubble overlaps its own (one
+          // cluster), since it is drawn over it, unbroken from its own edge.
+          if (reach > p.r + 3 && points.some((q) => q !== p
+            && segmentDistance(q.px, q.py, sx, sy, ax, ay) < q.r + 0.15 * em
+            && (q.total < p.total || (q.total === p.total && q.i < p.i)
+              || Math.hypot(q.px - p.px, q.py - p.py) > p.r + q.r))) continue;
+          // Leaders keep clear of every other label, in both placement orders.
+          if (placed.some((o) => segmentHitsRect(sx, sy, ax, ay, o, 0.3 * em))) continue;
+          if (leaders.some((s) => segmentsCross(s, [sx, sy, ax, ay]))) continue;
+          candidates.push({ lx: cx, ly, leadY: ay, anchor, box, leader: [sx, sy, ax, ay], cost: gaps[gi] + di * 0.6 });
         }
         best = candidates.sort((a, b) => a.cost - b.cost)[0] || null;
       }
-      if (best) { p.labelBox = best; placed.push(best.box); }
+      return best;
+    };
+    const commit = (p, slot) => {
+      p.labelBox = slot;
+      placed.push(slot.box);
+      const [x1, y1, x2, y2] = slot.leader;
+      if (Math.hypot(x2 - x1, y2 - y1) > 3) leaders.push(slot.leader);
+    };
+    // Larger institutions choose first and keep the best slots.
+    [...points].sort((a, b) => b.total - a.total || a.i - b.i).forEach((p) => {
+      p.labelW = textWidth(p.label);
+      p.labelBox = null;
+      const slot = slotFor(p);
+      if (slot) commit(p, slot);
     });
 
     return {
       W, H, left, plotRight, plotTop, plotBottom, ticks, broken, knee,
-      domainMin, domainMax, points, x, y
+      domainMin, domainMax, points, x, y, u, labelScale, countScale,
+      tickU: px.tick * u, titleU: px.title * u
     };
   };
 
   const buildSvg = (layout) => {
     const { W, H, left, plotRight, plotTop, plotBottom, ticks, broken, knee, domainMin, domainMax, points, x, y } = layout;
-    const grid = ticks.map((v) => (v === domainMax && broken ? ''
+    const u = layout.u || 1, labelScale = layout.labelScale || 1, countScale = layout.countScale || 1;
+    // Axis numerals and titles sit by their true rendered size: the rotated
+    // title in its own column, tick numerals centred on their lines.
+    const tickU = layout.tickU || 9.5, titleU = layout.titleU || 9;
+    const yTitleX = Math.max(16, Math.round(4 + titleU * 0.6));
+    const xTickY = plotBottom + Math.max(17, Math.round(8 + tickU * 0.95));
+    const xTitleY = Math.max(plotBottom + 38, Math.round(xTickY + 8 + titleU * 0.9));
+    const frame = ticks.includes(domainMin) ? ''
+      : '<line class="bubble-grid" x1="' + x(domainMin).toFixed(1) + '" y1="' + plotTop + '" x2="' + x(domainMin).toFixed(1) + '" y2="' + plotBottom + '"/>'
+        + '<line class="bubble-grid" x1="' + left + '" y1="' + y(domainMin).toFixed(1) + '" x2="' + plotRight + '" y2="' + y(domainMin).toFixed(1) + '"/>';
+    const grid = frame + ticks.map((v) => (v === domainMax && broken ? ''
       : '<line class="bubble-grid" x1="' + x(v).toFixed(1) + '" y1="' + plotTop + '" x2="' + x(v).toFixed(1) + '" y2="' + plotBottom + '"/>')
-      + '<text class="bubble-axis" x="' + x(v).toFixed(1) + '" y="' + (plotBottom + 17) + '" text-anchor="middle">' + Math.round(v) + '</text>').join('')
+      + '<text class="bubble-axis" x="' + x(v).toFixed(1) + '" y="' + xTickY + '" text-anchor="middle">' + Math.round(v) + '</text>').join('')
       + ticks.map((v) => (v === domainMax && broken ? ''
         : '<line class="bubble-grid" x1="' + left + '" y1="' + y(v).toFixed(1) + '" x2="' + plotRight + '" y2="' + y(v).toFixed(1) + '"/>')
-        + '<text class="bubble-axis" x="' + (left - 10) + '" y="' + (y(v) + 3).toFixed(1) + '" text-anchor="end">' + Math.round(v) + '</text>').join('');
+        + '<text class="bubble-axis" x="' + (left - 10) + '" y="' + (y(v) + tickU * 0.34).toFixed(1) + '" text-anchor="end">' + Math.round(v) + '</text>').join('');
 
     const breakX = broken ? x(knee) + (plotRight - left) * 0.014 : 0;
     const breakY = broken ? y(knee) - (plotBottom - plotTop) * 0.014 : 0;
@@ -232,8 +328,8 @@
     const paintOrder = [...points].sort((a, b) => b.total - a.total || b.i - a.i);
     // A count is printed only when it fits its circle and no circle painted
     // later covers it; the exact figure always remains in the tooltip.
-    const countVisible = (p, index) => String(p.total).length * 4.7 <= p.r * 2 - 1.5
-      && !paintOrder.slice(index + 1).some((q) => Math.hypot(q.px - p.px, q.py - p.py) < q.r + String(p.total).length * 2.6 + 1);
+    const countVisible = (p, index) => String(p.total).length * 4.7 * countScale <= p.r * 2 - 1.5
+      && !paintOrder.slice(index + 1).some((q) => Math.hypot(q.px - p.px, q.py - p.py) < q.r + String(p.total).length * 2.6 * countScale + 1);
     const pointMarkup = paintOrder.map((p, index) => {
       const regionClass = ' region-' + String(p.region || 'MIX').toLowerCase();
       const displaced = Math.hypot(p.px - p.rawX, p.py - p.rawY) > 3;
@@ -245,13 +341,13 @@
         + p.mean.toFixed(1) + ' \u5929 \u00b7 \u4e2d\u4f4d ' + p.median.toFixed(1) + ' \u5929';
       let labelMarkup = '';
       if (p.labelBox) {
-        const b = p.labelBox, w = labelWidth(p.label);
+        const b = p.labelBox, w = p.labelW || labelWidth(p.label) * labelScale;
         const labelLeft = b.anchor === 'start' ? b.lx : b.anchor === 'end' ? b.lx - w : b.lx - w / 2;
         const anchorX = b.anchor === 'start' ? b.lx - 2 : b.anchor === 'end' ? b.lx + 2 : b.lx;
         labelMarkup = '<line class="bubble-label-leader" x1="' + p.px.toFixed(1) + '" y1="' + p.py.toFixed(1)
-          + '" x2="' + anchorX.toFixed(1) + '" y2="' + b.ly.toFixed(1) + '"/>'
-          + '<rect class="bubble-hit" x="' + (labelLeft - 2).toFixed(1) + '" y="' + (b.ly - 7).toFixed(1)
-          + '" width="' + (w + 4).toFixed(1) + '" height="11" rx="2"/>'
+          + '" x2="' + anchorX.toFixed(1) + '" y2="' + (b.leadY ?? b.ly).toFixed(1) + '"/>'
+          + '<rect class="bubble-hit" x="' + (labelLeft - 2).toFixed(1) + '" y="' + b.box.y.toFixed(1)
+          + '" width="' + (w + 4).toFixed(1) + '" height="' + b.box.h.toFixed(1) + '" rx="2"/>'
           + '<text class="bubble-company" x="' + b.lx.toFixed(1) + '" y="' + b.ly.toFixed(1)
           + '" text-anchor="' + b.anchor + '">' + escSvg(p.label) + '</text>';
       }
@@ -264,17 +360,17 @@
         + '"></circle>'
         + (countVisible(p, index)
           ? '<text class="bubble-total" x="' + p.px.toFixed(1)
-            + '" y="' + (p.py + 2.5).toFixed(1) + '" text-anchor="middle">' + p.total + '</text>'
+            + '" y="' + (p.py + 0.36 * 8 * countScale).toFixed(1) + '" text-anchor="middle">' + p.total + '</text>'
           : '') + '</g>';
     }).join('');
 
-    return '<svg class="top20-svg bubble-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Top 30 '
+    return '<svg class="top20-svg bubble-svg" viewBox="0 0 ' + W + ' ' + H + '" style="--u:' + u.toFixed(4) + '" role="img" aria-label="Top 30 '
       + '\u673a\u6784\u5e73\u5747\u6700\u8fd1\u53d1\u5e03\u5929\u6570\u3001\u4e2d\u4f4d\u6570\u4e0e\u804c\u4f4d\u6570\u91cf\u6c14\u6ce1\u56fe">'
       + grid + axisBreaks + diagonal
-      + '<text class="bubble-x-title" x="' + ((left + plotRight) / 2) + '" y="' + (plotBottom + 38)
+      + '<text class="bubble-x-title" x="' + ((left + plotRight) / 2) + '" y="' + xTitleY
       + '" text-anchor="middle">NEW ←  AVERAGE LISTING AGE (DAYS)  → OLDER</text>'
-      + '<text class="bubble-y-title" x="16" y="' + ((plotTop + plotBottom) / 2)
-      + '" text-anchor="middle" transform="rotate(-90 16 ' + ((plotTop + plotBottom) / 2) + ')">MEDIAN LISTING AGE (DAYS) → OLDER</text>'
+      + '<text class="bubble-y-title" x="' + yTitleX + '" y="' + ((plotTop + plotBottom) / 2)
+      + '" text-anchor="middle" transform="rotate(-90 ' + yTitleX + ' ' + ((plotTop + plotBottom) / 2) + ')">MEDIAN LISTING AGE (DAYS) → OLDER</text>'
       + pointMarkup + '</svg>';
   };
 
@@ -306,9 +402,33 @@
     return g.top50Mode || 'all';
   };
 
-  const render = (rows, mode = 'all') => {
+  // Measures a label at its rendered CSS size in the page's own sans face.
+  const labelMeasure = (phone) => {
+    const ctx = typeof document !== 'undefined' && document.createElement('canvas').getContext?.('2d');
+    if (!ctx) return null;
+    const family = getComputedStyle(document.documentElement).getPropertyValue('--sans').trim() || 'sans-serif';
+    ctx.font = '550 ' + (phone ? PHONE_TEXT_PX : TEXT_PX).label + 'px ' + family;
+    return (label) => ctx.measureText(String(label || '')).width;
+  };
+  // Text boxes are laid out for one rendered width; lay out again when that
+  // width changes (first opening of the folded field, rotation, resize).
+  let lastRender = null, resizeFrame = 0;
+  const watchWidth = (host) => {
+    if (host.dataset.widthWatched || typeof ResizeObserver !== 'function') return;
+    host.dataset.widthWatched = 'true';
+    new ResizeObserver(() => {
+      if (!lastRender || !host.clientWidth) return;
+      const phone = !!g.matchMedia?.('(max-width:720px)').matches;
+      const width = Math.max(phone ? 640 : 0, host.clientWidth);
+      if (Math.abs(width - lastRender.width) / Math.max(1, lastRender.width) < 0.02) return;
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => render(lastRender.rows, lastRender.mode, { quiet: true }));
+    }).observe(host);
+  };
+  const render = (rows, mode = 'all', opts = {}) => {
     const host = document.getElementById('top50');
     if (!host || !Array.isArray(rows)) return;
+    watchWidth(host);
     const now = Date.now();
     // Per-tab rankings and listing ages are scoped; market percentages are global.
     const active=rows.filter(fnActive),fullMix=new Map();
@@ -342,12 +462,22 @@
       item.mix=mix;item.mixTotal=mix.CN+mix.HK+mix.SG;
     }
     host.dataset.scopeRegion=mode;
-    const svg = buildSvg(computeLayout(top));
-    host.classList.remove('is-ready', 'is-inspecting');
+    // Lay out at the width the field is drawn at (it may still be folded):
+    // phones pan a field of at least 640px, as styled in home.css.
+    const phone = !!g.matchMedia?.('(max-width:720px)').matches;
+    const column = host.parentElement, pad = column ? parseFloat(getComputedStyle(column).paddingLeft) + parseFloat(getComputedStyle(column).paddingRight) : 0;
+    const available = host.clientWidth || (column ? column.clientWidth - pad : 0);
+    const width = Math.max(phone ? 640 : 0, available || 0);
+    lastRender = { rows, mode, width };
+    const svg = buildSvg(computeLayout(top, { width, phone, measure: labelMeasure(phone) }));
+    if (!opts.quiet) host.classList.remove('is-ready');
+    host.classList.remove('is-inspecting');
     g.VizTip?.hide(); // Never leave a stale tooltip over a newly filtered chart.
     wire(host);
     host.innerHTML = svg;
     host.dataset.layout = MARK;
+    // A width-only re-layout keeps the field in place: no second entrance.
+    if (opts.quiet) host.querySelectorAll('.bubble-row').forEach((row) => { row.style.animation = 'none'; });
     requestAnimationFrame(() => host.classList.add('is-ready'));
   };
 
