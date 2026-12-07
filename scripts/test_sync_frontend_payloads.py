@@ -47,7 +47,7 @@ class FrontendPayloadSyncTests(unittest.TestCase):
             shutil.copy2(ROOT / "calendar-date.js", checkout / "calendar-date.js")
             # The 18-firm public-preview aggregator shares the production Market Breadth registry.
             shutil.copy2(ROOT / "market-width.js", checkout / "market-width.js")
-            for name in ("build_frontend_payload.py", "jev_preprocess.py", "linkedin_ids.py", "logo_sources.py", "track_jd_changes.py", "posting_dates.py"):
+            for name in ("build_frontend_payload.py", "jev_preprocess.py", "linkedin_ids.py", "logo_sources.py", "track_jd_changes.py", "posting_dates.py", "scb_grade.py", "company_identity.py"):
                 target = checkout / "scripts" / "jobspy" / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ROOT / "scripts" / "jobspy" / name, target)
