@@ -3,28 +3,16 @@
   "filter_window": "2026-12-06 12:06 ~ 2026-12-07 12:06 (Beijing)",
   "target_companies": [
     {
-      "company": "CapBridge",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-06T10:01:15.804Z"
-    },
-    {
       "company": "Windward",
       "category": "target",
-      "reason": "待查证",
+      "reason": "海事数据与风险情报软件",
       "pushTime": "2026-12-06T10:01:15.804Z"
     },
     {
       "company": "Crowne Plaza Hong Kong Causeway Bay",
       "category": "target",
-      "reason": "待查证",
+      "reason": "酒店业",
       "pushTime": "2026-12-06T22:01:31.746Z"
-    },
-    {
-      "company": "高迪安集团",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-07T04:01:39.590Z"
     },
     {
       "company": "Alpine Investment",
@@ -33,33 +21,15 @@
       "pushTime": "2026-12-07T04:01:39.590Z"
     },
     {
-      "company": "Aglaia Family Office",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-07T04:01:39.590Z"
-    },
-    {
-      "company": "RSM Stone Forest",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-07T04:01:39.590Z"
-    },
-    {
       "company": "Core Collective",
       "category": "target",
-      "reason": "待查证",
+      "reason": "健身与健康服务",
       "pushTime": "2026-12-07T04:01:39.590Z"
     },
     {
       "company": "Securitas Group",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-07T04:01:39.590Z"
-    },
-    {
-      "company": "First Commercial Bank (FCB)",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "安保服务",
       "pushTime": "2026-12-07T04:01:39.590Z"
     }
   ],
@@ -219,10 +189,40 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "CapBridge",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-06T10:01:15.804Z"
+    },
+    {
+      "company": "高迪安集团",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Aglaia Family Office",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "RSM Stone Forest",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "First Commercial Bank (FCB)",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
     }
   ],
-  "total_target": 10,
-  "total_excluded": 26,
+  "total_target": 5,
+  "total_excluded": 31,
   "total_today_jobs": 69,
   "total_all_jobs": 15537
 }

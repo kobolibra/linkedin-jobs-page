@@ -6,282 +6,17 @@
     "indexJobs": 15537,
     "websiteJobs": 6053,
     "trackedCompanies": 372,
-    "reviewQueue": 10,
-    "deferredCompanies": 3,
+    "reviewQueue": 0,
+    "deferredCompanies": 4,
     "deferredByStatus": {
-      "inconclusive": 3
+      "inconclusive": 4
     },
-    "queueByStatus": {
-      "not_started": 10
-    },
-    "queueBySource": {
-      "unlisted": 10
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Aglaia Family Office",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-07",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4498038435"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498038435"
-      ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
-    },
-    {
-      "company": "Alpine Investment",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-07",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4497386819"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497386819"
-      ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
-    },
-    {
-      "company": "CapBridge",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-07",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-06",
-      "observedJobIds": [
-        "4496199118"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496199118"
-      ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
-    },
-    {
-      "company": "Core Collective",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-07",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4439145742"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4439145742"
-      ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
-    },
-    {
-      "company": "Crowne Plaza Hong Kong Causeway Bay",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-07",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4497797570"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497797570"
-      ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
-    },
-    {
-      "company": "First Commercial Bank (FCB)",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-07",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4490285208"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4490285208"
-      ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
-    },
-    {
-      "company": "RSM Stone Forest",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-07",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4498043095"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498043095"
-      ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
-    },
-    {
-      "company": "Securitas Group",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-07",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4499211595"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499211595"
-      ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
-    },
-    {
-      "company": "Windward",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-07",
-      "observedFirstOn": "2026-12-06",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4498952710"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498952710"
-      ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
-    },
-    {
-      "company": "高迪安集团",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-07",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4498034469"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498034469"
-      ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -783,21 +518,55 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Aglaia Family Office",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://eservices.mas.gov.sg/fid/institution?term=family%20office",
+          "reviewedOn": "2026-12-07",
+          "note": "新加坡金融管理局（MAS）金融机构目录确认 AGLAIA FAMILY OFFICE PTE. LTD. 为持牌 Capital Markets Services Licensee（Fund Management）及 Exempt Financial Adviser，官网 aglaiaim.com，主营财富/资产管理，属自营业务招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-07",
       "observedFirstOn": "2026-12-07",
       "observedLastOn": "2026-12-07",
       "observedJobIds": [
         "4498038435"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498038435"
+      ],
       "candidateJobIds": [
         "4498038435"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "queries": [
+        "WebSearch: Aglaia Family Office Singapore wealth management",
+        "WebSearch: Aglaia Family Office aglaiaim.com official website"
+      ],
+      "lastReviewedOn": "2026-12-07",
+      "investigationSummary": "新加坡持牌联合家族办公室，MAS 注册基金管理机构，自营招聘后台运营分析师。",
+      "identityStatus": "confirmed",
+      "industry": "家族办公室/财富管理",
+      "industryEvidence": [
+        {
+          "url": "https://eservices.mas.gov.sg/fid/institution?term=family%20office",
+          "note": "新加坡金融管理局（MAS）金融机构目录确认 AGLAIA FAMILY OFFICE PTE. LTD. 为持牌 Capital Markets Services Licensee（Fund Management）及 Exempt Financial Adviser，官网 aglaiaim.com，主营财富/资产管理，属自营业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Aglaia Family Office",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://eservices.mas.gov.sg/fid/institution?term=family%20office",
+          "reviewedOn": "2026-12-07",
+          "note": "新加坡金融管理局（MAS）金融机构目录确认 AGLAIA FAMILY OFFICE PTE. LTD. 为持牌 Capital Markets Services Licensee（Fund Management）及 Exempt Financial Adviser，官网 aglaiaim.com，主营财富/资产管理，属自营业务招聘。"
+        }
+      }
     },
     {
       "company": "Agrocorp International",
@@ -1319,7 +1088,7 @@
       "indexNotCanonical": false,
       "existingRecord": null,
       "existingIndustry": null,
-      "investigationStatus": "not_started",
+      "investigationStatus": "inconclusive",
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-12-07",
       "observedFirstOn": "2026-12-07",
@@ -1327,11 +1096,20 @@
       "observedJobIds": [
         "4497386819"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497386819"
+      ],
       "candidateJobIds": [
         "4497386819"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "queries": [
+        "WebSearch: Alpine Investment Hong Kong investment analyst firm",
+        "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
+        "WebSearch: \"Alpine Investment\" Hong Kong linkedin company analyst"
+      ],
+      "lastReviewedOn": "2026-12-07",
+      "remainingQuestion": "无法确认香港「Alpine Investment」的准确招聘发布主体与主营业务。职位「Investment Analyst, Japan & Taiwan Technology」指向投资/资产管理类公司，但「Alpine Investment」名称过于通用，存在多家同名或相近机构（美国 Alpine Investors、Alpine Investment Group、开曼 Alpine Investment Management Limited 等），无官网、监管登记或企业 LinkedIn 主页可确认该香港主体的实际身份与服务模式。"
     },
     {
       "company": "ALS International",
@@ -4379,21 +4157,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "CapBridge",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://capbridge.sg",
+          "reviewedOn": "2026-12-07",
+          "note": "官网确认 CapBridge 为受新加坡金融管理局（MAS）监管的数字投资平台，提供私募股权、数字资产基金、实物黄金、股票债券等多资产类别投资服务；为自营金融业务招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-07",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-06",
       "observedJobIds": [
         "4496199118"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496199118"
+      ],
       "candidateJobIds": [
         "4496199118"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "queries": [
+        "WebSearch: CapBridge Singapore capital markets digital assets platform"
+      ],
+      "lastReviewedOn": "2026-12-07",
+      "investigationSummary": "CapBridge 为 FOMO Group 旗下、MAS 持牌（Capital Markets Services）的数字投资平台，自营金融业务。",
+      "identityStatus": "confirmed",
+      "industry": "金融科技/数字投资平台",
+      "industryEvidence": [
+        {
+          "url": "https://capbridge.sg",
+          "note": "官网确认 CapBridge 为受新加坡金融管理局（MAS）监管的数字投资平台，提供私募股权、数字资产基金、实物黄金、股票债券等多资产类别投资服务；为自营金融业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "CapBridge",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://capbridge.sg",
+          "reviewedOn": "2026-12-07",
+          "note": "官网确认 CapBridge 为受新加坡金融管理局（MAS）监管的数字投资平台，提供私募股权、数字资产基金、实物黄金、股票债券等多资产类别投资服务；为自营金融业务招聘。"
+        }
+      }
     },
     {
       "company": "Capital One",
@@ -5466,20 +5277,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "健身与健康服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-07",
       "observedFirstOn": "2026-12-07",
       "observedLastOn": "2026-12-07",
       "observedJobIds": [
         "4439145742"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4439145742"
+      ],
       "candidateJobIds": [
         "4439145742"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "queries": [
+        "WebSearch: Core Collective Singapore fitness wellness"
+      ],
+      "lastReviewedOn": "2026-12-07",
+      "investigationSummary": "新加坡健身与健康联合空间，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "健身与健康服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.corecollective.sg/get-started-personal-training",
+          "note": "官网确认 Core Collective 为新加坡健身与健康中心，提供健身房、私教、团体课、物理治疗等健康服务，非金融或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Covalent Capital",
@@ -5786,20 +5612,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "酒店业",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-07",
       "observedFirstOn": "2026-12-07",
       "observedLastOn": "2026-12-07",
       "observedJobIds": [
         "4497797570"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497797570"
+      ],
       "candidateJobIds": [
         "4497797570"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "queries": [
+        "WebSearch: Crowne Plaza Hong Kong Causeway Bay hotel IHG official"
+      ],
+      "lastReviewedOn": "2026-12-07",
+      "investigationSummary": "香港五星级酒店（IHG 旗下），非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "酒店业",
+      "industryEvidence": [
+        {
+          "url": "https://www.crowneplaza.com/hotels/gb/en/hong-kong/hkglr/hoteldetail",
+          "note": "官网确认 Crowne Plaza Hong Kong Causeway Bay 为香港铜锣湾五星级酒店（IHG 集团旗下），属酒店/旅游行业，非金融或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Cursor",
@@ -7159,21 +7000,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "First Commercial Bank (FCB)",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.firstbank.com.tw/sites/fcb/touch/en_US/1565683510432",
+          "reviewedOn": "2026-12-07",
+          "note": "第一银行（First Commercial Bank, Ltd.）官网新加坡分行页面确认其为台湾商业银行，新加坡分行主营存款、企业金融、国际联贷、进出口及外汇等银行业务，属自营业务招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-07",
       "observedFirstOn": "2026-12-07",
       "observedLastOn": "2026-12-07",
       "observedJobIds": [
         "4490285208"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4490285208"
+      ],
       "candidateJobIds": [
         "4490285208"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "queries": [
+        "WebSearch: First Commercial Bank Singapore branch Taiwan bank"
+      ],
+      "lastReviewedOn": "2026-12-07",
+      "investigationSummary": "台湾第一商业银行新加坡分行，持牌银行，自营招聘运营专员。",
+      "identityStatus": "confirmed",
+      "industry": "银行",
+      "industryEvidence": [
+        {
+          "url": "https://www.firstbank.com.tw/sites/fcb/touch/en_US/1565683510432",
+          "note": "第一银行（First Commercial Bank, Ltd.）官网新加坡分行页面确认其为台湾商业银行，新加坡分行主营存款、企业金融、国际联贷、进出口及外汇等银行业务，属自营业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "First Commercial Bank (FCB)",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.firstbank.com.tw/sites/fcb/touch/en_US/1565683510432",
+          "reviewedOn": "2026-12-07",
+          "note": "第一银行（First Commercial Bank, Ltd.）官网新加坡分行页面确认其为台湾商业银行，新加坡分行主营存款、企业金融、国际联贷、进出口及外汇等银行业务，属自营业务招聘。"
+        }
+      }
     },
     {
       "company": "First Plus Asset Management",
@@ -15570,21 +15444,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "RSM Stone Forest",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://rsmstoneforest.sg/specialisations/china-practice-group",
+          "reviewedOn": "2026-12-07",
+          "note": "官网确认 RSM Stone Forest 为 RSM 国际（全球第六大会计与咨询网络）新加坡成员，提供企业秘书、财务会计与报告、薪资与税务合规等企业服务与商业咨询，属自营业务招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-07",
       "observedFirstOn": "2026-12-07",
       "observedLastOn": "2026-12-07",
       "observedJobIds": [
         "4498043095"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498043095"
+      ],
       "candidateJobIds": [
         "4498043095"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "queries": [
+        "WebSearch: RSM Stone Forest Singapore accounting corporate services"
+      ],
+      "lastReviewedOn": "2026-12-07",
+      "investigationSummary": "RSM 国际新加坡成员，主营会计、税务、企业秘书与商业咨询等企业服务，自营招聘。",
+      "identityStatus": "confirmed",
+      "industry": "会计与企业服务/商业咨询",
+      "industryEvidence": [
+        {
+          "url": "https://rsmstoneforest.sg/specialisations/china-practice-group",
+          "note": "官网确认 RSM Stone Forest 为 RSM 国际（全球第六大会计与咨询网络）新加坡成员，提供企业秘书、财务会计与报告、薪资与税务合规等企业服务与商业咨询，属自营业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "RSM Stone Forest",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://rsmstoneforest.sg/specialisations/china-practice-group",
+          "reviewedOn": "2026-12-07",
+          "note": "官网确认 RSM Stone Forest 为 RSM 国际（全球第六大会计与咨询网络）新加坡成员，提供企业秘书、财务会计与报告、薪资与税务合规等企业服务与商业咨询，属自营业务招聘。"
+        }
+      }
     },
     {
       "company": "RubberWay",
@@ -15735,20 +15642,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "安保服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-07",
       "observedFirstOn": "2026-12-07",
       "observedLastOn": "2026-12-07",
       "observedJobIds": [
         "4499211595"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499211595"
+      ],
       "candidateJobIds": [
         "4499211595"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "queries": [
+        "WebSearch: Securitas Group security services company global"
+      ],
+      "lastReviewedOn": "2026-12-07",
+      "investigationSummary": "全球安保服务公司，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "安保服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.securitas.com/en/about-us/brief-facts/",
+          "note": "官网确认 Securitas 为全球安保服务提供商，提供保护性服务、技术解决方案与风险管理服务，非金融或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Securitas Hong Kong",
@@ -18789,20 +18711,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "海事数据与风险情报软件",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-07",
       "observedFirstOn": "2026-12-06",
       "observedLastOn": "2026-12-07",
       "observedJobIds": [
         "4498952710"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498952710"
+      ],
       "candidateJobIds": [
         "4498952710"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "queries": [
+        "WebSearch: Windward Ltd maritime AI risk intelligence company"
+      ],
+      "lastReviewedOn": "2026-12-07",
+      "investigationSummary": "海事人工智能与风险情报软件公司，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "海事数据与风险情报软件",
+      "industryEvidence": [
+        {
+          "url": "https://windward.ai/company/about-us/",
+          "note": "官网确认 Windward 为海事人工智能（Maritime AI）公司，提供海事领域风险情报与数据分析软件，属软件/科技行业，非金融或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Winner Zone Asset Management Limited",
@@ -19598,22 +19535,55 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "高迪安集团",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.goldian.com/cn/pages/Humanistic-Finance.jsp",
+          "reviewedOn": "2026-12-07",
+          "note": "官网确认高迪安集团旗下御摩基金管理有限公司持有香港证监会第1类（证券交易）、第4类（就证券提供意见）、第9类（提供资产管理）牌照，从事境内外资产管理及家族办公室业务，属自营金融业务招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-07",
       "observedFirstOn": "2026-12-07",
       "observedLastOn": "2026-12-07",
       "observedJobIds": [
         "4498034469"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498034469"
+      ],
       "candidateJobIds": [
         "4498034469"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "queries": [
+        "WebSearch: 高迪安集团 香港 基金管理 资产管理"
+      ],
+      "lastReviewedOn": "2026-12-07",
+      "investigationSummary": "高迪安集团旗下持牌基金管理平台（御摩基金），主营资产管理及家族办公室。",
+      "identityStatus": "confirmed",
+      "industry": "资产管理/基金管理",
+      "industryEvidence": [
+        {
+          "url": "https://www.goldian.com/cn/pages/Humanistic-Finance.jsp",
+          "note": "官网确认高迪安集团旗下御摩基金管理有限公司持有香港证监会第1类（证券交易）、第4类（就证券提供意见）、第9类（提供资产管理）牌照，从事境内外资产管理及家族办公室业务，属自营金融业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "高迪安集团",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.goldian.com/cn/pages/Humanistic-Finance.jsp",
+          "reviewedOn": "2026-12-07",
+          "note": "官网确认高迪安集团旗下御摩基金管理有限公司持有香港证监会第1类（证券交易）、第4类（就证券提供意见）、第9类（提供资产管理）牌照，从事境内外资产管理及家族办公室业务，属自营金融业务招聘。"
+        }
+      }
     }
   ],
-  "generatedAt": "2026-12-07T04:06:16.822786+00:00"
+  "generatedAt": "2026-12-07T04:11:06.452762+00:00"
 }
