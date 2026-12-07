@@ -14180,5 +14180,34 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQEypzhd21WH5A/company-logo_100_100/B4DZVm2SJYHkAU-/0/1741187262555?e=2147483647&v=beta&t=ct92nfeSaNl1IQtN-zpknOtMNoq_AtPerWGM_jrV-lM",
     "companyUrl": "https://www.linkedin.com/company/rhs-sg",
     "sourceJobId": "4498061810"
+  },
+  "j&l apex advisory": {
+    "name": "J&L Apex Advisory",
+    "checkedAt": "2026-12-07T16:02:42.648496+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498401870",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498401870",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4498401870",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498401870",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498401870",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.769145591466724,
+        "deferred": true
+      }
+    ]
   }
 }
