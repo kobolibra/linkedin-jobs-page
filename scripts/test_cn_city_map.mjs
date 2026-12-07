@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const {buildIndex,locate,summarize,bucket}=require('../cn-city-map.js');
+const {buildIndex,locate,summarize}=require('../cn-city-map.js');
 const atlas=JSON.parse(readFileSync(new URL('../assets/maps/cn-cities.json',import.meta.url),'utf8'));
 const index=buildIndex(atlas),job=(city,extra={})=>({city,location:'CN',jobStatus:'active',...extra});
 const ids=(city,extra)=>locate(job(city,extra),index).sort();
@@ -45,9 +45,7 @@ test('only active CN jobs count; multi-city incidence never inflates distinct jo
  assert.equal(s.total,5);assert.equal(s.mapped,3);assert.equal(s.multi,1);assert.equal(s.mentions,4);assert.equal(s.unmapped,2);
  assert.equal(s.counts.get('440100'),2);assert.equal(s.counts.get('440600'),1);assert.equal(s.counts.get('310000'),1);assert.equal(s.counts.get('710000'),undefined);
 });
-test('color bins are monotone, make small positive counts visible and handle empty data',()=>{
- assert.equal(bucket(0,0),0);assert.equal(bucket(1,1000),1);assert.equal(bucket(1000,1000),5);
- let last=0;for(let i=0;i<=1000;i++){const next=bucket(i,1000);assert.ok(next>=last);last=next;}
+test('empty data summarizes to zero roles and no leading count',()=>{
  const s=summarize([],atlas);assert.equal(s.max,0);assert.equal(s.mapped,0);assert.equal(s.mentions,0);
 });
 test('map is appended after Top 30, starts collapsed, reuses the index and lazy-loads local geometry',()=>{
