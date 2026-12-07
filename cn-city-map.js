@@ -135,25 +135,59 @@
     if(taiwan)svg.append(node('text',{x:taiwan.point[0]+19,y:taiwan.point[1]+3,class:'cn-map-place-label'},'台湾'));
     // Name the five busiest cities directly on the map, so the darkest
     // shapes are identified without a hover. Labels never take pointer events.
-    // Neighbouring cities (Guangzhou and Foshan) try right, left, above and
-    // below; a label that cannot be placed cleanly is left to the ranking.
+    // Neighbouring cities (Guangzhou and Foshan) try right, left, the corners,
+    // above and below; a label that cannot be placed cleanly is left to the ranking.
     const marks=node('g',{class:'cn-map-city-marks','aria-hidden':'true'});
     const top=s.ranked.slice(0,5).map(([id,count])=>({city:s.index.byId.get(id),count})).filter(c=>c.city?.point);
-    const boxes=top.map(({city})=>({x:city.point[0]-3,y:city.point[1]-3,w:6,h:6}));
-    const hits=(a,b)=>a.x<b.x+b.w+2&&a.x+a.w+2>b.x&&a.y<b.y+b.h+2&&a.y+a.h+2>b.y;
-    for(const {city,count} of top){
-      const [x,y]=city.point,text=city.name.replace(/市$/,'')+' '+number(count);
-      const w=[...text].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?11:6.2),0),h=12;
-      const options=[[x+6,y+4,'start',{x:x+5,y:y-7,w,h}],[x-6,y+4,'end',{x:x-5-w,y:y-7,w,h}],
-        [x,y-8,'middle',{x:x-w/2,y:y-19,w,h}],[x,y+16,'middle',{x:x-w/2,y:y+5,w,h}]];
-      const own=boxes.find(b=>b.x===x-3&&b.y===y-3);
-      const pick=options.find(([, , ,box])=>box.x>=0&&box.x+box.w<=atlas.viewBox[2]&&!boxes.some(b=>b!==own&&hits(box,b)));
-      marks.append(node('circle',{cx:x,cy:y,r:2.2,class:'cn-map-city-dot'}));
-      if(!pick)continue;
-      boxes.push(pick[3]);
-      marks.append(node('text',{x:pick[0],y:pick[1],'text-anchor':pick[2],class:'cn-map-city-label'},text));
-    }
+    // Labels are placed at the map's drawn width: their size is fixed in CSS
+    // pixels (home.css "Chart type"), so boxes are measured as size * u.
+    const placeLabels=()=>{
+      const width=svg.getBoundingClientRect().width;if(!width)return;
+      const root=getComputedStyle(document.documentElement);
+      const u=atlas.viewBox[2]/width,k=u*parseFloat(root.getPropertyValue('--chart-label')||'11.5')/11;
+      if(Math.abs(u-(Number(svg.dataset.u)||0))<.005&&marks.childNodes.length)return;
+      svg.style.setProperty('--u',u.toFixed(4));svg.dataset.u=u.toFixed(4);marks.replaceChildren();
+      const boxes=top.map(({city})=>({x:city.point[0]-3,y:city.point[1]-3,w:6,h:6}));
+      const hits=(a,b)=>a.x<b.x+b.w+2&&a.x+a.w+2>b.x&&a.y<b.y+b.h+2&&a.y+a.h+2>b.y;
+      // 台湾 and 南海诸岛 keep 3px clear of the inset frame at their drawn size.
+      // 台湾 stays on the island's east side while it fits (moving left onto
+      // the island if needed), otherwise goes under it; city labels then keep
+      // clear of it. The map grows just enough to keep 南海诸岛 below the frame.
+      const fs=u*(parseFloat(root.getPropertyValue('--chart-title'))||10),gap=3*u;
+      const place=svg.querySelector('.cn-map-place-label'),island=paths.get('710000');
+      if(place&&taiwan&&island){
+        const b=island.getBBox(),w=2.1*fs,nudged=Math.max(b.x+b.width*.35,761-gap-w);
+        const spots=[[taiwan.point[0]+19,taiwan.point[1]+3,'start'],[nudged,taiwan.point[1]+3,'start'],[b.x+b.width*.58,b.y+b.height+gap+.92*fs,'middle']]
+          .map(([x,y,anchor])=>({x,y,anchor,box:{x:anchor==='start'?x:x-w/2,y:y-.92*fs,w,h:1.2*fs}}));
+        const spot=spots.find(s=>s.box.x+s.box.w<=761-gap+.01)||spots[2];
+        place.setAttribute('x',spot.x.toFixed(1));place.setAttribute('y',spot.y.toFixed(1));place.setAttribute('text-anchor',spot.anchor);
+        boxes.push({x:spot.box.x-gap,y:spot.box.y-gap,w:spot.box.w+2*gap,h:spot.box.h+2*gap});
+      }
+      const insetLabel=svg.querySelector('.cn-map-inset-label'),insetY=Math.max(582,567+gap+.92*fs);
+      insetLabel?.setAttribute('y',insetY.toFixed(1));
+      svg.setAttribute('viewBox',[atlas.viewBox[0],atlas.viewBox[1],atlas.viewBox[2],Math.max(atlas.viewBox[3],Math.ceil(insetY+.3*fs))].join(' '));
+      for(const {city,count} of top){
+        const [x,y]=city.point,text=city.name.replace(/市$/,'')+' '+number(count);
+        const w=[...text].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?11:6.2),0)*k,h=12*k,dx=6*k;
+        // Right, left, the four corners, then above and below (baseline, anchor).
+        const options=[[x+dx,y+4*k,'start'],[x-dx,y+4*k,'end'],[x+dx,y-6*k,'start'],[x+dx,y+14*k,'start'],
+          [x-dx,y-6*k,'end'],[x-dx,y+14*k,'end'],[x,y-8*k,'middle'],[x,y+16*k,'middle']]
+          .map(([lx,ly,anchor])=>[lx,ly,anchor,{x:anchor==='start'?lx-1:anchor==='end'?lx+1-w:lx-w/2,y:ly-11*k,w,h}]);
+        const own=boxes.find(b=>b.x===x-3&&b.y===y-3);
+        // A label reads as the nearest dot's: Guangzhou's may not sit nearer to Foshan.
+        const reach=(pt,box)=>Math.hypot(pt[0]-Math.max(box.x,Math.min(pt[0],box.x+box.w)),pt[1]-Math.max(box.y,Math.min(pt[1],box.y+box.h)));
+        const pick=options.find(([, , ,box])=>box.x>=0&&box.x+box.w<=atlas.viewBox[2]&&!boxes.some(b=>b!==own&&hits(box,b))
+          &&!top.some(o=>o.city!==city&&reach(o.city.point,box)<reach(city.point,box)+1.5*u));
+        marks.append(node('circle',{cx:x,cy:y,r:2.2,class:'cn-map-city-dot'}));
+        if(!pick)continue;
+        boxes.push(pick[3]);
+        marks.append(node('text',{x:pick[0],y:pick[1],'text-anchor':pick[2],class:'cn-map-city-label'},text));
+      }
+    };
     svg.append(marks);
+    requestAnimationFrame(placeLabels);
+    panel._labelObserver?.disconnect();
+    if(typeof ResizeObserver==='function'){panel._labelObserver=new ResizeObserver(()=>requestAnimationFrame(placeLabels));panel._labelObserver.observe(svg);}
     stage.append(svg);layout.append(stage);
     /* City ranking. Every city with a located role is ranked by the roles
        that name it. A role listed for a metropolitan area counts in each named

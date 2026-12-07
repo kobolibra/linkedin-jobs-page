@@ -33,6 +33,15 @@ const dbtn=document.getElementById('densityToggle');
 dbtn.innerHTML=IC.rows+'<span>紧凑</span>';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce)document.body.classList.add('anim');
+/* Chart text keeps one rendered size at every chart width. SVG text is sized in
+   user units, so each chart SVG carries --u (user units per CSS pixel) and the
+   stylesheet sizes text as calc(px * var(--u)). Kept current on resize/rotation. */
+const chartUnits=typeof ResizeObserver==='function'?new ResizeObserver(entries=>entries.forEach(entry=>setChartUnits(entry.target))):null;
+function setChartUnits(svg){
+  const width=svg.getBoundingClientRect().width,box=svg.viewBox&&svg.viewBox.baseVal;
+  if(width>0&&box&&box.width)svg.style.setProperty('--u',(box.width/width).toFixed(4));
+}
+window.watchChartUnits=svg=>{if(!svg)return;setChartUnits(svg);chartUnits?.observe(svg);};
 const REGIONS={CN:{label:"中国大陆"},HK:{label:"香港"},SG:{label:"新加坡"},OTHER:{label:"其他"}};
 const norm=loc=>{const u=(loc||"OTHER").toUpperCase();return REGIONS[u]?u:"OTHER";};
 const cityOf=job=>{
@@ -957,6 +966,7 @@ async function renderJobScope(raw,mode){
     // a hole in a guide and never draw a guide through visible letterforms.
     distEl._regionProjectionCleanup?.();
     const projectionSvg=distEl.querySelector('.region-time-svg');
+    window.watchChartUnits?.(projectionSvg);
     const projectionLayer=projectionSvg.querySelector('.region-projections');
     let projectionFrame=0,projectionDisposed=false,projectionMarkup='';
     const updateRegionProjections=()=>{
@@ -1188,6 +1198,7 @@ async function renderJobScope(raw,mode){
     sparkEl.innerHTML='<svg class="rhythm-svg" data-chart-kind="stacked-daily" viewBox="0 0 '+SW+' '+SH+
       '" role="img" aria-label="30-day new postings, one column per day stacked by market. Each column provides the exact date and count.">'+
       weekendBands+guides+bars+peakLabel+dateLabels+'</svg>';
+    window.watchChartUnits?.(sparkEl.querySelector('.rhythm-svg'));
     if(window.VizTip){
       const tipFormat={format:d=>window.JobDates.fullDay(d,{weekday:true})};
       const inspectDay=(node,x,y,target=null)=>{

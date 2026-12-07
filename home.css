@@ -725,3 +725,27 @@ body.compact .job .salary-ref{font-size:10px}
   .nj-market-list .nj-market-row{padding-inline:8px;font-size:13px}
   .nj-market-list .nj-market-row:first-child{padding-left:0}
 }
+
+/* =====================================================================
+   Chart type · one rendered scale
+   SVG text is authored in user units, so one font-size used to render
+   smaller on every narrower chart: 9.7px ticks on desktop, 5.6px for the
+   peak value and 6.6px institution names on phones. Each chart SVG now
+   carries --u (user units per CSS pixel), so these are true CSS pixels at
+   every width, the same in both themes.
+   ===================================================================== */
+:root{--chart-tick:11px;--chart-label:11.5px;--chart-count:10px;--chart-title:10px}
+@media (max-width:720px){:root{--chart-tick:10.5px;--chart-label:11px}}
+#dist .region-spark-value,#dist .region-spark-date,
+#spark .rhythm-scale-label,#spark .rhythm-axis-label,[data-theme="dark"] #spark .rhythm-axis-label,
+.bubble-svg .bubble-axis{font-size:calc(var(--chart-tick) * var(--u,1));letter-spacing:0}
+#spark .rhythm-peak-label,
+.bubble-svg .bubble-company,[data-theme="dark"] .bubble-svg .bubble-company,
+.cn-map-city-label{font-size:calc(var(--chart-label) * var(--u,1))}
+.bubble-svg .bubble-company,[data-theme="dark"] .bubble-svg .bubble-company{font-weight:550}
+/* Layout places these on their alphabetic baseline (top30-layout.js). */
+.bubble-svg .bubble-company,.bubble-svg .bubble-total{dominant-baseline:auto}
+.bubble-svg .bubble-total,[data-theme="dark"] .bubble-svg .bubble-total{font-size:calc(var(--chart-count) * var(--u,1))}
+.bubble-svg .bubble-x-title,.bubble-svg .bubble-y-title,
+[data-theme="dark"] .bubble-svg .bubble-x-title,[data-theme="dark"] .bubble-svg .bubble-y-title,
+.cn-map-inset-label,.cn-map-place-label{font-size:calc(var(--chart-title) * var(--u,1))}
