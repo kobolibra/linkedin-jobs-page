@@ -11,27 +11,32 @@ class Response(io.BytesIO):
     status = 200
 
 
+def release_response(request, timeout=20):
+    """Production serving exactly this checkout's release."""
+    url = request if isinstance(request, str) else request.full_url
+    if '/auth/preferences' in url:
+        raise HTTPError(url, 401, 'Unauthorized', {}, io.BytesIO(b'{}'))
+    if '/api/public-preview' in url:
+        root = Path(subject.__file__).parents[1]
+        index = json.loads((root / 'jobs-index.json').read_text('utf-8'))
+        return Response(json.dumps({
+            'jobs': [{'title': 'Public redacted listing', 'employerType': 'unlisted'}],
+            'dataVersion': 'preview-' + index['dataVersion'],
+            'previewOverview': {'total': subject._expected_public_total(index)},
+            **({'employerModeSchema': 1, 'previewOverviewByMode': {
+                'direct': {'total': subject._expected_public_total({**index, 'jobs': [r for r in index['jobs'] if r.get('employerType') == 'direct_employer']})},
+                'agency': {'total': subject._expected_public_total({**index, 'jobs': [r for r in index['jobs'] if r.get('employerType') != 'direct_employer']})},
+            }} if index.get('employerModeSchema') == 1 else {}),
+        }).encode())
+    for name in ('job-applications.js', 'job-applications.css', 'calendar-date.js', 'app.js', 'employer-mode.js', 'next-journey-masthead.css', 'account.js'):
+        if '/' + name in url:
+            return Response((Path(subject.__file__).parents[1] / name).read_bytes())
+    return Response((Path(subject.__file__).parents[1] / 'index.html').read_bytes())
+
+
 class VerificationTests(unittest.TestCase):
     def fetch(self, request, timeout=20):
-        url = request if isinstance(request, str) else request.full_url
-        if '/auth/preferences' in url:
-            raise HTTPError(url, 401, 'Unauthorized', {}, io.BytesIO(b'{}'))
-        if '/api/public-preview' in url:
-            root = Path(subject.__file__).parents[1]
-            index = json.loads((root / 'jobs-index.json').read_text('utf-8'))
-            return Response(json.dumps({
-                'jobs': [{'title': 'Public redacted listing', 'employerType': 'unlisted'}],
-                'dataVersion': 'preview-' + index['dataVersion'],
-                'previewOverview': {'total': subject._expected_public_total(index)},
-                **({'employerModeSchema': 1, 'previewOverviewByMode': {
-                    'direct': {'total': subject._expected_public_total({**index, 'jobs': [r for r in index['jobs'] if r.get('employerType') == 'direct_employer']})},
-                    'agency': {'total': subject._expected_public_total({**index, 'jobs': [r for r in index['jobs'] if r.get('employerType') != 'direct_employer']})},
-                }} if index.get('employerModeSchema') == 1 else {}),
-            }).encode())
-        for name in ('job-applications.js', 'job-applications.css', 'calendar-date.js', 'app.js', 'employer-mode.js', 'next-journey-masthead.css', 'account.js'):
-            if '/' + name in url:
-                return Response((Path(subject.__file__).parents[1] / name).read_bytes())
-        return Response((Path(subject.__file__).parents[1] / 'index.html').read_bytes())
+        return release_response(request, timeout)
 
     def test_exact_assets_and_private_boundary(self):
         with patch.object(subject, 'urlopen', side_effect=self.fetch):
@@ -108,6 +113,85 @@ class VerificationTests(unittest.TestCase):
         with patch.object(subject, 'urlopen', side_effect=fetch):
             with self.assertRaisesRegex(RuntimeError, 'anonymous'):
                 subject.verify()
+
+
+class PropagationTests(unittest.TestCase):
+    """Cloudflare needs seconds to propagate a new Worker version. The 7 Dec
+    deploy (run 47769198774) failed because the edge still served the previous
+    app.js 5 s after `wrangler deploy`; later checks served the new bytes."""
+
+    def setUp(self):
+        self.now, self.slept, self.reports = 0.0, [], []
+
+    def sleep(self, seconds):
+        self.slept.append(seconds)
+        self.now += seconds
+
+    def wait(self, check):
+        return subject.wait_for_release(check, sleep=self.sleep, clock=lambda: self.now, report=self.reports.append)
+
+    def test_previous_build_during_propagation_is_rechecked_until_live(self):
+        seen = []
+        def fetch(request, **kwargs):
+            url = request.full_url
+            # The first two rounds still see the previous build of app.js.
+            if '/app.js?' in url and len([u for u in seen if '/app.js?' in u]) < 2:
+                seen.append(url)
+                return Response(b'previous build')
+            seen.append(url)
+            return release_response(request, **kwargs)
+        with patch.object(subject, 'urlopen', side_effect=fetch):
+            checks, elapsed = self.wait(subject.verify)
+        self.assertEqual(checks, 3)
+        self.assertEqual(self.slept, [2, 3])
+        self.assertEqual(elapsed, 5)
+        self.assertIn('Production asset mismatch: app.js (live sha256', self.reports[0])
+        self.assertIn('Rechecking in 2s', self.reports[0])
+
+    def test_stale_dataset_is_rechecked_too(self):
+        stale = {'n': 0}
+        def fetch(request, **kwargs):
+            if '/api/public-preview' in request.full_url and stale['n'] < 1:
+                stale['n'] += 1
+                return Response(b'{"jobs":[{}],"dataVersion":"preview-old","previewOverview":{"total":1}}')
+            return release_response(request, **kwargs)
+        with patch.object(subject, 'urlopen', side_effect=fetch):
+            self.assertEqual(self.wait(subject.verify)[0], 2)
+
+    def test_release_that_never_arrives_fails_within_the_bound(self):
+        with patch.object(subject, 'urlopen', side_effect=lambda request, **kwargs: Response(b'previous build')):
+            with self.assertRaisesRegex(RuntimeError, r'asset mismatch.*did not serve this release after \d+ checks'):
+                self.wait(subject.verify)
+        self.assertLessEqual(sum(self.slept), subject.PROPAGATION_DEADLINE_S)
+        self.assertGreater(sum(self.slept), subject.PROPAGATION_DEADLINE_S / 2, 'propagation gets minutes, not seconds')
+
+    def test_privacy_boundary_failures_are_never_retried(self):
+        def fetch(request, **kwargs):
+            url = request.full_url
+            if '/api/public-preview' in url:
+                body = json.loads(release_response(request, **kwargs).read())
+                body['jobs'] = [{'title': 'x', 'employerType': 'unlisted', 'descriptionHtml': '<p>private</p>'}]
+                return Response(json.dumps(body).encode())
+            return release_response(request, **kwargs)
+        with patch.object(subject, 'urlopen', side_effect=fetch):
+            with self.assertRaisesRegex(RuntimeError, 'private descriptions'):
+                self.wait(subject.verify)
+        self.assertEqual(self.slept, [])
+
+    def test_client_errors_fail_at_once_and_server_errors_are_retried(self):
+        not_found = HTTPError('https://test', 404, 'Not Found', {}, io.BytesIO(b''))
+        with patch.object(subject, 'urlopen', side_effect=not_found):
+            with self.assertRaises(HTTPError):
+                self.wait(subject.verify)
+        self.assertEqual(self.slept, [])
+        calls = {'n': 0}
+        def flaky(request, **kwargs):
+            calls['n'] += 1
+            if calls['n'] == 1:
+                raise HTTPError(request.full_url, 503, 'Unavailable', {}, io.BytesIO(b''))
+            return release_response(request, **kwargs)
+        with patch.object(subject, 'urlopen', side_effect=flaky):
+            self.assertEqual(self.wait(subject.verify)[0], 2)
 
 
 if __name__ == '__main__':
