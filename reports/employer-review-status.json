@@ -1,22 +1,287 @@
 {
   "version": 1,
-  "sourceCommit": "6971e86411d65da84b83369df8e6bf3f2b7b7265",
+  "sourceCommit": "28db8dee6870433fec11317cfd29e0eb780fef74",
   "summary": {
-    "canonicalJobs": 15492,
-    "indexJobs": 15492,
-    "websiteJobs": 6032,
-    "trackedCompanies": 362,
-    "reviewQueue": 0,
+    "canonicalJobs": 15537,
+    "indexJobs": 15537,
+    "websiteJobs": 6053,
+    "trackedCompanies": 372,
+    "reviewQueue": 10,
     "deferredCompanies": 3,
     "deferredByStatus": {
       "inconclusive": 3
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 10
+    },
+    "queueBySource": {
+      "unlisted": 10
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Aglaia Family Office",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498038435"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498038435"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
+      "company": "Alpine Investment",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4497386819"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497386819"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
+      "company": "CapBridge",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4496199118"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496199118"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
+      "company": "Core Collective",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4439145742"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4439145742"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
+      "company": "Crowne Plaza Hong Kong Causeway Bay",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4497797570"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497797570"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
+      "company": "First Commercial Bank (FCB)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4490285208"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4490285208"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
+      "company": "RSM Stone Forest",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498043095"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498043095"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
+      "company": "Securitas Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4499211595"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499211595"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
+      "company": "Windward",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498952710"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498952710"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
+      "company": "高迪安集团",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498034469"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498034469"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -507,6 +772,32 @@
           "note": "Published role explicitly recruits for a client investment bank; recruiter uses PFCC Group email and describes placement of technical talent at financial clients. Classify agency, not the client bank."
         }
       }
+    },
+    {
+      "company": "Aglaia Family Office",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498038435"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498038435"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
     },
     {
       "company": "Agrocorp International",
@@ -1015,6 +1306,32 @@
           "note": "Official company describes financial-services specialist consulting, consistent with observed asset and wealth management consulting role."
         }
       }
+    },
+    {
+      "company": "Alpine Investment",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4497386819"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497386819"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
     },
     {
       "company": "ALS International",
@@ -4053,6 +4370,32 @@
       }
     },
     {
+      "company": "CapBridge",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-06",
+      "observedJobIds": [
+        "4496199118"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496199118"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
       "company": "Capital One",
       "sourceStatuses": [
         "resolved_observation",
@@ -4331,7 +4674,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -5113,6 +5456,32 @@
       ]
     },
     {
+      "company": "Core Collective",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4439145742"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4439145742"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
       "company": "Covalent Capital",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -5405,6 +5774,32 @@
           "jobStatus": "active"
         }
       ]
+    },
+    {
+      "company": "Crowne Plaza Hong Kong Causeway Bay",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4497797570"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497797570"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
     },
     {
       "company": "Cursor",
@@ -6755,6 +7150,32 @@
       }
     },
     {
+      "company": "First Commercial Bank (FCB)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4490285208"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4490285208"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
       "company": "First Plus Asset Management",
       "sourceStatuses": [
         "resolved_observation",
@@ -7301,7 +7722,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -15140,6 +15561,32 @@
       ]
     },
     {
+      "company": "RSM Stone Forest",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498043095"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498043095"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
+    },
+    {
       "company": "RubberWay",
       "sourceStatuses": [
         "unlisted"
@@ -15276,6 +15723,32 @@
           "note": "企业信息页确认 SCREAME PTE LTD 行业为 Advertising Services（广告服务），结合在招 Senior Media Planner / Media Account Manager 职位，属广告传媒行业，非金融或招聘行业。"
         }
       ]
+    },
+    {
+      "company": "Securitas Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4499211595"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499211595"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
     },
     {
       "company": "Securitas Hong Kong",
@@ -17635,7 +18108,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-06T04:06:06.734649+00:00",
+      "observationAt": "2026-12-07T04:06:06.773740+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -18304,6 +18777,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "Windward",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-06",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498952710"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498952710"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
     },
     {
       "company": "Winner Zone Asset Management Limited",
@@ -19088,7 +19587,33 @@
           "note": "企业工商信息确认高济医药(四川)有限公司位于成都，所属行业为西药批发，经营范围销售药品、医疗器械、保健食品等，属医药批发/零售企业，非金融或招聘服务。"
         }
       ]
+    },
+    {
+      "company": "高迪安集团",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-07",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498034469"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498034469"
+      ],
+      "observationAt": "2026-12-07T04:06:06.773740+00:00"
     }
   ],
-  "generatedAt": "2026-12-06T04:10:00.145767+00:00"
+  "generatedAt": "2026-12-07T04:06:16.822786+00:00"
 }

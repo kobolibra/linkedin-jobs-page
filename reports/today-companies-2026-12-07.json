@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-07",
+  "filter_window": "2026-12-06 12:06 ~ 2026-12-07 12:06 (Beijing)",
+  "target_companies": [
+    {
+      "company": "CapBridge",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-06T10:01:15.804Z"
+    },
+    {
+      "company": "Windward",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-06T10:01:15.804Z"
+    },
+    {
+      "company": "Crowne Plaza Hong Kong Causeway Bay",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-06T22:01:31.746Z"
+    },
+    {
+      "company": "高迪安集团",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Alpine Investment",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Aglaia Family Office",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "RSM Stone Forest",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Core Collective",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Securitas Group",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "First Commercial Bank (FCB)",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    }
+  ],
+  "excluded_companies": [
+    {
+      "company": "Goldman Sachs",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07"
+    },
+    {
+      "company": "Deutsche Bank",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07"
+    },
+    {
+      "company": "HSBC",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07"
+    },
+    {
+      "company": "Millennium",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07"
+    },
+    {
+      "company": "Solactive",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T10:01:15.804Z"
+    },
+    {
+      "company": "摩根大通亚洲咨询(北京)有限公司",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T10:01:15.804Z"
+    },
+    {
+      "company": "Kerry Consulting",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T10:01:15.804Z"
+    },
+    {
+      "company": "Macquarie Group",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T10:01:15.804Z"
+    },
+    {
+      "company": "Ramsey Portia",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T10:01:15.804Z"
+    },
+    {
+      "company": "CITIC Securities International",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T10:01:15.804Z"
+    },
+    {
+      "company": "Standard Chartered",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T15:37:27Z"
+    },
+    {
+      "company": "The CAP Consulting Group Pte Ltd",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T16:01:27.399Z"
+    },
+    {
+      "company": "Convera",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T16:01:27.399Z"
+    },
+    {
+      "company": "DBS Bank",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T21:42:32Z"
+    },
+    {
+      "company": "Bank of Communications Co.,Ltd.",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T22:01:31.746Z"
+    },
+    {
+      "company": "Taylor Root",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T22:01:31.746Z"
+    },
+    {
+      "company": "Nomura",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-06T22:01:31.746Z"
+    },
+    {
+      "company": "ConnectedGroup",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Pacific Focus",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Alpha Access Limited",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Drake International – Singapore",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "MUFG Investor Services",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Adecco",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Hudson Talent Solutions",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Randstad Singapore",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    },
+    {
+      "company": "Evolution Singapore",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T04:01:39.590Z"
+    }
+  ],
+  "total_target": 10,
+  "total_excluded": 26,
+  "total_today_jobs": 69,
+  "total_all_jobs": 15537
+}
