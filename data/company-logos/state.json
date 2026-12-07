@@ -14209,5 +14209,34 @@
         "deferred": true
       }
     ]
+  },
+  "cpic investment management (h.k.) company ltd.": {
+    "name": "CPIC Investment Management (H.K.) Company Ltd.",
+    "checkedAt": "2026-12-07T22:02:44.912676+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498499577",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498499577",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4498499577",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498499577",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498499577",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.91169382431925,
+        "deferred": true
+      }
+    ]
   }
 }
