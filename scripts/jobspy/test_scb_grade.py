@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from build_frontend_payload import build
-from scb_grade import RSS_STAGING, SNAPSHOT, grade_for_job, load_grades
+from scb_grade import RSS_STAGING, SNAPSHOT, grade_for_job, load_grade_candidates
 
 
 def official(req, city, grade, market='CN', title='Analyst', enabled=True):
@@ -41,7 +41,7 @@ class ScbGradesTest(unittest.TestCase):
                 official('13', 'Suzhou', 'BAND 5'),
                 official('14', 'Suzhou', 'Managing Director'),
             ])
-            grades = load_grades(root)
+            grades = load_grade_candidates(root)
             self.assertEqual(grade_for_job(listing('天津', title=' analyst '), grades), 'Band 4')
             self.assertEqual(grade_for_job(listing('Downtown Core', 'SG', 'Standard Chartered Singapore'), grades), 'Band 5')
             self.assertEqual(grade_for_job(listing('Kwun Tong', 'HK'), grades), 'Band 6')
@@ -65,13 +65,44 @@ class ScbGradesTest(unittest.TestCase):
             self.assertEqual(rows[3]['globalGrade'], 'Band 7')
             self.assertNotIn('globalGrade', rows[4])
 
+    def test_mainland_areas_combine_exact_city_matches(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            title = 'Senior Relationship Manager, Priority'
+            self.write_snapshot(root, [
+                official('1', 'Suzhou', 'Band 7', title=title),
+                official('2', 'Shanghai', 'Band 4', title=title),
+                official('3', 'Guangzhou', 'Band 10'),
+                official('4', 'Guangzhou', 'Band 8'),
+                official('5', 'Foshan', 'Band 8'),
+                official('6', 'Foshan', 'Other'),
+                official('7', 'Zhoushan', 'Managing Director'),
+                official('8', 'Hangzhou', 'Band 5'),
+            ])
+            grades = load_grade_candidates(root)
+            cases = [
+                (listing('Changzhou-Wuxi-Suzhou Metropolitan Area', title=title), 'Band 7'),
+                (listing('Guangzhou–Foshan Metropolitan Area'), 'Band 8 / 10'),
+                (listing('Ningbo-Zhoushan Area'), 'Managing Director'),
+                (listing('Greater Hangzhou Area'), 'Band 5'),
+                ({**listing(None, title=title), 'locationRaw': 'Changzhou–Wuxi–Suzhou Metropolitan Area, China'}, 'Band 7'),
+                ({**listing('Foshan'), 'locationRaw': 'Guangzhou-Foshan Metropolitan Area'}, 'Band 8'),
+                (listing('Changzhou-Wuxi-Suzhou Metropolitan Area'), None),
+                (listing('Yangtze River Delta Metropolitan Area', title=title), None),
+                (listing('Guangzhou-Foshan Metropolitan Area', company='HSBC'), None),
+                (listing('Guangzhou-Foshan Metropolitan Area', market='SG'), None),
+            ]
+            for job, expected in cases:
+                with self.subTest(city=job.get('city'), title=job['title'], company=job['company'], market=job['location']):
+                    self.assertEqual(grade_for_job(job, grades), expected)
+
     def test_duplicate_requisition_fails_the_build(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             row = official('1', 'Tianjin', 'Band 4')
             self.write_snapshot(root, [row, row])
             with self.assertRaisesRegex(ValueError, 'duplicate SCB grade'):
-                load_grades(root)
+                load_grade_candidates(root)
 
     def test_jobs_staging_takes_precedence_over_bootstrap(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -80,8 +111,8 @@ class ScbGradesTest(unittest.TestCase):
             staging = root / RSS_STAGING
             staging.parent.mkdir(parents=True)
             staging.write_text(json.dumps({'jobs': []}), encoding='utf-8')
-            self.assertEqual(grade_for_job(listing('Tianjin'), load_grades(root)), 'Band 5')
+            self.assertEqual(grade_for_job(listing('Tianjin'), load_grade_candidates(root)), 'Band 5')
             staging.write_text(json.dumps({'jobs': [], 'scbGlobalGrades': {'schemaVersion': 1, 'jobs': [
                 official('1', 'Tianjin', 'Band 4'),
             ]}}), encoding='utf-8')
-            self.assertEqual(grade_for_job(listing('Tianjin'), load_grades(root)), 'Band 4')
+            self.assertEqual(grade_for_job(listing('Tianjin'), load_grade_candidates(root)), 'Band 4')

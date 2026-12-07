@@ -21,7 +21,7 @@ CHINA_CITIES = {
     'Jinan': '济南', 'Fuzhou': '福州', 'Zhengzhou': '郑州', 'Nanchang': '南昌',
     'Taiyuan': '太原', 'Harbin': '哈尔滨', 'Changchun': '长春', 'Haikou': '海口',
     'Wenzhou': '温州', 'Dongguan': '东莞', 'Jinhua': '金华', 'Shaoxing': '绍兴',
-    'Nantong': '南通', 'Yantai': '烟台', 'Shijiazhuang': '石家庄',
+    'Nantong': '南通', 'Yantai': '烟台', 'Shijiazhuang': '石家庄', 'Zhoushan': '舟山',
 }
 CITY_ALIASES = {
     alias.casefold(): city
@@ -29,6 +29,7 @@ CITY_ALIASES = {
     for alias in (city, chinese, chinese + '市')
 }
 PUNCTUATION = str.maketrans({'’': "'", '‘': "'", '‐': '-', '‑': '-', '–': '-', '—': '-'})
+CITY_AREA = re.compile(r'(?:greater )?(.+?) (?:metropolitan |metro )?area')
 
 
 def normalize_title(value):
@@ -41,16 +42,19 @@ def cities(market, location):
         return {MARKET_LABELS[market]}
     if market != 'CN':
         return set()
-    location = unicodedata.normalize('NFKC', str(location or '')).translate(PUNCTUATION)
     matches = set()
-    for segment in location.split('|'):
-        city = CITY_ALIASES.get(segment.split(',', 1)[0].strip().casefold())
-        if city:
+    for segment in normalize_title(location).split('|'):
+        name = segment.split(',', 1)[0].strip()
+        if city := CITY_ALIASES.get(name):
             matches.add(city)
+        elif area := CITY_AREA.fullmatch(name):
+            for component in area[1].split('-'):
+                if city := CITY_ALIASES.get(component.strip()):
+                    matches.add(city)
     return matches
 
 
-def load_grades(root):
+def load_grade_candidates(root):
     path = root / SNAPSHOT
     staging = root / RSS_STAGING
     document = None
@@ -83,27 +87,23 @@ def load_grades(root):
             for city in cities(market, row.get('city')):
                 candidates[(title, city)].add(value)
 
-    grades = {}
-    for key, values in candidates.items():
-        bands = sorted(
-            (match[1] for value in values if (match := re.fullmatch(r'band ([1-9][0-9]*)', value))),
-            key=lambda number: (len(number), number),
-        )
-        labels = []
-        if bands:
-            labels.append('Band ' + ' / '.join(bands))
-        if 'managing director' in values:
-            labels.append('Managing Director')
-        if labels:
-            grades[key] = ' / '.join(labels)
-    return grades
+    return candidates
 
 
-def grade_for_job(job, grades):
+def grade_for_job(job, candidates):
     if normalize_company(job.get('company')) not in ('standard chartered', 'standard chartered singapore'):
         return None
     market = str(job.get('location') or '').upper()
     locations = cities(market, job.get('city')) or cities(market, job.get('locationRaw'))
-    if len(locations) == 1:
-        return grades.get((normalize_title(job.get('title')), next(iter(locations))))
-    return None
+    title = normalize_title(job.get('title'))
+    values = {value for city in locations for value in candidates.get((title, city), ())}
+    bands = sorted(
+        (match[1] for value in values if (match := re.fullmatch(r'band ([1-9][0-9]*)', value))),
+        key=lambda number: (len(number), number),
+    )
+    labels = []
+    if bands:
+        labels.append('Band ' + ' / '.join(bands))
+    if 'managing director' in values:
+        labels.append('Managing Director')
+    return ' / '.join(labels) if labels else None

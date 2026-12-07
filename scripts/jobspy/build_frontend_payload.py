@@ -13,7 +13,7 @@ from pathlib import Path
 
 from linkedin_ids import linkedin_job_id
 from jev_preprocess import build_boilerplate_table, preprocess
-from scb_grade import grade_for_job, load_grades as load_scb_grades
+from scb_grade import grade_for_job, load_grade_candidates
 from track_jd_changes import formatted_diff
 from bs4 import BeautifulSoup
 
@@ -78,12 +78,12 @@ def build(source: Path, index_out: Path, details_out: Path, boilerplate_out: Pat
         "title", "company", "link", "location", "locationRaw", "city",
         "jobStatus", "pushTime", "firstSeen", "postingLastDate", "expiredAt", "expiredReason", "salary", "salaryPrevious", "salaryHistory",
     )
-    scb_grades = load_scb_grades(source.parent)
+    scb_grade_candidates = load_grade_candidates(source.parent)
     for job in rows:
         if not isinstance(job, dict):
             continue
         item = {key: job.get(key) for key in index_fields if key in job}
-        if grade := grade_for_job(job, scb_grades):
+        if grade := grade_for_job(job, scb_grade_candidates):
             item['globalGrade'] = grade
         if employer_types is not None:
             company = job.get("company")
