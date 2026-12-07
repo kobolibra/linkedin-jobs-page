@@ -94,6 +94,33 @@ async function desktop(browser,engine,theme){
   assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
   assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its celadon-blue line');
   assert.ok(density.stats.every(s=>!s.clipped),'no metric is clipped: '+JSON.stringify(density.stats));
+  // One grid: the hero's rule, the ledger's columns and the figures' divider share the same lines,
+  // and the hero's two columns share a top line and a foot line (baselines measured from glyph boxes).
+  const grid=await page.evaluate(()=>{
+   const box=s=>document.querySelector(s).getBoundingClientRect();
+   const cv=document.createElement('canvas').getContext('2d');
+   const baseline=(el,last)=>{
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),texts=[];
+    for(let t=walker.nextNode();t;t=walker.nextNode())if(t.data.trim())texts.push(t);
+    const t=last?texts[texts.length-1]:texts[0],c=getComputedStyle(t.parentElement);
+    cv.font=c.fontStyle+' '+c.fontWeight+' '+c.fontSize+' '+c.fontFamily;
+    const i=last?t.data.trimEnd().length-1:t.data.search(/\S/),range=document.createRange();range.setStart(t,i);range.setEnd(t,i+1);
+    const rects=range.getClientRects();return rects[rects.length-1].top+cv.measureText('H').fontBoundingBoxAscent;
+   };
+   const stats=box('.stats');
+   return {width:stats.width,left:stats.left,cells:[...document.querySelectorAll('.stats .stat')].map(n=>n.getBoundingClientRect().left),
+    panel:box('.nj-market-panel').left,market:box('.analytics-card > .ac-col-market').left,
+    rowText:document.querySelector('.nj-market-row .nj-market-index').getBoundingClientRect().left,browse:box('.nj-browse-roles').left,
+    top:[baseline(document.querySelector('.nj-eyebrow')),baseline(document.querySelector('.nj-market-heading'))],
+    foot:[baseline(document.querySelector('.nj-title'),true),baseline(document.querySelector('.nj-market-statement'),true)]};
+  });
+  assert.equal(grid.cells.length,4,'the ledger has four metric columns');
+  grid.cells.forEach((x,i)=>assert.ok(Math.abs(x-(grid.left+grid.width*i/4))<=1,'ledger column '+i+' on the quarter line: '+JSON.stringify(grid)));
+  assert.ok(Math.abs(grid.panel-grid.cells[3])<=1,'hero rule continues the last ledger rule: '+JSON.stringify(grid));
+  assert.ok(Math.abs(grid.market-grid.cells[2])<=1,'figure divider continues the middle ledger rule: '+JSON.stringify(grid));
+  assert.ok(Math.abs(grid.browse-grid.rowText)<=1,'Browse all roles sits in the coverage column: '+JSON.stringify(grid));
+  assert.ok(Math.abs(grid.top[0]-grid.top[1])<=1,'kicker and coverage heading share a baseline: '+JSON.stringify(grid.top));
+  assert.ok(Math.abs(grid.foot[0]-grid.foot[1])<=1.5,'headline and statement end on one baseline: '+JSON.stringify(grid.foot));
   assert.equal(density.top30Open,false,'Top 30 starts folded so the job list stays close to the fold');
   const toolbarTop=await page.evaluate(()=>Math.round(document.querySelector('.toolbar').getBoundingClientRect().top+scrollY));
   assert.ok(toolbarTop<1700,'job-list controls stay within two screens on desktop: '+toolbarTop);

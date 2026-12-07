@@ -137,6 +137,40 @@ test('the reader\'s theme is applied before first paint and the browser chrome f
   assert.match(headers, /\/assets\/fonts\/next-journey-serif-\*\n\s+Cache-Control: public, max-age=31536000, immutable/);
 });
 
+test('the numbers are a four-column ledger; provenance is a footnote, the folio titles the ledger', () => {
+  const stats = index.slice(index.indexOf('<div class="stats'), index.indexOf('<p class="nj-numbers-foot'));
+  assert.deepEqual([...stats.matchAll(/<div class="stat ([^"]+)">/g)].map(m => m[1].split(' ').pop()), ['stat-postings', 'stat-orgs', 'stat-week', 'stat-age']);
+  assert.doesNotMatch(index, /stat-meta-group|stat-status|class="stat-meta"/, 'freshness and visits no longer sit in a fifth, different column');
+  const foot = index.slice(index.indexOf('<p class="nj-numbers-foot'), index.indexOf('</p>', index.indexOf('<p class="nj-numbers-foot')));
+  for (const part of ['class="nj-source">Source <span aria-hidden="true">/</span> LinkedIn</span>', 'id="stat-updated"', 'Last Updated', 'Visits', 'id="busuanzi_value_site_pv"']) {
+    assert.ok(foot.includes(part), 'footnote carries ' + part);
+  }
+  const folio = index.slice(index.indexOf('<div class="nj-masthead-folio">'), index.indexOf('</div>', index.indexOf('<div class="nj-masthead-folio">')));
+  assert.ok(folio.indexOf('nj-data-intro') >= 0 && folio.indexOf('nj-data-intro') < folio.indexOf('nj-browse-roles'), 'the ledger title leads the folio');
+  assert.doesNotMatch(folio, /nj-source/);
+  const band = home.slice(home.indexOf('/* ---------- Metric band'), home.indexOf('/* ---------- Figure frame'));
+  assert.match(band, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\);/);
+  // The ledger stays in the quiet fine-line system the owner chose ("Make metric divider quiet").
+  assert.doesNotMatch(band, /border-top:1px solid var\(--h-ink\)/);
+  // Only the signed figure carries the trend colour.
+  assert.match(band, /\.stat-note\[data-trend="down"\] \.stat-delta\{color:var\(--h-down\)\}/);
+  assert.doesNotMatch(home, /\.stat-note\[data-trend="(?:up|down)"\]\{color/);
+  assert.match(app, /delta\.className='stat-delta';/);
+  assert.match(app, /\(change>0\?'\+':'\\u2212'\)/);
+});
+
+test('one grid: the hero splits 3:1 over the same measure as the four-column ledger', () => {
+  const grid = home.slice(home.indexOf('/* ---------- First-screen grid'), home.indexOf('/* ---------- Metric band'));
+  assert.match(grid, /--nj-measure:min\(1016px,calc\(100vw - 79px\)\);/);
+  assert.match(grid, /--nj-title-fs:clamp\(48px,calc\(25\.6px \+ \.0673 \* var\(--nj-measure\)\),94px\);/);
+  assert.match(grid, /@media \(min-width:1000px\)\{\s*\.nj-hero-grid,\.nj-hero-grid\[class\],\.nj-masthead-folio\{grid-template-columns:minmax\(0,3fr\) minmax\(0,1fr\)\}/);
+  // The panel's foot padding puts the statement's last baseline on the headline's.
+  assert.match(grid, /padding-bottom:calc\(var\(--nj-hero-foot\) \+ var\(--nj-title-fs\) \* \.1395 - var\(--nj-statement-fs\) \* var\(--nj-statement-foot\)\)/);
+  for (const [lh, foot] of [...grid.matchAll(/--nj-statement-lh:([\d.]+);--nj-statement-foot:([\d.]+)/g)].map(m => [+m[1], +m[2]])) {
+    assert.ok(Math.abs((lh + 0.335 - 1.036) / 2 - foot) < 1e-4, `baseline offset ${foot} matches line-height ${lh}`);
+  }
+});
+
 test('phones get the same masthead content, reflowed so the figures fit', () => {
   const list = index.match(/<div class="nj-market-list">([\s\S]*?)<\/div>/)?.[1] || '';
   assert.deepEqual([...list.matchAll(/class="nj-market-row" data-region="(\w+)"/g)].map(m => m[1]), ['CN', 'HK', 'SG']);

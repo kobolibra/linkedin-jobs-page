@@ -532,7 +532,13 @@ function renderHeadline(allRows,chartRows){
   if(weekNote){weekNote.textContent='new roles in the last 7 calendar days';delete weekNote.dataset.trend;}
   if(weekNote&&flow&&flow.prior>0){
     const change=(flow.current-flow.prior)/flow.prior*100,flat=Math.abs(change)<0.5;
-    weekNote.textContent=flat?'level with the prior 7 days':(change>0?'▲ ':'▼ ')+Math.abs(change).toFixed(0)+'% vs the prior 7 days';
+    if(flat)weekNote.textContent='level with the prior 7 days';
+    else{
+      // Only the signed figure carries the trend colour; the comparison reads as context.
+      const delta=document.createElement('span');delta.className='stat-delta';
+      delta.textContent=(change>0?'+':'\u2212')+Math.abs(change).toFixed(0)+'%';
+      weekNote.replaceChildren(delta,' vs the prior 7 days');
+    }
     weekNote.dataset.trend=flat?'flat':change>0?'up':'down';
   }
   const age=meanOf(ages),ageEl=document.getElementById("stat-age");
