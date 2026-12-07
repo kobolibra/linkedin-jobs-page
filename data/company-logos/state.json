@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-07T04:11:58.753658+00:00",
+    "checkedAt": "2026-12-07T10:02:22.594718+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-07T04:11:57.436615+00:00",
+    "checkedAt": "2026-12-07T10:02:19.637278+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14132,5 +14132,53 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQH3o70Oh-qOWw/company-logo_100_100/company-logo_100_100/0/1637829435631/gold_taiyuen_group_logo?e=2147483647&v=beta&t=u9hLWLKbR8XqM1YZgdwpYpqmcCKl7z374k8h3Zzyo9U",
     "companyUrl": "https://cn.linkedin.com/company/gold-taiyuen-group",
     "sourceJobId": "4498034469"
+  },
+  "blockunion": {
+    "name": "BlockUnion",
+    "checkedAt": "2026-12-07T10:02:09.356686+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "38758c8dbb65c233658c632c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHLni2Pim-PyA/company-logo_100_100/B56aFDfP4.G4AI-/0/1792133627782/ethhkhub_logo?e=2147483647&v=beta&t=7hI80t-1PucR2D-42fWJmpE09S7zlpITMgDj6BHFJfQ",
+    "companyUrl": "https://www.linkedin.com/company/blockunionhk",
+    "sourceJobId": "4498031979"
+  },
+  "hso": {
+    "name": "HSO",
+    "checkedAt": "2026-12-07T10:02:10.619715+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "1cb1503aaf77a7f6ae7d6e53.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQGmYTnKFqmXUA/company-logo_100_100/company-logo_100_100/0/1687938602832/hso_logo?e=2147483647&v=beta&t=_7-lb-4A75tk00FkBHaKMrXfJePQvmkNnvAgJlIABis",
+    "companyUrl": "https://nl.linkedin.com/company/hso",
+    "sourceJobId": "4498999940"
+  },
+  "meridian capital asia": {
+    "name": "Meridian Capital Asia",
+    "checkedAt": "2026-12-07T10:02:13.571364+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "fbb3bcff95dff957384db623.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQEdcMQ7rjE8ag/company-logo_100_100/company-logo_100_100/0/1631364610154?e=2147483647&v=beta&t=1rMa30MmoRyjrs85gMMbvoJRyeMvIGDnvIi1eJtcA0c",
+    "companyUrl": "https://sg.linkedin.com/company/meridian-capital-asia",
+    "sourceJobId": "4497779983"
+  },
+  "rental hygiene services": {
+    "name": "Rental Hygiene Services",
+    "checkedAt": "2026-12-07T10:02:16.578276+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "429bd4540e9fd0622068726e.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQEypzhd21WH5A/company-logo_100_100/B4DZVm2SJYHkAU-/0/1741187262555?e=2147483647&v=beta&t=ct92nfeSaNl1IQtN-zpknOtMNoq_AtPerWGM_jrV-lM",
+    "companyUrl": "https://www.linkedin.com/company/rhs-sg",
+    "sourceJobId": "4498061810"
   }
 }
