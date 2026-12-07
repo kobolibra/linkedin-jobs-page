@@ -83,7 +83,7 @@ test('About uses homepage vocabulary with one product thesis and six coherent se
  assert.doesNotMatch(about,/See the market\.|Understand the market|Start with the wider view|Know where you stand|see the bigger picture|Narrow the field|More than a saved list/);
  assert.doesNotMatch(about,/class="about-start-nav"|class="about-closing"/);
  assert.match(styles,/\.about-facts\{/);
- assert.match(about,/\/about\.css\?v=13/);
+ assert.match(about,/\/about\.css\?v=14/);
 });
 test('About states source, update limitations and unsupported work explicitly',()=>{
  const about=readFileSync(new URL('../about.html',import.meta.url),'utf8');

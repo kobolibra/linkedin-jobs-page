@@ -28,6 +28,8 @@ on:
       - 'favicon.ico'
       - 'apple-touch-icon.png'
       - 'assets/next-journey-*'
+      - 'assets/fonts/**'
+      - '_headers'
       - 'index.html'
       - 'login.html'
       - 'privacy.html'

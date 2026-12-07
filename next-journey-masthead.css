@@ -15,7 +15,7 @@
 .nj-hero-left{min-width:0}
 .nj-eyebrow{display:flex;align-items:center;gap:13px;margin:0;font-size:10px;font-weight:600;line-height:1.4;letter-spacing:.045em;color:var(--nj-secondary);white-space:nowrap}
 .nj-eyebrow-line{width:24px;height:1px;background:var(--nj-accent);flex:0 0 24px}
-.masthead .nj-title{position:static;margin:25px 0 0;padding:0;color:var(--nj-ink);font-family:"Source Serif 4",Georgia,serif;font-size:clamp(42px,5.65vw,76px);font-weight:400;font-style:normal;font-optical-sizing:auto;line-height:1.045;letter-spacing:-.047em;white-space:nowrap}
+.masthead .nj-title{position:static;margin:25px 0 0;padding:0;color:var(--nj-ink);font-family:"Next Journey Serif","Source Serif 4",Georgia,serif;font-size:clamp(42px,5.65vw,76px);font-weight:400;font-style:normal;font-optical-sizing:auto;line-height:1.045;letter-spacing:-.047em;white-space:nowrap}
 .nj-title-period{color:var(--nj-accent)}
 .nj-market-panel{min-width:0;padding-left:24px;border-left:1px solid var(--nj-rule)}
 .nj-market-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:10px;line-height:1.5;letter-spacing:.035em;font-weight:600;color:var(--nj-secondary)}
@@ -23,7 +23,7 @@
 .nj-market-row{display:flex;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--nj-rule);color:var(--nj-body);font-size:13.5px;font-weight:500;line-height:1.5}
 .nj-market-index{flex:0 0 24px;color:var(--nj-secondary);font:500 11px/1.5 var(--mono);font-variant-numeric:tabular-nums}
 /* One quiet editorial voice; the final line closes the thought, without a size jump. */
-.nj-market-statement{display:flex;flex-direction:column;gap:0;margin:22px 0 0;color:var(--nj-body);font:400 clamp(17px,1.4vw,19px)/1.45 "Source Serif 4",Georgia,serif;font-optical-sizing:auto;letter-spacing:-.012em;text-wrap:pretty}
+.nj-market-statement{display:flex;flex-direction:column;gap:0;margin:22px 0 0;color:var(--nj-body);font:400 clamp(17px,1.4vw,19px)/1.45 "Next Journey Serif","Source Serif 4",Georgia,serif;font-optical-sizing:auto;letter-spacing:-.012em;text-wrap:pretty}
 .nj-market-statement span,.nj-market-statement span:first-child{display:block;margin:0;color:inherit;font:inherit;letter-spacing:inherit}
 .nj-market-statement span+span{margin-top:0}
 .nj-market-statement span:last-child{margin-top:3px;color:var(--nj-ink);font-style:italic;font-weight:500;letter-spacing:-.015em}
