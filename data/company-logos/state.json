@@ -14267,5 +14267,34 @@
         "deferred": true
       }
     ]
+  },
+  "fastspring": {
+    "name": "FastSpring",
+    "checkedAt": "2026-12-08T04:12:10.363795+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496819257",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496819257",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4496819257",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496819257",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496819257",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.203318397402604,
+        "deferred": true
+      }
+    ]
   }
 }
