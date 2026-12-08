@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-08T16:02:21.383576+00:00",
+    "checkedAt": "2026-12-08T22:02:19.377635+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-08T16:02:18.399806+00:00",
+    "checkedAt": "2026-12-08T22:02:16.529960+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14329,5 +14329,17 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQEkT7lO3z21og/company-logo_100_100/B4EZwaP0a7KAAQ-/0/1769966880822/teciem_logo?e=2147483647&v=beta&t=SnM44pH2vAAPLuqFhEkfQ62U29GIUREU_DpY7uvPNRU",
     "companyUrl": "https://uk.linkedin.com/company/teciem",
     "sourceJobId": "4497436287"
+  },
+  "hong kong economic journal": {
+    "name": "Hong Kong Economic Journal",
+    "checkedAt": "2026-12-08T22:02:15.136912+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "d90a33679872baffb2d6de19.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQH33fXn0OsCyA/company-logo_100_100/B4DZrnPsplGwAQ-/0/1764816243875/hkej_logo?e=2147483647&v=beta&t=gxM244RliFLtgDZKpf4plQRtyENUhVtJ8BBQIsWCNj0",
+    "companyUrl": "https://hk.linkedin.com/company/hkej",
+    "sourceJobId": "4496887604"
   }
 }
