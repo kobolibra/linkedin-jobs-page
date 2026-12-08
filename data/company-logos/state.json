@@ -14296,5 +14296,82 @@
         "deferred": true
       }
     ]
+  },
+  "atradius collections": {
+    "name": "Atradius Collections",
+    "checkedAt": "2026-12-08T10:08:23.156572+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "adfade77f6e865eb25119f17.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQGeBJ28QvZypQ/company-logo_100_100/B4EaGhk8D9KYAI-/0/1793712177669/atradius_collections_logo?e=2147483647&v=beta&t=-GyxG7m1AQ9b_kf0i3pp2oQOSMVjk_pn72F9ILZB1cs",
+    "companyUrl": "https://nl.linkedin.com/company/atradius-collections",
+    "sourceJobId": "4496853189"
+  },
+  "ironfx": {
+    "name": "IronFX",
+    "checkedAt": "2026-12-08T10:08:24.631810+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "3509ff504122ec9d6bd3f656.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQGbFeJbrrxobw/company-logo_100_100/B4DZt9ZVppHQAQ-/0/1767335353316/ironfx_logo?e=2147483647&v=beta&t=i_ThtUvtDE0pG-wXVn_ld7ntEqkf1hwQkY7Ej0jfDD8",
+    "companyUrl": "https://uk.linkedin.com/company/ironfx",
+    "sourceJobId": "4496475931"
+  },
+  "lingjun investment , llp": {
+    "name": "Lingjun Investment , LLP",
+    "checkedAt": "2026-12-08T10:08:27.560990+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "2614e2a4bf27109a1bede262.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHoG6MTuuqBKw/company-logo_100_100/company-logo_100_100/0/1687314982368/lingjuninvest_logo?e=2147483647&v=beta&t=enJzHaPwIay6fqBEAGoBPpctCPoYworh6gQzkiAWCfc",
+    "companyUrl": "https://cn.linkedin.com/company/lingjuninvest",
+    "sourceJobId": "4496894936"
+  },
+  "yau wai international asset management company limited": {
+    "name": "Yau Wai International Asset Management Company Limited",
+    "checkedAt": "2026-12-08T10:08:30.564375+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "34d6278a4fddcf464e368ef5.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQFXyJx9a7Bv6g/company-logo_100_100/company-logo_100_100/0/1630629895240?e=2147483647&v=beta&t=a1MQvniVpyGJg9QtOzQ72AU_F4kQF8kN0TsdShwdgO4",
+    "companyUrl": "https://hk.linkedin.com/company/yau-wai-international-asset-management-company-limited",
+    "sourceJobId": "4498082963"
+  },
+  "海思科医药集团股份有限公司": {
+    "name": "海思科医药集团股份有限公司",
+    "checkedAt": "2026-12-08T10:08:33.564559+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496831502",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496831502",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4496831502",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496831502",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496831502",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.26530426723642,
+        "deferred": true
+      }
+    ]
   }
 }
