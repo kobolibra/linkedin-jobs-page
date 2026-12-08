@@ -14238,5 +14238,34 @@
         "deferred": true
       }
     ]
+  },
+  "cathay service subsidiaries": {
+    "name": "Cathay Service Subsidiaries",
+    "checkedAt": "2026-12-08T04:02:00.659726+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496839092",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496839092",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4496839092",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496839092",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496839092",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.587572381712874,
+        "deferred": true
+      }
+    ]
   }
 }
