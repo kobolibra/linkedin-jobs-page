@@ -310,10 +310,12 @@ class LinkedInSession(requests.Session):
                         blocked = blocked or block_page("", response.headers.get("Location", ""))
                     retry_after = (retry_after_seconds(response.headers.get("Retry-After"))
                                    if status in (429, 500, 502, 503, 504) else None)
-                    # A list 429 without a server hint defers this employer,
-                    # not every employer on the runner. Keep shared pacing and
-                    # the persistent-failure circuit; never invent a host ban.
-                    rate_limit_delay = (retry_after if retry_after is not None else 0 if stage == 'search' and query else self.coordinator.fallback_429_delay(url)) if status == 429 else None
+                    rate_limit_delay = None
+                    if status == 429:
+                        # A deferred employer must still pause other requests to the host.
+                        rate_limit_delay = retry_after
+                        if rate_limit_delay is None:
+                            rate_limit_delay = self.coordinator.fallback_429_delay(url)
                     record_event(**self.context, host=host_key(url), status=status, attempt=attempt, requestKey=request_key,
                                  outcome="blocked" if blocked else "rate_limited" if status == 429 else "response",
                                  retryAfterSeconds=retry_after,

@@ -162,7 +162,7 @@ class PolicyTests(unittest.TestCase):
         self.addCleanup(session.close)
         return session
 
-    def test_deferred_page_yields_to_other_company_then_resumes_same_query(self):
+    def test_deferred_page_pauses_other_company_then_resumes_same_query(self):
         first, other = self.scoped('A'), self.scoped('B')
         with patch('requests.Session.request', side_effect=[response(429), response(), response()]) as get, patch('linkedin_http.random.uniform', return_value=0):
             with self.assertRaises(RequestStopped) as stopped: first.get('https://www.linkedin.com')
@@ -170,7 +170,7 @@ class PolicyTests(unittest.TestCase):
             self.assertEqual(stopped.exception.retry_at, 60)
             self.assertEqual(self.now, 0)  # No inline retry or blocking sleep.
             other.get('https://www.linkedin.com')
-            self.assertEqual(self.now, 0)  # No client-invented host pause when switching employer.
+            self.assertEqual(self.now, 30)  # Missing Retry-After still pauses all company searches.
             first.get('https://www.linkedin.com')
             self.assertEqual(self.now, 60)
             self.assertEqual(get.call_count, 3)
@@ -190,7 +190,7 @@ class PolicyTests(unittest.TestCase):
                 with self.assertRaises(RequestStopped) as stopped: session.get('https://www.linkedin.com')
                 self.assertEqual(stopped.exception.recoverable, index < 5)
             self.assertEqual(get.call_count, 6)
-        self.assertEqual(self.sleeps, [])
+        self.assertEqual(self.sleeps, [30, 60, 120, 120, 120])
 
     def test_recovery_pacing_is_bounded_and_restored_after_five_healthy_responses(self):
         coordinator = Coordinator(self.coordinator.path, clock=lambda:self.now, sleep=self.coordinator.sleep)
