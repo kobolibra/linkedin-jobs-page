@@ -178,6 +178,7 @@ async function renderLeft(page,chartData,theme){
    chartKind:svg?.dataset.chartKind,dayBins:Number(svg?.dataset.dayBins),
    regionFinals:Object.fromEntries(['hk','sg','cn'].map(k=>[k,Number(svg?.getAttribute('data-region-'+k))])),
    finalTotal:Number(svg?.dataset.finalTotal),
+   carryIn:Number(svg?.dataset.carryIn),
    axisMax:Number(svg?.dataset.axisMax),
    chartAria:svg?.getAttribute('aria-label')||'',
    otherSeries:document.querySelectorAll('#dist .region-series.other').length,
@@ -392,8 +393,11 @@ async function renderLeft(page,chartData,theme){
       (chartData.some(j=>['SG','HK','CN'].includes(j.location)&&new Date(j.firstSeen).getTime()>=Date.parse('2025-12-31T16:00:00Z'))
         ?Date.parse('2025-12-31T16:00:00Z'):-Infinity)).length,
   '2026 timeline includes every available SG/HK/CN record, without OTHER or pre-2026 anomalies');
- assert.equal(quality.finalTotal,quality.pointTotal,
-  'rightmost cumulative stacked total equals the count of all included active roles');
+ assert.equal(quality.carryIn,
+  chartData.filter(r=>['SG','HK','CN'].includes(r.location)&&Number.isFinite(new Date(r.firstSeen).getTime())).length-quality.pointTotal,
+  'roles first recorded before the plotted calendar are carried in as the starting level');
+ assert.equal(quality.finalTotal,quality.pointTotal+quality.carryIn,
+  'rightmost cumulative stacked total equals the count of every active SG/HK/CN role');
  assert.equal(quality.regionFinals.hk+quality.regionFinals.sg+quality.regionFinals.cn,quality.finalTotal,
   'the three final regional layers must sum to the y-axis endpoint');
  assert.ok(quality.axisMax>=quality.finalTotal,
@@ -772,8 +776,10 @@ try{
  for(const [width,theme] of [[1440,'light'],[1440,'dark'],[390,'light']]){
   const productionPage=await make(width,theme);
   const visual=await renderLeft(productionPage,liveRows,theme);
-  assert.equal(visual.finalTotal,valid2026.length,
-   'real production y-axis must end at the sum of all first-observed active HK/SG/CN roles');
+  const validAll=liveRows.filter(j=>['HK','SG','CN'].includes(j.location)&&Number.isFinite(Date.parse(j.firstSeen||j.pushTime)));
+  assert.equal(visual.finalTotal,validAll.length,
+   'real production y-axis must end at the sum of all first-observed active HK/SG/CN roles, including earlier ones');
+  assert.equal(visual.carryIn,validAll.length-valid2026.length,'pre-2026 active roles form the starting level');
   assert.equal(visual.regionFinals.hk+visual.regionFinals.sg+visual.regionFinals.cn,
    visual.finalTotal,'real stacked areas must sum at the right edge');
   assert.equal(visual.notePresent,false,'production chart contains no redundant note');
@@ -882,7 +888,8 @@ try{
    company:'HSBC',jobStatus:'active'});
  const focused=await renderLeft(focusPage,focusRows,'light');
  assert.equal(focused.notePresent,false,'no verbose footnote is reintroduced on narrow time ranges');
- assert.equal(focused.finalTotal,63,'the 2025 outlier is excluded from the 2026 cumulative total');
+ assert.equal(focused.finalTotal,64,'the 2025 outlier stays in the cumulative total as the starting level');
+ assert.equal(focused.carryIn,1,'only the 2025 outlier is carried in');
  assert.equal(focused.pointTotal,63,'all 2026 records remain exact');
  assert.ok(Math.min(...focused.points.map(p=>p.x))<100&&
   Math.max(...focused.points.map(p=>p.x))>=503,

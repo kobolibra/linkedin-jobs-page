@@ -553,6 +553,29 @@ function renderHeadline(allRows,chartRows){
   const age=meanOf(ages),ageEl=document.getElementById("stat-age");
   if(ageEl)ageEl.textContent=age==null?'—':String(Math.round(age*10)/10);
 }
+/* Market Coverage reads as the hero's own figure: each market's active roles,
+   from the same rows as the regional chart, and its share of the three
+   markets drawn on the row's rule (--share, painted in home.css). */
+function renderMarketCoverage(rows){
+  // The regional chart's stack order, so rounding ties resolve identically.
+  const regions=['HK','SG','CN'],counts={CN:0,HK:0,SG:0};
+  for(const job of rows){const region=norm(job.location);if(Object.hasOwn(counts,region))counts[region]++;}
+  const total=regions.reduce((sum,region)=>sum+counts[region],0);
+  // Same largest-remainder tenths as the regional chart labels, so the
+  // hover reading and the chart never disagree by a rounding step.
+  const raw=regions.map(region=>total?counts[region]*1000/total:0),tenths=raw.map(Math.floor);
+  const order=raw.map((n,i)=>({i,f:n-Math.floor(n)})).sort((a,b)=>b.f-a.f||a.i-b.i);
+  const leftover=total?1000-tenths.reduce((a,n)=>a+n,0):0;
+  for(let i=0;i<leftover;i++)tenths[order[i].i]++;
+  document.querySelectorAll('.nj-market-row[data-region]').forEach(row=>{
+    const region=row.dataset.region,n=counts[region]||0,share=total?n/total:0,shareText=(tenths[regions.indexOf(region)]/10).toFixed(1);
+    const name=row.querySelector('.nj-market-name')?.textContent||region,value=row.querySelector('.nj-market-value');
+    row.style.setProperty('--share',share.toFixed(4));
+    if(value){if(total)animNum(value,n);else value.textContent='—';}
+    row.title=total?n.toLocaleString()+' active roles · '+shareText+'% of the three markets':'';
+    row.setAttribute('aria-label',total?'Show '+n.toLocaleString()+' '+name+' roles':'Show '+name+' roles');
+  });
+}
 // The coverage rows double as shortcuts into the filtered list.
 document.querySelectorAll('.nj-market-row[data-region]').forEach(row=>row.addEventListener('click',()=>{
   setRegion(row.dataset.region);
@@ -625,6 +648,7 @@ async function renderJobScope(raw,mode){
     const lastUpdText=window.JobDates.formatStamp(window.AuthGuest?.overview?.updated||snapshotUpdatedAt||lastUpd,{compact:true});
     document.getElementById("stat-updated").textContent=lastUpdText;
     renderHeadline(data,chartData);
+    renderMarketCoverage(chartData);
     companies.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;companyEl.appendChild(o);});
     companyEl.value=companies.includes(companyBefore)?companyBefore:'all';
     activeData.forEach(j=>{const region=norm(j.location);if(regionActiveTotals[region]!=null)regionActiveTotals[region]++;});
@@ -657,14 +681,20 @@ async function renderJobScope(raw,mode){
     const escSvg=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     // Exact UTC daily observations. No rolling windows and no weekly buckets.
     const bucketCounts=regionOrder.map(()=>Array.from({length:bins},()=>0));
+    // Roles first recorded before the plotted calendar are still open today.
+    // They enter as each band's starting level, so the right edge equals
+    // every active HK/SG/CN role and matches the masthead figures.
+    const carryIn=regionOrder.map(()=>0);
     regionOrder.forEach((k,ri)=>regionRecords[k].forEach(x=>{
       const timestamp=x.t;
-      if(timestamp<tMin||timestamp>=tMax)return;
+      if(timestamp<tMin){carryIn[ri]++;return;}
+      if(timestamp>=tMax)return;
       bucketCounts[ri][Math.floor((timestamp-tMin)/dayMs)]++;
     }));
-    const cumulativeSeries=bucketCounts.map(daily=>{
-      let running=0;
-      return [0,...daily.map(n=>(running+=n))];
+    const carryInTotal=carryIn.reduce((sum,n)=>sum+n,0);
+    const cumulativeSeries=bucketCounts.map((daily,ri)=>{
+      let running=carryIn[ri];
+      return [running,...daily.map(n=>(running+=n))];
     });
     const endTotal=cumulativeSeries.reduce((n,values)=>n+values[bins],0);
     // Region plot gets a close-fitting, conventional 1/2/5 scale while
@@ -732,8 +762,8 @@ async function renderJobScope(raw,mode){
         escSvg(item.label)+'</text>';
     }).join('');
     // Snapshot counts and share labels are generated from precisely the same
-    // 2026 cumulative series and denominator as the stacked y-axis. Never
-    // reuse the all-time count or display a static percentage.
+    // cumulative series and denominator as the stacked y-axis (including the
+    // carried-in earlier roles). Never display a static percentage.
     const snapshotCounts=cumulativeSeries.map(values=>values[bins]);
     const countFormat=new Intl.NumberFormat('en-US');
     // Largest-remainder allocation keeps the three displayed shares at
@@ -938,7 +968,7 @@ async function renderJobScope(raw,mode){
     distEl.innerHTML='<div class="region-plot-stage'+(shortHistory?' is-short-history':'')+
       '" data-visible-total="'+endTotal+'">'+
       '<svg class="region-time-svg" data-chart-kind="cumulative-stack"'+
-      ' data-day-bins="'+bins+'" data-final-total="'+endTotal+
+      ' data-day-bins="'+bins+'" data-final-total="'+endTotal+'" data-carry-in="'+carryInTotal+
       '" data-plot-right="'+(TW-right)+'" data-calendar-mode="'+calendarMode+'" data-calendar-step="'+calendarStep+
       '" data-axis-max="'+regionMax+
       '" data-curve-knots="'+knotDays.length+'" data-curve-error="'+curveErrorPx.toFixed(3)+
@@ -947,6 +977,7 @@ async function renderJobScope(raw,mode){
       '" data-region-cn="'+cumulativeSeries[2][bins]+'" viewBox="0 0 '+TW+' '+TH+
       '" role="img" aria-label="Cumulative stack of currently active roles by new listing date: HK, then SG, then CN. '+countFormat.format(endTotal)+
       ' active roles in this chart: '+regionOrder.map((k,i)=>k+' '+countFormat.format(snapshotCounts[i])+' ('+(shareTenths[i]/10).toFixed(1)+'%)').join(', ')+
+      (carryInTotal?'. The stack starts at '+countFormat.format(carryInTotal)+' roles first listed before '+regionTickFormat.format(new Date(tMin))+', still open':'')+
       '. The y-axis is the sum of these three regions, not historical active inventory">'+
       // The filled band and its contour end at the exact same x. A painted
       // stroke otherwise extends beyond its own path endpoint (especially
