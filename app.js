@@ -553,6 +553,22 @@ function renderHeadline(allRows,chartRows){
   const age=meanOf(ages),ageEl=document.getElementById("stat-age");
   if(ageEl)ageEl.textContent=age==null?'—':String(Math.round(age*10)/10);
 }
+/* Market Coverage reads as the hero's own figure: each market's active roles,
+   from the same rows as the regional chart, and its share of the three
+   markets drawn on the row's rule (--share, painted in home.css). */
+function renderMarketCoverage(rows){
+  const regions=['CN','HK','SG'],counts={CN:0,HK:0,SG:0};
+  for(const job of rows){const region=norm(job.location);if(Object.hasOwn(counts,region))counts[region]++;}
+  const total=regions.reduce((sum,region)=>sum+counts[region],0);
+  document.querySelectorAll('.nj-market-row[data-region]').forEach(row=>{
+    const region=row.dataset.region,n=counts[region]||0,share=total?n/total:0;
+    const name=row.querySelector('.nj-market-name')?.textContent||region,value=row.querySelector('.nj-market-value');
+    row.style.setProperty('--share',share.toFixed(4));
+    if(value){if(total)animNum(value,n);else value.textContent='—';}
+    row.title=total?n.toLocaleString()+' active roles · '+(share*100).toFixed(1)+'% of the three markets':'';
+    row.setAttribute('aria-label',total?'Show '+n.toLocaleString()+' '+name+' roles':'Show '+name+' roles');
+  });
+}
 // The coverage rows double as shortcuts into the filtered list.
 document.querySelectorAll('.nj-market-row[data-region]').forEach(row=>row.addEventListener('click',()=>{
   setRegion(row.dataset.region);
@@ -625,6 +641,7 @@ async function renderJobScope(raw,mode){
     const lastUpdText=window.JobDates.formatStamp(window.AuthGuest?.overview?.updated||snapshotUpdatedAt||lastUpd,{compact:true});
     document.getElementById("stat-updated").textContent=lastUpdText;
     renderHeadline(data,chartData);
+    renderMarketCoverage(chartData);
     companies.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;companyEl.appendChild(o);});
     companyEl.value=companies.includes(companyBefore)?companyBefore:'all';
     activeData.forEach(j=>{const region=norm(j.location);if(regionActiveTotals[region]!=null)regionActiveTotals[region]++;});

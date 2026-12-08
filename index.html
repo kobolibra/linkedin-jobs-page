@@ -29,7 +29,7 @@
        statement and every key figure render in it at first paint. -->
   <link rel="preload" href="/assets/fonts/next-journey-serif-regular.woff2?v=1" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/next-journey-serif-italic-masthead.woff2?v=1" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=brand-serif-1" />
+  <link rel="stylesheet" href="styles.css?v=inter-1" />
   <link rel="stylesheet" href="styles-list.css?v=aligned-day-count-20261120" />
   <link rel="stylesheet" href="layout-fixes.css?v=jd-content-row-1" />
   <link rel="stylesheet" href="styles-company.css?v=focused-insight-3" />
@@ -44,16 +44,16 @@
   {"@context":"https://schema.org","@type":"WebSite","name":"Next Journey | Finance Careers","url":"https://linkedin.claudecowork.workers.dev/","description":"聚合 LinkedIn 金融行业最新职位，覆盖中国大陆、香港与新加坡市场，每 6 小时自动更新","inLanguage":"zh-CN"}
   </script>
   <link rel="stylesheet" href="auth.css?v=account-identity-3" />
-  <link rel="stylesheet" href="/next-journey-masthead.css?v=mode-rail-11" />
+  <link rel="stylesheet" href="/next-journey-masthead.css?v=mode-rail-12" />
   <link rel="stylesheet" href="/account-identity.css?v=3" />
   <!-- Homepage design system: tokens, masthead, metrics and figure chrome. Loaded last so it owns the homepage surface. -->
-  <link rel="stylesheet" href="/home.css?v=city-bubbles-1" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/next-journey-favicon-32.png?v=1" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/next-journey-favicon-48.png?v=1" />
-  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/next-journey-mark.svg?v=2" />
-  <link rel="mask-icon" href="/assets/next-journey-mark-mono.svg?v=2" color="#10273B" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/next-journey-apple-touch-icon.png?v=1" />
-  <link rel="manifest" href="/site.webmanifest?v=1" />
+  <link rel="stylesheet" href="/home.css?v=first-screen-2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/next-journey-favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/next-journey-favicon-48.png?v=2" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/next-journey-mark.svg?v=3" />
+  <link rel="mask-icon" href="/assets/next-journey-mark-mono.svg?v=3" color="#10273B" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/next-journey-apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="/site.webmanifest?v=2" />
   <meta name="apple-mobile-web-app-title" content="Next Journey" />
   <!-- Download code with the document; execution still waits for account isolation. -->
   <link rel="preload" as="script" href="calendar-date.js?v=market-calendar-3" />
@@ -62,7 +62,7 @@
   <link rel="preload" as="script" href="list-query.js?v=age-weeks-10-20261120" />
   <link rel="preload" as="script" href="list-view.js?v=mode-rail-2" />
   <link rel="preload" as="script" href="job-store.js?v=stale-recovery-20261113" />
-  <link rel="preload" as="script" href="app.js?v=legibility-1-scb-grade-2-chart-type-1" />
+  <link rel="preload" as="script" href="app.js?v=legibility-1-market-coverage-1" />
   <link rel="preload" as="script" href="job-applications.js?v=journey-types-1" />
   <link rel="preload" as="script" href="row-fixes.js?v=reader-actions-2" />
   <link rel="preload" as="script" href="row-hover.js?v=reader-hover-2" />
@@ -104,11 +104,11 @@
             <h1 class="nj-title">Where finance<br>is hiring<span class="nj-title-period">.</span></h1>
             </div>
           <aside class="nj-market-panel" aria-label="Market coverage">
-            <div class="nj-market-heading"><span>Market Coverage</span><span class="nj-market-count">03</span></div>
+            <div class="nj-market-heading"><span>Market Coverage</span><span class="nj-market-count">Active Roles</span></div>
             <div class="nj-market-list">
-              <button type="button" class="nj-market-row" data-region="CN" aria-label="Show Mainland China roles"><span class="nj-market-index">01</span><span class="nj-market-name">Mainland China</span></button>
-              <button type="button" class="nj-market-row" data-region="HK" aria-label="Show Hong Kong roles"><span class="nj-market-index">02</span><span class="nj-market-name">Hong Kong</span></button>
-              <button type="button" class="nj-market-row" data-region="SG" aria-label="Show Singapore roles"><span class="nj-market-index">03</span><span class="nj-market-name">Singapore</span></button>
+              <button type="button" class="nj-market-row" data-region="CN" aria-label="Show Mainland China roles"><span class="nj-market-index">01</span><span class="nj-market-name">Mainland China</span><span class="nj-market-value tnum">—</span></button>
+              <button type="button" class="nj-market-row" data-region="HK" aria-label="Show Hong Kong roles"><span class="nj-market-index">02</span><span class="nj-market-name">Hong Kong</span><span class="nj-market-value tnum">—</span></button>
+              <button type="button" class="nj-market-row" data-region="SG" aria-label="Show Singapore roles"><span class="nj-market-index">03</span><span class="nj-market-name">Singapore</span><span class="nj-market-value tnum">—</span></button>
             </div>
             <p class="nj-market-statement"><span>Watch the market.</span><span>Glean signal from the noise.</span><span>Find your next move.</span></p>
           </aside>
@@ -126,7 +126,7 @@
       </div>
       <p class="nj-numbers-foot reveal" style="animation-delay:.2s">
         <span class="nj-source">Source <span aria-hidden="true">/</span> LinkedIn</span>
-        <span class="nj-updated"><span class="k"><span class="live" aria-hidden="true"></span>Last Updated</span> <span class="v" id="stat-updated">—</span></span>
+        <span class="nj-updated" title="Beijing, Hong Kong and Singapore time (UTC+8)"><span class="k"><span class="live" aria-hidden="true"></span>Last Updated</span> <span class="v"><span id="stat-updated">—</span> <span class="nj-zone">UTC+8</span></span></span>
         <span class="nj-visits"><span class="k">Visits</span> <span class="v"><span id="busuanzi_container_site_pv"><span id="busuanzi_value_site_pv" aria-label="访问数加载中">—</span></span></span></span>
       </p>
       <div class="analytics reveal" style="animation-delay:.25s"><div class="analytics-card"><div class="analytics-left">
@@ -167,7 +167,7 @@
     <div class="content-row"><main id="jobs"></main><aside class="co-panel" id="coPanel" aria-labelledby="coName" aria-live="polite"><div class="co-card"><div class="co-head"><p class="co-eyebrow">Company Insight</p><button class="co-close" id="coClose" aria-label="清除机构筛选" title="清除机构筛选"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><div class="co-id"><span class="co-mono" id="coMono">—</span><h2 class="co-name" id="coName">—</h2></div><div class="co-meta" id="coRegions"></div><div class="co-status" id="coStatus"></div></div><div class="co-kpis"><div class="co-kpi"><p class="co-k">有效职位</p><p class="co-v tnum" id="coCount">—</p></div><div class="co-kpi co-kpi-fresh"><p class="co-k" title="近7天发布或重发的职位，包含其后关闭的职位">7日发布</p><p class="co-v tnum" id="coFresh">—</p></div><div class="co-kpi"><p class="co-k" title="有效职位距首次记录日期的自然日中位数（Repost 不重置）">有效中位</p><p class="co-v tnum" id="coMed">—</p></div><div class="co-kpi"><p class="co-k" title="有效职位距首次记录日期的自然日平均数（Repost 不重置）">有效平均</p><p class="co-v tnum" id="coMean">—</p></div></div><section class="co-sec" id="coHistSec"><h3 class="co-h">距首次记录的天数<span class="co-hint">点击筛选</span></h3><div class="co-hist" id="coHist"></div></section><section class="co-sec" id="coAxisSec"><h3 class="co-h">有效职位分布轴<span class="co-hint"><i class="co-sw co-sw-med"></i>中位<i class="co-sw co-sw-mean"></i>平均</span></h3><div class="co-axis"><div class="co-plot" id="coPlot"></div><div class="co-scale" id="coScale"></div></div><p class="co-range" id="coOpenRange"></p></section><section class="co-sec" id="coCloseSec"><h3 class="co-h" title="标记关闭日期减首次记录日期；重新发布不重置起点。这是观测到的职位存续时长">关闭用时<span class="co-hint" id="coCloseSample" title="可计算时长的关闭职位数 / 关闭职位总数"></span></h3><dl class="co-close-metrics"><div><dt>中位数</dt><dd id="coCloseMed">—</dd></div><div><dt>平均数</dt><dd id="coCloseMean">—</dd></div></dl><p class="co-range" id="coCloseRange"></p></section><section class="co-foot"><h3 class="co-h">招聘分析</h3><div id="coFoot"></div><details class="co-history"><summary>近4周明细</summary><table class="co-table" id="coRhythm" aria-label="最近四个7天窗口的发布与关闭职位"></table></details><p class="co-quality" id="coQuality"></p></section></div></aside></div>
     <div class="empty" id="empty" role="status" aria-live="polite"><div class="big">未找到匹配的职位</div><div>试试调整筛选条件或清空搜索关键词。</div></div><footer class="footer"><span>数据来源：LinkedIn · 每 6 小时自动同步</span><a href="https://linkedin.claudecowork.workers.dev/">linkedin.claudecowork.workers.dev</a></footer>
   </div><button class="totop" id="totop" aria-label="回到顶部"></button>
-<script type="application/json" id="appScripts">["calendar-date.js?v=market-calendar-3","visitor-count.js?v=market-calendar-1","company-logos.js?v=first-paint-1","list-query.js?v=age-weeks-10-20261120","list-view.js?v=mode-rail-2","job-store.js?v=stale-recovery-20261113","app.js?v=legibility-1-scb-grade-2-chart-type-1","job-applications.js?v=journey-types-1","row-fixes.js?v=reader-actions-2","row-hover.js?v=reader-hover-2","top30-layout.js?v=chart-type-1","ui-refinement.js?v=top30-open-2","cn-city-map.js?v=city-bubbles-1","market-width.js?v=new-labels-mobile-20261118","salary-display.js?v=salary-history-2","company-insight.js?v=legibility-1","guestbook.js?v=firstseen-age-1"]</script>
+<script type="application/json" id="appScripts">["calendar-date.js?v=market-calendar-3","visitor-count.js?v=market-calendar-1","company-logos.js?v=first-paint-1","list-query.js?v=age-weeks-10-20261120","list-view.js?v=mode-rail-2","job-store.js?v=stale-recovery-20261113","app.js?v=legibility-1-market-coverage-1","job-applications.js?v=journey-types-1","row-fixes.js?v=reader-actions-2","row-hover.js?v=reader-hover-2","top30-layout.js?v=chart-type-1","ui-refinement.js?v=top30-open-2","cn-city-map.js?v=city-bubbles-1","market-width.js?v=new-labels-mobile-20261118","salary-display.js?v=salary-history-2","company-insight.js?v=legibility-1","guestbook.js?v=firstseen-age-1"]</script>
 <script src="/guest-resume.js?v=1" defer></script>
 </body>
 </html>

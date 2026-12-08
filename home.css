@@ -752,3 +752,79 @@ body.compact .job .salary-ref{font-size:10px}
 .bubble-svg .bubble-x-title,.bubble-svg .bubble-y-title,
 [data-theme="dark"] .bubble-svg .bubble-x-title,[data-theme="dark"] .bubble-svg .bubble-y-title,
 .cn-map-inset-label,.cn-map-place-label,.cn-map-size-label,.cn-map-size-title{font-size:calc(var(--chart-title) * var(--u,1))}
+
+/* =====================================================================
+   First screen · finish
+   1. Market Coverage is the hero's figure: each market's active roles,
+      and its share of the three markets drawn on the row's own rule in
+      the market's chart pigment. No row changes height, so the headline
+      and statement keep their shared baseline.
+   2. One interface face. Inter is now actually served, so labels, axes
+      and provenance figures use its tabular numerals instead of whichever
+      system monospace a reader has installed.
+   3. The figure panel adopts the masthead's fine-line voice: a hairline
+      edge and a closer, quieter shadow instead of a floating card.
+   ===================================================================== */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* Wordmark: Inter needs less negative tracking than the system faces did. */
+.nj-brand-name{font-weight:650}
+@media (min-width:721px){.nj-brand-name{letter-spacing:-.024em}}
+
+/* 1 · Market Coverage */
+.nj-market-heading .nj-market-count{font:inherit;color:var(--h-muted);letter-spacing:inherit}
+.nj-market-row{grid-template-columns:3ch minmax(0,1fr) auto}
+.nj-market-row .nj-market-index{grid-column:1}
+.nj-market-row .nj-market-name{grid-column:2;grid-row:1}
+.nj-market-row .nj-market-value{grid-column:3}
+.nj-market-row[data-region="CN"]{--mk:var(--r-cn-bar)}
+.nj-market-row[data-region="HK"]{--mk:var(--r-hk-bar)}
+.nj-market-row[data-region="SG"]{--mk:var(--r-sg-bar)}
+.nj-market-value{
+  grid-row:1;justify-self:end;color:var(--h-ink);
+  font:400 17px/19px var(--h-serif);font-optical-sizing:auto;letter-spacing:-.01em;
+  font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;
+  transition:color .18s var(--ease);
+}
+.nj-market-row::before{
+  content:"";position:absolute;left:0;bottom:-1px;height:2px;
+  width:calc(var(--share,0) * 100%);background:var(--mk,var(--h-rule));
+  transition:width .7s var(--ease);pointer-events:none;
+}
+.nj-market-row:hover .nj-market-value,.nj-market-row:focus-visible .nj-market-value{color:var(--r-ink)}
+.nj-market-index{font:500 11px/1.4 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--h-muted)}
+@media (max-width:760px){
+  /* The strip's three cells already read in order; the figure takes the index's line. */
+  .nj-market-list .nj-market-index{display:none}
+  .nj-market-list .nj-market-row{min-height:0;gap:3px}
+  .nj-market-list .nj-market-value{justify-self:auto;font-size:19px;line-height:21px}
+  .nj-market-list .nj-market-row::before{left:10px;width:calc(var(--share,0) * (100% - 20px))}
+  .nj-market-list .nj-market-row:first-child::before{left:0;width:calc(var(--share,0) * (100% - 10px))}
+}
+@media (max-width:360px){
+  .nj-market-list .nj-market-row::before{left:8px;width:calc(var(--share,0) * (100% - 16px))}
+  .nj-market-list .nj-market-value{font-size:17px;line-height:19px}
+}
+
+/* Provenance footnote: one rhythm, one numeral voice. */
+.nj-numbers-foot .nj-source{gap:0}
+.nj-numbers-foot .nj-source span{margin:0 5px}
+.nj-numbers-foot .v{font:600 11px/16px var(--sans);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.nj-numbers-foot .nj-zone{color:var(--h-muted);font-weight:500}
+/* Phones keep the footnote on one line; the stamp's title still names the zone. */
+@media (max-width:480px){.nj-numbers-foot .nj-zone{display:none}}
+@media (max-width:389px){.nj-numbers-foot{gap:4px 10px;letter-spacing:.01em}.nj-numbers-foot > span{gap:5px}.nj-numbers-foot .k{gap:5px}}
+
+/* 2 · Chart numerals in the interface face's tabular figures. */
+#dist .region-spark-value,#spark .rhythm-scale-label,#spark .rhythm-peak-label,
+.bubble-svg .bubble-axis,.bubble-svg .bubble-relation,[data-theme="dark"] .bubble-svg .bubble-relation{
+  font-family:var(--sans);font-variant-numeric:tabular-nums;
+}
+
+/* 3 · Figure panel */
+.analytics-card,[data-theme="dark"] .analytics-card{border-radius:14px}
+:root{--h-panel-shadow:0 1px 1px rgba(20,33,43,.03),0 6px 18px -12px rgba(20,33,43,.14)}
+[data-theme="dark"]{--h-panel-shadow:0 1px 1px rgba(0,0,0,.2),0 10px 26px -18px rgba(0,0,0,.55)}
+@media (max-width:720px){.analytics-card,[data-theme="dark"] .analytics-card{border-radius:12px}}
+
+@media (prefers-reduced-motion:reduce){.nj-market-row::before,.nj-market-value{transition:none}}

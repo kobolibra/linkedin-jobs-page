@@ -31,3 +31,16 @@ The files reproduce what Google Fonts served this site, so the move changed when
 All files keep optical sizing (opsz 8-60), the OpenType features in use (kerning, marks, ligatures, figure styles) and Google's unhinted-font fix (gasp + minimal prep), which keeps the rasteriser mode identical on Windows and FreeType. The regular file is the default master pinned at 400, so it is exact; trimming the roman file's weight range below 900 would re-interpolate Bold, so it keeps 400-900.
 
 Build: `python scripts/build_brand_serif.py assets/fonts` with fonttools and brotli installed and Adobe's two variable TTFs in `./ss4`; the output is byte-identical across runs. If the masthead statement's italic line changes, update `MASTHEAD_ITALIC_TEXT` and the matching `unicode-range` in `styles.css` (`scripts/test_first_screen.mjs` checks them). When a file changes, bump its `?v=` in `styles.css` and in any preload in `index.html` / `about.html`: `/assets/fonts/next-journey-serif-*` is served as immutable.
+
+# Inter (interface sans)
+
+The interface face for labels, controls, captions and chart axes. `--sans` always named Inter first, but Inter was never shipped, so every reader saw a different system face (SF on macOS, Segoe UI or Arial on Windows, DejaVu or Noto on Linux) and some fallbacks had no `↓` glyph.
+
+Source: Inter 4.001 by The Inter Project Authors, `latin` and `latin-ext` variable subsets (axis `wght`) as served by Google Fonts. Licence: SIL Open Font License 1.1 with no Reserved Font Name (see `OFL-Inter.txt`), so the family keeps its name.
+
+| File | Size | Covers | Loaded |
+| --- | --- | --- | --- |
+| `inter-latin.woff2` | 48 KB | `latin`, weights 400-700 | whenever interface text renders |
+| `inter-latin-ext.woff2` | 85 KB | `latin-ext`, weights 400-700 | only for such characters |
+
+The subset keeps `tnum`, `pnum`, `frac` and `calt`; figures that must align use `font-variant-numeric:tabular-nums`. It is not preloaded: the masthead's first paint is the serif, and `font-display:swap` keeps labels readable while Inter arrives.
