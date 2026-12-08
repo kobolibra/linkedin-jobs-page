@@ -6,412 +6,17 @@
     "indexJobs": 15632,
     "websiteJobs": 6049,
     "trackedCompanies": 387,
-    "reviewQueue": 15,
+    "reviewQueue": 0,
     "deferredCompanies": 4,
     "deferredByStatus": {
       "inconclusive": 4
     },
-    "queueByStatus": {
-      "not_started": 15
-    },
-    "queueBySource": {
-      "unlisted": 15
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "BlockUnion",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4498031979"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498031979"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "Cathay Service Subsidiaries",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4496839092"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496839092"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "CPIC Investment Management (H.K.) Company Ltd.",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4498499577"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498499577"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "FastSpring",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4496819257"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496819257"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "Henkel",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4499404292"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499404292"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "Hongkong Land Limited",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4498418458"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498418458"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "HSO",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4498999940"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498999940"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "J&L Apex Advisory",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4498401870"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498401870"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "Meridian Capital Asia",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-07",
-      "observedJobIds": [
-        "4497779983"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497779983"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "Nxera",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4499220555"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499220555"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "OneConnect Smart Technology",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4496839085"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496839085"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "Provenance Group",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4498669753"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498669753"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "Rental Hygiene Services",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-07",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4498061810"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498061810"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "Yau Wai International Asset Management Company Limited",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4498082963"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498082963"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    },
-    {
-      "company": "天臣投资公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-08",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4496420486"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496420486"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -4061,20 +3666,38 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "加密货币/Web3 生态平台",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-07",
       "observedLastOn": "2026-12-07",
       "observedJobIds": [
         "4498031979"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498031979"
+      ],
       "candidateJobIds": [
         "4498031979"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: BlockUnion Hong Kong cryptocurrency digital asset company"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "加密货币/Web3 生态平台",
+      "industryEvidence": [
+        {
+          "url": "https://www.fintechweek.hk/cn/sponsors-partners",
+          "note": "香港金融科技周赞助商页确认 BlockUnion (HK) Limited 为亚洲 Web3 生态平台，属加密货币/区块链行业"
+        },
+        {
+          "url": "https://global.foresightnews.pro/article/18158",
+          "note": "确认 BlockUnion 是 SNZ Holding 旗下 Web3 生态平台，聚焦链上金融与 Web3 基础设施"
+        }
+      ]
     },
     {
       "company": "Blue Insurance Hong Kong",
@@ -4891,20 +4514,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "航空服务（机场地勤/工程维修）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4496839092"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496839092"
+      ],
       "candidateJobIds": [
         "4496839092"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: Cathay Service Subsidiaries Cathay Pacific Hong Kong engineering"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "航空服务（机场地勤/工程维修）",
+      "industryEvidence": [
+        {
+          "url": "https://www.cathaypacific.com/cx/zh_HK/about-us/about-our-airline/subsidiaries-and-associates.html",
+          "note": "国泰航空官网列出主要附属公司（国泰货运站、国泰餐饮、香港机场地勤服务 HAS by Cathay、工程维修服务等），'Cathay Service Subsidiaries' 即国泰航空服务类附属公司，属航空服务行业"
+        }
+      ]
     },
     {
       "company": "Cedar Lane Limited",
@@ -5864,21 +5501,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "CPIC Investment Management (H.K.) Company Ltd.",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://imhk.cpic.com.cn/zcglxg/",
+          "reviewedOn": "2026-12-08",
+          "note": "官网确认中国太保投资管理(香港)有限公司(CPIC Investment Management (H.K.) Company Limited)为中国太保集团唯一境外投资管理机构，自营资产管理业务"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4498499577"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498499577"
+      ],
       "candidateJobIds": [
         "4498499577"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: CPIC Investment Management Hong Kong Company Limited China Pacific Insurance asset management"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "资产管理（保险资管）",
+      "industryEvidence": [
+        {
+          "url": "https://imhk.cpic.com.cn/zcglxg/",
+          "note": "官网确认中国太保投资管理(香港)有限公司(CPIC Investment Management (H.K.) Company Limited)为中国太保集团唯一境外投资管理机构，自营资产管理业务"
+        },
+        {
+          "url": "https://www.investhk.gov.hk/zh-cn/our-clients/cpic-investment-management-hk-company-ltd/",
+          "note": "InvestHK 确认太保资管香港持有香港证监会 1/4/9 号牌照，由中国太平洋保险集团及太平洋资管共同持有，专注固定收益、权益及另类投资"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "CPIC Investment Management (H.K.) Company Ltd.",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://imhk.cpic.com.cn/zcglxg/",
+          "reviewedOn": "2026-12-08",
+          "note": "官网确认中国太保投资管理(香港)有限公司(CPIC Investment Management (H.K.) Company Limited)为中国太保集团唯一境外投资管理机构，自营资产管理业务"
+        }
+      }
     },
     {
       "company": "Creative Artists Agency",
@@ -7063,21 +6736,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "FastSpring",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://fastspring.com/company/",
+          "reviewedOn": "2026-12-08",
+          "note": "官网确认 FastSpring 是全球数字产品领先的 merchant of record（商户记录）平台，负责结算、VAT、销售税、合规等支付与交易处理业务，属金融科技"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4496819257"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496819257"
+      ],
       "candidateJobIds": [
         "4496819257"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: FastSpring merchant of record digital commerce payments platform company"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "金融科技（数字支付/商户记录）",
+      "industryEvidence": [
+        {
+          "url": "https://fastspring.com/company/",
+          "note": "官网确认 FastSpring 是全球数字产品领先的 merchant of record（商户记录）平台，负责结算、VAT、销售税、合规等支付与交易处理业务，属金融科技"
+        },
+        {
+          "url": "https://fastspring.com/merchant-of-record/",
+          "note": "确认 FastSpring 以 merchant of record 模式提供全球支付、订阅计费与税务合规服务"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "FastSpring",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://fastspring.com/company/",
+          "reviewedOn": "2026-12-08",
+          "note": "官网确认 FastSpring 是全球数字产品领先的 merchant of record（商户记录）平台，负责结算、VAT、销售税、合规等支付与交易处理业务，属金融科技"
+        }
+      }
     },
     {
       "company": "Fellow",
@@ -9057,20 +8766,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "化学品与消费品（粘合剂/洗涤/美发）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4499404292"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499404292"
+      ],
       "candidateJobIds": [
         "4499404292"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: Henkel company adhesives consumer goods"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "化学品与消费品（粘合剂/洗涤/美发）",
+      "industryEvidence": [
+        {
+          "url": "https://www.henkel.com/press-and-media/facts-and-figures/company-profile",
+          "note": "官网确认汉高(Henkel)两大业务为粘合剂技术与消费品牌（洗涤与家用护理、美发），属化学品与消费品行业"
+        }
+      ]
     },
     {
       "company": "HERMESYS PTE LTD",
@@ -9428,20 +9151,38 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "房地产（物业投资与管理）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4498418458"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498418458"
+      ],
       "candidateJobIds": [
         "4498418458"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: Hongkong Land Limited property developer Hong Kong"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "房地产（物业投资与管理）",
+      "industryEvidence": [
+        {
+          "url": "https://www.hkland.com/sc",
+          "note": "官网确认香港置地(Hongkong Land)为大型上市物业发展、投资及管理集团，属房地产行业"
+        },
+        {
+          "url": "https://www.jardines.com/our-portfolio/hongkong-land",
+          "note": "怡和集团官网确认 Hongkong Land 为物业发展、投资与管理集团，管理超 500 亿美元资产"
+        }
+      ]
     },
     {
       "company": "Horizon Insights",
@@ -9610,20 +9351,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "IT咨询（微软 Dynamics/云实施）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-07",
       "observedLastOn": "2026-12-07",
       "observedJobIds": [
         "4498999940"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498999940"
+      ],
       "candidateJobIds": [
         "4498999940"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: HSO International Microsoft Dynamics business applications consulting"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "IT咨询（微软 Dynamics/云实施）",
+      "industryEvidence": [
+        {
+          "url": "https://www.hso.com/about-hso/",
+          "note": "官网确认 HSO 是全球业务转型合作伙伴，专注微软技术(Dynamics 365/Azure/Copilot)的实施、咨询与托管服务，属 IT 咨询行业"
+        }
+      ]
     },
     {
       "company": "Hudson Talent Solutions",
@@ -10419,21 +10174,62 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "J&L Apex Advisory",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.foundit.hk/job/recruiting-intern-j-l-apex-advisory-singapore-69880825",
+          "reviewedOn": "2026-12-08",
+          "note": "官方招聘信息确认 J&L Apex Advisory 是新加坡高管搜寻(executive search)与人力资源咨询公司，为客户招聘团队，专注 Web3、金融科技、半导体、AI、航空等领域"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4498401870"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498401870"
+      ],
       "candidateJobIds": [
         "4498401870"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: \"J&L Apex Advisory\" Singapore",
+        "WebSearch: \"J&L Apex Advisory\" OR \"JL Apex Advisory\" recruitment headhunter financial"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "猎头/招聘（高管搜寻与人力资源咨询）",
+      "industryEvidence": [
+        {
+          "url": "https://www.foundit.hk/job/recruiting-intern-j-l-apex-advisory-singapore-69880825",
+          "note": "官方招聘信息确认 J&L Apex Advisory 是新加坡高管搜寻(executive search)与人力资源咨询公司，为客户招聘团队，专注 Web3、金融科技、半导体、AI、航空等领域"
+        },
+        {
+          "url": "https://www.sgpbusiness.com/company/Jl-Apex-Advisory-Pte-Ltd",
+          "note": "新加坡公司注册信息确认主体 J&L Apex Advisory Pte. Ltd.(UEN 202606685M)，主营管理咨询并含就业中介(employment agencies)副业"
+        },
+        {
+          "url": "https://www.sgrecruiter.com/company/jl-apex-advisory-pte-ltd",
+          "note": "新加坡人力部就业中介(EA)持牌记录确认其持有 EA 牌照 26S3529，从事招聘/猎头业务"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "J&L Apex Advisory",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.foundit.hk/job/recruiting-intern-j-l-apex-advisory-singapore-69880825",
+          "reviewedOn": "2026-12-08",
+          "note": "官方招聘信息确认 J&L Apex Advisory 是新加坡高管搜寻(executive search)与人力资源咨询公司，为客户招聘团队，专注 Web3、金融科技、半导体、AI、航空等领域"
+        }
+      }
     },
     {
       "company": "JHC Consulting",
@@ -12297,21 +12093,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Meridian Capital Asia",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.meridiancapitalasia.com/",
+          "reviewedOn": "2026-12-08",
+          "note": "官网确认 Meridian Capital 是亚洲领先的风险投资与私募股权投资机构，2008 年成立于新加坡，管理资产超 15 亿美元，聚焦科技投资，自营投资业务"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-07",
       "observedLastOn": "2026-12-07",
       "observedJobIds": [
         "4497779983"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497779983"
+      ],
       "candidateJobIds": [
         "4497779983"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: Meridian Capital Asia Hong Kong private equity asset management"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "风险投资/私募股权投资",
+      "industryEvidence": [
+        {
+          "url": "https://www.meridiancapitalasia.com/",
+          "note": "官网确认 Meridian Capital 是亚洲领先的风险投资与私募股权投资机构，2008 年成立于新加坡，管理资产超 15 亿美元，聚焦科技投资，自营投资业务"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Meridian Capital Asia",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.meridiancapitalasia.com/",
+          "reviewedOn": "2026-12-08",
+          "note": "官网确认 Meridian Capital 是亚洲领先的风险投资与私募股权投资机构，2008 年成立于新加坡，管理资产超 15 亿美元，聚焦科技投资，自营投资业务"
+        }
+      }
     },
     {
       "company": "Millennium Technology Services",
@@ -13062,20 +12890,38 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "数据中心（数字基础设施）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4499220555"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499220555"
+      ],
       "candidateJobIds": [
         "4499220555"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: Nxera Singapore data centre company Singtel"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "数据中心（数字基础设施）",
+      "industryEvidence": [
+        {
+          "url": "https://www.singtel.com/digital-infraco",
+          "note": "新电信官网确认 Nxera 是其区域数据中心业务，提供 AI-ready 超连接数据中心，属数字基础设施行业"
+        },
+        {
+          "url": "https://www.nxera-dc.com/about-us/newsroom/nxera-opens-data-centre",
+          "note": "Nxera 官网确认其为新电信集团区域数据中心部门，运营 AI 数据中心"
+        }
+      ]
     },
     {
       "company": "Octavius Finance",
@@ -13325,21 +13171,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "OneConnect Smart Technology",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://oneconnectft.com/website/about/aboutus/",
+          "reviewedOn": "2026-12-08",
+          "note": "官网确认金融壹账通(OneConnect)是平安集团旗下全资科技子公司，面向全球金融机构提供科技服务(TaaS)，构建数字化银行/保险核心等，属金融科技"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4496839085"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496839085"
+      ],
       "candidateJobIds": [
         "4496839085"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: OneConnect Smart Technology 壹账通 金融壹账通 fintech Ping An"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "金融科技",
+      "industryEvidence": [
+        {
+          "url": "https://oneconnectft.com/website/about/aboutus/",
+          "note": "官网确认金融壹账通(OneConnect)是平安集团旗下全资科技子公司，面向全球金融机构提供科技服务(TaaS)，构建数字化银行/保险核心等，属金融科技"
+        },
+        {
+          "url": "https://www.qcc.com/cfengxian/6d3caac397f87dc8562a41c288a53a5a.html",
+          "note": "企查查确认深圳壹账通智能科技有限公司(OneConnect Smart Technology)存续，为金融科技企业"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "OneConnect Smart Technology",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://oneconnectft.com/website/about/aboutus/",
+          "reviewedOn": "2026-12-08",
+          "note": "官网确认金融壹账通(OneConnect)是平安集团旗下全资科技子公司，面向全球金融机构提供科技服务(TaaS)，构建数字化银行/保险核心等，属金融科技"
+        }
+      }
     },
     {
       "company": "Onyx Singapore Pte Ltd",
@@ -15144,20 +15026,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "办公室餐饮/食品供应（微厨房与茶水间服务）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4498669753"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498669753"
+      ],
       "candidateJobIds": [
         "4498669753"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: Provenance Group Singapore corporate services fund administration",
+        "WebSearch: \"Provenance Group\" Singapore company"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "办公室餐饮/食品供应（微厨房与茶水间服务）",
+      "industryEvidence": [
+        {
+          "url": "https://provenance.com.sg/about/",
+          "note": "官网确认 Provenance Group 是亚太企业微厨房与办公茶水间平台及食品供应商，总部新加坡，属办公室餐饮/食品供应行业"
+        }
+      ]
     },
     {
       "company": "PSP Investments | Investissements PSP",
@@ -15878,20 +15775,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "卫生清洁服务（洗手间卫生/清洁）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-07",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4498061810"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498061810"
+      ],
       "candidateJobIds": [
         "4498061810"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: Rental Hygiene Services Singapore RHS cleaning hygiene"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "卫生清洁服务（洗手间卫生/清洁）",
+      "industryEvidence": [
+        {
+          "url": "https://rentalhygiene.com.sg/",
+          "note": "官网确认 Rental Hygiene Services Pte Ltd 是新加坡洗手间卫生清洁一站式服务商，提供空气清新、小便池消毒等卫生清洁服务"
+        }
+      ]
     },
     {
       "company": "RevUp Consulting",
@@ -19688,21 +19599,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Yau Wai International Asset Management Company Limited",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.yauwaigroup.com/en/about/",
+          "reviewedOn": "2026-12-08",
+          "note": "官网确认有为国际资产管理有限公司(Yau Wai International Asset Management)成立于 2019 年，持有香港证监会 1/4/9 号牌照，为多家族办公室，提供财富管理及资产管理服务"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4498082963"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498082963"
+      ],
       "candidateJobIds": [
         "4498082963"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: Yau Wai International Asset Management Company Limited Hong Kong SFC"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "资产管理（家族办公室）",
+      "industryEvidence": [
+        {
+          "url": "https://www.yauwaigroup.com/en/about/",
+          "note": "官网确认有为国际资产管理有限公司(Yau Wai International Asset Management)成立于 2019 年，持有香港证监会 1/4/9 号牌照，为多家族办公室，提供财富管理及资产管理服务"
+        },
+        {
+          "url": "https://sfcradar.com/en/corp/BOJ954",
+          "note": "SFC Radar 确认该公司为香港证监会持牌法团(CE 编号 BOJ954)，持牌从事证券交易(1)、证券建议(4)、资产管理(9)"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Yau Wai International Asset Management Company Limited",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.yauwaigroup.com/en/about/",
+          "reviewedOn": "2026-12-08",
+          "note": "官网确认有为国际资产管理有限公司(Yau Wai International Asset Management)成立于 2019 年，持有香港证监会 1/4/9 号牌照，为多家族办公室，提供财富管理及资产管理服务"
+        }
+      }
     },
     {
       "company": "ZA",
@@ -20048,20 +19995,38 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "投资控股（特种包装/防伪溯源/电商/新能源等实业）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-08",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4496420486"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496420486"
+      ],
       "candidateJobIds": [
         "4496420486"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "queries": [
+        "WebSearch: 天臣投资公司 天臣集团 投资 上海"
+      ],
+      "lastReviewedOn": "2026-12-08",
+      "identityStatus": "confirmed",
+      "industry": "投资控股（特种包装/防伪溯源/电商/新能源等实业）",
+      "industryEvidence": [
+        {
+          "url": "https://m.tianyancha.com/srecruit/2409039082-3cad",
+          "note": "天眼查确认上海天臣投资控股集团有限公司(曾用名上海天臣控股)成立于 2009 年，以商务服务业为主，属投资控股，非金融机构"
+        },
+        {
+          "url": "https://www.qixin.com/warn/e3d50e85-2a06-470c-b2a9-552cb6c4b1bc?section=seriousIllegal",
+          "note": "启信宝确认上海天臣投资集团经营领域为特种包装、防伪溯源、电子商务、新能源四大产业，属非金融实业"
+        }
+      ]
     },
     {
       "company": "威巴克(上海)贸易有限公司",
@@ -20373,5 +20338,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-08T04:06:06.123550+00:00"
+  "generatedAt": "2026-12-08T04:11:16.431485+00:00"
 }
