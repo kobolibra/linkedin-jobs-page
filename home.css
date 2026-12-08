@@ -770,6 +770,9 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 /* Wordmark: Inter needs less negative tracking than the system faces did. */
 .nj-brand-name{font-weight:650}
 @media (min-width:721px){.nj-brand-name{letter-spacing:-.024em}}
+/* The navy tile is a step from the dark page; a hairline keeps its edge. */
+.nj-brand-mark{border-radius:21.875%}
+[data-theme="dark"] .nj-brand-mark{box-shadow:0 0 0 1px rgba(164,197,214,.22)}
 
 /* 1 · Market Coverage */
 .nj-market-heading .nj-market-count{font:inherit;color:var(--h-muted);letter-spacing:inherit}
@@ -811,6 +814,9 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .nj-numbers-foot .nj-source span{margin:0 5px}
 .nj-numbers-foot .v{font:600 11px/16px var(--sans);letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .nj-numbers-foot .nj-zone{color:var(--h-muted);font-weight:500}
+/* The live dot used to centre "Last Updated" 1px below the footnote baseline. */
+.nj-numbers-foot .k{align-items:baseline}
+.nj-numbers-foot .k .live{align-self:center}
 /* Phones keep the footnote on one line; the stamp's title still names the zone. */
 @media (max-width:480px){.nj-numbers-foot .nj-zone{display:none}}
 @media (max-width:389px){.nj-numbers-foot{gap:4px 10px;letter-spacing:.01em}.nj-numbers-foot > span{gap:5px}.nj-numbers-foot .k{gap:5px}}
