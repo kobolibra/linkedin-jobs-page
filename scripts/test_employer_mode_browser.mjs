@@ -52,14 +52,11 @@ try{
    const snapshot=await page.evaluate(()=>({rows:loadedJobs.length,direct:loadedJobs.filter(j=>j.employerType==='direct_employer').length,regions:Number(document.querySelector('#dist svg')?.dataset.finalTotal),bars:document.querySelectorAll('#spark .rhythm-bar').length,top:top50Rows.length,history:postingHistoryDaily,active:Number(document.getElementById('activeJobCount').textContent.replace(/,/g,''))}));
    assert.equal(snapshot.rows,expectedRows.length);
    assert.equal(snapshot.direct,expectedRows.filter(j=>j.employerType==='direct_employer').length);
-   // The regional chart deliberately starts in 2026 when it has 2026
-   // observations, and excludes unparseable firstSeen values. Preserve that
-   // existing timeline contract rather than force its denominator to equal
-   // the open-role headline, which has no date restriction.
-   const regionalDates=expected.filter(j=>j.jobStatus!=='expired'&&['CN','HK','SG'].includes(j.location))
-     .map(j=>dates.dayStart(dates.key(j.firstSeen))).filter(Number.isFinite);
-   const recentDates=regionalDates.filter(t=>t>=dates.dayStart('2026-01-01'));
-   const regional=(recentDates.length?recentDates:regionalDates).length;
+   // The regional chart's calendar starts in 2026, but roles first recorded
+   // earlier enter as its starting level: the right edge counts every open
+   // HK/SG/CN role with a parseable firstSeen, like the masthead.
+   const regional=expected.filter(j=>j.jobStatus!=='expired'&&['CN','HK','SG'].includes(j.location))
+     .map(j=>dates.dayStart(dates.key(j.firstSeen))).filter(Number.isFinite).length;
    assert.equal(snapshot.regions,regional,'regional chart timeline population');
    assert.equal(snapshot.top,isGuest?overview.total:totals[mode],'Top 30 input population');
    assert.equal(snapshot.bars,30);

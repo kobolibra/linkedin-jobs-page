@@ -171,7 +171,7 @@ test('New Postings stacks each day by market in the same sand/sage/terracotta pa
  assert.doesNotMatch(home,/rhythm-avg|rhythm-avg-halo|rhythm-avg-label/,'retired average chart presentation is removed');
  assert.match(home,/\.mw-trend-line\{[^}]*stroke:var\(--h-market-porcelain-data\)/);
  assert.match(source,/const regionOrder=\["HK","SG","CN"\];/);
- assert.match(source,/const cumulativeSeries=bucketCounts\.map\(daily=>/);
+ assert.match(source,/const cumulativeSeries=bucketCounts\.map\(\(daily,ri\)=>\{\s*let running=carryIn\[ri\];/,'each band starts at its roles first listed before the plotted calendar');
  assert.match(source,/const snapshotCounts=cumulativeSeries\.map\(values=>values\[bins\]\)/,
   'regional snapshot shares must derive from the same cumulative series as the chart');
  assert.match(source,/const shareTenths=rawShareTenths\.map\(n=>Math\.floor\(n\)\)/,
