@@ -107,3 +107,12 @@ test('Citywalk discloses unlocated roles and keeps a constant detail structure',
  assert.match(script,/fact\('仅此城市',number\(own\)\)/,'the exclusive-role fact is always present');
  assert.match(script,/cn-map-rank-shared/);assert.match(script,/cn-map-rank-more/);
 });
+
+test('Citywalk draws China as province shapes derived from the city boundaries',()=>{
+ assert.equal(atlas.provinces.length,34,'31 provinces, Taiwan, Hong Kong and Macau');
+ assert.deepEqual([...new Set(atlas.cities.map(c=>c.province))].sort(),atlas.provinces.map(p=>p.id).sort());
+ for(const p of [...atlas.provinces,...atlas.insetProvinces])assert.match(p.path,/^M[\d.,LMZ-]+Z$/,p.id);
+ assert.ok(atlas.insetProvinces.some(p=>p.id==='46'),'the South China Sea inset keeps Hainan');
+ const script=readFileSync(new URL('../cn-city-map.js',import.meta.url),'utf8');
+ assert.match(script,/atlas\.provinces/);assert.match(script,/cn-map-ledger/);assert.match(script,/cn-map-bubble-ring/);
+});
