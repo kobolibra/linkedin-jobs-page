@@ -1,22 +1,417 @@
 {
   "version": 1,
-  "sourceCommit": "28db8dee6870433fec11317cfd29e0eb780fef74",
+  "sourceCommit": "26e831f4429f26434de8d1f05852b225b524a538",
   "summary": {
-    "canonicalJobs": 15537,
-    "indexJobs": 15537,
-    "websiteJobs": 6053,
-    "trackedCompanies": 372,
-    "reviewQueue": 0,
+    "canonicalJobs": 15632,
+    "indexJobs": 15632,
+    "websiteJobs": 6049,
+    "trackedCompanies": 387,
+    "reviewQueue": 15,
     "deferredCompanies": 4,
     "deferredByStatus": {
       "inconclusive": 4
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 15
+    },
+    "queueBySource": {
+      "unlisted": 15
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "BlockUnion",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498031979"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498031979"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "Cathay Service Subsidiaries",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496839092"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496839092"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "CPIC Investment Management (H.K.) Company Ltd.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498499577"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498499577"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "FastSpring",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496819257"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496819257"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "Henkel",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4499404292"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499404292"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "Hongkong Land Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498418458"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498418458"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "HSO",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498999940"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498999940"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "J&L Apex Advisory",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498401870"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498401870"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "Meridian Capital Asia",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4497779983"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497779983"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "Nxera",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4499220555"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499220555"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "OneConnect Smart Technology",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496839085"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496839085"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "Provenance Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498669753"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498669753"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "Rental Hygiene Services",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498061810"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498061810"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "Yau Wai International Asset Management Company Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498082963"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498082963"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
+      "company": "天臣投资公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496420486"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496420486"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1079,11 +1474,14 @@
     {
       "company": "Alpine Investment",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-07"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -1102,7 +1500,7 @@
       "candidateJobIds": [
         "4497386819"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -3653,6 +4051,32 @@
       ]
     },
     {
+      "company": "BlockUnion",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498031979"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498031979"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
       "company": "Blue Insurance Hong Kong",
       "sourceStatuses": [
         "resolved_observation",
@@ -4457,6 +4881,32 @@
       ]
     },
     {
+      "company": "Cathay Service Subsidiaries",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496839092"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496839092"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
       "company": "Cedar Lane Limited",
       "sourceStatuses": [
         "historical_pending",
@@ -4485,7 +4935,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -5403,6 +5853,32 @@
           "jobStatus": "active"
         }
       ]
+    },
+    {
+      "company": "CPIC Investment Management (H.K.) Company Ltd.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498499577"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498499577"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
     },
     {
       "company": "Creative Artists Agency",
@@ -6578,6 +7054,32 @@
       }
     },
     {
+      "company": "FastSpring",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496819257"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496819257"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
       "company": "Fellow",
       "sourceStatuses": [
         "unlisted"
@@ -7596,7 +8098,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -8545,6 +9047,32 @@
       }
     },
     {
+      "company": "Henkel",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4499404292"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499404292"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
       "company": "HERMESYS PTE LTD",
       "sourceStatuses": [
         "resolved_observation",
@@ -8890,6 +9418,32 @@
       }
     },
     {
+      "company": "Hongkong Land Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498418458"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498418458"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
       "company": "Horizon Insights",
       "sourceStatuses": [
         "resolved_observation",
@@ -9044,6 +9598,32 @@
           "note": "Official company identifies executive search business and EA licence number."
         }
       }
+    },
+    {
+      "company": "HSO",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4498999940"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498999940"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
     },
     {
       "company": "Hudson Talent Solutions",
@@ -9828,6 +10408,32 @@
           "note": "Official group profile identifies index solutions, financial-market data and governance services."
         }
       }
+    },
+    {
+      "company": "J&L Apex Advisory",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498401870"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498401870"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
     },
     {
       "company": "JHC Consulting",
@@ -11682,6 +12288,32 @@
       }
     },
     {
+      "company": "Meridian Capital Asia",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-07",
+      "observedJobIds": [
+        "4497779983"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497779983"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
       "company": "Millennium Technology Services",
       "sourceStatuses": [
         "resolved_observation",
@@ -12420,6 +13052,32 @@
       }
     },
     {
+      "company": "Nxera",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4499220555"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499220555"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
       "company": "Octavius Finance",
       "sourceStatuses": [
         "unlisted"
@@ -12656,6 +13314,32 @@
           "note": "Official site describes recruitment solutions for client employers across Hong Kong, Singapore, Vietnam and China."
         }
       }
+    },
+    {
+      "company": "OneConnect Smart Technology",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496839085"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496839085"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
     },
     {
       "company": "Onyx Singapore Pte Ltd",
@@ -14450,6 +15134,32 @@
       }
     },
     {
+      "company": "Provenance Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498669753"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498669753"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
       "company": "PSP Investments | Investissements PSP",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -15156,6 +15866,32 @@
           "note": "Official company describes digital talent outsourcing, HR services and recruitment process outsourcing."
         }
       }
+    },
+    {
+      "company": "Rental Hygiene Services",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-07",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498061810"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498061810"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
     },
     {
       "company": "RevUp Consulting",
@@ -18030,7 +18766,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-07T04:06:06.773740+00:00",
+      "observationAt": "2026-12-08T04:05:57.073151+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -18943,6 +19679,32 @@
       ]
     },
     {
+      "company": "Yau Wai International Asset Management Company Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4498082963"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498082963"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
       "company": "ZA",
       "sourceStatuses": [
         "resolved_observation",
@@ -19276,6 +20038,32 @@
       ]
     },
     {
+      "company": "天臣投资公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-08",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496420486"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496420486"
+      ],
+      "observationAt": "2026-12-08T04:05:57.073151+00:00"
+    },
+    {
       "company": "威巴克(上海)贸易有限公司",
       "sourceStatuses": [
         "unlisted"
@@ -19585,5 +20373,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-07T04:11:06.452762+00:00"
+  "generatedAt": "2026-12-08T04:06:06.123550+00:00"
 }

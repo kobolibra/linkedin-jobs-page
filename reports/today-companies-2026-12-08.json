@@ -1,0 +1,348 @@
+{
+  "date": "2026-12-08",
+  "filter_window": "2026-12-07 12:06 ~ 2026-12-08 12:06 (Beijing)",
+  "target_companies": [
+    {
+      "company": "BlockUnion",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "Meridian Capital Asia",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "Rental Hygiene Services",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "HSO",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "天臣投资公司",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T16:02:05.873Z"
+    },
+    {
+      "company": "Yau Wai International Asset Management Company Limited",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T16:02:05.873Z"
+    },
+    {
+      "company": "J&L Apex Advisory",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T16:02:05.873Z"
+    },
+    {
+      "company": "Henkel",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T22:01:47.254Z"
+    },
+    {
+      "company": "Nxera",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T22:01:47.254Z"
+    },
+    {
+      "company": "CPIC Investment Management (H.K.) Company Ltd.",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T22:01:47.254Z"
+    },
+    {
+      "company": "Hongkong Land Limited",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-07T22:01:47.254Z"
+    },
+    {
+      "company": "OneConnect Smart Technology",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    },
+    {
+      "company": "Cathay Service Subsidiaries",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    },
+    {
+      "company": "Provenance Group",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    },
+    {
+      "company": "FastSpring",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    }
+  ],
+  "excluded_companies": [
+    {
+      "company": "Deutsche Bank",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08"
+    },
+    {
+      "company": "Goldman Sachs",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08"
+    },
+    {
+      "company": "HSBC",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08"
+    },
+    {
+      "company": "BNP Paribas",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08"
+    },
+    {
+      "company": "State Street",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08"
+    },
+    {
+      "company": "BBVA",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T09:46:27Z"
+    },
+    {
+      "company": "DBS Bank",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T09:46:27Z"
+    },
+    {
+      "company": "Fidelity International",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T09:46:27Z"
+    },
+    {
+      "company": "Societe Generale",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T09:46:27Z"
+    },
+    {
+      "company": "Standard Chartered",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T09:46:27Z"
+    },
+    {
+      "company": "Computershare",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "King Deux Group",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "Ambition",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "CITIC Securities International",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "S&P Global",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "SS&C Technologies",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "Aglaia Family Office",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "Robert Walters",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "MUFG Investor Services",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "Raffles Family Office",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "Hays",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "Standard Chartered Singapore",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T10:01:16.992Z"
+    },
+    {
+      "company": "JPMorgan Chase",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T16:02:05.873Z"
+    },
+    {
+      "company": "UBS",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T16:02:05.873Z"
+    },
+    {
+      "company": "Capital Fund Management (CFM)",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T16:02:05.873Z"
+    },
+    {
+      "company": "Bank of America",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T21:43:12Z"
+    },
+    {
+      "company": "Citi",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T21:43:12Z"
+    },
+    {
+      "company": "OCR Alpha",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T22:01:47.254Z"
+    },
+    {
+      "company": "Alpha Access Limited",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T22:01:47.254Z"
+    },
+    {
+      "company": "OTC Markets Group",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T22:01:47.254Z"
+    },
+    {
+      "company": "Venture Search",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T22:01:47.254Z"
+    },
+    {
+      "company": "Gravitas Recruitment Group (Global) Ltd",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T22:01:47.254Z"
+    },
+    {
+      "company": "Hang Seng Bank",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-07T22:01:47.254Z"
+    },
+    {
+      "company": "Endeavour Search Limited",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    },
+    {
+      "company": "Selby Jennings",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    },
+    {
+      "company": "Aster Recruiting",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    },
+    {
+      "company": "State Street Investment Management",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    },
+    {
+      "company": "Citadel Securities",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    },
+    {
+      "company": "Ethos BeathChapman",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    },
+    {
+      "company": "Salient Group",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    },
+    {
+      "company": "GLAS",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-08T04:01:25.456Z"
+    }
+  ],
+  "total_target": 15,
+  "total_excluded": 41,
+  "total_today_jobs": 123,
+  "total_all_jobs": 15632
+}
