@@ -1,86 +1,182 @@
-/* A fourth chart within the existing shared analytics plane.
-   This file styles the map itself; the city detail and the ranking beside
-   it are styled in home.css ("Fig. 05 · Citywalk city detail and ranking"). */
-.analytics-card > .ac-col-cn-map {
-  grid-column:1 / -1;padding:12px 20px 16px;border-top:1px solid var(--ui-divider) !important;
-  --map-0:#e4e8e8;--map-4:#476f8b;
-  --map-boundary:rgba(250,251,250,.72);--map-edge:rgba(73,100,118,.19);
+/* =====================================================================
+   Fig. 05 · Citywalk
+   One figure on the homepage grid. A ledger of four figures; the map in
+   the first three quarter columns and the city detail and ranking in the
+   last (the masthead's numbers column), so the aside's rule sits on the
+   ledger's third divider; a footnote closes the figure.
+   China is drawn as provinces: one light land tone, the panel colour as
+   hairline borders. Roles are circles in the CN pigment used by every
+   other figure; the chosen city adds its prefecture outline and a dark rim.
+   Text sizes on the map follow the shared chart scale in home.css.
+   ===================================================================== */
+.analytics-card > .ac-col-cn-map{
+  grid-column:1 / -1;
+  --cm-land:#e5e9e8;--cm-border:var(--h-panel,#fbfcfb);
+  --cm-data:var(--r-cn-bar,#c9726c);--cm-rim:var(--r-cn-dot,#b4463f);--cm-ink:var(--r-cn-ink,#a13b38);
+  --cm-tint:color-mix(in srgb,var(--cm-data) 22%,var(--cm-land));
+  --cm-bleed:24px;
 }
-.cn-map-head {display:flex;align-items:center;justify-content:space-between;gap:16px;}
-.analytics-card > .ac-col-cn-map .cn-map-head h3 {margin:0;flex:1;font:600 11px/1.4 var(--sans);letter-spacing:.04em;text-transform:none;}
-.cn-map-head .top50-toggle {flex:0 0 auto;}
-#cnCityMap[hidden] {display:none !important;}
-.cn-map-summary {display:flex;gap:36px;padding:24px 0 2px;}
-.cn-map-metric {display:flex;align-items:baseline;gap:8px;}
-.cn-map-metric strong {color:var(--navy);font:500 22px/1.2 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.04em;}
-.cn-map-metric span {font:400 10px/1.4 var(--sans);color:var(--ink-faint);}
-.cn-map-layout {display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:28px;margin-top:4px;}
-.cn-map-stage {min-width:0;}
-.cn-map-svg {display:block;width:100%;height:auto;overflow:visible;}
-.cn-map-city {fill:var(--map-0);stroke:var(--map-boundary);stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill .15s;}
-.cn-map-city[tabindex] {cursor:pointer;}
-.cn-map-city.is-selected {stroke:var(--gold);stroke-width:1.5;paint-order:fill stroke;filter:drop-shadow(0 1px 2px rgba(33,59,78,.18));}
-.cn-map-city:focus-visible {outline:none;stroke:var(--gold);stroke-width:2;}
-.cn-map-inset-frame {fill:none;stroke:var(--map-edge);stroke-width:.8;}
-.cn-map-sea-lines {fill:var(--ink-faint);stroke:none;opacity:.65;}
-.cn-map-inset-label,.cn-map-place-label {fill:var(--ink-faint);font:12px var(--sans);letter-spacing:.04em;pointer-events:none;}
-/* Roles as circles over a quiet base: area ∝ roles. Larger circles paint
-   first; each circle's panel-coloured rim separates it from the one beneath,
-   so a metro's overlapping cities read as distinct discs. */
-.cn-map-bubble {fill:var(--map-4);fill-opacity:.82;stroke:var(--h-panel,#fbfcfb);stroke-width:1.25px;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill-opacity .14s ease;}
-.cn-map-bubble.is-small {stroke-width:.75px;fill-opacity:1;}
-.cn-map-bubble:hover,.cn-map-bubble.is-selected {fill-opacity:1;}
-.cn-map-bubble-ring {fill:none;stroke:var(--h-ink,var(--navy));stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none;}
-.cn-map-city-leader {stroke:var(--h-faint,var(--ink-faint));stroke-width:.75px;vector-effect:non-scaling-stroke;}
-.cn-map-size-circle {fill:none;stroke:var(--h-faint,var(--ink-faint));stroke-width:.75px;vector-effect:non-scaling-stroke;}
-.cn-map-size-tick {stroke:var(--h-faint,var(--ink-faint));stroke-width:.75px;vector-effect:non-scaling-stroke;}
-.cn-map-size-label,.cn-map-size-title {fill:var(--h-muted,var(--ink-soft));font:500 10px var(--sans);font-variant-numeric:tabular-nums;}
-.cn-map-size-title {font-weight:600;letter-spacing:.04em;}
-/* On first opening the circles grow in rank order; names and the ring
-   follow once the circles have settled. */
-@keyframes cn-map-grow {from {transform:scale(0);} to {transform:scale(1);}}
-@keyframes cn-map-fade {from {opacity:0;} to {opacity:1;}}
-body.anim .cn-map-svg.is-entering .cn-map-bubble {transform-box:fill-box;transform-origin:center;animation:cn-map-grow .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 22ms);}
-body.anim .cn-map-svg.is-entering .cn-map-city-marks,body.anim .cn-map-svg.is-entering .cn-map-bubble-ring {animation:cn-map-fade .3s ease .42s both;}
-.cn-map-source {display:inline-block;margin-top:8px;color:var(--ink-faint);font:400 9px/1.5 var(--sans);text-decoration:none;opacity:.75;}
-.cn-map-source:hover {text-decoration:underline;}
-.cn-map-state {padding:28px 0 16px;margin:0;color:var(--ink-soft);font:12px/1.6 var(--sans);}
-.cn-map-retry {margin-bottom:12px;}
-[data-theme="dark"] .ac-col-cn-map {--map-0:#303d46;--map-4:#91b8cc;--map-boundary:rgba(31,40,47,.6);--map-edge:rgba(202,219,231,.18);}
-@media(max-width:720px) {
-  .analytics-card > .ac-col-cn-map {padding:12px 14px 14px;}
-  .cn-map-head h3 {font-size:11px;max-width:75%;}
-  .cn-map-summary {gap:0;justify-content:space-between;padding-top:20px;}
-  .cn-map-metric {display:grid;gap:4px;}
-  .cn-map-metric strong {font-size:20px;}
-  .cn-map-metric span {font-size:9px;}
-  .cn-map-layout {grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px;}
-}
-@media(prefers-reduced-motion:reduce) {.cn-map-city {transition:none;}}
+[data-theme="dark"] .analytics-card > .ac-col-cn-map{--cm-land:#273b4b}
+.cn-map-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cn-map-head .top50-toggle{flex:0 0 auto}
+#cnCityMap[hidden]{display:none!important}
 
-/* CITY MAP / coordinated editorial visual finish */
-.analytics-card > .ac-col-cn-map .cn-map-head h3{
-  color:var(--ink-soft);
-  font:600 12px/1.45 var(--sans);
-  letter-spacing:.015em;
+/* Ledger: four equal columns that bleed to the panel edges, so each divider
+   falls on a quarter of the figure, as in the masthead's numbers. */
+.cn-map-ledger{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:18px calc(-1 * var(--cm-bleed)) 0;border-top:1px solid var(--h-rule-soft);border-bottom:1px solid var(--h-rule-soft);
 }
-.cn-map-city{transition:fill .14s ease,stroke .14s ease}
-.cn-map-city[tabindex]:hover{
-  stroke:var(--navy);
-  stroke-width:1.2;
+.cn-map-metric{position:relative;display:flex;flex-direction:column;min-width:0;padding:14px 20px 15px 21px}
+.cn-map-metric:first-child{padding-left:var(--cm-bleed)}
+.cn-map-metric + .cn-map-metric::before{content:"";position:absolute;left:0;top:14px;bottom:15px;width:1px;background:var(--h-rule-soft)}
+.cn-map-metric-label{color:var(--h-body);font:600 12px/16px var(--sans);letter-spacing:.02em;white-space:nowrap}
+.cn-map-metric strong{
+  display:flex;align-items:baseline;gap:8px;margin-top:8px;color:var(--h-ink);
+  font:400 30px/1 var(--h-serif);font-optical-sizing:auto;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;
 }
-.cn-map-city.is-selected{
-  fill:color-mix(in srgb,var(--map-4) 20%,var(--map-0));
-  stroke:var(--navy);
-  stroke-width:1.6;
-  filter:none;
+.cn-map-metric small{color:var(--h-muted);font:500 12px/1 var(--sans);letter-spacing:0}
+
+/* Map and aside */
+.cn-map-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:stretch;margin:0 calc(-1 * var(--cm-bleed))}
+.cn-map-stage{min-width:0;padding:22px var(--cm-bleed) 10px var(--cm-bleed)}
+.cn-map-svg{display:block;width:100%;height:auto;overflow:visible}
+.cn-map-province{fill:var(--cm-land);stroke:var(--cm-border);stroke-width:.8px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cn-map-inset-frame{fill:none;stroke:var(--h-rule);stroke-width:.75px;vector-effect:non-scaling-stroke}
+.cn-map-sea-lines{fill:var(--h-muted);stroke:var(--h-muted);stroke-width:.9px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cn-map-inset-label,.cn-map-place-label{fill:var(--h-muted);font:500 10px var(--sans);letter-spacing:.08em;pointer-events:none}
+/* Prefectures with roles: invisible targets until chosen. */
+.cn-map-city{fill:transparent;stroke:none;cursor:pointer;outline:none;transition:fill .16s ease}
+.cn-map-city.is-selected{fill:var(--cm-tint);stroke:var(--cm-ink);stroke-width:.9px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cn-map-city.is-selected.is-covered{fill:transparent;stroke:none}
+.cn-map-city:focus-visible{stroke:var(--h-accent);stroke-width:2px;vector-effect:non-scaling-stroke}
+/* Circles: area ∝ roles. Larger circles paint first; each keeps a rim of
+   its own pigment, darker, so a metro's overlapping cities stay distinct. */
+.cn-map-bubble{fill:var(--cm-data);fill-opacity:.74;stroke:var(--cm-rim);stroke-width:1px;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill-opacity .14s ease}
+.cn-map-bubble.is-small{fill:var(--cm-rim);fill-opacity:1;stroke:var(--cm-border);stroke-width:.75px}
+.cn-map-bubble:hover{fill-opacity:.9}
+.cn-map-bubble.is-selected{fill-opacity:.9}
+.cn-map-bubble-ring{fill:none;stroke:var(--h-ink);stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}
+.cn-map-city-marks{pointer-events:none}
+.cn-map-city-label{
+  font:600 11.5px var(--sans);font-variant-numeric:tabular-nums;
+  paint-order:stroke;stroke:var(--h-panel);stroke-width:3px;stroke-linejoin:round;
 }
-.cn-map-city:focus-visible{stroke:var(--navy);stroke-width:2}
-.cn-map-source{font-size:10px;opacity:1}
-@media(max-width:720px){
-  .analytics-card > .ac-col-cn-map .cn-map-head h3{font-size:12px}
+.cn-map-city-name{fill:var(--h-ink)}
+.cn-map-city-count{fill:var(--h-muted);font-weight:500}
+.cn-map-city-label.is-selected .cn-map-city-name{fill:var(--cm-ink)}
+.cn-map-city-leader{stroke:var(--h-faint);stroke-width:.75px;vector-effect:non-scaling-stroke}
+.cn-map-size-circle,.cn-map-size-tick{fill:none;stroke:var(--h-faint);stroke-width:.75px;vector-effect:non-scaling-stroke}
+.cn-map-size-label,.cn-map-size-title{fill:var(--h-muted);font:500 10px var(--sans);font-variant-numeric:tabular-nums}
+.cn-map-size-title{font-weight:600;letter-spacing:.04em}
+
+/* Aside: city detail, then the ranking. */
+.cn-map-aside{display:flex;flex-direction:column;min-width:0;padding:20px var(--cm-bleed) 4px 21px;border-left:1px solid var(--h-rule-soft)}
+.cn-map-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cn-map-detail-title{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cn-map-detail h4{margin:0;color:var(--h-ink);font:400 22px/1.15 var(--h-serif);letter-spacing:.01em}
+.cn-map-detail-en{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--h-muted);font:600 10px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase}
+.cn-map-detail-rank{flex:none;padding-top:6px;white-space:nowrap;color:var(--h-muted);font:500 11px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.cn-map-detail-count{display:flex;align-items:baseline;gap:4px 18px;flex-wrap:wrap;margin:12px 0 0;color:var(--h-muted);font:500 12px/1 var(--sans)}
+.cn-map-detail-metric{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.cn-map-detail-count strong{color:var(--h-ink);font:400 34px/1 var(--h-serif);letter-spacing:-.025em;font-variant-numeric:lining-nums tabular-nums}
+.cn-map-company-count strong{font-size:22px}
+.cn-map-detail-facts{display:grid;gap:7px;margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--h-rule-soft);font:400 12px/16px var(--sans)}
+.cn-map-detail-facts div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-width:0}
+.cn-map-detail-facts dt{flex:none;color:var(--h-muted)}
+.cn-map-detail-facts dd{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--h-ink);font-weight:550;text-align:right;font-variant-numeric:tabular-nums}
+/* The ranking's key: each part of a bar marks the figure it stands for. */
+.cn-map-detail-facts [data-key] dd::before{content:"";display:inline-block;width:10px;height:5px;margin-right:7px;border-radius:1px;vertical-align:.12em}
+.cn-map-detail-facts [data-key="own"] dd::before{background:var(--cm-data)}
+.cn-map-detail-label,.cn-map-rank-head{color:var(--h-muted);font:600 11px/1.3 var(--sans);letter-spacing:.04em}
+.cn-map-detail-label{margin:16px 0 8px}
+.cn-map-detail-firms{display:grid;gap:7px;margin:0;padding:0;list-style:none;font:500 12px/16px var(--sans)}
+.cn-map-detail-firms li{display:flex;justify-content:space-between;gap:10px;height:16px;color:var(--h-body)}
+.cn-map-detail-firms li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-map-detail-firms strong{color:var(--h-ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Ranking: one aligned table. --place-ch, --name-ch and --count-ch come
+   from the data; row highlights hang 6px past the column so every row's
+   text stays on the detail's edges. */
+.cn-map-rank-table{
+  --rank-cols:calc(var(--place-ch,2) * 1ch) calc(var(--name-ch,2) * 1em + 2px) minmax(0,1fr) calc(var(--count-ch,3) * 1ch + 2px);
+  position:relative;margin:20px -6px 0;padding-bottom:4px
 }
-@media(prefers-reduced-motion:reduce){
-  .cn-map-city,.cn-map-bubble{transition:none}
-  .cn-map-svg.is-entering .cn-map-bubble,.cn-map-svg.is-entering .cn-map-city-marks,.cn-map-svg.is-entering .cn-map-bubble-ring{animation:none}
+.cn-map-rank-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 6px;padding:0 0 7px;border-bottom:1px solid var(--h-rule)}
+.cn-map-ranking{display:block;margin:0;padding:4px 0 0;list-style:none}
+.cn-map-rank-item.is-extra{display:none}
+.cn-map-ranking.is-expanded .cn-map-rank-item.is-extra{display:block}
+.cn-map-rank{
+  display:grid;grid-template-columns:var(--rank-cols);column-gap:10px;align-items:center;
+  width:100%;min-height:27px;margin:0;padding:0 6px;border:0;border-radius:4px;background:transparent;
+  color:var(--h-body);font:500 12.5px/1 var(--sans);text-align:left;cursor:pointer;
+  transition:color .14s ease,background-color .14s ease
+}
+.cn-map-rank-index{justify-self:end;color:var(--h-faint);font:500 11px/1 var(--sans);font-variant-numeric:tabular-nums}
+.cn-map-rank-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-map-rank-count{justify-self:end;color:var(--h-ink);font-weight:600;font-variant-numeric:tabular-nums}
+.cn-map-rank-bar{display:flex;height:5px}
+.cn-map-rank-own,.cn-map-rank-shared{flex:none;height:100%}
+.cn-map-rank-own{width:max(var(--own-min,0px),calc(var(--own) * 100%));background:var(--cm-data);border-radius:1px 0 0 1px}
+.cn-map-rank-shared,.cn-map-detail-facts [data-key="shared"] dd::before{background:color-mix(in srgb,var(--cm-data) 16%,transparent);box-shadow:inset 0 0 0 1px var(--cm-data)}
+.cn-map-rank-shared{width:max(var(--shared-min,0px),calc(var(--shared) * 100%));border-radius:0 1px 1px 0}
+@media (hover:hover){.cn-map-rank:hover{color:var(--h-ink);background:color-mix(in srgb,var(--h-ink) 4%,transparent)}}
+.cn-map-rank[aria-pressed="true"]{color:var(--h-ink);background:color-mix(in srgb,var(--cm-data) 11%,transparent)}
+.cn-map-rank[aria-pressed="true"] .cn-map-rank-index{color:var(--cm-ink)}
+.cn-map-rank:focus-visible{outline:2px solid var(--h-accent);outline-offset:-2px}
+.cn-map-rank-more{
+  display:grid;grid-template-columns:var(--rank-cols);column-gap:10px;align-items:center;
+  width:100%;min-height:28px;margin:2px 0 0;padding:0 6px;border:0;border-radius:4px;background:none;
+  color:var(--h-ink);font:600 12px/1 var(--sans);text-align:left;cursor:pointer
+}
+.cn-map-rank-more-label{grid-column:2 / -1;display:inline-flex;align-items:center;gap:6px}
+@media (hover:hover){.cn-map-rank-more:hover .cn-map-rank-more-text{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}}
+.cn-map-rank-chevron{width:9px;height:6px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+.cn-map-rank-more[aria-expanded="true"] .cn-map-rank-chevron{transform:rotate(180deg)}
+.cn-map-rank-more:focus-visible{outline:2px solid var(--h-accent);outline-offset:-2px}
+
+/* Footnote */
+.cn-map-foot{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:baseline;margin:0 calc(-1 * var(--cm-bleed));padding:12px 0 0;border-top:1px solid var(--h-rule-soft)}
+.cn-map-foot .cn-map-coverage{grid-column:1;padding:0 var(--cm-bleed)}
+.cn-map-foot .cn-map-source{grid-column:2;justify-self:start;margin:0;padding:0 var(--cm-bleed) 0 22px}
+.cn-map-coverage .nowrap{white-space:nowrap}
+.cn-map-coverage{max-width:none;margin:0;color:var(--h-muted);font:400 11.5px/1.6 var(--sans);text-wrap:pretty}
+.cn-map-coverage:empty{display:none}
+.cn-map-source{flex:none;color:var(--h-muted);font:500 11px/1.6 var(--sans);text-decoration:none;white-space:nowrap}
+.cn-map-source:hover{color:var(--h-ink);text-decoration:underline;text-underline-offset:3px}
+.cn-map-state{padding:28px 0 16px;margin:0;color:var(--h-muted);font:12px/1.6 var(--sans)}
+.cn-map-retry{margin-bottom:12px}
+
+/* On first opening the circles grow in rank order; names follow once they settle. */
+@keyframes cn-map-grow{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes cn-map-fade{from{opacity:0}to{opacity:1}}
+body.anim .cn-map-svg.is-entering .cn-map-bubble{transform-box:fill-box;transform-origin:center;animation:cn-map-grow .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 22ms)}
+body.anim .cn-map-svg.is-entering .cn-map-city-marks{animation:cn-map-fade .3s ease .42s both}
+
+/* Tablets: the aside keeps a readable fixed width. */
+@media (min-width:721px) and (max-width:999px){
+  .cn-map-layout,.cn-map-foot{grid-template-columns:minmax(0,1fr) 236px}
+  .cn-map-metric strong{font-size:26px}
+}
+/* Phones: ledger in two rows, map full width, detail and ranking below. */
+@media (max-width:720px){
+  .analytics-card > .ac-col-cn-map{--cm-bleed:15px}
+  .cn-map-ledger{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+  .cn-map-metric{padding:11px 12px 12px 13px}
+  .cn-map-metric:nth-child(odd){padding-left:var(--cm-bleed)}
+  .cn-map-metric:nth-child(odd)::before{display:none}
+  .cn-map-metric:nth-child(n+3){border-top:1px solid var(--h-rule-soft)}
+  .cn-map-metric + .cn-map-metric::before{top:11px;bottom:12px}
+  .cn-map-metric strong{margin-top:5px;font-size:26px}
+  .cn-map-layout{grid-template-columns:minmax(0,1fr)}
+  .cn-map-stage{padding:16px var(--cm-bleed) 8px}
+  .cn-map-aside{padding:16px var(--cm-bleed) 4px;border-left:0;border-top:1px solid var(--h-rule-soft)}
+  .cn-map-rank{min-height:40px;font-size:13px}
+  .cn-map-rank-more{min-height:40px;font-size:13px}
+  .cn-map-foot{grid-template-columns:minmax(0,1fr);gap:6px}
+  .cn-map-foot .cn-map-source{grid-column:1;padding:0 var(--cm-bleed)}
+}
+@media (prefers-reduced-motion:reduce){
+  .cn-map-city,.cn-map-bubble,.cn-map-rank,.cn-map-rank-chevron{transition:none}
+  .cn-map-svg.is-entering .cn-map-bubble,.cn-map-svg.is-entering .cn-map-city-marks{animation:none}
 }
