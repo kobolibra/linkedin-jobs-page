@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-07T10:02:22.594718+00:00",
+    "checkedAt": "2026-12-08T16:02:21.383576+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-07T10:02:19.637278+00:00",
+    "checkedAt": "2026-12-08T16:02:18.399806+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14183,61 +14183,27 @@
   },
   "j&l apex advisory": {
     "name": "J&L Apex Advisory",
-    "checkedAt": "2026-12-07T16:02:42.648496+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-08T16:02:27.186530+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498401870",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498401870",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4498401870",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498401870",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498401870",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 62.769145591466724,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "e92ec50b9bc022ec62f1401b.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFEgjmkrF-BHw/company-logo_100_100/B56Z71Qr.lHYAI-/0/1782231253174?e=2147483647&v=beta&t=TiUtZ0F9Wgm63nhjamKuLn5LSPSJlP6UuGt79bDxikc",
+    "companyUrl": "https://sg.linkedin.com/company/j-l-apex-advisory",
+    "sourceJobId": "4498401870"
   },
   "cpic investment management (h.k.) company ltd.": {
     "name": "CPIC Investment Management (H.K.) Company Ltd.",
-    "checkedAt": "2026-12-07T22:02:44.912676+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-08T16:02:28.229685+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498499577",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498499577",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4498499577",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498499577",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498499577",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.91169382431925,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "a590b925ac4ce1533a96cf58.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQE6I9uMRDU1qQ/company-logo_100_100/company-logo_100_100/0/1630570949466?e=2147483647&v=beta&t=BsqFbDYQSxLh-ixNl7AOXAN3WRMISOWObbss_zhWWfU",
+    "companyUrl": "https://hk.linkedin.com/company/cpic-investment-management-h-k-company-ltd",
+    "sourceJobId": "4498499577"
   },
   "cathay service subsidiaries": {
     "name": "Cathay Service Subsidiaries",
@@ -14270,32 +14236,15 @@
   },
   "fastspring": {
     "name": "FastSpring",
-    "checkedAt": "2026-12-08T04:12:10.363795+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-08T16:02:31.214855+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496819257",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496819257",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4496819257",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496819257",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496819257",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 62.203318397402604,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "00af2521b6b8e0aadad65c71.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQFJb6GINoepIA/company-logo_100_100/company-logo_100_100/0/1654142251145/fastspring_logo?e=2147483647&v=beta&t=5_OEAvOo_eEG76QwhkYHfjezp740ZANWxPMICKDfDbE",
+    "companyUrl": "https://www.linkedin.com/company/fastspring",
+    "sourceJobId": "4496819257"
   },
   "atradius collections": {
     "name": "Atradius Collections",
@@ -14347,31 +14296,38 @@
   },
   "海思科医药集团股份有限公司": {
     "name": "海思科医药集团股份有限公司",
-    "checkedAt": "2026-12-08T10:08:33.564559+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-08T16:02:34.225053+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496831502",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496831502",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4496831502",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496831502",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4496831502",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 62.26530426723642,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "213865992877d7c4a10eb904.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQEAomZpb18r9g/company-logo_100_100/company-logo_100_100/0/1631301789493?e=2147483647&v=beta&t=k9utj8eRHrqEwQrQYRpSVX72h76hhRblZ4PB0zYDq-Q",
+    "companyUrl": "https://cn.linkedin.com/company/%E6%B5%B7%E6%80%9D%E7%A7%91%E5%8C%BB%E8%8D%AF%E9%9B%86%E5%9B%A2%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4496831502"
+  },
+  "ecu worldwide": {
+    "name": "ECU Worldwide",
+    "checkedAt": "2026-12-08T16:02:13.990105+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "e299fff0ca24b88b51fb1cc6.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQH5-vkGxmqrAA/company-logo_100_100/company-logo_100_100/0/1691045587584/ecu_worldwide_logo?e=2147483647&v=beta&t=RF1e3WUEb7FBS51AFc95tbkwMMerhK2QbGTDXzpe0wI",
+    "companyUrl": "https://in.linkedin.com/company/ecu-worldwide",
+    "sourceJobId": "4498696504"
+  },
+  "teciem": {
+    "name": "Teciem",
+    "checkedAt": "2026-12-08T16:02:15.457372+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "4a75a2803d2e31ec56c2fc71.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQEkT7lO3z21og/company-logo_100_100/B4EZwaP0a7KAAQ-/0/1769966880822/teciem_logo?e=2147483647&v=beta&t=SnM44pH2vAAPLuqFhEkfQ62U29GIUREU_DpY7uvPNRU",
+    "companyUrl": "https://uk.linkedin.com/company/teciem",
+    "sourceJobId": "4497436287"
   }
 }
