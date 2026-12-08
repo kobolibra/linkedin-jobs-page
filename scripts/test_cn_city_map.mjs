@@ -115,4 +115,6 @@ test('Citywalk draws China as province shapes derived from the city boundaries',
  assert.ok(atlas.insetProvinces.some(p=>p.id==='46'),'the South China Sea inset keeps Hainan');
  const script=readFileSync(new URL('../cn-city-map.js',import.meta.url),'utf8');
  assert.match(script,/atlas\.provinces/);assert.match(script,/cn-map-ledger/);assert.match(script,/cn-map-bubble-ring/);
+ assert.match(script,/name:'长三角'/);assert.match(script,/name:'珠三角'/);assert.match(script,/name:'京津冀'/);
+ assert.match(script,/filter\(z=>z\.cities\.length>1\)/,'a close-up appears only for a cluster of two or more located cities');
 });
