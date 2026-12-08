@@ -6,1245 +6,2054 @@
     "HK",
     "SG"
   ],
-  "observedAt": "2026-12-08T03:39:07.623501+00:00",
+  "observedAt": "2026-12-08T15:53:16.435415+00:00",
   "observations": [
     {
-      "sourceJobId": "li-salesforce-operations-devops-engineer-at-henkel-4499404292",
-      "jobId": "4499404292",
+      "sourceJobId": "li-head-of-investment-single-family-office-at-kos-international-talent-group-4494300611",
+      "jobId": "4494300611",
       "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:31:40.000643+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQG9iyngkPfUfQ/company-logo_100_100/company-logo_100_100/0/1645594778697/henkel_logo?e=2147483647&v=beta&t=t06cJzfq0WajYMzyKjCtZMGgu-XIn4byleqD1pBhneQ",
-        "companyUrl": "https://de.linkedin.com/company/henkel",
-        "employerName": "Henkel",
-        "imageKind": "company",
-        "sourceJobId": "4499404292",
-        "observedAt": "2026-12-08T03:31:40.000643+00:00"
-      },
-      "datePosted": "2026-12-08",
-      "dateSource": "linkedin-detail-datetime"
+      "result": "unknown",
+      "checkedAt": "2026-12-08T15:38:19.884693+00:00"
     },
     {
-      "sourceJobId": "li-it%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E5%B7%A5%E7%A8%8B%E5%B8%88-j10091-at-%E5%A4%A9%E8%87%A3%E6%8A%95%E8%B5%84%E5%85%AC%E5%8F%B8-4496420486",
-      "jobId": "4496420486",
+      "sourceJobId": "li-director-platform-integration-digital-payments-china-at-visa-4489933650",
+      "jobId": "4489933650",
       "location": "CN",
       "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:31:42.707676+00:00",
-      "companyLogoSource": {
-        "url": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
-        "companyUrl": "https://cn.linkedin.com/company/%E5%A4%A9%E8%87%A3%E6%8A%95%E8%B5%84%E5%85%AC%E5%8F%B8",
-        "employerName": "天臣投资公司",
-        "imageKind": "placeholder",
-        "sourceJobId": "4496420486",
-        "observedAt": "2026-12-08T03:31:42.707676+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-data-engineer-agentic-data-pipelines-at-capital-fund-management-cfm-4496431877",
-      "jobId": "4496431877",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:31:45.853131+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQHzx8gmbGG0Kg/company-logo_100_100/company-logo_100_100/0/1631344624809?e=2147483647&v=beta&t=IZmPLjQdDf8k4jDMNl1GFdrr29zE-CzC34qaUYxWD4Y",
-        "companyUrl": "https://fr.linkedin.com/company/capital-fund-management",
-        "employerName": "Capital Fund Management (CFM)",
-        "imageKind": "company",
-        "sourceJobId": "4496431877",
-        "observedAt": "2026-12-08T03:31:45.853131+00:00"
-      },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-associate-vice-president-qis-sales-at-macquarie-group-4478970700",
-      "jobId": "4478970700",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:31:48.921453+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFWxaMqRxHNZQ/company-logo_100_100/company-logo_100_100/0/1630472263203/macquariegroup_logo?e=2147483647&v=beta&t=aXiu5VsGsj5jcEoMaZvTkwgO2POQgwkpstPOzdABYZ4",
-        "companyUrl": "https://au.linkedin.com/company/macquariegroup",
-        "employerName": "Macquarie Group",
-        "imageKind": "company",
-        "sourceJobId": "4478970700",
-        "observedAt": "2026-12-08T03:31:48.921453+00:00"
-      },
-      "datePosted": "2026-12-06",
-      "dateSource": "linkedin-cached-card"
-    },
-    {
-      "sourceJobId": "li-%E9%94%80%E5%94%AE%E8%BF%90%E8%90%A5%E4%B8%93%E5%91%98%EF%BC%88sales-operations-specialist%EF%BC%89-at-%E6%99%A8%E6%98%9F%E8%B5%84%E8%AE%AF-%E6%B7%B1%E5%9C%B3-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4496165291",
-      "jobId": "4496165291",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:31:51.787424+00:00",
-      "companyLogoSource": {
-        "url": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
-        "companyUrl": "https://www.linkedin.com/company/%E6%99%A8%E6%98%9F%E8%B5%84%E8%AE%AF-%E6%B7%B1%E5%9C%B3-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
-        "employerName": "晨星资讯(深圳)有限公司",
-        "imageKind": "placeholder",
-        "sourceJobId": "4496165291",
-        "observedAt": "2026-12-08T03:31:51.787424+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-%E4%BA%A7%E5%93%81%E4%B8%AD%E5%BF%83%E5%AE%9E%E4%B9%A0%E7%94%9F-at-taikang-insurance-group-inc-4498883407",
-      "jobId": "4498883407",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:31:54.904595+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQG3xIYIW-bvng/company-logo_100_100/company-logo_100_100/0/1631320646900?e=2147483647&v=beta&t=M-e4TLIFIZhVYvaYnMajtFyrHuGv3t1hFdf81aoy_3I",
-        "companyUrl": "https://cn.linkedin.com/company/taikang-life-insurance",
-        "employerName": "Taikang Insurance Group Inc.",
-        "imageKind": "company",
-        "sourceJobId": "4498883407",
-        "observedAt": "2026-12-08T03:31:54.904595+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-international-payroll-associate-at-vistra-4492689180",
-      "jobId": "4492689180",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:31:57.925532+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
-        "companyUrl": "https://sg.linkedin.com/company/vistra",
-        "employerName": "VISTRA",
-        "imageKind": "company",
-        "sourceJobId": "4492689180",
-        "observedAt": "2026-12-08T03:31:57.925532+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-international-payroll-associate-at-vistra-4492677570",
-      "jobId": "4492677570",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:00.797792+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
-        "companyUrl": "https://sg.linkedin.com/company/vistra",
-        "employerName": "VISTRA",
-        "imageKind": "company",
-        "sourceJobId": "4492677570",
-        "observedAt": "2026-12-08T03:32:00.797792+00:00"
-      },
-      "datePosted": "2026-11-24",
-      "dateSource": "linkedin-cached-card"
-    },
-    {
-      "sourceJobId": "li-international-payroll-associate-at-vistra-4492676747",
-      "jobId": "4492676747",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:03.815863+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
-        "companyUrl": "https://sg.linkedin.com/company/vistra",
-        "employerName": "VISTRA",
-        "imageKind": "company",
-        "sourceJobId": "4492676747",
-        "observedAt": "2026-12-08T03:32:03.815863+00:00"
-      },
-      "datePosted": "2026-11-24",
-      "dateSource": "linkedin-cached-card"
-    },
-    {
-      "sourceJobId": "li-associate-team-leader-international-payroll-at-vistra-4492684161",
-      "jobId": "4492684161",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:06.809255+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
-        "companyUrl": "https://sg.linkedin.com/company/vistra",
-        "employerName": "VISTRA",
-        "imageKind": "company",
-        "sourceJobId": "4492684161",
-        "observedAt": "2026-12-08T03:32:06.809255+00:00"
-      },
-      "datePosted": "2026-11-24",
-      "dateSource": "linkedin-cached-card"
-    },
-    {
-      "sourceJobId": "li-relationship-manager-at-lseg-4493765958",
-      "jobId": "4493765958",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:09.784516+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQEfgZXAuQXg6w/company-logo_100_100/B56ZfK6LczHUAQ-/0/1751455938973/london_stock_exchange_group_logo?e=2147483647&v=beta&t=5ZFP4xHS24_BnpZHtT7ZbuN_opspJmRO698ZnXJSlOU",
-        "companyUrl": "https://uk.linkedin.com/company/london-stock-exchange-group",
-        "employerName": "LSEG",
-        "imageKind": "company",
-        "sourceJobId": "4493765958",
-        "observedAt": "2026-12-08T03:32:09.784516+00:00"
-      },
-      "datePosted": "2026-11-23",
-      "dateSource": "linkedin-cached-card"
-    },
-    {
-      "sourceJobId": "li-senior-account-manager-at-apex-group-ltd-4453438927",
-      "jobId": "4453438927",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:12.841143+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C560BAQEci2n9cyv-MA/company-logo_100_100/company-logo_100_100/0/1630585030396/apex_fund_services_logo?e=2147483647&v=beta&t=u4t-FWFvx484boRmR5wZq8CXtYrSq-jfy11KcAxVyAk",
-        "companyUrl": "https://bm.linkedin.com/company/the-apex-group-ltd",
-        "employerName": "Apex Group Ltd",
-        "imageKind": "company",
-        "sourceJobId": "4453438927",
-        "observedAt": "2026-12-08T03:32:12.841143+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-ai-engineer-at-millennium-4455670044",
-      "jobId": "4455670044",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:15.784989+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQERyyseYCjemg/company-logo_100_100/B4EZ348VzUHUAI-/0/1777998060987/millennium_partners_logo?e=2147483647&v=beta&t=a7jZRcg4a0ySlvT1AMzA6REJFxqMbHhxABa0zhMqrb8",
-        "companyUrl": "https://www.linkedin.com/company/millennium-partners",
-        "employerName": "Millennium",
-        "imageKind": "company",
-        "sourceJobId": "4455670044",
-        "observedAt": "2026-12-08T03:32:15.784989+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-4454254394",
-      "jobId": "4454254394",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:18.762069+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFfuuX786h3Ug/company-logo_100_100/company-logo_100_100/0/1630491285902?e=2147483647&v=beta&t=T0IPaY6k6dOmr-yZzDDOtfECiWqB1fHo7998jwtBYJc",
-        "companyUrl": "https://cn.linkedin.com/company/china-international-capital-corporation-ltd",
-        "employerName": "China International Capital Corp",
-        "imageKind": "company",
-        "sourceJobId": "4454254394",
-        "observedAt": "2026-12-08T03:32:18.762069+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-4265088557",
-      "jobId": "4265088557",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:21.953525+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGkcf7qKLd6mQ/company-logo_100_100/B4EZpKb3XwKkAc-/0/1762185410414/adyen_logo?e=2147483647&v=beta&t=M6Mdj7p11YGFRyAH-Le6ZHMwDyXeU5blY4ypt8xOGfk",
-        "companyUrl": "https://nl.linkedin.com/company/adyen",
-        "employerName": "Adyen",
-        "imageKind": "company",
-        "sourceJobId": "4265088557",
-        "observedAt": "2026-12-08T03:32:21.953525+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-accountant-manager-private-equity-rmb-fund-at-apex-group-ltd-4422272093",
-      "jobId": "4422272093",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:24.799830+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C560BAQEci2n9cyv-MA/company-logo_100_100/company-logo_100_100/0/1630585030396/apex_fund_services_logo?e=2147483647&v=beta&t=u4t-FWFvx484boRmR5wZq8CXtYrSq-jfy11KcAxVyAk",
-        "companyUrl": "https://bm.linkedin.com/company/the-apex-group-ltd",
-        "employerName": "Apex Group Ltd",
-        "imageKind": "company",
-        "sourceJobId": "4422272093",
-        "observedAt": "2026-12-08T03:32:24.799830+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-manager-transfer-solutions-at-mastercard-4447399155",
-      "jobId": "4447399155",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:27.848328+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C560BAQGOW4NIyYRRqQ/company-logo_100_100/company-logo_100_100/0/1631340300330?e=2147483647&v=beta&t=xq1ySX9pM18Xr0xQJaRgCbH1ap_xO8Yn0h21FM105Ls",
-        "companyUrl": "https://www.linkedin.com/company/mastercard",
-        "employerName": "Mastercard",
-        "imageKind": "company",
-        "sourceJobId": "4447399155",
-        "observedAt": "2026-12-08T03:32:27.848328+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-market-research-associate-shanghai-at-fitch-ratings-4497118141",
-      "jobId": "4497118141",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:30.949114+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQEK-ULREjzueg/company-logo_100_100/B56ZfLYn25HoAQ-/0/1751463919749/fitch_ratings_logo?e=2147483647&v=beta&t=xbH3TeSdL6caw0L_Yi7kqeGxq2xqatQlJs4Q32EJlho",
-        "companyUrl": "https://www.linkedin.com/company/fitch-ratings",
-        "employerName": "Fitch Ratings",
-        "imageKind": "company",
-        "sourceJobId": "4497118141",
-        "observedAt": "2026-12-08T03:32:30.949114+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-portfolio-manager-at-pinpoint-asset-management-4497884557",
-      "jobId": "4497884557",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:33.768615+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C560BAQFgcLZPNRUHvQ/company-logo_100_100/company-logo_100_100/0/1658465884360/pinpoint_asset_management_limited_logo?e=2147483647&v=beta&t=zBz8kJq-U23hiD_ijutbkN8nhW6KrsJswJM8oNSemO4",
-        "companyUrl": "https://sg.linkedin.com/company/pinpoint-asset-management-group",
-        "employerName": "Pinpoint Asset Management",
-        "imageKind": "company",
-        "sourceJobId": "4497884557",
-        "observedAt": "2026-12-08T03:32:33.768615+00:00"
-      },
-      "datePosted": "2026-12-03",
-      "dateSource": "linkedin-cached-card"
-    },
-    {
-      "sourceJobId": "li-enterprise-sales-electronic-trading-solutions-listed-products-account-manager-shanghai-at-bloomberg-4495423288",
-      "jobId": "4495423288",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:36.844006+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQF0uyE7RGKDGg/company-logo_100_100/company-logo_100_100/0/1631374698859/bloomberg_lp_logo?e=2147483647&v=beta&t=GSA0lizuXUS399nB8pjg8WMi81RAtg-5c8IBsevzsyY",
-        "companyUrl": "https://www.linkedin.com/company/bloomberg",
-        "employerName": "Bloomberg",
-        "imageKind": "company",
-        "sourceJobId": "4495423288",
-        "observedAt": "2026-12-08T03:32:36.844006+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-business-development-manager-ai-tech-saas-well-funded-ai-product-0-1-hyper-growth-stage-highly-ownership-at-dada-consultants-4496253977",
-      "jobId": "4496253977",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:39.803711+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C560BAQHzOgH4wWmSYg/company-logo_100_100/company-logo_100_100/0/1630640885473/dadaconsultants_pte_ltd_logo?e=2147483647&v=beta&t=uVnyyx-W4DhpUk3t0JYMaxj3EnsVvrNS2FLLtb85G9M",
-        "companyUrl": "https://sg.linkedin.com/company/dadaconsultants-pte-ltd",
-        "employerName": "Dada Consultants",
-        "imageKind": "company",
-        "sourceJobId": "4496253977",
-        "observedAt": "2026-12-08T03:32:39.803711+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-consultant-talent-acquisition-at-visa-4496345327",
-      "jobId": "4496345327",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:42.796214+00:00",
+      "checkedAt": "2026-12-08T15:38:52.484047+00:00",
       "companyLogoSource": {
         "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
         "companyUrl": "https://www.linkedin.com/company/visa",
         "employerName": "Visa",
         "imageKind": "company",
-        "sourceJobId": "4496345327",
-        "observedAt": "2026-12-08T03:32:42.796214+00:00"
+        "sourceJobId": "4489933650",
+        "observedAt": "2026-12-08T15:38:52.484047+00:00"
       }
     },
     {
-      "sourceJobId": "li-compliance-manager-fcc-at-santander-4477440440",
-      "jobId": "4477440440",
+      "sourceJobId": "li-data-engineer-associate-at-capital-fund-management-cfm-4476655796",
+      "jobId": "4476655796",
       "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:45.853756+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4D0BAQGVRxhl9ugIOA/company-logo_100_100/company-logo_100_100/0/1719830522728/banco_santander_logo?e=2147483647&v=beta&t=NzlwTW_1n3Koa5L2zVnpgQQaqW6pbYBSIK9jxSvIOCw",
-        "companyUrl": "https://es.linkedin.com/company/banco-santander",
-        "employerName": "Santander",
-        "imageKind": "company",
-        "sourceJobId": "4477440440",
-        "observedAt": "2026-12-08T03:32:45.853756+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-associate-data-engineer-lme-at-hong-kong-exchanges-and-clearing-limited-hkex-4495160170",
-      "jobId": "4495160170",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:48.826351+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQF88DClMNCucQ/company-logo_100_100/B56aDBlDOZG0AI-/0/1789954110601/hkex_logo?e=2147483647&v=beta&t=PBuOUdxuF07fZnkTtupxj2rOIyHKVwVS_c--44CAotE",
-        "companyUrl": "https://hk.linkedin.com/company/hkex",
-        "employerName": "Hong Kong Exchanges and Clearing Limited (HKEX)",
-        "imageKind": "company",
-        "sourceJobId": "4495160170",
-        "observedAt": "2026-12-08T03:32:48.826351+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-director-executive-director-fof-at-global-reachnetworks-co-ltd-4496083045",
-      "jobId": "4496083045",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:51.907261+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQGrrcw6LmlCOw/company-logo_100_100/B56aG48smiHsAM-/0/1794104281774/global_reachnetworks_co_ltd_logo?e=2147483647&v=beta&t=YVU75nIA8-5--HG753KUzhmRLSRRuOK3ceG7eRo5mTQ",
-        "companyUrl": "https://www.linkedin.com/company/global-reachnetworks-co-ltd",
-        "employerName": "Global ReachNetworks Co Ltd",
-        "imageKind": "company",
-        "sourceJobId": "4496083045",
-        "observedAt": "2026-12-08T03:32:51.907261+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-paas-ai-infrastructure-agents-intern-at-paypal-4498142525",
-      "jobId": "4498142525",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:32:54.798203+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQGlX0cKdGRk-w/company-logo_100_100/company-logo_100_100/0/1725506319701?e=2147483647&v=beta&t=EfHoqyaVYveWMzdT_6PpJbGNGS1P4dUk3ZryqIQRhjc",
-        "companyUrl": "https://www.linkedin.com/company/paypal",
-        "employerName": "PayPal",
-        "imageKind": "company",
-        "sourceJobId": "4498142525",
-        "observedAt": "2026-12-08T03:32:54.798203+00:00"
-      }
+      "result": "gone",
+      "checkedAt": "2026-12-08T15:38:56.812419+00:00"
     },
     {
       "sourceJobId": "li-technology-operations-engineer-shanghai-at-optiver-4479496538",
       "jobId": "4479496538",
       "location": "CN",
       "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:32:57.874362+00:00",
+      "checkedAt": "2026-12-08T15:39:01.365838+00:00",
       "companyLogoSource": {
         "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
         "companyUrl": "https://nl.linkedin.com/company/optiver",
         "employerName": "Optiver",
         "imageKind": "company",
         "sourceJobId": "4479496538",
-        "observedAt": "2026-12-08T03:32:57.874362+00:00"
+        "observedAt": "2026-12-08T15:39:01.365838+00:00"
       }
     },
     {
-      "sourceJobId": "li-senior-software-engineer-at-optiver-4453889753",
-      "jobId": "4453889753",
+      "sourceJobId": "li-%E3%80%902027%E5%B1%8A%E6%A0%A1%E6%8B%9B%E3%80%91%E4%B8%8A%E5%B8%82%E5%89%8D-%E4%B8%B4%E5%BA%8A%E5%8C%BB%E5%AD%A6%E4%B8%93%E5%91%98%EF%BC%88%E8%82%BF%E7%98%A4-%E9%9D%9E%E8%82%BF%E7%98%A4%EF%BC%89-at-%E6%B5%B7%E6%80%9D%E7%A7%91%E5%8C%BB%E8%8D%AF%E9%9B%86%E5%9B%A2%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4496831502",
+      "jobId": "4496831502",
       "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:33:00.880671+00:00",
+      "checkedAt": "2026-12-08T15:39:05.635342+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
-        "companyUrl": "https://nl.linkedin.com/company/optiver",
-        "employerName": "Optiver",
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQEAomZpb18r9g/company-logo_100_100/company-logo_100_100/0/1631301789493?e=2147483647&v=beta&t=k9utj8eRHrqEwQrQYRpSVX72h76hhRblZ4PB0zYDq-Q",
+        "companyUrl": "https://cn.linkedin.com/company/%E6%B5%B7%E6%80%9D%E7%A7%91%E5%8C%BB%E8%8D%AF%E9%9B%86%E5%9B%A2%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+        "employerName": "海思科医药集团股份有限公司",
         "imageKind": "company",
-        "sourceJobId": "4453889753",
-        "observedAt": "2026-12-08T03:33:00.880671+00:00"
+        "sourceJobId": "4496831502",
+        "observedAt": "2026-12-08T15:39:05.635342+00:00"
       },
-      "datePosted": "2026-12-05",
+      "datePosted": "2026-12-08",
+      "dateSource": "linkedin-detail-datetime"
+    },
+    {
+      "sourceJobId": "li-client-relationship-manager-at-computershare-4498063357",
+      "jobId": "4498063357",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:39:10.143750+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGxLeQ98ONK5A/company-logo_100_100/B4EZU37fJ4GgAQ-/0/1740400096277/computershare_logo?e=2147483647&v=beta&t=t08t7-jzsax_USAwl8l_VEJZj-OD3kslKBl6BFq4US8",
+        "companyUrl": "https://au.linkedin.com/company/computershare",
+        "employerName": "Computershare",
+        "imageKind": "company",
+        "sourceJobId": "4498063357",
+        "observedAt": "2026-12-08T15:39:10.143750+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-associate-index-management-%E2%80%93-equity-rebalance-at-solactive-4496186734",
+      "jobId": "4496186734",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:39:14.762531+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQEE_BZ2XYZqqw/company-logo_100_100/B4EZ8okE4VKQAM-/0/1783091973988/solactive_logo?e=2147483647&v=beta&t=eW1FkhKV4waO0Oqu2mPBY_1uVIarDmhVCMSlzaFHZiE",
+        "companyUrl": "https://de.linkedin.com/company/solactive",
+        "employerName": "Solactive",
+        "imageKind": "company",
+        "sourceJobId": "4496186734",
+        "observedAt": "2026-12-08T15:39:14.762531+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-%E5%AE%A2%E6%88%B7%E7%BB%8F%E7%90%86relationship-manager-at-%E5%8D%8E%E7%BE%8E%E9%93%B6%E8%A1%8C%EF%BC%88%E4%B8%AD%E5%9B%BD%EF%BC%89%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4496176897",
+      "jobId": "4496176897",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:39:19.275548+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQFnrIiBRCpuhQ/company-logo_100_100/company-logo_100_100/0/1617259420842?e=2147483647&v=beta&t=ohG4JGogIKQzL9NMPPfCXEXVUOepRIHwI8hP1zq55tE",
+        "companyUrl": "https://cn.linkedin.com/company/%E5%8D%8E%E7%BE%8E%E9%93%B6%E8%A1%8C%EF%BC%88%E4%B8%AD%E5%9B%BD%EF%BC%89%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+        "employerName": "华美银行（中国）有限公司",
+        "imageKind": "company",
+        "sourceJobId": "4496176897",
+        "observedAt": "2026-12-08T15:39:19.275548+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-%E5%A4%A7%E5%85%B4%E5%9F%BA%E9%87%91%E9%AB%98%E7%BA%A7%E6%8A%95%E8%B5%84%E7%BB%8F%E7%90%86-%E5%8C%97%E4%BA%AC%E5%9C%B0%E5%8C%BA-at-ccb-international-holdings-limited-4495794047",
+      "jobId": "4495794047",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:39:23.942186+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQHEYbi2ewpOWQ/company-logo_100_100/company-logo_100_100/0/1631308082973?e=2147483647&v=beta&t=pU525zccRDumyC9rcla9h2nkVa1KZB0QuIUuS-svQeM",
+        "companyUrl": "https://hk.linkedin.com/company/ccb-international-capital-limited",
+        "employerName": "CCB International (Holdings) Limited",
+        "imageKind": "company",
+        "sourceJobId": "4495794047",
+        "observedAt": "2026-12-08T15:39:23.942186+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-director-tech-partnerships-at-visa-4497800907",
+      "jobId": "4497800907",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:39:28.241151+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
+        "imageKind": "company",
+        "sourceJobId": "4497800907",
+        "observedAt": "2026-12-08T15:39:28.241151+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-compliance-advisory-manager-at-anz-4496791392",
+      "jobId": "4496791392",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:39:32.876228+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQEECWx-aseqAw/company-logo_100_100/company-logo_100_100/0/1713248286913/anz_logo?e=2147483647&v=beta&t=BL-QA6LXGwAWjI7lhLLRlJwiVAeWXZHBorOIt4WYUWI",
+        "companyUrl": "https://au.linkedin.com/company/anz",
+        "employerName": "ANZ",
+        "imageKind": "company",
+        "sourceJobId": "4496791392",
+        "observedAt": "2026-12-08T15:39:32.876228+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-society-relations-director-china-at-cfa-institute-4441440931",
+      "jobId": "4441440931",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:39:37.247087+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQEwDwsnzE7tJw/company-logo_100_100/B4EZx7tl6JGgAY-/0/1771602075977/cfainstitute_logo?e=2147483647&v=beta&t=AQZIP_Hp0KMjPVIRPPAFIeig9vFhKYWH5acpO1NQOUQ",
+        "companyUrl": "https://www.linkedin.com/company/cfainstitute",
+        "employerName": "CFA Institute",
+        "imageKind": "company",
+        "sourceJobId": "4441440931",
+        "observedAt": "2026-12-08T15:39:37.247087+00:00"
+      },
+      "datePosted": "2026-12-01",
       "dateSource": "linkedin-cached-card"
     },
     {
-      "sourceJobId": "li-technology-procurement-sourcing-specialist-at-optiver-4491379013",
-      "jobId": "4491379013",
+      "sourceJobId": "li-c%2B%2B-software-engineer-at-optiver-4452811533",
+      "jobId": "4452811533",
       "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:33:03.845570+00:00",
+      "checkedAt": "2026-12-08T15:39:41.610080+00:00",
       "companyLogoSource": {
         "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
         "companyUrl": "https://nl.linkedin.com/company/optiver",
         "employerName": "Optiver",
         "imageKind": "company",
-        "sourceJobId": "4491379013",
-        "observedAt": "2026-12-08T03:33:03.845570+00:00"
+        "sourceJobId": "4452811533",
+        "observedAt": "2026-12-08T15:39:41.610080+00:00"
       }
     },
     {
-      "sourceJobId": "li-senior-software-engineer-ai-lab-at-optiver-4458007153",
-      "jobId": "4458007153",
+      "sourceJobId": "li-associate-content-analyst-korean-at-lseg-4495974299",
+      "jobId": "4495974299",
+      "location": "CN",
+      "result": "unknown",
+      "checkedAt": "2026-12-08T15:39:45.591603+00:00"
+    },
+    {
+      "sourceJobId": "li-wealth-planner-fiduciary-trust-at-gravitas-recruitment-group-global-ltd-4495687462",
+      "jobId": "4495687462",
+      "location": "CN",
+      "result": "gone",
+      "checkedAt": "2026-12-08T15:40:16.777149+00:00"
+    },
+    {
+      "sourceJobId": "li-director-consumer-marketing-china-at-visa-4495253749",
+      "jobId": "4495253749",
       "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:33:07.031150+00:00",
+      "checkedAt": "2026-12-08T15:40:22.922752+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
-        "companyUrl": "https://nl.linkedin.com/company/optiver",
-        "employerName": "Optiver",
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
         "imageKind": "company",
-        "sourceJobId": "4458007153",
-        "observedAt": "2026-12-08T03:33:07.031150+00:00"
+        "sourceJobId": "4495253749",
+        "observedAt": "2026-12-08T15:40:22.922752+00:00"
       }
     },
     {
-      "sourceJobId": "li-senior-software-engineer-at-optiver-4452598597",
-      "jobId": "4452598597",
+      "sourceJobId": "li-senior-analyst-strategic-merchants-market-development-at-mastercard-4493084732",
+      "jobId": "4493084732",
       "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:33:09.774528+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
-        "companyUrl": "https://nl.linkedin.com/company/optiver",
-        "employerName": "Optiver",
-        "imageKind": "company",
-        "sourceJobId": "4452598597",
-        "observedAt": "2026-12-08T03:33:09.774528+00:00"
-      },
-      "datePosted": "2026-12-04",
-      "dateSource": "linkedin-cached-card"
-    },
-    {
-      "sourceJobId": "li-solution-architect-network-enablement-optimisation-at-optiver-4494528137",
-      "jobId": "4494528137",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:33:12.988224+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
-        "companyUrl": "https://nl.linkedin.com/company/optiver",
-        "employerName": "Optiver",
-        "imageKind": "company",
-        "sourceJobId": "4494528137",
-        "observedAt": "2026-12-08T03:33:12.988224+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-expressions-of-interest-quantitative-research-internship-bachelor-or-master-summer-2028-shanghai-at-optiver-4478690510",
-      "jobId": "4478690510",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:33:15.792386+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
-        "companyUrl": "https://nl.linkedin.com/company/optiver",
-        "employerName": "Optiver",
-        "imageKind": "company",
-        "sourceJobId": "4478690510",
-        "observedAt": "2026-12-08T03:33:15.792386+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-manager-business-development-china-at-paypal-4490586138",
-      "jobId": "4490586138",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:33:18.834078+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQGlX0cKdGRk-w/company-logo_100_100/company-logo_100_100/0/1725506319701?e=2147483647&v=beta&t=EfHoqyaVYveWMzdT_6PpJbGNGS1P4dUk3ZryqIQRhjc",
-        "companyUrl": "https://www.linkedin.com/company/paypal",
-        "employerName": "PayPal",
-        "imageKind": "company",
-        "sourceJobId": "4490586138",
-        "observedAt": "2026-12-08T03:33:18.834078+00:00"
-      },
-      "datePosted": "2026-12-05",
-      "dateSource": "linkedin-cached-card"
-    },
-    {
-      "sourceJobId": "li-manager-business-development-china-at-paypal-4478390870",
-      "jobId": "4478390870",
-      "location": "CN",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:33:21.783758+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQGlX0cKdGRk-w/company-logo_100_100/company-logo_100_100/0/1725506319701?e=2147483647&v=beta&t=EfHoqyaVYveWMzdT_6PpJbGNGS1P4dUk3ZryqIQRhjc",
-        "companyUrl": "https://www.linkedin.com/company/paypal",
-        "employerName": "PayPal",
-        "imageKind": "company",
-        "sourceJobId": "4478390870",
-        "observedAt": "2026-12-08T03:33:21.783758+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-4437371176",
-      "jobId": "4437371176",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:33:24.800964+00:00"
-    },
-    {
-      "sourceJobId": "li-analyst-associate-retail-partnership-and-distribution-at-manulife-4483617871",
-      "jobId": "4483617871",
-      "location": "SG",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:33:27.850385+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQFg7ju66JebMQ/company-logo_100_100/B56ZsJsHLTG8AQ-/0/1765394117675/manulife_financial_logo?e=2147483647&v=beta&t=lcF7zGHRd9blFeRQg2Qx8DpNnipYoHH2rHiGZHE4WYY",
-        "companyUrl": "https://ca.linkedin.com/company/manulife-financial",
-        "employerName": "Manulife",
-        "imageKind": "company",
-        "sourceJobId": "4483617871",
-        "observedAt": "2026-12-08T03:33:27.850385+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-4435610515",
-      "jobId": "4435610515",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:33:30.814922+00:00"
-    },
-    {
-      "sourceJobId": "li-technician-singapore-at-fitch-group-inc-4483833861",
-      "jobId": "4483833861",
-      "location": "SG",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:33:33.887357+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQFkeqy-I29jpg/company-logo_100_100/B56ZfL2pEXHQAU-/0/1751471788898/fitchgroup_logo?e=2147483647&v=beta&t=h3VJWwx3mPMnQF3HDnYVp7baY7l0e8_nvBz12PwboGk",
-        "companyUrl": "https://uk.linkedin.com/company/fitchgroup",
-        "employerName": "Fitch Group, Inc.",
-        "imageKind": "company",
-        "sourceJobId": "4483833861",
-        "observedAt": "2026-12-08T03:33:33.887357+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-4428061849",
-      "jobId": "4428061849",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:33:36.835948+00:00"
-    },
-    {
-      "sourceJobId": "li-kyc-analyst-private-banking-at-morgan-mckinley-4483846490",
-      "jobId": "4483846490",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:33:39.788014+00:00"
-    },
-    {
-      "sourceJobId": "li-4436897428",
-      "jobId": "4436897428",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:33:42.751784+00:00"
-    },
-    {
-      "sourceJobId": "li-compliance-officer-assistant-vice-president-vice-president-at-icapital-4467705737",
-      "jobId": "4467705737",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:33:46.078341+00:00"
-    },
-    {
-      "sourceJobId": "li-associate-client-services-operations-division-at-hong-kong-exchanges-and-clearing-limited-hkex-4438161365",
-      "jobId": "4438161365",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:33:48.871887+00:00"
-    },
-    {
-      "sourceJobId": "li-analyst-corporate-actions-12-months-contract-at-deutsche-b%C3%B6rse-group-4483865909",
-      "jobId": "4483865909",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:33:51.799995+00:00"
-    },
-    {
-      "sourceJobId": "li-4437017334",
-      "jobId": "4437017334",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:33:54.694397+00:00"
-    },
-    {
-      "sourceJobId": "li-associate-fund-accounting-at-ares-management-4482512481",
-      "jobId": "4482512481",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:33:57.980622+00:00"
-    },
-    {
-      "sourceJobId": "li-4438159575",
-      "jobId": "4438159575",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:00.989868+00:00"
-    },
-    {
-      "sourceJobId": "li-operations-manager-at-qualgro-partners-4483847106",
-      "jobId": "4483847106",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:03.778134+00:00"
-    },
-    {
-      "sourceJobId": "li-4436888563",
-      "jobId": "4436888563",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:06.777306+00:00"
-    },
-    {
-      "sourceJobId": "li-account-manager-institutional-clients-sg-at-career-international-%E7%A7%91%E9%94%90%E5%9B%BD%E9%99%85-4483836174",
-      "jobId": "4483836174",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:09.817039+00:00"
-    },
-    {
-      "sourceJobId": "li-4436883712",
-      "jobId": "4436883712",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:12.768593+00:00"
-    },
-    {
-      "sourceJobId": "li-senior-data-management-professional-commodities-singapore-at-bloomberg-4448416167",
-      "jobId": "4448416167",
-      "location": "SG",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:34:15.812765+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQF0uyE7RGKDGg/company-logo_100_100/company-logo_100_100/0/1631374698859/bloomberg_lp_logo?e=2147483647&v=beta&t=GSA0lizuXUS399nB8pjg8WMi81RAtg-5c8IBsevzsyY",
-        "companyUrl": "https://www.linkedin.com/company/bloomberg",
-        "employerName": "Bloomberg",
-        "imageKind": "company",
-        "sourceJobId": "4448416167",
-        "observedAt": "2026-12-08T03:34:15.812765+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-associate-client-services-office-administration-f-m-d-at-deutsche-b%C3%B6rse-group-4436579667",
-      "jobId": "4436579667",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:18.827305+00:00"
-    },
-    {
-      "sourceJobId": "li-core-ops-corporate-actions-analyst-corporate-actions-reference-data-hybrid-role-at-capital-group-4452377249",
-      "jobId": "4452377249",
-      "location": "SG",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:34:21.858676+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQG9sNXMn6bhdw/company-logo_100_100/company-logo_100_100/0/1694190842733/capital_group_logo?e=2147483647&v=beta&t=OkHgzZ0Pqc_bqw23MtQZND-boSC1MOO5Kn-Y2qLhhlM",
-        "companyUrl": "https://www.linkedin.com/company/capital-group",
-        "employerName": "Capital Group",
-        "imageKind": "company",
-        "sourceJobId": "4452377249",
-        "observedAt": "2026-12-08T03:34:21.858676+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-4397681270",
-      "jobId": "4397681270",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:24.779627+00:00"
-    },
-    {
-      "sourceJobId": "li-elastic-stack-engineer-kafka-linux-at-argyll-scott-4484910730",
-      "jobId": "4484910730",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:27.766967+00:00"
-    },
-    {
-      "sourceJobId": "li-4436503153",
-      "jobId": "4436503153",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:30.845522+00:00"
-    },
-    {
-      "sourceJobId": "li-executive-assistant-banking-at-sciente-4483851871",
-      "jobId": "4483851871",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:33.854368+00:00"
-    },
-    {
-      "sourceJobId": "li-4436539099",
-      "jobId": "4436539099",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:36.806061+00:00"
-    },
-    {
-      "sourceJobId": "li-associate-account-manager-singapore-at-fitch-solutions-4484795885",
-      "jobId": "4484795885",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:39.857122+00:00"
-    },
-    {
-      "sourceJobId": "li-4436297054",
-      "jobId": "4436297054",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:42.755988+00:00"
-    },
-    {
-      "sourceJobId": "li-trade-support-associate-global-asset-manager-securities-at-selby-jennings-4484915308",
-      "jobId": "4484915308",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:45.780872+00:00"
-    },
-    {
-      "sourceJobId": "li-4436278544",
-      "jobId": "4436278544",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:48.802900+00:00"
-    },
-    {
-      "sourceJobId": "li-vice-president-treasury-and-payments-fund-services-at-fp-global-4484930033",
-      "jobId": "4484930033",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:51.863548+00:00"
-    },
-    {
-      "sourceJobId": "li-4437175584",
-      "jobId": "4437175584",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:54.818818+00:00"
-    },
-    {
-      "sourceJobId": "li-client-onboarding-operations-specialist-brokerage-global-markets-at-jac-recruitment-4474753891",
-      "jobId": "4474753891",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:34:57.399460+00:00"
-    },
-    {
-      "sourceJobId": "li-4436087570",
-      "jobId": "4436087570",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:00.757049+00:00"
-    },
-    {
-      "sourceJobId": "li-local-asset-manager-performance-data-reconciliation-lead-at-selby-jennings-4484913517",
-      "jobId": "4484913517",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:03.850954+00:00"
-    },
-    {
-      "sourceJobId": "li-4437120978",
-      "jobId": "4437120978",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:06.766930+00:00"
-    },
-    {
-      "sourceJobId": "li-vice-president-account-management-travel-commerce-asia-pacific-at-mastercard-4482508401",
-      "jobId": "4482508401",
-      "location": "SG",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:35:09.919784+00:00",
+      "checkedAt": "2026-12-08T15:40:29.125072+00:00",
       "companyLogoSource": {
         "url": "https://media.licdn.com/dms/image/v2/C560BAQGOW4NIyYRRqQ/company-logo_100_100/company-logo_100_100/0/1631340300330?e=2147483647&v=beta&t=xq1ySX9pM18Xr0xQJaRgCbH1ap_xO8Yn0h21FM105Ls",
         "companyUrl": "https://www.linkedin.com/company/mastercard",
         "employerName": "Mastercard",
         "imageKind": "company",
-        "sourceJobId": "4482508401",
-        "observedAt": "2026-12-08T03:35:09.919784+00:00"
+        "sourceJobId": "4493084732",
+        "observedAt": "2026-12-08T15:40:29.125072+00:00"
       }
     },
     {
-      "sourceJobId": "li-4436064229",
-      "jobId": "4436064229",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:12.751887+00:00"
-    },
-    {
-      "sourceJobId": "li-senior-vice-president-at-fp-global-4484779488",
-      "jobId": "4484779488",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:15.778041+00:00"
-    },
-    {
-      "sourceJobId": "li-4425062519",
-      "jobId": "4425062519",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:18.839708+00:00"
-    },
-    {
-      "sourceJobId": "li-assistant-manager-fund-accounting-real-estate-at-vistra-4482586126",
-      "jobId": "4482586126",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:21.836182+00:00"
-    },
-    {
-      "sourceJobId": "li-4334829701",
-      "jobId": "4334829701",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:24.450207+00:00"
-    },
-    {
-      "sourceJobId": "li-principal-senior-principal-investment-accounting-solution-consultant-%E2%80%93-ias-value-team-at-simcorp-4442163724",
-      "jobId": "4442163724",
-      "location": "SG",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:35:27.888313+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4D0BAQFoG0chxjyffA/company-logo_100_100/B4DZrAjsXcKEAQ-/0/1764167174045/simcorp_logo?e=2147483647&v=beta&t=lW5WZc_ywTv0_k7_2hDhzPv22u6Z8CpmC7d2y_Fa54A",
-        "companyUrl": "https://dk.linkedin.com/company/simcorp",
-        "employerName": "SimCorp",
-        "imageKind": "company",
-        "sourceJobId": "4442163724",
-        "observedAt": "2026-12-08T03:35:27.888313+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-4416512509",
-      "jobId": "4416512509",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:30.893323+00:00"
-    },
-    {
-      "sourceJobId": "li-securities-dealer-execution-orders-us-trading-stocks-etfs-up-to-%244-8k-id-715464-at-persol-apac-4484823736",
-      "jobId": "4484823736",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:33.791768+00:00"
-    },
-    {
-      "sourceJobId": "li-4418100291",
-      "jobId": "4418100291",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:36.776392+00:00"
-    },
-    {
-      "sourceJobId": "li-manager-customer-success-at-nxera-4499220555",
-      "jobId": "4499220555",
-      "location": "SG",
+      "sourceJobId": "li-trainee-finance-%E8%B4%A2%E5%8A%A1%E9%83%A8%E5%9F%B9%E8%AE%AD%E7%94%9F-2%E5%B9%B4%EF%BC%89-at-%E6%B3%95%E5%9B%BD%E5%85%B4%E4%B8%9A%E9%93%B6%E8%A1%8C-%E4%B8%AD%E5%9B%BD-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-4492677113",
+      "jobId": "4492677113",
+      "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:35:40.083049+00:00",
+      "checkedAt": "2026-12-08T15:40:35.003946+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQFH1toHb-D_3Q/company-logo_100_100/company-logo_100_100/0/1706670917560?e=2147483647&v=beta&t=ni5mxVqyt6wlwj8y6wN3bswbzt_6Jc28q4yfTTr6qgA",
-        "companyUrl": "https://sg.linkedin.com/company/nxera",
-        "employerName": "Nxera",
+        "url": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+        "companyUrl": "https://www.linkedin.com/company/%E6%B3%95%E5%9B%BD%E5%85%B4%E4%B8%9A%E9%93%B6%E8%A1%8C-%E4%B8%AD%E5%9B%BD-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+        "employerName": "法国兴业银行(中国)有限公司",
+        "imageKind": "placeholder",
+        "sourceJobId": "4492677113",
+        "observedAt": "2026-12-08T15:40:35.003946+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-manager-marketing-operations-strategy-at-visa-4493606847",
+      "jobId": "4493606847",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:40:40.874562+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
         "imageKind": "company",
-        "sourceJobId": "4499220555",
-        "observedAt": "2026-12-08T03:35:40.083049+00:00"
+        "sourceJobId": "4493606847",
+        "observedAt": "2026-12-08T15:40:40.874562+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-senior-quantitative-researcher-equities-at-optiver-4423655669",
+      "jobId": "4423655669",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:40:46.807364+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
+        "companyUrl": "https://nl.linkedin.com/company/optiver",
+        "employerName": "Optiver",
+        "imageKind": "company",
+        "sourceJobId": "4423655669",
+        "observedAt": "2026-12-08T15:40:46.807364+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-ai-researcher-at-optiver-4423644833",
+      "jobId": "4423644833",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:40:52.922811+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
+        "companyUrl": "https://nl.linkedin.com/company/optiver",
+        "employerName": "Optiver",
+        "imageKind": "company",
+        "sourceJobId": "4423644833",
+        "observedAt": "2026-12-08T15:40:52.922811+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-experienced-options-trader-at-optiver-4467604414",
+      "jobId": "4467604414",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:40:59.081682+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
+        "companyUrl": "https://nl.linkedin.com/company/optiver",
+        "employerName": "Optiver",
+        "imageKind": "company",
+        "sourceJobId": "4467604414",
+        "observedAt": "2026-12-08T15:40:59.081682+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-senior-corporate-strategy-manager-at-optiver-4428944813",
+      "jobId": "4428944813",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:41:04.908751+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
+        "companyUrl": "https://nl.linkedin.com/company/optiver",
+        "employerName": "Optiver",
+        "imageKind": "company",
+        "sourceJobId": "4428944813",
+        "observedAt": "2026-12-08T15:41:04.908751+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-senior-performance-researcher-at-optiver-4473596872",
+      "jobId": "4473596872",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:41:10.879265+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
+        "companyUrl": "https://nl.linkedin.com/company/optiver",
+        "employerName": "Optiver",
+        "imageKind": "company",
+        "sourceJobId": "4473596872",
+        "observedAt": "2026-12-08T15:41:10.879265+00:00"
       },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-detail-datetime"
+      "datePosted": "2026-12-02",
+      "dateSource": "linkedin-cached-card"
     },
     {
-      "sourceJobId": "li-4435577137",
-      "jobId": "4435577137",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:42.778986+00:00"
-    },
-    {
-      "sourceJobId": "li-sales-director-data-center-enterprise-technology-at-gravitas-recruitment-group-global-ltd-4498470469",
-      "jobId": "4498470469",
-      "location": "SG",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:35:45.889927+00:00",
+      "sourceJobId": "li-ai-engineer-at-optiver-4435651145",
+      "jobId": "4435651145",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:41:16.898148+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGLj1PBXo4f0A/company-logo_100_100/company-logo_100_100/0/1733940173580/gravitas_recruitment_group_global_logo?e=2147483647&v=beta&t=9Vhcn8i-UHl7YU7Dm2VAHTDSuoyU5dSD0rhrCR5sqwA",
-        "companyUrl": "https://uk.linkedin.com/company/gravitas-recruitment-group-global",
-        "employerName": "Gravitas Recruitment Group (Global) Ltd",
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
+        "companyUrl": "https://nl.linkedin.com/company/optiver",
+        "employerName": "Optiver",
         "imageKind": "company",
-        "sourceJobId": "4498470469",
-        "observedAt": "2026-12-08T03:35:45.889927+00:00"
+        "sourceJobId": "4435651145",
+        "observedAt": "2026-12-08T15:41:16.898148+00:00"
       }
     },
     {
-      "sourceJobId": "li-4435476352",
-      "jobId": "4435476352",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:48.765718+00:00"
-    },
-    {
-      "sourceJobId": "li-investment-banking-director-at-robert-walters-4499254243",
-      "jobId": "4499254243",
-      "location": "SG",
+      "sourceJobId": "li-linux-systems-engineer-bare-metal-kubernetes-at-optiver-4423658624",
+      "jobId": "4423658624",
+      "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:35:51.878229+00:00",
+      "checkedAt": "2026-12-08T15:41:23.251861+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQG7fuCEWaSKRA/company-logo_100_100/company-logo_100_100/0/1720445443255/robert_walters_logo?e=2147483647&v=beta&t=z-l00BUFbALBXSFK7OrX_al_DoP2wSdzBJz1J2Os__Y",
-        "companyUrl": "https://uk.linkedin.com/company/robert-walters",
-        "employerName": "Robert Walters",
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
+        "companyUrl": "https://nl.linkedin.com/company/optiver",
+        "employerName": "Optiver",
         "imageKind": "company",
-        "sourceJobId": "4499254243",
-        "observedAt": "2026-12-08T03:35:51.878229+00:00"
-      },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-4436710409",
-      "jobId": "4436710409",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:35:54.953731+00:00"
-    },
-    {
-      "sourceJobId": "li-dealing-manager-us-equities-option-at-j-l-apex-advisory-4498401870",
-      "jobId": "4498401870",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:35:57.929262+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQFEgjmkrF-BHw/company-logo_100_100/B56Z71Qr.lHYAI-/0/1782231253174?e=2147483647&v=beta&t=TiUtZ0F9Wgm63nhjamKuLn5LSPSJlP6UuGt79bDxikc",
-        "companyUrl": "https://sg.linkedin.com/company/j-l-apex-advisory",
-        "employerName": "J&L Apex Advisory",
-        "imageKind": "company",
-        "sourceJobId": "4498401870",
-        "observedAt": "2026-12-08T03:35:57.929262+00:00"
-      },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-4339146498",
-      "jobId": "4339146498",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:36:00.867922+00:00"
-    },
-    {
-      "sourceJobId": "li-associate-director-fund-accounting-at-mufg-investor-services-4498057163",
-      "jobId": "4498057163",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:36:04.070343+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQEKh5ivaC7PGA/company-logo_100_100/company-logo_100_100/0/1663765172997/mufg_investor_services_logo?e=2147483647&v=beta&t=NB91jhH11d8iMH0IXHxdxHUZgc-oU2cAWZsPLbZFlsw",
-        "companyUrl": "https://ky.linkedin.com/company/mufg-investor-services",
-        "employerName": "MUFG Investor Services",
-        "imageKind": "company",
-        "sourceJobId": "4498057163",
-        "observedAt": "2026-12-08T03:36:04.070343+00:00"
-      },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-4387259773",
-      "jobId": "4387259773",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:36:06.826668+00:00"
-    },
-    {
-      "sourceJobId": "li-junior-associate-director-fund-accountant-at-mufg-investor-services-4498057187",
-      "jobId": "4498057187",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:36:09.733574+00:00"
-    },
-    {
-      "sourceJobId": "li-4436721441",
-      "jobId": "4436721441",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:36:12.822305+00:00"
-    },
-    {
-      "sourceJobId": "li-japanese-speaking-customer-service-at-rsm-stone-forest-4498043095",
-      "jobId": "4498043095",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:36:16.024391+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQF_J5tCMLHtew/company-logo_100_100/company-logo_100_100/0/1709254984884/stoneforest_logo?e=2147483647&v=beta&t=BDLuq35dmneEcwmxdn54eBn1s0ugo8BZ-M_GTmFIqVg",
-        "companyUrl": "https://sg.linkedin.com/company/rsmstoneforest",
-        "employerName": "RSM Stone Forest",
-        "imageKind": "company",
-        "sourceJobId": "4498043095",
-        "observedAt": "2026-12-08T03:36:16.024391+00:00"
+        "sourceJobId": "4423658624",
+        "observedAt": "2026-12-08T15:41:23.251861+00:00"
       }
     },
     {
-      "sourceJobId": "li-4433164222",
-      "jobId": "4433164222",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:36:18.869203+00:00"
-    },
-    {
-      "sourceJobId": "li-sales-account-manager-data-center-connectivity-at-adecco-4499215388",
-      "jobId": "4499215388",
-      "location": "SG",
+      "sourceJobId": "li-senior-performance-researcher-at-optiver-4481196185",
+      "jobId": "4481196185",
+      "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:36:21.987546+00:00",
+      "checkedAt": "2026-12-08T15:41:28.883844+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQG2e3VFh4rh2g/company-logo_100_100/B4EZ8dvRLDJUAQ-/0/1782910358620/adecco_logo?e=2147483647&v=beta&t=RK5Pz6B-aSYtwwsSGqBy2QALVl5tFCuBKXpSP3TO3T0",
-        "companyUrl": "https://ch.linkedin.com/company/adecco",
-        "employerName": "Adecco",
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
+        "companyUrl": "https://nl.linkedin.com/company/optiver",
+        "employerName": "Optiver",
         "imageKind": "company",
-        "sourceJobId": "4499215388",
-        "observedAt": "2026-12-08T03:36:21.987546+00:00"
+        "sourceJobId": "4481196185",
+        "observedAt": "2026-12-08T15:41:28.883844+00:00"
       }
     },
     {
-      "sourceJobId": "li-senior-investment-operations-%E2%80%93-multi-strategy-hedge-fund-at-ocr-alpha-4499290756",
-      "jobId": "4499290756",
-      "location": "HK",
+      "sourceJobId": "li-sr-manager-controllership-greater-china-at-visa-4490588223",
+      "jobId": "4490588223",
+      "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:36:24.856036+00:00",
+      "checkedAt": "2026-12-08T15:41:34.908753+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQHrHSCmAUC-uA/company-logo_100_100/company-logo_100_100/0/1661184340933/ocr_alpha_logo?e=2147483647&v=beta&t=cHXyGzZaM_Q-Oqj5eYez6EQ18UBMQN_zbT6l4nwHJJA",
-        "companyUrl": "https://uk.linkedin.com/company/ocr-alpha",
-        "employerName": "OCR Alpha",
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
         "imageKind": "company",
-        "sourceJobId": "4499290756",
-        "observedAt": "2026-12-08T03:36:24.856036+00:00"
+        "sourceJobId": "4490588223",
+        "observedAt": "2026-12-08T15:41:34.908753+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-sr-manager-acceptance-solutions-sales-executive-at-visa-4492020510",
+      "jobId": "4492020510",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:41:41.057099+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
+        "imageKind": "company",
+        "sourceJobId": "4492020510",
+        "observedAt": "2026-12-08T15:41:41.057099+00:00"
       },
       "datePosted": "2026-12-08",
       "dateSource": "linkedin-detail-datetime"
     },
     {
-      "sourceJobId": "li-digital-marketing-manager-at-hudson-talent-solutions-4495782531",
-      "jobId": "4495782531",
-      "location": "SG",
+      "sourceJobId": "li-senior-manager-revenue-operations-mainland-china-at-visa-4490588222",
+      "jobId": "4490588222",
+      "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:36:27.891195+00:00",
+      "checkedAt": "2026-12-08T15:41:47.043512+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGi-Pt3-AxnKQ/company-logo_100_100/B4EZntNtzUKcAU-/0/1760621420114/hudson_talent_solutions_logo?e=2147483647&v=beta&t=wugE-puOZxRPOmXkgk3iGMY7ryzl760qkPpEaxLX3UM",
-        "companyUrl": "https://www.linkedin.com/company/hudson-talent-solutions",
-        "employerName": "Hudson Talent Solutions",
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
         "imageKind": "company",
-        "sourceJobId": "4495782531",
-        "observedAt": "2026-12-08T03:36:27.891195+00:00"
+        "sourceJobId": "4490588222",
+        "observedAt": "2026-12-08T15:41:47.043512+00:00"
       }
     },
     {
-      "sourceJobId": "li-head-of-operations-coo-at-alpha-access-limited-4498096578",
-      "jobId": "4498096578",
-      "location": "HK",
+      "sourceJobId": "li-associate-information-security-engineer-at-hong-kong-exchanges-and-clearing-limited-hkex-4489752673",
+      "jobId": "4489752673",
+      "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:36:30.910109+00:00",
+      "checkedAt": "2026-12-08T15:41:52.903189+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C510BAQFjTFfmEeSOPA/company-logo_100_100/company-logo_100_100/0/1631402625404/alpha_access_limited_logo?e=2147483647&v=beta&t=8g0bxmSPsOOyCDk8q3_tOqTFSSBqSc4GCcbwkLP7OrM",
-        "companyUrl": "https://hk.linkedin.com/company/alpha-access-limited",
-        "employerName": "Alpha Access Limited",
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQF88DClMNCucQ/company-logo_100_100/B56aDBlDOZG0AI-/0/1789954110601/hkex_logo?e=2147483647&v=beta&t=PBuOUdxuF07fZnkTtupxj2rOIyHKVwVS_c--44CAotE",
+        "companyUrl": "https://hk.linkedin.com/company/hkex",
+        "employerName": "Hong Kong Exchanges and Clearing Limited (HKEX)",
         "imageKind": "company",
-        "sourceJobId": "4498096578",
-        "observedAt": "2026-12-08T03:36:30.910109+00:00"
-      },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-risk-specialist-private-bank-at-randstad-singapore-4496416699",
-      "jobId": "4496416699",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:36:33.869042+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C510BAQGG_sp-9NXOIg/company-logo_100_100/company-logo_100_100/0/1631321838011?e=2147483647&v=beta&t=cjBoeL5mWQwiuGR1JRNWPIUqqebrhQVHCI6SSGs1ryQ",
-        "companyUrl": "https://sg.linkedin.com/company/randstad-singapore",
-        "employerName": "Randstad Singapore",
-        "imageKind": "company",
-        "sourceJobId": "4496416699",
-        "observedAt": "2026-12-08T03:36:33.869042+00:00"
+        "sourceJobId": "4489752673",
+        "observedAt": "2026-12-08T15:41:52.903189+00:00"
       }
     },
     {
-      "sourceJobId": "li-vp-client-relationship-and-business-development-apac-at-otc-markets-group-4498635576",
-      "jobId": "4498635576",
-      "location": "HK",
+      "sourceJobId": "li-director-issuer-partnership-implementation-at-visa-4490718247",
+      "jobId": "4490718247",
+      "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:36:36.870082+00:00",
+      "checkedAt": "2026-12-08T15:41:59.082418+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQHoXd1cYb-vcg/company-logo_100_100/company-logo_100_100/0/1631724503849/otc_markets_group_logo?e=2147483647&v=beta&t=I2S82Bo-B98NtAP-lhb_Yv5ypPTSwB-_OTDjYY1aUng",
-        "companyUrl": "https://www.linkedin.com/company/otc-markets-group",
-        "employerName": "OTC Markets Group",
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
         "imageKind": "company",
-        "sourceJobId": "4498635576",
-        "observedAt": "2026-12-08T03:36:36.870082+00:00"
-      },
-      "datePosted": "2026-12-08",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-technology-pmo-banking-1-year-renewable-contract-at-evolution-singapore-4495662916",
-      "jobId": "4495662916",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:36:39.827702+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQGxCTws1CdNnw/company-logo_100_100/company-logo_100_100/0/1677679547934/evolution_singapore_logo?e=2147483647&v=beta&t=-MNVPqWupNP6DACt38TcrgHqwGffD8ROgo5ZizPYTqs",
-        "companyUrl": "https://sg.linkedin.com/company/evolution-singapore",
-        "employerName": "Evolution Singapore",
-        "imageKind": "company",
-        "sourceJobId": "4495662916",
-        "observedAt": "2026-12-08T03:36:39.827702+00:00"
+        "sourceJobId": "4490718247",
+        "observedAt": "2026-12-08T15:41:59.082418+00:00"
       }
     },
     {
-      "sourceJobId": "li-asia-rates-portfolio-manager-discretionary-rv-at-venture-search-4496497244",
-      "jobId": "4496497244",
-      "location": "HK",
+      "sourceJobId": "li-senior-director-greater-china-tax-at-visa-4490391580",
+      "jobId": "4490391580",
+      "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:36:43.205755+00:00",
+      "checkedAt": "2026-12-08T15:42:05.122338+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4D0BAQHgl_8PBDoYYg/company-logo_100_100/company-logo_100_100/0/1684568123384/venture_search_logo?e=2147483647&v=beta&t=IuiUttXkiS73fn43FWY0VL3eQ2YAlGjk5lNqmwUeb8k",
-        "companyUrl": "https://uk.linkedin.com/company/venture-search",
-        "employerName": "Venture Search",
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
         "imageKind": "company",
-        "sourceJobId": "4496497244",
-        "observedAt": "2026-12-08T03:36:43.205755+00:00"
-      },
-      "datePosted": "2026-12-08",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-derivative-operations-analyst-at-stonex-group-inc-4483410783",
-      "jobId": "4483410783",
-      "location": "SG",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:36:46.089332+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGBbnhHpffsHw/company-logo_100_100/company-logo_100_100/0/1735826287839/stonex_group_inc_logo?e=2147483647&v=beta&t=s34LJomduvCT71i4ZQwNh5xn5H2tPYnanTF8q8QS3oU",
-        "companyUrl": "https://www.linkedin.com/company/stonex-group-inc",
-        "employerName": "StoneX Group Inc.",
-        "imageKind": "company",
-        "sourceJobId": "4483410783",
-        "observedAt": "2026-12-08T03:36:46.089332+00:00"
+        "sourceJobId": "4490391580",
+        "observedAt": "2026-12-08T15:42:05.122338+00:00"
       }
     },
     {
-      "sourceJobId": "li-fundamental-l-s-equity-portfolio-manager-japan-apac-equities-at-venture-search-4496494397",
-      "jobId": "4496494397",
-      "location": "HK",
+      "sourceJobId": "li-sr-manager-financial-planning-analysis-china-at-visa-4490321775",
+      "jobId": "4490321775",
+      "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:36:48.969753+00:00",
+      "checkedAt": "2026-12-08T15:42:11.025107+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4D0BAQHgl_8PBDoYYg/company-logo_100_100/company-logo_100_100/0/1684568123384/venture_search_logo?e=2147483647&v=beta&t=IuiUttXkiS73fn43FWY0VL3eQ2YAlGjk5lNqmwUeb8k",
-        "companyUrl": "https://uk.linkedin.com/company/venture-search",
-        "employerName": "Venture Search",
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
         "imageKind": "company",
-        "sourceJobId": "4496494397",
-        "observedAt": "2026-12-08T03:36:48.969753+00:00"
-      },
-      "datePosted": "2026-12-08",
-      "dateSource": "linkedin-detail-datetime"
+        "sourceJobId": "4490321775",
+        "observedAt": "2026-12-08T15:42:11.025107+00:00"
+      }
     },
     {
-      "sourceJobId": "li-avp-portfolio-manager-systematic-volatility-portfolio-engineering-and-solutions-at-gic-4483421867",
-      "jobId": "4483421867",
-      "location": "SG",
+      "sourceJobId": "li-fund-accountant-at-apex-group-ltd-4488210555",
+      "jobId": "4488210555",
+      "location": "CN",
       "result": "open",
-      "checkedAt": "2026-12-08T03:36:52.149230+00:00",
+      "checkedAt": "2026-12-08T15:42:16.799699+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQEci2n9cyv-MA/company-logo_100_100/company-logo_100_100/0/1630585030396/apex_fund_services_logo?e=2147483647&v=beta&t=u4t-FWFvx484boRmR5wZq8CXtYrSq-jfy11KcAxVyAk",
+        "companyUrl": "https://bm.linkedin.com/company/the-apex-group-ltd",
+        "employerName": "Apex Group Ltd",
+        "imageKind": "company",
+        "sourceJobId": "4488210555",
+        "observedAt": "2026-12-08T15:42:16.799699+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-senior-director-ecosystem-products-china-at-visa-4489943394",
+      "jobId": "4489943394",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:42:23.204980+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
+        "imageKind": "company",
+        "sourceJobId": "4489943394",
+        "observedAt": "2026-12-08T15:42:23.204980+00:00"
+      },
+      "datePosted": "2026-12-01",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-director-core-payment-processing-products-china-at-visa-4489933651",
+      "jobId": "4489933651",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:42:29.089735+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
+        "imageKind": "company",
+        "sourceJobId": "4489933651",
+        "observedAt": "2026-12-08T15:42:29.089735+00:00"
+      },
+      "datePosted": "2026-12-02",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-director-consumer-value-proposition-growth-china-at-visa-4489941462",
+      "jobId": "4489941462",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:42:34.889665+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
+        "imageKind": "company",
+        "sourceJobId": "4489941462",
+        "observedAt": "2026-12-08T15:42:34.889665+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-director-solution-architecture-rewards-benefits-platforms-china-at-visa-4489936729",
+      "jobId": "4489936729",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:42:40.907184+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
+        "imageKind": "company",
+        "sourceJobId": "4489936729",
+        "observedAt": "2026-12-08T15:42:40.907184+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-richful-head-of-south-china-region-at-vistra-4488214382",
+      "jobId": "4488214382",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:42:47.146575+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
+        "companyUrl": "https://sg.linkedin.com/company/vistra",
+        "employerName": "VISTRA",
+        "imageKind": "company",
+        "sourceJobId": "4488214382",
+        "observedAt": "2026-12-08T15:42:47.146575+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-staff-software-engineer-at-paypal-4489440927",
+      "jobId": "4489440927",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:42:53.160536+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQGlX0cKdGRk-w/company-logo_100_100/company-logo_100_100/0/1725506319701?e=2147483647&v=beta&t=EfHoqyaVYveWMzdT_6PpJbGNGS1P4dUk3ZryqIQRhjc",
+        "companyUrl": "https://www.linkedin.com/company/paypal",
+        "employerName": "PayPal",
+        "imageKind": "company",
+        "sourceJobId": "4489440927",
+        "observedAt": "2026-12-08T15:42:53.160536+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-segment-specialist-indirect-tax-at-thomson-reuters-4487679847",
+      "jobId": "4487679847",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:42:58.939295+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQHtf0NHyUa92g/company-logo_100_100/company-logo_100_100/0/1719933220460/thomson_reuters_logo?e=2147483647&v=beta&t=ML9NnTk2lfPONL3Ft_HeSGyq0tQPb7SrfP_LSYjC6c0",
+        "companyUrl": "https://ca.linkedin.com/company/thomson-reuters",
+        "employerName": "Thomson Reuters",
+        "imageKind": "company",
+        "sourceJobId": "4487679847",
+        "observedAt": "2026-12-08T15:42:58.939295+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-segment-specialist-indirect-tax-at-thomson-reuters-4487677958",
+      "jobId": "4487677958",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:43:05.197579+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQHtf0NHyUa92g/company-logo_100_100/company-logo_100_100/0/1719933220460/thomson_reuters_logo?e=2147483647&v=beta&t=ML9NnTk2lfPONL3Ft_HeSGyq0tQPb7SrfP_LSYjC6c0",
+        "companyUrl": "https://ca.linkedin.com/company/thomson-reuters",
+        "employerName": "Thomson Reuters",
+        "imageKind": "company",
+        "sourceJobId": "4487677958",
+        "observedAt": "2026-12-08T15:43:05.197579+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-quantitative-researcher-ml-at-man-group-4487299030",
+      "jobId": "4487299030",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:43:10.960488+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHexdGb3vxYaQ/company-logo_100_100/B4EZfRAq17G4AY-/0/1751558303474/man_group_plc_logo?e=2147483647&v=beta&t=sUocThNf_tuyLuNPHLeaDflY3Z0g_9tkjhvf0ACmEgY",
+        "companyUrl": "https://uk.linkedin.com/company/man-group-plc",
+        "employerName": "Man Group",
+        "imageKind": "company",
+        "sourceJobId": "4487299030",
+        "observedAt": "2026-12-08T15:43:10.960488+00:00"
+      },
+      "datePosted": "2026-11-26",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-spc-administrator-at-apex-group-ltd-4485069790",
+      "jobId": "4485069790",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:43:17.025686+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQEci2n9cyv-MA/company-logo_100_100/company-logo_100_100/0/1630585030396/apex_fund_services_logo?e=2147483647&v=beta&t=u4t-FWFvx484boRmR5wZq8CXtYrSq-jfy11KcAxVyAk",
+        "companyUrl": "https://bm.linkedin.com/company/the-apex-group-ltd",
+        "employerName": "Apex Group Ltd",
+        "imageKind": "company",
+        "sourceJobId": "4485069790",
+        "observedAt": "2026-12-08T15:43:17.025686+00:00"
+      },
+      "datePosted": "2026-11-25",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-senior-marketing-manager-experiential-marketing-sponsorships-partnerships-at-visa-4486416774",
+      "jobId": "4486416774",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:43:22.909887+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
+        "imageKind": "company",
+        "sourceJobId": "4486416774",
+        "observedAt": "2026-12-08T15:43:22.909887+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-senior-solution-architect-at-thomson-reuters-4484832675",
+      "jobId": "4484832675",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:43:28.972255+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQHtf0NHyUa92g/company-logo_100_100/company-logo_100_100/0/1719933220460/thomson_reuters_logo?e=2147483647&v=beta&t=ML9NnTk2lfPONL3Ft_HeSGyq0tQPb7SrfP_LSYjC6c0",
+        "companyUrl": "https://ca.linkedin.com/company/thomson-reuters",
+        "employerName": "Thomson Reuters",
+        "imageKind": "company",
+        "sourceJobId": "4484832675",
+        "observedAt": "2026-12-08T15:43:28.972255+00:00"
+      },
+      "datePosted": "2026-11-21",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-senior-solution-architect-at-thomson-reuters-4484829745",
+      "jobId": "4484829745",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:43:34.960925+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQHtf0NHyUa92g/company-logo_100_100/company-logo_100_100/0/1719933220460/thomson_reuters_logo?e=2147483647&v=beta&t=ML9NnTk2lfPONL3Ft_HeSGyq0tQPb7SrfP_LSYjC6c0",
+        "companyUrl": "https://ca.linkedin.com/company/thomson-reuters",
+        "employerName": "Thomson Reuters",
+        "imageKind": "company",
+        "sourceJobId": "4484829745",
+        "observedAt": "2026-12-08T15:43:34.960925+00:00"
+      },
+      "datePosted": "2026-11-20",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-senior-analyst-meeting-travel-services-at-mastercard-4478668798",
+      "jobId": "4478668798",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:43:41.498942+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQGOW4NIyYRRqQ/company-logo_100_100/company-logo_100_100/0/1631340300330?e=2147483647&v=beta&t=xq1ySX9pM18Xr0xQJaRgCbH1ap_xO8Yn0h21FM105Ls",
+        "companyUrl": "https://www.linkedin.com/company/mastercard",
+        "employerName": "Mastercard",
+        "imageKind": "company",
+        "sourceJobId": "4478668798",
+        "observedAt": "2026-12-08T15:43:41.498942+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-associate-china-equities-1-yr-contract-at-gic-4476029993",
+      "jobId": "4476029993",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:43:46.918577+00:00",
       "companyLogoSource": {
         "url": "https://media.licdn.com/dms/image/v2/C560BAQESmMpWAJblLg/company-logo_100_100/company-logo_100_100/0/1630638209873/gic_logo?e=2147483647&v=beta&t=ZHM_CHS8FZcSPt8A-zYmEmiRvM9K6KY5u0k1vmbFgUs",
         "companyUrl": "https://sg.linkedin.com/company/gic",
         "employerName": "GIC",
         "imageKind": "company",
-        "sourceJobId": "4483421867",
-        "observedAt": "2026-12-08T03:36:52.149230+00:00"
+        "sourceJobId": "4476029993",
+        "observedAt": "2026-12-08T15:43:46.918577+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-manager-specialist-sales-at-mastercard-4476409812",
+      "jobId": "4476409812",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:43:53.014275+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQGOW4NIyYRRqQ/company-logo_100_100/company-logo_100_100/0/1631340300330?e=2147483647&v=beta&t=xq1ySX9pM18Xr0xQJaRgCbH1ap_xO8Yn0h21FM105Ls",
+        "companyUrl": "https://www.linkedin.com/company/mastercard",
+        "employerName": "Mastercard",
+        "imageKind": "company",
+        "sourceJobId": "4476409812",
+        "observedAt": "2026-12-08T15:43:53.014275+00:00"
+      },
+      "datePosted": "2026-11-24",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-junior-fund-accountant-at-links-international-4492871898",
+      "jobId": "4492871898",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:43:58.922679+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQGSsPGTTHN26Q/company-logo_100_100/B56ZTyzqq_GoAU-/0/1739240419069/links_recruitment_limited_logo?e=2147483647&v=beta&t=-HCOEtBoJ9Ch6z0TjyDn3FCXujpJHlFdqovnuUQBT5M",
+        "companyUrl": "https://hk.linkedin.com/company/links-recruitment-limited",
+        "employerName": "Links International",
+        "imageKind": "company",
+        "sourceJobId": "4492871898",
+        "observedAt": "2026-12-08T15:43:58.922679+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-junior-fund-accountant-at-amethyst-partners-4491817542",
+      "jobId": "4491817542",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:44:04.929411+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQHFrpZyOlzKRA/company-logo_100_100/company-logo_100_100/0/1630640383300/amethyst_partners_logo?e=2147483647&v=beta&t=clEodnVtSiFJw_DuA4j_36C7Z6LVzokIz9mCzcgyIDI",
+        "companyUrl": "https://sg.linkedin.com/company/amethyst-partners",
+        "employerName": "Amethyst Partners",
+        "imageKind": "company",
+        "sourceJobId": "4491817542",
+        "observedAt": "2026-12-08T15:44:04.929411+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-associate-content-analyst-japanese-at-lseg-4490271400",
+      "jobId": "4490271400",
+      "location": "CN",
+      "result": "not_accepting",
+      "checkedAt": "2026-12-08T15:44:11.039117+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQEfgZXAuQXg6w/company-logo_100_100/B56ZfK6LczHUAQ-/0/1751455938973/london_stock_exchange_group_logo?e=2147483647&v=beta&t=5ZFP4xHS24_BnpZHtT7ZbuN_opspJmRO698ZnXJSlOU",
+        "companyUrl": "https://uk.linkedin.com/company/london-stock-exchange-group",
+        "employerName": "LSEG",
+        "imageKind": "company",
+        "sourceJobId": "4490271400",
+        "observedAt": "2026-12-08T15:44:11.039117+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-customer-success-manager-strategic-accounts-at-thomson-reuters-4490256465",
+      "jobId": "4490256465",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:44:16.946045+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQHtf0NHyUa92g/company-logo_100_100/company-logo_100_100/0/1719933220460/thomson_reuters_logo?e=2147483647&v=beta&t=ML9NnTk2lfPONL3Ft_HeSGyq0tQPb7SrfP_LSYjC6c0",
+        "companyUrl": "https://ca.linkedin.com/company/thomson-reuters",
+        "employerName": "Thomson Reuters",
+        "imageKind": "company",
+        "sourceJobId": "4490256465",
+        "observedAt": "2026-12-08T15:44:16.946045+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-vice-president-lead-java-engineer-lmec-at-hong-kong-exchanges-and-clearing-limited-hkex-4488856529",
+      "jobId": "4488856529",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:44:22.919114+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQF88DClMNCucQ/company-logo_100_100/B56aDBlDOZG0AI-/0/1789954110601/hkex_logo?e=2147483647&v=beta&t=PBuOUdxuF07fZnkTtupxj2rOIyHKVwVS_c--44CAotE",
+        "companyUrl": "https://hk.linkedin.com/company/hkex",
+        "employerName": "Hong Kong Exchanges and Clearing Limited (HKEX)",
+        "imageKind": "company",
+        "sourceJobId": "4488856529",
+        "observedAt": "2026-12-08T15:44:22.919114+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-legal-counsel-at-visa-4490584395",
+      "jobId": "4490584395",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:44:28.835536+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
+        "imageKind": "company",
+        "sourceJobId": "4490584395",
+        "observedAt": "2026-12-08T15:44:28.835536+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-director-business-development-china-at-paypal-4490578446",
+      "jobId": "4490578446",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:44:35.098458+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQGlX0cKdGRk-w/company-logo_100_100/company-logo_100_100/0/1725506319701?e=2147483647&v=beta&t=EfHoqyaVYveWMzdT_6PpJbGNGS1P4dUk3ZryqIQRhjc",
+        "companyUrl": "https://www.linkedin.com/company/paypal",
+        "employerName": "PayPal",
+        "imageKind": "company",
+        "sourceJobId": "4490578446",
+        "observedAt": "2026-12-08T15:44:35.098458+00:00"
+      },
+      "datePosted": "2026-12-05",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-quantitative-developer-at-%E5%B9%B3%E6%96%B9%E5%92%8C%E6%8A%95%E8%B5%84-alpha2fund-4490095135",
+      "jobId": "4490095135",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:44:40.873866+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQFclG6PQg6oNA/company-logo_100_100/B56aCpfPXaHUAI-/0/1789549934597/alpha_two_fund_logo?e=2147483647&v=beta&t=S_4yGCPrhdHI9dumuOL0HTUyXoqT4YvrT1dihj59-mY",
+        "companyUrl": "https://www.linkedin.com/company/alpha-squared",
+        "employerName": "平方和投资 Alpha2Fund",
+        "imageKind": "company",
+        "sourceJobId": "4490095135",
+        "observedAt": "2026-12-08T15:44:40.873866+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%A0%94%E7%A9%B6%E5%91%98quantitative-researcher-machine-learning-at-alpha2fund-4490081643",
+      "jobId": "4490081643",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:44:47.197096+00:00",
+      "datePosted": "2026-11-12",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-business-development-manager-corporate-services-at-vistra-4488288913",
+      "jobId": "4488288913",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:44:52.902477+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
+        "companyUrl": "https://sg.linkedin.com/company/vistra",
+        "employerName": "VISTRA",
+        "imageKind": "company",
+        "sourceJobId": "4488288913",
+        "observedAt": "2026-12-08T15:44:52.902477+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-assistant-manager-hong-kong-payroll-at-vistra-4488275297",
+      "jobId": "4488275297",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:44:58.842626+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
+        "companyUrl": "https://sg.linkedin.com/company/vistra",
+        "employerName": "VISTRA",
+        "imageKind": "company",
+        "sourceJobId": "4488275297",
+        "observedAt": "2026-12-08T15:44:58.842626+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-assistant-manager-accounting-services-hong-kong-accounting-at-vistra-4488278138",
+      "jobId": "4488278138",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:45:04.786862+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
+        "companyUrl": "https://sg.linkedin.com/company/vistra",
+        "employerName": "VISTRA",
+        "imageKind": "company",
+        "sourceJobId": "4488278138",
+        "observedAt": "2026-12-08T15:45:04.786862+00:00"
+      },
+      "datePosted": "2026-11-12",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-senior-institution-and-wealth-sales-gm-at-hang-seng-bank-4488843946",
+      "jobId": "4488843946",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:45:10.971278+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHSEvZtkKCsaw/company-logo_100_100/B4EaG2gAO6KgAI-/0/1794063205551?e=2147483647&v=beta&t=2Enm-I3GtatgLdlUpvf5cQus4gOX5fOQGpadQr_0DFI",
+        "companyUrl": "https://hk.linkedin.com/company/hang-seng-bank",
+        "employerName": "Hang Seng Bank",
+        "imageKind": "company",
+        "sourceJobId": "4488843946",
+        "observedAt": "2026-12-08T15:45:10.971278+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-associate-java-developer-lmec-at-hong-kong-exchanges-and-clearing-limited-hkex-4488855556",
+      "jobId": "4488855556",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:45:16.849402+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQF88DClMNCucQ/company-logo_100_100/B56aDBlDOZG0AI-/0/1789954110601/hkex_logo?e=2147483647&v=beta&t=PBuOUdxuF07fZnkTtupxj2rOIyHKVwVS_c--44CAotE",
+        "companyUrl": "https://hk.linkedin.com/company/hkex",
+        "employerName": "Hong Kong Exchanges and Clearing Limited (HKEX)",
+        "imageKind": "company",
+        "sourceJobId": "4488855556",
+        "observedAt": "2026-12-08T15:45:16.849402+00:00"
+      },
+      "datePosted": "2026-11-09",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-manager-of-japan-fund-administration-at-apex-group-ltd-4485890921",
+      "jobId": "4485890921",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:45:22.900235+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQEci2n9cyv-MA/company-logo_100_100/company-logo_100_100/0/1630585030396/apex_fund_services_logo?e=2147483647&v=beta&t=u4t-FWFvx484boRmR5wZq8CXtYrSq-jfy11KcAxVyAk",
+        "companyUrl": "https://bm.linkedin.com/company/the-apex-group-ltd",
+        "employerName": "Apex Group Ltd",
+        "imageKind": "company",
+        "sourceJobId": "4485890921",
+        "observedAt": "2026-12-08T15:45:22.900235+00:00"
+      },
+      "datePosted": "2026-11-27",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-avp-commodities-marketer-global-commodities-at-boci-4416464590",
+      "jobId": "4416464590",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:45:28.825040+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQHYPjw2IcAInw/company-logo_100_100/B56ZsrQYByIEAQ-/0/1765957272400?e=2147483647&v=beta&t=XJWR1eQKiWERWDoUo2XqNyOICqfNBQzmHxVq1Q_gcto",
+        "companyUrl": "https://hk.linkedin.com/company/boci",
+        "employerName": "BOCI",
+        "imageKind": "company",
+        "sourceJobId": "4416464590",
+        "observedAt": "2026-12-08T15:45:28.825040+00:00"
+      },
+      "datePosted": "2026-10-30",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-director-services-business-development-at-mastercard-4484310636",
+      "jobId": "4484310636",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:45:34.913579+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQGOW4NIyYRRqQ/company-logo_100_100/company-logo_100_100/0/1631340300330?e=2147483647&v=beta&t=xq1ySX9pM18Xr0xQJaRgCbH1ap_xO8Yn0h21FM105Ls",
+        "companyUrl": "https://www.linkedin.com/company/mastercard",
+        "employerName": "Mastercard",
+        "imageKind": "company",
+        "sourceJobId": "4484310636",
+        "observedAt": "2026-12-08T15:45:34.913579+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-director-services-business-development-at-mastercard-4484318418",
+      "jobId": "4484318418",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:45:40.941327+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQGOW4NIyYRRqQ/company-logo_100_100/company-logo_100_100/0/1631340300330?e=2147483647&v=beta&t=xq1ySX9pM18Xr0xQJaRgCbH1ap_xO8Yn0h21FM105Ls",
+        "companyUrl": "https://www.linkedin.com/company/mastercard",
+        "employerName": "Mastercard",
+        "imageKind": "company",
+        "sourceJobId": "4484318418",
+        "observedAt": "2026-12-08T15:45:40.941327+00:00"
+      },
+      "datePosted": "2026-11-23",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-business-operations-at-alphagrep-4483887324",
+      "jobId": "4483887324",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:45:46.953019+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQGQCFHOZkpVhQ/company-logo_100_100/company-logo_100_100/0/1655274036913/alpha_grep_logo?e=2147483647&v=beta&t=MO73XyJimNOxLpRrgbILP7EL__qc9HjbxOwvn1436xQ",
+        "companyUrl": "https://in.linkedin.com/company/alpha-grep",
+        "employerName": "AlphaGrep",
+        "imageKind": "company",
+        "sourceJobId": "4483887324",
+        "observedAt": "2026-12-08T15:45:46.953019+00:00"
+      },
+      "datePosted": "2026-10-28",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-market-lead-index-research-design-china-at-lseg-4482594554",
+      "jobId": "4482594554",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:45:53.059234+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQEfgZXAuQXg6w/company-logo_100_100/B56ZfK6LczHUAQ-/0/1751455938973/london_stock_exchange_group_logo?e=2147483647&v=beta&t=5ZFP4xHS24_BnpZHtT7ZbuN_opspJmRO698ZnXJSlOU",
+        "companyUrl": "https://uk.linkedin.com/company/london-stock-exchange-group",
+        "employerName": "LSEG",
+        "imageKind": "company",
+        "sourceJobId": "4482594554",
+        "observedAt": "2026-12-08T15:45:53.059234+00:00"
+      },
+      "datePosted": "2026-11-19",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-manager-internal-audit-at-paypal-4482450828",
+      "jobId": "4482450828",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:45:58.854396+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQGlX0cKdGRk-w/company-logo_100_100/company-logo_100_100/0/1725506319701?e=2147483647&v=beta&t=EfHoqyaVYveWMzdT_6PpJbGNGS1P4dUk3ZryqIQRhjc",
+        "companyUrl": "https://www.linkedin.com/company/paypal",
+        "employerName": "PayPal",
+        "imageKind": "company",
+        "sourceJobId": "4482450828",
+        "observedAt": "2026-12-08T15:45:58.854396+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-manager-internal-audit-at-paypal-4482454781",
+      "jobId": "4482454781",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:46:04.924925+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQGlX0cKdGRk-w/company-logo_100_100/company-logo_100_100/0/1725506319701?e=2147483647&v=beta&t=EfHoqyaVYveWMzdT_6PpJbGNGS1P4dUk3ZryqIQRhjc",
+        "companyUrl": "https://www.linkedin.com/company/paypal",
+        "employerName": "PayPal",
+        "imageKind": "company",
+        "sourceJobId": "4482454781",
+        "observedAt": "2026-12-08T15:46:04.924925+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-director-business-development-china-at-paypal-4478507210",
+      "jobId": "4478507210",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:46:11.169738+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQGlX0cKdGRk-w/company-logo_100_100/company-logo_100_100/0/1725506319701?e=2147483647&v=beta&t=EfHoqyaVYveWMzdT_6PpJbGNGS1P4dUk3ZryqIQRhjc",
+        "companyUrl": "https://www.linkedin.com/company/paypal",
+        "employerName": "PayPal",
+        "imageKind": "company",
+        "sourceJobId": "4478507210",
+        "observedAt": "2026-12-08T15:46:11.169738+00:00"
+      },
+      "datePosted": "2026-11-23",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-commercial-director-at-apex-group-ltd-4477348534",
+      "jobId": "4477348534",
+      "location": "CN",
+      "result": "not_accepting",
+      "checkedAt": "2026-12-08T15:46:17.039448+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQEci2n9cyv-MA/company-logo_100_100/company-logo_100_100/0/1630585030396/apex_fund_services_logo?e=2147483647&v=beta&t=u4t-FWFvx484boRmR5wZq8CXtYrSq-jfy11KcAxVyAk",
+        "companyUrl": "https://bm.linkedin.com/company/the-apex-group-ltd",
+        "employerName": "Apex Group Ltd",
+        "imageKind": "company",
+        "sourceJobId": "4477348534",
+        "observedAt": "2026-12-08T15:46:17.039448+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-spc-accountant-at-apex-group-ltd-4466279425",
+      "jobId": "4466279425",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:46:22.974278+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQEci2n9cyv-MA/company-logo_100_100/company-logo_100_100/0/1630585030396/apex_fund_services_logo?e=2147483647&v=beta&t=u4t-FWFvx484boRmR5wZq8CXtYrSq-jfy11KcAxVyAk",
+        "companyUrl": "https://bm.linkedin.com/company/the-apex-group-ltd",
+        "employerName": "Apex Group Ltd",
+        "imageKind": "company",
+        "sourceJobId": "4466279425",
+        "observedAt": "2026-12-08T15:46:22.974278+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-account-manager-hedge-fund-administration-at-apex-group-ltd-4423148045",
+      "jobId": "4423148045",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:46:29.026657+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQEci2n9cyv-MA/company-logo_100_100/company-logo_100_100/0/1630585030396/apex_fund_services_logo?e=2147483647&v=beta&t=u4t-FWFvx484boRmR5wZq8CXtYrSq-jfy11KcAxVyAk",
+        "companyUrl": "https://bm.linkedin.com/company/the-apex-group-ltd",
+        "employerName": "Apex Group Ltd",
+        "imageKind": "company",
+        "sourceJobId": "4423148045",
+        "observedAt": "2026-12-08T15:46:29.026657+00:00"
+      },
+      "datePosted": "2026-11-24",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-senior-fund-accountant-at-apex-group-ltd-4463974013",
+      "jobId": "4463974013",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:46:34.855272+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQEci2n9cyv-MA/company-logo_100_100/company-logo_100_100/0/1630585030396/apex_fund_services_logo?e=2147483647&v=beta&t=u4t-FWFvx484boRmR5wZq8CXtYrSq-jfy11KcAxVyAk",
+        "companyUrl": "https://bm.linkedin.com/company/the-apex-group-ltd",
+        "employerName": "Apex Group Ltd",
+        "imageKind": "company",
+        "sourceJobId": "4463974013",
+        "observedAt": "2026-12-08T15:46:34.855272+00:00"
+      },
+      "datePosted": "2026-12-06",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-vp-manager-corporate-finance-trade-finance-fintech-at-interfill-4479747383",
+      "jobId": "4479747383",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:46:40.894461+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQHU0bS65ho-dQ/company-logo_100_100/company-logo_100_100/0/1654508104214/interfill_logo?e=2147483647&v=beta&t=MJadVnnuVKQKtagjH40zOuf1wqXszF5IQaigoHcnzds",
+        "companyUrl": "https://hk.linkedin.com/company/interfill",
+        "employerName": "Interfill",
+        "imageKind": "company",
+        "sourceJobId": "4479747383",
+        "observedAt": "2026-12-08T15:46:40.894461+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-investment-advisor-at-fargo-wealth-group-4478831514",
+      "jobId": "4478831514",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:46:46.883605+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C510BAQELiCheCu8RVA/company-logo_100_100/company-logo_100_100/0/1630576626618?e=2147483647&v=beta&t=UnFbmfA6YIKuVSATfH0_ByS6dBn3vOrcroP48ZEUL28",
+        "companyUrl": "https://hk.linkedin.com/company/fargowealth",
+        "employerName": "Fargo Wealth Group",
+        "imageKind": "company",
+        "sourceJobId": "4478831514",
+        "observedAt": "2026-12-08T15:46:46.883605+00:00"
+      },
+      "datePosted": "2026-10-15",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-senior-information-security-engineer-avp-at-hong-kong-exchanges-and-clearing-limited-hkex-4477157584",
+      "jobId": "4477157584",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:46:53.299900+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQF88DClMNCucQ/company-logo_100_100/B56aDBlDOZG0AI-/0/1789954110601/hkex_logo?e=2147483647&v=beta&t=PBuOUdxuF07fZnkTtupxj2rOIyHKVwVS_c--44CAotE",
+        "companyUrl": "https://hk.linkedin.com/company/hkex",
+        "employerName": "Hong Kong Exchanges and Clearing Limited (HKEX)",
+        "imageKind": "company",
+        "sourceJobId": "4477157584",
+        "observedAt": "2026-12-08T15:46:53.299900+00:00"
+      },
+      "datePosted": "2026-10-08",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-quantitative-researcher-%E2%80%93-cta-systematic-macro-at-man-group-4479058352",
+      "jobId": "4479058352",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:46:58.871484+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHexdGb3vxYaQ/company-logo_100_100/B4EZfRAq17G4AY-/0/1751558303474/man_group_plc_logo?e=2147483647&v=beta&t=sUocThNf_tuyLuNPHLeaDflY3Z0g_9tkjhvf0ACmEgY",
+        "companyUrl": "https://uk.linkedin.com/company/man-group-plc",
+        "employerName": "Man Group",
+        "imageKind": "company",
+        "sourceJobId": "4479058352",
+        "observedAt": "2026-12-08T15:46:58.871484+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-quantitative-researcher-mid-frequency-intraday-signals-at-man-group-4479048701",
+      "jobId": "4479048701",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:47:04.931797+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHexdGb3vxYaQ/company-logo_100_100/B4EZfRAq17G4AY-/0/1751558303474/man_group_plc_logo?e=2147483647&v=beta&t=sUocThNf_tuyLuNPHLeaDflY3Z0g_9tkjhvf0ACmEgY",
+        "companyUrl": "https://uk.linkedin.com/company/man-group-plc",
+        "employerName": "Man Group",
+        "imageKind": "company",
+        "sourceJobId": "4479048701",
+        "observedAt": "2026-12-08T15:47:04.931797+00:00"
+      },
+      "datePosted": "2026-11-25",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-avp-senior-channel-manager-at-alliancebernstein-4426330793",
+      "jobId": "4426330793",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:47:11.031720+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQELcO3RSsixGQ/company-logo_100_100/company-logo_100_100/0/1719842303489?e=2147483647&v=beta&t=VqPoh6f3d5A6OcUPcmhln1BW9IsuCK9haFCvKyyE4BY",
+        "companyUrl": "https://www.linkedin.com/company/abglobal",
+        "employerName": "AllianceBernstein",
+        "imageKind": "company",
+        "sourceJobId": "4426330793",
+        "observedAt": "2026-12-08T15:47:11.031720+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-vp-avp-risk-manager-at-alliancebernstein-4426340175",
+      "jobId": "4426340175",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:47:16.944183+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQELcO3RSsixGQ/company-logo_100_100/company-logo_100_100/0/1719842303489?e=2147483647&v=beta&t=VqPoh6f3d5A6OcUPcmhln1BW9IsuCK9haFCvKyyE4BY",
+        "companyUrl": "https://www.linkedin.com/company/abglobal",
+        "employerName": "AllianceBernstein",
+        "imageKind": "company",
+        "sourceJobId": "4426340175",
+        "observedAt": "2026-12-08T15:47:16.944183+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-senior-statarb-portfolio-manager-quantitative-researcher-at-optiver-4423647763",
+      "jobId": "4423647763",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:47:22.818919+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
+        "companyUrl": "https://nl.linkedin.com/company/optiver",
+        "employerName": "Optiver",
+        "imageKind": "company",
+        "sourceJobId": "4423647763",
+        "observedAt": "2026-12-08T15:47:22.818919+00:00"
+      },
+      "datePosted": "2026-11-29",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-senior-portfolio-manager-quantitative-researcher-%E2%80%93-intraday-trading-strategy-at-optiver-4423645805",
+      "jobId": "4423645805",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:47:28.829103+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE5InV7BZ_Wjg/company-logo_100_100/company-logo_100_100/0/1659345131981/optiver_logo?e=2147483647&v=beta&t=wBHu2Ix8G2WhYM1TmqFx50iCc4fv8HUsqQQxn9a-srQ",
+        "companyUrl": "https://nl.linkedin.com/company/optiver",
+        "employerName": "Optiver",
+        "imageKind": "company",
+        "sourceJobId": "4423645805",
+        "observedAt": "2026-12-08T15:47:28.829103+00:00"
+      },
+      "datePosted": "2026-12-01",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-director-%E2%80%93-migrations-global-delivery-hub-at-vistra-4435981894",
+      "jobId": "4435981894",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:47:35.152388+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
+        "companyUrl": "https://sg.linkedin.com/company/vistra",
+        "employerName": "VISTRA",
+        "imageKind": "company",
+        "sourceJobId": "4435981894",
+        "observedAt": "2026-12-08T15:47:35.152388+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-associate-strategist-at-morgan-mckinley-4448968285",
+      "jobId": "4448968285",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:47:40.883715+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQG3AZHiZxLLWg/company-logo_100_100/company-logo_100_100/0/1665991664218/morgan_mckinley_logo?e=2147483647&v=beta&t=hcrowdFXsf7uuZ5EcbWotEprnxvDjmtGw9xOZWH1pc0",
+        "companyUrl": "https://ie.linkedin.com/company/morgan-mckinley",
+        "employerName": "Morgan McKinley",
+        "imageKind": "company",
+        "sourceJobId": "4448968285",
+        "observedAt": "2026-12-08T15:47:40.883715+00:00"
+      },
+      "datePosted": "2026-08-05",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-4448979200",
+      "jobId": "4448979200",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:47:47.018830+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQG3AZHiZxLLWg/company-logo_100_100/company-logo_100_100/0/1665991664218/morgan_mckinley_logo?e=2147483647&v=beta&t=hcrowdFXsf7uuZ5EcbWotEprnxvDjmtGw9xOZWH1pc0",
+        "companyUrl": "https://ie.linkedin.com/company/morgan-mckinley",
+        "employerName": "Morgan McKinley",
+        "imageKind": "company",
+        "sourceJobId": "4448979200",
+        "observedAt": "2026-12-08T15:47:47.018830+00:00"
+      },
+      "datePosted": "2026-08-05",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-4442617421",
+      "jobId": "4442617421",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:47:52.786659+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQG3AZHiZxLLWg/company-logo_100_100/company-logo_100_100/0/1665991664218/morgan_mckinley_logo?e=2147483647&v=beta&t=hcrowdFXsf7uuZ5EcbWotEprnxvDjmtGw9xOZWH1pc0",
+        "companyUrl": "https://ie.linkedin.com/company/morgan-mckinley",
+        "employerName": "Morgan McKinley",
+        "imageKind": "company",
+        "sourceJobId": "4442617421",
+        "observedAt": "2026-12-08T15:47:52.786659+00:00"
+      },
+      "datePosted": "2026-07-30",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-vp-investment-manager-pam-multi-asset-fi-at-alliancebernstein-4419416879",
+      "jobId": "4419416879",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:47:58.880385+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQELcO3RSsixGQ/company-logo_100_100/company-logo_100_100/0/1719842303489?e=2147483647&v=beta&t=VqPoh6f3d5A6OcUPcmhln1BW9IsuCK9haFCvKyyE4BY",
+        "companyUrl": "https://www.linkedin.com/company/abglobal",
+        "employerName": "AllianceBernstein",
+        "imageKind": "company",
+        "sourceJobId": "4419416879",
+        "observedAt": "2026-12-08T15:47:58.880385+00:00"
+      },
+      "datePosted": "2026-11-21",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-senior-relationship-associate-at-hang-seng-bank-4447262474",
+      "jobId": "4447262474",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:48:04.827667+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHSEvZtkKCsaw/company-logo_100_100/B4EaG2gAO6KgAI-/0/1794063205551?e=2147483647&v=beta&t=2Enm-I3GtatgLdlUpvf5cQus4gOX5fOQGpadQr_0DFI",
+        "companyUrl": "https://hk.linkedin.com/company/hang-seng-bank",
+        "employerName": "Hang Seng Bank",
+        "imageKind": "company",
+        "sourceJobId": "4447262474",
+        "observedAt": "2026-12-08T15:48:04.827667+00:00"
+      },
+      "datePosted": "2026-12-08",
+      "dateSource": "linkedin-detail-datetime"
+    },
+    {
+      "sourceJobId": "li-senior-portfolio-manager-quantitative-researcher-at-alexander-chapman-4473283660",
+      "jobId": "4473283660",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:48:10.966826+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQHetz_sr_qHBQ/company-logo_100_100/company-logo_100_100/0/1647822869660/alexander_chapman_logo?e=2147483647&v=beta&t=fXf23KD1xm92km0--__xsbUDUOxFVSIlMPe2k053cE0",
+        "companyUrl": "https://uk.linkedin.com/company/alexander-chapman",
+        "employerName": "Alexander Chapman",
+        "imageKind": "company",
+        "sourceJobId": "4473283660",
+        "observedAt": "2026-12-08T15:48:10.966826+00:00"
+      },
+      "datePosted": "2026-09-29",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-associate-director-business-development-global-incorporations-at-vistra-4459937955",
+      "jobId": "4459937955",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:48:16.971216+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
+        "companyUrl": "https://sg.linkedin.com/company/vistra",
+        "employerName": "VISTRA",
+        "imageKind": "company",
+        "sourceJobId": "4459937955",
+        "observedAt": "2026-12-08T15:48:16.971216+00:00"
+      },
+      "datePosted": "2026-09-02",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-associate-director-fund-services-at-vistra-4471255181",
+      "jobId": "4471255181",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:48:23.251984+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
+        "companyUrl": "https://sg.linkedin.com/company/vistra",
+        "employerName": "VISTRA",
+        "imageKind": "company",
+        "sourceJobId": "4471255181",
+        "observedAt": "2026-12-08T15:48:23.251984+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-senior-manager-account-management-at-vistra-4451187607",
+      "jobId": "4451187607",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:48:28.972989+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
+        "companyUrl": "https://sg.linkedin.com/company/vistra",
+        "employerName": "VISTRA",
+        "imageKind": "company",
+        "sourceJobId": "4451187607",
+        "observedAt": "2026-12-08T15:48:28.972989+00:00"
+      },
+      "datePosted": "2026-08-10",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-software-engineer-analyst-programmer-gov-contract-up-to-%2465k-at-vistra-4441179548",
+      "jobId": "4441179548",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:48:34.888403+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
+        "companyUrl": "https://sg.linkedin.com/company/vistra",
+        "employerName": "VISTRA",
+        "imageKind": "company",
+        "sourceJobId": "4441179548",
+        "observedAt": "2026-12-08T15:48:34.888403+00:00"
+      },
+      "datePosted": "2026-07-17",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-senior-manager-account-management-at-vistra-4451193562",
+      "jobId": "4451193562",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:48:41.015563+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
+        "companyUrl": "https://sg.linkedin.com/company/vistra",
+        "employerName": "VISTRA",
+        "imageKind": "company",
+        "sourceJobId": "4451193562",
+        "observedAt": "2026-12-08T15:48:41.015563+00:00"
+      },
+      "datePosted": "2026-08-10",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-deep-learning-quantitative-researcher-at-millennium-4444615307",
+      "jobId": "4444615307",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:48:46.973653+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQERyyseYCjemg/company-logo_100_100/B4EZ348VzUHUAI-/0/1777998060987/millennium_partners_logo?e=2147483647&v=beta&t=a7jZRcg4a0ySlvT1AMzA6REJFxqMbHhxABa0zhMqrb8",
+        "companyUrl": "https://www.linkedin.com/company/millennium-partners",
+        "employerName": "Millennium",
+        "imageKind": "company",
+        "sourceJobId": "4444615307",
+        "observedAt": "2026-12-08T15:48:46.973653+00:00"
+      },
+      "datePosted": "2026-11-30",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-quant-research-engineer-at-millennium-4444657634",
+      "jobId": "4444657634",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:48:53.045338+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQERyyseYCjemg/company-logo_100_100/B4EZ348VzUHUAI-/0/1777998060987/millennium_partners_logo?e=2147483647&v=beta&t=a7jZRcg4a0ySlvT1AMzA6REJFxqMbHhxABa0zhMqrb8",
+        "companyUrl": "https://www.linkedin.com/company/millennium-partners",
+        "employerName": "Millennium",
+        "imageKind": "company",
+        "sourceJobId": "4444657634",
+        "observedAt": "2026-12-08T15:48:53.045338+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-quantitative-researcher-quantitative-strategies-at-millennium-4439444256",
+      "jobId": "4439444256",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:48:58.928725+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQERyyseYCjemg/company-logo_100_100/B4EZ348VzUHUAI-/0/1777998060987/millennium_partners_logo?e=2147483647&v=beta&t=a7jZRcg4a0ySlvT1AMzA6REJFxqMbHhxABa0zhMqrb8",
+        "companyUrl": "https://www.linkedin.com/company/millennium-partners",
+        "employerName": "Millennium",
+        "imageKind": "company",
+        "sourceJobId": "4439444256",
+        "observedAt": "2026-12-08T15:48:58.928725+00:00"
+      },
+      "datePosted": "2026-11-19",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-quantitative-developer-systematic-at-man-group-4433349793",
+      "jobId": "4433349793",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:49:04.971101+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHexdGb3vxYaQ/company-logo_100_100/B4EZfRAq17G4AY-/0/1751558303474/man_group_plc_logo?e=2147483647&v=beta&t=sUocThNf_tuyLuNPHLeaDflY3Z0g_9tkjhvf0ACmEgY",
+        "companyUrl": "https://uk.linkedin.com/company/man-group-plc",
+        "employerName": "Man Group",
+        "imageKind": "company",
+        "sourceJobId": "4433349793",
+        "observedAt": "2026-12-08T15:49:04.971101+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-senior-software-engineer-at-man-group-4433591824",
+      "jobId": "4433591824",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:49:10.916604+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHexdGb3vxYaQ/company-logo_100_100/B4EZfRAq17G4AY-/0/1751558303474/man_group_plc_logo?e=2147483647&v=beta&t=sUocThNf_tuyLuNPHLeaDflY3Z0g_9tkjhvf0ACmEgY",
+        "companyUrl": "https://uk.linkedin.com/company/man-group-plc",
+        "employerName": "Man Group",
+        "imageKind": "company",
+        "sourceJobId": "4433591824",
+        "observedAt": "2026-12-08T15:49:10.916604+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-investment-operations-specialist-at-man-group-4468381959",
+      "jobId": "4468381959",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:49:16.935673+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHexdGb3vxYaQ/company-logo_100_100/B4EZfRAq17G4AY-/0/1751558303474/man_group_plc_logo?e=2147483647&v=beta&t=sUocThNf_tuyLuNPHLeaDflY3Z0g_9tkjhvf0ACmEgY",
+        "companyUrl": "https://uk.linkedin.com/company/man-group-plc",
+        "employerName": "Man Group",
+        "imageKind": "company",
+        "sourceJobId": "4468381959",
+        "observedAt": "2026-12-08T15:49:16.935673+00:00"
+      },
+      "datePosted": "2026-11-20",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-4439965319",
+      "jobId": "4439965319",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:49:22.904212+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQHLDOEo8UZQZg/company-logo_100_100/company-logo_100_100/0/1697016864262?e=2147483647&v=beta&t=R4w81nX1nywrEL3X2oZxzzszgF45OBMb38ioHczS7I4",
+        "companyUrl": "https://hk.linkedin.com/company/icbc-asia",
+        "employerName": "ICBC (Asia)",
+        "imageKind": "company",
+        "sourceJobId": "4439965319",
+        "observedAt": "2026-12-08T15:49:22.904212+00:00"
+      },
+      "datePosted": "2026-07-15",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-4362074602",
+      "jobId": "4362074602",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:49:28.906469+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQFgF0X6zG8WKA/company-logo_100_100/B56Zjwy2RpHUAU-/0/1756386518504/jump_trading_logo?e=2147483647&v=beta&t=ww9UwYI68TCg4htoKI2AAtHj4qFGw6H3lmc_flb32G0",
+        "companyUrl": "https://www.linkedin.com/company/jump-trading",
+        "employerName": "Jump Trading",
+        "imageKind": "company",
+        "sourceJobId": "4362074602",
+        "observedAt": "2026-12-08T15:49:28.906469+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-director-%E2%80%93-migrations-project-management-at-vistra-4435916679",
+      "jobId": "4435916679",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:49:35.229018+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHAb37ktDQY0g/company-logo_100_100/company-logo_100_100/0/1711395280634/vistra_logo?e=2147483647&v=beta&t=eoVk3QiTWcaVIQGt9sg1_FHuyi89LQgysRGvpFnYOAk",
+        "companyUrl": "https://sg.linkedin.com/company/vistra",
+        "employerName": "VISTRA",
+        "imageKind": "company",
+        "sourceJobId": "4435916679",
+        "observedAt": "2026-12-08T15:49:35.229018+00:00"
+      },
+      "datePosted": "2026-07-10",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-4415014464",
+      "jobId": "4415014464",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:49:40.897595+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQFgF0X6zG8WKA/company-logo_100_100/B56Zjwy2RpHUAU-/0/1756386518504/jump_trading_logo?e=2147483647&v=beta&t=ww9UwYI68TCg4htoKI2AAtHj4qFGw6H3lmc_flb32G0",
+        "companyUrl": "https://www.linkedin.com/company/jump-trading",
+        "employerName": "Jump Trading",
+        "imageKind": "company",
+        "sourceJobId": "4415014464",
+        "observedAt": "2026-12-08T15:49:40.897595+00:00"
+      },
+      "datePosted": "2026-11-25",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-4427911877",
+      "jobId": "4427911877",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:49:46.986170+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQE4aQiVQqVi4Q/company-logo_100_100/company-logo_100_100/0/1630672261629/mingshi_investment_logo?e=2147483647&v=beta&t=3GcArNSRKsVtCQgqtk_Zt6nCGoXELuBthp2Lxla11Iw",
+        "companyUrl": "https://cn.linkedin.com/company/mingshiim",
+        "employerName": "Mingshi Investment Management",
+        "imageKind": "company",
+        "sourceJobId": "4427911877",
+        "observedAt": "2026-12-08T15:49:46.986170+00:00"
+      },
+      "datePosted": "2026-06-12",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-%E6%95%B0%E6%8D%AE%E7%A7%91%E5%AD%A6%E5%AE%B6-at-shanghai-yanfu-investments-co-ltd-4338917596",
+      "jobId": "4338917596",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:49:52.953469+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQH-w9rCywowbQ/company-logo_100_100/company-logo_100_100/0/1630668723768?e=2147483647&v=beta&t=Nqp76IopkcllsJ4PHIAqeLS9xlToHRohHYSEhd-XYTU",
+        "companyUrl": "https://cn.linkedin.com/company/%E4%B8%8A%E6%B5%B7%E8%A1%8D%E5%A4%8D%E6%8A%95%E8%B5%84%E7%AE%A1%E7%90%86%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+        "employerName": "Shanghai Yanfu Investments Co., Ltd.",
+        "imageKind": "company",
+        "sourceJobId": "4338917596",
+        "observedAt": "2026-12-08T15:49:52.953469+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-quant-research-analyst-intern-at-man-group-4468563119",
+      "jobId": "4468563119",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:49:59.322920+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHexdGb3vxYaQ/company-logo_100_100/B4EZfRAq17G4AY-/0/1751558303474/man_group_plc_logo?e=2147483647&v=beta&t=sUocThNf_tuyLuNPHLeaDflY3Z0g_9tkjhvf0ACmEgY",
+        "companyUrl": "https://uk.linkedin.com/company/man-group-plc",
+        "employerName": "Man Group",
+        "imageKind": "company",
+        "sourceJobId": "4468563119",
+        "observedAt": "2026-12-08T15:49:59.322920+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-quant-research-analyst-intern-at-man-group-4405629462",
+      "jobId": "4405629462",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:50:04.834677+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHexdGb3vxYaQ/company-logo_100_100/B4EZfRAq17G4AY-/0/1751558303474/man_group_plc_logo?e=2147483647&v=beta&t=sUocThNf_tuyLuNPHLeaDflY3Z0g_9tkjhvf0ACmEgY",
+        "companyUrl": "https://uk.linkedin.com/company/man-group-plc",
+        "employerName": "Man Group",
+        "imageKind": "company",
+        "sourceJobId": "4405629462",
+        "observedAt": "2026-12-08T15:50:04.834677+00:00"
+      },
+      "datePosted": "2026-11-22",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-director-product-management-customer-acquisition-and-engagement-at-mastercard-4466903836",
+      "jobId": "4466903836",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:50:10.941520+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQGOW4NIyYRRqQ/company-logo_100_100/company-logo_100_100/0/1631340300330?e=2147483647&v=beta&t=xq1ySX9pM18Xr0xQJaRgCbH1ap_xO8Yn0h21FM105Ls",
+        "companyUrl": "https://www.linkedin.com/company/mastercard",
+        "employerName": "Mastercard",
+        "imageKind": "company",
+        "sourceJobId": "4466903836",
+        "observedAt": "2026-12-08T15:50:10.941520+00:00"
+      },
+      "datePosted": "2026-11-21",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-avp-senior-test-manager-itd-at-hong-kong-exchanges-and-clearing-limited-hkex-4464444480",
+      "jobId": "4464444480",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:50:16.904012+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQF88DClMNCucQ/company-logo_100_100/B56aDBlDOZG0AI-/0/1789954110601/hkex_logo?e=2147483647&v=beta&t=PBuOUdxuF07fZnkTtupxj2rOIyHKVwVS_c--44CAotE",
+        "companyUrl": "https://hk.linkedin.com/company/hkex",
+        "employerName": "Hong Kong Exchanges and Clearing Limited (HKEX)",
+        "imageKind": "company",
+        "sourceJobId": "4464444480",
+        "observedAt": "2026-12-08T15:50:16.904012+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-%E6%8A%95%E8%B5%84%E8%80%85%E5%85%B3%E7%B3%BB-at-baidu-inc-4464176454",
+      "jobId": "4464176454",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:50:22.947045+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQHZjF01MQpX9w/company-logo_100_100/company-logo_100_100/0/1631350755176?e=2147483647&v=beta&t=H9ZRh26a-2cCvpIxgADIRlzwcVcNlY9DFWjSb0WDpLs",
+        "companyUrl": "https://cn.linkedin.com/company/baidu-inc",
+        "employerName": "Baidu, Inc.",
+        "imageKind": "company",
+        "sourceJobId": "4464176454",
+        "observedAt": "2026-12-08T15:50:22.947045+00:00"
+      },
+      "datePosted": "2026-09-10",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-sr-manager-tech-partnerships-at-visa-4461722542",
+      "jobId": "4461722542",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:50:28.950849+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
+        "imageKind": "company",
+        "sourceJobId": "4461722542",
+        "observedAt": "2026-12-08T15:50:28.950849+00:00"
+      },
+      "datePosted": "2026-10-06",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-4446052029",
+      "jobId": "4446052029",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:50:34.963746+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQHZQyZvv_D_wg/company-logo_100_100/company-logo_100_100/0/1707908777330?e=2147483647&v=beta&t=a2fLX56UFRXd6sq2ZHhYSuhY_Jr16fWdgA6rE4HpJgM",
+        "companyUrl": "https://www.linkedin.com/company/talent-genesis-partners",
+        "employerName": "Genesis Partners",
+        "imageKind": "company",
+        "sourceJobId": "4446052029",
+        "observedAt": "2026-12-08T15:50:34.963746+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-4459871972",
+      "jobId": "4459871972",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:50:40.926917+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQF88DClMNCucQ/company-logo_100_100/B56aDBlDOZG0AI-/0/1789954110601/hkex_logo?e=2147483647&v=beta&t=PBuOUdxuF07fZnkTtupxj2rOIyHKVwVS_c--44CAotE",
+        "companyUrl": "https://hk.linkedin.com/company/hkex",
+        "employerName": "Hong Kong Exchanges and Clearing Limited (HKEX)",
+        "imageKind": "company",
+        "sourceJobId": "4459871972",
+        "observedAt": "2026-12-08T15:50:40.926917+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-c%2B%2B-software-engineer-at-citadel-securities-4281724238",
+      "jobId": "4281724238",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:50:46.905408+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGEXIzoPly7ug/company-logo_100_100/company-logo_100_100/0/1688579596328/citadel_securities_logo?e=2147483647&v=beta&t=0ocSWMOyzdmPisdfDFEefIuWcXx39SaQQWSeXV6lYC4",
+        "companyUrl": "https://www.linkedin.com/company/citadel-securities",
+        "employerName": "Citadel Securities",
+        "imageKind": "company",
+        "sourceJobId": "4281724238",
+        "observedAt": "2026-12-08T15:50:46.905408+00:00"
+      },
+      "datePosted": "2026-11-16",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-at-pamo-jiangsu-branch-at-manulife-4455607259",
+      "jobId": "4455607259",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:50:52.966637+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQFg7ju66JebMQ/company-logo_100_100/B56ZsJsHLTG8AQ-/0/1765394117675/manulife_financial_logo?e=2147483647&v=beta&t=lcF7zGHRd9blFeRQg2Qx8DpNnipYoHH2rHiGZHE4WYY",
+        "companyUrl": "https://ca.linkedin.com/company/manulife-financial",
+        "employerName": "Manulife",
+        "imageKind": "company",
+        "sourceJobId": "4455607259",
+        "observedAt": "2026-12-08T15:50:52.966637+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-director-executive-director-%E2%80%93-healthcare-investments-rmb-fund-at-global-reachnetworks-co-ltd-4496068563",
+      "jobId": "4496068563",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:50:58.992519+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQGrrcw6LmlCOw/company-logo_100_100/B56aG48smiHsAM-/0/1794104281774/global_reachnetworks_co_ltd_logo?e=2147483647&v=beta&t=YVU75nIA8-5--HG753KUzhmRLSRRuOK3ceG7eRo5mTQ",
+        "companyUrl": "https://www.linkedin.com/company/global-reachnetworks-co-ltd",
+        "employerName": "Global ReachNetworks Co Ltd",
+        "imageKind": "company",
+        "sourceJobId": "4496068563",
+        "observedAt": "2026-12-08T15:50:58.992519+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-sales-specialist-ftse-russell-at-lseg-4461399308",
+      "jobId": "4461399308",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:51:04.978226+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQEfgZXAuQXg6w/company-logo_100_100/B56ZfK6LczHUAQ-/0/1751455938973/london_stock_exchange_group_logo?e=2147483647&v=beta&t=5ZFP4xHS24_BnpZHtT7ZbuN_opspJmRO698ZnXJSlOU",
+        "companyUrl": "https://uk.linkedin.com/company/london-stock-exchange-group",
+        "employerName": "LSEG",
+        "imageKind": "company",
+        "sourceJobId": "4461399308",
+        "observedAt": "2026-12-08T15:51:04.978226+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-account-executive-corporate-at-ss-c-technologies-4460917998",
+      "jobId": "4460917998",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:51:10.948237+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQE9h0_X6jDRPA/company-logo_100_100/B4EZy0YCMYGkAU-/0/1772552725699/ss_c_technologies_logo?e=2147483647&v=beta&t=fFplVSOghA0PyP92jj-aAmugX74jE79O6wpvpw3QIwY",
+        "companyUrl": "https://www.linkedin.com/company/ss-c-technologies",
+        "employerName": "SS&C Technologies",
+        "imageKind": "company",
+        "sourceJobId": "4460917998",
+        "observedAt": "2026-12-08T15:51:10.948237+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-customer-success-manager-corporate-gc-at-thomson-reuters-4495082866",
+      "jobId": "4495082866",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:51:17.035845+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQHtf0NHyUa92g/company-logo_100_100/company-logo_100_100/0/1719933220460/thomson_reuters_logo?e=2147483647&v=beta&t=ML9NnTk2lfPONL3Ft_HeSGyq0tQPb7SrfP_LSYjC6c0",
+        "companyUrl": "https://ca.linkedin.com/company/thomson-reuters",
+        "employerName": "Thomson Reuters",
+        "imageKind": "company",
+        "sourceJobId": "4495082866",
+        "observedAt": "2026-12-08T15:51:17.035845+00:00"
+      },
+      "datePosted": "2026-11-27",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-project-manager-korean-language-proficiency-required-at-thomson-reuters-4495030720",
+      "jobId": "4495030720",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:51:22.934623+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQHtf0NHyUa92g/company-logo_100_100/company-logo_100_100/0/1719933220460/thomson_reuters_logo?e=2147483647&v=beta&t=ML9NnTk2lfPONL3Ft_HeSGyq0tQPb7SrfP_LSYjC6c0",
+        "companyUrl": "https://ca.linkedin.com/company/thomson-reuters",
+        "employerName": "Thomson Reuters",
+        "imageKind": "company",
+        "sourceJobId": "4495030720",
+        "observedAt": "2026-12-08T15:51:22.934623+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-corporate-accountant-at-apex-group-ltd-4493821189",
+      "jobId": "4493821189",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:51:28.909804+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQEci2n9cyv-MA/company-logo_100_100/company-logo_100_100/0/1630585030396/apex_fund_services_logo?e=2147483647&v=beta&t=u4t-FWFvx484boRmR5wZq8CXtYrSq-jfy11KcAxVyAk",
+        "companyUrl": "https://bm.linkedin.com/company/the-apex-group-ltd",
+        "employerName": "Apex Group Ltd",
+        "imageKind": "company",
+        "sourceJobId": "4493821189",
+        "observedAt": "2026-12-08T15:51:28.909804+00:00"
+      },
+      "datePosted": "2026-11-26",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-senior-fund-accountant-japanese-%2B-english-at-apex-group-ltd-4493815358",
+      "jobId": "4493815358",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:51:34.921777+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C560BAQEci2n9cyv-MA/company-logo_100_100/company-logo_100_100/0/1630585030396/apex_fund_services_logo?e=2147483647&v=beta&t=u4t-FWFvx484boRmR5wZq8CXtYrSq-jfy11KcAxVyAk",
+        "companyUrl": "https://bm.linkedin.com/company/the-apex-group-ltd",
+        "employerName": "Apex Group Ltd",
+        "imageKind": "company",
+        "sourceJobId": "4493815358",
+        "observedAt": "2026-12-08T15:51:34.921777+00:00"
+      },
+      "datePosted": "2026-11-26",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-terminal-sales-sell-side-account-manager-at-bloomberg-4493811676",
+      "jobId": "4493811676",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:51:41.439117+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQF0uyE7RGKDGg/company-logo_100_100/company-logo_100_100/0/1631374698859/bloomberg_lp_logo?e=2147483647&v=beta&t=GSA0lizuXUS399nB8pjg8WMi81RAtg-5c8IBsevzsyY",
+        "companyUrl": "https://www.linkedin.com/company/bloomberg",
+        "employerName": "Bloomberg",
+        "imageKind": "company",
+        "sourceJobId": "4493811676",
+        "observedAt": "2026-12-08T15:51:41.439117+00:00"
+      },
+      "datePosted": "2026-11-26",
+      "dateSource": "linkedin-cached-card"
+    },
+    {
+      "sourceJobId": "li-commercial-specialist-chemicals-at-s-p-global-4457470912",
+      "jobId": "4457470912",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:51:46.905107+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQGsSDl3sEy6CA/company-logo_100_100/company-logo_100_100/0/1719809750305/spglobal_logo?e=2147483647&v=beta&t=WhXEclFHgLVwp84lVIaUBf4ZEeIpiq_sPHDCinf9MgU",
+        "companyUrl": "https://www.linkedin.com/company/spglobal",
+        "employerName": "S&P Global",
+        "imageKind": "company",
+        "sourceJobId": "4457470912",
+        "observedAt": "2026-12-08T15:51:46.905107+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-associate-senior-associate-investment-china-shanghai-shenzhen-at-temasek-4493405966",
+      "jobId": "4493405966",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:51:52.934420+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQGMY-4ctbsMlg/company-logo_100_100/company-logo_100_100/0/1736232784383/temasek_holdings_logo?e=2147483647&v=beta&t=F1MWQd4PBmUTL-z2pEG6ALXNkx-n3ERK_G6CNrWJCaA",
+        "companyUrl": "https://sg.linkedin.com/company/temasek-holdings",
+        "employerName": "Temasek",
+        "imageKind": "company",
+        "sourceJobId": "4493405966",
+        "observedAt": "2026-12-08T15:51:52.934420+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-director-ethics-and-compliance-greater-china-at-visa-4492404282",
+      "jobId": "4492404282",
+      "location": "CN",
+      "result": "open",
+      "checkedAt": "2026-12-08T15:51:58.916244+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
+        "companyUrl": "https://www.linkedin.com/company/visa",
+        "employerName": "Visa",
+        "imageKind": "company",
+        "sourceJobId": "4492404282",
+        "observedAt": "2026-12-08T15:51:58.916244+00:00"
       }
     },
     {
@@ -1252,14 +2061,110 @@
       "jobId": "4498499577",
       "location": "HK",
       "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:36:54.912011+00:00",
+      "checkedAt": "2026-12-08T15:52:04.873771+00:00",
       "companyLogoSource": {
         "url": "https://media.licdn.com/dms/image/v2/C510BAQE6I9uMRDU1qQ/company-logo_100_100/company-logo_100_100/0/1630570949466?e=2147483647&v=beta&t=BsqFbDYQSxLh-ixNl7AOXAN3WRMISOWObbss_zhWWfU",
         "companyUrl": "https://hk.linkedin.com/company/cpic-investment-management-h-k-company-ltd",
         "employerName": "CPIC Investment Management (H.K.) Company Ltd.",
         "imageKind": "company",
         "sourceJobId": "4498499577",
-        "observedAt": "2026-12-08T03:36:54.912011+00:00"
+        "observedAt": "2026-12-08T15:52:04.873771+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-back-office-operations-analyst-at-aglaia-family-office-4498038435",
+      "jobId": "4498038435",
+      "location": "SG",
+      "result": "gone",
+      "checkedAt": "2026-12-08T15:52:10.935775+00:00"
+    },
+    {
+      "sourceJobId": "li-assistant-relationship-manager-at-yau-wai-international-asset-management-company-limited-4498082963",
+      "jobId": "4498082963",
+      "location": "HK",
+      "result": "not_accepting",
+      "checkedAt": "2026-12-08T15:52:16.941747+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQFXyJx9a7Bv6g/company-logo_100_100/company-logo_100_100/0/1630629895240?e=2147483647&v=beta&t=a1MQvniVpyGJg9QtOzQ72AU_F4kQF8kN0TsdShwdgO4",
+        "companyUrl": "https://hk.linkedin.com/company/yau-wai-international-asset-management-company-limited",
+        "employerName": "Yau Wai International Asset Management Company Limited",
+        "imageKind": "company",
+        "sourceJobId": "4498082963",
+        "observedAt": "2026-12-08T15:52:16.941747+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-sales-director-data-center-enterprise-technology-at-gravitas-recruitment-group-global-ltd-4498470469",
+      "jobId": "4498470469",
+      "location": "SG",
+      "result": "not_accepting",
+      "checkedAt": "2026-12-08T15:52:22.916979+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGLj1PBXo4f0A/company-logo_100_100/company-logo_100_100/0/1733940173580/gravitas_recruitment_group_global_logo?e=2147483647&v=beta&t=9Vhcn8i-UHl7YU7Dm2VAHTDSuoyU5dSD0rhrCR5sqwA",
+        "companyUrl": "https://uk.linkedin.com/company/gravitas-recruitment-group-global",
+        "employerName": "Gravitas Recruitment Group (Global) Ltd",
+        "imageKind": "company",
+        "sourceJobId": "4498470469",
+        "observedAt": "2026-12-08T15:52:22.916979+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-trade-support-investment-operations-associate-%E2%80%93-global-financial-services-institution-at-ambition-4499227227",
+      "jobId": "4499227227",
+      "location": "HK",
+      "result": "gone",
+      "checkedAt": "2026-12-08T15:52:28.957746+00:00"
+    },
+    {
+      "sourceJobId": "li-junior-associate-director-fund-accountant-at-mufg-investor-services-4498057187",
+      "jobId": "4498057187",
+      "location": "SG",
+      "result": "gone",
+      "checkedAt": "2026-12-08T15:52:34.872489+00:00"
+    },
+    {
+      "sourceJobId": "li-%E6%8A%95%E8%B5%84%E4%BA%BA%E5%85%B3%E7%B3%BB-at-meridian-capital-asia-4497779983",
+      "jobId": "4497779983",
+      "location": "HK",
+      "result": "not_accepting",
+      "checkedAt": "2026-12-08T15:52:41.051783+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQEdcMQ7rjE8ag/company-logo_100_100/company-logo_100_100/0/1631364610154?e=2147483647&v=beta&t=1rMa30MmoRyjrs85gMMbvoJRyeMvIGDnvIi1eJtcA0c",
+        "companyUrl": "https://sg.linkedin.com/company/meridian-capital-asia",
+        "employerName": "Meridian Capital Asia",
+        "imageKind": "company",
+        "sourceJobId": "4497779983",
+        "observedAt": "2026-12-08T15:52:41.051783+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-derivative-operations-analyst-at-stonex-group-inc-4483410783",
+      "jobId": "4483410783",
+      "location": "SG",
+      "result": "not_accepting",
+      "checkedAt": "2026-12-08T15:52:46.964470+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGBbnhHpffsHw/company-logo_100_100/company-logo_100_100/0/1735826287839/stonex_group_inc_logo?e=2147483647&v=beta&t=s34LJomduvCT71i4ZQwNh5xn5H2tPYnanTF8q8QS3oU",
+        "companyUrl": "https://www.linkedin.com/company/stonex-group-inc",
+        "employerName": "StoneX Group Inc.",
+        "imageKind": "company",
+        "sourceJobId": "4483410783",
+        "observedAt": "2026-12-08T15:52:46.964470+00:00"
+      }
+    },
+    {
+      "sourceJobId": "li-investment-analyst-japan-taiwan-technology-at-alpine-investment-4497386819",
+      "jobId": "4497386819",
+      "location": "HK",
+      "result": "not_accepting",
+      "checkedAt": "2026-12-08T15:52:52.891385+00:00",
+      "companyLogoSource": {
+        "url": "https://media.licdn.com/dms/image/v2/D560BAQFqqS40YDdZUQ/company-logo_100_100/B56aHoBxZDIsAI-/0/1794894141210?e=2147483647&v=beta&t=uiBt01YE6xHSrLxxXE0OLmQj5Enbzuag7ElIVo0rMa8",
+        "companyUrl": "https://hk.linkedin.com/company/alpineim",
+        "employerName": "Alpine Investment",
+        "imageKind": "company",
+        "sourceJobId": "4497386819",
+        "observedAt": "2026-12-08T15:52:52.891385+00:00"
       }
     },
     {
@@ -1267,23 +2172,23 @@
       "jobId": "4485302562",
       "location": "SG",
       "result": "gone",
-      "checkedAt": "2026-12-08T03:36:57.920254+00:00"
+      "checkedAt": "2026-12-08T15:52:59.016929+00:00"
     },
     {
-      "sourceJobId": "li-officer-property-management-retail-at-hongkong-land-limited-4498418458",
-      "jobId": "4498418458",
+      "sourceJobId": "li-finance-manager-family-office-hk%24-65k-at-hays-4499806075",
+      "jobId": "4499806075",
       "location": "HK",
       "result": "open",
-      "checkedAt": "2026-12-08T03:37:01.177062+00:00",
+      "checkedAt": "2026-12-08T15:53:05.498273+00:00",
       "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4D0BAQFIbPqVb9n3Zg/company-logo_100_100/B4DaCdjBtFJEAI-/0/1789349600303/hongkong_land_logo?e=2147483647&v=beta&t=AMiDhRw18f7cG-i8M7WSIh_SvLRGlKxR2vkh1QoiSMQ",
-        "companyUrl": "https://hk.linkedin.com/company/hongkong-land",
-        "employerName": "Hongkong Land Limited",
+        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQETReujByGYaw/company-logo_100_100/B4EZfKYuQyGwAQ-/0/1751447168431/hays_logo?e=2147483647&v=beta&t=jn8kLrMaqs_JUIpLEsqWvkjYdwTJh6D5WqGehB9VMfA",
+        "companyUrl": "https://uk.linkedin.com/company/hays",
+        "employerName": "Hays",
         "imageKind": "company",
-        "sourceJobId": "4498418458",
-        "observedAt": "2026-12-08T03:37:01.177062+00:00"
+        "sourceJobId": "4499806075",
+        "observedAt": "2026-12-08T15:53:05.498273+00:00"
       },
-      "datePosted": "2026-12-07",
+      "datePosted": "2026-12-08",
       "dateSource": "linkedin-detail-datetime"
     },
     {
@@ -1291,523 +2196,14 @@
       "jobId": "4477660583",
       "location": "SG",
       "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:37:03.840521+00:00",
+      "checkedAt": "2026-12-08T15:53:10.833099+00:00",
       "companyLogoSource": {
         "url": "https://media.licdn.com/dms/image/v2/C4E0BAQHa5sYUYvnOfw/company-logo_100_100/company-logo_100_100/0/1651501366522/nasdaq_logo?e=2147483647&v=beta&t=4gEIxXOxQH_tGRLSht_gmn9hlyf48htX2ZZh6YFmRxs",
         "companyUrl": "https://www.linkedin.com/company/nasdaq",
         "employerName": "Nasdaq",
         "imageKind": "company",
         "sourceJobId": "4477660583",
-        "observedAt": "2026-12-08T03:37:03.840521+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-senior-actuarial-analyst-pricing-hang-seng-insurance-hang-seng-bank-hk-at-hang-seng-bank-4499250825",
-      "jobId": "4499250825",
-      "location": "HK",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:37:06.881037+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHSEvZtkKCsaw/company-logo_100_100/B4EaG2gAO6KgAI-/0/1794063205551?e=2147483647&v=beta&t=2Enm-I3GtatgLdlUpvf5cQus4gOX5fOQGpadQr_0DFI",
-        "companyUrl": "https://hk.linkedin.com/company/hang-seng-bank",
-        "employerName": "Hang Seng Bank",
-        "imageKind": "company",
-        "sourceJobId": "4499250825",
-        "observedAt": "2026-12-08T03:37:06.881037+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-china-sales-institutional-equities-at-citic-securities-international-4484833664",
-      "jobId": "4484833664",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:37:09.947259+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQHDLXhhwnkqkg/company-logo_100_100/B56aFXB2LrJEAI-/0/1792461464497/citicsintl_logo?e=2147483647&v=beta&t=WgQ65SWMx6y4gxLQJLYpoSZFcogtaQ0vrEQ-jlIdPyc",
-        "companyUrl": "https://hk.linkedin.com/company/citicsintl",
-        "employerName": "CITIC Securities International",
-        "imageKind": "company",
-        "sourceJobId": "4484833664",
-        "observedAt": "2026-12-08T03:37:09.947259+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-assistant-relationship-manager-at-yau-wai-international-asset-management-company-limited-4498082963",
-      "jobId": "4498082963",
-      "location": "HK",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:37:12.910147+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQFXyJx9a7Bv6g/company-logo_100_100/company-logo_100_100/0/1630629895240?e=2147483647&v=beta&t=a1MQvniVpyGJg9QtOzQ72AU_F4kQF8kN0TsdShwdgO4",
-        "companyUrl": "https://hk.linkedin.com/company/yau-wai-international-asset-management-company-limited",
-        "employerName": "Yau Wai International Asset Management Company Limited",
-        "imageKind": "company",
-        "sourceJobId": "4498082963",
-        "observedAt": "2026-12-08T03:37:12.910147+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-analyst-associate-assistant-relationship-manager-at-lighthouse-canton-4484834584",
-      "jobId": "4484834584",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:37:15.806191+00:00"
-    },
-    {
-      "sourceJobId": "li-lead-support-analyst-market-connectivity-it-at-citic-securities-international-4498418753",
-      "jobId": "4498418753",
-      "location": "HK",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:37:19.201054+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQHDLXhhwnkqkg/company-logo_100_100/B56aFXB2LrJEAI-/0/1792461464497/citicsintl_logo?e=2147483647&v=beta&t=WgQ65SWMx6y4gxLQJLYpoSZFcogtaQ0vrEQ-jlIdPyc",
-        "companyUrl": "https://hk.linkedin.com/company/citicsintl",
-        "employerName": "CITIC Securities International",
-        "imageKind": "company",
-        "sourceJobId": "4498418753",
-        "observedAt": "2026-12-08T03:37:19.201054+00:00"
-      },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-sales-director-japan-korea-market-creditsights-singapore-based-at-creditsights-4484826912",
-      "jobId": "4484826912",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:37:22.002051+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQHfFweda1ndJQ/company-logo_100_100/B56ZkPvUB6HMAY-/0/1756905685494/creditsights_logo?e=2147483647&v=beta&t=mCECy5TrUOxImcCGOa4J6_E0WiTQknGtjrD-YkYmS2I",
-        "companyUrl": "https://www.linkedin.com/company/creditsights",
-        "employerName": "CreditSights",
-        "imageKind": "company",
-        "sourceJobId": "4484826912",
-        "observedAt": "2026-12-08T03:37:22.002051+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-trade-support-investment-operations-associate-%E2%80%93-global-financial-services-institution-at-ambition-4499227227",
-      "jobId": "4499227227",
-      "location": "HK",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:37:24.842856+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQGPjDTyzCYsEA/company-logo_100_100/company-logo_100_100/0/1689043128968/ambitionrecruitment_logo?e=2147483647&v=beta&t=1nRL0ifprYlE01iivs1H7eqUTQZ5VLnR8hGCcbv8ZP0",
-        "companyUrl": "https://au.linkedin.com/company/ambitionrecruitment",
-        "employerName": "Ambition",
-        "imageKind": "company",
-        "sourceJobId": "4499227227",
-        "observedAt": "2026-12-08T03:37:24.842856+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-senior-fund-accountant-at-charterhouse-partnership-4484845176",
-      "jobId": "4484845176",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:37:27.880761+00:00"
-    },
-    {
-      "sourceJobId": "li-associate-equity-derivatives-operations-operations-at-citic-securities-international-4498048917",
-      "jobId": "4498048917",
-      "location": "HK",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:37:30.851296+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQHDLXhhwnkqkg/company-logo_100_100/B56aFXB2LrJEAI-/0/1792461464497/citicsintl_logo?e=2147483647&v=beta&t=WgQ65SWMx6y4gxLQJLYpoSZFcogtaQ0vrEQ-jlIdPyc",
-        "companyUrl": "https://hk.linkedin.com/company/citicsintl",
-        "employerName": "CITIC Securities International",
-        "imageKind": "company",
-        "sourceJobId": "4498048917",
-        "observedAt": "2026-12-08T03:37:30.851296+00:00"
-      },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-associate-senior-associate-12-months-contract-operations-trading-assistant-at-temasek-4475952236",
-      "jobId": "4475952236",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:37:33.880965+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQGMY-4ctbsMlg/company-logo_100_100/company-logo_100_100/0/1736232784383/temasek_holdings_logo?e=2147483647&v=beta&t=F1MWQd4PBmUTL-z2pEG6ALXNkx-n3ERK_G6CNrWJCaA",
-        "companyUrl": "https://sg.linkedin.com/company/temasek-holdings",
-        "employerName": "Temasek",
-        "imageKind": "company",
-        "sourceJobId": "4475952236",
-        "observedAt": "2026-12-08T03:37:33.880965+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-institutional-lead-at-blockunion-4498031979",
-      "jobId": "4498031979",
-      "location": "HK",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:37:37.163387+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQHLni2Pim-PyA/company-logo_100_100/B56aFDfP4.G4AI-/0/1792133627782/ethhkhub_logo?e=2147483647&v=beta&t=7hI80t-1PucR2D-42fWJmpE09S7zlpITMgDj6BHFJfQ",
-        "companyUrl": "https://www.linkedin.com/company/blockunionhk",
-        "employerName": "BlockUnion",
-        "imageKind": "company",
-        "sourceJobId": "4498031979",
-        "observedAt": "2026-12-08T03:37:37.163387+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-it-analyst-information-technology-at-citic-securities-international-4484591980",
-      "jobId": "4484591980",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:37:39.893324+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQHDLXhhwnkqkg/company-logo_100_100/B56aFXB2LrJEAI-/0/1792461464497/citicsintl_logo?e=2147483647&v=beta&t=WgQ65SWMx6y4gxLQJLYpoSZFcogtaQ0vrEQ-jlIdPyc",
-        "companyUrl": "https://hk.linkedin.com/company/citicsintl",
-        "employerName": "CITIC Securities International",
-        "imageKind": "company",
-        "sourceJobId": "4484591980",
-        "observedAt": "2026-12-08T03:37:39.893324+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-sales-director-kensho-data-platforms-buy-side-at-s-p-global-4498070293",
-      "jobId": "4498070293",
-      "location": "HK",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:37:42.958008+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQGsSDl3sEy6CA/company-logo_100_100/company-logo_100_100/0/1719809750305/spglobal_logo?e=2147483647&v=beta&t=WhXEclFHgLVwp84lVIaUBf4ZEeIpiq_sPHDCinf9MgU",
-        "companyUrl": "https://www.linkedin.com/company/spglobal",
-        "employerName": "S&P Global",
-        "imageKind": "company",
-        "sourceJobId": "4498070293",
-        "observedAt": "2026-12-08T03:37:42.958008+00:00"
-      },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-team-lead-aml-policy-at-bank-of-china-limited-singapore-branch-4484158890",
-      "jobId": "4484158890",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:37:45.838759+00:00"
-    },
-    {
-      "sourceJobId": "li-%E6%8A%95%E8%B5%84%E4%BA%BA%E5%85%B3%E7%B3%BB-at-meridian-capital-asia-4497779983",
-      "jobId": "4497779983",
-      "location": "HK",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:37:48.942880+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4D0BAQEdcMQ7rjE8ag/company-logo_100_100/company-logo_100_100/0/1631364610154?e=2147483647&v=beta&t=1rMa30MmoRyjrs85gMMbvoJRyeMvIGDnvIi1eJtcA0c",
-        "companyUrl": "https://sg.linkedin.com/company/meridian-capital-asia",
-        "employerName": "Meridian Capital Asia",
-        "imageKind": "company",
-        "sourceJobId": "4497779983",
-        "observedAt": "2026-12-08T03:37:48.942880+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-analyst-corporate-actions-f-m-d-at-deutsche-b%C3%B6rse-group-4484553721",
-      "jobId": "4484553721",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:37:51.887283+00:00"
-    },
-    {
-      "sourceJobId": "li-senior-customer-success-manager-at-ss-c-technologies-4499214799",
-      "jobId": "4499214799",
-      "location": "HK",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:37:54.937312+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQE9h0_X6jDRPA/company-logo_100_100/B4EZy0YCMYGkAU-/0/1772552725699/ss_c_technologies_logo?e=2147483647&v=beta&t=fFplVSOghA0PyP92jj-aAmugX74jE79O6wpvpw3QIwY",
-        "companyUrl": "https://www.linkedin.com/company/ss-c-technologies",
-        "employerName": "SS&C Technologies",
-        "imageKind": "company",
-        "sourceJobId": "4499214799",
-        "observedAt": "2026-12-08T03:37:54.937312+00:00"
-      },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-director-securities-dealing-at-randstad-singapore-4483012140",
-      "jobId": "4483012140",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:37:57.957448+00:00"
-    },
-    {
-      "sourceJobId": "li-project-manager-operations-coprorate-bank-at-hays-4499241000",
-      "jobId": "4499241000",
-      "location": "HK",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:38:00.907668+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQETReujByGYaw/company-logo_100_100/B4EZfKYuQyGwAQ-/0/1751447168431/hays_logo?e=2147483647&v=beta&t=jn8kLrMaqs_JUIpLEsqWvkjYdwTJh6D5WqGehB9VMfA",
-        "companyUrl": "https://uk.linkedin.com/company/hays",
-        "employerName": "Hays",
-        "imageKind": "company",
-        "sourceJobId": "4499241000",
-        "observedAt": "2026-12-08T03:38:00.907668+00:00"
-      },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-detail-datetime"
-    },
-    {
-      "sourceJobId": "li-head-of-institutional-growth-wealth-investment-fintech-at-salient-group-4484594010",
-      "jobId": "4484594010",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:38:03.794752+00:00"
-    },
-    {
-      "sourceJobId": "li-investment-analyst-japan-taiwan-technology-at-alpine-investment-4497386819",
-      "jobId": "4497386819",
-      "location": "HK",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:38:06.981585+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQFqqS40YDdZUQ/company-logo_100_100/B56aHoBxZDIsAI-/0/1794894141210?e=2147483647&v=beta&t=uiBt01YE6xHSrLxxXE0OLmQj5Enbzuag7ElIVo0rMa8",
-        "companyUrl": "https://hk.linkedin.com/company/alpineim",
-        "employerName": "Alpine Investment",
-        "imageKind": "company",
-        "sourceJobId": "4497386819",
-        "observedAt": "2026-12-08T03:38:06.981585+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-supervisor-avp-vp-private-estate-fund-accounting-at-amethyst-partners-4484596765",
-      "jobId": "4484596765",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:38:09.778262+00:00"
-    },
-    {
-      "sourceJobId": "li-senior-quantitative-researcher-systematic-equities-at-connectedgroup-4497788140",
-      "jobId": "4497788140",
-      "location": "HK",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:38:12.865800+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQG1TzYDtAFxhQ/company-logo_100_100/B4EZt.gaeBJwAQ-/0/1767353985405/connectedgroup_logo?e=2147483647&v=beta&t=IzN0nAw_xHdGIR4QK54Nf26BMRE0m_Z2zUXmG1l1oAE",
-        "companyUrl": "https://hk.linkedin.com/company/connectedgroup",
-        "employerName": "ConnectedGroup",
-        "imageKind": "company",
-        "sourceJobId": "4497788140",
-        "observedAt": "2026-12-08T03:38:12.865800+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-payment-services-seb-at-hays-4485275934",
-      "jobId": "4485275934",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:38:15.915271+00:00"
-    },
-    {
-      "sourceJobId": "li-front-office-support-global-asset-manager-at-pacific-focus-4499218092",
-      "jobId": "4499218092",
-      "location": "HK",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:38:18.830327+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C510BAQFlaCrGIoq3QA/company-logo_100_100/company-logo_100_100/0/1631367835233?e=2147483647&v=beta&t=1TA8qmIHYpHKvFv_jd7GHxafOnrhMwmoaIYOrshVB5g",
-        "companyUrl": "https://hk.linkedin.com/company/pacificfocus",
-        "employerName": "Pacific Focus",
-        "imageKind": "company",
-        "sourceJobId": "4499218092",
-        "observedAt": "2026-12-08T03:38:18.830327+00:00"
-      },
-      "datePosted": "2026-12-07",
-      "dateSource": "linkedin-cached-card"
-    },
-    {
-      "sourceJobId": "li-product-reporting-analyst-apac-wealth-at-wellington-management-4449636688",
-      "jobId": "4449636688",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:38:21.881306+00:00"
-    },
-    {
-      "sourceJobId": "li-data-analyst-%E2%80%93-quantitative-investment-research-at-alpha-access-limited-4497382270",
-      "jobId": "4497382270",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:38:24.754481+00:00"
-    },
-    {
-      "sourceJobId": "li-client-services-associate-at-millennium-4448984712",
-      "jobId": "4448984712",
-      "location": "SG",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:38:28.033524+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQERyyseYCjemg/company-logo_100_100/B4EZ348VzUHUAI-/0/1777998060987/millennium_partners_logo?e=2147483647&v=beta&t=a7jZRcg4a0ySlvT1AMzA6REJFxqMbHhxABa0zhMqrb8",
-        "companyUrl": "https://www.linkedin.com/company/millennium-partners",
-        "employerName": "Millennium",
-        "imageKind": "company",
-        "sourceJobId": "4448984712",
-        "observedAt": "2026-12-08T03:38:28.033524+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-research-analyst-industrial-renewables-research-at-citic-securities-international-4497791271",
-      "jobId": "4497791271",
-      "location": "HK",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:38:30.901857+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQHDLXhhwnkqkg/company-logo_100_100/B56aFXB2LrJEAI-/0/1792461464497/citicsintl_logo?e=2147483647&v=beta&t=WgQ65SWMx6y4gxLQJLYpoSZFcogtaQ0vrEQ-jlIdPyc",
-        "companyUrl": "https://hk.linkedin.com/company/citicsintl",
-        "employerName": "CITIC Securities International",
-        "imageKind": "company",
-        "sourceJobId": "4497791271",
-        "observedAt": "2026-12-08T03:38:30.901857+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-4332779372",
-      "jobId": "4332779372",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:38:33.870436+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHB87NKuiKYWg/company-logo_100_100/company-logo_100_100/0/1719989312633/julius_baer_logo?e=2147483647&v=beta&t=ahR8EW-kPOXL12T8vb0g7wS_g1TPS1b6RtqjYxsAiNM",
-        "companyUrl": "https://ch.linkedin.com/company/julius-baer",
-        "employerName": "Julius Baer",
-        "imageKind": "company",
-        "sourceJobId": "4332779372",
-        "observedAt": "2026-12-08T03:38:33.870436+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-settlement-manager-at-pacific-focus-4498995968",
-      "jobId": "4498995968",
-      "location": "HK",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:38:36.816037+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C510BAQFlaCrGIoq3QA/company-logo_100_100/company-logo_100_100/0/1631367835233?e=2147483647&v=beta&t=1TA8qmIHYpHKvFv_jd7GHxafOnrhMwmoaIYOrshVB5g",
-        "companyUrl": "https://hk.linkedin.com/company/pacificfocus",
-        "employerName": "Pacific Focus",
-        "imageKind": "company",
-        "sourceJobId": "4498995968",
-        "observedAt": "2026-12-08T03:38:36.816037+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-vice-president-customer-engagement-and-performance-%E2%80%93-asia-pacific-franchise-at-mastercard-4475206847",
-      "jobId": "4475206847",
-      "location": "SG",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:38:39.809065+00:00"
-    },
-    {
-      "sourceJobId": "li-4433159618",
-      "jobId": "4433159618",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:38:42.792706+00:00"
-    },
-    {
-      "sourceJobId": "li-associate-financial-management-at-temasek-4475938762",
-      "jobId": "4475938762",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:38:46.028623+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQGMY-4ctbsMlg/company-logo_100_100/company-logo_100_100/0/1736232784383/temasek_holdings_logo?e=2147483647&v=beta&t=F1MWQd4PBmUTL-z2pEG6ALXNkx-n3ERK_G6CNrWJCaA",
-        "companyUrl": "https://sg.linkedin.com/company/temasek-holdings",
-        "employerName": "Temasek",
-        "imageKind": "company",
-        "sourceJobId": "4475938762",
-        "observedAt": "2026-12-08T03:38:46.028623+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-4436476392",
-      "jobId": "4436476392",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:38:48.945389+00:00"
-    },
-    {
-      "sourceJobId": "li-director-fintech-partnerships-account-executive-at-visa-4475412827",
-      "jobId": "4475412827",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:38:51.952574+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHxjaJMTFrv2A/company-logo_100_100/B4EaFfOI9yIYAI-/0/1792598905031/visa_logo?e=2147483647&v=beta&t=gS32t7MMX9g1pD-QWKKNUTCX3FV09dUmIA8D3nJkIZE",
-        "companyUrl": "https://www.linkedin.com/company/visa",
-        "employerName": "Visa",
-        "imageKind": "company",
-        "sourceJobId": "4475412827",
-        "observedAt": "2026-12-08T03:38:51.952574+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-4406728150",
-      "jobId": "4406728150",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:38:54.885592+00:00"
-    },
-    {
-      "sourceJobId": "li-executive-assistant-apac-at-fitch-solutions-4485151172",
-      "jobId": "4485151172",
-      "location": "SG",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:38:57.900478+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D4D0BAQG8vvsfzagGQQ/company-logo_100_100/B4DZoWxvcDHwAQ-/0/1761318730168/fitch_solutions_logo?e=2147483647&v=beta&t=_MIha6KA_eTt62LRZVsPZ-Jq6zSEPRoLmBHnGkW1Z1I",
-        "companyUrl": "https://uk.linkedin.com/company/fitch-solutions",
-        "employerName": "Fitch Solutions",
-        "imageKind": "company",
-        "sourceJobId": "4485151172",
-        "observedAt": "2026-12-08T03:38:57.900478+00:00"
-      }
-    },
-    {
-      "sourceJobId": "li-4435287750",
-      "jobId": "4435287750",
-      "location": "HK",
-      "result": "gone",
-      "checkedAt": "2026-12-08T03:39:00.849250+00:00"
-    },
-    {
-      "sourceJobId": "li-vice-president-director-energy-metals-resources-sector-coverage-apac-at-mufg-4484075949",
-      "jobId": "4484075949",
-      "location": "SG",
-      "result": "open",
-      "checkedAt": "2026-12-08T03:39:03.928831+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/D560BAQEyC1DyrmO5yA/company-logo_100_100/company-logo_100_100/0/1688117556427/mufg_logo?e=2147483647&v=beta&t=C-a3FJjn0IAnxtcloT1BTAV__Je45pcbBUDGhD9vi3I",
-        "companyUrl": "https://jp.linkedin.com/company/mufg",
-        "employerName": "MUFG",
-        "imageKind": "company",
-        "sourceJobId": "4484075949",
-        "observedAt": "2026-12-08T03:39:03.928831+00:00"
-      },
-      "datePosted": "2026-10-30",
-      "dateSource": "linkedin-cached-card"
-    },
-    {
-      "sourceJobId": "li-investment-specialist-at-pictet-group-4435245152",
-      "jobId": "4435245152",
-      "location": "HK",
-      "result": "not_accepting",
-      "checkedAt": "2026-12-08T03:39:07.222888+00:00",
-      "companyLogoSource": {
-        "url": "https://media.licdn.com/dms/image/v2/C4E0BAQHto6aHs8dpqw/company-logo_100_100/company-logo_100_100/0/1658222688263?e=2147483647&v=beta&t=sBdISsoSdvsZ4GAsDuO69hBx_oHbwgBhNjK_cTS_QmE",
-        "companyUrl": "https://ch.linkedin.com/company/the-pictet-group",
-        "employerName": "Pictet Group",
-        "imageKind": "company",
-        "sourceJobId": "4435245152",
-        "observedAt": "2026-12-08T03:39:07.222888+00:00"
+        "observedAt": "2026-12-08T15:53:10.833099+00:00"
       }
     }
   ],
@@ -1815,20 +2211,23 @@
     "postingDateSearchRequests": 0,
     "postingDateNetworkDisabled": true,
     "selected": 150,
-    "probed": 150,
-    "postingDateCacheHits": 11,
-    "elapsedSeconds": 451.073,
-    "open": 67,
+    "rateLimitedSkipped": 2,
+    "probed": 144,
+    "postingDateCacheHits": 51,
+    "budgetExhausted": true,
+    "skippedBudget": 6,
+    "elapsedSeconds": 900.001,
+    "open": 125,
     "closed": 0,
-    "not_accepting": 20,
-    "gone": 63,
-    "unknown": 0,
-    "postingDates": 28,
-    "postingDateSkippedNoEvidence": 39,
+    "not_accepting": 11,
+    "gone": 6,
+    "unknown": 2,
+    "postingDates": 55,
+    "postingDateSkippedNoEvidence": 70,
     "regions": {
-      "CN": 35,
-      "HK": 58,
-      "SG": 57
+      "CN": 132,
+      "HK": 6,
+      "SG": 6
     },
     "circuitOpen": false,
     "selectorGuardTripped": false
