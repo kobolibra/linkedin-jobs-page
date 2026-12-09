@@ -318,6 +318,35 @@ async function desktop(browser,engine,theme){
 async function phone(browser,engine,theme){
  const width=390,{context,page,errors,timing}=await open(browser,{width,theme,touch:true});
  try{
+  const badgeAlignment=await page.evaluate(()=>{
+   const originalCompact=document.body.classList.contains('compact');
+   const heading=document.createElement('div');
+   heading.className='job-heading';
+   heading.style.cssText='position:absolute;visibility:hidden;width:240px';
+   heading.innerHTML='<a class="job-title"><span class="job-title-text"></span></a><span class="job-state-closed">关闭</span>';
+   document.body.append(heading);
+   try{
+    const title=heading.querySelector('.job-title'),text=title.firstElementChild;
+    const badge=heading.querySelector('.job-state-closed');
+    return [false,true].flatMap(compact=>{
+     document.body.classList.toggle('compact',compact);
+     return [1,2,3].map(lines=>{
+      text.innerHTML=Array(lines).fill('Engineering Lead').join('<br>');
+      const titleBox=title.getBoundingClientRect(),badgeBox=badge.getBoundingClientRect();
+      const lineHeight=parseFloat(getComputedStyle(title).lineHeight);
+      return {compact,lines,height:titleBox.height,lineHeight,
+       offset:badgeBox.top+badgeBox.height/2-titleBox.top-lineHeight/2};
+     });
+    });
+   }finally{
+    heading.remove();
+    document.body.classList.toggle('compact',originalCompact);
+   }
+  });
+  for(const row of badgeAlignment){
+   assert.equal(Math.round(row.height/row.lineHeight),row.lines,'fixture should use the requested number of title lines');
+   assert.ok(Math.abs(row.offset)<1,'closed badge should center on the first title line: '+JSON.stringify(row));
+  }
   const state=await page.evaluate(()=>({
    overflow:document.documentElement.scrollWidth-innerWidth,
    top30Open:!document.getElementById('top50').hidden,
