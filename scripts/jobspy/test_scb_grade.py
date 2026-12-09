@@ -96,13 +96,39 @@ class ScbGradesTest(unittest.TestCase):
                 with self.subTest(city=job.get('city'), title=job['title'], company=job['company'], market=job['location']):
                     self.assertEqual(grade_for_job(job, grades), expected)
 
-    def test_duplicate_requisition_fails_the_build(self):
+    def test_requisition_can_cover_multiple_markets_and_cities(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.write_snapshot(root, [
+                official('1', 'Tianjin', 'Band 4'),
+                official('1', 'Guangzhou', 'BAND 4', title=' analyst '),
+                official('1', 'Singapore', 'Band 4', 'SG'),
+                official('1', 'Central', 'Band 4', 'HK', enabled=False),
+            ])
+            grades = load_grade_candidates(root)
+            self.assertEqual(grade_for_job(listing('Tianjin'), grades), 'Band 4')
+            self.assertEqual(grade_for_job(listing('Guangzhou'), grades), 'Band 4')
+            self.assertEqual(grade_for_job(listing('Downtown Core', 'SG'), grades), 'Band 4')
+            self.assertIsNone(grade_for_job(listing('Central', 'HK'), grades))
+
+    def test_duplicate_requisition_at_same_location_fails_the_build(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             row = official('1', 'Tianjin', 'Band 4')
-            self.write_snapshot(root, [row, row])
+            self.write_snapshot(root, [row, {**row, 'city': ' tianjin '}])
             with self.assertRaisesRegex(ValueError, 'duplicate SCB grade'):
                 load_grade_candidates(root)
+
+    def test_conflicting_title_or_grade_for_requisition_fails_the_build(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            row = official('1', 'Tianjin', 'Band 4')
+            cross_market = official('1', 'Singapore', 'Band 4', 'SG')
+            for changes in ({'title': 'Senior Analyst'}, {'globalGrade': 'Band 5'}):
+                with self.subTest(changes=changes):
+                    self.write_snapshot(root, [row, {**cross_market, **changes}])
+                    with self.assertRaisesRegex(ValueError, 'Conflicting SCB grade'):
+                        load_grade_candidates(root)
 
     def test_jobs_staging_takes_precedence_over_bootstrap(self):
         with tempfile.TemporaryDirectory() as folder:

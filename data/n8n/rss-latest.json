@@ -13668,6 +13668,16 @@
         "enabled": true
       },
       {
+        "requisitionNo": "57959",
+        "title": "Director, Trade Asset Sales & Syndications",
+        "market": "HK",
+        "city": "Hong Kong",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Director%2C-Trade-Asset-Sales-&amp;-Syndications/57959-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
         "requisitionNo": "58022",
         "title": "Associate Director, Relationship Manager, China Corporates",
         "market": "CN",
@@ -14011,10 +14021,20 @@
         "requisitionNo": "59515",
         "title": "Senior Software Engineer Distributed Systems (Singapore / China)",
         "market": "CN",
-        "city": "Singapore, SGP | Guangzhou",
+        "city": "Guangzhou",
         "globalGrade": "Band 6",
         "officialUrl": "https://jobs.standardchartered.com/job/Singapore-Senior-Software-Engineer-Distributed-Systems-(Singapore-China)/59515-en_GB/",
-        "observedOn": "2026-12-05",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "59515",
+        "title": "Senior Software Engineer Distributed Systems (Singapore / China)",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 6",
+        "officialUrl": "https://jobs.standardchartered.com/job/Singapore-Senior-Software-Engineer-Distributed-Systems-(Singapore-China)/59515-en_GB/",
+        "observedOn": "2026-12-09",
         "enabled": true
       },
       {
@@ -14418,6 +14438,16 @@
         "enabled": true
       },
       {
+        "requisitionNo": "61509",
+        "title": "Lead, Third Party Resilience Risk Assurance",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Lead%2C-Third-Party-Resilience-Risk-Assurance/61509-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
         "requisitionNo": "61545",
         "title": "Executive Relationship Manager, Priority Private",
         "market": "CN",
@@ -14559,12 +14589,12 @@
       },
       {
         "requisitionNo": "62146",
-        "title": "Associate Director, Analytics & Insights, Wealth Management",
+        "title": "Associate Director, Retail Analytics, Wealth Products",
         "market": "HK",
         "city": "Kwun Tong",
         "globalGrade": "Band 6",
-        "officialUrl": "https://jobs.standardchartered.com/job/Kwun-Tong-Associate-Director,-Analytics-&-Insights,-Wealth-Management/62146-en_GB/",
-        "observedOn": "2026-12-05",
+        "officialUrl": "https://jobs.standardchartered.com/job/Associate-Director%2C-Retail-Analytics%2C-Wealth-Products/62146-en_GB",
+        "observedOn": "2026-12-09",
         "enabled": true
       },
       {
@@ -14595,6 +14625,16 @@
         "globalGrade": "Band 9",
         "officialUrl": "https://jobs.standardchartered.com/job/ShenZhen-Business-Development-Executive,-Priority/62338-en_GB/",
         "observedOn": "2026-12-05",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "62393",
+        "title": "Senior Investment Advisor",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 6",
+        "officialUrl": "https://jobs.standardchartered.com/job/Senior-Investment-Advisor/62393-en_GB",
+        "observedOn": "2026-12-09",
         "enabled": true
       },
       {
@@ -14965,6 +15005,16 @@
         "globalGrade": "Band 6",
         "officialUrl": "https://jobs.standardchartered.com/job/Tianjin-Technical-Manager/63682-en_GB/",
         "observedOn": "2026-12-05",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "63726",
+        "title": "Associate Director, Medium Enterprise, SME Banking",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 6",
+        "officialUrl": "https://jobs.standardchartered.com/job/Associate-Director%2C-Medium-Enterprise%2C-SME-Banking/63726-en_GB",
+        "observedOn": "2026-12-09",
         "enabled": true
       },
       {
@@ -15578,6 +15628,16 @@
         "enabled": true
       },
       {
+        "requisitionNo": "64623",
+        "title": "Strategic Supplier Relationship Manager (Singapore, Malaysia)",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Strategic-Supplier-Relationship-Manager-%28Singapore%2C-Malaysia%29/64623-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
         "requisitionNo": "64628",
         "title": "Assoc, Production Eng, WRB Tech",
         "market": "CN",
@@ -16078,6 +16138,16 @@
         "enabled": true
       },
       {
+        "requisitionNo": "65264",
+        "title": "Branch Sales & Svc Mgr",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 8",
+        "officialUrl": "https://jobs.standardchartered.com/job/Branch-Sales-&amp;-Svc-Mgr/65264-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
         "requisitionNo": "65272",
         "title": "Managing Director, FI Sales Cluster Head - GCNA, Transaction Services",
         "market": "HK",
@@ -16125,6 +16195,16 @@
         "globalGrade": "Band 6",
         "officialUrl": "https://jobs.standardchartered.com/job/Singapore-Cash-Service-Manager-Singapore/65302-en_GB/",
         "observedOn": "2026-12-05",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "65309",
+        "title": "Implementation Manager, Implementation & Service, Transaction Services",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Implementation-Manager%2C-Implementation-&amp;-Service%2C-Transaction-Services/65309-en_GB",
+        "observedOn": "2026-12-09",
         "enabled": true
       },
       {
@@ -16658,6 +16738,16 @@
         "enabled": true
       },
       {
+        "requisitionNo": "66211",
+        "title": "Associate Director, COO Suitability, PVB HK SG",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 6",
+        "officialUrl": "https://jobs.standardchartered.com/job/Associate-Director%2C-COO-Suitability%2C-PVB-HK-SG/66211-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
         "requisitionNo": "66215",
         "title": "Business Development Executive, Priority",
         "market": "CN",
@@ -16705,6 +16795,16 @@
         "globalGrade": "Band 8",
         "officialUrl": "https://jobs.standardchartered.com/job/Kwun-Tong-Manager,-Trade-Finance-Operations-(Client-Servicing)/66270-en_GB/",
         "observedOn": "2026-12-05",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "66278",
+        "title": "Senior Officer",
+        "market": "CN",
+        "city": "Tianjin",
+        "globalGrade": "Band 9",
+        "officialUrl": "https://jobs.standardchartered.com/job/Senior-Officer/66278-en_GB",
+        "observedOn": "2026-12-09",
         "enabled": true
       },
       {
@@ -17009,12 +17109,12 @@
       },
       {
         "requisitionNo": "66773",
-        "title": "Lead Product Engineer, Markets FALCON",
+        "title": "Lead Business Analyst- FM Falcon",
         "market": "CN",
         "city": "Guangzhou",
         "globalGrade": "Band 6",
-        "officialUrl": "https://jobs.standardchartered.com/job/Lead-Product-Engineer%2C-Markets-FALCON/66773-en_GB",
-        "observedOn": "2026-12-08",
+        "officialUrl": "https://jobs.standardchartered.com/job/Lead-Business-Analyst-FM-Falcon/66773-en_GB",
+        "observedOn": "2026-12-09",
         "enabled": true
       },
       {
@@ -17508,6 +17608,26 @@
         "enabled": true
       },
       {
+        "requisitionNo": "67021",
+        "title": "Director, Funds Lead, Securities Services Ops Transformation (Singapore, Hong Kong)",
+        "market": "HK",
+        "city": "Hong Kong",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Director%2C-Funds-Lead%2C-Securities-Services-Ops-Transformation-%28Singapore%2C-Hong-Kong%29/67021-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67021",
+        "title": "Director, Funds Lead, Securities Services Ops Transformation (Singapore, Hong Kong)",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Director%2C-Funds-Lead%2C-Securities-Services-Ops-Transformation-%28Singapore%2C-Hong-Kong%29/67021-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
         "requisitionNo": "67029",
         "title": "Senior Director, Health Insurance and Wellness, Global Partnerships and Distribution",
         "market": "SG",
@@ -17708,6 +17828,26 @@
         "enabled": true
       },
       {
+        "requisitionNo": "67225",
+        "title": "Sr. AI Harness Engineer (Singapore, China)",
+        "market": "CN",
+        "city": "Tianjin",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Sr_-AI-Harness-Engineer-%28Singapore%2C-China%29/67225-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67225",
+        "title": "Sr. AI Harness Engineer (Singapore, China)",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Sr_-AI-Harness-Engineer-%28Singapore%2C-China%29/67225-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
         "requisitionNo": "67227",
         "title": "Sr. AI Harness Engineer (China, Singapore)",
         "market": "CN",
@@ -17725,6 +17865,86 @@
         "globalGrade": "Band 5",
         "officialUrl": "https://jobs.standardchartered.com/job/Tianjin-Sr_-AI-Harness-Engineer-(China,-Singapore)/67228-en_GB/",
         "observedOn": "2026-12-05",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67229",
+        "title": "Sr. AI Harness Engineer (Singapore, China)",
+        "market": "CN",
+        "city": "Tianjin",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Sr_-AI-Harness-Engineer-%28Singapore%2C-China%29/67229-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67229",
+        "title": "Sr. AI Harness Engineer (Singapore, China)",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Sr_-AI-Harness-Engineer-%28Singapore%2C-China%29/67229-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67230",
+        "title": "AI Harness Engineer (Singapore, China)",
+        "market": "CN",
+        "city": "Tianjin",
+        "globalGrade": "Band 6",
+        "officialUrl": "https://jobs.standardchartered.com/job/AI-Harness-Engineer-%28Singapore%2C-China%29/67230-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67230",
+        "title": "AI Harness Engineer (Singapore, China)",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 6",
+        "officialUrl": "https://jobs.standardchartered.com/job/AI-Harness-Engineer-%28Singapore%2C-China%29/67230-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67231",
+        "title": "AI Harness Engineer (Singapore, China)",
+        "market": "CN",
+        "city": "Tianjin",
+        "globalGrade": "Band 6",
+        "officialUrl": "https://jobs.standardchartered.com/job/AI-Harness-Engineer-%28Singapore%2C-China%29/67231-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67231",
+        "title": "AI Harness Engineer (Singapore, China)",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 6",
+        "officialUrl": "https://jobs.standardchartered.com/job/AI-Harness-Engineer-%28Singapore%2C-China%29/67231-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67232",
+        "title": "AI Harness Engineer (Singapore, China)",
+        "market": "CN",
+        "city": "Tianjin",
+        "globalGrade": "Band 6",
+        "officialUrl": "https://jobs.standardchartered.com/job/AI-Harness-Engineer-%28Singapore%2C-China%29/67232-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67232",
+        "title": "AI Harness Engineer (Singapore, China)",
+        "market": "SG",
+        "city": "Singapore",
+        "globalGrade": "Band 6",
+        "officialUrl": "https://jobs.standardchartered.com/job/AI-Harness-Engineer-%28Singapore%2C-China%29/67232-en_GB",
+        "observedOn": "2026-12-09",
         "enabled": true
       },
       {
@@ -17948,6 +18168,16 @@
         "enabled": true
       },
       {
+        "requisitionNo": "67544",
+        "title": "Executive Director, Head of Tax, China",
+        "market": "CN",
+        "city": "Shanghai",
+        "globalGrade": "Band 4",
+        "officialUrl": "https://jobs.standardchartered.com/job/Executive-Director%2C-Head-of-Tax%2C-China/67544-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
         "requisitionNo": "67545",
         "title": "Officer, CCPL Operations",
         "market": "HK",
@@ -17966,12 +18196,62 @@
         "officialUrl": "https://jobs.standardchartered.com/job/Manager%2C-Financial-%26-Regulatory-Reporting/67548-en_GB",
         "observedOn": "2026-12-07",
         "enabled": true
+      },
+      {
+        "requisitionNo": "67625",
+        "title": "Mgr, Development-C++",
+        "market": "CN",
+        "city": "Guangzhou",
+        "globalGrade": "Band 6",
+        "officialUrl": "https://jobs.standardchartered.com/job/Mgr%2C-Development-C%2B%2B/67625-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67635",
+        "title": "Senior Development Manager",
+        "market": "CN",
+        "city": "Tianjin",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Senior-Development-Manager/67635-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67671",
+        "title": "Development Manager",
+        "market": "CN",
+        "city": "Tianjin",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Development-Manager/67671-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
+      },
+      {
+        "requisitionNo": "67797",
+        "title": "Lead, Engineering Enablement",
+        "market": "CN",
+        "city": "Tianjin",
+        "globalGrade": "Band 5",
+        "officialUrl": "https://jobs.standardchartered.com/job/Lead%2C-Engineering-Enablement/67797-en_GB",
+        "observedOn": "2026-12-09",
+        "enabled": true
       }
     ]
   },
   "scbGradeSync": {
-    "state": "retained",
-    "reason": "Invalid or duplicate SCB row: 476",
-    "rows": 469
+    "state": "updated",
+    "conflicts": [
+      {
+        "requisitionNo": "67235",
+        "rows": [
+          486,
+          487
+        ],
+        "reason": "Conflicting titles or grades",
+        "retainedRows": 0
+      }
+    ],
+    "rows": 496
   }
 }

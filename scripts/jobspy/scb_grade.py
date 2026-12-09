@@ -70,20 +70,26 @@ def load_grade_candidates(root):
         raise ValueError(f'Invalid or empty SCB grade snapshot: {path}')
 
     candidates = defaultdict(set)
-    seen = set()
+    seen_locations = set()
+    requisitions = {}
     for row in document['jobs']:
         req = row.get('requisitionNo')
         market = row.get('market')
         title = normalize_title(row.get('title'))
         grade = row.get('globalGrade')
         enabled = row.get('enabled')
-        if (not isinstance(req, str) or not re.fullmatch(r'[0-9]+', req) or req in seen
+        if (not isinstance(req, str) or not re.fullmatch(r'[0-9]+', req)
                 or market not in ('CN', 'HK', 'SG') or not title or not isinstance(grade, str)
                 or not grade.strip() or not isinstance(enabled, bool)):
-            raise ValueError(f'Invalid or duplicate SCB grade row: {req!r}')
-        seen.add(req)
+            raise ValueError(f'Invalid SCB grade row: {req!r}')
+        location = req, market, normalize_title(row.get('city'))
+        if location in seen_locations:
+            raise ValueError(f'Invalid or duplicate SCB grade location: {location!r}')
+        seen_locations.add(location)
+        value = ' '.join(grade.casefold().split())
+        if requisitions.setdefault(req, (title, value)) != (title, value):
+            raise ValueError(f'Conflicting SCB grade rows for requisition: {req!r}')
         if enabled:
-            value = ' '.join(grade.casefold().split())
             for city in cities(market, row.get('city')):
                 candidates[(title, city)].add(value)
 
