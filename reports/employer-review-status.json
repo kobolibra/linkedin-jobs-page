@@ -6,256 +6,17 @@
     "indexJobs": 15724,
     "websiteJobs": 6048,
     "trackedCompanies": 396,
-    "reviewQueue": 9,
+    "reviewQueue": 0,
     "deferredCompanies": 4,
     "deferredByStatus": {
       "inconclusive": 4
     },
-    "queueByStatus": {
-      "not_started": 9
-    },
-    "queueBySource": {
-      "unlisted": 9
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Atradius Collections",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-09",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4496853189"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496853189"
-      ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
-    },
-    {
-      "company": "ECU Worldwide",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-09",
-      "observedFirstOn": "2026-12-09",
-      "observedLastOn": "2026-12-09",
-      "observedJobIds": [
-        "4498696504"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498696504"
-      ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
-    },
-    {
-      "company": "Hong Kong Economic Journal",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-09",
-      "observedFirstOn": "2026-12-09",
-      "observedLastOn": "2026-12-09",
-      "observedJobIds": [
-        "4496887604"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496887604"
-      ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
-    },
-    {
-      "company": "IronFX",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-09",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4496475931"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496475931"
-      ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
-    },
-    {
-      "company": "Lingjun Investment , LLP",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-09",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-09",
-      "observedJobIds": [
-        "4496894936"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496894936"
-      ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
-    },
-    {
-      "company": "Singapore Julong International Investment Pte Ltd",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-09",
-      "observedFirstOn": "2026-12-09",
-      "observedLastOn": "2026-12-09",
-      "observedJobIds": [
-        "4497914018"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497914018"
-      ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
-    },
-    {
-      "company": "Teciem",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-09",
-      "observedFirstOn": "2026-12-09",
-      "observedLastOn": "2026-12-09",
-      "observedJobIds": [
-        "4497436287"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497436287"
-      ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
-    },
-    {
-      "company": "海思科医药集团股份有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-09",
-      "observedFirstOn": "2026-12-08",
-      "observedLastOn": "2026-12-08",
-      "observedJobIds": [
-        "4496831502"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496831502"
-      ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
-    },
-    {
-      "company": "红塔证券股份有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-09",
-      "observedFirstOn": "2026-12-09",
-      "observedLastOn": "2026-12-09",
-      "observedJobIds": [
-        "4497921226"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497921226"
-      ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -3129,21 +2890,55 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Atradius Collections",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://atradiuscollections.com/ca/about-us",
+          "reviewedOn": "2026-12-09",
+          "note": "官网确认 Atradius Collections 是全球领先的商业债务催收公司，隶属于 Atradius 集团（信用保险与信用管理服务，始于 1925 年）；其招聘的 Account Manager 为自营催收业务的直接雇员，非代客招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-09",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4496853189"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496853189"
+      ],
       "candidateJobIds": [
         "4496853189"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "queries": [
+        "WebSearch: Atradius Collections credit insurance debt collection company",
+        "WebFetch: https://atradiuscollections.com/ca/about-us"
+      ],
+      "lastReviewedOn": "2026-12-09",
+      "investigationSummary": "Atradius 集团旗下商业债务催收机构，属受保护金融服务业，自营业务招聘。",
+      "identityStatus": "confirmed",
+      "industry": "信用保险与商业债务催收（金融服务业）",
+      "industryEvidence": [
+        {
+          "url": "https://atradiuscollections.com/ca/about-us",
+          "note": "官网确认 Atradius Collections 是全球领先的商业债务催收公司，隶属于 Atradius 集团（信用保险与信用管理服务，始于 1925 年）；其招聘的 Account Manager 为自营催收业务的直接雇员，非代客招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Atradius Collections",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://atradiuscollections.com/ca/about-us",
+          "reviewedOn": "2026-12-09",
+          "note": "官网确认 Atradius Collections 是全球领先的商业债务催收公司，隶属于 Atradius 集团（信用保险与信用管理服务，始于 1925 年）；其招聘的 Account Manager 为自营催收业务的直接雇员，非代客招聘。"
+        }
+      }
     },
     {
       "company": "Aurora Energy Research",
@@ -6369,20 +6164,36 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "国际货运代理与物流（拼箱 LCL 货运）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-09",
       "observedFirstOn": "2026-12-09",
       "observedLastOn": "2026-12-09",
       "observedJobIds": [
         "4498696504"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498696504"
+      ],
       "candidateJobIds": [
         "4498696504"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "queries": [
+        "WebSearch: ECU Worldwide company freight forwarding logistics business",
+        "WebFetch: https://www.ecuworldwide.com/services"
+      ],
+      "lastReviewedOn": "2026-12-09",
+      "investigationSummary": "国际物流/货运代理公司，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "国际货运代理与物流（拼箱 LCL 货运）",
+      "industryEvidence": [
+        {
+          "url": "https://www.ecuworldwide.com/services",
+          "note": "官网确认 ECU Worldwide 是全球领先的国际货运代理/物流公司，核心业务为海运拼箱（LCL）运输及空运，属物流行业而非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "EDX Markets",
@@ -9358,20 +9169,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "财经媒体（报章出版）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-09",
       "observedFirstOn": "2026-12-09",
       "observedLastOn": "2026-12-09",
       "observedJobIds": [
         "4496887604"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496887604"
+      ],
       "candidateJobIds": [
         "4496887604"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "queries": [
+        "WebSearch: Hong Kong Economic Journal 信報財經新聞 newspaper company"
+      ],
+      "lastReviewedOn": "2026-12-09",
+      "investigationSummary": "香港财经报章（媒体出版），非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "财经媒体（报章出版）",
+      "industryEvidence": [
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2020/0703/2020070301659_c.pdf",
+          "note": "集团年报确认《信报财经新闻》(Hong Kong Economic Journal) 是香港财经报章，出版发行及运营 HKEJ.COM 网站与流动应用；属媒体/出版行业，非金融、金融科技或招聘服务企业。"
+        }
+      ]
     },
     {
       "company": "Hong Kong Monetary Authority (HKMA)",
@@ -10432,21 +10258,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "IronFX",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.ironfx.co.uk/sites/default/files/12.%20IFX%20UK_RiskDisclosure_2024%20-%20001.pdf",
+          "reviewedOn": "2026-12-09",
+          "note": "风险披露文件确认 IronFX 是 Notesco UK Limited 的交易品牌，受 MiFID II 及英国 FCA 监管，主营外汇、金属、指数、商品等 CFD 在线交易经纪；属受保护金融服务行业，自营业务招聘业务拓展经理。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-09",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4496475931"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496475931"
+      ],
       "candidateJobIds": [
         "4496475931"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "queries": [
+        "WebSearch: IronFX forex CFD broker company business"
+      ],
+      "lastReviewedOn": "2026-12-09",
+      "investigationSummary": "受监管的外汇/CFD 在线交易经纪商，属金融服务业。",
+      "identityStatus": "confirmed",
+      "industry": "外汇与差价合约（CFD）在线交易经纪（金融服务业）",
+      "industryEvidence": [
+        {
+          "url": "https://www.ironfx.co.uk/sites/default/files/12.%20IFX%20UK_RiskDisclosure_2024%20-%20001.pdf",
+          "note": "风险披露文件确认 IronFX 是 Notesco UK Limited 的交易品牌，受 MiFID II 及英国 FCA 监管，主营外汇、金属、指数、商品等 CFD 在线交易经纪；属受保护金融服务行业，自营业务招聘业务拓展经理。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "IronFX",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.ironfx.co.uk/sites/default/files/12.%20IFX%20UK_RiskDisclosure_2024%20-%20001.pdf",
+          "reviewedOn": "2026-12-09",
+          "note": "风险披露文件确认 IronFX 是 Notesco UK Limited 的交易品牌，受 MiFID II 及英国 FCA 监管，主营外汇、金属、指数、商品等 CFD 在线交易经纪；属受保护金融服务行业，自营业务招聘业务拓展经理。"
+        }
+      }
     },
     {
       "company": "ISS STOXX",
@@ -11664,21 +11523,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Lingjun Investment , LLP",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://money.usnews.com/investing/news/articles/2026-10-22/chinese-quant-fund-lingjun-draws-300-million-from-overseas-investors",
+          "reviewedOn": "2026-12-09",
+          "note": "路透报道确认 Lingjun Investment 为总部在北京的量化对冲基金，其离岸平台正从海外投资者募资；结合其招聘的海外募资投资者关系负责人岗位，属受保护资产管理行业，自营招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-09",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-09",
       "observedJobIds": [
         "4496894936"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496894936"
+      ],
       "candidateJobIds": [
         "4496894936"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "queries": [
+        "WebSearch: \"Lingjun Investment\" LLP Hong Kong asset management"
+      ],
+      "lastReviewedOn": "2026-12-09",
+      "investigationSummary": "北京量化私募基金管理人（离岸主体），属资产管理/金融行业。",
+      "identityStatus": "confirmed",
+      "industry": "量化资产管理（私募证券投资基金）",
+      "industryEvidence": [
+        {
+          "url": "https://money.usnews.com/investing/news/articles/2026-10-22/chinese-quant-fund-lingjun-draws-300-million-from-overseas-investors",
+          "note": "路透报道确认 Lingjun Investment 为总部在北京的量化对冲基金，其离岸平台正从海外投资者募资；结合其招聘的海外募资投资者关系负责人岗位，属受保护资产管理行业，自营招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Lingjun Investment , LLP",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://money.usnews.com/investing/news/articles/2026-10-22/chinese-quant-fund-lingjun-draws-300-million-from-overseas-investors",
+          "reviewedOn": "2026-12-09",
+          "note": "路透报道确认 Lingjun Investment 为总部在北京的量化对冲基金，其离岸平台正从海外投资者募资；结合其招聘的海外募资投资者关系负责人岗位，属受保护资产管理行业，自营招聘。"
+        }
+      }
     },
     {
       "company": "Liquid Group",
@@ -16937,20 +16829,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "食用油脂/棕榈油贸易（大宗商品贸易）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-09",
       "observedFirstOn": "2026-12-09",
       "observedLastOn": "2026-12-09",
       "observedJobIds": [
         "4497914018"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497914018"
+      ],
       "candidateJobIds": [
         "4497914018"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "queries": [
+        "WebSearch: \"Singapore Julong International Investment\" Pte Ltd"
+      ],
+      "lastReviewedOn": "2026-12-09",
+      "investigationSummary": "棕榈油/食用油大宗商品贸易商，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "食用油脂/棕榈油贸易（大宗商品贸易）",
+      "industryEvidence": [
+        {
+          "url": "https://poram.org.my/wp-content/uploads/2021/05/Julong_21-1.pdf",
+          "note": "PORAM 资料确认 Singapore Julong International Investment Pte Ltd 是天津聚龙集团（Julong Group，以食用油为主业）的全球贸易枢纽，主营棕榈油相关产品的国际贸易；属大宗商品贸易而非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "SITA",
@@ -17947,21 +17854,55 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Teciem",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://teciem.com",
+          "reviewedOn": "2026-12-09",
+          "note": "官网确认 Teciem 是面向银行及金融机构的全链条资金与资本市场软件（Kondor、Summit、Opics、Sophis、Fusion Invest 等）全球供应商，服务 340+ 家金融机构；属金融科技行业，自营招聘客户成功经理。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-09",
       "observedFirstOn": "2026-12-09",
       "observedLastOn": "2026-12-09",
       "observedJobIds": [
         "4497436287"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497436287"
+      ],
       "candidateJobIds": [
         "4497436287"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "queries": [
+        "WebSearch: Teciem company business what does it do",
+        "WebFetch: https://teciem.com"
+      ],
+      "lastReviewedOn": "2026-12-09",
+      "investigationSummary": "面向金融机构的资金/资本市场软件供应商，属金融科技。",
+      "identityStatus": "confirmed",
+      "industry": "金融科技（资金与资本市场软件）",
+      "industryEvidence": [
+        {
+          "url": "https://teciem.com",
+          "note": "官网确认 Teciem 是面向银行及金融机构的全链条资金与资本市场软件（Kondor、Summit、Opics、Sophis、Fusion Invest 等）全球供应商，服务 340+ 家金融机构；属金融科技行业，自营招聘客户成功经理。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Teciem",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://teciem.com",
+          "reviewedOn": "2026-12-09",
+          "note": "官网确认 Teciem 是面向银行及金融机构的全链条资金与资本市场软件（Kondor、Summit、Opics、Sophis、Fusion Invest 等）全球供应商，服务 340+ 家金融机构；属金融科技行业，自营招聘客户成功经理。"
+        }
+      }
     },
     {
       "company": "Temasek Foundation",
@@ -20636,20 +20577,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "制药（医药研发、生产与销售）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-09",
       "observedFirstOn": "2026-12-08",
       "observedLastOn": "2026-12-08",
       "observedJobIds": [
         "4496831502"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496831502"
+      ],
       "candidateJobIds": [
         "4496831502"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "queries": [
+        "WebSearch: 海思科医药集团股份有限公司 制药 公司 简介"
+      ],
+      "lastReviewedOn": "2026-12-09",
+      "investigationSummary": "制药企业，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "制药（医药研发、生产与销售）",
+      "industryEvidence": [
+        {
+          "url": "https://www.haisco.com/about.html",
+          "note": "官网确认海思科医药集团是集研发、生产、销售于一体的国际化医药企业（002653.SZ），聚焦麻醉镇痛、慢病代谢、呼吸、自免、肿瘤等领域；属制药行业而非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "第一三共",
@@ -20693,21 +20649,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "红塔证券股份有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.hongtastock.com/zjht/gsgk/gsjj.html",
+          "reviewedOn": "2026-12-09",
+          "note": "官网公司简介确认红塔证券是 A 股上市券商（601236），控股股东为云南合和集团、实际控制人为中国烟草总公司，主营经纪、资管、投行等综合金融服务；属受保护金融行业，自营招聘金融客户经理。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-09",
       "observedFirstOn": "2026-12-09",
       "observedLastOn": "2026-12-09",
       "observedJobIds": [
         "4497921226"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497921226"
+      ],
       "candidateJobIds": [
         "4497921226"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "queries": [
+        "WebSearch: 红塔证券股份有限公司 证券公司 简介"
+      ],
+      "lastReviewedOn": "2026-12-09",
+      "investigationSummary": "A 股上市券商，属证券/金融服务行业。",
+      "identityStatus": "confirmed",
+      "industry": "证券（综合金融服务）",
+      "industryEvidence": [
+        {
+          "url": "https://www.hongtastock.com/zjht/gsgk/gsjj.html",
+          "note": "官网公司简介确认红塔证券是 A 股上市券商（601236），控股股东为云南合和集团、实际控制人为中国烟草总公司，主营经纪、资管、投行等综合金融服务；属受保护金融行业，自营招聘金融客户经理。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "红塔证券股份有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.hongtastock.com/zjht/gsgk/gsjj.html",
+          "reviewedOn": "2026-12-09",
+          "note": "官网公司简介确认红塔证券是 A 股上市券商（601236），控股股东为云南合和集团、实际控制人为中国烟草总公司，主营经纪、资管、投行等综合金融服务；属受保护金融行业，自营招聘金融客户经理。"
+        }
+      }
     },
     {
       "company": "高济医药(四川)有限公司",
@@ -20809,5 +20798,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-09T04:06:06.060473+00:00"
+  "generatedAt": "2026-12-09T04:09:13.131675+00:00"
 }

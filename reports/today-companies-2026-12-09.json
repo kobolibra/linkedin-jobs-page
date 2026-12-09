@@ -3,57 +3,27 @@
   "filter_window": "2026-12-08 12:06 ~ 2026-12-09 12:06 (Beijing)",
   "target_companies": [
     {
-      "company": "Lingjun Investment , LLP",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-08T10:07:48.568Z"
-    },
-    {
-      "company": "Atradius Collections",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-08T10:07:48.568Z"
-    },
-    {
-      "company": "IronFX",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-08T10:07:48.568Z"
-    },
-    {
       "company": "海思科医药集团股份有限公司",
       "category": "target",
-      "reason": "待查证",
+      "reason": "制药（医药研发、生产与销售）",
       "pushTime": "2026-12-08T10:07:48.568Z"
-    },
-    {
-      "company": "Teciem",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-08T16:01:25.197Z"
     },
     {
       "company": "ECU Worldwide",
       "category": "target",
-      "reason": "待查证",
+      "reason": "国际货运代理与物流（拼箱 LCL 货运）",
       "pushTime": "2026-12-08T16:01:25.197Z"
     },
     {
       "company": "Hong Kong Economic Journal",
       "category": "target",
-      "reason": "待查证",
+      "reason": "财经媒体（报章出版）",
       "pushTime": "2026-12-08T22:01:33.400Z"
-    },
-    {
-      "company": "红塔证券股份有限公司",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-09T04:01:16.068Z"
     },
     {
       "company": "Singapore Julong International Investment Pte Ltd",
       "category": "target",
-      "reason": "待查证",
+      "reason": "食用油脂/棕榈油贸易（大宗商品贸易）",
       "pushTime": "2026-12-09T04:01:16.068Z"
     }
   ],
@@ -255,10 +225,40 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-08T22:01:33.400Z"
+    },
+    {
+      "company": "Lingjun Investment , LLP",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-08T10:07:48.568Z"
+    },
+    {
+      "company": "Atradius Collections",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-08T10:07:48.568Z"
+    },
+    {
+      "company": "IronFX",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-08T10:07:48.568Z"
+    },
+    {
+      "company": "Teciem",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-08T16:01:25.197Z"
+    },
+    {
+      "company": "红塔证券股份有限公司",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-09T04:01:16.068Z"
     }
   ],
-  "total_target": 9,
-  "total_excluded": 33,
+  "total_target": 4,
+  "total_excluded": 38,
   "total_today_jobs": 127,
   "total_all_jobs": 15724
 }
