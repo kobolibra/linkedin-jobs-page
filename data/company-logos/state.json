@@ -14341,5 +14341,34 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQH33fXn0OsCyA/company-logo_100_100/B4DZrnPsplGwAQ-/0/1764816243875/hkej_logo?e=2147483647&v=beta&t=gxM244RliFLtgDZKpf4plQRtyENUhVtJ8BBQIsWCNj0",
     "companyUrl": "https://hk.linkedin.com/company/hkej",
     "sourceJobId": "4496887604"
+  },
+  "singapore julong international investment pte ltd": {
+    "name": "Singapore Julong International Investment Pte Ltd",
+    "checkedAt": "2026-12-09T04:01:54.906753+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497914018",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497914018",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4497914018",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497914018",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497914018",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.60616714917783,
+        "deferred": true
+      }
+    ]
   }
 }
