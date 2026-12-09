@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-08T22:02:19.377635+00:00",
+    "checkedAt": "2026-12-09T10:02:11.237899+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-08T22:02:16.529960+00:00",
+    "checkedAt": "2026-12-09T10:02:08.349853+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14399,5 +14399,29 @@
         "deferred": true
       }
     ]
+  },
+  "fidelity investments": {
+    "name": "Fidelity Investments",
+    "checkedAt": "2026-12-09T10:02:03.965447+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "138c4522173f8e2563393081.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQEuH501asNUIQ/company-logo_100_100/B4EZXtxo03G0AU-/0/1743450967859/fidelity_investments_logo?e=2147483647&v=beta&t=KyaswXYHURo34Y0GAgxyomTUHS2AT7gsD5nrw-IGG78",
+    "companyUrl": "https://www.linkedin.com/company/fidelity-investments",
+    "sourceJobId": "4500243955"
+  },
+  "mcdonald's singapore": {
+    "name": "McDonald's Singapore",
+    "checkedAt": "2026-12-09T10:02:05.399311+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "05aafa8dcabd5b9d9c989809.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQH3nrS6Hr1ZSw/company-logo_100_100/company-logo_100_100/0/1640676125912?e=2147483647&v=beta&t=EFDpGdRiy9vp6PSRwc13lUsmuiWu768jWhvDgIM3M5o",
+    "companyUrl": "https://sg.linkedin.com/company/mcdonald-s-singapore",
+    "sourceJobId": "4499305269"
   }
 }
