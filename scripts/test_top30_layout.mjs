@@ -40,3 +40,45 @@ test('bubble positions and sizes are unchanged by colour: exact mean/median proj
  const radii=layout.points.map(p=>p.r);
  assert.ok(radii[0]>radii[1]&&radii[1]>radii[2],'larger institutions always draw larger bubbles');
 });
+
+function countsInOverlap(frontX, frontY, frontRadius) {
+ const layout = computeLayout([entry('Back',120,0,0,10), entry('Front',8,0,0,11)], {
+  measureCount: text => ({ width: 6 * text.length, ascent: 7, descent: 0 })
+ });
+ for (const [p, x, y, r] of [
+  [layout.points[0], 200, 200, 20], [layout.points[1], frontX, frontY, frontRadius]
+ ]) {
+  Object.assign(p, { px:x, py:y, rawX:x, rawY:y, r, labelBox:null });
+ }
+ const svg = buildSvg(layout);
+ return Object.fromEntries([...svg.matchAll(/class="bubble-total" x="([^"]+)" y="([^"]+)" text-anchor="middle"[^>]*>(\d+)<\/text>/g)]
+  .map(([,x,y,n]) => [n, [+x,+y]]));
+}
+
+test('a vertical overlap leaves the count centered when the actual digits clear the foreground', () => {
+ const counts = countsInOverlap(200, 185, 10);
+ assert.deepEqual(counts['120'], [200, 203.5]);
+ assert.deepEqual(counts['8'], [200, 188.5]);
+});
+
+test('an obscured center moves the count into clear space within its own circle', () => {
+ const counts = countsInOverlap(212, 200, 10);
+ const [x, baseline] = counts['120'];
+ const dx = Math.abs(x - 200) + 9, dy = Math.abs(baseline - 3.5 - 200) + 3.5;
+ assert.ok(x < 200 && x + 9 < 212 - 10, 'the digits clear the circle in front');
+ assert.ok(Math.hypot(dx, dy) < 20, 'all four text corners remain in the back circle');
+ assert.deepEqual(counts['8'], [212, 203.5]);
+});
+
+test('a fully obscured count stays hidden while the foreground count remains visible', () => {
+ const counts = countsInOverlap(200, 200, 18);
+ assert.deepEqual(counts, { 8: [200, 203.5] });
+});
+
+test('a count that only fits at the smaller readable size is still rendered', () => {
+ const layout = computeLayout([entry('Compact',120,0,0,10)], {
+  measureCount: () => ({ width: 18, ascent: 7, descent: 0 })
+ });
+ layout.points[0].r = 10.5;
+ assert.match(buildSvg(layout), /class="bubble-total"[^>]+\* 0\.9\)"[^>]*>120<\/text>/);
+});

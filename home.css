@@ -338,7 +338,7 @@
 .bubble-row.region-hk .bubble-point{fill:var(--r-hk-dot)}
 .bubble-row.region-sg .bubble-point{fill:var(--r-sg-dot)}
 .bubble-row.region-mix .bubble-point{fill:var(--r-mix-dot)}
-.bubble-svg .bubble-total,[data-theme="dark"] .bubble-svg .bubble-total{fill:#fff;font:700 8px var(--sans);font-variant-numeric:tabular-nums;stroke:none}
+.bubble-svg .bubble-total,[data-theme="dark"] .bubble-svg .bubble-total{fill:#fff;font:700 8px var(--sans);font-variant-numeric:normal;stroke:none}
 [data-theme="dark"] .bubble-svg .bubble-total{fill:#132333}
 .bubble-svg .bubble-company,[data-theme="dark"] .bubble-svg .bubble-company{fill:var(--h-body);font:600 8.4px var(--sans)}
 .bubble-svg .bubble-relation,[data-theme="dark"] .bubble-svg .bubble-relation{fill:var(--h-faint);font:500 8px var(--mono);letter-spacing:.04em}
@@ -508,7 +508,7 @@
 /* Fig. 04: small institutions now draw on top; a firmer panel-coloured rim
    keeps every overlapping circle legible against its neighbour. */
 .bubble-svg .bubble-point,[data-theme="dark"] .bubble-svg .bubble-point{stroke-width:1.5px;opacity:.92}
-.bubble-svg .bubble-total,[data-theme="dark"] .bubble-svg .bubble-total{font-weight:650;letter-spacing:-.01em}
+.bubble-svg .bubble-total,[data-theme="dark"] .bubble-svg .bubble-total{font-weight:650;letter-spacing:normal}
 .bubble-svg .bubble-label-leader{stroke:var(--h-faint);stroke-width:.6;stroke-dasharray:none;opacity:.55}
 .bubble-svg .bubble-grid{stroke:var(--h-rule-soft);stroke-width:.6}
 .bubble-svg .bubble-diagonal{stroke:var(--h-faint);stroke-width:.9;opacity:.7}

@@ -2,16 +2,17 @@
    Design rules (verified by /data/linkedin-audit/top30-test.js):
    1. Padded, non-zero axis domain scaled to the visible spread, so a tight cluster (CN)
       fills the plot instead of collapsing into one corner of a 0..max axis.
-   2. Bubbles are separated by a relaxation pass; no bubble-bubble overlap.
+   2. Bubble centers and sizes stay fixed. Counts can move inside the visible
+      portion of their own bubble when a foreground bubble covers the center.
    3. Labels are placed only in slots that collide with NO bubble and NO other label,
       at their true rendered size, and that a reader cannot give to another
       institution: no other bubble as near to the label, no leader passing under
       another bubble, across another label or across another leader.
-      If a point has no clean slot, its label is dropped (the in-bubble count and the
-      tooltip still identify it), because stacked unreadable text is worse than none.
+      If a point has no clean slot, its company label is dropped and the tooltip
+      still identifies it.
    Exported for Node so the layout can be regression-tested headlessly. */
 (() => {
-  const MARK = 'accurate-v22-legible-labels';
+  const MARK = 'accurate-v23-visible-counts';
   const g = typeof window !== 'undefined' ? window : globalThis;
 
   const escSvg = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({
@@ -86,6 +87,45 @@
   // per CSS pixel for the width the chart is actually drawn at.
   const TEXT_PX = { label: 11.5, count: 10, tick: 11, title: 10 };
   const PHONE_TEXT_PX = { label: 11, count: 10, tick: 10.5, title: 10 };
+
+  const placeCount = (p, foreground, u) => {
+    const { width, ascent, descent, offsetX = 0 } = p.countMetrics;
+    // Leave room for the 1.5px non-scaling outline and a small gap on both sides.
+    const edge = u, innerR = p.r - edge;
+    const circles = foreground.filter(q => Math.hypot(q.px - p.px, q.py - p.py) < p.r + q.r);
+    const leaders = foreground.map(q => q.labelBox?.leader).filter(s => s && segmentDistance(p.px, p.py, ...s) < p.r);
+    const step = Math.max(0.25, 0.5 * u);
+    // Keep the normal 10px whenever it fits, with compact sizes for tighter gaps.
+    for (const scale of [1, 0.9, 0.85, 0.8]) {
+      const halfW = width * u * scale / 2, halfH = (ascent + descent) * u * scale / 2;
+      const baseline = (ascent - descent) * u * scale / 2;
+      const anchorX = p.px + offsetX * u * scale;
+      if (innerR < Math.hypot(halfW, halfH)) continue;
+      const fits = (dx, dy) => {
+        if ((Math.abs(dx) + halfW) ** 2 + (Math.abs(dy) + halfH) ** 2 > innerR ** 2) return false;
+        const box = { x: p.px + dx - halfW, y: p.py + dy - halfH, w: 2 * halfW, h: 2 * halfH };
+        return !circles.some(q => circleHitsRect(q.px, q.py, q.r + edge, box))
+          && !leaders.some(s => segmentHitsRect(...s, box, 0.5 * u));
+      };
+      if (fits(0, 0)) return { x: anchorX, y: p.py + baseline, scale };
+
+      // Find the closest clear position to the center at half-pixel intervals.
+      const xSteps = Math.floor((innerR - halfW) / step);
+      const ySteps = Math.floor((innerR - halfH) / step);
+      let best = null, bestDistance = Infinity;
+      for (let i = -xSteps; i <= xSteps; i++) {
+        for (let j = -ySteps; j <= ySteps; j++) {
+          const distance = i * i + j * j;
+          if (distance >= bestDistance || !fits(i * step, j * step)) continue;
+          best = { x: anchorX + i * step, y: p.py + j * step + baseline, scale };
+          bestDistance = distance;
+        }
+      }
+      if (best) return best;
+    }
+    return null;
+  };
+
   // entries: [[name, {total, ages:[days]}], ...] already sorted by total desc, max 30
   const computeLayout = (entries, opts = {}) => {
     // Compact editorial frame: reclaim the former outer whitespace for the
@@ -93,7 +133,7 @@
     const W = 820, H = 700, plotRight = 774, plotTop = 28, plotBottom = 652;
     const u = opts.width > 0 ? W / opts.width : 1;
     const px = opts.phone ? PHONE_TEXT_PX : TEXT_PX;
-    const labelScale = px.label * u / 8.4, countScale = px.count * u / 8;
+    const labelScale = px.label * u / 8.4;
     // Label boxes cover the whole glyph cell (ascent + descent, 1.37em).
     // In the browser, label widths come from the real font (opts.measure, CSS px);
     // the character-count estimate remains for headless use.
@@ -181,9 +221,12 @@
       // volume differences are not flattened by an oversized base radius.
       const desiredR = 6 + Math.sqrt(item.total / maxTotal) * 14;
       const rawX = x(s.mean), rawY = y(s.median);
+      const totalText = String(item.total);
+      const countMetrics = opts.measureCount?.(totalText)
+        || { width: totalText.length * 0.65 * px.count, ascent: 0.78 * px.count, descent: 0.03 * px.count };
       return {
         name, total: item.total, i, mean: s.mean, median: s.median, desiredR,
-        rawX, rawY, px: rawX, py: rawY,
+        rawX, rawY, px: rawX, py: rawY, countMetrics,
         region: dominantRegion(item),
         mix: item.mix || { CN: item.CN || 0, HK: item.HK || 0, SG: item.SG || 0 },
         mixTotal: item.mixTotal ?? item.total,
@@ -286,14 +329,14 @@
 
     return {
       W, H, left, plotRight, plotTop, plotBottom, ticks, broken, knee,
-      domainMin, domainMax, points, x, y, u, labelScale, countScale,
+      domainMin, domainMax, points, x, y, u, labelScale,
       tickU: px.tick * u, titleU: px.title * u
     };
   };
 
   const buildSvg = (layout) => {
     const { W, H, left, plotRight, plotTop, plotBottom, ticks, broken, knee, domainMin, domainMax, points, x, y } = layout;
-    const u = layout.u || 1, labelScale = layout.labelScale || 1, countScale = layout.countScale || 1;
+    const u = layout.u || 1, labelScale = layout.labelScale || 1;
     // Axis numerals and titles sit by their true rendered size: the rotated
     // title in its own column, tick numerals centred on their lines.
     const tickU = layout.tickU || 9.5, titleU = layout.titleU || 9;
@@ -326,11 +369,8 @@
     // top, with its panel-coloured outline, every institution stays visible
     // and the larger area still reads as larger.
     const paintOrder = [...points].sort((a, b) => b.total - a.total || b.i - a.i);
-    // A count is printed only when it fits its circle and no circle painted
-    // later covers it; the exact figure always remains in the tooltip.
-    const countVisible = (p, index) => String(p.total).length * 4.7 * countScale <= p.r * 2 - 1.5
-      && !paintOrder.slice(index + 1).some((q) => Math.hypot(q.px - p.px, q.py - p.py) < q.r + String(p.total).length * 2.6 * countScale + 1);
     const pointMarkup = paintOrder.map((p, index) => {
+      const count = placeCount(p, paintOrder.slice(index + 1), u);
       const regionClass = ' region-' + String(p.region || 'MIX').toLowerCase();
       const displaced = Math.hypot(p.px - p.rawX, p.py - p.rawY) > 3;
       const positionLeader = displaced
@@ -358,9 +398,11 @@
         + '" role="button" tabindex="0" aria-label="' + title + '. Show these roles">' + positionLeader + labelMarkup
         + '<circle class="bubble-point' + overlapClass + '" cx="' + p.px.toFixed(1) + '" cy="' + p.py.toFixed(1) + '" r="' + p.r.toFixed(1)
         + '"></circle>'
-        + (countVisible(p, index)
-          ? '<text class="bubble-total" x="' + p.px.toFixed(1)
-            + '" y="' + (p.py + 0.36 * 8 * countScale).toFixed(1) + '" text-anchor="middle">' + p.total + '</text>'
+        + (count
+          ? '<text class="bubble-total" x="' + count.x.toFixed(1)
+            + '" y="' + count.y.toFixed(1) + '" text-anchor="middle"'
+            + (count.scale < 1 ? ' style="font-size:calc(var(--chart-count) * var(--u,1) * ' + count.scale + ')"' : '')
+            + '>' + p.total + '</text>'
           : '') + '</g>';
     }).join('');
 
@@ -410,9 +452,23 @@
     ctx.font = '550 ' + (phone ? PHONE_TEXT_PX : TEXT_PX).label + 'px ' + family;
     return (label) => ctx.measureText(String(label || '')).width;
   };
+  const countMeasure = (phone) => {
+    const ctx = document.createElement('canvas').getContext?.('2d');
+    if (!ctx) return null;
+    const family = getComputedStyle(document.documentElement).getPropertyValue('--sans').trim() || 'sans-serif';
+    ctx.font = '650 ' + (phone ? PHONE_TEXT_PX : TEXT_PX).count + 'px ' + family;
+    ctx.textAlign = 'center';
+    // Use the same proportional digits and natural spacing as the SVG.
+    return (text) => {
+      const { actualBoundingBoxLeft: left, actualBoundingBoxRight: right,
+        actualBoundingBoxAscent: ascent, actualBoundingBoxDescent: descent } = ctx.measureText(text);
+      if (!(ascent > 0 && Number.isFinite(descent) && Number.isFinite(left) && Number.isFinite(right))) return null;
+      return { width: left + right, ascent, descent, offsetX: (left - right) / 2 };
+    };
+  };
   // Text boxes are laid out for one rendered width; lay out again when that
   // width changes (first opening of the folded field, rotation, resize).
-  let lastRender = null, resizeFrame = 0;
+  let lastRender = null, resizeFrame = 0, refreshAfterFonts = false;
   const watchWidth = (host) => {
     if (host.dataset.widthWatched || typeof ResizeObserver !== 'function') return;
     host.dataset.widthWatched = 'true';
@@ -469,13 +525,19 @@
     const available = host.clientWidth || (column ? column.clientWidth - pad : 0);
     const width = Math.max(phone ? 640 : 0, available || 0);
     lastRender = { rows, mode, width };
-    const svg = buildSvg(computeLayout(top, { width, phone, measure: labelMeasure(phone) }));
+    const svg = buildSvg(computeLayout(top, { width, phone, measure: labelMeasure(phone), measureCount: countMeasure(phone) }));
     if (!opts.quiet) host.classList.remove('is-ready');
     host.classList.remove('is-inspecting');
     g.VizTip?.hide(); // Never leave a stale tooltip over a newly filtered chart.
     wire(host);
     host.innerHTML = svg;
     host.dataset.layout = MARK;
+    if (!refreshAfterFonts && document.fonts?.status === 'loading') {
+      refreshAfterFonts = true;
+      document.fonts.ready.then(() => {
+        if (lastRender) render(lastRender.rows, lastRender.mode, { quiet: true });
+      });
+    }
     // A width-only re-layout keeps the field in place: no second entrance.
     if (opts.quiet) host.querySelectorAll('.bubble-row').forEach((row) => { row.style.animation = 'none'; });
     requestAnimationFrame(() => host.classList.add('is-ready'));
