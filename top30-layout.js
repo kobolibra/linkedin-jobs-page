@@ -458,31 +458,17 @@
     const family = getComputedStyle(document.documentElement).getPropertyValue('--sans').trim() || 'sans-serif';
     ctx.font = '650 ' + (phone ? PHONE_TEXT_PX : TEXT_PX).count + 'px ' + family;
     ctx.textAlign = 'center';
-    // Read the SVG's tabular advance and use the actual edge glyphs to exclude
-    // unpainted space on either side of the count.
-    const digits = [...'0123456789'].map(digit => ctx.measureText(digit));
-    const ns = 'http://www.w3.org/2000/svg';
-    const ruler = document.createElementNS(ns, 'svg'), sample = document.createElementNS(ns, 'text');
-    ruler.setAttribute('class', 'bubble-svg');
-    ruler.setAttribute('aria-hidden', 'true');
-    ruler.style.cssText = 'position:absolute;visibility:hidden;width:0;height:0;--u:1';
-    sample.setAttribute('class', 'bubble-total');
-    sample.textContent = '0123456789';
-    ruler.append(sample);
-    document.body.append(ruler);
-    const advance = sample.getComputedTextLength() / 10 || Math.max(...digits.map(digit => digit.width));
-    ruler.remove();
+    // Use the same proportional digits and natural spacing as the SVG.
     return (text) => {
-      const { actualBoundingBoxAscent: ascent, actualBoundingBoxDescent: descent } = ctx.measureText(text);
-      const left = digits[text[0]]?.actualBoundingBoxLeft;
-      const right = digits[text.at(-1)]?.actualBoundingBoxRight;
+      const { actualBoundingBoxLeft: left, actualBoundingBoxRight: right,
+        actualBoundingBoxAscent: ascent, actualBoundingBoxDescent: descent } = ctx.measureText(text);
       if (!(ascent > 0 && Number.isFinite(descent) && Number.isFinite(left) && Number.isFinite(right))) return null;
-      return { width: advance * (text.length - 1) + left + right, ascent, descent, offsetX: (left - right) / 2 };
+      return { width: left + right, ascent, descent, offsetX: (left - right) / 2 };
     };
   };
   // Text boxes are laid out for one rendered width; lay out again when that
   // width changes (first opening of the folded field, rotation, resize).
-  let lastRender = null, resizeFrame = 0, fontWait = null;
+  let lastRender = null, resizeFrame = 0, refreshAfterFonts = false;
   const watchWidth = (host) => {
     if (host.dataset.widthWatched || typeof ResizeObserver !== 'function') return;
     host.dataset.widthWatched = 'true';
@@ -546,9 +532,9 @@
     wire(host);
     host.innerHTML = svg;
     host.dataset.layout = MARK;
-    if (!fontWait && document.fonts?.status === 'loading') {
-      fontWait = document.fonts.ready.then(() => {
-        fontWait = null;
+    if (!refreshAfterFonts && document.fonts?.status === 'loading') {
+      refreshAfterFonts = true;
+      document.fonts.ready.then(() => {
         if (lastRender) render(lastRender.rows, lastRender.mode, { quiet: true });
       });
     }
