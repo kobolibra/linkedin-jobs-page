@@ -718,6 +718,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .nj-numbers-foot .nj-source{gap:0}
 .nj-numbers-foot .nj-source span{margin:0 5px}
 .nj-numbers-foot .v{font:600 11px/16px var(--sans);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.nj-numbers-foot #stat-updated{color:var(--h-market-porcelain-data)}
 .nj-numbers-foot .nj-zone{color:var(--h-muted);font-weight:500}
 /* The live dot used to centre "Last Updated" 1px below the footnote baseline. */
 .nj-numbers-foot .k{align-items:baseline}
