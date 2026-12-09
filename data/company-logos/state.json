@@ -14370,5 +14370,34 @@
         "deferred": true
       }
     ]
+  },
+  "红塔证券股份有限公司": {
+    "name": "红塔证券股份有限公司",
+    "checkedAt": "2026-12-09T04:10:09.531068+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497921226",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497921226",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4497921226",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497921226",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4497921226",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.28889655938087,
+        "deferred": true
+      }
+    ]
   }
 }
