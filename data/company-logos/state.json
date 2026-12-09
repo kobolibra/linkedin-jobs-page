@@ -2688,30 +2688,29 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-09T10:50:38.250655+00:00",
+    "checkedAt": "2026-12-09T16:03:00.451552+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
         "jobId": "4461013126",
-        "reason": "rate_limited",
+        "reason": "http_error",
         "stage": "job"
-      }
-    ],
-    "httpRetries": [
+      },
       {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
-        "waitSeconds": 60.55852624219798,
-        "deferred": true
+        "jobId": "4461002131",
+        "reason": "http_error",
+        "stage": "job"
       }
     ]
   },
@@ -5399,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-09T10:50:36.933526+00:00",
+    "checkedAt": "2026-12-09T16:02:57.520689+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14424,5 +14423,17 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQH3nrS6Hr1ZSw/company-logo_100_100/company-logo_100_100/0/1640676125912?e=2147483647&v=beta&t=EFDpGdRiy9vp6PSRwc13lUsmuiWu768jWhvDgIM3M5o",
     "companyUrl": "https://sg.linkedin.com/company/mcdonald-s-singapore",
     "sourceJobId": "4499305269"
+  },
+  "undisclosed employer": {
+    "name": "Undisclosed Employer",
+    "checkedAt": "2026-12-09T16:02:56.180651+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "c4608e10e4796897e06f1c52.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHPGfaxzrQIJg/company-logo_100_100/B4EZvnalyjGsAQ-/0/1769114067101?e=2147483647&v=beta&t=nJQgdFXeotxV4Qr47jB8iJUQYbic3DUEPsPOUSLlyqg",
+    "companyUrl": "https://www.linkedin.com/company/undisclosed-employer",
+    "sourceJobId": "4499329742"
   }
 }
