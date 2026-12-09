@@ -1,22 +1,261 @@
 {
   "version": 1,
-  "sourceCommit": "26e831f4429f26434de8d1f05852b225b524a538",
+  "sourceCommit": "2a76a7f05d22a86a516647b1d76312cfffebc914",
   "summary": {
-    "canonicalJobs": 15632,
-    "indexJobs": 15632,
-    "websiteJobs": 6049,
-    "trackedCompanies": 387,
-    "reviewQueue": 0,
+    "canonicalJobs": 15724,
+    "indexJobs": 15724,
+    "websiteJobs": 6048,
+    "trackedCompanies": 396,
+    "reviewQueue": 9,
     "deferredCompanies": 4,
     "deferredByStatus": {
       "inconclusive": 4
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 9
+    },
+    "queueBySource": {
+      "unlisted": 9
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Atradius Collections",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496853189"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496853189"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
+      "company": "ECU Worldwide",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4498696504"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498696504"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
+      "company": "Hong Kong Economic Journal",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4496887604"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496887604"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
+      "company": "IronFX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496475931"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496475931"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
+      "company": "Lingjun Investment , LLP",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4496894936"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496894936"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
+      "company": "Singapore Julong International Investment Pte Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4497914018"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497914018"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
+      "company": "Teciem",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4497436287"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497436287"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
+      "company": "海思科医药集团股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496831502"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496831502"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
+      "company": "红塔证券股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4497921226"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497921226"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1082,8 +1321,8 @@
         "historical_pending",
         "unlisted"
       ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
+      "activeJobsForKey": 0,
+      "websiteJobsForKey": 0,
       "historicalPendingDates": [
         "2026-12-07"
       ],
@@ -1102,10 +1341,8 @@
       "reviewedJobIds": [
         "4497386819"
       ],
-      "candidateJobIds": [
-        "4497386819"
-      ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "candidateJobIds": [],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -2883,6 +3120,32 @@
       }
     },
     {
+      "company": "Atradius Collections",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496853189"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496853189"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
       "company": "Aurora Energy Research",
       "sourceStatuses": [
         "unlisted"
@@ -4572,7 +4835,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -6094,6 +6357,32 @@
           "note": "官网确认 Ebara Elliott Energy 为 Ebara 集团旗下全球涡轮机械业务，制造离心/轴流压缩机、汽轮机、涡轮膨胀机等旋转设备，属能源装备制造，非金融或招聘行业。"
         }
       ]
+    },
+    {
+      "company": "ECU Worldwide",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4498696504"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498696504"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
     },
     {
       "company": "EDX Markets",
@@ -7807,7 +8096,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -9059,6 +9348,32 @@
       "existingIndustry": null
     },
     {
+      "company": "Hong Kong Economic Journal",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4496887604"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496887604"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
       "company": "Hong Kong Monetary Authority (HKMA)",
       "sourceStatuses": [
         "resolved_observation",
@@ -10106,6 +10421,32 @@
           "jobStatus": "active"
         }
       ]
+    },
+    {
+      "company": "IronFX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496475931"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496475931"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
     },
     {
       "company": "ISS STOXX",
@@ -11312,6 +11653,32 @@
           "note": "Official firm identifies itself as an institutional investment manager in Asia."
         }
       }
+    },
+    {
+      "company": "Lingjun Investment , LLP",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4496894936"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496894936"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
     },
     {
       "company": "Liquid Group",
@@ -16560,6 +16927,32 @@
       }
     },
     {
+      "company": "Singapore Julong International Investment Pte Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4497914018"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497914018"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
       "company": "SITA",
       "sourceStatuses": [
         "unlisted"
@@ -17543,6 +17936,32 @@
           "note": "官网确认 TechnologyAdvice 为 B2B 科技媒体与需求生成（demand generation）公司，帮助科技买卖双方连接，属媒体营销行业，非金融或招聘服务。"
         }
       ]
+    },
+    {
+      "company": "Teciem",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4497436287"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497436287"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
     },
     {
       "company": "Temasek Foundation",
@@ -18677,7 +19096,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-08T04:05:57.073151+00:00",
+      "observationAt": "2026-12-09T04:05:56.763465+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -20207,6 +20626,32 @@
       }
     },
     {
+      "company": "海思科医药集团股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-08",
+      "observedLastOn": "2026-12-08",
+      "observedJobIds": [
+        "4496831502"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496831502"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
+    },
+    {
       "company": "第一三共",
       "sourceStatuses": [
         "resolved_observation",
@@ -20237,6 +20682,32 @@
       ],
       "remainingQuestion": null,
       "observedJobs": []
+    },
+    {
+      "company": "红塔证券股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-09",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-09",
+      "observedJobIds": [
+        "4497921226"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497921226"
+      ],
+      "observationAt": "2026-12-09T04:05:56.763465+00:00"
     },
     {
       "company": "高济医药(四川)有限公司",
@@ -20338,5 +20809,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-08T04:11:16.431485+00:00"
+  "generatedAt": "2026-12-09T04:06:06.060473+00:00"
 }
