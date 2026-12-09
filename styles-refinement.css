@@ -196,7 +196,7 @@ body.compact .job .mono { width:28px; height:22px; border:0; border-radius:0; fo
   font-weight:600;
   letter-spacing:.04em;
 }
-/* Closed is a compact inline status marker, vertically centered against the title. */
+/* Closed is a compact inline status marker. */
 .job-heading { align-items:center; }
 .job-state-closed {
   height:16px;
@@ -208,10 +208,13 @@ body.compact .job .mono { width:28px; height:22px; border:0; border-radius:0; fo
 }
 @media (max-width:720px) {
   .job-state-closed {
+    align-self:flex-start;
     height:15px;
+    margin-top:3px; /* Center against the first 21px line, even when the title wraps. */
     padding:0 4px;
     font-size:8.5px;
   }
+  body.compact .job-state-closed { margin-top:1px; }
 }
 /* A shared blue heading tone separates chart titles from muted annotations. */
 .analytics-card .ac-col h3,
