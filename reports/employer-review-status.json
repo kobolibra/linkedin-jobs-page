@@ -1,22 +1,131 @@
 {
   "version": 1,
-  "sourceCommit": "2a76a7f05d22a86a516647b1d76312cfffebc914",
+  "sourceCommit": "d3562a3a5625dde7807ed7e178cff59649229a95",
   "summary": {
-    "canonicalJobs": 15724,
-    "indexJobs": 15724,
-    "websiteJobs": 6048,
-    "trackedCompanies": 396,
-    "reviewQueue": 0,
+    "canonicalJobs": 15820,
+    "indexJobs": 15820,
+    "websiteJobs": 6101,
+    "trackedCompanies": 400,
+    "reviewQueue": 4,
     "deferredCompanies": 4,
     "deferredByStatus": {
       "inconclusive": 4
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 4
+    },
+    "queueBySource": {
+      "unlisted": 4
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Fidelity Investments",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-10",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-10",
+      "observedJobIds": [
+        "4500243955"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500243955"
+      ],
+      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+    },
+    {
+      "company": "McDonald's Singapore",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-10",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-10",
+      "observedJobIds": [
+        "4499305269"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499305269"
+      ],
+      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+    },
+    {
+      "company": "Undisclosed Employer",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-10",
+      "observedFirstOn": "2026-12-10",
+      "observedLastOn": "2026-12-10",
+      "observedJobIds": [
+        "4499329742"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499329742"
+      ],
+      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+    },
+    {
+      "company": "斯伦贝谢中国",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-10",
+      "observedFirstOn": "2026-12-10",
+      "observedLastOn": "2026-12-10",
+      "observedJobIds": [
+        "4498349065"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498349065"
+      ],
+      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1103,7 +1212,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "observationAt": "2026-12-10T04:06:05.112345+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -4630,7 +4739,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "observationAt": "2026-12-10T04:06:05.112345+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -7035,6 +7144,32 @@
       ]
     },
     {
+      "company": "Fidelity Investments",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-10",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-10",
+      "observedJobIds": [
+        "4500243955"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500243955"
+      ],
+      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+    },
+    {
       "company": "figment",
       "sourceStatuses": [
         "resolved_observation",
@@ -7907,7 +8042,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "observationAt": "2026-12-10T04:06:05.112345+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -12151,6 +12286,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "McDonald's Singapore",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-10",
+      "observedFirstOn": "2026-12-09",
+      "observedLastOn": "2026-12-10",
+      "observedJobIds": [
+        "4499305269"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499305269"
+      ],
+      "observationAt": "2026-12-10T04:06:05.112345+00:00"
     },
     {
       "company": "MCG Talent",
@@ -19009,6 +19170,32 @@
       ]
     },
     {
+      "company": "Undisclosed Employer",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-10",
+      "observedFirstOn": "2026-12-10",
+      "observedLastOn": "2026-12-10",
+      "observedJobIds": [
+        "4499329742"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499329742"
+      ],
+      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+    },
+    {
       "company": "UX Group Holding Limited",
       "sourceStatuses": [
         "historical_pending",
@@ -19037,7 +19224,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-09T04:05:56.763465+00:00",
+      "observationAt": "2026-12-10T04:06:05.112345+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -20475,6 +20662,32 @@
       ]
     },
     {
+      "company": "斯伦贝谢中国",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-10",
+      "observedFirstOn": "2026-12-10",
+      "observedLastOn": "2026-12-10",
+      "observedJobIds": [
+        "4498349065"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498349065"
+      ],
+      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+    },
+    {
       "company": "株式会社精研",
       "sourceStatuses": [
         "resolved_observation",
@@ -20798,5 +21011,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-09T04:09:13.131675+00:00"
+  "generatedAt": "2026-12-10T04:06:14.206038+00:00"
 }
