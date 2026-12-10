@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceCommit": "d3562a3a5625dde7807ed7e178cff59649229a95",
+  "sourceCommit": "44fd0c14b98afca62e8a9cc5b2079a0bc3871dfc",
   "summary": {
     "canonicalJobs": 15820,
     "indexJobs": 15820,
@@ -15,6 +15,7 @@
       "not_started": 4
     },
     "queueBySource": {
+      "historical_pending": 4,
       "unlisted": 4
     },
     "stagingNotCanonical": 0,
@@ -24,11 +25,14 @@
     {
       "company": "Fidelity Investments",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-10"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -45,16 +49,19 @@
       "candidateJobIds": [
         "4500243955"
       ],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00"
     },
     {
       "company": "McDonald's Singapore",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-10"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -71,16 +78,19 @@
       "candidateJobIds": [
         "4499305269"
       ],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00"
     },
     {
       "company": "Undisclosed Employer",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-10"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -97,16 +107,19 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00"
     },
     {
       "company": "斯伦贝谢中国",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-10"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -123,7 +136,7 @@
       "candidateJobIds": [
         "4498349065"
       ],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00"
     }
   ],
   "companies": [
@@ -1212,7 +1225,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00",
+      "observationAt": "2026-12-10T07:41:31.404176+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -4739,7 +4752,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00",
+      "observationAt": "2026-12-10T07:41:31.404176+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -7146,11 +7159,14 @@
     {
       "company": "Fidelity Investments",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-10"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -7167,7 +7183,7 @@
       "candidateJobIds": [
         "4500243955"
       ],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00"
     },
     {
       "company": "figment",
@@ -8042,7 +8058,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00",
+      "observationAt": "2026-12-10T07:41:31.404176+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -12290,11 +12306,14 @@
     {
       "company": "McDonald's Singapore",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-10"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -12311,7 +12330,7 @@
       "candidateJobIds": [
         "4499305269"
       ],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00"
     },
     {
       "company": "MCG Talent",
@@ -19172,11 +19191,14 @@
     {
       "company": "Undisclosed Employer",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-10"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -19193,7 +19215,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00"
     },
     {
       "company": "UX Group Holding Limited",
@@ -19224,7 +19246,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00",
+      "observationAt": "2026-12-10T07:41:31.404176+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -20664,11 +20686,14 @@
     {
       "company": "斯伦贝谢中国",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-10"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -20685,7 +20710,7 @@
       "candidateJobIds": [
         "4498349065"
       ],
-      "observationAt": "2026-12-10T04:06:05.112345+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00"
     },
     {
       "company": "株式会社精研",
@@ -21011,5 +21036,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-10T04:06:14.206038+00:00"
+  "generatedAt": "2026-12-10T07:41:40.717201+00:00"
 }
