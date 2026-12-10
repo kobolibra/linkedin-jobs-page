@@ -135,6 +135,26 @@ def connect_surviving_cycles(group, removed, replacements):
             closed[ended].append((started, int(job_id), job_id, row))
 
 
+def restore_historical_replacements(rows, removed, replacements):
+    """Recover missing edges from confirmed lineage on surviving listings."""
+    destinations = defaultdict(set)
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        lineage = row.get("crossIdRepost")
+        if not lineage or lineage.get("pending") is not False:
+            continue
+        current = linkedin_id(row)
+        if not current or current in removed:
+            continue
+        for older_id in (lineage.get("rootId"), lineage.get("previousId")):
+            if older_id in removed and older_id not in replacements:
+                destinations[older_id].add(current)
+    for older_id, successors in destinations.items():
+        if len(successors) == 1:
+            replacements[older_id] = successors.pop()
+
+
 def reconcile(doc, observed_at=None):
     """Link a predecessor closing within +/- 3 UTC+8 days of a successor.
 
@@ -145,6 +165,9 @@ def reconcile(doc, observed_at=None):
     removed = superseded_ids(doc)
     # Keep each confirmed link after its predecessor is removed from jobs.
     replacements = dict(doc.get("linkedinJobReplacements", {}))
+    # Restore historical links before matching again, while both cycles'
+    # confirmed lineage is still available.
+    restore_historical_replacements(rows, removed, replacements)
     checked_day = doc.get("crossIdRepostCheckedDay")
     observed = [observed_at, checked_day, doc.get("jobStatusUpdatedAt"),
                 (doc.get("n8nIncrementalMerge") or {}).get("mergedAt"),

@@ -136,25 +136,29 @@ class RssPublicationTests(unittest.TestCase):
             root=Path(directory);inputs=root/'inputs';out=root/'jobs.json.out'
             old=self.job('4000000000',city='Shanghai',firstSeen='2026-11-01',
                          jobStatus='expired',expiredReason='linkedin_closed',
-                         expiredAt='2026-11-18T12:00:00Z')
+                         expiredAt='2026-11-18T12:00:00Z',
+                         crossIdRepost={'rootId':'3999999999','previousId':'3999999999',
+                                        'postDate':'2026-10-20','pending':False})
             fresh=self.job('4000000001',city='Shanghai',firstSeen='2026-11-21',
                            datePosted='2026-11-21',pushTime='2026-11-21T06:00:00Z',
                            postingLastDate='2026-11-21')
-            self.write(root,'jobs.json',{'jobs':[old],'count':1})
+            self.write(root,'jobs.json',{'jobs':[old],'count':1,
+                                        'supersededLinkedInIds':['3999999999']})
             self.write(root,'data/n8n/rss-latest.json',{
                 'generatedAt':'2026-11-21T06:00:00Z','jobs':[fresh]})
             capture(root,inputs);merge(root,inputs,out)
             result=json.loads(out.read_text())
             self.assertEqual(result['count'],1)
-            self.assertEqual(result['supersededLinkedInIds'],['4000000000'])
-            self.assertEqual(result['linkedinJobReplacements'],{'4000000000':'4000000001'})
+            self.assertEqual(result['supersededLinkedInIds'],['3999999999','4000000000'])
+            self.assertEqual(result['linkedinJobReplacements'],
+                             {'3999999999':'4000000000','4000000000':'4000000001'})
             survivor=result['jobs'][0]
             self.assertEqual(survivor['sourceJobId'],'li-4000000001')
-            self.assertEqual(survivor['rolePostDate'],'2026-11-01')
+            self.assertEqual(survivor['rolePostDate'],'2026-10-20')
             self.assertFalse(survivor['crossIdRepost']['pending'])
             self.assertEqual(survivor['pushTime'],'2026-11-21T06:00:00Z')
             self.assertEqual(daily_counts(reconcile({'events':[]},result['jobs'])),
-                             {'2026-11-01':{'CN':1}})
+                             {'2026-10-20':{'CN':1}})
             # The frontend replacement map is what account-sync.js uses to
             # preserve old-ID favorites, applications and employer classification.
             builder=Path(__file__).resolve().parent/'jobspy/build_frontend_payload.py'
@@ -165,8 +169,8 @@ class RssPublicationTests(unittest.TestCase):
                            check=True,capture_output=True)
             frontend=json.loads(index.read_text())
             self.assertEqual(frontend['linkedinJobReplacements'],
-                             {'ln:4000000000':'ln:4000000001'})
-            self.assertEqual(frontend['jobs'][0]['firstSeen'],'2026-11-01')
+                             {'ln:3999999999':'ln:4000000000','ln:4000000000':'ln:4000000001'})
+            self.assertEqual(frontend['jobs'][0]['firstSeen'],'2026-10-20')
             self.assertEqual(frontend['jobs'][0]['postingLastDate'],'2026-11-21')
 
     def test_completed_jobspy_and_liveness_are_merged_without_altering_source_snapshots(self):
