@@ -126,7 +126,31 @@ class CrossIdRepostsTests(unittest.TestCase):
                     "postDate": "2026-11-01", "pending": False,
                 })
                 self.assertEqual(doc["supersededLinkedInIds"], ["4000000000", "4000000001", "4000000002"])
-                self.assertEqual(doc["linkedinJobReplacements"], {"4000000001": "4000000003"})
+                self.assertEqual(doc["linkedinJobReplacements"], {
+                    "4000000000": "4000000001",
+                    "4000000001": "4000000003",
+                    "4000000002": "4000000003",
+                })
+
+    def test_historical_replacements_require_unambiguous_confirmed_lineage(self):
+        def lineage(job_id, root, earlier, pending=False):
+            return listing(job_id, "2026-11-20", title=job_id, crossIdRepost={
+                "rootId": root, "previousId": earlier,
+                "postDate": "2026-11-01", "pending": pending,
+            })
+
+        rows = [
+            lineage("4000000100", "4000000000", "4000000001"),
+            lineage("4000000101", "4000000000", "4000000002"),
+            lineage("4000000102", "4000000003", "4000000004", pending=True),
+        ]
+        doc = {
+            "jobs": rows,
+            "supersededLinkedInIds": ["4000000000", "4000000001", "4000000003", "4000000004"],
+            "linkedinJobReplacements": {"4000000001": "4000000101"},
+        }
+        reconcile(doc)
+        self.assertEqual(doc["linkedinJobReplacements"], {"4000000001": "4000000101"})
 
 
     def test_all_seven_allowed_local_day_offsets_are_inclusive(self):
