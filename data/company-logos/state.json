@@ -14435,5 +14435,34 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHPGfaxzrQIJg/company-logo_100_100/B4EZvnalyjGsAQ-/0/1769114067101?e=2147483647&v=beta&t=nJQgdFXeotxV4Qr47jB8iJUQYbic3DUEPsPOUSLlyqg",
     "companyUrl": "https://www.linkedin.com/company/undisclosed-employer",
     "sourceJobId": "4499329742"
+  },
+  "斯伦贝谢中国": {
+    "name": "斯伦贝谢中国",
+    "checkedAt": "2026-12-10T04:01:57.820183+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498349065",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498349065",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4498349065",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498349065",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498349065",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.85337950681906,
+        "deferred": true
+      }
+    ]
   }
 }
