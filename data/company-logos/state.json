@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-09T22:02:10.583448+00:00",
+    "checkedAt": "2026-12-10T06:56:43.609994+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-09T22:02:09.272232+00:00",
+    "checkedAt": "2026-12-10T06:56:42.308028+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14438,31 +14438,14 @@
   },
   "斯伦贝谢中国": {
     "name": "斯伦贝谢中国",
-    "checkedAt": "2026-12-10T04:01:57.820183+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-10T06:56:49.441619+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498349065",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498349065",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4498349065",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498349065",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498349065",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 60.85337950681906,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "1d0ebb5489b3f845761ae06c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQFh08D6AbJbIg/company-logo_100_100/company-logo_100_100/0/1630606174119?e=2147483647&v=beta&t=BU6_FEHeWtisSgxfzPof4CqV7-2UGCqRMML-ip-xRvU",
+    "companyUrl": "https://www.linkedin.com/company/%E6%96%AF%E4%BC%A6%E8%B4%9D%E8%B0%A2%E4%B8%AD%E5%9B%BD",
+    "sourceJobId": "4498349065"
   }
 }
