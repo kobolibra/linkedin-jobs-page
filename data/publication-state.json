@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "classificationCommit": "bb36aa9545ac110ff1e808ff40ea46d21d45306b",
+  "classificationCommit": "68ebfdb7c53b468c051d586faecbb9e6d5bfe5c1",
   "inputs": {
-    "data/n8n/rss-latest.json": "a9978afcc555327681d919142725150f16414331458304d6ec36c3185b6f93bc",
+    "data/n8n/rss-latest.json": "3db61c397bf2fa892a1900646ac18968c6fc61fb75017bcb08de19900675460e",
     "reports/cumulative-target-companies.tsv": "ce78233f99967cb9438c22b41d001f96fd00d625e9b8b728097c437aef7b55e5",
     "financial_blacklist.json": "44eaf98cc7d62daf434867830935210e77b5f9d89ab54d0d9bce3cee4c4ee24a",
     "scripts/jobspy/cross_id_reposts.py": "59203eb37e9a5f1cfa7a2e3469b32ca449d2b7445346832a41046ea29ea5a5be",

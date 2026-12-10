@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-10T07:54:12.657162+00:00",
+    "checkedAt": "2026-12-10T16:02:24.700383+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -2705,23 +2705,12 @@
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
         "jobId": "4461002131",
-        "reason": "rate_limited",
+        "reason": "http_error",
         "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.26336445186526,
-        "deferred": true
       }
     ]
   },
@@ -5409,30 +5398,21 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-10T10:02:47.700607+00:00",
+    "checkedAt": "2026-12-10T16:02:30.508634+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
         "attempt": 1,
         "jobId": "4467705418",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 60.83849754866824,
-        "deferred": true
+        "reason": "no_employer",
+        "stage": "job",
+        "observedName": "",
+        "companyUrl": ""
       }
     ]
   },
@@ -14479,5 +14459,41 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEXu1gJRIBfsw/company-logo_100_100/B56Z9pSP9vG4AI-/0/1784177819758/buddy_bites_hk_logo?e=2147483647&v=beta&t=KSWyKnDM5M5Nc1rny_5S8KWrN3EfUnWZ3Ih4pKH9p3c",
     "companyUrl": "https://hk.linkedin.com/company/buddy-bites-hk",
     "sourceJobId": "4498356303"
+  },
+  "ankh executive": {
+    "name": "ANKH Executive",
+    "checkedAt": "2026-12-10T16:02:17.353935+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "d7f6c6cb123bc0082bcabbed.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQHdTK8luEkK5Q/company-logo_100_100/company-logo_100_100/0/1630645360317/ankh_pte_ltd_logo?e=2147483647&v=beta&t=QIQWj3pSqUuP7gR3k2_BkvgP0wLYVSi-fNvkPt3pfrY",
+    "companyUrl": "https://sg.linkedin.com/company/ankh-pte-ltd",
+    "sourceJobId": "4499692647"
+  },
+  "omterra": {
+    "name": "Omterra",
+    "checkedAt": "2026-12-10T16:02:18.746779+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "6e69af055e61c7a69e7d62d3.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQEfCv2xmSyXjQ/company-logo_100_100/B4DaHUOGS4JMAI-/0/1794561829070/omterraofficial_logo?e=2147483647&v=beta&t=l_nM3nSmttg4m9mjGtxl6gry5-nt8z68N6M4oKkmcOE",
+    "companyUrl": "https://uk.linkedin.com/company/omterraofficial",
+    "sourceJobId": "4499650486"
+  },
+  "pro-recruitment group": {
+    "name": "Pro-Recruitment Group",
+    "checkedAt": "2026-12-10T16:02:21.698848+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "0e46fb4776ffedf6caa09253.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQGOaXBnv9OXOw/company-logo_100_100/company-logo_100_100/0/1687451249960/prorecgroup_logo?e=2147483647&v=beta&t=97-L1DSMplF6HrERkEPTRFC44jp1uFuMrTMj0wgJjys",
+    "companyUrl": "https://uk.linkedin.com/company/prorecgroup",
+    "sourceJobId": "4498702495"
   }
 }
