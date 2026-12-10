@@ -5409,7 +5409,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-10T07:43:06.399308+00:00",
+    "checkedAt": "2026-12-10T10:02:47.700607+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5431,7 +5431,7 @@
         "status": 429,
         "contentType": "text/html",
         "attempt": 1,
-        "waitSeconds": 62.00373769437607,
+        "waitSeconds": 60.83849754866824,
         "deferred": true
       }
     ]
@@ -14467,5 +14467,17 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQFh08D6AbJbIg/company-logo_100_100/company-logo_100_100/0/1630606174119?e=2147483647&v=beta&t=BU6_FEHeWtisSgxfzPof4CqV7-2UGCqRMML-ip-xRvU",
     "companyUrl": "https://www.linkedin.com/company/%E6%96%AF%E4%BC%A6%E8%B4%9D%E8%B0%A2%E4%B8%AD%E5%9B%BD",
     "sourceJobId": "4498349065"
+  },
+  "buddy bites": {
+    "name": "Buddy Bites",
+    "checkedAt": "2026-12-10T10:02:46.336557+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "1e85607bf2fcc5b6159c968b.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEXu1gJRIBfsw/company-logo_100_100/B56Z9pSP9vG4AI-/0/1784177819758/buddy_bites_hk_logo?e=2147483647&v=beta&t=KSWyKnDM5M5Nc1rny_5S8KWrN3EfUnWZ3Ih4pKH9p3c",
+    "companyUrl": "https://hk.linkedin.com/company/buddy-bites-hk",
+    "sourceJobId": "4498356303"
   }
 }
