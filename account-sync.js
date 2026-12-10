@@ -2,6 +2,19 @@
 (()=>{
  const kinds=['favs','blocked','blockedKw','reads','applications','favoriteTypes'],parse=(s,fallback)=>{try{return JSON.parse(s)||fallback;}catch{return fallback;}};
  const keyOf=(kind,item)=>JSON.stringify([kind,item]);
+ function storedJobKey(item){
+  const text=item.trim();
+  const stored=/^(?:ln:|li-(?:[^/?#]+-)?)?([0-9]{7,})$/i.exec(text);
+  if(stored)return 'ln:'+stored[1];
+  try{
+   const url=new URL(text);
+   if(!['https:','http:'].includes(url.protocol)||!/(^|\.)linkedin\.com$/i.test(url.hostname))return item;
+   const listing=/\/jobs\/view\/([^/]+)\/?$/i.exec(url.pathname);
+   const id=listing?.[1].match(/[0-9]{7,}/g)?.at(-1)||url.searchParams.get('currentJobId');
+   if(/^[0-9]{7,}$/.test(id||''))return 'ln:'+id;
+  }catch{}
+  return item;
+ }
  class Preferences{
   constructor({user,api,status,expired}){
    this.user=user;this.api=api;this.status=status;this.expired=expired;this.prefix='lj-account-v2:'+user.id+':';this.rows=new Map();this.jobReplacements=new Map();this.cursor=0;this.memory=new Map();this.last='';this.stopped=false;this.busy=null;
@@ -28,7 +41,7 @@
    }
    this.emit();
   }
-  jobKey(item){return this.jobReplacements.get(item)||item;}
+  jobKey(item){const key=storedJobKey(item);return this.jobReplacements.get(key)||key;}
   snapshot(){
    // Resolve server revisions and queued user actions across the entire replacement chain.
    const pending=this.pending(),map=new Map(this.rows),favorites=new Map();
@@ -62,7 +75,14 @@
    this.enqueue('favs',item,present);this.emit();this.schedule();return present;
   }
   get(kind){return kinds.includes(kind)?JSON.stringify(this.snapshot()[kind]):null;}
-  set(kind,text){if(!kinds.includes(kind))return false;const next=new Set(parse(text,[]).filter(x=>typeof x==='string'&&x.trim()&&x.length<=500&&!/[\u0000-\u001f\u007f]/.test(x))),old=new Set(this.snapshot()[kind]);for(const item of new Set([...old,...next]))if(old.has(item)!==next.has(item))this.enqueue(kind,item,next.has(item));this.emit();this.schedule();return true;}
+  set(kind,text){
+   if(!kinds.includes(kind))return false;
+   const items=parse(text,[]).filter(x=>typeof x==='string'&&x.trim()&&x.length<=500&&!/[\u0000-\u001f\u007f]/.test(x));
+   const next=new Set(kind==='favs'?items.map(item=>this.jobKey(item)):items);
+   const old=new Set(this.snapshot()[kind]);
+   for(const item of new Set([...old,...next]))if(old.has(item)!==next.has(item))this.enqueue(kind,item,next.has(item));
+   this.emit();this.schedule();return true;
+  }
   enqueue(kind,item,present){const op={id:crypto.randomUUID().replaceAll('-',''),kind,item,present,time:(this.clock=Math.max(Date.now(),(this.clock||0)+1))};this.memory.set(op.id,op);try{localStorage.setItem(this.prefix+'op:'+op.id,JSON.stringify(op));}catch{this.status('浏览器存储已满，请保持页面打开直至同步');}}
   emit(){const snapshot=this.snapshot(),text=JSON.stringify(snapshot);if(text===this.last)return;this.last=text;dispatchEvent(new CustomEvent('account-preferences',{detail:snapshot}));}
   persist(){this.readCache();try{localStorage.setItem(this.prefix+'cache',JSON.stringify({cursor:this.cursor,entries:[...this.rows.values()]}));}catch{}}

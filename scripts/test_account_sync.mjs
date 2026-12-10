@@ -13,7 +13,7 @@ function fixture(){
  const stores=[];function storage(seed={}){const data=new Map(Object.entries(seed)),tabs=[];stores.push(data);return {data,tabs};}
  function client(user='alpha',store=storage()){
   const events=new EventTarget(),document=new EventTarget();document.visibilityState='visible';const timers=new Set();let offline=false,loseAck=false,expired=false;const statuses=[],localStorage={get length(){return store.data.size;},key:i=>[...store.data.keys()][i]??null,getItem:k=>store.data.get(k)??null,setItem(k,v){v=String(v);if(store.data.get(k)===v)return;store.data.set(k,v);for(const tab of store.tabs)if(tab!==events){const e=new Event('storage');e.key=k;tab.dispatchEvent(e);}},removeItem(k){if(!store.data.delete(k))return;for(const tab of store.tabs)if(tab!==events){const e=new Event('storage');e.key=k;tab.dispatchEvent(e);}}};store.tabs.push(events);
-  const scope={console,crypto,TextEncoder,CustomEvent,Event,document,localStorage,addEventListener:events.addEventListener.bind(events),dispatchEvent:events.dispatchEvent.bind(events),setTimeout(fn){const id={fn};timers.add(id);return id;},clearTimeout:id=>timers.delete(id),setInterval:()=>null,clearInterval:()=>{}};scope.window=scope;
+  const scope={console,crypto,TextEncoder,URL,CustomEvent,Event,document,localStorage,addEventListener:events.addEventListener.bind(events),dispatchEvent:events.dispatchEvent.bind(events),setTimeout(fn){const id={fn};timers.add(id);return id;},clearTimeout:id=>timers.delete(id),setInterval:()=>null,clearInterval:()=>{}};scope.window=scope;
   vm.runInNewContext(source,scope);
   const api=async(path,options={})=>{if(offline)throw Error('offline');const result=await preferences(new Request('https://site.test'+path,{...options,headers:{origin:'https://site.test',...options.headers}}),{AUTH_ORIGIN:'https://site.test',AUTH_DB:db},{user_id:user,csrf:'csrf-'+user});if(loseAck&&options.method==='POST'){loseAck=false;throw Error('response_lost');}return result;};
   const sync=scope.createAccountPreferences({user:{id:user,csrf:'csrf-'+user},api,status:t=>statuses.push(t),expired:()=>{expired=true;}});
@@ -149,6 +149,47 @@ test('an offline unstar follows further replacements and stays removed across de
  assert.equal(b.sync.toggleFavorite(current),true);
  await b.sync.flush();await reloaded.sync.flush();
  assert.deepEqual(JSON.parse(reloaded.sync.get('favs')),[current]);
+});
+
+test('accounts inherit favorites saved against different versions and stored key formats',async()=>{
+ const f=fixture(),first='4487890106',last='4499087542';
+ const middle=['4493086336','4494086337','4495086338'];
+ const keys=[first,...middle,last].map(id=>'ln:'+id);
+ const earlier='https://cn.linkedin.com/jobs/view/head-of-financing-and-securities-services-operation-at-standard-chartered-'+first;
+ const stored={
+  alpha:[earlier,'li-head-of-financing-and-securities-services-operation-'+middle[1]],
+  beta:[middle[0],'ln:'+middle[2]]
+ };
+ for(const [user,items] of Object.entries(stored)){
+  for(const item of items){
+   const operation={id:crypto.randomUUID().replaceAll('-',''),kind:'favs',item,present:true};
+   const request=new Request('https://site.test/auth/preferences',{method:'POST',
+    headers:{origin:'https://site.test','x-csrf-token':'csrf-'+user,'content-type':'application/json'},
+    body:JSON.stringify({operations:[operation]})});
+   assert.equal((await preferences(request,{AUTH_ORIGIN:'https://site.test',AUTH_DB:f.db},
+    {user_id:user,csrf:'csrf-'+user})).status,200);
+  }
+ }
+ const a=f.client('alpha'),b=f.client('beta');
+ const replacements=Object.fromEntries(keys.slice(0,-1).map((key,index)=>[key,keys[index+1]]));
+ for(const client of [a,b]){
+  await client.sync.connectJobIndex(Promise.resolve({linkedinJobReplacements:replacements}));
+  assert.equal(await client.sync.flush(),true);
+  assert.deepEqual(JSON.parse(client.sync.get('favs')),['ln:'+last]);
+  assert.equal(client.sync.pending().length,0);
+ }
+ a.sync.set('favs',JSON.stringify([earlier,'ln:'+middle[2]]));
+ assert.equal(a.sync.pending().length,0);
+ assert.equal(a.sync.toggleFavorite(earlier),false);
+ await a.sync.flush();
+ const newer='ln:4500000000';
+ const a2=f.client('alpha'),b2=f.client('beta');
+ for(const client of [a2,b2]){
+  client.sync.setJobReplacements({...replacements,['ln:'+last]:newer});
+  assert.equal(await client.sync.flush(),true);
+ }
+ assert.deepEqual(JSON.parse(a2.sync.get('favs')),[]);
+ assert.deepEqual(JSON.parse(b2.sync.get('favs')),[newer]);
 });
 
 test('a delayed job index preserves an account unstar when the browser imports an old ID',async()=>{
