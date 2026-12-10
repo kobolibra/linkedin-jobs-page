@@ -147,12 +147,37 @@ def restore_historical_replacements(rows, removed, replacements):
         current = linkedin_id(row)
         if not current or current in removed:
             continue
-        for older_id in (lineage.get("rootId"), lineage.get("previousId")):
+        for older_id in (lineage.get("rootId"), lineage.get("previousId"), *lineage.get("predecessorIds", ())):
             if older_id in removed and older_id not in replacements:
                 destinations[older_id].add(current)
     for older_id, successors in destinations.items():
         if len(successors) == 1:
             replacements[older_id] = successors.pop()
+
+
+def retain_full_repost_lineage(rows, replacements):
+    """Preserve every verified predecessor on the surviving listing."""
+    terminal_ids = {}
+    aliases = defaultdict(list)
+    for predecessor in replacements:
+        if predecessor not in terminal_ids:
+            chain = set()
+            current = predecessor
+            while current in replacements and current not in terminal_ids and current not in chain:
+                chain.add(current)
+                current = replacements[current]
+            terminal = None if current in chain else terminal_ids.get(current, current)
+            terminal_ids.update(dict.fromkeys(chain, terminal))
+        if terminal := terminal_ids[predecessor]:
+            aliases[terminal].append(predecessor)
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        lineage = row.get("crossIdRepost")
+        if lineage and lineage.get("pending") is False:
+            predecessors = aliases.get(linkedin_id(row))
+            if predecessors:
+                lineage["predecessorIds"] = sorted(predecessors)
 
 
 def reconcile(doc, observed_at=None):
@@ -235,6 +260,7 @@ def reconcile(doc, observed_at=None):
         doc["supersededLinkedInIds"] = sorted(removed)
     if replacements:
         doc["linkedinJobReplacements"] = dict(sorted(replacements.items()))
+        retain_full_repost_lineage(doc.get("jobs", ()), replacements)
     # A frozen RSS retry can carry an older processing date than the baseline.
     if today and (pending or checked_day):
         doc["crossIdRepostCheckedDay"] = date.fromordinal(today).isoformat()

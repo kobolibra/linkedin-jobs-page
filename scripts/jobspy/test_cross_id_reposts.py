@@ -49,7 +49,7 @@ class CrossIdRepostsTests(unittest.TestCase):
         self.assertEqual(active["datePosted"], "2026-11-24")
         self.assertEqual(active["crossIdRepost"], {
             "rootId": "4492601518", "previousId": "4492601518",
-            "postDate": "2026-11-23", "pending": False,
+            "postDate": "2026-11-23", "pending": False, "predecessorIds": ["4492601518"],
         })
         self.assertEqual(doc["supersededLinkedInIds"], [
             "4482515166", "4483899555", "4485550888", "4486921470", "4492601518",
@@ -124,6 +124,7 @@ class CrossIdRepostsTests(unittest.TestCase):
                 self.assertEqual(newer["crossIdRepost"], {
                     "rootId": "4000000000", "previousId": "4000000002",
                     "postDate": "2026-11-01", "pending": False,
+                    "predecessorIds": ["4000000000", "4000000001", "4000000002"],
                 })
                 self.assertEqual(doc["supersededLinkedInIds"], ["4000000000", "4000000001", "4000000002"])
                 self.assertEqual(doc["linkedinJobReplacements"], {
@@ -151,6 +152,28 @@ class CrossIdRepostsTests(unittest.TestCase):
         }
         reconcile(doc)
         self.assertEqual(doc["linkedinJobReplacements"], {"4000000001": "4000000101"})
+
+    def test_four_sequential_publications_preserve_every_old_id_if_the_lookup_needs_rebuilding(self):
+        original = listing("4000000000", "2026-11-01")
+        doc = {"jobs": [original]}
+        previous = original
+        for offset in range(1, 5):
+            first_seen = f"2026-11-{offset * 5 + 1:02}"
+            previous.update(jobStatus="expired", expiredAt=first_seen)
+            current = listing(str(4000000000 + offset), first_seen)
+            doc["jobs"].append(current)
+            reconcile(doc, first_seen)
+            self.assertEqual(doc["jobs"], [current])
+            self.assertEqual(current["rolePostDate"], "2026-11-01")
+            previous = current
+        self.assertEqual(current["crossIdRepost"]["predecessorIds"], [
+            "4000000000", "4000000001", "4000000002", "4000000003",
+        ])
+        doc.pop("linkedinJobReplacements")
+        reconcile(doc)
+        self.assertEqual(doc["linkedinJobReplacements"], {
+            old: "4000000004" for old in current["crossIdRepost"]["predecessorIds"]
+        })
 
 
     def test_all_seven_allowed_local_day_offsets_are_inclusive(self):
