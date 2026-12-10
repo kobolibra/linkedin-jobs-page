@@ -3,15 +3,9 @@
   "filter_window": "2026-12-09 15:41 ~ 2026-12-10 15:41 (Beijing)",
   "target_companies": [
     {
-      "company": "Fidelity Investments",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-09T10:01:23.682Z"
-    },
-    {
       "company": "McDonald's Singapore",
       "category": "target",
-      "reason": "待查证",
+      "reason": "餐饮/快餐连锁",
       "pushTime": "2026-12-09T10:01:23.682Z"
     },
     {
@@ -23,7 +17,7 @@
     {
       "company": "斯伦贝谢中国",
       "category": "target",
-      "reason": "待查证",
+      "reason": "油田服务/能源科技",
       "pushTime": "2026-12-10T04:01:17.826Z"
     }
   ],
@@ -321,10 +315,16 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-10T04:01:17.826Z"
+    },
+    {
+      "company": "Fidelity Investments",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-09T10:01:23.682Z"
     }
   ],
-  "total_target": 4,
-  "total_excluded": 49,
+  "total_target": 3,
+  "total_excluded": 50,
   "total_today_jobs": 147,
   "total_all_jobs": 15820
 }

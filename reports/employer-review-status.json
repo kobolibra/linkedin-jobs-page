@@ -6,139 +6,17 @@
     "indexJobs": 15820,
     "websiteJobs": 6101,
     "trackedCompanies": 400,
-    "reviewQueue": 4,
-    "deferredCompanies": 4,
+    "reviewQueue": 0,
+    "deferredCompanies": 5,
     "deferredByStatus": {
-      "inconclusive": 4
+      "inconclusive": 5
     },
-    "queueByStatus": {
-      "not_started": 4
-    },
-    "queueBySource": {
-      "historical_pending": 4,
-      "unlisted": 4
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Fidelity Investments",
-      "sourceStatuses": [
-        "historical_pending",
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [
-        "2026-12-10"
-      ],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-10",
-      "observedFirstOn": "2026-12-09",
-      "observedLastOn": "2026-12-10",
-      "observedJobIds": [
-        "4500243955"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500243955"
-      ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00"
-    },
-    {
-      "company": "McDonald's Singapore",
-      "sourceStatuses": [
-        "historical_pending",
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [
-        "2026-12-10"
-      ],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-10",
-      "observedFirstOn": "2026-12-09",
-      "observedLastOn": "2026-12-10",
-      "observedJobIds": [
-        "4499305269"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499305269"
-      ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00"
-    },
-    {
-      "company": "Undisclosed Employer",
-      "sourceStatuses": [
-        "historical_pending",
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [
-        "2026-12-10"
-      ],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-10",
-      "observedFirstOn": "2026-12-10",
-      "observedLastOn": "2026-12-10",
-      "observedJobIds": [
-        "4499329742"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499329742"
-      ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00"
-    },
-    {
-      "company": "斯伦贝谢中国",
-      "sourceStatuses": [
-        "historical_pending",
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [
-        "2026-12-10"
-      ],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-10",
-      "observedFirstOn": "2026-12-10",
-      "observedLastOn": "2026-12-10",
-      "observedJobIds": [
-        "4498349065"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498349065"
-      ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -7169,21 +7047,60 @@
       ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Fidelity Investments",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.fidelity.com.hk/",
+          "reviewedOn": "2026-12-10",
+          "note": "富达香港（Fidelity Hong Kong）官网，主营资产管理及基金投资，自营金融业务并自行招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-10",
       "observedFirstOn": "2026-12-09",
       "observedLastOn": "2026-12-10",
       "observedJobIds": [
         "4500243955"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500243955"
+      ],
       "candidateJobIds": [
         "4500243955"
       ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00",
+      "queries": [
+        "WebSearch: Fidelity Investments Hong Kong asset management investment company official",
+        "https://www.fidelity.com.hk/",
+        "https://sfcradar.com/en/corp/ARI747"
+      ],
+      "lastReviewedOn": "2026-12-10",
+      "investigationSummary": "富达（Fidelity）香港实体，以 Fidelity Investments 品牌运营，主营资产管理与基金投资，属自营金融业务招聘，判定 protect / direct_employer。",
+      "identityStatus": "confirmed",
+      "industry": "资产管理/金融服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.fidelity.com.hk/",
+          "note": "富达香港（Fidelity Hong Kong）官网，主营资产管理及基金投资，自营金融业务并自行招聘。"
+        },
+        {
+          "url": "https://sfcradar.com/en/corp/ARI747",
+          "note": "香港证监会持牌机构 Fidelity Management & Research (Hong Kong) Limited，以 Fidelity Investments 名义运营（CE 编号 ARI747），确认其资产管理/金融服务主体身份。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Fidelity Investments",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.fidelity.com.hk/",
+          "reviewedOn": "2026-12-10",
+          "note": "富达香港（Fidelity Hong Kong）官网，主营资产管理及基金投资，自营金融业务并自行招聘。"
+        }
+      }
     },
     {
       "company": "figment",
@@ -12317,20 +12234,40 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "餐饮/快餐连锁",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-10",
       "observedFirstOn": "2026-12-09",
       "observedLastOn": "2026-12-10",
       "observedJobIds": [
         "4499305269"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499305269"
+      ],
       "candidateJobIds": [
         "4499305269"
       ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00",
+      "queries": [
+        "WebSearch: McDonald's Singapore restaurant company official business",
+        "https://www.mcdonalds.com.sg/our-singapore-story/"
+      ],
+      "lastReviewedOn": "2026-12-10",
+      "investigationSummary": "麦当劳新加坡为快餐连锁餐饮企业，属非目标行业，判定 delete。",
+      "identityStatus": "confirmed",
+      "industry": "餐饮/快餐连锁",
+      "industryEvidence": [
+        {
+          "url": "https://www.mcdonalds.com.sg/our-singapore-story/",
+          "note": "麦当劳新加坡官网，明确其为快餐连锁餐饮企业，1979 年进入新加坡，现有 135 家门店。"
+        },
+        {
+          "url": "https://www.sgpbusiness.com/company/Hanbaobao-Pte-Ltd",
+          "note": "新加坡公司登记（Hanbaobao Pte. Ltd.），主要业务代码 56121 — Fast Food Outlets（快餐店），确认其餐饮快餐主营业务。"
+        }
+      ]
     },
     {
       "company": "MCG Talent",
@@ -19203,7 +19140,7 @@
       "indexNotCanonical": false,
       "existingRecord": null,
       "existingIndustry": null,
-      "investigationStatus": "not_started",
+      "investigationStatus": "inconclusive",
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-12-10",
       "observedFirstOn": "2026-12-10",
@@ -19211,11 +19148,19 @@
       "observedJobIds": [
         "4499329742"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499329742"
+      ],
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00",
+      "queries": [
+        "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
+        "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
+      ],
+      "lastReviewedOn": "2026-12-10",
+      "remainingQuestion": "职位「Quantitative Researcher / Portfolio Manager—Beijing or Shanghai」的发布主体为 LinkedIn 匿名雇主（公司名即 'Undisclosed Employer'，属盲投广告），雇主身份被刻意隐藏，无法确认实际招聘主体、主营业务与服务模式，故无法判定行业及 protect/delete。"
     },
     {
       "company": "UX Group Holding Limited",
@@ -20697,20 +20642,41 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "油田服务/能源科技",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-10",
       "observedFirstOn": "2026-12-10",
       "observedLastOn": "2026-12-10",
       "observedJobIds": [
         "4498349065"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498349065"
+      ],
       "candidateJobIds": [
         "4498349065"
       ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00"
+      "observationAt": "2026-12-10T07:41:31.404176+00:00",
+      "queries": [
+        "WebSearch: 斯伦贝谢 SLB 中国 油田服务 OneSubsea 公司 主营",
+        "https://www.slb.com/zh-cn/newsroom/press-release/2026/pr-2026-0316oss-kaiping-cnooc",
+        "https://www.onesubsea.slb.com/"
+      ],
+      "lastReviewedOn": "2026-12-10",
+      "investigationSummary": "斯伦贝谢中国（SLB）主营油田服务/能源科技（OneSubsea 海底油气生产），属非目标行业，判定 delete。",
+      "identityStatus": "confirmed",
+      "industry": "油田服务/能源科技",
+      "industryEvidence": [
+        {
+          "url": "https://www.slb.com/zh-cn/newsroom/press-release/2026/pr-2026-0316oss-kaiping-cnooc",
+          "note": "SLB OneSubsea 获中海油（CNOOC）深水开发 EPC 合同，主营海底油气生产系统（ESP、采油树、管汇、连接器与控制系统），确认其油田服务/能源科技主营业务。"
+        },
+        {
+          "url": "https://www.onesubsea.slb.com/",
+          "note": "OneSubsea 为 SLB（斯伦贝谢）、Aker Solutions、Subsea7 合资的海底油气生产技术提供商，确认斯伦贝谢中国属能源/油田服务行业。"
+        }
+      ]
     },
     {
       "company": "株式会社精研",
@@ -21036,5 +21002,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-10T07:41:40.717201+00:00"
+  "generatedAt": "2026-12-10T07:42:24.974938+00:00"
 }
