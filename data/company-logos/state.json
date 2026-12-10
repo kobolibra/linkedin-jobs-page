@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-10T16:02:24.700383+00:00",
+    "checkedAt": "2026-12-10T22:02:09.621639+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-10T16:02:30.508634+00:00",
+    "checkedAt": "2026-12-10T22:02:15.446305+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14495,5 +14495,41 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQGOaXBnv9OXOw/company-logo_100_100/company-logo_100_100/0/1687451249960/prorecgroup_logo?e=2147483647&v=beta&t=97-L1DSMplF6HrERkEPTRFC44jp1uFuMrTMj0wgJjys",
     "companyUrl": "https://uk.linkedin.com/company/prorecgroup",
     "sourceJobId": "4498702495"
+  },
+  "sweep": {
+    "name": "SWEEP",
+    "checkedAt": "2026-12-10T22:02:02.320489+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "8876ba9b91d0a432d70f5bd4.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQFO01Qi-WK2oQ/company-logo_100_100/company-logo_100_100/0/1720392364255/sweep_softwareforsustainability_logo?e=2147483647&v=beta&t=qjtfPh1FkRqU0mKk1uGJbYYcsKtkOr3hpVKOQ8FUkPk",
+    "companyUrl": "https://fr.linkedin.com/company/sweep-softwareforsustainability",
+    "sourceJobId": "4500646624"
+  },
+  "waldom": {
+    "name": "Waldom",
+    "checkedAt": "2026-12-10T22:02:03.625703+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "57a7e0d10fa621eb1f34fbef.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQG8H5U_jdxbpA/company-logo_100_100/company-logo_100_100/0/1689618869542/waldom_logo?e=2147483647&v=beta&t=yVk0BcbQCdbaToFe9n5dUK3mXaofOu7HI6EhuGKNLws",
+    "companyUrl": "https://www.linkedin.com/company/waldom",
+    "sourceJobId": "4499716181"
+  },
+  "上海银河惠理金融信息服务有限公司": {
+    "name": "上海银河惠理金融信息服务有限公司",
+    "checkedAt": "2026-12-10T22:02:06.578914+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/%E4%B8%8A%E6%B5%B7%E9%93%B6%E6%B2%B3%E6%83%A0%E7%90%86%E9%87%91%E8%9E%8D%E4%BF%A1%E6%81%AF%E6%9C%8D%E5%8A%A1%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4498326908"
   }
 }
