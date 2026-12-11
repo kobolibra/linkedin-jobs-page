@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-11T10:02:39.624853+00:00",
+    "checkedAt": "2026-12-11T16:02:45.324857+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-11T10:02:45.474511+00:00",
+    "checkedAt": "2026-12-11T16:02:51.180321+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14615,5 +14615,77 @@
     "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
     "companyUrl": "https://www.linkedin.com/company/%E5%A6%8D%E4%B8%BD%E5%8C%96%E5%A6%86%E5%93%81-%E4%B8%AD%E5%9B%BD-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4498797568"
+  },
+  "china life insurance (overseas) company limited": {
+    "name": "China Life Insurance (Overseas) Company Limited",
+    "checkedAt": "2026-12-11T16:02:28.998074+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "9d4e130279e0129d01a1fbc9.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEIT3gVSS8ygw/company-logo_100_100/B56Zrx6BgyK8AQ-/0/1764995111443/china_life_insurance_overseas_company_limited_logo?e=2147483647&v=beta&t=MBaIif3ltP1GD0UpbM9TThwCIjIm_f7v-y_gHACsoU8",
+    "companyUrl": "https://hk.linkedin.com/company/china-life-insurance-overseas-company-limited",
+    "sourceJobId": "4500139368"
+  },
+  "csi global ltd": {
+    "name": "CSI GLOBAL LTD",
+    "checkedAt": "2026-12-11T16:02:30.414400+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "99047a316099052defa7a2d5.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQEnb2x9k2KYhg/company-logo_100_100/company-logo_100_100/0/1652911542684/csi_global_ltd_logo?e=2147483647&v=beta&t=38h470k2BJ0F1p2OL6-WFx7gATBhvhnwkVLoQDpL0NQ",
+    "companyUrl": "https://uk.linkedin.com/company/csi-global-ltd",
+    "sourceJobId": "4501367595"
+  },
+  "finiti partners": {
+    "name": "Finiti Partners",
+    "checkedAt": "2026-12-11T16:02:33.484073+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "e8b2ecdc7a282ca73cfec9c3.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQHcHkGXUCtnDw/company-logo_100_100/company-logo_100_100/0/1705472499874?e=2147483647&v=beta&t=QolWveSV6xUrvu1O9miS9RIpy85u3pWG6PumYfvM1OM",
+    "companyUrl": "https://sg.linkedin.com/company/finitipartners",
+    "sourceJobId": "4499145001"
+  },
+  "moog inc.": {
+    "name": "Moog Inc.",
+    "checkedAt": "2026-12-11T16:02:36.357005+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "1441a6cd3d0c8cca41367695.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQGssJg8zPcrgQ/company-logo_100_100/B4EZwe0VoGJAAQ-/0/1770043562909/moog_logo?e=2147483647&v=beta&t=v9c3gqsI4gAU_bXa471Tg_aJtQrI6Hk_Oa51So-ctcM",
+    "companyUrl": "https://www.linkedin.com/company/moog",
+    "sourceJobId": "4501097689"
+  },
+  "s64": {
+    "name": "S64",
+    "checkedAt": "2026-12-11T16:02:39.327214+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "e53482cad1c322e8c2104a81.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQEVX4VTIwu1CQ/company-logo_100_100/company-logo_100_100/0/1729165288005/s64_logo?e=2147483647&v=beta&t=cOQvpr3iKfWQ2rHMXY6YhXtnvBKuWeuhY8OXn2V2UiY",
+    "companyUrl": "https://uk.linkedin.com/company/s64",
+    "sourceJobId": "4501371372"
+  },
+  "stefanini group": {
+    "name": "Stefanini Group",
+    "checkedAt": "2026-12-11T16:02:42.379377+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "146be6c9befd4c1f46e2ff03.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGxw8ejZKpVTA/company-logo_100_100/company-logo_100_100/0/1689014804966/stefanini_logo?e=2147483647&v=beta&t=ZgCkEgGOyh5XcQK7C6kLGcvIcvNmYVbt5bER4zih024",
+    "companyUrl": "https://br.linkedin.com/company/stefanini",
+    "sourceJobId": "4501060124"
   }
 }
