@@ -6,256 +6,17 @@
     "indexJobs": 15907,
     "websiteJobs": 6149,
     "trackedCompanies": 409,
-    "reviewQueue": 9,
+    "reviewQueue": 0,
     "deferredCompanies": 5,
     "deferredByStatus": {
       "inconclusive": 5
     },
-    "queueByStatus": {
-      "not_started": 9
-    },
-    "queueBySource": {
-      "unlisted": 9
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "ANKH Executive",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-11",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4499692647"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499692647"
-      ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
-    },
-    {
-      "company": "Buddy Bites",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-11",
-      "observedFirstOn": "2026-12-10",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4498356303"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498356303"
-      ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
-    },
-    {
-      "company": "IFRS Foundation",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-11",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4498487615"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498487615"
-      ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
-    },
-    {
-      "company": "Omterra",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-11",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4499650486"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499650486"
-      ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
-    },
-    {
-      "company": "Pro-Recruitment Group",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-11",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4498702495"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498702495"
-      ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
-    },
-    {
-      "company": "SWEEP",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-11",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4500646624"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500646624"
-      ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
-    },
-    {
-      "company": "Waldom",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-11",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4499716181"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499716181"
-      ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
-    },
-    {
-      "company": "中航安盟财产保险有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-11",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4499113090"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499113090"
-      ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
-    },
-    {
-      "company": "内蒙古优然牧业有限责任公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-11",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4498795709"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498795709"
-      ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -2031,21 +1792,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "ANKH Executive",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://ankh.com.sg/about-ankh/",
+          "reviewedOn": "2026-12-11",
+          "note": "官网确认 ANKH 为专注银行与金融科技（BANKING and FINTECH）领域高管及 C-level 岗位的猎头公司，13+ 年专注金融服务业高管寻访，核心业务为代客户招聘高管，属金融招聘机构。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-11",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4499692647"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499692647"
+      ],
       "candidateJobIds": [
         "4499692647"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "queries": [
+        "WebSearch: ANKH Executive recruitment Singapore banking payments executive search"
+      ],
+      "lastReviewedOn": "2026-12-11",
+      "identityStatus": "confirmed",
+      "industry": "银行与金融科技高管猎头",
+      "industryEvidence": [
+        {
+          "url": "https://ankh.com.sg/about-ankh/",
+          "note": "官网确认 ANKH 为专注银行与金融科技（BANKING and FINTECH）领域高管及 C-level 岗位的猎头公司，13+ 年专注金融服务业高管寻访，核心业务为代客户招聘高管，属金融招聘机构。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "ANKH Executive",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://ankh.com.sg/about-ankh/",
+          "reviewedOn": "2026-12-11",
+          "note": "官网确认 ANKH 为专注银行与金融科技（BANKING and FINTECH）领域高管及 C-level 岗位的猎头公司，13+ 年专注金融服务业高管寻访，核心业务为代客户招聘高管，属金融招聘机构。"
+        }
+      }
     },
     {
       "company": "Annexion Partners",
@@ -4313,20 +4106,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "宠物食品（狗粮订阅电商）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-11",
       "observedFirstOn": "2026-12-10",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4498356303"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498356303"
+      ],
       "candidateJobIds": [
         "4498356303"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "queries": [
+        "WebSearch: Buddy Bites Hong Kong pet food subscription company"
+      ],
+      "lastReviewedOn": "2026-12-11",
+      "identityStatus": "confirmed",
+      "industry": "宠物食品（狗粮订阅电商）",
+      "industryEvidence": [
+        {
+          "url": "https://www.buddybites.hk/zh/pages/subscription",
+          "note": "官网确认 Buddy Bites 为香港狗粮/猫粮品牌，以订阅制直营配送（direct-to-customer）销售宠物食品并回馈收容所，主营宠物食品电商，非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Bureau Veritas",
@@ -10097,21 +9904,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "IFRS Foundation",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.ifrs.org/about-us/who-we-are/",
+          "reviewedOn": "2026-12-11",
+          "note": "官网确认 IFRS Foundation 为独立非营利组织，制定全球金融报告标准（IFRS Accounting Standards 与 IFRS Sustainability Disclosure Standards），属金融报告/会计领域，为其自身运营招聘（如 Regulatory Affairs Manager）。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-11",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4498487615"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498487615"
+      ],
       "candidateJobIds": [
         "4498487615"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "queries": [
+        "WebSearch: IFRS Foundation accounting standards organization what is"
+      ],
+      "lastReviewedOn": "2026-12-11",
+      "identityStatus": "confirmed",
+      "industry": "会计与金融报告标准制定机构",
+      "industryEvidence": [
+        {
+          "url": "https://www.ifrs.org/about-us/who-we-are/",
+          "note": "官网确认 IFRS Foundation 为独立非营利组织，制定全球金融报告标准（IFRS Accounting Standards 与 IFRS Sustainability Disclosure Standards），属金融报告/会计领域，为其自身运营招聘（如 Regulatory Affairs Manager）。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "IFRS Foundation",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.ifrs.org/about-us/who-we-are/",
+          "reviewedOn": "2026-12-11",
+          "note": "官网确认 IFRS Foundation 为独立非营利组织，制定全球金融报告标准（IFRS Accounting Standards 与 IFRS Sustainability Disclosure Standards），属金融报告/会计领域，为其自身运营招聘（如 Regulatory Affairs Manager）。"
+        }
+      }
     },
     {
       "company": "IMPACT",
@@ -13791,20 +13630,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "能源科技",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-11",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4499650486"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499650486"
+      ],
       "candidateJobIds": [
         "4499650486"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "queries": [
+        "WebSearch: Omterra company Singapore asset management investor services what does Omterra do"
+      ],
+      "lastReviewedOn": "2026-12-11",
+      "identityStatus": "confirmed",
+      "industry": "能源科技",
+      "industryEvidence": [
+        {
+          "url": "https://www.omterra.com/global/en/home/company.html",
+          "note": "官网确认 Omterra 为全球能源科技公司（由 Siemens Energy 与 Siemens Gamesa 更名而来），员工逾 10 万，业务覆盖风电、燃气发电、输配电与工业解决方案，非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "One Arrow Consulting Group",
@@ -15570,21 +15423,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Pro-Recruitment Group",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.pro-recruitment.co.uk/about",
+          "reviewedOn": "2026-12-11",
+          "note": "官网确认 Pro-Recruitment 为 2007 年成立的精品招聘公司，专注税务与金融（Tax and Finance）专业人才的猎头招聘，服务专业服务、商业与工业、金融服务等客户，核心业务为代客户招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-11",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4498702495"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498702495"
+      ],
       "candidateJobIds": [
         "4498702495"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "queries": [
+        "WebSearch: Pro-Recruitment Group recruitment agency trust director"
+      ],
+      "lastReviewedOn": "2026-12-11",
+      "identityStatus": "confirmed",
+      "industry": "税务与金融招聘",
+      "industryEvidence": [
+        {
+          "url": "https://www.pro-recruitment.co.uk/about",
+          "note": "官网确认 Pro-Recruitment 为 2007 年成立的精品招聘公司，专注税务与金融（Tax and Finance）专业人才的猎头招聘，服务专业服务、商业与工业、金融服务等客户，核心业务为代客户招聘。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Pro-Recruitment Group",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.pro-recruitment.co.uk/about",
+          "reviewedOn": "2026-12-11",
+          "note": "官网确认 Pro-Recruitment 为 2007 年成立的精品招聘公司，专注税务与金融（Tax and Finance）专业人才的猎头招聘，服务专业服务、商业与工业、金融服务等客户，核心业务为代客户招聘。"
+        }
+      }
     },
     {
       "company": "Progression Search",
@@ -17964,20 +17849,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "碳管理与可持续发展软件",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-11",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4500646624"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500646624"
+      ],
       "candidateJobIds": [
         "4500646624"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "queries": [
+        "WebSearch: SWEEP carbon sustainability management software company sweep.net"
+      ],
+      "lastReviewedOn": "2026-12-11",
+      "identityStatus": "confirmed",
+      "industry": "碳管理与可持续发展软件",
+      "industryEvidence": [
+        {
+          "url": "https://www.sweep.net/",
+          "note": "官网确认 Sweep 为企业可持续发展/碳管理数据平台（SaaS），提供碳排放（Scope 1/2/3）数据管理与 ESG/CDP 报告软件，非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Synergy Financial Advisers Ltd",
@@ -20011,20 +19910,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "电子元器件分销",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-11",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4499716181"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499716181"
+      ],
       "candidateJobIds": [
         "4499716181"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "queries": [
+        "WebSearch: Waldom Electronics electronic components distributor company"
+      ],
+      "lastReviewedOn": "2026-12-11",
+      "identityStatus": "confirmed",
+      "industry": "电子元器件分销",
+      "industryEvidence": [
+        {
+          "url": "https://www.waldom.com/en/about-waldom-electronics-usa",
+          "note": "官网确认 Waldom 为电子元器件主分销商（Master Distributor of Electronic Components），仅向分销商销售、不面向终端或 OEM，非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Warees Investments",
@@ -20760,21 +20673,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "中航安盟财产保险有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.groupama-sdig.com/history.html",
+          "reviewedOn": "2026-12-11",
+          "note": "官网确认该公司为财产保险有限公司（前身中航安盟，现安盟财产保险有限公司），由蜀道集团与法国安盟各持股 50%，经营农业险、企业财产险、责任险等财产保险业务，属金融机构，为其自身运营招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-11",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4499113090"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499113090"
+      ],
       "candidateJobIds": [
         "4499113090"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "queries": [
+        "WebSearch: 中航安盟财产保险有限公司 官网 财产保险"
+      ],
+      "lastReviewedOn": "2026-12-11",
+      "identityStatus": "confirmed",
+      "industry": "财产保险",
+      "industryEvidence": [
+        {
+          "url": "https://www.groupama-sdig.com/history.html",
+          "note": "官网确认该公司为财产保险有限公司（前身中航安盟，现安盟财产保险有限公司），由蜀道集团与法国安盟各持股 50%，经营农业险、企业财产险、责任险等财产保险业务，属金融机构，为其自身运营招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "中航安盟财产保险有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.groupama-sdig.com/history.html",
+          "reviewedOn": "2026-12-11",
+          "note": "官网确认该公司为财产保险有限公司（前身中航安盟，现安盟财产保险有限公司），由蜀道集团与法国安盟各持股 50%，经营农业险、企业财产险、责任险等财产保险业务，属金融机构，为其自身运营招聘。"
+        }
+      }
     },
     {
       "company": "亚能生物技术（深圳）有限公司",
@@ -20819,20 +20764,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "乳业/奶牛养殖（畜牧业）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-11",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4498795709"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498795709"
+      ],
       "candidateJobIds": [
         "4498795709"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "queries": [
+        "WebSearch: 内蒙古优然牧业有限责任公司 优然牧业 奶牛养殖 乳业"
+      ],
+      "lastReviewedOn": "2026-12-11",
+      "identityStatus": "confirmed",
+      "industry": "乳业/奶牛养殖（畜牧业）",
+      "industryEvidence": [
+        {
+          "url": "https://www.yourandairy.com/en/about_0.html",
+          "note": "官网确认优然牧业为全球最大原料奶供应商，业务覆盖乳业上游育种、草业、饲料、奶牛养殖全产业链，属畜牧业/乳业，非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "北京中科晶上科技股份有限公司",
@@ -21475,5 +21434,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-11T04:05:58.032394+00:00"
+  "generatedAt": "2026-12-11T04:08:46.837401+00:00"
 }
