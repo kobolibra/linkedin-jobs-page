@@ -14531,5 +14531,34 @@
     "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
     "companyUrl": "https://www.linkedin.com/company/%E4%B8%8A%E6%B5%B7%E9%93%B6%E6%B2%B3%E6%83%A0%E7%90%86%E9%87%91%E8%9E%8D%E4%BF%A1%E6%81%AF%E6%9C%8D%E5%8A%A1%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4498326908"
+  },
+  "ifrs foundation": {
+    "name": "IFRS Foundation",
+    "checkedAt": "2026-12-11T04:02:23.687728+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498487615",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498487615",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4498487615",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498487615",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498487615",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.08720802730481,
+        "deferred": true
+      }
+    ]
   }
 }

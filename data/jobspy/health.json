@@ -2,43 +2,6 @@
   "schemaVersion": "1.0",
   "runs": [
     {
-      "runId": "logos:47746338384:1",
-      "task": "logos",
-      "workflowStatus": "success",
-      "observedAt": "2026-12-07T04:03:01.672074+00:00",
-      "rateLimitWaits": {
-        "serverHints": 0,
-        "clientFallbacks": 0,
-        "deferredQueries": 0
-      },
-      "requests": 18,
-      "retries": 0,
-      "httpStatuses": {
-        "200": 16,
-        "404": 2
-      },
-      "outcomes": {
-        "response": 18
-      },
-      "stages": {
-        "logos": 18
-      },
-      "detailEndpoints": {},
-      "queries": {},
-      "searchTransport": {},
-      "cooldowns": {},
-      "livenessTransport": {},
-      "logos": {
-        "candidates": 10,
-        "downloaded": 8,
-        "missing": 2,
-        "placeholders": 0,
-        "blocked": 0,
-        "reusedSources": 1,
-        "httpRetries": 0
-      }
-    },
-    {
       "runId": "logos:47747460619:1",
       "task": "logos",
       "workflowStatus": "success",
@@ -7593,6 +7556,50 @@
         },
         "circuitOpen": false,
         "selectorGuardTripped": false
+      }
+    },
+    {
+      "runId": "logos:48710161710:1",
+      "task": "logos",
+      "workflowStatus": "success",
+      "observedAt": "2026-12-11T04:02:23.824549+00:00",
+      "rateLimitWaits": {
+        "serverHints": 0,
+        "clientFallbacks": 0,
+        "deferredQueries": 0
+      },
+      "requests": 1,
+      "retries": 0,
+      "httpStatuses": {
+        "429": 1
+      },
+      "outcomes": {
+        "rate_limited": 1
+      },
+      "stages": {
+        "logos": 1
+      },
+      "detailEndpoints": {},
+      "queries": {},
+      "searchTransport": {},
+      "cooldowns": {
+        "linkedin.com": {
+          "cooldownUntil": 1796961804.8373208,
+          "stopUntil": 1796961804.8373208,
+          "reason": "HTTP 429"
+        }
+      },
+      "livenessTransport": {},
+      "logos": {
+        "candidates": 5,
+        "downloaded": 0,
+        "missing": 1,
+        "placeholders": 0,
+        "blocked": 1,
+        "reusedSources": 0,
+        "httpRetries": 0,
+        "stoppedReason": "RSS logo HTTP 429 deferred to the next publication; cooldown 61.1s",
+        "deferred": 4
       }
     }
   ],
