@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-11T04:09:25.921578+00:00",
+    "checkedAt": "2026-12-11T10:02:39.624853+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,30 +5398,21 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-11T04:09:31.774601+00:00",
+    "checkedAt": "2026-12-11T10:02:45.474511+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
         "attempt": 1,
         "jobId": "4467705418",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 60.1932698940969,
-        "deferred": true
+        "reason": "no_employer",
+        "stage": "job",
+        "observedName": "",
+        "companyUrl": ""
       }
     ]
   },
@@ -14543,32 +14534,15 @@
   },
   "ifrs foundation": {
     "name": "IFRS Foundation",
-    "checkedAt": "2026-12-11T04:02:23.687728+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-11T10:02:36.636901+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498487615",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498487615",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4498487615",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498487615",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4498487615",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.08720802730481,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "488574587b35d9a22e995970.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFB3PtmGHSM3Q/company-logo_100_100/company-logo_100_100/0/1671466347376/ifrs_foundation_logo?e=2147483647&v=beta&t=TEgeddD7veIoMJCiWK7N08roXr-eozH0-on-Fhvd-3I",
+    "companyUrl": "https://uk.linkedin.com/company/ifrs-foundation",
+    "sourceJobId": "4498487615"
   },
   "中航安盟财产保险有限公司": {
     "name": "中航安盟财产保险有限公司",
@@ -14581,5 +14555,65 @@
     "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
     "companyUrl": "https://cn.linkedin.com/company/%E4%B8%AD%E8%88%AA%E5%AE%89%E7%9B%9F%E8%B4%A2%E4%BA%A7%E4%BF%9D%E9%99%A9%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4499113090"
+  },
+  "coffeecan capital limited": {
+    "name": "CoffeeCan Capital Limited",
+    "checkedAt": "2026-12-11T10:02:23.359040+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "bc895b6bf857cd0e9dc8a4a8.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQE2Zljoh2mjKg/company-logo_100_100/B56aJkKgzQKQAI-/0/1796976807370?e=2147483647&v=beta&t=2jBezIoaGa38YgJwxCz6GY3X2NMtzWke1UUvIAqipms",
+    "companyUrl": "https://www.linkedin.com/company/coffeecan-capital-limited",
+    "sourceJobId": "4500120311"
+  },
+  "fiege": {
+    "name": "FIEGE",
+    "checkedAt": "2026-12-11T10:02:24.688535+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "5bc8407177ed5e2cd6e0eeca.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHYYMhmQXq1Jw/company-logo_100_100/B4EZ8cVbgMHsAI-/0/1782886807826/fiege_logo?e=2147483647&v=beta&t=3Nne-pSrGDtdNvkOAYEiIModaclMYWkRgnbB_nin7Jo",
+    "companyUrl": "https://de.linkedin.com/company/fiege",
+    "sourceJobId": "4500124181"
+  },
+  "hoper recruitment ltd.": {
+    "name": "Hoper Recruitment Ltd.",
+    "checkedAt": "2026-12-11T10:02:27.620940+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "3c4cdffaeb2c27a03ad3f414.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQE_WOnX6ewdsw/company-logo_100_100/B56Zc5eBjgH8AU-/0/1749015861950/hoperconsulting_logo?e=2147483647&v=beta&t=qMnuCT985tjgeJJsD62tPqXmPy_z03t0Wlt5J-3w7tE",
+    "companyUrl": "https://hk.linkedin.com/company/hoperrecruitment",
+    "sourceJobId": "4500108196"
+  },
+  "snyk": {
+    "name": "Snyk",
+    "checkedAt": "2026-12-11T10:02:30.621015+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "e9de8b4bd494b03721773281.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQF5kiNG2S3mIw/company-logo_100_100/B4EZ3pbgvnJcAU-/0/1777737797189?e=2147483647&v=beta&t=rSnqAkULOILKpPi58Yl0Wlni9fbVWKaWQDnrteZkhh0",
+    "companyUrl": "https://www.linkedin.com/company/snyk",
+    "sourceJobId": "4501307891"
+  },
+  "妍丽化妆品(中国)有限公司": {
+    "name": "妍丽化妆品(中国)有限公司",
+    "checkedAt": "2026-12-11T10:02:33.623353+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/%E5%A6%8D%E4%B8%BD%E5%8C%96%E5%A6%86%E5%93%81-%E4%B8%AD%E5%9B%BD-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4498797568"
   }
 }
