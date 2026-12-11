@@ -1,22 +1,261 @@
 {
   "version": 1,
-  "sourceCommit": "44fd0c14b98afca62e8a9cc5b2079a0bc3871dfc",
+  "sourceCommit": "49128580cdf21db0e6918ae977a84dc73db30022",
   "summary": {
-    "canonicalJobs": 15820,
-    "indexJobs": 15820,
-    "websiteJobs": 6101,
-    "trackedCompanies": 400,
-    "reviewQueue": 0,
+    "canonicalJobs": 15907,
+    "indexJobs": 15907,
+    "websiteJobs": 6149,
+    "trackedCompanies": 409,
+    "reviewQueue": 9,
     "deferredCompanies": 5,
     "deferredByStatus": {
       "inconclusive": 5
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 9
+    },
+    "queueBySource": {
+      "unlisted": 9
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "ANKH Executive",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4499692647"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499692647"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
+      "company": "Buddy Bites",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-10",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4498356303"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498356303"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
+      "company": "IFRS Foundation",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4498487615"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498487615"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
+      "company": "Omterra",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4499650486"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499650486"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
+      "company": "Pro-Recruitment Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4498702495"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498702495"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
+      "company": "SWEEP",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4500646624"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500646624"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
+      "company": "Waldom",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4499716181"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499716181"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
+      "company": "中航安盟财产保险有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4499113090"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499113090"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
+      "company": "内蒙古优然牧业有限责任公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4498795709"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498795709"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1103,7 +1342,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00",
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -1781,6 +2020,32 @@
           "note": "Official site describes placement and recruitment services across industries."
         }
       }
+    },
+    {
+      "company": "ANKH Executive",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4499692647"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499692647"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
     },
     {
       "company": "Annexion Partners",
@@ -4038,6 +4303,32 @@
       "existingIndustry": null
     },
     {
+      "company": "Buddy Bites",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-10",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4498356303"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498356303"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
       "company": "Bureau Veritas",
       "sourceStatuses": [
         "unlisted"
@@ -4630,7 +4921,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00",
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -7975,7 +8266,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00",
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -9795,6 +10086,32 @@
       "investigationSummary": "精确法人资料与 IDC 中国及全球官网相互印证，主营业务是 ICT 市场情报、咨询和活动，而非金融或招聘。服务对象包括投资界不改变其科技研究行业属性。",
       "remainingQuestion": null,
       "lastReviewedOn": "2026-11-26"
+    },
+    {
+      "company": "IFRS Foundation",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4498487615"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498487615"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
     },
     {
       "company": "IMPACT",
@@ -13464,6 +13781,32 @@
       }
     },
     {
+      "company": "Omterra",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4499650486"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499650486"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
       "company": "One Arrow Consulting Group",
       "sourceStatuses": [
         "resolved_observation",
@@ -15216,6 +15559,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "Pro-Recruitment Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4498702495"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498702495"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
     },
     {
       "company": "Progression Search",
@@ -17585,6 +17954,32 @@
       ]
     },
     {
+      "company": "SWEEP",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4500646624"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500646624"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
       "company": "Synergy Financial Advisers Ltd",
       "sourceStatuses": [
         "unlisted"
@@ -19154,7 +19549,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00",
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -19191,7 +19586,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-10T07:41:31.404176+00:00",
+      "observationAt": "2026-12-11T04:05:47.668272+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -19604,6 +19999,32 @@
           "note": "官网确认 Vodafone 为欧洲及非洲最大电信运营商之一，主营移动与宽带连接服务，非金融/招聘行业。"
         }
       ]
+    },
+    {
+      "company": "Waldom",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4499716181"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499716181"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
     },
     {
       "company": "Warees Investments",
@@ -20330,6 +20751,32 @@
       ]
     },
     {
+      "company": "中航安盟财产保险有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4499113090"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499113090"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
+    },
+    {
       "company": "亚能生物技术（深圳）有限公司",
       "sourceStatuses": [
         "resolved_observation",
@@ -20360,6 +20807,32 @@
       ],
       "remainingQuestion": null,
       "observedJobs": []
+    },
+    {
+      "company": "内蒙古优然牧业有限责任公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-11",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4498795709"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498795709"
+      ],
+      "observationAt": "2026-12-11T04:05:47.668272+00:00"
     },
     {
       "company": "北京中科晶上科技股份有限公司",
@@ -21002,5 +21475,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-10T07:42:24.974938+00:00"
+  "generatedAt": "2026-12-11T04:05:58.032394+00:00"
 }
