@@ -155,7 +155,6 @@ test('New Postings stacks each day by market in the same sand/sage/terracotta pa
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(html,/styles-refinement\.css\?v=closed-title-line-1/);
  assert.match(html,/home\.css\?v=[A-Za-z0-9._-]+/);
- assert.match(html,/New Postings: A Rolling 30-Day Snapshot/);
  assert.match(source,/const STACK=\["HK","SG","CN","OTHER"\];/,'daily columns stack in the regional chart order');
  assert.match(source,/class="rhythm-seg '\+r\.toLowerCase\(\)/);
  assert.doesNotMatch(source,/rhythm-avg|rhythm-avg-halo|rhythm-avg-label/,'there is no trailing average overlay in New Postings');
@@ -256,7 +255,8 @@ test('masthead and summary labels use natural case, while geography acronyms rem
   assert.ok(!html.includes(legacy),'unexpected all-caps label: '+legacy);
  }
  assert.match(html,/>CN<\/button>/);
- assert.match(html,/New Postings: A Rolling 30-Day Snapshot/);
+ assert.match(html,/<h3 id="postingsTitle">New Postings:<br>\s*A Rolling 30-Day Snapshot<\/h3>/,
+  'keep the rolling window on its own line after the New Postings colon');
  // Cache generations are independent of editorial case; require a versioned asset without freezing its generation.
  assert.match(html,/next-journey-masthead\.css\?v=mode-rail-\d+"/);
  assert.match(css,/\.nj-eyebrow\{[^}]*letter-spacing:\.045em/);
