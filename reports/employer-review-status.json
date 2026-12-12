@@ -1,22 +1,313 @@
 {
   "version": 1,
-  "sourceCommit": "49128580cdf21db0e6918ae977a84dc73db30022",
+  "sourceCommit": "c4569bdf2792672b8d1ebd3e754a83626774c3ee",
   "summary": {
-    "canonicalJobs": 15907,
-    "indexJobs": 15907,
-    "websiteJobs": 6149,
-    "trackedCompanies": 409,
-    "reviewQueue": 0,
+    "canonicalJobs": 15978,
+    "indexJobs": 15978,
+    "websiteJobs": 6070,
+    "trackedCompanies": 420,
+    "reviewQueue": 11,
     "deferredCompanies": 5,
     "deferredByStatus": {
       "inconclusive": 5
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 11
+    },
+    "queueBySource": {
+      "unlisted": 11
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "China Life Insurance (Overseas) Company Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4500139368"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500139368"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
+      "company": "CoffeeCan Capital Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4500120311"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500120311"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
+      "company": "CSI GLOBAL LTD",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4501367595"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501367595"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
+      "company": "FIEGE",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4500124181"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500124181"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
+      "company": "Finiti Partners",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4499145001"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499145001"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
+      "company": "Hoper Recruitment Ltd.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4500108196"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500108196"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
+      "company": "Moog Inc.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4501097689"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501097689"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
+      "company": "S64",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4501371372"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501371372"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
+      "company": "Snyk",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4501307891"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501307891"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
+      "company": "Stefanini Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4501060124"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501060124"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
+      "company": "妍丽化妆品(中国)有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4498797568"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498797568"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1103,7 +1394,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -4728,7 +5019,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -4968,6 +5259,32 @@
       }
     },
     {
+      "company": "China Life Insurance (Overseas) Company Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4500139368"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500139368"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
       "company": "CI&T",
       "sourceStatuses": [
         "unlisted"
@@ -5183,6 +5500,32 @@
           "note": "Official CMC Capital identifies portfolio investments and invested companies; observed USD fund finance position matches private equity."
         }
       }
+    },
+    {
+      "company": "CoffeeCan Capital Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4500120311"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500120311"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
     },
     {
       "company": "Cognition",
@@ -5946,6 +6289,32 @@
           "note": "官网确认 Crowne Plaza Hong Kong Causeway Bay 为香港铜锣湾五星级酒店（IHG 集团旗下），属酒店/旅游行业，非金融或招聘服务行业。"
         }
       ]
+    },
+    {
+      "company": "CSI GLOBAL LTD",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4501367595"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501367595"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
     },
     {
       "company": "Cursor",
@@ -7201,6 +7570,32 @@
       }
     },
     {
+      "company": "FIEGE",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4500124181"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500124181"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
       "company": "figment",
       "sourceStatuses": [
         "resolved_observation",
@@ -7350,6 +7745,32 @@
           "note": "Official Financial Planning Standards Board provides financial-planning standards and certification."
         }
       }
+    },
+    {
+      "company": "Finiti Partners",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4499145001"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499145001"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
     },
     {
       "company": "Finmo",
@@ -8073,7 +8494,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -9490,6 +9911,32 @@
           "note": "怡和集团官网确认 Hongkong Land 为物业发展、投资与管理集团，管理超 500 亿美元资产"
         }
       ]
+    },
+    {
+      "company": "Hoper Recruitment Ltd.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4500108196"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500108196"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
     },
     {
       "company": "Horizon Insights",
@@ -12931,6 +13378,32 @@
           "note": "官网确认 Momenta 2016 年成立，为自动驾驶/物理 AI 公司，已于港交所上市，主营智驾系统研发与量产，非目标行业。"
         }
       ]
+    },
+    {
+      "company": "Moog Inc.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4501097689"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501097689"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
     },
     {
       "company": "Moon Talent",
@@ -16812,6 +17285,32 @@
       ]
     },
     {
+      "company": "S64",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4501371372"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501371372"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
       "company": "Scovai",
       "sourceStatuses": [
         "resolved_observation",
@@ -17377,6 +17876,32 @@
       }
     },
     {
+      "company": "Snyk",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4501307891"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501307891"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
       "company": "SolarStone Group",
       "sourceStatuses": [
         "resolved_observation",
@@ -17655,6 +18180,32 @@
           "note": "Exact job describes proprietary and flow carbon trading book in merchant trading business; group official Singapore site identifies internal commodities trading, and Talent profile identifies Stavian Group, not external placement."
         }
       }
+    },
+    {
+      "company": "Stefanini Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4501060124"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501060124"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
     },
     {
       "company": "StepStone Group",
@@ -19448,7 +19999,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -19485,7 +20036,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-11T04:05:47.668272+00:00",
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -20975,6 +21526,32 @@
       ]
     },
     {
+      "company": "妍丽化妆品(中国)有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-12",
+      "observedFirstOn": "2026-12-11",
+      "observedLastOn": "2026-12-11",
+      "observedJobIds": [
+        "4498797568"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498797568"
+      ],
+      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+    },
+    {
       "company": "威巴克(上海)贸易有限公司",
       "sourceStatuses": [
         "unlisted"
@@ -21434,5 +22011,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-11T04:08:46.837401+00:00"
+  "generatedAt": "2026-12-12T04:05:59.311927+00:00"
 }
