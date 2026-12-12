@@ -272,14 +272,11 @@
     if(!mobileBadge){
       mobileBadge=document.createElement('span');
       mobileBadge.className='salary-ref salary-ref-mobile';
-      const anchor=detail?.querySelector('.job-jd-toggle')||detail?.querySelector('details.job-jd')||detail?.querySelector('.job-right-mobile');
-      if(anchor) anchor.parentNode.insertBefore(mobileBadge,anchor); else (detail||company.sub).appendChild(mobileBadge);
     }
-
-    if(detail&&mobileBadge){
-      const anchor=detail.querySelector('.job-jd-toggle')||detail.querySelector('details.job-jd')||detail.querySelector('.job-right-mobile');
-      if(anchor && mobileBadge!==anchor) anchor.parentNode.insertBefore(mobileBadge,anchor);
-    }
+    // Salary shares the metadata row even when the role has no description.
+    const row=detail?.querySelector('.job-jd-row')||detail||company.sub;
+    const anchor=row.querySelector('.job-jd-toggle,details.job-jd,.closed-date,.job-right-mobile');
+    if(mobileBadge.parentNode!==row||mobileBadge.nextSibling!==anchor)row.insertBefore(mobileBadge,anchor);
     for(const badge of [desktopBadge,mobileBadge]){
       badge.classList.toggle('has-history',history.length>0);
       badge.replaceChildren();

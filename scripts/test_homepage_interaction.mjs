@@ -490,6 +490,8 @@ async function mobileDisclosure(browser,engine){
   ...(i===1?{jobStatus:'expired',expiredAt:'2026-12-11T17:00:00Z'}:{}),
   salary:['30-55k','40-70k',''][i],salaryHistory:i===1?['18-30k','35-50k']:[]
  }));
+ jobs.push({...jobs[1],city:'Changzhou-Wuxi-Suzhou Metropolitan Area',link:'https://www.linkedin.com/jobs/view/4444304390',salaryHistory:[]},
+  {...jobs[1],city:'',link:'https://www.linkedin.com/jobs/view/4444304391',hasJd:false,salaryHistory:[]});
  const {context,page,errors,timing}=await open(browser,{width,touch:true,reducedMotion:'reduce',jobIndex:{...index,jobs}});
  try{
   await page.route('**/jd-parts/*.json',route=>route.fulfill({json:{details:{
@@ -503,24 +505,29 @@ async function mobileDisclosure(browser,engine){
    const rows=await page.locator('#jobs .job').evaluateAll(items=>items.map(row=>{
     const rect=q=>row.querySelector(q)?.getBoundingClientRect();
     const city=rect('.job-city'),salary=rect('.salary-ref-mobile'),jd=rect('.job-jd-toggle');
-    const historyBelow=!!row.querySelector('.salary-ref-mobile.has-history')&&innerWidth<=480;
+    const historyBelow=(!!row.querySelector('.salary-ref-mobile.has-history')&&innerWidth<=480)||
+     (innerWidth<360&&!!city&&!!salary&&!!jd&&row.classList.contains('expired'));
     const inline=historyBelow?null:salary;
     const centers=[city,inline,jd].filter(Boolean).map(b=>b.top+b.height/2);
     const stamp=row.querySelector('.job-jd-row>.closed-date');
     const date=stamp?.getBoundingClientRect();
     const tag=rect('.job-right-mobile .tag');
+    if(!jd)return {noJD:true,aligned:Math.abs(date.right-tag.right)<1&&date.left>=salary.right&&
+      Math.abs(date.top+date.height/2-salary.top-salary.height/2)<1,closed:stamp.textContent};
     return {delta:Math.max(...centers)-Math.min(...centers),gap:jd.left-(inline||city).right,width:jd.width,
      room:(!inline||city.right<=inline.left)&&(!historyBelow||salary.top>=city.bottom),
      closed:stamp?.textContent,aligned:!stamp||Math.abs(date.right-tag.right)<1&&date.left>=jd.right,
      overflow:document.documentElement.scrollWidth-innerWidth};
    }));
-   assert.equal(rows.length,3);
-   assert.deepEqual(rows.map(r=>r.closed).filter(Boolean),['12 Dec']);
+   assert.equal(rows.length,5);
+   assert.deepEqual(rows.map(r=>r.closed).filter(Boolean),['12 Dec','12 Dec','12 Dec']);
+   assert.ok(rows.find(r=>r.noJD)?.aligned,'salary stays beside the date without a JD');
    for(const row of rows){
+    if(row.noJD)continue;
     assert.ok(row.delta<.75&&row.width>=44&&row.room&&row.overflow<=1,engine+' '+w+' city, salary and JD: '+JSON.stringify(row));
     assert.ok(row.gap>=0&&row.gap<=8&&row.aligned,'inline disclosure follows metadata, date at right: '+JSON.stringify(row));
    }
-   return Math.max(...rows.map(r=>r.delta));
+   return Math.max(...rows.map(r=>r.delta??0));
   };
   const offsets=[];
   for(const w of [320,360,390,430,720])offsets.push(await measure(w));
@@ -537,7 +544,7 @@ async function mobileDisclosure(browser,engine){
   await page.setViewportSize({width:844,height:390});
   await card.locator('details[open] summary').waitFor();
   await card.locator('.job-jd-analytics').waitFor();
-  const closedRow=page.locator('.job.expired');
+  const closedRow=page.locator('.job.expired').first();
   await closedRow.hover();
   const dateCheck=await closedRow.evaluate(el=>{
    const stamp=el.querySelector('.job-meta-end .closed-date');
