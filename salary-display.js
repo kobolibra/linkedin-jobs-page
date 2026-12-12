@@ -172,6 +172,9 @@
     parent.insertBefore(toggle,details);
     if(body)parent.insertBefore(body,details);
     details.remove();
+    // A virtualized row may restore details.open before this observer runs.
+    // Its native toggle event cannot reach the list after detachment.
+    if(open)window.hydrateJd?.(article);
   };
   host.addEventListener('click',event=>{
     const toggle=event.target?.closest?.('.job-jd-toggle');
