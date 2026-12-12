@@ -53,7 +53,7 @@ RELEASE_PAGES = {
     '/': ('index.html', (
         'job-applications.js', 'job-applications.css', 'calendar-date.js', 'app.js',
         'employer-mode.js', 'next-journey-masthead.css', 'account.js', 'home.css',
-        'list-view.js', 'salary-display.js', 'market-width.js',
+        'list-view.js', 'salary-display.js', 'market-width.js', 'guestbook.js',
     )),
     '/about': ('about.html', ('about.css', 'about.js')),
 }

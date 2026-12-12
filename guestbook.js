@@ -117,6 +117,29 @@
   fab.innerHTML = BUBBLE + "<span>留言</span><b class=\"gb-unread\" id=\"gbUnread\" aria-label=\"新留言\"></b>";
   document.body.appendChild(fab);
 
+  // Keep the real controls and their event handlers. While the sticky list
+  // toolbar is visible, neither corner may cover a title, region or action.
+  const dock = document.querySelector("#roles .desk-actions");
+  const backToTop = document.getElementById("totop");
+  if (dock && backToTop && window.IntersectionObserver) {
+    const phone = matchMedia("(max-width:720px) and (min-height:541px)");
+    const bar = document.getElementById("roles");
+    let inView = false;
+    const placeActions = () => {
+      const destination = phone.matches && inView ? dock : document.body;
+      if (fab.parentNode === destination) return;
+      const focused = document.activeElement;
+      destination.append(fab, backToTop);
+      if (focused === fab || focused === backToTop) focused.focus({preventScroll:true});
+    };
+    const barVisibility = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      placeActions();
+    });
+    barVisibility.observe(bar);
+    phone.addEventListener("change", placeActions);
+  }
+
   // ===== 弹窗 =====
   const overlay = document.createElement("div");
   overlay.className = "gb-overlay";

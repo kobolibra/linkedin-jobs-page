@@ -33,7 +33,7 @@ def release_response(request, timeout=20):
         return Response((Path(subject.__file__).parents[1] / 'about.html').read_bytes())
     for name in ('job-applications.js', 'job-applications.css', 'calendar-date.js', 'app.js',
                  'employer-mode.js', 'next-journey-masthead.css', 'account.js', 'home.css',
-                 'list-view.js', 'salary-display.js', 'market-width.js', 'about.css', 'about.js'):
+                 'list-view.js', 'salary-display.js', 'market-width.js', 'guestbook.js', 'about.css', 'about.js'):
         if '/' + name in url:
             return Response((Path(subject.__file__).parents[1] / name).read_bytes())
     return Response((Path(subject.__file__).parents[1] / 'index.html').read_bytes())
@@ -107,7 +107,7 @@ class VerificationTests(unittest.TestCase):
                 subject.verify()
 
     def test_stale_reading_or_about_assets_block_release(self):
-        for name in ('home.css', 'list-view.js', 'salary-display.js', 'market-width.js', 'about.css', 'about.js'):
+        for name in ('home.css', 'list-view.js', 'salary-display.js', 'market-width.js', 'guestbook.js', 'about.css', 'about.js'):
             def fetch(request, **kwargs):
                 if request.full_url.startswith(subject.ORIGIN + '/' + name + '?'):
                     return Response(b'previous build')
