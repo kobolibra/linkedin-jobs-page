@@ -488,7 +488,7 @@ async function mobileDisclosure(browser,engine){
   link:'https://www.linkedin.com/jobs/view/'+(4444304387+i),
   firstSeen:'2026-07-24',jobStatus:'active',employerType:'direct_employer',hasJd:true,
   ...(i===1?{jobStatus:'expired',expiredAt:'2026-12-11T17:00:00Z'}:{}),
-  salary:['30-55k','40-70k',''][i],salaryHistory:i===1?['18-30k','35-50k']:[]
+  salary:['30-55k','40-70k·18薪',''][i],salaryHistory:i===1?['18-30k','35-50k']:[]
  }));
  jobs.push({...jobs[1],title:'Senior Relationship Manager, Institutional Sales and Client Service, Greater China',city:'Changzhou-Wuxi-Suzhou Metropolitan Area',link:'https://www.linkedin.com/jobs/view/4444304390',salaryHistory:[]},
   {...jobs[1],city:'',link:'https://www.linkedin.com/jobs/view/4444304391',hasJd:false,salaryHistory:[]});
@@ -506,13 +506,17 @@ async function mobileDisclosure(browser,engine){
     const rect=q=>row.querySelector(q)?.getBoundingClientRect();
     const city=rect('.job-city'),salary=rect('.salary-ref-mobile'),jd=rect('.job-jd-toggle');
     const centers=[city,salary,jd].filter(Boolean).map(b=>b.top+b.height/2);
+    const current=row.querySelector('.salary-ref-mobile .salary-current');
+    const line=current&&current.getBoundingClientRect();
+    const nowrap=!current||getComputedStyle(current).whiteSpace==='nowrap'&&current.scrollWidth<=current.clientWidth+1&&line.height<=17;
+
     const stamp=row.querySelector('.job-jd-row>.closed-date');
     const date=stamp?.getBoundingClientRect();
     const tag=rect('.job-right-mobile .tag');
     if(!jd)return {noJD:true,aligned:Math.abs(date.right-tag.right)<1&&date.left>=salary.right&&
-      Math.abs(date.top+date.height/2-salary.top-salary.height/2)<1,closed:stamp.textContent,salary:salary.toJSON(),date:date.toJSON(),tag:tag.toJSON()};
+      Math.abs(date.top+date.height/2-salary.top-salary.height/2)<1&&nowrap,closed:stamp.textContent,salary:salary.toJSON(),date:date.toJSON(),tag:tag.toJSON()};
     return {delta:Math.max(...centers)-Math.min(...centers),gap:jd.left-(salary||city).right,width:jd.width,
-     room:(!salary||!city||city.right<=salary.left+.5)&&(!salary||salary.width>24),
+     room:(!salary||!city||city.right<=salary.left+.5)&&(!salary||salary.width>24)&&nowrap,
      closed:stamp?.textContent,aligned:!stamp||Math.abs(date.right-tag.right)<1&&date.left>=jd.right,
      overflow:document.documentElement.scrollWidth-innerWidth};
    }));
@@ -539,8 +543,30 @@ async function mobileDisclosure(browser,engine){
   await measure(width);
   assert.ok(await body.evaluate(el=>el.getBoundingClientRect().width>=el.parentElement.clientWidth-2),'body spans the metadata grid');
   assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'13px');
-  assert.deepEqual(await page.locator('.salary-ref-mobile.has-history del').allTextContents(),['18-30k','35-50k']);
-  assert.equal(await page.locator('.salary-ref-mobile.has-history .salary-current').textContent(),'40-70k');
+  const metadataType=()=>card.evaluate(el=>{
+   const typography=q=>{const c=getComputedStyle(el.querySelector(q));return [c.color,c.fontFamily,c.fontSize,c.fontWeight,c.letterSpacing];};
+   return [typography('.job-city'),typography('.job-jd-toggle, .job-jd summary')];
+  });
+  let [cityInk,jdInk]=await metadataType();
+  assert.deepEqual(jdInk,cityInk,'mobile JD and its city use identical type and ink');
+  assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+  assert.equal(await body.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
+
+  const historyCard=page.locator('.job[data-id="ln:4444304388"]');
+  const pay=historyCard.locator('button.salary-ref-mobile');
+  const payPanel=historyCard.locator('.salary-history-panel');
+  assert.equal(await pay.locator('.salary-current').textContent(),'40-70k·18薪');
+  await payPanel.waitFor({state:'hidden'});
+  assert.equal(await pay.getAttribute('aria-expanded'),'false');
+  await measure(320);
+  await pay.tap();
+  await payPanel.waitFor();
+  assert.equal(await pay.getAttribute('aria-expanded'),'true');
+  assert.deepEqual(await payPanel.locator('del').allTextContents(),['18-30k','35-50k']);
+  await pay.tap();
+  await payPanel.waitFor({state:'hidden'});
+  await historyCard.screenshot({path:resolve(out,'salary-one-line-'+engine+'-320.png'),animations:'disabled'});
+  await measure(width);
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>el.nextElementSibling.className),'job-jd-toggle');
   await page.evaluate(()=>document.body.classList.add('compact'));
   await measure(320);
@@ -549,6 +575,8 @@ async function mobileDisclosure(browser,engine){
   await card.screenshot({path:resolve(out,'jd-open-'+engine+'.png'),animations:'disabled'});
   await page.setViewportSize({width:768,height:600});
   await card.locator('details[open] summary').waitFor();
+  [cityInk,jdInk]=await metadataType();
+  assert.deepEqual(jdInk,cityInk,'desktop JD and its city use identical type and ink');
   const wrapped=await page.locator('.job[data-id="ln:4444304390"]').evaluate(row=>{
    const title=row.querySelector('.job-title').getBoundingClientRect();
    return {height:title.height,gap:row.querySelector('.job-sub').getBoundingClientRect().top-title.bottom};
@@ -735,35 +763,57 @@ async function rolesPalette(browser,engine,theme){
  const {context,page,errors,timing}=await open(browser,{width:1280,theme,reducedMotion:'reduce'});
  try{
   const appearance=async css=>page.locator(css).evaluate(el=>{
-   const style=getComputedStyle(el);return [style.color,style.backgroundColor];
+   const c=getComputedStyle(el);return [c.color,c.backgroundColor];
   });
+  const borderless=async css=>{
+   const edges=await page.locator(css).evaluateAll(items=>items.map(el=>{
+    const c=getComputedStyle(el);return [c.borderTopWidth,c.borderRightWidth,c.borderBottomWidth,c.borderLeftWidth,c.boxShadow];
+   }));
+   assert.ok(edges.length>0);
+   for(const edge of edges)assert.deepEqual(edge,['0px','0px','0px','0px','none'],css+' has no resting border or inset ring');
+  };
   const all=await appearance('#regions [data-region="all"]');
   const idle=await appearance('#age');
-  assert.notDeepEqual(all,idle,'selection is visible beyond text weight');
+  assert.notDeepEqual(all,idle,'market selection is visible beyond text weight');
+  await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
+  const marketFills=new Set([all[1]]);
   for(const r of ['CN','HK','SG']){
-   const option=page.locator('#regions [data-region="'+r+'"]');
+   const selector='#regions [data-region="'+r+'"]',option=page.locator(selector);
    await option.click();
    assert.equal(await option.getAttribute('aria-selected'),'true');
-   assert.deepEqual(await appearance('#regions [data-region="'+r+'"]'),all,'market controls share selection palette');
+   const [ink,fill]=await appearance(selector);
+   const reference=await page.locator(selector).evaluate((el,region)=>{
+    const swatch=document.createElement('span');swatch.style.backgroundColor='var(--'+region.toLowerCase()+')';
+    el.append(swatch);const color=getComputedStyle(swatch).backgroundColor;swatch.remove();return color;
+   },r);
+   assert.equal(fill,reference,'selected market retains its original market color');
+   assert.notEqual(ink,fill);
+   marketFills.add(fill);
+   await borderless(selector);
   }
+  assert.equal(marketFills.size,4);
   await page.locator('#regions [data-region="all"]').click();
   await page.locator('#age').selectOption('0-6');
-  assert.deepEqual(await appearance('#age'),all);
+  const selection=await appearance('#age');
+  assert.notDeepEqual(selection,idle);
+  assert.notDeepEqual(selection,all,'ordinary filters do not borrow market colors');
   await page.locator('#densityToggle').click();
-  assert.deepEqual(await appearance('#densityToggle'),all);
+  assert.deepEqual(await appearance('#densityToggle'),selection);
   await page.locator('#kwToggle').click();
-  assert.deepEqual(await appearance('#kwToggle'),all);
+  assert.deepEqual(await appearance('#kwToggle'),selection);
   await page.locator('#kwInput').fill('example filter');
   await page.locator('#kwInput').press('Enter');
   await page.locator('#kwToggle').click();
   assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'false');
-  assert.deepEqual(await appearance('#kwToggle'),all,'applied keywords show as active even after collapse');
+  assert.deepEqual(await appearance('#kwToggle'),selection,'applied keywords show as active even after collapse');
+  await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
   await page.locator('#roles').screenshot({path:resolve(out,'roles-palette-'+engine+'-'+theme+'.png'),animations:'disabled'});
   await page.setViewportSize({width:390,height:844});
   await page.locator('#moreFilters').click();
-  assert.deepEqual(await appearance('#moreFilters'),all);
-  assert.deepEqual(await appearance('#age'),all);
-  assert.deepEqual(await appearance('#densityToggle'),all);
+  assert.deepEqual(await appearance('#moreFilters'),selection);
+  assert.deepEqual(await appearance('#age'),selection);
+  assert.deepEqual(await appearance('#densityToggle'),selection);
+  await borderless('#roles :is(.search input,.segmented,select,.pill,.seg,#moreFilters)');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),'phone has no page overflow');
   await page.locator('#roles').screenshot({path:resolve(out,'roles-palette-'+engine+'-390-'+theme+'.png'),animations:'disabled'});
   assert.deepEqual(errors,[]);

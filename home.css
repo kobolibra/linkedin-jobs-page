@@ -809,23 +809,23 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   body.jd-at-edge > :is(.gb-fab,#totop):not(:focus-visible){visibility:hidden;pointer-events:none}
 }
 
-/* Job desk: porcelain controls, one ink family for selection and reading.
-   Market colors describe data (tags/charts), not filter state. */
+/* Job desk: separate market identity from ordinary control selection.
+   A surface change is the only resting selection signal; outlines are for focus. */
 :root{
-  --desk-choice:#e8edf9;--desk-choice-ink:#2e4590;--desk-choice-edge:#b6c3e3;
-  --desk-pay:#edf0f4;--desk-pay-ink:#334660;--desk-pay-edge:#d6dfe9;
-  --desk-reader:#f5f7fa;--desk-reader-rule:#c4d0e2;--desk-reader-ink:#394c61;
+  --desk-choice:#e9edf0;--desk-choice-ink:#263850;
+  --desk-pay:#eeece7;--desk-pay-ink:#464440;--desk-pay-history:#67635d;
+  --desk-reader-ink:#394c61;
 }
 [data-theme="dark"]{
-  --desk-choice:#253950;--desk-choice-ink:#c8ddff;--desk-choice-edge:#59799d;
-  --desk-pay:#233648;--desk-pay-ink:#d9e3ed;--desk-pay-edge:#3b526a;
-  --desk-reader:#1b2b3b;--desk-reader-rule:#4d627a;--desk-reader-ink:#cbd5df;
+  --desk-choice:#2b3e4e;--desk-choice-ink:#e2eaf0;
+  --desk-pay:#2c333a;--desk-pay-ink:#e2ded6;--desk-pay-history:#b3aea6;
+  --desk-reader-ink:#cbd5df;
 }
 /* Job search. Results on the left, actions on the right. */
 #roles{
   --control-height:36px;
   --filter-face:var(--surface);
-  --filter-depth:0 1px 2px rgba(21,42,72,.045);
+  --region-on-ink:#fff;
   padding:12px 0 14px;border-block:1px solid var(--h-rule-soft);
   background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;
 }
@@ -845,19 +845,18 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   background:radial-gradient(circle at 7.5px center,var(--surface) 5px,transparent 5.7px),var(--h-muted);
 }
 #roles .active-only-toggle[aria-pressed="true"]::before{
-  background:radial-gradient(circle at 18.5px center,var(--bg) 5px,transparent 5.7px),var(--desk-choice-ink);
+  background:radial-gradient(circle at 18.5px center,var(--nj-on-action) 5px,transparent 5.7px),var(--nj-action);
 }
 #roles .active-only-toggle:hover{color:var(--h-ink)}
 #clearFilters{min-height:32px;white-space:nowrap}
 #roles .blocked-bar.show{margin-top:0;padding-right:0}
 /* One surface and optical baseline for the entire set of filters. */
 [data-theme="dark"] #roles{
-  --filter-face:var(--surface);
-  --filter-depth:0 1px 2px rgba(0,0,0,.12)
+  --region-on-ink:var(--bg)
 }
 #roles :is(.search input,select.ctrl,.segmented,.pill,.kw-form input,:where(#moreFilters)){
-  box-sizing:border-box;height:var(--control-height);border:1px solid var(--h-rule-soft);border-radius:var(--control-radius);
-  background-color:var(--filter-face);color:var(--h-body);box-shadow:var(--filter-depth);
+  box-sizing:border-box;height:var(--control-height);border:0;border-radius:var(--control-radius);
+  background-color:var(--filter-face);color:var(--h-body);box-shadow:none;
   -webkit-backdrop-filter:none;backdrop-filter:none
 }
 #roles .search input{padding:0 34px;color:var(--h-ink);font-size:13px}
@@ -889,17 +888,25 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #roles :is(.seg:not(.active),.city-filter.is-default):hover{background-color:var(--h-control);color:var(--h-ink)}
   #roles :is(.pill,select.ctrl,#moreFilters):hover{background-color:var(--h-control);color:var(--h-ink)}
 }
-#roles .toolbar-inner :is(.pill.active,.pill[aria-pressed="true"],.pill[aria-expanded="true"],select.ctrl.on,#moreFilters[aria-expanded="true"]),
-#roles #regions :is(.seg.active,.seg[aria-selected="true"],.city-filter.on){
-  background-color:var(--desk-choice);color:var(--desk-choice-ink);font-weight:650;
-  box-shadow:inset 0 0 0 1px var(--desk-choice-edge);transition:none
+#roles .toolbar-inner :is(.pill.active,.pill[aria-pressed="true"],.pill[aria-expanded="true"],select.ctrl.on,#moreFilters[aria-expanded="true"]){
+  background-color:var(--desk-choice);color:var(--desk-choice-ink);font-weight:600;
+  border:0;box-shadow:none;transition:none
+}
+#roles #regions .seg[data-region="CN"]{--region-on:var(--cn)}
+#roles #regions .seg[data-region="HK"]{--region-on:var(--hk)}
+#roles #regions .seg[data-region="SG"]{--region-on:var(--sg)}
+#roles #regions .seg:is(.active,[aria-selected="true"]){
+  background:var(--region-on);color:var(--region-on-ink);font-weight:650;
+  border:0;box-shadow:none;transition:none
+}
+#roles #regions .seg[data-region="all"]{--region-on:var(--nj-action);--region-on-ink:var(--nj-on-action)}
+#roles #regions .city-filter.on{
+  color:var(--r-cn-ink);background-color:var(--cn-bg);border:0;box-shadow:none;font-weight:600
 }
 #roles .pill.active .star-ic{fill:currentColor}
-#roles .active-only-toggle[aria-pressed="true"]{color:var(--desk-choice-ink)}
 #roles :is(input,select,button):focus-visible{outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none}
 #roles :is(.search input,.kw-form input):focus{
-  outline:2px solid var(--h-accent);outline-offset:-1px;
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--h-accent) 10%,transparent)
+  outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none
 }
 #moreFilters{display:none}
 #jobs .day-head{border-bottom-color:var(--day-rule);padding-bottom:10px}
@@ -910,15 +917,15 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #jobs .job .job-title:focus-visible,#jobs .job .job-sub:focus-visible,#jobs .job summary:focus-visible{outline:2px solid var(--h-accent);outline-offset:3px}
 #jobs .job .job-sub-link{color:var(--h-body);font-weight:500}
 #jobs .job .salary-ref{
-  box-sizing:border-box;align-items:center;min-height:20px;padding:1px 6px;
-  background:var(--desk-pay);color:var(--desk-pay-ink);font:560 11px/1.45 var(--sans);
-  font-variant-numeric:tabular-nums;letter-spacing:0;border:1px solid var(--desk-pay-edge);border-radius:5px
+  box-sizing:border-box;align-items:center;min-height:19px;padding:1px 6px;
+  background:var(--desk-pay);color:var(--desk-pay-ink);font:500 11px/1.45 var(--sans);
+  font-variant-numeric:tabular-nums;letter-spacing:0;border:0;border-radius:4px
 }
 #jobs .salary-ref-desktop{display:inline-flex;max-width:min(28vw,260px);white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
-#jobs .salary-ref-mobile{display:none}
+#jobs .salary-ref-mobile,#jobs .salary-history-panel{display:none}
 #jobs .salary-ref-desktop.has-history{gap:6px}
-#jobs .job .salary-ref del{color:var(--h-muted)}
-#jobs .salary-current{font-weight:650}
+#jobs .job .salary-ref del{color:var(--desk-pay-history);text-decoration-thickness:1px}
+#jobs .salary-current{font-weight:550}
 #jobs .job-company-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #jobs .job .closed-date{font:500 11.5px/18px var(--sans);font-variant-numeric:tabular-nums;color:var(--h-muted);white-space:nowrap;text-align:right}
 #jobs .job-jd-row>.closed-date{display:none}
@@ -933,10 +940,14 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #jobs .job .job-city{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #jobs .job .age{color:var(--h-muted);font:500 11.5px var(--sans);font-variant-numeric:tabular-nums}
 #jobs .job .tag{background:color-mix(in srgb,var(--r-dot) 10%,var(--surface));border-radius:4px;font:650 10.5px/1.4 var(--sans);letter-spacing:.035em}
-/* One disclosure beside its metadata, with the same arrow on both engines. */
+/* City and JD are peers: the chevron, not a second font or color,
+   identifies the action. Keep the larger tap target independent of type. */
+#jobs .job .job-city,
 #jobs :is(.job-jd summary,.job-jd-toggle){
-  display:inline-flex;align-items:center;gap:5px;position:relative;
-  color:var(--desk-choice-ink);font:650 11.5px/18px var(--sans);letter-spacing:.035em;
+  color:var(--h-muted);font:400 12px/18px var(--sans);letter-spacing:0
+}
+#jobs :is(.job-jd summary,.job-jd-toggle){
+  display:inline-flex;align-items:center;gap:4px;position:relative;
   white-space:nowrap;cursor:pointer
 }
 #jobs .job-jd summary{height:20px}
@@ -952,20 +963,18 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #jobs .job-jd-toggle::after{content:"";position:absolute;inset:-9px 0}
 #jobs .job-jd-toggle:focus-visible{outline:2px solid var(--h-accent);outline-offset:2px}
 #jobs :is(.job-jd-toggle,.job-jd summary)::before{
-  content:"";order:1;box-sizing:border-box;width:11px;height:10px;border:0;flex:none;
+  content:"";order:1;box-sizing:border-box;width:9px;height:9px;border:0;flex:none;
   background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M2 3l4 4 4-4' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat
 }
 #jobs .job-jd[open] summary::before,#jobs .job-jd-toggle[aria-expanded="true"]::before{transform:rotate(180deg)}
-#jobs .job-jd[open] summary,#jobs .job-jd-toggle[aria-expanded="true"]{color:var(--desk-choice-ink)}
-#jobs .job-jd-toggle[aria-expanded="true"]{background:var(--desk-choice)}
 @media(prefers-reduced-motion:no-preference){
   #jobs :is(.job-jd-toggle,.job-jd summary)::before{transition:transform .16s ease-out}
 }
 #jobs .job-jd summary:hover .jd-label{text-decoration:underline;text-underline-offset:3px}
 #jobs .job-jd-text:not(:empty){
-  box-sizing:border-box;order:9;margin:9px 0 4px;padding:13px 16px;
-  background:var(--desk-reader);border:0;border-inline-start:2px solid var(--desk-reader-rule);
-  border-radius:0 6px 6px 0;color:var(--desk-reader-ink);
+  box-sizing:border-box;order:9;margin:8px 0 3px;padding:10px 0 3px;
+  background:transparent;border:0;border-top:1px solid var(--h-rule-soft);
+  color:var(--desk-reader-ink);
   font:400 .8125rem/1.6 var(--sans);letter-spacing:0;overflow-wrap:anywhere
 }
 #jobs .job-jd-text :is(ul,ol){margin-block:6px 11px}
@@ -1031,31 +1040,41 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #roles .toolbar-inner:not(.show-filters)>:is(#age,.comp-group,.pill){display:none}
   #roles:has(.kw-panel.open),#roles:has(.blocked-bar.open){max-height:70dvh;overflow-y:auto}
   #jobs .day-date{font-size:18px}
-  /* One visual order on every phone: city, salary, JD, closed date.
-     Long values wrap within their own slot, never onto a later grid row. */
+  /* On phones the city, current salary, JD, and date share one line.
+     Keep the complete history available without breaking the salary badge. */
   #jobs .job-jd-row{
-    display:grid;grid-template-columns:minmax(0,max-content) minmax(0,max-content) max-content minmax(0,1fr) max-content;
+    display:grid;grid-template-columns:minmax(0,max-content) max-content max-content minmax(0,1fr) max-content;
     column-gap:0;align-items:center;max-width:100%
   }
   #jobs .job-jd-row:not(:empty){margin-top:3px}
   #jobs .job .job-city{
-    grid-column:1;grid-row:1;margin:0;max-width:none;line-height:16px;
-    overflow-wrap:anywhere;white-space:normal;color:var(--h-muted)
+    grid-column:1;grid-row:1;margin:0;max-width:none;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--h-muted)
   }
   #jobs .salary-ref-desktop{display:none}
   #jobs .job .salary-ref-mobile{
-    display:inline-flex;grid-column:2;grid-row:1;justify-self:start;margin:0;min-width:0;max-width:100%;
-    flex-wrap:wrap;gap:1px 5px;line-height:14px;white-space:normal;overflow-wrap:anywhere
+    display:inline-flex;grid-column:2;grid-row:1;justify-self:start;margin:0;min-width:0;
+    max-width:min(42vw,150px);gap:4px;line-height:14px;white-space:nowrap
   }
-  #jobs .salary-ref-mobile>*{min-width:0}
-  #jobs .job-city + .salary-ref-mobile{margin-inline-start:7px;max-width:calc(100% - 7px)}
+  #jobs .salary-ref-mobile .salary-current{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #jobs button.salary-ref-mobile{appearance:none;cursor:pointer}
+  #jobs button.salary-ref-mobile:focus-visible{outline:2px solid var(--h-accent);outline-offset:2px}
+  #jobs .salary-caret{width:4px;height:4px;flex:none;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-1px) rotate(45deg)}
+  #jobs button.salary-ref-mobile[aria-expanded="true"] .salary-caret{transform:translateY(1px) rotate(225deg)}
+  #jobs .salary-history-panel:not([hidden]){
+    display:flex;flex-wrap:wrap;gap:3px 9px;grid-column:1/-1;grid-row:2;
+    padding:5px 0 3px;color:var(--h-muted);font:400 11px/1.5 var(--sans);
+    font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+  }
+  #jobs .salary-history-panel span:last-child{color:var(--h-body)}
+  #jobs .job-city + .salary-ref-mobile{margin-inline-start:6px}
   #jobs .job-jd-toggle,#jobs .job-jd summary{grid-column:3;grid-row:1;justify-self:start}
-  #jobs :is(.job-city,.salary-ref-mobile) + :is(.job-jd-toggle,.job-jd){margin-inline-start:5px}
+  #jobs :is(.job-city,.salary-ref-mobile,.salary-history-panel) + :is(.job-jd-toggle,.job-jd){margin-inline-start:5px}
   #jobs .job-jd-row>.closed-date{display:block;grid-column:5;grid-row:1;padding-left:6px;justify-self:end}
-  #jobs .job-jd-text,#jobs .jev-analysis-tools{grid-column:1/-1;grid-row:2;order:9}
+  #jobs .job-jd-text,#jobs .jev-analysis-tools{grid-column:1/-1;grid-row:3;order:9}
   #jobs .job-jd-toggle ~ .job-jd-text{display:none}
   #jobs .job-jd-toggle[aria-expanded="true"] ~ .job-jd-text{display:block}
-  #jobs .job-jd-text:not(:empty){padding:10px 11px;margin:6px 0 3px}
+  #jobs .job-jd-text:not(:empty){padding:9px 0 3px;margin:6px 0 3px}
   #jobs .job-jd summary::after{inset:-9px -5px}
   #jobs .job-jd summary{min-height:26px}
   #jobs .job-sub{display:flex;align-items:center;min-width:0}
