@@ -13,7 +13,7 @@
     toggle?.setAttribute('aria-label', label);
     toggle?.setAttribute('title', label);
     toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#132333' : '#eff0ef');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#132333' : '#f6f7f9');
   };
   apply(explicit ? saved : system?.matches ? 'dark' : 'light');
   system?.addEventListener('change', event => { if (!explicit) apply(event.matches ? 'dark' : 'light'); });

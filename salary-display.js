@@ -141,6 +141,40 @@
   // mobile so the arrow/body cannot be reordered when cached JEV tools mount.
   const mobile=window.matchMedia?.('(max-width:720px)');
   const disclosures=new WeakMap();
+
+  // Observe just the expanded descriptions. Corner tools must not cover
+  // text while reading, but should return as soon as it clears the edge.
+  const nearEdge=new Set();
+  let edgeObserver;
+  const updateCorners=()=>document.body.classList.toggle('jd-at-edge',nearEdge.size>0);
+  const watchDescription=(body,open)=>{
+    if(!edgeObserver||!body)return;
+    if(open)edgeObserver.observe(body);
+    else{
+      edgeObserver.unobserve(body);
+      if(nearEdge.delete(body))updateCorners();
+    }
+  };
+  const resetEdge=()=>{
+    edgeObserver?.disconnect();edgeObserver=null;
+    nearEdge.clear();updateCorners();
+    if(innerWidth>1120||!window.IntersectionObserver)return;
+    edgeObserver=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(entry.isIntersecting&&entry.target.isConnected)nearEdge.add(entry.target);
+        else nearEdge.delete(entry.target);
+        if(!entry.target.isConnected)edgeObserver?.unobserve(entry.target);
+      }
+      updateCorners();
+    },{rootMargin:'-'+Math.max(0,innerHeight-84)+'px 0px 0px 0px'});
+    host.querySelectorAll('details.job-jd[open] .job-jd-text,.job-jd-toggle[aria-expanded="true"] ~ .job-jd-text').forEach(body=>watchDescription(body,true));
+  };
+  resetEdge();
+  window.addEventListener('resize',resetEdge,{passive:true});
+  host.addEventListener('toggle',event=>{
+    const el=event.target;
+    if(el.matches('details.job-jd'))watchDescription(el.querySelector('.job-jd-text'),el.open);
+  },true);
   const upgradeJd=article=>{
     // Reuse the same body on rotation, including in-flight and cached JDs.
     const saved=disclosures.get(article);
@@ -155,7 +189,10 @@
       disclosures.delete(article);
       return;
     }
-    if(saved)return;
+    if(saved){
+      watchDescription(saved.body,saved.toggle.getAttribute('aria-expanded')==='true');
+      return;
+    }
     const details=article.querySelector('details.job-jd');
     if(!details)return;
     const parent=details.parentNode;
@@ -174,13 +211,14 @@
     details.remove();
     // A virtualized row may restore details.open before this observer runs.
     // Its native toggle event cannot reach the list after detachment.
-    if(open)window.hydrateJd?.(article);
+    if(open){watchDescription(body,true);window.hydrateJd?.(article);}
   };
   host.addEventListener('click',event=>{
     const toggle=event.target?.closest?.('.job-jd-toggle');
     if(!toggle||!host.contains(toggle))return;
     event.preventDefault();
     const open=toggle.getAttribute('aria-expanded')==='true';
+    watchDescription(toggle.parentElement.querySelector('.job-jd-text'),!open);
     toggle.setAttribute('aria-expanded',open?'false':'true');
     toggle.setAttribute('aria-label',open?'展开职位描述':'收起职位描述');
   });
@@ -234,14 +272,11 @@
     if(!mobileBadge){
       mobileBadge=document.createElement('span');
       mobileBadge.className='salary-ref salary-ref-mobile';
-      const anchor=detail?.querySelector('.job-jd-toggle')||detail?.querySelector('details.job-jd')||detail?.querySelector('.job-right-mobile');
-      if(anchor) anchor.parentNode.insertBefore(mobileBadge,anchor); else (detail||company.sub).appendChild(mobileBadge);
     }
-
-    if(detail&&mobileBadge){
-      const anchor=detail.querySelector('.job-jd-toggle')||detail.querySelector('details.job-jd')||detail.querySelector('.job-right-mobile');
-      if(anchor && mobileBadge!==anchor) anchor.parentNode.insertBefore(mobileBadge,anchor);
-    }
+    // Salary shares the metadata row even when the role has no description.
+    const row=detail?.querySelector('.job-jd-row')||detail||company.sub;
+    const anchor=row.querySelector('.job-jd-toggle,details.job-jd,.closed-date,.job-right-mobile');
+    if(mobileBadge.parentNode!==row||mobileBadge.nextSibling!==anchor)row.insertBefore(mobileBadge,anchor);
     for(const badge of [desktopBadge,mobileBadge]){
       badge.classList.toggle('has-history',history.length>0);
       badge.replaceChildren();

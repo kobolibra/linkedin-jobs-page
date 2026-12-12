@@ -3,6 +3,7 @@ name: Lifecycle and JEV regression tests
 on:
   pull_request:
     paths:
+      - 'scripts/install_browser_tests.sh'
       - 'scripts/jobspy/**'
       - 'scripts/audit_project.py'
       - 'scripts/test_audit_project.py'
@@ -167,8 +168,7 @@ jobs:
           python -m unittest discover -s scripts -p test_verify_application_assets.py
       - name: Check My Journey in headless Chromium across light, dark and mobile
         run: |
-          npm install --ignore-scripts --no-save playwright@1.56.1
-          npx playwright install --with-deps chromium
+          bash scripts/install_browser_tests.sh chromium
           node scripts/test_application_journey_visual.mjs
           node scripts/test_market_width_browser.mjs
           node scripts/test_employer_mode_browser.mjs

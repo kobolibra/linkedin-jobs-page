@@ -633,17 +633,26 @@ function render(rows,days){
   },{threshold:0.01});
   visibilityObserver.observe(rootEl.closest('.ac-col-market')||rootEl);
  }
- if(typeof ResizeObserver==='function'){
-  sizeObserver=new ResizeObserver(()=>{
-   const size=Math.round(board.getBoundingClientRect().width)+'x'+Math.round(board.getBoundingClientRect().height);
+ // Never rebuild tiles inside a resize notification. A breakpoint may
+ // also change the footer height and other charts during the same layout.
+ let sizeFrame=0;
+ function queueSize(){
+  if(sizeFrame)return;
+  sizeFrame=requestAnimationFrame(()=>{
+   sizeFrame=0;
+   if(!board.isConnected)return;
+   const box=board.getBoundingClientRect();
+   if(!box.width||!box.height)return;
+   const size=Math.round(box.width)+'x'+Math.round(box.height);
    if(size!==lastSize){finishDissolve();draw();}
   });
+ }
+ if(typeof ResizeObserver==='function'){
+  sizeObserver=new ResizeObserver(queueSize);
   sizeObserver.observe(board);
- }else if(root?.addEventListener)listen(root,'resize',()=>{
-  const size=Math.round(board.getBoundingClientRect().width)+'x'+Math.round(board.getBoundingClientRect().height);
-  if(size!==lastSize){finishDissolve();draw();}
- });
+ }else if(root?.addEventListener)listen(root,'resize',queueSize);
  rootEl._mwPlaybackCleanup=()=>{
+  cancelAnimationFrame(sizeFrame);
   clearPlayTimer();clearManualTimer();finishDissolve();stopMarker();events.abort();
   visibilityObserver?.disconnect();sizeObserver?.disconnect();
  };
