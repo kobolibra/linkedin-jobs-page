@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-12T04:10:48.389162+00:00",
+    "checkedAt": "2026-12-12T10:01:56.580726+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-12T04:10:52.532243+00:00",
+    "checkedAt": "2026-12-12T10:02:02.427958+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14687,5 +14687,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGxw8ejZKpVTA/company-logo_100_100/company-logo_100_100/0/1689014804966/stefanini_logo?e=2147483647&v=beta&t=ZgCkEgGOyh5XcQK7C6kLGcvIcvNmYVbt5bER4zih024",
     "companyUrl": "https://br.linkedin.com/company/stefanini",
     "sourceJobId": "4501060124"
+  },
+  "anchor conzult": {
+    "name": "Anchor Conzult",
+    "checkedAt": "2026-12-12T10:01:52.326176+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "3a4076885059ee8e33ed2d5a.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQFL0QzaWXewMg/company-logo_100_100/B4EZY.U.ofHMAQ-/0/1744802410871/anchor_conzult_logo?e=2147483647&v=beta&t=oIal4bC0D4LXkMLIubiUa9JiM-7SSSjIYkBSPG-I4-o",
+    "companyUrl": "https://uk.linkedin.com/company/anchor-conzult",
+    "sourceJobId": "4501386203"
+  },
+  "onto innovation": {
+    "name": "Onto Innovation",
+    "checkedAt": "2026-12-12T10:01:53.664424+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "9aaad67f782e0a7428629dd5.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQG5-jBRyUdjow/company-logo_100_100/company-logo_100_100/0/1630577312562?e=2147483647&v=beta&t=lqVc8oxBfnrUJpmD0TNcFUSUEyTK5kCoPYS17T3ukto",
+    "companyUrl": "https://www.linkedin.com/company/onto-innovation",
+    "sourceJobId": "4457739319"
   }
 }
