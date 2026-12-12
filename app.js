@@ -1465,7 +1465,31 @@ function showScopeError(error){
       retry.type='button';retry.textContent='重新加载';retry.onclick=()=>location.reload();emptyEl.appendChild(retry);}
 }
 async function startJobScope(){
-  try{const raw=await jobsIndexDocument;masterJobsDocument=raw;jobsDataReceived=true;await window.__appCoreReady;jobsCoreReady=true;await renderJobScope(raw,currentMode());}catch(error){showScopeError(error);}
+  // Native fragment navigation runs against an empty chart frame. Realign
+  // once the initial figures have height, unless the reader has moved on.
+  const linked=location.hash==="#roles"&&performance.getEntriesByType("navigation")[0]?.type!=="back_forward";
+  const input=new AbortController();
+  if(linked){
+    for(const event of ["wheel","touchstart","pointerdown","keydown"]){
+      window.addEventListener(event,()=>input.abort(),{passive:true,signal:input.signal});
+    }
+  }
+  try{
+    const raw=await jobsIndexDocument;
+    masterJobsDocument=raw;
+    jobsDataReceived=true;
+    await window.__appCoreReady;
+    jobsCoreReady=true;
+    await renderJobScope(raw,currentMode());
+    if(linked){
+      await document.fonts.ready;
+      await new Promise(resolve=>requestAnimationFrame(resolve));
+      if(!input.signal.aborted&&location.hash==="#roles"){
+        document.getElementById("roles").scrollIntoView({behavior:"instant",block:"start"});
+      }
+    }
+  }catch(error){showScopeError(error);}
+  finally{input.abort();}
 }
 window.addEventListener('employermodechange',event=>{
   if(!jobsCoreReady||!masterJobsDocument)return;

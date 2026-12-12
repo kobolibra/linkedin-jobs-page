@@ -13,7 +13,7 @@ const out=resolve(root,'artifacts/homepage-interaction');mkdirSync(out,{recursiv
 const mime={'.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
 const evidence=[];
 
-async function open(browser,{width,theme='light',touch=false,reducedMotion='no-preference',jobIndex=index}){
+async function open(browser,{width,theme='light',touch=false,reducedMotion='no-preference',jobIndex=index,fragment=''}){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,colorScheme:theme,locale:'zh-CN',timezoneId:'Asia/Shanghai',hasTouch:touch,isMobile:touch&&width<=720,reducedMotion});
  await context.addInitScript(t=>{try{localStorage.setItem('theme',t);}catch{}},theme);
  const page=await context.newPage(),errors=[];
@@ -42,7 +42,7 @@ async function open(browser,{width,theme='light',touch=false,reducedMotion='no-p
   return route.fulfill({status:404,body:''});
  });
  const t0=Date.now();
- await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ await page.goto(base+'/'+fragment,{waitUntil:'domcontentloaded'});
  await page.waitForSelector('#dist svg',{state:'attached',timeout:30000});
  const charts=Date.now()-t0;
  await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&document.querySelector('#jobs .job'),null,{timeout:30000});
@@ -526,8 +526,11 @@ async function jdDisclosure(browser,engine){
 // Check real hit areas, the link between headline definitions and the rows,
 // and the folded layout on both sides of the toolbar breakpoint.
 async function boardShortcuts(browser,engine,width){
- const {context,page,errors,timing}=await open(browser,{width,touch:width<=720});
+ const {context,page,errors,timing}=await open(browser,{width,touch:width<=720,fragment:'#roles'});
  try{
+  await waitScrollRest(page);
+  const toolbarTop=await page.locator('#roles').evaluate(el=>el.getBoundingClientRect().top);
+  assert.ok(toolbarTop>=0&&toolbarTop<=24,'direct #roles respects the rendered chart height, got '+toolbarTop);
   const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
   await toggle.click();
   assert.equal(await charts.isVisible(),false);
