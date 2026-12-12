@@ -2,6 +2,7 @@ name: Full homepage startup regression
 on:
   pull_request:
     paths:
+      - 'scripts/install_browser_tests.sh'
       - '*.js'
       - '*.css'
       - '*.html'
@@ -19,7 +20,11 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/install_browser_tests.sh'
       - 'app.js'
+      - 'home.css'
+      - 'market-width.js'
+      - 'scripts/test_homepage_interaction.mjs'
       - 'calendar-date.js'
       - 'account.js'
       - 'auth-guest.js'
@@ -64,8 +69,7 @@ jobs:
           TZ=America/Los_Angeles node --test scripts/test_calendar_axes.mjs
       - name: Install pinned Chromium and WebKit test engines
         run: |
-          npm install --ignore-scripts --no-save --package-lock=false playwright@1.56.1
-          npx playwright install --with-deps chromium webkit
+          bash scripts/install_browser_tests.sh chromium webkit
       - name: Boot actual homepage through populated lists with canonical data
         run: node scripts/test_homepage_startup.mjs
       - name: Verify calendar labels and true-height staircase geometry in both engines

@@ -920,7 +920,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   width:auto;min-width:44px;height:26px;padding:0 7px;margin:0;
   justify-content:center;align-self:center;border-radius:4px
 }
-#jobs .job-jd-toggle::after{content:"";position:absolute;inset:-8px 0}
+#jobs .job-jd-toggle::after{content:"";position:absolute;inset:-9px 0}
 #jobs .job-jd-toggle:focus-visible{outline:2px solid var(--h-accent);outline-offset:2px}
 #jobs :is(.job-jd-toggle,.job-jd summary)::before{
   order:1;box-sizing:border-box;width:11px;height:10px;border:0;flex:none;
@@ -928,6 +928,10 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 #jobs .job-jd[open] summary::before,#jobs .job-jd-toggle[aria-expanded="true"]::before{transform:rotate(180deg)}
 #jobs .job-jd[open] summary,#jobs .job-jd-toggle[aria-expanded="true"]{color:var(--h-market-porcelain-data)}
+#jobs .job-jd-toggle[aria-expanded="true"]{background:color-mix(in srgb,currentColor 8%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+  #jobs :is(.job-jd-toggle,.job-jd summary)::before{transition:transform .16s ease-out}
+}
 #jobs .job-jd summary:hover .jd-label{text-decoration:underline;text-underline-offset:3px}
 #jobs .job-jd-text:not(:empty){
   margin:11px 0 6px;padding:16px 0 3px;border:0;border-top:1px solid var(--h-rule);
@@ -938,6 +942,10 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #jobs .job-jd-text :is(ul,ol){margin-block:8px 14px}
 #jobs .job-jd-text li{margin-bottom:6px}
 #jobs .job-jd-text > :is(p,div,ul,ol){max-width:82ch}
+#jobs .job-jd-text :is(h3,h4){line-height:1.4;text-wrap:balance;margin:1.25em 0 .4em}
+#jobs .job-jd-text > :is(h3,h4):first-child{margin-top:0}
+#jobs .job-jd-text li::marker{color:var(--day-ink)}
+#jobs .job-jd-text a{text-underline-offset:.18em;text-decoration-thickness:1px}
 /* Some employers export a second blank line on both sides of a list. */
 #jobs .job-jd-text :is(ul,ol) + br,
 #jobs .job-jd-text :is(ul,ol) + br + br,

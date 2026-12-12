@@ -36,10 +36,29 @@ if(!reduce)document.body.classList.add('anim');
 /* Chart text keeps one rendered size at every chart width. SVG text is sized in
    user units, so each chart SVG carries --u (user units per CSS pixel) and the
    stylesheet sizes text as calc(px * var(--u)). Kept current on resize/rotation. */
-const chartUnits=typeof ResizeObserver==='function'?new ResizeObserver(entries=>entries.forEach(entry=>setChartUnits(entry.target))):null;
-function setChartUnits(svg){
-  const width=svg.getBoundingClientRect().width,box=svg.viewBox&&svg.viewBox.baseVal;
-  if(width>0&&box&&box.width)svg.style.setProperty('--u',(box.width/width).toFixed(4));
+// ResizeObserver fires during layout. Batch the measurements, then write
+// styles on the next frame so text reflow cannot re-enter this delivery.
+const pendingCharts=new Set();
+let chartFrame=0;
+const chartUnits=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
+  for(const {target} of entries){
+    if(target.isConnected)pendingCharts.add(target);
+    else chartUnits.unobserve(target);
+  }
+  if(!chartFrame&&pendingCharts.size)chartFrame=requestAnimationFrame(()=>{
+    chartFrame=0;
+    const updates=[];
+    for(const svg of pendingCharts)if(svg.isConnected)updates.push([svg,chartScale(svg)]);
+    pendingCharts.clear();
+    for(const [svg,scale] of updates)setChartUnits(svg,scale);
+  });
+}):null;
+function chartScale(svg){
+  const width=svg.getBoundingClientRect().width,box=svg.viewBox?.baseVal;
+  return width>0&&box?.width?(box.width/width).toFixed(4):null;
+}
+function setChartUnits(svg,scale=chartScale(svg)){
+  if(scale&&svg.style.getPropertyValue('--u')!==scale)svg.style.setProperty('--u',scale);
 }
 window.watchChartUnits=svg=>{if(!svg)return;setChartUnits(svg);chartUnits?.observe(svg);};
 const REGIONS={CN:{label:"中国大陆"},HK:{label:"香港"},SG:{label:"新加坡"},OTHER:{label:"其他"}};

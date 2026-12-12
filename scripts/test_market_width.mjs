@@ -383,7 +383,7 @@ test('Market Width opens on the latest ended calendar day, independent of its vo
  const {initialDay,latestUpdate}=require('../market-width.js');
  const keys=['2026-11-12','2026-11-13','2026-11-14','2026-11-15','2026-11-16'];
  const series=totals=>({keys,counts:{all:totals.map(n=>Array.from({length:18},(_,i)=>i===0?n:0))}});
- const at=s=>new Date(s).getTime();
+ const at=s=>Date.parse(s+'+08:00');
  // Data last updated during 16 Nov: 16 Nov is still being collected, 15 Nov is complete.
  assert.equal(initialDay(series([40,213,3,2,2]),at('2026-11-16T12:02:00')),3,
   'a complete but quiet Sunday is shown as it is; volume never moves the default');

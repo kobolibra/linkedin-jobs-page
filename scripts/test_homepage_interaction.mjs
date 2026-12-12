@@ -541,6 +541,7 @@ async function mobileDisclosure(browser,engine){
   assert.notEqual(await angle(),closed,'chevron rotates with the disclosure');
   await measure(width);
   assert.ok(await body.evaluate(el=>el.clientWidth>=el.parentElement.clientWidth-2),'body spans the metadata grid');
+  await card.screenshot({path:resolve(out,'jd-open-'+engine+'.png'),animations:'disabled'});
   await page.setViewportSize({width:768,height:600});
   await card.locator('details[open] summary').waitFor();
   const wrapped=await page.locator('.job[data-id="ln:4444304390"]').evaluate(row=>{
@@ -567,7 +568,16 @@ async function mobileDisclosure(browser,engine){
   assert.match(await body.innerText(),/Institutional client services/);
   await toggle.tap();
   await body.waitFor({state:'hidden'});
-  assert.deepEqual(errors,[]);
+  // Cross the mobile breakpoint repeatedly. Check for async page errors
+  // after resize callbacks and their scheduled chart work have settled.
+  for(const w of [721,720,844,320,width]){
+   await page.setViewportSize({width:w,height:844});
+   await settle(page);
+  }
+  await toggle.waitFor();
+  await settle(page);
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  assert.deepEqual(errors,[],engine+' mobile JD rotation');
   evidence.push({engine,width,case:'mobile-jd',offsets,timing});
  }finally{await context.close();}
 }
