@@ -234,9 +234,28 @@ class RssPublicationTests(unittest.TestCase):
             self.assertEqual(items['li-100000001']['title'],'Current title')
             self.assertEqual(items['li-100000001']['descriptionHtml'],current['descriptionHtml'])
             self.assertEqual(items['li-100000002']['jobStatus'],'active')
-            self.assertEqual(items['li-100000003']['jobStatus'],'expired')
+            self.assertEqual(items['li-100000003']['jobStatus'],'active')
+            self.assertEqual(items['li-100000003']['missingSnapshotCount'],1)
+            self.assertNotIn('missingSnapshotCount',items['li-100000002'])
             self.assertEqual(items['li-100000004']['jobStatus'],'expired')
             self.assertEqual(items['li-100000005']['jobStatus'],'active')
+            # Replay the same frozen inputs before advancing the company query.
+            self.write(root,'jobs.json',got)
+            merge(root,inputs,output)
+            replay={r['sourceJobId']:r for r in json.loads(output.read_text())['jobs']}
+            self.assertEqual(replay['li-100000003']['missingSnapshotCount'],1)
+            directory=root/'data/jobspy/incremental'
+            second=json.loads((directory/'search_combined.json').read_text())
+            second['queryStartedAt']['HSBC::CN']='2026-10-15T09:16:00Z'
+            second['jobs'][0]['jobspyFetchedAt']='2026-10-15T09:17:00Z'
+            self.write(root,'data/jobspy/incremental/search_combined.json',second)
+            (directory/'latest.completed_at').write_text('2026-10-15T09:35:00Z')
+            capture(root,inputs)
+            merge(root,inputs,output)
+            final={r['sourceJobId']:r for r in json.loads(output.read_text())['jobs']}
+            self.assertEqual(final['li-100000003']['jobStatus'],'expired')
+            self.assertEqual(final['li-100000002']['jobStatus'],'active')
+            self.assertEqual(final['li-100000002']['missingSnapshotCount'],1)
 
     def test_tampered_or_invalid_inputs_fail_before_publication(self):
         with tempfile.TemporaryDirectory() as directory:
