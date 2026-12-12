@@ -542,13 +542,14 @@ async function mobileDisclosure(browser,engine){
   assert.notEqual(await angle(),closed,'chevron rotates with the disclosure');
   await measure(width);
   assert.ok(await body.evaluate(el=>el.getBoundingClientRect().width>=el.parentElement.clientWidth-2),'body spans the metadata grid');
-  assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'13px');
+  assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'14px');
   const metadataType=()=>card.evaluate(el=>{
    const typography=q=>{const c=getComputedStyle(el.querySelector(q));return [c.color,c.fontFamily,c.fontSize,c.fontWeight,c.letterSpacing];};
    return [typography('.job-city'),typography('.job-jd-toggle, .job-jd summary')];
   });
   let [cityInk,jdInk]=await metadataType();
-  assert.deepEqual(jdInk,cityInk,'mobile JD and its city use identical type and ink');
+  assert.deepEqual(jdInk.slice(1),cityInk.slice(1),'mobile JD keeps the city type');
+  assert.equal(jdInk[0],'rgb(51, 78, 172)','open JD uses the original accent');
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
   assert.equal(await body.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
 
@@ -576,7 +577,9 @@ async function mobileDisclosure(browser,engine){
   await page.setViewportSize({width:768,height:600});
   await card.locator('details[open] summary').waitFor();
   [cityInk,jdInk]=await metadataType();
-  assert.deepEqual(jdInk,cityInk,'desktop JD and its city use identical type and ink');
+  assert.deepEqual(jdInk.slice(1),cityInk.slice(1),'desktop JD keeps the city type');
+  assert.equal(jdInk[0],'rgb(51, 78, 172)','open desktop JD uses the original accent');
+  assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'14.5px');
   const wrapped=await page.locator('.job[data-id="ln:4444304390"]').evaluate(row=>{
    const title=row.querySelector('.job-title').getBoundingClientRect();
    return {height:title.height,gap:row.querySelector('.job-sub').getBoundingClientRect().top-title.bottom};
@@ -795,6 +798,9 @@ async function rolesPalette(browser,engine,theme){
   await page.locator('#regions [data-region="all"]').click();
   await page.locator('#age').selectOption('0-6');
   const selection=await appearance('#age');
+  assert.deepEqual(selection,theme==='light'
+    ?['rgb(46, 79, 138)','rgb(228, 236, 248)']
+    :['rgb(186, 214, 235)','rgb(43, 68, 97)'],'ordinary filter selection matches the pre-redesign ink and fill');
   assert.notDeepEqual(selection,idle);
   assert.notDeepEqual(selection,all,'ordinary filters do not borrow market colors');
   await page.locator('#densityToggle').click();
@@ -821,6 +827,34 @@ async function rolesPalette(browser,engine,theme){
  }finally{await context.close();}
 }
 
+async function continuationDividers(browser,engine,theme){
+ const key=j=>new Date(Date.parse(j.pushTime||j.firstSeen)+28800000).toISOString().slice(0,10);
+ const groups=Map.groupBy(index.jobs.filter(j=>j.pushTime||j.firstSeen),key);
+ const day=groups.get('2026-09-24')?.length>=66?'2026-09-24':[...groups].find(([,jobs])=>jobs.length>=66)[0];
+ const prior=[...groups.keys()].filter(k=>k<day).sort().at(-1);
+ const jobs=[...groups.get(day).slice(0,66),...groups.get(prior).slice(0,2)];
+ const {context,page,errors,timing}=await open(browser,{width:theme==='dark'?320:1280,theme,touch:theme==='dark',reducedMotion:'reduce',jobIndex:{...index,jobs}});
+ try{
+  await page.evaluate(()=>document.getElementById('jobs')._jobView.expandAll());
+  const details=await page.locator('#jobs > .day').evaluateAll(sections=>sections.map(section=>{
+   const cards=[...section.querySelectorAll(':scope > .job')];
+   const border=el=>[getComputedStyle(el).borderBottomWidth,getComputedStyle(el).borderBottomColor];
+   return {day:section.dataset.dayKey,continued:section.dataset.dayContinuation,count:cards.length,
+    head:!!section.querySelector('.day-head'),first:border(cards[0]),last:border(cards.at(-1))};
+  }));
+  assert.deepEqual(details.map(x=>x.count),[64,2,2]);
+  assert.deepEqual(details.map(x=>x.continued),['0','1','0']);
+  assert.equal(details[0].day,details[1].day);
+  assert.notEqual(details[1].day,details[2].day);
+  assert.deepEqual(details[0].last,details[0].first,'same-day virtual boundary keeps the original divider');
+  assert.deepEqual(details[1].first,details[0].first,'normal interior line keeps its existing color');
+  assert.equal(details[1].last[0],'0px','actual date end still uses the date break');
+  assert.equal(details[2].head,true,'the next date has its own header');
+  assert.deepEqual(errors,[]);
+  evidence.push({engine,width:theme==='dark'?320:1280,theme,case:'continuation-dividers',timing});
+ }finally{await context.close();}
+}
+
 const engines=(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',');
 for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>engines.includes(name))){
  const browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
@@ -828,7 +862,10 @@ for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>en
   if(!process.env.ROLES_READER_ONLY)for(const width of [390,1280])await boardShortcuts(browser,engine,width);
   await mobileDisclosure(browser,engine);
   await jdDisclosure(browser,engine);
-  for(const theme of ['light','dark'])await rolesPalette(browser,engine,theme);
+  for(const theme of ['light','dark']){
+   await rolesPalette(browser,engine,theme);
+   await continuationDividers(browser,engine,theme);
+  }
   if(!process.env.ROLES_READER_ONLY){
    for(const theme of ['light','dark'])await desktop(browser,engine,theme);
    for(const theme of ['light','dark'])await phone(browser,engine,theme);
