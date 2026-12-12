@@ -477,6 +477,65 @@ async function narrowPlayback(browser,engine){
   evidence.push({engine,width:320,theme:'dark',touch:true,timing,reducedMotionBounds:bounds});
  }finally{await context.close();}
 }
+async function mobileDisclosure(browser,engine){
+ const width=390;
+ const jobs=['Shanghai','Hangzhou-Shaoxing Metropolitan Area','Beijing'].map((city,i)=>({
+  title:'Institutional client services '+i,company:'BBVA',city,location:'CN',
+  link:'https://www.linkedin.com/jobs/view/'+(4444304387+i),
+  firstSeen:'2026-07-24',jobStatus:'active',employerType:'direct_employer',hasJd:true,
+  salary:['30-55k','40-70k',''][i],salaryHistory:i===1?['18-30k','35-50k']:[]
+ }));
+ const {context,page,errors,timing}=await open(browser,{width,touch:true,reducedMotion:'reduce',jobIndex:{...index,jobs}});
+ try{
+  await page.route('**/jd-parts/*.json',route=>route.fulfill({json:{details:{
+   'ln:4444304387':{descriptionHtml:'<p>Institutional client services.</p>'}
+  }}}));
+  const card=page.locator('.job[data-id="ln:4444304387"]'),toggle=card.locator('.job-jd-toggle');
+  await toggle.waitFor();
+  const measure=async w=>{
+   await page.setViewportSize({width:w,height:900});
+   await settle(page);
+   const rows=await page.locator('#jobs .job').evaluateAll(items=>items.map(row=>{
+    const rect=q=>row.querySelector(q)?.getBoundingClientRect();
+    const city=rect('.job-city'),salary=rect('.salary-ref-mobile'),jd=rect('.job-jd-toggle');
+    const centers=[city,salary,jd].filter(Boolean).map(b=>b.top+b.height/2);
+    return {delta:Math.max(...centers)-Math.min(...centers),right:jd.right,width:jd.width,
+     room:city.right<=(salary||jd).left&&(!salary||salary.right<=jd.left),height:city.height,
+     overflow:document.documentElement.scrollWidth-innerWidth};
+   }));
+   assert.equal(rows.length,3);
+   for(const row of rows){
+    assert.ok(row.delta<.75&&row.width>=44&&row.room&&row.overflow<=1,engine+' '+w+' city, salary and JD: '+JSON.stringify(row));
+    assert.ok(Math.abs(row.right-rows[0].right)<.75,'short and wrapped cities share a disclosure column');
+   }
+   return Math.max(...rows.map(r=>r.delta));
+  };
+  const offsets=[];
+  for(const w of [320,360,390,430,720])offsets.push(await measure(w));
+  await measure(width);
+  const angle=()=>toggle.evaluate(el=>getComputedStyle(el,'::before').transform);
+  const closed=await angle();
+  await toggle.tap();
+  const body=card.locator('.job-jd-text[data-loaded="true"]');
+  await body.waitFor();
+  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+  assert.notEqual(await angle(),closed,'chevron rotates with the disclosure');
+  await measure(width);
+  assert.ok(await body.evaluate(el=>el.clientWidth>=el.parentElement.clientWidth-2),'body spans the metadata grid');
+  await page.setViewportSize({width:844,height:390});
+  await card.locator('details[open] summary').waitFor();
+  await card.locator('.job-jd-analytics').waitFor();
+  await page.setViewportSize({width,height:844});
+  await toggle.waitFor();
+  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+  assert.match(await body.innerText(),/Institutional client services/);
+  await toggle.tap();
+  await body.waitFor({state:'hidden'});
+  assert.deepEqual(errors,[]);
+  evidence.push({engine,width,case:'mobile-jd',offsets,timing});
+ }finally{await context.close();}
+}
+
 async function jdDisclosure(browser,engine){
  const width=800,id='ln:4444304387';
  const job={title:'Global Transaction Banking, Business Execution Manager',company:'BBVA',
@@ -593,6 +652,7 @@ for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>en
  const browser=await type.launch({headless:true});
  try{
   for(const width of [390,1280])await boardShortcuts(browser,engine,width);
+  await mobileDisclosure(browser,engine);
   await jdDisclosure(browser,engine);
   for(const theme of ['light','dark'])await desktop(browser,engine,theme);
   for(const theme of ['light','dark'])await phone(browser,engine,theme);

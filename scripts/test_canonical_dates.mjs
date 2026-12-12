@@ -88,8 +88,8 @@ test('expired-role valid-day badge counts Beijing calendar boundaries, not UTC e
 });
 test('visible age metric labels describe firstSeen, not repost dates',()=>{
  const home=read('index.html'),about=read('about.html'),top=read('top30-layout.js'),app=read('app.js');
- assert.match(home,/Avg. Age in Days/);
- assert.match(home,/since first seen · active roles/);
+ assert.match(home,/Average Listing Age/);
+ assert.match(home,/days since first seen · active roles/);
  assert.match(home,/New in 7 Days/);
  assert.match(app,/Object\.entries\(postingHistoryDaily\)/,'publishing events retain their separate repost-aware date');
  assert.match(home,/距首次记录的天数/);
