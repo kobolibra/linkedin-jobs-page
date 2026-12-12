@@ -83,6 +83,8 @@ async function desktop(browser,engine,theme){
    redundantLegend:document.querySelectorAll('.ac-col-density .region-chart-legend').length,
    top30Dek:document.getElementById('top50Dek').textContent,
    sparkMeanOverlayCount:document.querySelectorAll('#spark .rhythm-avg,#spark .rhythm-avg-halo,#spark .rhythm-avg-label').length,
+   dateInk:getComputedStyle(document.querySelector('#jobs .day-date')).color,
+   stampInk:getComputedStyle(document.querySelector('#stat-updated')).color,
    marketTrendInk:getComputedStyle(document.querySelector('.mw-trend-line')).stroke,
    marketPointInk:getComputedStyle(document.querySelector('.mw-trend-point')).fill
   }));
@@ -92,6 +94,8 @@ async function desktop(browser,engine,theme){
   assert.match(editorial.top30Dek,/dominant hiring market or a diversified mix/);
   assert.equal(editorial.sparkMeanOverlayCount,0,'New Postings no longer renders a 7-day mean overlay');
   assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
+  assert.equal(editorial.stampInk,editorial.marketTrendInk,'update stamp and trend share the Porcelain data colour');
+  assert.equal(editorial.dateInk,theme==='light'?'rgb(46, 79, 138)':'rgb(166, 196, 240)');
   assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its celadon-blue line');
   assert.ok(density.stats.every(s=>!s.clipped),'no metric is clipped: '+JSON.stringify(density.stats));
   // One grid: the hero's rule, the ledger's columns and the figures' divider share the same lines,
@@ -483,6 +487,7 @@ async function mobileDisclosure(browser,engine){
   title:'Institutional client services '+i,company:'BBVA',city,location:'CN',
   link:'https://www.linkedin.com/jobs/view/'+(4444304387+i),
   firstSeen:'2026-07-24',jobStatus:'active',employerType:'direct_employer',hasJd:true,
+  ...(i===1?{jobStatus:'expired',expiredAt:'2026-12-11T17:00:00Z'}:{}),
   salary:['30-55k','40-70k',''][i],salaryHistory:i===1?['18-30k','35-50k']:[]
  }));
  const {context,page,errors,timing}=await open(browser,{width,touch:true,reducedMotion:'reduce',jobIndex:{...index,jobs}});
@@ -498,15 +503,22 @@ async function mobileDisclosure(browser,engine){
    const rows=await page.locator('#jobs .job').evaluateAll(items=>items.map(row=>{
     const rect=q=>row.querySelector(q)?.getBoundingClientRect();
     const city=rect('.job-city'),salary=rect('.salary-ref-mobile'),jd=rect('.job-jd-toggle');
-    const centers=[city,salary,jd].filter(Boolean).map(b=>b.top+b.height/2);
-    return {delta:Math.max(...centers)-Math.min(...centers),right:jd.right,width:jd.width,
-     room:city.right<=(salary||jd).left&&(!salary||salary.right<=jd.left),height:city.height,
+    const historyBelow=!!row.querySelector('.salary-ref-mobile.has-history')&&innerWidth<=480;
+    const inline=historyBelow?null:salary;
+    const centers=[city,inline,jd].filter(Boolean).map(b=>b.top+b.height/2);
+    const stamp=row.querySelector('.job-jd-row>.closed-date');
+    const date=stamp?.getBoundingClientRect();
+    const tag=rect('.job-right-mobile .tag');
+    return {delta:Math.max(...centers)-Math.min(...centers),gap:jd.left-(inline||city).right,width:jd.width,
+     room:(!inline||city.right<=inline.left)&&(!historyBelow||salary.top>=city.bottom),
+     closed:stamp?.textContent,aligned:!stamp||Math.abs(date.right-tag.right)<1&&date.left>=jd.right,
      overflow:document.documentElement.scrollWidth-innerWidth};
    }));
    assert.equal(rows.length,3);
+   assert.deepEqual(rows.map(r=>r.closed).filter(Boolean),['12 Dec']);
    for(const row of rows){
     assert.ok(row.delta<.75&&row.width>=44&&row.room&&row.overflow<=1,engine+' '+w+' city, salary and JD: '+JSON.stringify(row));
-    assert.ok(Math.abs(row.right-rows[0].right)<.75,'short and wrapped cities share a disclosure column');
+    assert.ok(row.gap>=0&&row.gap<=8&&row.aligned,'inline disclosure follows metadata, date at right: '+JSON.stringify(row));
    }
    return Math.max(...rows.map(r=>r.delta));
   };
@@ -525,6 +537,16 @@ async function mobileDisclosure(browser,engine){
   await page.setViewportSize({width:844,height:390});
   await card.locator('details[open] summary').waitFor();
   await card.locator('.job-jd-analytics').waitFor();
+  const closedRow=page.locator('.job.expired');
+  await closedRow.hover();
+  const dateCheck=await closedRow.evaluate(el=>{
+   const stamp=el.querySelector('.job-meta-end .closed-date');
+   const right=el.querySelector('.job-status .tag').getBoundingClientRect().right;
+   const actions=el.querySelector('.job-actions').getBoundingClientRect();
+   const date=stamp.getBoundingClientRect();
+   return stamp.innerText==='12 Dec'&&Math.abs(date.right-right)<1&&actions.right<=date.left;
+  });
+  assert.ok(dateCheck,'hover actions leave the closing date readable and right-aligned');
   await page.setViewportSize({width,height:844});
   await toggle.waitFor();
   assert.equal(await toggle.getAttribute('aria-expanded'),'true');

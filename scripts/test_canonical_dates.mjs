@@ -73,18 +73,16 @@ test('repost keeps the original listing age and Market Breadth first-day cohort'
  assert.equal(app.split("ageDays(seenAt(job))").length-1,3);
  assert.match(app,/Object\.entries\(postingHistoryDaily\)/);
  assert.match(app,/postingDate:postingAt\(job\)/);
- assert.match(app,/expiredValidDays=expired\?validDays\(job\.firstSeen,job\.expiredAt\)/);
+ assert.match(app,/const closedDay=expired\?window.JobDates.key\(job.expiredAt\)/);
  assert.match(app,/Cumulative stack of currently active roles by date first seen/);
 });
-test('expired-role valid-day badge counts Beijing calendar boundaries, not UTC elapsed hours',()=>{
+test('the closing stamp contains only the UTC+8 calendar date',()=>{
  const source=read('app.js');
- const definition=source.match(/^const validDays=.*;$/m)?.[0];
- assert.ok(definition,'closed-role validity calculation is available');
- const validDays=new Function('window',definition+';return validDays;')({JobDates:dates});
- assert.equal(validDays('2026-11-16','2026-11-16T15:59:59Z'),0);
- assert.equal(validDays('2026-11-16','2026-11-16T16:00:01Z'),1);
- assert.equal(validDays('2026-11-17','2026-11-16T15:59:59Z'),null);
- assert.equal(validDays('invalid','2026-11-17'),null);
+ assert.doesNotMatch(source,/valid for|expiredDuration|expiredValidDays/);
+ assert.match(source,/window.JobDates.shortDay\(closedDay\)/);
+ assert.equal(dates.shortDay('2026-12-11T15:59:59Z'),'11 Dec');
+ assert.equal(dates.shortDay('2026-12-11T16:00:01Z'),'12 Dec');
+ assert.equal(dates.key('invalid'),'');
 });
 test('visible age metric labels describe firstSeen, not repost dates',()=>{
  const home=read('index.html'),about=read('about.html'),top=read('top30-layout.js'),app=read('app.js');

@@ -8,19 +8,21 @@
 
 /* ---------- Tokens ---------- */
 :root{
-  --bg:#f8f7f2;--surface:#fffefa;--ink:#142f3e;--line:#dadfdc;
-  --h-ink:#112f40;--nj-ink:var(--h-ink);--nj-rule:#c6cecb;--nj-accent:#48718a;
-  --nj-action:#173d56;--nj-on-action:#fffdf7;
-  --h-body:#344d56;
+  --bg:#f6f7f9;--surface:#ffffff;--ink:#1b2b42;--line:#dee3eb;
+  --h-ink:#142641;--nj-ink:var(--h-ink);--nj-rule:#c3cddd;--nj-accent:#334eac;
+  --nj-action:#203e73;--nj-on-action:#ffffff;
+  --h-body:#364860;
   --h-muted:#5f707a;
   --h-faint:#8a979d;
-  --h-rule:#cdd5d1;
-  --h-rule-soft:#e2e6e5;
-  --h-panel:#fffefa;
+  --h-rule:#cdd5e0;
+  --h-rule-soft:#e1e6ee;
+  --h-panel:#ffffff;
   --h-panel-edge:rgba(20,33,43,.075);
   --h-panel-shadow:0 1px 2px rgba(20,33,43,.035),0 12px 32px -18px rgba(20,33,43,.16);
-  --h-accent:#285672;
+  --h-accent:#2e4f8a;
   --h-market-porcelain-data:#334eac;
+  --day-ink:#2e4f8a;--day-rule:rgba(46,79,138,.52);
+  --navy:#203e73;--navy-2:#2e4f8a;--surface-2:#eaf0f7;--line-strong:#c1cbda;
   --h-control:rgba(20,33,43,.045);
   --h-control-active:#ffffff;
   --h-control-shadow:0 1px 2px rgba(20,33,43,.12),0 0 0 .5px rgba(20,33,43,.06);
@@ -37,7 +39,7 @@
 }
 [data-theme="dark"]{
   --bg:#132333;--surface:#1a2b3a;--ink:#f5f0e8;--line:rgba(245,240,232,.14);
-  --h-ink:#f3efe7;--nj-ink:var(--h-ink);--nj-rule:#405464;--nj-accent:#a4c5d6;
+  --h-ink:#f3efe7;--nj-ink:var(--h-ink);--nj-rule:#405464;--nj-accent:#bad6eb;
   --nj-action:#bed8e9;--nj-on-action:#112633;
   --h-body:#d0d9dc;
   --h-muted:#a9b8be;
@@ -47,8 +49,10 @@
   --h-panel:#1a2b3a;
   --h-panel-edge:rgba(255,255,255,.06);
   --h-panel-shadow:0 1px 2px rgba(0,0,0,.25),0 18px 40px -22px rgba(0,0,0,.6);
-  --h-accent:#a4c5d6;
+  --h-accent:#bad6eb;
   --h-market-porcelain-data:#bad6eb;
+  --day-ink:#a6c4f0;--day-rule:rgba(112,150,209,.52);
+  --surface-2:#23394e;--line-strong:#415672;
   --h-control:rgba(255,255,255,.055);
   --h-control-active:rgba(255,255,255,.13);
   --h-control-shadow:0 1px 2px rgba(0,0,0,.3);
@@ -575,12 +579,12 @@
    ===================================================================== */
 :root{
   /* 2.54:1 → 4.58:1 on the page background (list ages, counts, captions). */
-  --ink-faint:#656e6e;
+  --ink-faint:#616c7c;
   /* 2.92:1 → 4.77:1 on chart panels (encodings, rank numbers, sources). */
-  --h-faint:#64737c;
+  --h-faint:#5e6e82;
   /* Secondary copy: 4.50:1 / 4.44:1 → 4.84:1 / 4.79:1 on the page. */
-  --h-muted:#5a6b75;
-  --ink-soft:#626b6c;
+  --h-muted:#596980;
+  --ink-soft:#606c7c;
 }
 [data-theme="dark"]{
   /* 3.85:1 → 5.50:1 on panels; 4.24:1 → 6.07:1 on the page. */
@@ -775,7 +779,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .nj-numbers-foot .nj-source{gap:0}
 .nj-numbers-foot .nj-source span{margin:0 5px}
 .nj-numbers-foot .v{font:600 11px/16px var(--sans);letter-spacing:.01em;font-variant-numeric:tabular-nums}
-.nj-numbers-foot #stat-updated{color:var(--h-ink)}
+.nj-numbers-foot #stat-updated{color:var(--h-market-porcelain-data)}
 .nj-numbers-foot .nj-zone{color:var(--h-muted);font-weight:500}
 /* The live dot used to centre "Last Updated" 1px below the footnote baseline. */
 .nj-numbers-foot .k{align-items:baseline}
@@ -797,6 +801,17 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 @media (max-width:720px){.analytics-card,[data-theme="dark"] .analytics-card{border-radius:12px}}
 
 @media (prefers-reduced-motion:reduce){.nj-market-row::before,.nj-market-value{transition:none}}
+
+/* Corner actions share the same ink in both themes. On narrow screens
+   yield the bottom edge to visible job descriptions. */
+html body :is(.gb-fab,#totop){
+  background:var(--nj-action);color:var(--nj-on-action);
+  border:none;box-shadow:0 2px 8px rgba(15,34,64,.14)
+}
+html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
+@media(max-width:1120px){
+  body.jd-at-edge :is(.gb-fab,#totop):not(:focus-visible){visibility:hidden;pointer-events:none}
+}
 
 /* Job search. Results on the left, actions on the right. */
 #roles{
@@ -864,46 +879,72 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 #roles :is(input,select,button):focus-visible{outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none}
 #roles :is(select.ctrl,#moreFilters):hover{border-color:var(--h-muted)}
 #moreFilters{display:none}
-#jobs .day-head{border-bottom-color:var(--h-rule);padding-bottom:10px}
-#jobs .day-date{font:600 17px/1.4 var(--h-serif);letter-spacing:-.01em;color:var(--h-ink)}
+#jobs .day-head{border-bottom-color:var(--day-rule);padding-bottom:10px}
+#jobs .day-date{font:600 19px/1.35 var(--h-serif);letter-spacing:-.018em;color:var(--day-ink)}
 #jobs .day-meta{font:500 12px/1.4 var(--sans);color:var(--h-muted);font-variant-numeric:tabular-nums}
 
 #jobs .job .job-title{letter-spacing:-.012em}
 #jobs .job .job-title:focus-visible,#jobs .job .job-sub:focus-visible,#jobs .job summary:focus-visible{outline:2px solid var(--h-accent);outline-offset:3px}
 #jobs .job .job-sub-link{color:var(--h-body);font-weight:500}
+#jobs .job .salary-ref{
+  background:color-mix(in srgb,var(--h-accent) 6%,var(--bg));
+  color:var(--h-body);font:550 11px/1.55 var(--sans);
+  font-variant-numeric:tabular-nums;letter-spacing:0;border-radius:4px
+}
+#jobs .job .salary-ref del{color:var(--h-muted);opacity:1}
+#jobs .job .closed-date{font:500 11.5px/18px var(--sans);font-variant-numeric:tabular-nums;color:var(--h-muted);white-space:nowrap;text-align:right}
+#jobs .job-jd-row>.closed-date{display:none}
+@media(min-width:721px){
+  #jobs .job-meta-end{align-self:center}
+  #jobs .job-meta-end .status-expired-company{display:flex;align-items:center;justify-content:flex-end}
+  #jobs .job-meta-end:has(.closed-date) .job-actions{right:52px}
+}
 #jobs .job .job-city{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #jobs .job .age{color:var(--h-muted);font:500 11.5px var(--sans);font-variant-numeric:tabular-nums}
 #jobs .job .tag{background:color-mix(in srgb,var(--r-dot) 10%,var(--surface));border-radius:4px;font:650 10.5px/1.4 var(--sans);letter-spacing:.035em}
-/* Job descriptions are a reading surface. Colour is reserved for tracked edits. */
-#jobs .job-jd summary,#jobs .job-jd-toggle{
-  color:var(--h-accent);font:600 12px/18px var(--sans);gap:6px;
-  align-items:center;position:relative;white-space:nowrap
+/* One disclosure beside its metadata, with the same arrow on both engines. */
+#jobs :is(.job-jd summary,.job-jd-toggle){
+  display:inline-flex;align-items:center;gap:5px;position:relative;
+  color:var(--day-ink);font:600 12px/18px var(--sans);letter-spacing:.025em;
+  white-space:nowrap;cursor:pointer
 }
 #jobs .job-jd summary{height:20px}
+#jobs .job-jd summary .jd-label{position:relative;z-index:1}
 #jobs .job-jd summary::after{inset:-5px -4px;z-index:0}
-#jobs .job-jd-analytics{position:relative;z-index:1}
+#jobs .job-jd-analytics{position:relative;z-index:1;order:2;font:500 11.5px/18px var(--sans);letter-spacing:0;color:var(--h-accent)}
+#jobs .job-jd-status{order:3}
 #jobs .job-jd-toggle{
-  width:auto;min-width:44px;height:28px;padding:0 1px;margin:0;
-  justify-content:flex-end;align-self:center;border-radius:4px
+  width:auto;min-width:44px;height:26px;padding:0 7px;margin:0;
+  justify-content:center;align-self:center;border-radius:4px
 }
-#jobs .job-jd-toggle::after{content:"";position:absolute;inset:-6px 0}
+#jobs .job-jd-toggle::after{content:"";position:absolute;inset:-8px 0}
 #jobs .job-jd-toggle:focus-visible{outline:2px solid var(--h-accent);outline-offset:2px}
 #jobs :is(.job-jd-toggle,.job-jd summary)::before{
-  box-sizing:border-box;width:10px;height:12px;border:0;flex:none;
-  background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='12'%3E%3Cpath d='M3 2l4 4-4 4' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat
+  order:1;box-sizing:border-box;width:11px;height:10px;border:0;flex:none;
+  background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M2 3l4 4 4-4' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat
 }
-#jobs .job-jd[open] summary,#jobs .job-jd-toggle[aria-expanded="true"]{color:var(--h-ink)}
+#jobs .job-jd[open] summary::before,#jobs .job-jd-toggle[aria-expanded="true"]::before{transform:rotate(180deg)}
+#jobs .job-jd[open] summary,#jobs .job-jd-toggle[aria-expanded="true"]{color:var(--h-market-porcelain-data)}
+#jobs .job-jd summary:hover .jd-label{text-decoration:underline;text-underline-offset:3px}
 #jobs .job-jd-text:not(:empty){
-  margin:10px 0 4px;padding:18px 20px;border:1px solid var(--h-rule-soft);border-radius:6px;
-  background:var(--h-panel);color:var(--h-body);font:400 14px/1.7 var(--sans);
+  margin:11px 0 6px;padding:16px 0 3px;border:0;border-top:1px solid var(--h-rule);
+  color:var(--h-body);font:400 14.5px/1.68 var(--sans);text-wrap:pretty;
   letter-spacing:0;overflow-wrap:anywhere
 }
-#jobs .job-jd-text :is(h3,h4){font-size:14px}
-#jobs .job-jd-text > :is(p,div,ul,ol){max-width:88ch}
+#jobs .job-jd-text :is(h3,h4){font-size:15px}
+#jobs .job-jd-text :is(ul,ol){margin-block:8px 14px}
+#jobs .job-jd-text li{margin-bottom:6px}
+#jobs .job-jd-text > :is(p,div,ul,ol){max-width:82ch}
 /* Some employers export a second blank line on both sides of a list. */
 #jobs .job-jd-text :is(ul,ol) + br,
+#jobs .job-jd-text :is(ul,ol) + br + br,
 #jobs .job-jd-text br + br:has(+ :is(ul,ol)),
 #jobs .job-jd-text :is(b,strong)>br + br:last-child{display:none}
+#jobs .job-jd-text :is(b,strong):has(>br+br:last-child){
+  display:block;line-height:1.45;margin:12px 0 6px
+}
+#jobs .job-jd-text :is(b,strong):first-child{margin-top:0}
+#jobs .job-jd-text :is(b,strong):has(>br+br:last-child)>br:nth-last-child(2){display:none}
 #jobs .job-jd-text :is(p,li):last-child{margin-bottom:0}
 #jobs .job-jd-text :is(strong,b,h3,h4){font-weight:650;color:var(--h-ink)}
 [data-auth-state=guest] .auth-guest-gate:has(+ #empty.show){margin:0;padding:24px 0 0}
@@ -948,28 +989,36 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   #roles .toolbar-inner>.pill{grid-column:span 2;width:100%;justify-content:center}
   #roles .toolbar-inner:not(.show-filters)>:is(#age,.comp-group,.pill){display:none}
   #roles:has(.kw-panel.open),#roles:has(.blocked-bar.open){max-height:70dvh;overflow-y:auto}
-  #jobs .day-date{font-size:16px}
-  /* One shared centre for city, salary and disclosure, even with long
-     locations or salary changes. Keep the details on their own full row. */
+  #jobs .day-date{font-size:18px}
+  /* Location, pay and disclosure are one reading group. Only the
+     closing date belongs at the far edge. The JD spans the whole row. */
   #jobs .job-jd-row{
-    display:grid;grid-template-columns:minmax(0,max-content) max-content minmax(0,1fr);
-    column-gap:0;row-gap:0;align-items:center;max-width:100%
+    display:grid;grid-template-columns:minmax(0,max-content) auto auto minmax(0,1fr) auto;
+    gap:0;align-items:center;max-width:100%
   }
+  #jobs .job-jd-row:not(:empty){margin-top:3px}
   #jobs .job .job-city{
     grid-column:1;grid-row:1;margin:0;max-width:none;line-height:18px;
-    overflow-wrap:anywhere;white-space:normal;color:var(--h-muted)
+    overflow-wrap:anywhere;white-space:normal;color:var(--h-muted);text-wrap:balance
   }
   #jobs .job .salary-ref-mobile{
     grid-column:2;grid-row:1;align-self:center;margin:0;min-height:18px;line-height:16px;
-    font-size:10.5px;max-width:clamp(70px,100vw - 242px,170px)
+    max-width:clamp(64px,100vw - 265px,168px);min-width:min-content
   }
   #jobs .job-city + .salary-ref-mobile{margin-left:8px}
-  #jobs .salary-ref-mobile.has-history{flex-wrap:wrap;justify-content:flex-end;gap:1px 5px;overflow:visible}
-  #jobs .job-jd-row:has(.job-jd-toggle){grid-template-columns:minmax(0,max-content) max-content minmax(50px,1fr)}
-  #jobs .job-jd-row:not(:empty){margin-top:3px}
-  #jobs .job-jd-toggle{grid-column:3;grid-row:1;justify-self:end}
+  #jobs .salary-ref-mobile.has-history{flex-wrap:wrap;gap:2px 5px;overflow:visible}
+  /* Keep the history intact, even on a phone with a long location. */
+  @media(max-width:480px){
+    #jobs .job .job-city + .salary-ref-mobile.has-history{
+      grid-row:2;grid-column:1/-1;justify-self:start;max-width:100%;min-width:0;margin:3px 0 1px
+    }
+    #jobs .job.expired .job-city + .salary-ref-mobile:not(.has-history){max-width:68px}
+  }
+  #jobs .job-jd-toggle{grid-column:3;grid-row:1;justify-self:start}
+  #jobs :is(.job-city,.salary-ref-mobile) + .job-jd-toggle{margin-left:3px}
+  #jobs .job-jd-row>.closed-date{display:block;grid-column:5;grid-row:1;padding-left:6px;justify-self:end}
   #jobs .job-jd-text,#jobs .jev-analysis-tools{grid-column:1 / -1;order:9}
-  #jobs .job-jd-text:not(:empty){padding:13px 14px;font-size:13.5px;margin:6px 0 2px}
+  #jobs .job-jd-text:not(:empty){padding:12px 0 3px;font-size:14px;margin:7px 0 2px}
   #jobs .job-jd summary::after{inset:-9px -5px}
   #jobs .job-jd summary{min-height:26px}
 }

@@ -14,7 +14,7 @@ test('light secondary text tokens reach AA on page and panel',()=>{
  const root=block(':root');
  for(const name of ['--ink-faint','--h-faint','--h-muted','--ink-soft']){
   const v=token(root,name);assert.ok(v,name);
-  for(const bg of ['#f8f7f2','#fffefa'])if(!(name==='--h-faint'&&bg==='#f8f7f2'))assert.ok(ratio(v,bg)>=4.5,name+' on '+bg+' '+ratio(v,bg).toFixed(2));
+  for(const bg of ['#f6f7f9','#ffffff'])if(!(name==='--h-faint'&&bg==='#f6f7f9'))assert.ok(ratio(v,bg)>=4.5,name+' on '+bg+' '+ratio(v,bg).toFixed(2));
  }
 });
 test('dark secondary text tokens reach AA on page and panel',()=>{

@@ -263,7 +263,10 @@
 
 /* Use the same paper, ink and link colours as the job board. */
 :root:not([data-theme="dark"]) .about-page{
-  --bg:#f8f7f2;--surface:#fffefa;--ink:#142f3e;--ink-soft:#526471;
-  --navy:#153d4c;--gold-deep:#a13b28;--gold:#c65032;
+  --bg:#f6f7f9;--surface:#fff;--ink:#1b2b42;--ink-soft:#52647c;
+  --navy:#203e73;--navy-2:#2e4f8a;--gold-deep:#334eac;--gold:#334eac;
+}
+@media screen{
+  [data-theme="dark"] .about-page{--gold-deep:#bad6eb;--gold:#bad6eb}
 }
 .about-page .about-feature-list p{line-height:1.65;max-width:68ch}
