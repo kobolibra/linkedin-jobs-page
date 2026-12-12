@@ -564,13 +564,24 @@ async function boardShortcuts(browser,engine,width){
   assert.ok(await page.evaluate(()=>!activeOnly&&activeRegion==='all'&&listRuntime.view.rows.length===listRuntime.meta.length));
   await page.reload();
   await page.waitForSelector('#jobs .job');
+  await page.evaluate(()=>document.fonts.ready);
+  await waitScrollRest(page);
   assert.equal(await charts.isVisible(),false);
   await toggle.click();
   await page.waitForSelector('#marketWidthMap .mw-tile');
-  const pause=page.locator('#trendMotion');
-  await pause.click();
-  await page.locator('#marketWidthPrev').click();
-  assert.equal(await pause.getAttribute('aria-pressed'),'true');
+  // Reopening the board moves the #roles fragment by more than one screen.
+  // Bring both controls into view before dispatching real pointer events.
+  const pause=page.locator('#trendMotion'),prev=page.locator('#marketWidthPrev');
+  await pause.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await waitScrollRest(page);
+  const activate=control=>width<=720?control.tap():control.click();
+  await activate(pause);
+  const device=engine+' '+width;
+  assert.equal(await pause.getAttribute('aria-pressed'),'true',device+' pause should activate');
+  const date=page.locator('#marketWidthDate'),before=await date.innerText();
+  await activate(prev);
+  assert.notEqual(await date.innerText(),before,device+' previous day should change the date');
+  assert.equal(await pause.getAttribute('aria-pressed'),'true',device+' inspection should preserve pause');
   assert.ok(await page.evaluate(()=>!document.getElementById('marketWidthMap').classList.contains('is-playing')));
   assert.deepEqual(errors,[]);
   evidence.push({engine,width,case:'board-shortcuts',timing});
