@@ -1,5 +1,6 @@
 import io
 import json
+import re
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -28,7 +29,11 @@ def release_response(request, timeout=20):
                 'agency': {'total': subject._expected_public_total({**index, 'jobs': [r for r in index['jobs'] if r.get('employerType') != 'direct_employer']})},
             }} if index.get('employerModeSchema') == 1 else {}),
         }).encode())
-    for name in ('job-applications.js', 'job-applications.css', 'calendar-date.js', 'app.js', 'employer-mode.js', 'next-journey-masthead.css', 'account.js'):
+    if url == subject.ORIGIN + '/about':
+        return Response((Path(subject.__file__).parents[1] / 'about.html').read_bytes())
+    for name in ('job-applications.js', 'job-applications.css', 'calendar-date.js', 'app.js',
+                 'employer-mode.js', 'next-journey-masthead.css', 'account.js', 'home.css',
+                 'list-view.js', 'salary-display.js', 'market-width.js', 'about.css', 'about.js'):
         if '/' + name in url:
             return Response((Path(subject.__file__).parents[1] / name).read_bytes())
     return Response((Path(subject.__file__).parents[1] / 'index.html').read_bytes())
@@ -87,6 +92,29 @@ class VerificationTests(unittest.TestCase):
         with patch.object(subject, 'urlopen', side_effect=fetch):
             with self.assertRaisesRegex(RuntimeError, 'asset reference mismatch'):
                 subject.verify()
+
+    def test_preload_cannot_hide_a_stale_execution_url(self):
+        def fetch(request, **kwargs):
+            if request.full_url == subject.ORIGIN + '/':
+                html = self.fetch(request, **kwargs).read().decode()
+                preload, separator, manifest = html.partition('id="appScripts"')
+                self.assertIn('market-width.js?v=', preload)
+                self.assertIn('market-width.js?v=', manifest)
+                return Response((preload + separator + manifest.replace('market-width.js?v=', 'market-width.js?v=old-')).encode())
+            return self.fetch(request, **kwargs)
+        with patch.object(subject, 'urlopen', side_effect=fetch):
+            with self.assertRaisesRegex(subject.StillPropagating, 'reference mismatch: market-width'):
+                subject.verify()
+
+    def test_stale_reading_or_about_assets_block_release(self):
+        for name in ('home.css', 'list-view.js', 'salary-display.js', 'market-width.js', 'about.css', 'about.js'):
+            def fetch(request, **kwargs):
+                if request.full_url.startswith(subject.ORIGIN + '/' + name + '?'):
+                    return Response(b'previous build')
+                return self.fetch(request, **kwargs)
+            with self.subTest(name=name), patch.object(subject, 'urlopen', side_effect=fetch):
+                with self.assertRaisesRegex(subject.StillPropagating, 'asset mismatch: ' + re.escape(name)):
+                    subject.verify()
 
     def test_wrong_asset_bytes_fail(self):
         with patch.object(subject, 'urlopen', return_value=Response(b'stale')):

@@ -47,6 +47,34 @@ def _expected_public_total(index):
     )
 
 
+# Check the shared visual and interaction layers as well as the app shell.
+# Keep the page reference and byte checks on the same manifest.
+RELEASE_PAGES = {
+    '/': ('index.html', (
+        'job-applications.js', 'job-applications.css', 'calendar-date.js', 'app.js',
+        'employer-mode.js', 'next-journey-masthead.css', 'account.js', 'home.css',
+        'list-view.js', 'salary-display.js', 'market-width.js',
+    )),
+    '/about': ('about.html', ('about.css', 'about.js')),
+}
+
+
+def verify_page(root, route, document, assets):
+    local = (root / document).read_text('utf-8')
+    with urlopen(request(ORIGIN + route), timeout=20) as response:
+        if response.status != 200:
+            raise RuntimeError(f'Production page is unavailable: {route}')
+        live = response.read().decode('utf-8')
+    for name in assets:
+        # A matching preload alone must not mask a stale execution URL.
+        pattern = re.compile(r'(?<![a-zA-Z0-9._-])' + re.escape(name) + r'\?v=[A-Za-z0-9._-]+')
+        references = pattern.findall(local)
+        if not references or len(set(references)) != 1:
+            raise RuntimeError(f'Missing or inconsistent release references for {name} in {document}')
+        if pattern.findall(live) != references:
+            raise StillPropagating(f'Production asset reference mismatch: {name} on {route} (expected {references[0]})')
+
+
 def _verify():
     root = Path(__file__).resolve().parents[1]
     index = json.loads((root / 'jobs-index.json').read_text('utf-8'))
@@ -60,7 +88,7 @@ def _verify():
 
     # Keep SHA checks and HTML references aligned with the checked-in release.
     # A pinned literal asset version caused a false failure after the date fix.
-    tracked_assets = ('job-applications.js', 'job-applications.css', 'calendar-date.js', 'app.js', 'employer-mode.js', 'next-journey-masthead.css', 'account.js')
+    tracked_assets = dict.fromkeys(name for _, assets in RELEASE_PAGES.values() for name in assets)
     for name in tracked_assets:
         expected = (root / name).read_bytes()
         digest = hashlib.sha256(expected).hexdigest()
@@ -69,17 +97,9 @@ def _verify():
             if response.status != 200 or actual != digest:
                 raise StillPropagating(f'Production asset mismatch: {name} (live sha256 {actual[:12]}, release {digest[:12]})')
 
-    local_page = (root / 'index.html').read_text('utf-8')
-    with urlopen(request(ORIGIN + '/'), timeout=20) as response:
-        page = response.read().decode('utf-8')
-        if response.status != 200:
-            raise RuntimeError('Production homepage is unavailable')
-        for name in tracked_assets:
-            reference = re.search(re.escape(name) + r'\?v=[A-Za-z0-9._-]+', local_page)
-            if not reference:
-                raise RuntimeError(f'Local homepage has no versioned reference for {name}')
-            if reference.group(0) not in page:
-                raise StillPropagating(f'Production homepage asset reference mismatch: {name} (expected {reference.group(0)})')
+    for route, (document, assets) in RELEASE_PAGES.items():
+        verify_page(root, route, document, assets)
+    print(f'Production release verified: {len(tracked_assets)} asset hashes and references on {", ".join(RELEASE_PAGES)}')
 
     # This endpoint is expressly public and exposes no protected job index.
     # Exact version and eligible-role count prove the deployment contains the
