@@ -1,15 +1,11 @@
 /* Restore the pre-lifecycle metadata row: company · count, city and the JD arrow stay adjacent on the
    left. No flex `order` is used here: `.job-jd` relies on display:contents, so any order value moves
-   the JD arrow out of sequence.
+   the JD arrow out of sequence. The reader and analysis are separate full-width siblings.
    The lifecycle badge is absolutely positioned by row-fixes.js so its right edge matches the
    star/ban icons (column 3 of the `.job` grid), while staying vertically on the metadata line. */
 @media (min-width:721px) {
   .job-meta-line { align-items:center;column-gap:10px;row-gap:4px;padding-right:0; }
   .job-sub { flex:0 1 auto;min-width:0;max-width:min(52%,400px); }
-  /* Let the full-width JD and analysis blocks join the flex layout directly.
-     The native content box otherwise takes its own place on the metadata row. */
-  .job-jd::details-content { display:contents; }
-  .job-jd .jev-analysis-tools:has(> .jev-result[hidden]) { display:none; }
   .status-expired-company {
     position:absolute;
     right:8px;

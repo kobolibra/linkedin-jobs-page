@@ -29,3 +29,15 @@ test('list metadata and badges stay at readable sizes',()=>{
  assert.match(pass,/\.tag,\.job \.tag\{font-size:10px/);assert.match(pass,/\.job \.salary-ref\{font-size:10\.5px/);
  for(const r of ['HK','SG','CN'])assert.match(pass,new RegExp('\\.job\\[data-region="'+r+'"\\] \\.tag\\{color:var\\(--r-'+r.toLowerCase()+'-ink\\)\\}'));
 });
+
+test('job desk selected controls, salary and reader keep AA text contrast on their own surfaces',()=>{
+ const desk=css.slice(css.indexOf('/* Job desk:'),css.indexOf('/* Job search. Results'));
+ for(const theme of [':root','[data-theme="dark"]']){
+  const palette=desk.slice(desk.indexOf(theme)).split('}')[0];
+  for(const name of ['choice','pay','reader']){
+   const surface=token(palette,'--desk-'+name),ink=token(palette,'--desk-'+name+'-ink');
+   assert.ok(surface&&ink,theme+' '+name+' defines its own surfaces');
+   assert.ok(ratio(surface,ink)>=4.5,theme+' '+name+' '+ratio(surface,ink).toFixed(2));
+  }
+ }
+});
