@@ -67,9 +67,20 @@ async function waitScrollRest(page){
 const tip=page=>page.evaluate(()=>{const t=document.querySelector('.viz-tip');if(!t||t.hidden)return null;const r=t.getBoundingClientRect();return {text:t.innerText,left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
 const inViewport=(box,width)=>box&&box.left>=0&&box.right<=width&&box.top>=0&&box.bottom<=900;
 
+async function checkPostingsTitle(page){
+ const title=await page.locator('#postingsTitle').evaluate(h=>({
+  lines:h.innerText.split('\n').map(s=>s.trim()),
+  rows:Math.round(h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight)),
+  overflow:h.scrollWidth>h.clientWidth+1
+ }));
+ assert.deepEqual(title,{lines:['New Postings:','A Rolling 30-Day Snapshot'],rows:2,overflow:false},
+  'the colon ends line one and the complete rolling window fits line two');
+}
+
 async function desktop(browser,engine,theme){
  const width=1280,{context,page,errors,timing}=await open(browser,{width,theme});
  try{
+  await checkPostingsTitle(page);
   // Layout density: no metric overflows its cell and the page never scrolls sideways.
   const density=await page.evaluate(()=>({
    overflow:document.documentElement.scrollWidth-innerWidth,
@@ -322,6 +333,7 @@ async function desktop(browser,engine,theme){
 async function phone(browser,engine,theme){
  const width=390,{context,page,errors,timing}=await open(browser,{width,theme,touch:true});
  try{
+  await checkPostingsTitle(page);
   const badgeAlignment=await page.evaluate(()=>{
    const originalCompact=document.body.classList.contains('compact');
    const heading=document.createElement('div');
@@ -449,6 +461,7 @@ async function phone(browser,engine,theme){
 async function narrowPlayback(browser,engine){
  const {context,page,errors,timing}=await open(browser,{width:320,theme:'dark',touch:true,reducedMotion:'reduce'});
  try{
+  await checkPostingsTitle(page);
   assert.equal(await page.locator('#marketWidthPlay').count(),0);
   await page.locator('.ac-col-market').scrollIntoViewIfNeeded();
   const bounds=await page.evaluate(()=>{
