@@ -542,16 +542,17 @@ async function mobileDisclosure(browser,engine){
   assert.notEqual(await angle(),closed,'chevron rotates with the disclosure');
   await measure(width);
   assert.ok(await body.evaluate(el=>el.getBoundingClientRect().width>=el.parentElement.clientWidth-2),'body spans the metadata grid');
-  assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'14px');
+  assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'12px');
   const metadataType=()=>card.evaluate(el=>{
    const typography=q=>{const c=getComputedStyle(el.querySelector(q));return [c.color,c.fontFamily,c.fontSize,c.fontWeight,c.letterSpacing];};
    return [typography('.job-city'),typography('.job-jd-toggle, .job-jd summary')];
   });
   let [cityInk,jdInk]=await metadataType();
-  assert.deepEqual(jdInk.slice(1),cityInk.slice(1),'mobile JD keeps the city type');
-  assert.equal(jdInk[0],'rgb(51, 78, 172)','open JD uses the original accent');
+  assert.deepEqual(jdInk,cityInk,'mobile JD label keeps the city type and ink');
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
-  assert.equal(await body.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
+  assert.deepEqual(await body.evaluate(el=>{
+   const c=getComputedStyle(el);return [c.backgroundColor,c.borderTopWidth,c.borderLeftWidth,c.padding,c.color,c.lineHeight];
+  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(98, 107, 108)','18px'],'original unframed prose on phones');
 
   const historyCard=page.locator('.job[data-id="ln:4444304388"]');
   const pay=historyCard.locator('button.salary-ref-mobile');
@@ -577,9 +578,8 @@ async function mobileDisclosure(browser,engine){
   await page.setViewportSize({width:768,height:600});
   await card.locator('details[open] summary').waitFor();
   [cityInk,jdInk]=await metadataType();
-  assert.deepEqual(jdInk.slice(1),cityInk.slice(1),'desktop JD keeps the city type');
-  assert.equal(jdInk[0],'rgb(51, 78, 172)','open desktop JD uses the original accent');
-  assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'14.5px');
+  assert.deepEqual(jdInk,cityInk,'desktop JD label keeps the city type and ink');
+  assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'12px');
   const wrapped=await page.locator('.job[data-id="ln:4444304390"]').evaluate(row=>{
    const title=row.querySelector('.job-title').getBoundingClientRect();
    return {height:title.height,gap:row.querySelector('.job-sub').getBoundingClientRect().top-title.bottom};
@@ -799,8 +799,8 @@ async function rolesPalette(browser,engine,theme){
   await page.locator('#age').selectOption('0-6');
   const selection=await appearance('#age');
   assert.deepEqual(selection,theme==='light'
-    ?['rgb(46, 79, 138)','rgb(228, 236, 248)']
-    :['rgb(186, 214, 235)','rgb(43, 68, 97)'],'ordinary filter selection matches the pre-redesign ink and fill');
+    ?['rgb(138, 101, 32)','rgba(185, 138, 47, 0.1)']
+    :['rgb(229, 189, 104)','rgba(116, 95, 60, 0.58)'],'ordinary filter selection matches the verified pre-10:02 ink and fill');
   assert.notDeepEqual(selection,idle);
   assert.notDeepEqual(selection,all,'ordinary filters do not borrow market colors');
   await page.locator('#densityToggle').click();
