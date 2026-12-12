@@ -407,7 +407,7 @@ class RssPublicationTests(unittest.TestCase):
             rule=root/'scripts/jobspy/cross_id_reposts.py'
             rule.parent.mkdir(parents=True,exist_ok=True)
             rule.write_text('CROSS_ID_MAX_DAY_GAP = 3\n',encoding='utf-8')
-            for dependency in ('company_identity.py','posting_dates.py','linkedin_ids.py'):
+            for dependency in ('reconcile_full_snapshots.py','merge_n8n_incremental.py','company_identity.py','posting_dates.py','linkedin_ids.py'):
                 (rule.parent/dependency).write_text('# baseline\n',encoding='utf-8')
             original=fingerprint(root)
             self.assertIn('scripts/jobspy/cross_id_reposts.py',original)

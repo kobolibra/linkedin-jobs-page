@@ -8,7 +8,7 @@ from pathlib import Path
 from company_identity import normalize_company
 from cross_id_reposts import linkedin_id, superseded_ids
 from linkedin_ids import linkedin_job_id
-from reconcile_full_snapshots import timestamp
+from reconcile_full_snapshots import timestamp, clear_miss
 
 LIVENESS_EXPIRED_REASONS = {
     "linkedin_closed", "linkedin_not_accepting", "linkedin_removed",
@@ -169,7 +169,7 @@ def merge_documents(baseline, batch_doc):
                     "jobspyFetchedAt", "jdChangeStatus", "jdCheckedAt", "jdChangedAt",
                     "jdDiffHtml", "jdDiffPreviousText", "jdDiffCurrentText", "salaryPrevious", "salaryHistory",
                     "rssObservedAt", "jobStatus", "expiredAt", "expiredReason",
-                    "lastSeenAt", "liveCheckedAt", "liveVerifiedAt", "liveStatus",
+                    "missingSnapshotAt", "missingSnapshotCount", "lastSeenAt", "liveCheckedAt", "liveVerifiedAt", "liveStatus",
                     "liveMissCount", "liveFirstMissAt",
                     "liveDeletionExpiryAt", "liveDeletionCheckedAt",
                 } or not nonempty(value):
@@ -188,7 +188,9 @@ def merge_documents(baseline, batch_doc):
                 merged["jobStatus"] = "active"
                 merged.pop("expiredAt", None)
                 merged.pop("expiredReason", None)
-            merged["missingSnapshotCount"] = 0
+            miss = timestamp(current.get("missingSnapshotAt"))
+            if not keep_liveness_expired and feed_time and (not miss or feed_time >= miss):
+                clear_miss(merged)
             merged.setdefault("sourceJobId", current.get("sourceJobId") or f"li-{key}")
             rows[by_key[key]] = merged
             updated += 1
@@ -199,7 +201,7 @@ def merge_documents(baseline, batch_doc):
             merged.setdefault("firstSeen", merged.get("pushTime") or observed_at)
             merged["dataSources"] = merge_sources({}, merged)
             merged["jobStatus"] = "active"
-            merged["missingSnapshotCount"] = 0
+            clear_miss(merged)
             rows.append(merged)
             by_key[key] = len(rows) - 1
             added += 1
