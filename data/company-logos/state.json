@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-12T16:02:25.330678+00:00",
+    "checkedAt": "2026-12-12T22:01:59.707110+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-12T16:02:31.144330+00:00",
+    "checkedAt": "2026-12-12T22:02:05.517366+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14735,5 +14735,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFCB0CNEzJ_LA/company-logo_100_100/company-logo_100_100/0/1630639774110/nes_global_talent_logo?e=2147483647&v=beta&t=Cq_7ECIZwVMwM3aMXUF9k96qtMBVEPg7wfSYShCNWqo",
     "companyUrl": "https://uk.linkedin.com/company/nes-fircroft",
     "sourceJobId": "4501709585"
+  },
+  "harman international": {
+    "name": "HARMAN International",
+    "checkedAt": "2026-12-12T22:01:55.372977+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "6cc921abfd073679e2ad2734.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQG6PYdeX1hHGw/company-logo_100_100/company-logo_100_100/0/1721833603312/harman_international_logo?e=2147483647&v=beta&t=r5WyRxfEBLfpj_rG5j4xdErFfUmPVyjl_wYtdgPbikw",
+    "companyUrl": "https://www.linkedin.com/company/harman-international",
+    "sourceJobId": "4410165337"
+  },
+  "leica microsystems": {
+    "name": "Leica Microsystems",
+    "checkedAt": "2026-12-12T22:01:56.769044+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "ad67caffe30eb6a90140371a.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQEbUqPkqPIQew/company-logo_100_100/company-logo_100_100/0/1647256421749/leica_microsystems_logo?e=2147483647&v=beta&t=t6xYvq-o-JTRNExep7F5VNXOb6MEaUpJZOrhDYq72x0",
+    "companyUrl": "https://de.linkedin.com/company/leica-microsystems",
+    "sourceJobId": "4483482193"
   }
 }
