@@ -584,12 +584,9 @@ body.compact .job > .mono { margin-top:2px; }
   font-variant-numeric:tabular-nums;
 }
 /* Opaque regional fills keep the step edges seamless at every zoom level. */
-#dist .region-series.hk{--region-ink:#a76c18;--region-fill:#eed19c}
-#dist .region-series.sg{--region-ink:#28756e;--region-fill:#95c6bb}
-#dist .region-series.cn{--region-ink:#c44e30;--region-fill:#eea38e}
-[data-theme="dark"] #dist .region-series.hk{--region-ink:#e0b36b;--region-fill:#68533d}
-[data-theme="dark"] #dist .region-series.sg{--region-ink:#86d0c3;--region-fill:#285957}
-[data-theme="dark"] #dist .region-series.cn{--region-ink:#eea09a;--region-fill:#714344}
+#dist .region-series.hk{--region-ink:var(--r-hk-edge);--region-fill:var(--r-hk-area)}
+#dist .region-series.sg{--region-ink:var(--r-sg-edge);--region-fill:var(--r-sg-area)}
+#dist .region-series.cn{--region-ink:var(--r-cn-edge);--region-fill:var(--r-cn-area)}
 /* The ink, the actual cumulative boundary, and its fill share one terminal
    x coordinate. Butt caps prevent round-end protrusion; the SVG contour-only
    clip supplies a hard guarantee even for a steep final tangent. */
@@ -614,9 +611,9 @@ body.compact .job > .mono { margin-top:2px; }
   white-space:nowrap;font-family:var(--sans);
   font-variant-numeric:lining-nums tabular-nums;
 }
-#dist .region-end-label.hk{--region-label-ink:#855807}
-#dist .region-end-label.sg{--region-label-ink:#20645f}
-#dist .region-end-label.cn{--region-label-ink:#a13b28}
+#dist .region-end-label.hk{--region-label-ink:var(--r-hk-ink)}
+#dist .region-end-label.sg{--region-label-ink:var(--r-sg-ink)}
+#dist .region-end-label.cn{--region-label-ink:var(--r-cn-ink)}
 [data-theme="dark"] #dist .region-end-label{--region-label-ink:var(--region-ink)}
 #dist .region-end-name{
   grid-column:1 / -1;

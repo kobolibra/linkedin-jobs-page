@@ -210,15 +210,15 @@ async function renderLeft(page,chartData,theme){
    points:hits.map(p=>({x:Number(p.getAttribute('cx')),n:Number(p.dataset.count),bin:Number(p.dataset.bin)}))};
  });
  assert.deepEqual(quality.series,theme==='light'
-  ?{cn:'rgb(196, 78, 48)',hk:'rgb(167, 108, 24)',sg:'rgb(40, 117, 110)'}
-  :{cn:'rgb(238, 160, 154)',hk:'rgb(224, 179, 107)',sg:'rgb(134, 208, 195)'},
+  ?{cn:'rgb(179, 58, 54)',hk:'rgb(178, 122, 34)',sg:'rgb(110, 143, 59)'}
+  :{cn:'rgb(238, 160, 154)',hk:'rgb(224, 179, 107)',sg:'rgb(173, 208, 132)'},
   'region contours match the approved visual palette in both themes');
  const expectedFills=theme==='light'
-  ?{hk:'rgb(206, 152, 62)',sg:'rgb(71, 140, 134)',cn:'rgb(215, 101, 71)'}
-  :{hk:'rgb(201, 154, 84)',sg:'rgb(103, 175, 169)',cn:'rgb(199, 122, 114)'};
+  ?{hk:'rgb(195, 154, 90)',sg:'rgb(143, 174, 110)',cn:'rgb(201, 114, 108)'}
+  :{hk:'rgb(201, 154, 84)',sg:'rgb(141, 170, 109)',cn:'rgb(199, 122, 114)'};
  // Sparse fixtures may have no column for a region inside the 30-day window.
  for(const [k,fill] of Object.entries(quality.segmentFills))if(fill!==null)assert.equal(fill,expectedFills[k],
-  'daily '+k+' columns use the regional ochre/jade/vermilion family in both themes');
+  'daily '+k+' columns use the regional sand/sage/terracotta family in both themes');
  assert.equal(quality.regions,3);
  assert.equal(quality.bars,30);
  assert.ok(quality.columnSums.every(c=>c.stacked===c.total),'stacked market segments always sum to the exact daily count');
@@ -259,7 +259,7 @@ async function renderLeft(page,chartData,theme){
   assert.equal(item.visibleShare,item.share,'shares are never stale or separately hardcoded');
   assert.equal(item.label,item.region,'label is directly associated with its region');
   const labelInks=theme==='light'
-   ?{hk:'rgb(133, 88, 7)',sg:'rgb(32, 100, 95)',cn:'rgb(161, 59, 40)'}
+   ?{hk:'rgb(148, 100, 28)',sg:'rgb(81, 110, 42)',cn:'rgb(161, 59, 56)'}
    :quality.series;
   assert.equal(item.ink,labelInks[item.region.toLowerCase()],
    'small region labels use accessible darkened ink while contours retain the approved pigment');
@@ -345,8 +345,8 @@ async function renderLeft(page,chartData,theme){
  assert.ok(quality.curveError<=.581,
   'interpolated stacked boundaries must never move a real daily value by more than 0.58 SVG pixels');
  assert.deepEqual(quality.bandFills,theme==='light'
-  ?{sg:'rgb(149, 198, 187)',hk:'rgb(238, 209, 156)',cn:'rgb(238, 163, 142)'}
-  :{sg:'rgb(40, 89, 87)',hk:'rgb(104, 83, 61)',cn:'rgb(113, 67, 68)'},
+  ?{sg:'rgb(193, 211, 173)',hk:'rgb(221, 198, 166)',cn:'rgb(225, 179, 176)'}
+  :{sg:'rgb(69, 89, 65)',hk:'rgb(104, 83, 61)',cn:'rgb(113, 67, 68)'},
   'stacked areas use the three exact approved mineral fills');
  assert.ok(quality.svgBounds.h>quality.svgBounds.w*.62,
   'main plot reclaims the former top-legend height');

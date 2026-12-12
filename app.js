@@ -652,10 +652,10 @@ function describeResults(){
   emptyReset.hidden=!filtered||!none;
   const labels=[favOnly?"收藏":null,companyEl.value!=="all"?companyEl.value:null,ageEl.value!=="all"?ageEl.selectedOptions[0]?.textContent:null];
   if(activeCity!=="all")labels.push(cityEl.selectedOptions[0]?.textContent);
-  if(activeOnly)labels.push("仅有效");
+  if(activeRegion!=="all"&&activeCity==="all")labels.unshift(REGIONS[activeRegion]?.label);
   const summary=labels.filter(Boolean).join(" · ");
   const detail=summary||"按收录或重发日期排列";
-  const records=!activeOnly&&size!=null?size.toLocaleString("zh-CN")+" 条记录 · ":"";
+  const records=!activeOnly&&size!=null?"共 "+size.toLocaleString("zh-CN")+" 条 · ":"";
   context.textContent=guest?"预览 "+(size??0)+" 条 · 登录查看全部":records+detail;
   context.title=guest?"公开预览最多 12 条。有效职位数以完整市场为准。":detail+"。职位旁的天数从首次收录起算。";
   if(none&&message){
@@ -1515,7 +1515,8 @@ function countLoadedActiveJobs(){
   return count;
 }
 function updateJobCount(count){
-  activeCountEl.textContent=window.AuthGuest?.count()??count;
+  const total=window.AuthGuest?.count()??count;
+  activeCountEl.textContent=total>=1000?total.toLocaleString("zh-CN"):total;
   activeOnlyEl.setAttribute("aria-pressed",String(activeOnly));
   activeOnlyEl.title=activeOnly?"取消仅显示有效职位":"仅显示有效职位";
 }

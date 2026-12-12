@@ -139,24 +139,42 @@
   // Mobile-only bridge: native <details> creates an anonymous internal box on
   // some mobile engines. Keep desktop unchanged, but use stable siblings on
   // mobile so the arrow/body cannot be reordered when cached JEV tools mount.
-  const isMobile=()=>window.matchMedia?.('(max-width:720px)').matches===true;
+  const mobile=window.matchMedia?.('(max-width:720px)');
+  const disclosures=new WeakMap();
   const upgradeJd=article=>{
-    if(!isMobile())return;
+    // Reuse the same body on rotation, including in-flight and cached JDs.
+    const saved=disclosures.get(article);
+    if(!mobile?.matches){
+      if(!saved)return;
+      const {details,toggle,body}=saved;
+      details.open=toggle.getAttribute('aria-expanded')==='true';
+      const analytics=details.querySelector('.job-jd-analytics');
+      if(analytics)analytics.hidden=!details.open;
+      if(body)details.append(body);
+      toggle.replaceWith(details);
+      disclosures.delete(article);
+      return;
+    }
+    if(saved)return;
     const details=article.querySelector('details.job-jd');
     if(!details)return;
     const parent=details.parentNode;
     if(!parent)return;
     const body=details.querySelector('.job-jd-text');
-    details.querySelector('.job-jd-analytics')?.remove();
+    const open=details.open;
     const toggle=document.createElement('button');
     toggle.type='button';
     toggle.className='job-jd-toggle';
     toggle.textContent='JD';
-    toggle.setAttribute('aria-expanded','false');
-    toggle.setAttribute('aria-label','展开职位描述');
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'收起职位描述':'展开职位描述');
+    disclosures.set(article,{details,toggle,body});
     parent.insertBefore(toggle,details);
     if(body)parent.insertBefore(body,details);
     details.remove();
+    // A virtualized row may restore details.open before this observer runs.
+    // Its native toggle event cannot reach the list after detachment.
+    if(open)window.hydrateJd?.(article);
   };
   host.addEventListener('click',event=>{
     const toggle=event.target?.closest?.('.job-jd-toggle');
@@ -216,12 +234,12 @@
     if(!mobileBadge){
       mobileBadge=document.createElement('span');
       mobileBadge.className='salary-ref salary-ref-mobile';
-      const anchor=detail?.querySelector('.job-jd-toggle')||detail?.querySelector('.job-jd summary')||detail?.querySelector('.job-right-mobile');
+      const anchor=detail?.querySelector('.job-jd-toggle')||detail?.querySelector('details.job-jd')||detail?.querySelector('.job-right-mobile');
       if(anchor) anchor.parentNode.insertBefore(mobileBadge,anchor); else (detail||company.sub).appendChild(mobileBadge);
     }
 
     if(detail&&mobileBadge){
-      const anchor=detail.querySelector('.job-jd-toggle')||detail.querySelector('.job-jd summary')||detail.querySelector('.job-right-mobile');
+      const anchor=detail.querySelector('.job-jd-toggle')||detail.querySelector('details.job-jd')||detail.querySelector('.job-right-mobile');
       if(anchor && mobileBadge!==anchor) anchor.parentNode.insertBefore(mobileBadge,anchor);
     }
     for(const badge of [desktopBadge,mobileBadge]){
@@ -236,6 +254,7 @@
   };
 
   const decorateAll=()=>host.querySelectorAll('.job').forEach(decorate);
+  mobile?.addEventListener('change',()=>host.querySelectorAll('.job').forEach(upgradeJd));
 
   new MutationObserver(mutations=>{
     for(const mutation of mutations){
