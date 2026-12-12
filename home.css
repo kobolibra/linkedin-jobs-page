@@ -815,7 +815,11 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 
 /* Job search. Results on the left, actions on the right. */
 #roles{
-  --control-height:40px;padding:12px 0;border-block:1px solid var(--h-rule);
+  --control-height:36px;
+  --filter-face:rgba(255,255,255,.88);
+  --filter-depth:inset 0 1px 0 #fff,0 1px 2px rgba(21,42,72,.055),0 3px 10px rgba(21,42,72,.035);
+  --filter-selected:#e4ecf8;
+  padding:12px 0 14px;border-block:1px solid var(--h-rule-soft);
   background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 .desk-summary{display:contents}
@@ -839,47 +843,64 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #roles .active-only-toggle:hover{color:var(--h-ink)}
 #clearFilters{min-height:32px;white-space:nowrap}
 #roles .blocked-bar.show{margin-top:0;padding-right:0}
-#roles :is(.search input,select.ctrl,.segmented,.pill,.kw-form input,:where(#moreFilters)){
-  border:1px solid var(--h-rule);border-radius:6px;
-  background-color:var(--surface);color:var(--h-body);box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none;
+/* One surface and optical baseline for the entire set of filters. */
+[data-theme="dark"] #roles{
+  --filter-face:rgba(255,255,255,.075);
+  --filter-depth:inset 0 1px 0 rgba(255,255,255,.075),0 2px 6px rgba(0,0,0,.09);
+  --filter-selected:#2b4461
 }
-#roles .search input{padding:0 34px;color:var(--h-ink)}
+#roles :is(.search input,select.ctrl,.segmented,.pill,.kw-form input,:where(#moreFilters)){
+  box-sizing:border-box;height:var(--control-height);border:0;border-radius:var(--control-radius);
+  background-color:var(--filter-face);color:var(--h-body);box-shadow:var(--filter-depth);
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+#roles .search input{padding:0 34px;color:var(--h-ink);font-size:13px}
+#roles .search input::placeholder{color:var(--h-muted);opacity:1}
 #search::-webkit-search-cancel-button{cursor:pointer}
-#roles .search .s-ic{color:var(--h-muted);width:16px;height:16px}
-#roles .search .s-key{border-color:var(--h-rule);color:var(--h-muted)}
-#roles .search:focus-within .s-key,#search:not(:placeholder-shown) + .s-key{display:none}
+#roles .search .s-ic{left:11px;color:var(--h-muted);width:15px;height:15px}
+#roles .search .s-key{
+  display:grid;place-items:center;right:9px;width:18px;height:19px;padding:0;
+  border:0;border-radius:5px;background:var(--h-control);color:var(--h-muted);font:500 11px/1 var(--mono)
+}
+#roles .search:focus-within .s-key,#roles #search:not(:placeholder-shown) + .s-key{display:none}
+#roles .search:focus-within .s-ic{color:var(--h-accent)}
 #roles .search input:not(:placeholder-shown){padding-right:10px}
-#roles select.ctrl{background-image:var(--caret);background-position:right 8px center;background-size:13px 13px;background-repeat:no-repeat}
+#roles select.ctrl{background-image:var(--caret);background-position:right 9px center;background-size:12px;background-repeat:no-repeat;font-weight:500}
 #roles .comp-group.filtering select.ctrl{background-image:none}
-#roles .segmented{padding:3px;align-items:center}
-#roles .seg{min-width:38px;box-shadow:none}
+#roles .segmented{padding:4px;gap:2px;align-items:center}
+#roles .seg,#roles .city-filter{height:100%;border-radius:6px;color:var(--h-body);font-weight:500}
+#roles .seg{min-width:36px;font-variant-numeric:tabular-nums}
 #roles .city-filter.is-default{
   color:var(--h-body);font-weight:500;background-color:transparent;
-  border-left:1px solid var(--h-rule-soft);border-radius:0;box-shadow:none
+  border:0;box-shadow:none;padding-left:10px
 }
 #roles .toolbar-inner>.pill{
-  justify-content:center;gap:6px;box-shadow:none;padding-inline:9px;
-  color:var(--h-body);border-color:transparent;background:transparent
+  justify-content:center;gap:5px;padding-inline:10px;font-weight:500;
+  font-variant-numeric:tabular-nums;white-space:nowrap
 }
-#roles .toolbar-inner>.pill:is(:hover,:focus-visible){background:var(--h-control);border-color:transparent;color:var(--h-ink)}
-#roles .toolbar-inner>.pill:is(.active,[aria-pressed="true"],[aria-expanded="true"]){
-  background:color-mix(in srgb,var(--h-accent) 9%,var(--surface));color:var(--h-accent);
-  border-color:color-mix(in srgb,var(--h-accent) 24%,var(--surface))
+#roles .pill svg{width:14px;height:14px;flex:none}
+#roles #regions .seg:is(.active,[aria-selected="true"]){
+  font-weight:650;box-shadow:0 1px 3px rgba(14,35,67,.15),inset 0 1px 0 rgba(255,255,255,.12)
 }
-#roles .pill svg{width:15px;height:15px}
-#roles .seg:not(.active):hover{background:var(--h-control)}
-#roles .search input:focus{border-color:var(--h-accent)}
-#roles .segmented .city-filter.on{background-color:var(--cn-bg);color:var(--r-cn-ink)}
-
-#roles .seg,#roles .city-filter{height:100%;border-radius:4px;color:var(--h-body)}
-#roles #regions .seg[data-region="all"]:is(.active,[aria-selected="true"]){color:var(--nj-on-action)!important;background:var(--nj-action)!important}
-#roles select.on,#roles #moreFilters[aria-expanded="true"]{
-  border-color:color-mix(in srgb,var(--h-accent) 56%,var(--surface));
-  background-color:color-mix(in srgb,var(--h-accent) 10%,var(--surface));color:var(--h-accent)
+#roles #regions .seg[data-region="all"]:is(.active,[aria-selected="true"]){
+  color:var(--nj-on-action)!important;background:var(--nj-action)!important
 }
+@media(hover:hover){
+  #roles :is(.seg:not(.active),.city-filter.is-default):hover{background-color:var(--h-control);color:var(--h-ink)}
+  #roles :is(.pill,select.ctrl,#moreFilters):hover{
+    background-color:color-mix(in srgb,var(--h-accent) 6%,var(--surface));color:var(--h-ink)
+  }
+}
+#roles .toolbar-inner :is(.pill.active,.pill[aria-pressed="true"],.pill[aria-expanded="true"],select.ctrl.on,#moreFilters[aria-expanded="true"]){
+  background-color:var(--filter-selected);color:var(--h-accent);font-weight:600;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--h-accent) 12%,transparent)
+}
+#roles .segmented .city-filter.on{background-color:var(--cn-bg);color:var(--r-cn-ink);font-weight:650}
 #roles :is(input,select,button):focus-visible{outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none}
-#roles :is(select.ctrl,#moreFilters):hover{border-color:var(--h-muted)}
+#roles :is(.search input,.kw-form input):focus{
+  outline:2px solid var(--h-accent);outline-offset:-1px;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--h-accent) 10%,transparent)
+}
 #moreFilters{display:none}
 #jobs .day-head{border-bottom-color:var(--day-rule);padding-bottom:10px}
 #jobs .day-date{font:600 19px/1.35 var(--h-serif);letter-spacing:-.018em;color:var(--day-ink)}
@@ -965,9 +986,8 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 [data-auth-state=guest] #empty.show{padding:24px 0 48px}
 .empty-reset:not([hidden]){padding:10px 16px;margin-top:16px;font:600 13px var(--sans);background:var(--nj-action);color:var(--nj-on-action);border:0;border-radius:6px;cursor:pointer}
 @media(min-width:960px){
-  #roles .toolbar-inner{grid-template-columns:minmax(0,1fr) max-content 110px minmax(104px,148px) repeat(3,max-content);column-gap:7px}
-  #roles .toolbar-inner>#favToggle{margin-left:5px}
-  #roles .toolbar-inner>.pill{padding-inline:6px}
+  #roles .toolbar-inner{grid-template-columns:minmax(0,1fr) max-content 104px minmax(104px,145px) repeat(3,max-content);column-gap:8px}
+  #roles .toolbar-inner>.pill{padding-inline:9px}
   #roles #age{width:100%;max-width:none;min-width:0}
   #roles .comp-group{max-width:none}
   #roles .city-filter.on{min-width:86px;width:86px;max-width:86px;flex-basis:86px}
@@ -992,6 +1012,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #roles .active-only-toggle{min-height:36px}
   #roles .toolbar-inner{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
   #roles .search{grid-column:1/-1;grid-row:1;margin-right:85px}
+  #roles .search .s-key{display:none}
   #roles .search input{font-size:16px;padding-right:8px}
   #roles .search input::placeholder{font-size:13px}
   #roles #moreFilters{display:flex;align-items:center;justify-content:center;gap:4px;grid-column:1/-1;grid-row:1;justify-self:end;width:78px;height:42px;padding:0;font:500 12px var(--sans);cursor:pointer;z-index:1}
@@ -999,7 +1020,9 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #roles .seg{padding:0;font-size:13px;min-width:0}
   #roles .city-filter{flex-grow:1.5}
   #roles #age,#roles .comp-group{grid-column:span 3}
-  #roles .toolbar-inner>.pill{grid-column:span 2;width:100%;justify-content:center}
+  #roles .toolbar-inner>.pill{grid-column:span 2;width:100%;justify-content:center;padding-inline:2px}
+  #roles #kwToggle{font-size:12px;gap:4px}
+  #roles #kwToggle span{overflow:hidden;text-overflow:ellipsis}
   #roles .toolbar-inner:not(.show-filters)>:is(#age,.comp-group,.pill){display:none}
   #roles:has(.kw-panel.open),#roles:has(.blocked-bar.open){max-height:70dvh;overflow-y:auto}
   #jobs .day-date{font-size:18px}
@@ -1060,6 +1083,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #roles .desk-actions button svg{width:17px;height:17px}
 }
 @media(max-width:359px){
+  #roles #kwToggle svg{display:none}
   .desk-heading{column-gap:6px}
   .desk-total{font-size:11px;gap:3px}
   .desk-total b{font-size:12px}
