@@ -895,6 +895,9 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #jobs .job .closed-date{font:500 11.5px/18px var(--sans);font-variant-numeric:tabular-nums;color:var(--h-muted);white-space:nowrap;text-align:right}
 #jobs .job-jd-row>.closed-date{display:none}
 @media(min-width:721px){
+  /* Let the title rewrap when the salary column arrives. WebKit can
+     otherwise keep a single-line track beneath a two-line title. */
+  #jobs .job{grid-template-rows:max-content auto}
   #jobs .job-meta-end{align-self:center}
   #jobs .job-meta-end .status-expired-company{display:flex;align-items:center;justify-content:flex-end}
   #jobs .job-meta-end:has(.closed-date) .job-actions{right:52px}

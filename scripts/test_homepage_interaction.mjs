@@ -490,7 +490,7 @@ async function mobileDisclosure(browser,engine){
   ...(i===1?{jobStatus:'expired',expiredAt:'2026-12-11T17:00:00Z'}:{}),
   salary:['30-55k','40-70k',''][i],salaryHistory:i===1?['18-30k','35-50k']:[]
  }));
- jobs.push({...jobs[1],city:'Changzhou-Wuxi-Suzhou Metropolitan Area',link:'https://www.linkedin.com/jobs/view/4444304390',salaryHistory:[]},
+ jobs.push({...jobs[1],title:'Senior Relationship Manager, Institutional Sales and Client Service, Greater China',city:'Changzhou-Wuxi-Suzhou Metropolitan Area',link:'https://www.linkedin.com/jobs/view/4444304390',salaryHistory:[]},
   {...jobs[1],city:'',link:'https://www.linkedin.com/jobs/view/4444304391',hasJd:false,salaryHistory:[]});
  const {context,page,errors,timing}=await open(browser,{width,touch:true,reducedMotion:'reduce',jobIndex:{...index,jobs}});
  try{
@@ -541,6 +541,13 @@ async function mobileDisclosure(browser,engine){
   assert.notEqual(await angle(),closed,'chevron rotates with the disclosure');
   await measure(width);
   assert.ok(await body.evaluate(el=>el.clientWidth>=el.parentElement.clientWidth-2),'body spans the metadata grid');
+  await page.setViewportSize({width:768,height:600});
+  await card.locator('details[open] summary').waitFor();
+  const wrapped=await page.locator('.job[data-id="ln:4444304390"]').evaluate(row=>{
+   const title=row.querySelector('.job-title').getBoundingClientRect();
+   return {height:title.height,gap:row.querySelector('.job-sub').getBoundingClientRect().top-title.bottom};
+  });
+  assert.ok(wrapped.height>32&&wrapped.gap>=5,'company follows both lines of the tablet title: '+JSON.stringify(wrapped));
   await page.setViewportSize({width:844,height:390});
   await card.locator('details[open] summary').waitFor();
   await card.locator('.job-jd-analytics').waitFor();
