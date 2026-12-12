@@ -8,12 +8,14 @@ fields remain untouched unless the detail pipeline supplied them beforehand.
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from company_identity import normalize_company
 from cross_id_reposts import linkedin_id, superseded_ids
 from linkedin_ids import linkedin_job_id
 from posting_dates import apply_posting_date, is_repost, posting_day, last_posted, source_date_unchanged
@@ -66,7 +68,68 @@ def timestamp(value):
 
 
 def status_ok(status):
-    return str(status or "").startswith(("ok:", "empty"))
+    return bool(re.fullmatch(r"ok: [1-9][0-9]* jobs?", str(status or "")))
+
+
+def clear_miss(row):
+    row.pop("missingSnapshotCount", None)
+    row.pop("missingSnapshotAt", None)
+
+
+def large_drop(previous, current):
+    # A sudden contraction needs a new baseline before it can count against jobs.
+    return previous - current >= 10 and current * 100 <= previous * 85
+
+
+def recover_single_misses(doc, health):
+    """Upgrade legacy snapshot closures once, using frozen publication evidence.
+
+    The executor writes its health event just after latest.completed_at. Require
+    a matching job run within 30s, and never infer from a missing or stale log.
+    Only the most recent complete query per market can be a single miss.
+    """
+    previous = doc.get("jobspySnapshot", {})
+    baseline = timestamp(previous.get("observedAt"))
+    if not baseline or "completeCounts" in previous:
+        return 0
+    lag = timedelta(seconds=30)
+    runs = []
+    for run in health.get("runs", []):
+        when = timestamp(run.get("observedAt"))
+        if (when and when <= baseline + lag and run.get("task") == "jobs"
+                and run.get("workflowStatus") == "success"):
+            runs.append((when, run))
+    if sum(when >= baseline for when, _ in runs) != 1:
+        return 0
+    history = defaultdict(list)
+    for when, run in sorted(runs, key=lambda pair: pair[0]):
+        for scope, status in run.get("queries", {}).items():
+            if "::" in scope and status_ok(status):
+                market = company_location_key(*scope.rsplit("::", 1))
+                history[market].append((when, int(status.split()[1])))
+    restored = 0
+    for row in doc.get("jobs", []):
+        if row.get("jobStatus") != "expired" or row.get("expiredReason") != "missing_from_full_company_snapshot":
+            continue
+        expiry = timestamp(row.get("expiredAt"))
+        market = company_location_key(normalize_company(company_key(row)), location_key(row))
+        observations = history.get(market, [])
+        if not expiry or expiry > baseline or len(observations) < 2:
+            continue
+        (prior_time, prior), (when, size) = observations[-2:]
+        if prior_time >= expiry or not expiry <= when <= expiry + lag:
+            continue
+        row["jobStatus"] = "active"
+        row.pop("expiredAt")
+        row.pop("expiredReason")
+        clear_miss(row)
+        first = timestamp(row.get("firstSeen"))
+        if not large_drop(prior, size) and (not first or expiry >= first + timedelta(hours=24)):
+            row.update(missingSnapshotCount=1, missingSnapshotAt=expiry.isoformat())
+        restored += 1
+    previous.update(completeCounts={k: v[-1][1] for k, v in history.items()},
+                    recoveredSingleMisses=restored)
+    return restored
 
 
 def query_observation_times(snapshot, incoming, completed):
@@ -135,7 +198,8 @@ def reconcile(existing_doc, snapshot_doc, observed_at=None):
     # to expire anything (protects against partial artifact downloads).
     observed_companies = {
         company_location_key(*str(k).rsplit("::", 1)) if "::" in str(k) else company_location_key(k, "CN")
-        for k in (snapshot_doc.get("companies", {}) if isinstance(snapshot_doc, dict) else {})
+        for k, value in (snapshot_doc.get("companies", {}) if isinstance(snapshot_doc, dict) else {}).items()
+        if value == snapshot_doc.get("statusSummary", {}).get(k) and status_ok(value)
     }
     for item in incoming:
         key = jid(item)
@@ -149,6 +213,10 @@ def reconcile(existing_doc, snapshot_doc, observed_at=None):
         # observation. Never let an older row undo newer RSS/probe evidence.
         if item_time is None or item_time > completed_through or any((when := timestamp(old.get(field))) and when > item_time
                for field in ("lastSeenAt", "rssObservedAt", "liveVerifiedAt", "expiredAt")):
+            protected_ids.add(key)
+            continue
+        miss = timestamp(old.get("missingSnapshotAt"))
+        if miss and item_time <= miss:
             protected_ids.add(key)
             continue
         if old.get("jobStatus") == "expired":
@@ -220,38 +288,72 @@ def reconcile(existing_doc, snapshot_doc, observed_at=None):
         if not old.get("firstSeen"):
             merged["firstSeen"] = item.get("jobspyFirstSeen") or item.get("datePosted") or observed_at
 
+        # Partial listings are positive evidence too. An old retained prefix
+        # must not clear a newer miss or undo a later closure.
+        clear_miss(merged)
         merged["jobStatus"] = "active"
         merged["lastSeenAt"] = item_time.isoformat()
         merged.pop("expiredAt", None)
         merged.pop("expiredReason", None)
         by_id[key] = merged
 
-    expired = 0
+    # Require a nonempty, internally consistent query for each employer/market.
+    # Failures and stitched retries contribute presence only, never absence.
+    distinct = defaultdict(set)
+    for row in incoming:
+        if jid(row):
+            distinct[company_location_key(company_key(row), location_key(row))].add(jid(row))
+    counts = dict(previous_snapshot.get("completeCounts", {}))
+    boundaries = dict(previous_snapshot.get("completeQueryTimes", {}))
+    eligible, held = {}, {}
+    for scope, status in successful.items():
+        cutoff = query_times.get(scope, observed_time)
+        if scope not in observed_companies or scope.rsplit("::", 1)[1] not in scope_locations:
+            continue
+        size = len(distinct[scope])
+        if not cutoff or size != int(status.split()[1]):
+            held[scope] = "invalid time or count"
+            continue
+        last_query = timestamp(boundaries.get(scope))
+        if last_query and cutoff <= last_query:
+            held[scope] = "repeated or stale query"
+            continue
+        boundaries[scope] = cutoff.isoformat()
+        prior = counts.get(scope, size)
+        counts[scope] = size
+        if large_drop(prior, size):
+            held[scope] = f"volume drop {prior} to {size}"
+            continue
+        eligible[scope] = cutoff
+
+    expired = pending = 0
     for key, item in by_id.items():
-        if key in protected_ids:
+        if key in protected_ids or key in snapshot_ids or item.get("jobStatus") == "expired":
             continue
-        location = location_key(item)
-        company = company_key(item)
-        company_location = company_location_key(company, location)
-        if location not in scope_locations or company_location not in observed_companies or company_location not in successful:
+        scope = company_location_key(company_key(item), location_key(item))
+        cutoff = eligible.get(scope)
+        if cutoff is None:
             continue
-        if key not in snapshot_ids:
-            cutoff = query_times.get(company_location,observed_time)
-            if cutoff is None:
-                continue
-            # RSS observation time is separate from firstSeen/datePosted, which
-            # may be backfilled. Retain legacy timestamps for older records.
-            presence_times = [timestamp(item.get(field)) for field in (
-                "rssObservedAt", "observedAt", "lastSeenAt", "liveVerifiedAt", "firstSeen",
-            )]
-            if any(when is not None and when >= cutoff for when in presence_times):
-                continue
-            if item.get("jobStatus") != "expired":
-                item["expiredAt"] = observed_at
-                item["expiredReason"] = "missing_from_full_company_snapshot"
-                expired += 1
-            item["jobStatus"] = "expired"
-        item.setdefault("lastSeenAt", observed_at if key in snapshot_ids else None)
+        first = timestamp(item.get("firstSeen"))
+        if first and cutoff < first + timedelta(hours=24):
+            continue
+        presence = [timestamp(item.get(field)) for field in (
+            "rssObservedAt", "observedAt", "lastSeenAt", "liveVerifiedAt", "firstSeen",
+        )]
+        latest = max((t for t in presence if t), default=None)
+        miss = timestamp(item.get("missingSnapshotAt"))
+        if latest and miss and latest >= miss:
+            clear_miss(item)
+            miss = None
+        if (latest and latest >= cutoff) or (miss and miss >= cutoff):
+            continue
+        if not miss or item.get("missingSnapshotCount") != 1:
+            item.update(jobStatus="active", missingSnapshotCount=1, missingSnapshotAt=cutoff.isoformat())
+            pending += 1
+            continue
+        item.update(jobStatus="expired", expiredAt=observed_at,
+                    expiredReason="missing_from_full_company_snapshot", missingSnapshotCount=2)
+        expired += 1
 
     result = existing_doc if isinstance(existing_doc, dict) else None
     if result is None:
@@ -264,7 +366,11 @@ def reconcile(existing_doc, snapshot_doc, observed_at=None):
     result["jobspySnapshot"] = {
         "mode": "full-company-snapshot",
         "observedAt": observed_at,
-        "successfulCompanies": sorted(successful),
+        "successfulCompanies": sorted(eligible),
+        "completeCounts": counts,
+        "completeQueryTimes": boundaries,
+        "heldQueries": held,
+        "newPending": pending,
         "incoming": len(snapshot_ids),
         "scopeLocations": sorted(scope_locations),
         "expired": expired,
@@ -280,9 +386,15 @@ def main():
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--observed-at")
+    parser.add_argument("--health", type=Path)
     args = parser.parse_args()
     existing = json.loads(args.existing.read_text(encoding="utf-8"))
     snapshot = json.loads(args.snapshot.read_text(encoding="utf-8"))
+    recovery = args.health
+    if isinstance(existing, dict) and recovery and recovery.is_file():
+        restored = recover_single_misses(existing, json.loads(recovery.read_text(encoding="utf-8")))
+        if restored:
+            print(f"Recovered {restored} audited single-miss jobs pending confirmation")
     result = reconcile(existing, snapshot, args.observed_at)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result["jobspySnapshot"], ensure_ascii=False, indent=2))

@@ -31,13 +31,13 @@ def snapshot():
 
 
 class ObservationTimeTests(unittest.TestCase):
-    def test_rss_between_query_and_finish_is_preserved_but_old_missing_job_expires(self):
+    def test_rss_between_query_and_finish_is_preserved_but_old_missing_job_is_pending(self):
         existing={'jobs':[job(100000002,rssObservedAt=RSS_TIME,firstSeen='2026-01-01'),job(100000003,firstSeen='2026-01-01')]}
         got=reconcile(existing,snapshot(),FINISH)
         rows={row['sourceJobId']:row for row in got['jobs']}
         self.assertEqual(rows['li-100000002']['jobStatus'],'active')
-        self.assertEqual(rows['li-100000003']['jobStatus'],'expired')
-        self.assertEqual(rows['li-100000003']['expiredAt'],FINISH) # Existing display convention unchanged.
+        self.assertEqual(rows['li-100000003']['jobStatus'],'active')
+        self.assertEqual(rows['li-100000003']['missingSnapshotAt'],'2026-10-15T03:16:00+00:00')
         self.assertEqual(rows['li-100000001']['lastSeenAt'],'2026-10-15T03:17:00+00:00')
         self.assertEqual(got['jobspySnapshot']['observedAt'],FINISH) # Immutable replay identity unchanged.
 
@@ -69,7 +69,8 @@ class ObservationTimeTests(unittest.TestCase):
             incoming['statusSummary'][key]='ok: 1 jobs';incoming['companies'][key]='ok: 1 jobs';incoming['queryStartedAt'][key]='2026-10-15T03:30:00Z'
         existing={'jobs':[job(100000002,rssObservedAt=RSS_TIME),job(100000006,location='HK',rssObservedAt=RSS_TIME),job(100000007,company='Citi',rssObservedAt=RSS_TIME)]}
         got=reconcile(existing,incoming,FINISH)
-        self.assertEqual([item['jobStatus'] for item in got['jobs'][:3]],['active','expired','expired'])
+        self.assertEqual([item['jobStatus'] for item in got['jobs'][:3]],['active','active','active'])
+        self.assertEqual([item.get('missingSnapshotCount') for item in got['jobs'][:3]],[None,1,1])
 
     def test_old_saved_snapshots_use_their_earliest_actual_row_time(self):
         incoming=snapshot();incoming.pop('queryStartedAt')

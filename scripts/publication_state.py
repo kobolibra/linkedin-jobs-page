@@ -23,6 +23,8 @@ from reclassify import BLACKLIST, TARGET, requester_excluded_names, validate_bla
 
 STAMP = "data/publication-state.json"
 SOURCES = ("data/n8n/rss-latest.json", TARGET, BLACKLIST,
+           "scripts/jobspy/reconcile_full_snapshots.py",
+           "scripts/jobspy/merge_n8n_incremental.py",
            "scripts/jobspy/cross_id_reposts.py",
            "scripts/jobspy/company_identity.py",
            "scripts/jobspy/posting_dates.py",

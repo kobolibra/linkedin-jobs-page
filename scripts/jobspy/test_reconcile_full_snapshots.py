@@ -1,6 +1,6 @@
 import unittest
 from copy import deepcopy
-from reconcile_full_snapshots import reconcile
+from reconcile_full_snapshots import reconcile, recover_single_misses
 from linkedin_ids import linkedin_job_id
 from merge_n8n_incremental import merge_documents
 
@@ -13,6 +13,62 @@ class ReconcileTests(unittest.TestCase):
             "statusSummary": {"Acme": "ok: 1 jobs"},
             "companies": {"Acme": "ok: 1 jobs"},
         }
+
+    def test_independent_queries_only_and_partial_presence_resets(self):
+        doc = {"jobs":[{"sourceJobId":"li-100000002", "company":"Acme", "jobStatus":"active"}]}
+        snap = self.snapshot()
+        snap["queryStartedAt"] = {"Acme":"2026-09-10T00:00:00Z"}
+        doc = reconcile(doc, snap, "2026-09-10T01:00:00Z")
+        doc = reconcile(doc, snap, "2026-09-10T02:00:00Z")
+        for hour, status in enumerate(("failed@start=0", "partial@resumed-end: 1 jobs",
+                                       "ok: 2 jobs", "empty"), 3):
+            snap["statusSummary"]["Acme"] = status
+            snap["queryStartedAt"]["Acme"] = f"2026-09-10T{hour:02}:00:00Z"
+            doc = reconcile(doc, snap, f"2026-09-10T{hour:02}:01:00Z")
+            self.assertEqual(doc["jobs"][0]["missingSnapshotCount"], 1)
+            self.assertEqual(doc["jobs"][0]["jobStatus"], "active")
+        confirmed = reconcile(doc, self.snapshot(), "2026-09-10T07:00:00Z")
+        self.assertEqual(confirmed["jobs"][0]["jobStatus"], "expired")
+        snap = self.snapshot()
+        snap["statusSummary"]["Acme"] = "partial@cap: 2 jobs"
+        snap["jobs"].append({"sourceJobId":"li-100000002","company":"Acme"})
+        for baseline in (doc, confirmed):
+            seen = reconcile(baseline, snap, "2026-09-10T08:00:00Z")
+            self.assertNotIn("missingSnapshotAt", seen["jobs"][0])
+            self.assertEqual(seen["jobs"][0]["jobStatus"], "active")
+
+    def test_grace_and_rss_watermark(self):
+        row = {"sourceJobId":"li-100000002", "company":"Acme", "jobStatus":"active",
+               "firstSeen":"2026-09-09T12:00:00Z"}
+        doc = reconcile({"jobs":[row]}, self.snapshot(), "2026-09-10T01:00:00Z")
+        self.assertNotIn("missingSnapshotAt", doc["jobs"][0])
+        doc = reconcile(doc, self.snapshot(), "2026-09-10T13:00:00Z")
+        for hour, expected in ((12,1),(14,None)):
+            batch = {"generatedAt":f"2026-09-10T{hour}:00:00Z","jobs":[row]}
+            merged = merge_documents(doc,batch)
+            self.assertEqual(merged["jobs"][0].get("missingSnapshotCount"),expected)
+
+    def test_abrupt_drop_and_recovery_are_idempotent(self):
+        doc = {"jobspySnapshot":{"observedAt":"2026-09-09T00:00:00Z"},
+               "jobs":[{"sourceJobId":"li-100000002","company":"Acme","jobStatus":"expired",
+                        "expiredAt":"2026-09-08","expiredReason":"missing_from_full_company_snapshot"},
+                       {"sourceJobId":"li-100000003","company":"Acme","jobStatus":"expired",
+                        "expiredAt":"2026-09-08","expiredReason":"linkedin_closed"}]}
+        evidence = {"runs":[{"task":"jobs","observedAt":date,"workflowStatus":"success",
+                             "queries":{"Acme::CN":status}} for date,status in (
+            ("2026-09-07T00:00:02Z","ok: 425 jobs"),
+            ("2026-09-08T00:00:02Z","ok: 348 jobs"),
+            ("2026-09-09T00:00:02Z","partial@resumed-end: 386 jobs"))]}
+        self.assertEqual(recover_single_misses(doc,{"runs":evidence["runs"][:-1]}),0)
+        self.assertEqual(recover_single_misses(doc,evidence),1)
+        self.assertEqual(recover_single_misses(doc,evidence),0)
+        self.assertNotIn("missingSnapshotAt",doc["jobs"][0])
+        self.assertEqual(doc["jobs"][1]["jobStatus"],"expired")
+        doc = reconcile(doc,self.snapshot(),"2026-09-10T00:00:00Z")
+        self.assertIn("acme::CN",doc["jobspySnapshot"]["heldQueries"])
+        self.assertNotIn("missingSnapshotAt",doc["jobs"][0])
+        doc = reconcile(doc,self.snapshot(),"2026-09-10T06:00:00Z")
+        self.assertEqual(doc["jobs"][0]["missingSnapshotCount"],1)
 
     def test_all_employers_hk_sg_remain_lifecycle_only_even_with_detail_payload(self):
         items = [
@@ -58,8 +114,11 @@ class ReconcileTests(unittest.TestCase):
         self.assertEqual(protected["jobs"][1]["jobStatus"], "active")
         # A genuinely later successful observation may expire it normally.
         fresh = reconcile(protected, self.snapshot(), "2026-09-21T12:00:00Z")
+        self.assertEqual(fresh["jobs"][1]["jobStatus"], "active")
+        self.assertEqual(fresh["jobs"][1]["missingSnapshotCount"], 1)
+        fresh = reconcile(fresh, self.snapshot(), "2026-09-21T18:00:00Z")
         self.assertEqual(fresh["jobs"][1]["jobStatus"], "expired")
-        self.assertEqual(fresh["jobs"][1]["expiredAt"], "2026-09-21T12:00:00Z")
+        self.assertEqual(fresh["jobs"][1]["expiredAt"], "2026-09-21T18:00:00Z")
 
     def test_legacy_presence_timestamps_protect_newer_jobs(self):
         for field in ("observedAt", "lastSeenAt", "liveVerifiedAt", "firstSeen"):
@@ -126,8 +185,12 @@ class ReconcileTests(unittest.TestCase):
         self.assertEqual(by_id["li-100000001"]["title"], "Old v2")
         self.assertEqual(by_id["li-100000001"]["descriptionHtml"], "<p>JD</p>")
         self.assertEqual(by_id["li-100000001"]["jobStatus"], "active")
+        self.assertEqual(by_id["li-100000002"]["jobStatus"], "active")
+        self.assertNotIn("expiredAt", by_id["li-100000002"])
+        result = reconcile(result, snapshot, "2026-09-10T12:00:00+00:00")
+        by_id = {x["sourceJobId"]: x for x in result["jobs"]}
         self.assertEqual(by_id["li-100000002"]["jobStatus"], "expired")
-        self.assertEqual(by_id["li-100000002"]["expiredAt"], "2026-09-10T00:00:00+00:00")
+        self.assertEqual(by_id["li-100000002"]["expiredAt"], "2026-09-10T12:00:00+00:00")
         self.assertEqual(by_id["li-100000003"]["jobStatus"], "active")
 
         snapshot["jobs"].append({"sourceJobId": "li-100000002", "company": "Acme", "companyCanonical": "acme", "title": "Gone"})
@@ -152,7 +215,7 @@ class ReconcileTests(unittest.TestCase):
         snapshot = {"scopeLocations": ["CN"], "jobs": [], "statusSummary": {"Acme": "ok: 0 jobs"}, "companies": {"Acme": "ok: 0 jobs"}}
         result = reconcile(existing, snapshot, "2026-09-10T00:00:00+00:00")
         by_id = {x["sourceJobId"]: x for x in result["jobs"]}
-        self.assertEqual(by_id["li-100000011"]["jobStatus"], "expired")
+        self.assertEqual(by_id["li-100000011"]["jobStatus"], "active")
         self.assertEqual(by_id["li-100000012"]["jobStatus"], "active")
         self.assertEqual(result["jobspySnapshot"]["scopeLocations"], ["CN"])
 
@@ -261,7 +324,7 @@ class ReconcileTests(unittest.TestCase):
         row = reconcile(existing, snapshot, "2026-09-10T22:00:00+00:00")["jobs"][0]
         self.assertEqual(row["pushTime"], "2026-09-01T00:00:00+00:00")
 
-    def test_hk_and_sg_are_expired_independently(self):
+    def test_untrusted_empty_and_failed_regions_do_not_expire(self):
         existing = {"jobs": [
             {"sourceJobId": "li-200000001", "company": "Acme", "companyCanonical": "acme", "location": "China", "jobStatus": "active"},
             {"sourceJobId": "li-200000002", "company": "Acme", "companyCanonical": "acme", "location": "Hong Kong", "jobStatus": "active"},
@@ -276,7 +339,7 @@ class ReconcileTests(unittest.TestCase):
         result = reconcile(existing, snapshot, "2026-09-23T00:00:00+00:00")
         by_id = {row["sourceJobId"]: row for row in result["jobs"]}
         self.assertEqual(by_id["li-200000001"]["jobStatus"], "active")
-        self.assertEqual(by_id["li-200000002"]["jobStatus"], "expired")
+        self.assertEqual(by_id["li-200000002"]["jobStatus"], "active")
         self.assertEqual(by_id["li-200000003"]["jobStatus"], "active")
 
     def test_non_cn_rows_do_not_receive_detail_or_city_fields(self):

@@ -25,6 +25,7 @@ INPUTS = {
     'rss.json': 'data/n8n/rss-latest.json',
     'jobspy.json': 'data/jobspy/incremental/search_combined.json',
     'completed_at': 'data/jobspy/incremental/latest.completed_at',
+    'health.json': 'data/jobspy/health.json',
     'liveness.json': 'data/jobspy/incremental/liveness.json',
 }
 
@@ -173,8 +174,11 @@ def merge(root: Path, inputs: Path, output: Path, quarantine_output: Path | None
             observed=(inputs/'completed_at').read_text(encoding='utf-8').strip()
             run('track_jd_changes.py','--existing',baseline,'--snapshot',inputs/'jobspy.json',
                 '--observed-at',observed,'--output',work/'tracked.json')
+            # Only this frozen company query may advance absence confirmation.
+            # Replaying its completion marker on another RSS publish is idempotent.
             run('reconcile_full_snapshots.py','--existing',baseline,'--snapshot',work/'tracked.json',
-                '--observed-at',observed,'--output',work/'jobspy.json')
+                '--observed-at',observed,'--output',work/'jobspy.json',
+                *(['--health',inputs/'health.json'] if 'health.json' in hashes else []))
             baseline=work/'jobspy.json'
         run('merge_n8n_incremental.py','--baseline',baseline,'--batch',inputs/'rss.json','--output',work/'rss.json')
         liveness = inputs/'liveness.json' if 'liveness.json' in hashes else work/'missing-liveness.json'
