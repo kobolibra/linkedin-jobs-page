@@ -636,6 +636,30 @@ async function boardShortcuts(browser,engine,width){
   await waitScrollRest(page);
   const toolbarTop=await page.locator('#roles').evaluate(el=>el.getBoundingClientRect().top);
   assert.ok(toolbarTop>=0&&toolbarTop<=24,'direct #roles respects the rendered chart height, got '+toolbarTop);
+  if(width<=720){
+   const dock=page.locator('#roles .desk-actions');
+   await dock.locator('.gb-fab').waitFor();
+   for(const w of [320,width]){
+    await page.setViewportSize({width:w,height:900});
+    await settle(page);
+    const fit=await dock.evaluate(node=>{
+     const label=document.getElementById('deskContext').getBoundingClientRect();
+     const [note,top]=[...node.querySelectorAll('button')];
+     const a=note.getBoundingClientRect(),b=top.getBoundingClientRect();
+     const hit=(el,r)=>el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+     return label.right<=a.left && a.right<=b.left && b.right<=innerWidth &&
+      [a,b].every(r=>r.width>=40&&r.height>=40) && hit(note,a)&&hit(top,b);
+    });
+    assert.ok(fit,engine+' utilities in phone toolbar at '+w);
+    await page.screenshot({path:resolve(out,engine+'-list-'+w+'.png'),animations:'disabled'});
+   }
+   await dock.locator('.gb-fab').tap();
+   await page.locator('.gb-overlay.open').waitFor();
+   await page.locator('.gb-close').tap();
+   await page.locator('.gb-overlay.open').waitFor({state:'hidden'});
+   await dock.locator('#totop').tap();
+   await page.waitForFunction(()=>scrollY<2&&!document.querySelector('.desk-actions button'));
+  }else assert.equal(await page.locator('#roles .desk-actions button').count(),0);
   const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
   await toggle.click();
   assert.equal(await charts.isVisible(),false);
