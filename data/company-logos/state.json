@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-12T11:27:32.309197+00:00",
+    "checkedAt": "2026-12-12T16:02:25.330678+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-12T11:27:36.450827+00:00",
+    "checkedAt": "2026-12-12T16:02:31.144330+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14711,5 +14711,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQG5-jBRyUdjow/company-logo_100_100/company-logo_100_100/0/1630577312562?e=2147483647&v=beta&t=lqVc8oxBfnrUJpmD0TNcFUSUEyTK5kCoPYS17T3ukto",
     "companyUrl": "https://www.linkedin.com/company/onto-innovation",
     "sourceJobId": "4457739319"
+  },
+  "hannover re": {
+    "name": "Hannover Re",
+    "checkedAt": "2026-12-12T16:02:21.047459+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "d0f98a809da6a371f1e1fc25.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQFT1Ormy6uukg/company-logo_100_100/B4EaEQPE_iGQAM-/0/1791273750759/hannover_re_logo?e=2147483647&v=beta&t=PwHge19nwLAA3O9KbF1SCWqgdmXjyIHL-KPeGE2JFmw",
+    "companyUrl": "https://de.linkedin.com/company/hannover-re",
+    "sourceJobId": "4492872473"
+  },
+  "nes fircroft": {
+    "name": "NES Fircroft",
+    "checkedAt": "2026-12-12T16:02:22.375979+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "dfe8738c472f0d9683baf4d2.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFCB0CNEzJ_LA/company-logo_100_100/company-logo_100_100/0/1630639774110/nes_global_talent_logo?e=2147483647&v=beta&t=Cq_7ECIZwVMwM3aMXUF9k96qtMBVEPg7wfSYShCNWqo",
+    "companyUrl": "https://uk.linkedin.com/company/nes-fircroft",
+    "sourceJobId": "4501709585"
   }
 }
