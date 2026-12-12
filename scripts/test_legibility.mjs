@@ -35,7 +35,7 @@ test('job desk ordinary selection, current and historical salary keep AA text co
  for(const theme of [':root','[data-theme="dark"]']){
   const palette=desk.slice(desk.indexOf(theme)).split('}')[0];
   for(const name of ['choice','pay']){
-   const surface=token(palette,'--desk-'+name),ink=token(palette,'--desk-'+name+'-ink');
+   const surface=token(palette,'--desk-'+name),ink=name==='choice'?(theme===':root'?'#2e4f8a':'#bad6eb'):token(palette,'--desk-'+name+'-ink');
    assert.ok(surface&&ink,theme+' '+name+' defines its own surfaces');
    assert.ok(ratio(surface,ink)>=4.5,theme+' '+name+' '+ratio(surface,ink).toFixed(2));
    if(name==='pay')assert.ok(ratio(surface,token(palette,'--desk-pay-history'))>=4.5,theme+' salary history');

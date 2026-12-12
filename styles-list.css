@@ -107,7 +107,10 @@ select.ctrl.on { border-color:var(--gold);background-color:var(--accent-soft);co
 }
 .job:hover { background-color:color-mix(in srgb,var(--region,var(--surface-2)) 7%,transparent); }
 .job:hover::before { opacity:1; }
-.job:last-child { border-bottom:0; }
+.job:last-child { border-bottom-width:0; }
+/* A virtual block boundary is not the end of its date. Retain the
+   existing divider color when that date continues in the next block. */
+#jobs.job-windowed > .day:has(+ .day[data-day-continuation="1"]) > .job:last-child { border-bottom-width:1px; }
 .job.hidden { display:none; }
 #jobs.fav-only .job:not(.is-favorite) { display:none !important; }
 #jobs[data-fast-region="CN"] .job:not([data-region="CN"]),#jobs[data-fast-region="HK"] .job:not([data-region="HK"]),#jobs[data-fast-region="SG"] .job:not([data-region="SG"]),#jobs[data-fast-region="OTHER"] .job:not([data-region="OTHER"]) { display:none !important; }

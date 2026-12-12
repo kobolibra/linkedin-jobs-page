@@ -812,14 +812,12 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 /* Job desk: separate market identity from ordinary control selection.
    A surface change is the only resting selection signal; outlines are for focus. */
 :root{
-  --desk-choice:#e9edf0;--desk-choice-ink:#263850;
+  --desk-choice:#e4ecf8;--desk-choice-ink:var(--h-accent);
   --desk-pay:#eeece7;--desk-pay-ink:#464440;--desk-pay-history:#67635d;
-  --desk-reader-ink:#394c61;
 }
 [data-theme="dark"]{
-  --desk-choice:#2b3e4e;--desk-choice-ink:#e2eaf0;
+  --desk-choice:#2b4461;--desk-choice-ink:var(--h-accent);
   --desk-pay:#2c333a;--desk-pay-ink:#e2ded6;--desk-pay-history:#b3aea6;
-  --desk-reader-ink:#cbd5df;
 }
 /* Job search. Results on the left, actions on the right. */
 #roles{
@@ -901,7 +899,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 #roles #regions .seg[data-region="all"]{--region-on:var(--nj-action);--region-on-ink:var(--nj-on-action)}
 #roles #regions .city-filter.on{
-  color:var(--r-cn-ink);background-color:var(--cn-bg);border:0;box-shadow:none;font-weight:600
+  color:var(--r-cn-ink);background-color:var(--cn-bg);border:0;box-shadow:none;font-weight:650
 }
 #roles .pill.active .star-ic{fill:currentColor}
 #roles :is(input,select,button):focus-visible{outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none}
@@ -967,22 +965,25 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M2 3l4 4 4-4' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat
 }
 #jobs .job-jd[open] summary::before,#jobs .job-jd-toggle[aria-expanded="true"]::before{transform:rotate(180deg)}
+#jobs .job-jd[open] summary,#jobs .job-jd-toggle[aria-expanded="true"]{color:var(--h-market-porcelain-data)}
+#jobs .job-jd-toggle[aria-expanded="true"]{background:color-mix(in srgb,currentColor 8%,transparent)}
 @media(prefers-reduced-motion:no-preference){
   #jobs :is(.job-jd-toggle,.job-jd summary)::before{transition:transform .16s ease-out}
 }
 #jobs .job-jd summary:hover .jd-label{text-decoration:underline;text-underline-offset:3px}
 #jobs .job-jd-text:not(:empty){
-  box-sizing:border-box;order:9;margin:8px 0 3px;padding:10px 0 3px;
-  background:transparent;border:0;border-top:1px solid var(--h-rule-soft);
-  color:var(--desk-reader-ink);
-  font:400 .8125rem/1.6 var(--sans);letter-spacing:0;overflow-wrap:anywhere
+  box-sizing:border-box;order:9;margin:11px 0 6px;padding:16px 0 3px;border:0;border-top:1px solid var(--h-rule);
+  color:var(--h-body);font:400 14.5px/1.68 var(--sans);text-wrap:pretty;
+  letter-spacing:0;overflow-wrap:anywhere
 }
-#jobs .job-jd-text :is(ul,ol){margin-block:6px 11px}
-#jobs .job-jd-text li{margin-bottom:4px}
-#jobs .job-jd-text > :is(p,div,ul,ol){max-inline-size:72ch}
-#jobs .job-jd-text :is(h3,h4){font-size:1.04em;line-height:1.4;margin:1.15em 0 .35em}
+#jobs .job-jd-text :is(h3,h4){font-size:15px}
+#jobs .job-jd-text :is(ul,ol){margin-block:8px 14px}
+#jobs .job-jd-text li{margin-bottom:6px}
+#jobs .job-jd-text > :is(p,div,ul,ol){max-width:82ch}
+#jobs .job-jd-text :is(h3,h4){line-height:1.4;text-wrap:balance;margin:1.25em 0 .4em}
 #jobs .job-jd-text > :is(h3,h4):first-child{margin-top:0}
-#jobs .job-jd-text li::marker{color:var(--desk-choice-ink)}
+#jobs .job-jd-text li::marker{color:var(--day-ink)}
+#jobs .job-jd-text a{text-underline-offset:.18em;text-decoration-thickness:1px}
 /* Some employers export a second blank line on both sides of a list. */
 #jobs .job-jd-text :is(ul,ol) + br,
 #jobs .job-jd-text :is(ul,ol) + br + br,
@@ -1074,7 +1075,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #jobs .job-jd-text,#jobs .jev-analysis-tools{grid-column:1/-1;grid-row:3;order:9}
   #jobs .job-jd-toggle ~ .job-jd-text{display:none}
   #jobs .job-jd-toggle[aria-expanded="true"] ~ .job-jd-text{display:block}
-  #jobs .job-jd-text:not(:empty){padding:9px 0 3px;margin:6px 0 3px}
+  #jobs .job-jd-text:not(:empty){padding:12px 0 3px;font-size:14px;margin:7px 0 2px}
   #jobs .job-jd summary::after{inset:-9px -5px}
   #jobs .job-jd summary{min-height:26px}
   #jobs .job-sub{display:flex;align-items:center;min-width:0}
