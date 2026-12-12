@@ -69,7 +69,7 @@
     const toggle=document.createElement('button');
     toggle.type='button';
     toggle.className='job-jd-toggle';
-    toggle.textContent='JD';
+    // The triangle is the whole control; its name is in aria-label.
     if(body?.id)toggle.setAttribute('aria-controls',body.id);
     toggle.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-label',open?'收起职位描述':'展开职位描述');

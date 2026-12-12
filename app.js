@@ -264,15 +264,16 @@ async function hydrateJd(card){
   if(!body||body.dataset.loaded==="true")return;
   if(body.dataset.loading==="true")return;
   body.dataset.loading="true";
-  const summary=card.querySelector("details.job-jd summary");
-  let status=summary?.querySelector(".job-jd-status");
-  if(summary&&!status){status=document.createElement("span");status.className="job-jd-status";status.setAttribute("role","status");summary.appendChild(status);}
-  if(status){status.hidden=false;status.textContent="Loading job description…";body.textContent="";}
-  else body.textContent="Loading job description…";
+  // Progress and failure read in the description's own slot, under the
+  // metadata, so the row never gains an inline message that later vanishes.
+  const note=(text,state)=>{body.innerHTML='<p class="job-jd-note" role="status" data-state="'+state+'">'+esc(text)+'</p>';};
   let entry=jdById.get(card.dataset.id);
-  if(!entry){try{await loadJdDetails(card.dataset.id);entry=jdById.get(card.dataset.id);}catch(e){body.textContent="Job description could not be loaded. Please try again.";}}
-  if(!entry){if(status)status.hidden=true;body.textContent="Job description could not be loaded. Please try again.";delete body.dataset.loading;return;}
-  if(status)status.hidden=true;
+  if(!entry){
+    note("正在加载职位描述…","loading");body.setAttribute("aria-busy","true");
+    try{await loadJdDetails(card.dataset.id);entry=jdById.get(card.dataset.id);}catch(e){}
+    body.removeAttribute("aria-busy");
+  }
+  if(!entry){note("职位描述暂时无法加载，请稍后重试。","error");delete body.dataset.loading;return;}
   const html=entry.descriptionHtml||"",text=entry.descriptionText||entry.description||jdPlainText(html);
   const current=html?safeJdHtml(html):esc(text).replace(/\n{2,}/g,"</p><p>").replace(/\n/g,"<br>");
   const tracked=entry.jdDiffHtml?safeJdHtml(entry.jdDiffHtml):"";
