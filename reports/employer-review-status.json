@@ -6,308 +6,17 @@
     "indexJobs": 15978,
     "websiteJobs": 6070,
     "trackedCompanies": 420,
-    "reviewQueue": 11,
+    "reviewQueue": 0,
     "deferredCompanies": 5,
     "deferredByStatus": {
       "inconclusive": 5
     },
-    "queueByStatus": {
-      "not_started": 11
-    },
-    "queueBySource": {
-      "unlisted": 11
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "China Life Insurance (Overseas) Company Limited",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-12",
-      "observedFirstOn": "2026-12-12",
-      "observedLastOn": "2026-12-12",
-      "observedJobIds": [
-        "4500139368"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500139368"
-      ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
-    },
-    {
-      "company": "CoffeeCan Capital Limited",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-12",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-12",
-      "observedJobIds": [
-        "4500120311"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500120311"
-      ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
-    },
-    {
-      "company": "CSI GLOBAL LTD",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-12",
-      "observedFirstOn": "2026-12-12",
-      "observedLastOn": "2026-12-12",
-      "observedJobIds": [
-        "4501367595"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501367595"
-      ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
-    },
-    {
-      "company": "FIEGE",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-12",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4500124181"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500124181"
-      ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
-    },
-    {
-      "company": "Finiti Partners",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-12",
-      "observedFirstOn": "2026-12-12",
-      "observedLastOn": "2026-12-12",
-      "observedJobIds": [
-        "4499145001"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499145001"
-      ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
-    },
-    {
-      "company": "Hoper Recruitment Ltd.",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-12",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-12",
-      "observedJobIds": [
-        "4500108196"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500108196"
-      ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
-    },
-    {
-      "company": "Moog Inc.",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-12",
-      "observedFirstOn": "2026-12-12",
-      "observedLastOn": "2026-12-12",
-      "observedJobIds": [
-        "4501097689"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501097689"
-      ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
-    },
-    {
-      "company": "S64",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-12",
-      "observedFirstOn": "2026-12-12",
-      "observedLastOn": "2026-12-12",
-      "observedJobIds": [
-        "4501371372"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501371372"
-      ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
-    },
-    {
-      "company": "Snyk",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-12",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4501307891"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501307891"
-      ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
-    },
-    {
-      "company": "Stefanini Group",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-12",
-      "observedFirstOn": "2026-12-12",
-      "observedLastOn": "2026-12-12",
-      "observedJobIds": [
-        "4501060124"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501060124"
-      ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
-    },
-    {
-      "company": "妍丽化妆品(中国)有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-12",
-      "observedFirstOn": "2026-12-11",
-      "observedLastOn": "2026-12-11",
-      "observedJobIds": [
-        "4498797568"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498797568"
-      ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -5268,21 +4977,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "China Life Insurance (Overseas) Company Limited",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.chinalife.com.hk/zh-hk/about-us/clo",
+          "reviewedOn": "2026-12-12",
+          "note": "中国人寿（海外）官网确认其为中国人寿保险（集团）公司境外唯一全资子公司，主营寿险、投资及强积金等业务，属金融保险机构，自营招聘（本职位为「高级投资经理」）。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-12",
       "observedFirstOn": "2026-12-12",
       "observedLastOn": "2026-12-12",
       "observedJobIds": [
         "4500139368"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500139368"
+      ],
       "candidateJobIds": [
         "4500139368"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "queries": [
+        "WebSearch: China Life Insurance (Overseas) Company Limited 中国人寿保险(海外)股份有限公司 保险"
+      ],
+      "lastReviewedOn": "2026-12-12",
+      "identityStatus": "confirmed",
+      "industry": "保险",
+      "industryEvidence": [
+        {
+          "url": "https://www.chinalife.com.hk/zh-hk/about-us/clo",
+          "note": "中国人寿（海外）官网确认其为中国人寿保险（集团）公司境外唯一全资子公司，主营寿险、投资及强积金等业务，属金融保险机构，自营招聘（本职位为「高级投资经理」）。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "China Life Insurance (Overseas) Company Limited",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.chinalife.com.hk/zh-hk/about-us/clo",
+          "reviewedOn": "2026-12-12",
+          "note": "中国人寿（海外）官网确认其为中国人寿保险（集团）公司境外唯一全资子公司，主营寿险、投资及强积金等业务，属金融保险机构，自营招聘（本职位为「高级投资经理」）。"
+        }
+      }
     },
     {
       "company": "CI&T",
@@ -5511,21 +5252,55 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "CoffeeCan Capital Limited",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://cj.sina.com.cn/articles/view/1850649324/6e4eaaec02002n54a",
+          "reviewedOn": "2026-12-12",
+          "note": "沪深交易所上市公司沪电股份机构调研披露显示，CoffeeCan Capital 作为机构投资者（与 Lazard Asset Management、Keywise Capital 等资管机构并列）参与 A 股调研，确认其为投资/资产管理机构；LinkedIn 职位「Operations Analyst」（香港）为其自营招聘。无加密/区块链业务证据。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-12",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-12",
       "observedJobIds": [
         "4500120311"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500120311"
+      ],
       "candidateJobIds": [
         "4500120311"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "queries": [
+        "WebSearch: \"CoffeeCan Capital\" Limited Hong Kong fund",
+        "WebSearch: \"CoffeeCan Capital\" Hong Kong asset management investment firm website",
+        "WebSearch: \"CoffeeCan Capital Limited\" Hong Kong company LinkedIn"
+      ],
+      "lastReviewedOn": "2026-12-12",
+      "identityStatus": "confirmed",
+      "industry": "资产管理",
+      "industryEvidence": [
+        {
+          "url": "https://cj.sina.com.cn/articles/view/1850649324/6e4eaaec02002n54a",
+          "note": "沪深交易所上市公司沪电股份机构调研披露显示，CoffeeCan Capital 作为机构投资者（与 Lazard Asset Management、Keywise Capital 等资管机构并列）参与 A 股调研，确认其为投资/资产管理机构；LinkedIn 职位「Operations Analyst」（香港）为其自营招聘。无加密/区块链业务证据。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "CoffeeCan Capital Limited",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://cj.sina.com.cn/articles/view/1850649324/6e4eaaec02002n54a",
+          "reviewedOn": "2026-12-12",
+          "note": "沪深交易所上市公司沪电股份机构调研披露显示，CoffeeCan Capital 作为机构投资者（与 Lazard Asset Management、Keywise Capital 等资管机构并列）参与 A 股调研，确认其为投资/资产管理机构；LinkedIn 职位「Operations Analyst」（香港）为其自营招聘。无加密/区块链业务证据。"
+        }
+      }
     },
     {
       "company": "Cognition",
@@ -6301,20 +6076,36 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "信息技术咨询",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-12",
       "observedFirstOn": "2026-12-12",
       "observedLastOn": "2026-12-12",
       "observedJobIds": [
         "4501367595"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501367595"
+      ],
       "candidateJobIds": [
         "4501367595"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "queries": [
+        "WebSearch: \"CSI GLOBAL LTD\" company business",
+        "WebSearch: \"CSI Global\" KDB+ Q developer Singapore financial technology",
+        "WebSearch: \"CSI Global Ltd\" Singapore KDB+ kdb Q consultancy"
+      ],
+      "lastReviewedOn": "2026-12-12",
+      "identityStatus": "confirmed",
+      "industry": "信息技术咨询",
+      "industryEvidence": [
+        {
+          "url": "https://www.csiglobal.co.uk/digital-transformation",
+          "note": "官网确认 CSI Global Ltd 为提供数字转型、云与产品工程服务的信息技术咨询公司；英国 Companies House 登记（编号 07796113）SIC 62020 信息技术咨询活动。非金融、非金融科技、非招聘服务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "Cursor",
@@ -7580,20 +7371,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "物流",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-12",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4500124181"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500124181"
+      ],
       "candidateJobIds": [
         "4500124181"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "queries": [
+        "WebSearch: FIEGE logistics company Germany 3PL"
+      ],
+      "lastReviewedOn": "2026-12-12",
+      "identityStatus": "confirmed",
+      "industry": "物流",
+      "industryEvidence": [
+        {
+          "url": "https://www.fiege.com.cn/cn_zh/",
+          "note": "飞格国际官网确认飞格集团为总部位于德国的合同物流公司，主营物流、仓储、运输及电商履约服务，属物流/供应链行业，非目标行业。"
+        }
+      ]
     },
     {
       "company": "figment",
@@ -7756,21 +7561,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Finiti Partners",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://finitipartners.com/",
+          "reviewedOn": "2026-12-12",
+          "note": "官网（Your Trusted Executive Search Partner）确认 Finiti Partners 核心业务为高管猎头（executive search）、retained search 等招聘解决方案，属招聘服务机构。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-12",
       "observedFirstOn": "2026-12-12",
       "observedLastOn": "2026-12-12",
       "observedJobIds": [
         "4499145001"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499145001"
+      ],
       "candidateJobIds": [
         "4499145001"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "queries": [
+        "WebSearch: \"Finiti Partners\" Hong Kong recruitment executive search"
+      ],
+      "lastReviewedOn": "2026-12-12",
+      "identityStatus": "confirmed",
+      "industry": "招聘/猎头",
+      "industryEvidence": [
+        {
+          "url": "https://finitipartners.com/",
+          "note": "官网（Your Trusted Executive Search Partner）确认 Finiti Partners 核心业务为高管猎头（executive search）、retained search 等招聘解决方案，属招聘服务机构。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Finiti Partners",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://finitipartners.com/",
+          "reviewedOn": "2026-12-12",
+          "note": "官网（Your Trusted Executive Search Partner）确认 Finiti Partners 核心业务为高管猎头（executive search）、retained search 等招聘解决方案，属招聘服务机构。"
+        }
+      }
     },
     {
       "company": "Finmo",
@@ -9922,21 +9759,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Hoper Recruitment Ltd.",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.hoperlimited.com/",
+          "reviewedOn": "2026-12-12",
+          "note": "官网确认 Hoper 为亚太区域高管猎头（Regional Executive Search）与业务咨询公司，主营招聘服务（医疗、制药、生物科技等），属招聘服务机构。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-12",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-12",
       "observedJobIds": [
         "4500108196"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500108196"
+      ],
       "candidateJobIds": [
         "4500108196"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "queries": [
+        "WebSearch: \"Hoper Recruitment\" Ltd Hong Kong recruitment agency",
+        "WebSearch: Hoper Recruitment Consultancy Hong Kong official website"
+      ],
+      "lastReviewedOn": "2026-12-12",
+      "identityStatus": "confirmed",
+      "industry": "招聘/猎头",
+      "industryEvidence": [
+        {
+          "url": "https://www.hoperlimited.com/",
+          "note": "官网确认 Hoper 为亚太区域高管猎头（Regional Executive Search）与业务咨询公司，主营招聘服务（医疗、制药、生物科技等），属招聘服务机构。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Hoper Recruitment Ltd.",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.hoperlimited.com/",
+          "reviewedOn": "2026-12-12",
+          "note": "官网确认 Hoper 为亚太区域高管猎头（Regional Executive Search）与业务咨询公司，主营招聘服务（医疗、制药、生物科技等），属招聘服务机构。"
+        }
+      }
     },
     {
       "company": "Horizon Insights",
@@ -13390,20 +13260,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "航空航天与工业制造",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-12",
       "observedFirstOn": "2026-12-12",
       "observedLastOn": "2026-12-12",
       "observedJobIds": [
         "4501097689"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501097689"
+      ],
       "candidateJobIds": [
         "4501097689"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "queries": [
+        "WebSearch: Moog Inc. aerospace motion control company"
+      ],
+      "lastReviewedOn": "2026-12-12",
+      "identityStatus": "confirmed",
+      "industry": "航空航天与工业制造",
+      "industryEvidence": [
+        {
+          "url": "https://www.moog.com/content/dam/moog/literature/Corporate/Investors/SEC/10-K_Filings/fy25/10-K-Document-FY25-Q4.pdf",
+          "note": "Moog Inc. 2025 年度 10-K 确认其为高性能精密运动与流体控制及控制系统设计、制造商与系统集成商，服务于航空航天、国防与工业市场，属航空航天/工业制造行业，非目标行业。"
+        }
+      ]
     },
     {
       "company": "Moon Talent",
@@ -17294,21 +17178,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "S64",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.s64capital.com/careers_list/graduate_analyst",
+          "reviewedOn": "2026-12-12",
+          "note": "官网确认 S64 为面向财富管理行业的另类资产金融科技与解决方案公司（alternatives fintech and solutions partner），为私行/财富管理机构提供私募市场技术与解决方案，自营招聘（本职位为「Investor Services Specialist」）。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-12",
       "observedFirstOn": "2026-12-12",
       "observedLastOn": "2026-12-12",
       "observedJobIds": [
         "4501371372"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501371372"
+      ],
       "candidateJobIds": [
         "4501371372"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "queries": [
+        "WebSearch: S64 Capital private markets technology fintech"
+      ],
+      "lastReviewedOn": "2026-12-12",
+      "identityStatus": "confirmed",
+      "industry": "金融科技",
+      "industryEvidence": [
+        {
+          "url": "https://www.s64capital.com/careers_list/graduate_analyst",
+          "note": "官网确认 S64 为面向财富管理行业的另类资产金融科技与解决方案公司（alternatives fintech and solutions partner），为私行/财富管理机构提供私募市场技术与解决方案，自营招聘（本职位为「Investor Services Specialist」）。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "S64",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.s64capital.com/careers_list/graduate_analyst",
+          "reviewedOn": "2026-12-12",
+          "note": "官网确认 S64 为面向财富管理行业的另类资产金融科技与解决方案公司（alternatives fintech and solutions partner），为私行/财富管理机构提供私募市场技术与解决方案，自营招聘（本职位为「Investor Services Specialist」）。"
+        }
+      }
     },
     {
       "company": "Scovai",
@@ -17886,20 +17802,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "网络安全软件",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-12",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4501307891"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501307891"
+      ],
       "candidateJobIds": [
         "4501307891"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "queries": [
+        "WebSearch: Snyk developer security software company"
+      ],
+      "lastReviewedOn": "2026-12-12",
+      "identityStatus": "confirmed",
+      "industry": "网络安全软件",
+      "industryEvidence": [
+        {
+          "url": "https://snyk.io/about/",
+          "note": "官网确认 Snyk 为开发者安全/网络安全软件公司（AI Security / developer security platform），属软件/网络安全行业，非目标行业。"
+        }
+      ]
     },
     {
       "company": "SolarStone Group",
@@ -18192,20 +18122,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "信息技术服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-12",
       "observedFirstOn": "2026-12-12",
       "observedLastOn": "2026-12-12",
       "observedJobIds": [
         "4501060124"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501060124"
+      ],
       "candidateJobIds": [
         "4501060124"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "queries": [
+        "WebSearch: Stefanini Group IT services company Brazil"
+      ],
+      "lastReviewedOn": "2026-12-12",
+      "identityStatus": "confirmed",
+      "industry": "信息技术服务",
+      "industryEvidence": [
+        {
+          "url": "https://stefanini.com/pt/",
+          "note": "官网确认 Stefanini Group 为全球信息技术咨询与技术服务集团（科技咨询、应用开发外包、云服务等），主营 IT 服务而非招聘/人才派遣核心业务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "StepStone Group",
@@ -21536,20 +21480,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "化妆品零售",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-12",
       "observedFirstOn": "2026-12-11",
       "observedLastOn": "2026-12-11",
       "observedJobIds": [
         "4498797568"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498797568"
+      ],
       "candidateJobIds": [
         "4498797568"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00"
+      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "queries": [
+        "WebSearch: 妍丽化妆品 中国 有限公司 妍丽 化妆品零售"
+      ],
+      "lastReviewedOn": "2026-12-12",
+      "identityStatus": "confirmed",
+      "industry": "化妆品零售",
+      "industryEvidence": [
+        {
+          "url": "https://www.fionacos.com/list-12-1.html",
+          "note": "官网确认妍丽（AFIONA）为进口化妆品直营连锁零售企业，在中国开设超 200 家直营门店，属化妆品零售行业，非目标行业。"
+        }
+      ]
     },
     {
       "company": "威巴克(上海)贸易有限公司",
@@ -22011,5 +21969,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-12T04:05:59.311927+00:00"
+  "generatedAt": "2026-12-12T04:10:04.922873+00:00"
 }

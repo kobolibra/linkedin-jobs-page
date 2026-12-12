@@ -3,69 +3,39 @@
   "filter_window": "2026-12-11 12:05 ~ 2026-12-12 12:05 (Beijing)",
   "target_companies": [
     {
-      "company": "CoffeeCan Capital Limited",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-11T10:01:47.494Z"
-    },
-    {
-      "company": "Hoper Recruitment Ltd.",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-11T10:01:47.494Z"
-    },
-    {
       "company": "FIEGE",
       "category": "target",
-      "reason": "待查证",
+      "reason": "物流",
       "pushTime": "2026-12-11T10:01:47.494Z"
     },
     {
       "company": "妍丽化妆品(中国)有限公司",
       "category": "target",
-      "reason": "待查证",
+      "reason": "化妆品零售",
       "pushTime": "2026-12-11T10:01:47.494Z"
     },
     {
       "company": "Snyk",
       "category": "target",
-      "reason": "待查证",
+      "reason": "网络安全软件",
       "pushTime": "2026-12-11T10:01:47.494Z"
-    },
-    {
-      "company": "China Life Insurance (Overseas) Company Limited",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-11T16:01:40.137Z"
-    },
-    {
-      "company": "S64",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-11T16:01:40.137Z"
     },
     {
       "company": "Moog Inc.",
       "category": "target",
-      "reason": "待查证",
+      "reason": "航空航天与工业制造",
       "pushTime": "2026-12-11T16:01:40.137Z"
     },
     {
       "company": "CSI GLOBAL LTD",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-11T16:01:40.137Z"
-    },
-    {
-      "company": "Finiti Partners",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "信息技术咨询",
       "pushTime": "2026-12-11T16:01:40.137Z"
     },
     {
       "company": "Stefanini Group",
       "category": "target",
-      "reason": "待查证",
+      "reason": "信息技术服务",
       "pushTime": "2026-12-11T16:01:40.137Z"
     }
   ],
@@ -303,10 +273,40 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-12T04:01:17.843Z"
+    },
+    {
+      "company": "CoffeeCan Capital Limited",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-11T10:01:47.494Z"
+    },
+    {
+      "company": "Hoper Recruitment Ltd.",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-11T10:01:47.494Z"
+    },
+    {
+      "company": "China Life Insurance (Overseas) Company Limited",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-11T16:01:40.137Z"
+    },
+    {
+      "company": "S64",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-11T16:01:40.137Z"
+    },
+    {
+      "company": "Finiti Partners",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-11T16:01:40.137Z"
     }
   ],
-  "total_target": 11,
-  "total_excluded": 39,
+  "total_target": 6,
+  "total_excluded": 44,
   "total_today_jobs": 115,
   "total_all_jobs": 15978
 }
