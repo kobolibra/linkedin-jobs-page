@@ -240,7 +240,7 @@ test('New Postings stacks each day by market in the same sand/sage/terracotta pa
  assert.match(source,/const rhythmMarks=days\.map/);
  assert.match(source,/window\.JobDates\.weekday\(d\.key\)===1/);
  assert.doesNotMatch(source,/const dateLabels=\[0,7,14,21,29\]/);
- assert.match(html,/app\.js\?v=legibility-1/);
+ assert.match(html,/app\.js\?v=[A-Za-z0-9._-]+"/);
 
  assert.doesNotMatch(css,/:root\s*\{\s*--viz-blue:#334EAC/);
 });
@@ -271,28 +271,17 @@ test('day totals share a precise right edge with desktop cards and mobile region
   'the two mobile breakpoints must not retain an empty third grid track');
 });
 
-test('active-only status uses Mainland ring color without recoloring the label',()=>{
+test('the active-only switch exposes its state and uses the shared job desk palette',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- const css=readFileSync(new URL('../styles-list.css',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../home.css',import.meta.url),'utf8');
  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
- assert.match(html,/styles-list\.css\?v=aligned-day-count-20261120/);
- assert.match(html,/<button type="button" class="active-only-toggle" id="activeOnlyToggle" aria-pressed="false"[^>]*>仅看有效<svg class="active-only-ring"/);
- assert.match(html,/class="active-only-ring"[^>]*aria-hidden="true" focusable="false"/);
- assert.match(html,/M8 24 C6 14 20 6 42 5/);
- const baseCss=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
- assert.match(baseCss,/--cn:#9c2a33/);
- assert.match(baseCss,/\[data-theme="dark"\][\s\S]*?--cn:#df8b79/);
- assert.match(css,/\.count \.active-only-toggle \.active-only-ring\s*\{[^}]*color:var\(--cn\)/s);
- assert.match(css,/\.count \.active-only-toggle\s*\{[^}]*color:inherit;font:inherit/s);
- assert.match(css,/\.count \.active-only-toggle\[aria-pressed="true"\]\s*\{[^}]*color:inherit/s);
- assert.doesNotMatch(css,/--active-ring-color|\.count \.active-only-toggle:hover\s*\{[^}]*color:/s);
- assert.doesNotMatch(css,/\.count \.active-only-toggle\[aria-pressed="true"\]\s*\{[^}]*font-weight:/s);
- assert.match(css,/\.count \.active-only-toggle\[aria-pressed="true"\] \.active-only-ring\s*\{\s*opacity:1/);
- assert.match(css,/\.count \.active-only-toggle\[aria-pressed="true"\]\s*\{[^}]*background:transparent/s);
- assert.doesNotMatch(css,/\.count \.active-only-toggle\[aria-pressed="true"\]\s*\{[^}]*background:var\(--navy\)/s);
+ assert.match(html,/styles-list\.css\?v=[A-Za-z0-9._-]+"/);
+ assert.match(html,/<button type="button" class="active-only-toggle" id="activeOnlyToggle" aria-pressed="false"[^>]*>仅看有效/);
  assert.match(app,/activeOnlyEl\.setAttribute\("aria-pressed",String\(activeOnly\)\)/);
- assert.match(css,/\.count \.active-only-toggle:focus-visible\s*\{[^}]*outline:2px solid var\(--cn\)/s);
- assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
+ assert.match(css,/#roles \.active-only-toggle \.active-only-ring\{display:none\}/);
+ assert.match(css,/#roles \.active-only-toggle\[aria-pressed="true"\]::before\{[^}]*at 18\.5px[^}]*--desk-choice-ink/);
+ assert.match(css,/#roles \.active-only-toggle\[aria-pressed="true"\]\{color:var\(--desk-choice-ink\)\}/);
+ assert.match(css,/#roles :is\(input,select,button\):focus-visible\{outline:2px solid/);
 });
 
 test('chart tooltip uses measured fixed origin on a panned WebKit viewport',()=>{
