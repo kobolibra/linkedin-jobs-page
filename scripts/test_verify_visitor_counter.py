@@ -1,73 +1,109 @@
+from contextlib import redirect_stdout
 import io
+import json
+import tempfile
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
-from verify_visitor_counter import verify
+from urllib.parse import urlsplit
+
+import verify_visitor_counter as subject
+
 
 class Response(io.BytesIO):
     status = 200
     headers = {'cache-control': 'no-store'}
 
+
 class VerificationTests(unittest.TestCase):
-    def test_protected_login_checks_that_direct_data_and_source_requests_are_denied(self):
-        requests=[]
-        def fetch(url, **kwargs):
-            requests.append(url)
-            if url.endswith('/'):
-                return Response(b'<main data-auth-page="login">Sign in</main>')
-            raise HTTPError(url,401,'Unauthorized',{},io.BytesIO(b'{"error":"sign_in_required"}'))
-        self.assertTrue(verify(fetch,lambda _:None))
-        self.assertEqual(len(requests),5)
-        self.assertTrue(any(url.endswith('/jobs-index.json') for url in requests))
+    def setUp(self):
+        self.urls = []
+        self.home = (subject.ROOT / 'index.html').read_bytes()
+        self.preview = [{'title': 'Public role'}]
+        self.files = {name: (subject.ROOT / name).read_bytes() for name in (
+            'visitor-count.js', 'auth-guest.css', 'auth-guest.js', 'auth-login-design.css', 'auth-login.js')}
+        self.private = ('/auth/session', '/jobs-index.json', '/jd-parts/00.json', '/account-auth.mjs')
 
-    def test_preview_verifies_public_dependencies_and_private_data_boundaries(self):
-        requests=[]
-        def fetch(url, **kwargs):
-            requests.append(url)
-            if url.endswith('/'):
-                return Response(b'<body data-auth-state="guest"><article class="role"></article></body>')
-            for path, marker in (('auth-guest.css?v=1', '.auth-guest-dialog'), ('auth-guest.js?v=1', 'AuthGuest'), ('auth-login-design.css?v=guest-1', '.auth-page'), ('auth-login.js?v=guest-1', '/auth/providers')):
-                if url.endswith(path): return Response(marker.encode())
-            if '/api/public-preview' in url: return Response(b'{"jobs":[]}')
-            raise HTTPError(url,401,'Unauthorized',{},io.BytesIO(b'{}'))
-        self.assertTrue(verify(fetch, lambda _:None))
-        self.assertEqual(len(requests),10)
-        self.assertTrue(all('visitor-count' not in url for url in requests))
+    def fetch(self, url, **kwargs):
+        self.urls.append(url)
+        self.assertTrue(url.startswith(subject.ORIGIN + '/'))
+        path = urlsplit(url).path
+        if path == '/':
+            return Response(self.home)
+        if path in self.private:
+            raise HTTPError(url, 401, 'Unauthorized', {}, io.BytesIO())
+        if path == '/api/public-preview':
+            return Response(json.dumps({'jobs': self.preview}).encode())
+        return Response(self.files[path[1:]])
 
-    def test_published_assets_are_checked_without_counting_visits(self):
-        requests = []
-        def fetch(url, **kwargs):
-            requests.append(url)
-            text = ('visitor-count.js?v=counter-live-4' if url.endswith('/') else
-                    'https://busuanzi.ibruce.info/busuanzi?jsonpCallback=')
-            return Response(text.encode())
-        self.assertTrue(verify(fetch, lambda _: None))
-        self.assertEqual(len(requests), 2)
-        self.assertTrue(all('ibruce.info' not in url and '/api/visits' not in url for url in requests))
+    def guest(self):
+        self.home = self.home.replace(b'<html ', b'<html data-auth-state="guest" ')
 
-    def test_known_cloudflare_client_block_is_explicitly_unverified(self):
+    def test_protected_login_checks_direct_assets_without_loading_a_counter(self):
+        self.home = b'<main data-auth-page="login">Sign in</main>'
+        self.assertTrue(subject.verify(self.fetch))
+        self.assertEqual([urlsplit(url).path for url in self.urls], ['/', *self.private])
+
+    def test_guest_checks_actual_release_files_and_denies_all_protected_routes(self):
+        self.guest()
+        self.assertTrue(subject.verify(self.fetch))
+        self.assertCountEqual([urlsplit(url).path for url in self.urls],
+                              ['/', '/api/public-preview', *self.private, *('/'+s for s in self.files)])
+
+    def test_descriptive_read_only_client_never_registers_a_view(self):
+        def read(req, timeout):
+            self.assertEqual(req.get_method(), 'GET')
+            self.assertIn('NextJourney-DeployVerifier', req.get_header('User-agent'))
+            return self.fetch(req.full_url)
+        with patch.object(subject, 'urlopen', side_effect=read):
+            self.assertTrue(subject.verify())
+        self.assertEqual([urlsplit(url).path for url in self.urls], ['/', '/visitor-count.js'])
+
+    def test_known_client_block_fails_the_step_and_summary(self):
+        def block(*args, **kwargs):
+            raise HTTPError('https://test', 403, 'Forbidden', {}, io.BytesIO(b'error code: 1010'))
         reports = []
-        def fetch(url, **kwargs):
-            raise HTTPError(url, 403, 'Forbidden', {}, io.BytesIO(b'error code: 1010'))
-        self.assertFalse(verify(fetch, reports.append))
-        self.assertIn('NOT performed', reports[0])
-        self.assertIn('::warning::', reports[0])
+        self.assertFalse(subject.verify(block, reports.append))
+        self.assertIn('::error::', reports[0])
+        with tempfile.TemporaryDirectory() as tmp, patch.object(subject, 'urlopen', side_effect=block) as network:
+            path = subject.Path(tmp) / 'summary'
+            with patch.dict(subject.os.environ, GITHUB_STEP_SUMMARY=str(path)), redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(RuntimeError, 'blocked'):
+                    subject.main()
+            self.assertEqual(network.call_count, 1)
+            self.assertIn('NOT VERIFIED', path.read_text())
 
     def test_unrelated_http_errors_still_fail(self):
-        for code, body in [(403, b'access forbidden'), (404, b'not found'), (502, b'bad gateway')]:
-            def fetch(url, **kwargs):
-                raise HTTPError(url, code, 'Failed', {}, io.BytesIO(body))
+        for code in [403, 404, 502]:
+            def fail(*args, **kwargs):
+                raise HTTPError('https://test', code, 'Failed', {}, io.BytesIO(b'other failure'))
             with self.assertRaises(HTTPError):
-                verify(fetch, lambda _: None)
+                subject.verify(fail)
 
     def test_wrong_or_stale_published_assets_still_fail(self):
-        with self.assertRaises(AssertionError):
-            verify(lambda *args, **kwargs: Response(b'old homepage'), lambda _: None)
-        def fetch(url, **kwargs):
-            return Response(b'visitor-count.js?v=counter-live-4' if url.endswith('/') else b'old counter code')
-        with self.assertRaises(AssertionError):
-            verify(fetch, lambda _: None)
+        self.guest()
+        for name in self.files:
+            with patch.dict(self.files, {name: b'old release'}), self.assertRaises(subject.StillPropagating):
+                subject.verify(self.fetch)
+        self.home = self.home.replace(b'visitor-count.js?v=', b'visitor-count.js?v=old-', 1)
+        with self.assertRaises(subject.StillPropagating):
+            subject.verify(self.fetch)
+
+    def test_empty_oversized_or_unredacted_preview_fails(self):
+        self.guest()
+        for preview in ([], [{}]*13, [{'descriptionHtml':'private'}], [{'previewSnippet':'x'*242}]):
+            self.preview = preview
+            with self.assertRaises(AssertionError):
+                subject.verify(self.fetch)
+
+    def test_anonymous_access_still_fails(self):
+        self.guest()
+        for path in self.private:
+            def leak(url, **kwargs):
+                return Response(b'{}') if url.endswith(path) else self.fetch(url)
+            with self.assertRaisesRegex(AssertionError, 'accessible'):
+                subject.verify(leak)
+
 
 if __name__ == '__main__':
     unittest.main()
-
-
