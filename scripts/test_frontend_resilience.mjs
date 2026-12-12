@@ -149,13 +149,13 @@ test('guestbook prefetch waits for jobs and stays deferred while loading',async(
 
 
 
-test('New Postings stacks each day by market in the same sand/sage/terracotta palette as the regional stack',()=>{
+test('New Postings stacks each day by market in the same ochre/jade/vermilion palette as the regional stack',()=>{
  const css=readFileSync(new URL('../styles-refinement.css',import.meta.url),'utf8');
  const home=readFileSync(new URL('../home.css',import.meta.url),'utf8');
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(html,/styles-refinement\.css\?v=closed-title-line-1/);
  assert.match(html,/home\.css\?v=[A-Za-z0-9._-]+/);
- assert.match(html,/New Postings: A Rolling 30-Day Snapshot/);
+ assert.match(html,/Daily additions · 30 days/);
  assert.match(source,/const STACK=\["HK","SG","CN","OTHER"\];/,'daily columns stack in the regional chart order');
  assert.match(source,/class="rhythm-seg '\+r\.toLowerCase\(\)/);
  assert.doesNotMatch(source,/rhythm-avg|rhythm-avg-halo|rhythm-avg-label/,'there is no trailing average overlay in New Postings');
@@ -163,9 +163,9 @@ test('New Postings stacks each day by market in the same sand/sage/terracotta pa
  for(const r of ['hk','sg','cn','other'])assert.match(home,new RegExp('#spark \\.rhythm-seg\\.'+r+'\\{fill:var\\(--r-'+r+'-bar\\)\\}'));
  assert.match(home,/#spark \.rhythm-point\.is-partial \.rhythm-seg\{opacity:\.42\}/);
  assert.doesNotMatch(css,/#spark\s*\{\s*--viz-blue/,'the former single-blue daily series is retired');
- assert.match(css,/#dist \.region-series\.cn\{--region-ink:#b33a36;--region-fill:#e1b3b0\}/);
- assert.match(css,/#dist \.region-series\.hk\{--region-ink:#b27a22;--region-fill:#ddc6a6\}/);
- assert.match(css,/#dist \.region-series\.sg\{--region-ink:#6e8f3b;--region-fill:#c1d3ad\}/);
+ assert.match(css,/#dist \.region-series\.cn\{--region-ink:#c44e30;--region-fill:#eea38e\}/);
+ assert.match(css,/#dist \.region-series\.hk\{--region-ink:#a76c18;--region-fill:#eed19c\}/);
+ assert.match(css,/#dist \.region-series\.sg\{--region-ink:#28756e;--region-fill:#95c6bb\}/);
  assert.doesNotMatch(css,/#dist \.region-series\.other/);
  assert.doesNotMatch(html,/class="region-chart-legend"/,'the regional chart now uses direct labels only');
  assert.doesNotMatch(home,/rhythm-avg|rhythm-avg-halo|rhythm-avg-label/,'retired average chart presentation is removed');
@@ -250,7 +250,7 @@ test('masthead and summary labels use natural case, while geography acronyms rem
   assert.ok(!html.includes(legacy),'unexpected all-caps label: '+legacy);
  }
  assert.match(html,/>CN<\/button>/);
- assert.match(html,/New Postings: A Rolling 30-Day Snapshot/);
+ assert.match(html,/Daily additions · 30 days/);
  // Cache generations are independent of editorial case; require a versioned asset without freezing its generation.
  assert.match(html,/next-journey-masthead\.css\?v=mode-rail-\d+"/);
  assert.match(css,/\.nj-eyebrow\{[^}]*letter-spacing:\.045em/);
@@ -270,7 +270,7 @@ test('active-only status uses Mainland ring color without recoloring the label',
  const css=readFileSync(new URL('../styles-list.css',import.meta.url),'utf8');
  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
  assert.match(html,/styles-list\.css\?v=aligned-day-count-20261120/);
- assert.match(html,/<button type="button" class="active-only-toggle" id="activeOnlyToggle" aria-pressed="false"[^>]*>有效<svg class="active-only-ring"/);
+ assert.match(html,/<button type="button" class="active-only-toggle" id="activeOnlyToggle" aria-pressed="false"[^>]*>仅看有效<svg class="active-only-ring"/);
  assert.match(html,/class="active-only-ring"[^>]*aria-hidden="true" focusable="false"/);
  assert.match(html,/M8 24 C6 14 20 6 42 5/);
  const baseCss=readFileSync(new URL('../styles.css',import.meta.url),'utf8');

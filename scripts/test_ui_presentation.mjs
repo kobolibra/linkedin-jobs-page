@@ -6,7 +6,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const guestAuth = read('auth-guest.js');
 const login = read('login.html');
 const account = read('account.js');
-const authCss = read('auth.css');
+const identity = read('account-identity.css');
 const guestbook = read('guestbook.js');
 const app = read('app.js');
 const listCss = read('styles-list.css');
@@ -23,9 +23,10 @@ test('shared sign-in copy has no trailing period', () => {
   assert.doesNotMatch(login, /New accounts are created automatically\./);
 });
 
-test('account avatar uses the sourced classic single blue MSN buddy asset', () => {
-  assert.match(account, /<img class="account-mark" src="\/assets\/avatars\/misc-buddy-blue\.png" alt="" aria-hidden="true">/);
-  assert.match(authCss, /account-trigger>\.account-mark\{display:block;width:18px;height:18px;flex:none;object-fit:contain\}/);
+test('account button uses a theme-aware icon with an accessible name', () => {
+  assert.match(account, /<svg class="account-person-icon"[^>]*aria-hidden="true"/);
+  assert.match(account, /class="account-trigger"[^>]*aria-label="账号设置"/);
+  assert.match(identity, /\.account-person-icon\{[^}]*stroke:currentColor/);
 });
 
 test('desktop corner controls share the same edge inset and button height', () => {
@@ -47,10 +48,11 @@ test('mobile guestbook remains 40 by 40 and the dialog is unchanged', () => {
   assert.match(guestbook, /\.gb-modal \{[^}]*max-width:480px/);
 });
 
-test('changed browser assets use fresh cache keys', () => {
-  assert.match(index, /styles-list\.css\?v=corner-controls-1/);
-  assert.match(index, /app\.js\?v=corner-icons-1/);
-  assert.match(index, /auth\.css\?v=professional-avatar-1/);
-  assert.match(index, /account\.js\?v=msn-buddy-asset-2/);
-  assert.match(index, /guestbook\.js\?v=reply-like-157/);
+test('account and list assets are versioned and preloads match executed scripts', () => {
+  const scripts = JSON.parse(index.match(/id="appScripts">([^<]+)/)[1]);
+  for (const path of ['styles-list.css', 'auth.css', 'account.js', 'app.js', 'guestbook.js']) {
+    assert.ok(index.includes(path+'?v='),path+' needs a cache key');
+  }
+  const preloads = [...index.matchAll(/rel="preload" as="script" href="([^"]+)"/g)].map(match=>match[1]);
+  assert.deepEqual(preloads.sort(),scripts.sort());
 });

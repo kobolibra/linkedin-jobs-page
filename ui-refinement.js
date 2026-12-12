@@ -24,3 +24,23 @@
     remember(open);
   });
 })();
+
+// A reader returning to the job list can keep the charts folded. Use the
+// same DOM when reopened so region, date and city selections are retained.
+(() => {
+  const charts = document.getElementById('marketCharts');
+  const toggle = document.getElementById('chartsToggle');
+  if (!charts || !toggle) return;
+  const key = 'next-journey-charts-folded';
+  function show(expanded) {
+    charts.hidden = !expanded;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.querySelector('span').textContent = expanded ? 'Hide charts' : 'Show charts';
+    if (!expanded) window.VizTip?.hide();
+  }
+  try { show(localStorage.getItem(key) !== '1'); } catch {}
+  toggle.addEventListener('click', () => {
+    show(charts.hidden);
+    try { localStorage.setItem(key, charts.hidden ? '1' : '0'); } catch {}
+  });
+})();

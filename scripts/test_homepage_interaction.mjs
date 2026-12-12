@@ -523,10 +523,62 @@ async function jdDisclosure(browser,engine){
  }finally{await context.close();}
 }
 
+// Check real hit areas, the link between headline definitions and the rows,
+// and the folded layout on both sides of the toolbar breakpoint.
+async function boardShortcuts(browser,engine,width){
+ const {context,page,errors,timing}=await open(browser,{width,touch:width<=720});
+ try{
+  const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
+  await toggle.click();
+  assert.equal(await charts.isVisible(),false);
+  await page.locator('[data-preset="week"]').click();
+  await waitScrollRest(page);
+  assert.equal(await page.locator('#age').inputValue(),'0-6');
+  const week=await page.evaluate(()=>({
+   headline:Number(document.getElementById('stat-week').textContent.replace(/\D/g,'')),
+   total:listRuntime.view.rows.length,
+   firstSeen:listRuntime.view.rows.every(i=>listRuntime.meta[i].age<=6),
+   label:document.getElementById('deskContext').textContent
+  }));
+  assert.equal(week.total,week.headline);
+  assert.ok(week.firstSeen&&week.label.includes(week.total.toLocaleString('zh-CN')));
+  await page.locator('#clearFilters').click();
+  await waitScrollRest(page);
+  assert.equal(await page.locator('#age').inputValue(),'all');
+  await page.locator('.nj-market-row[data-region="CN"]').click();
+  await waitScrollRest(page);
+  assert.equal(await page.locator('#activeOnlyToggle').getAttribute('aria-pressed'),'true');
+  assert.ok(await page.evaluate(()=>activeRegion==='CN'&&listRuntime.view.rows.every(i=>listRuntime.meta[i].region==='CN'&&listRuntime.meta[i].status!=='expired')));
+  if(width<=720){
+   await page.locator('#moreFilters').click();
+   assert.ok(await page.locator('#age').isVisible());
+   await page.keyboard.press('Escape');
+   assert.equal(await page.locator('#age').isVisible(),false);
+  }
+  await page.locator('#search').fill('unmatched-zzzz-156094');
+  await page.locator('#emptyReset').click();
+  await waitScrollRest(page);
+  assert.ok(await page.evaluate(()=>!activeOnly&&activeRegion==='all'&&listRuntime.view.rows.length===listRuntime.meta.length));
+  await page.reload();
+  await page.waitForSelector('#jobs .job');
+  assert.equal(await charts.isVisible(),false);
+  await toggle.click();
+  await page.waitForSelector('#marketWidthMap .mw-tile');
+  const pause=page.locator('#trendMotion');
+  await pause.click();
+  await page.locator('#marketWidthPrev').click();
+  assert.equal(await pause.getAttribute('aria-pressed'),'true');
+  assert.ok(await page.evaluate(()=>!document.getElementById('marketWidthMap').classList.contains('is-playing')));
+  assert.deepEqual(errors,[]);
+  evidence.push({engine,width,case:'board-shortcuts',timing});
+ }finally{await context.close();}
+}
+
 const engines=(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',');
 for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>engines.includes(name))){
  const browser=await type.launch({headless:true});
  try{
+  for(const width of [390,1280])await boardShortcuts(browser,engine,width);
   await jdDisclosure(browser,engine);
   for(const theme of ['light','dark'])await desktop(browser,engine,theme);
   for(const theme of ['light','dark'])await phone(browser,engine,theme);

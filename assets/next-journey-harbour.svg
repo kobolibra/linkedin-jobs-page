@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 252" fill="none">
+  <title>Next Journey — three skylines on the water</title>
+  <defs>
+    <pattern id="glass" width="4" height="8" patternUnits="userSpaceOnUse">
+      <path stroke="#355966" stroke-width="1" d="M1 0v8"/>
+    </pattern>
+    <pattern id="floors" width="5" height="4" patternUnits="userSpaceOnUse">
+      <path stroke="#264955" stroke-width=".85" d="M0 1h5"/>
+    </pattern>
+    <pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <path stroke="#204456" stroke-width="1.6" d="M0 0v3"/>
+    </pattern>
+    <pattern id="lit" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path stroke="#f7f5ed" stroke-width="1.6" d="M1 2h2"/>
+    </pattern>
+    <pattern id="rays" width="8" height="3" patternUnits="userSpaceOnUse">
+      <path stroke="#fff5d7" stroke-width=".6" d="M0 1h8"/>
+    </pattern>
+    <linearGradient id="dawn" x2="0" y2="1">
+      <stop stop-color="#e86843"/><stop offset="1" stop-color="#ffba78"/>
+    </linearGradient>
+    <path id="block" d="M0 0v-44h4v-4h12v4h4V0Z"/>
+    <g id="tower">
+      <use href="#block" fill="#d5e0da"/><use href="#block" fill="url(#floors)"/>
+      <path d="M15-48h1v4h4V0h-5z" fill="#2c4c58"/>
+    </g>
+    <g id="bay">
+      <path fill="#e4e8e0" d="M0 0Q10-39 3-69l21-3Q31-36 20 0Z"/>
+      <path fill="url(#glass)" d="M0 0Q10-39 3-69l21-3Q31-36 20 0Z"/>
+      <path fill="#1a4051" d="M20 0Q29-44 22-70l6-1Q36-37 26 0ZM0 0Q10-39 3-69h2Q13-39 3 0Z"/>
+      <path fill="#f8f5eb" d="M8-4Q16-40 9-69L20-71Q25-39 16-4Z"/>
+      <path fill="url(#floors)" d="M8-4Q16-40 9-69L20-71Q25-39 16-4Z"/>
+    </g>
+  </defs>
+  <!-- Etched sun, cloud streaks and distant ridges -->
+  <circle cx="269" cy="116" r="83" fill="url(#dawn)"/>
+  <circle cx="269" cy="116" r="83" fill="url(#rays)"/>
+  <path stroke="#829797" stroke-width="1" opacity=".78" d="M29 119h52m-27-5h52m-34-4h21M3 154h44m322-74h47m-39 5h67m-88 5h34M214 24h41m-45 4h28"/>
+  <path stroke="#fff4dc" stroke-width="2" d="M179 106h68m-30-5h44m58-17h48m-34-5h22m-57 40h65"/>
+  <path d="M8 193l22-12 16 1 40-24 25 7 55-27 16 3 19-3 25 15 45-17 15 6 26-11 26 12 35-29 21 6 9-3 65 58v33H8Z" fill="#abc3bf" opacity=".65"/>
+  <path d="M45 188l68-20 32 15 57-27 39 7 24-7 41 1 59-25 28 13 21-6 25 22 27 11 10 36H45Z" fill="#71999a" opacity=".66"/>
+  <g stroke="#234554" stroke-linecap="round" stroke-width="1.7">
+    <path d="M45 82q7 0 11 6 3-9 13-11m4-12q6-1 9 4 1-6 9-8m280-10q6-1 10 5 2-8 9-9m-40 14q5 0 8 4 2-6 7-7"/>
+  </g>
+  <g fill="#557783">
+    <path d="M9 208v-13h7v-11h12v8h6v-17h6v-11h15v15h18v-24h7v-6h10v17h14v-37h15v71h11v-62h28v14h70v-18h18v-7h6v41h43v-53h14v22h9v-11h15v40h11v-6h55v25h14v-28h19v15h13v13h16v12h10v11Z"/>
+  </g>
+  <g fill="url(#lit)" opacity=".78">
+    <path d="M41 165h12v35H41zm34-9h10v37H75zm32-25h10v65h-10zm191-14h8v66h-8zm118 43h13v42h-13z"/>
+  </g>
+  <!-- Pudong · spheres, cable legs and tapering glazed towers -->
+  <g stroke="#183f50" stroke-linejoin="round">
+    <path stroke-width="1.8" d="M101 34v82m-2-65h4m-4 4h4"/>
+    <path stroke-width="3" d="M101 68v49m-4-24v57m8-57v57M78 208l21-62m25 62-21-62m-2 3v59"/>
+    <path stroke-width="1.4" d="M84 203l16-56m18 56-16-56m-9 17h17m-21 9h24m-28 10h32"/>
+    <circle cx="101" cy="87" r="10" fill="#dce5e0" stroke-width="2"/>
+    <circle cx="101" cy="144" r="17" fill="#e7ebe2" stroke-width="2"/>
+    <circle cx="101" cy="87" r="10" fill="url(#shade)"/>
+    <circle cx="101" cy="144" r="17" fill="url(#shade)"/>
+    <path stroke-width="3.5" d="M90 86h22m-28 57h34m-31 6h28m-23-12h18m-13-74h8"/>
+    <path stroke-width="1.5" fill="#d9e1da" d="M128 202V98l4-2v-8l5-4v-8l4-2 2-14 3 14 4 2v8l4 4v8l4 2v104Z"/>
+    <path fill="url(#floors)" d="M128 202V98l15-21 15 21v104Z"/>
+    <path fill="#264858" d="M145 79l13 19v104h-13Z"/>
+    <path d="M143 45v20"/>
+    <path fill="#e0e8df" stroke-width="1.7" d="M153 203q20-85 15-171 9-9 26-10 17 79 10 181Z"/>
+    <path fill="url(#floors)" d="M153 203q20-85 15-171 9-9 26-10 17 79 10 181Z"/>
+    <path fill="#234858" d="M194 22q15 73-17 181h27q7-102-10-181Z"/>
+    <path stroke="#d1e1dc" d="M199 54q8 57-14 140m18-102q-1 63-10 107"/>
+    <path d="M166 107q22-15 35-46M168 38q13-8 27-9" stroke-width="1.8"/>
+    <path fill="#f5f2e6" fill-rule="evenodd" stroke-width="1.7" d="M204 197l15-138h24l6 138Zm17-130-1 14h18l-1-14Z"/>
+    <path fill="url(#glass)" d="M205 197l13-113h21l6 113Z"/>
+    <path fill="#294f61" d="M242 60l-16 137h23Z"/>
+  </g>
+  <use href="#tower" x="54" y="208"/><use href="#tower" x="118" y="203"/>
+  <use href="#tower" transform="translate(256 203) scale(1.2 1.7)"/>
+  <!-- Central · diagonal trusses and stepped crown -->
+  <g stroke="#16394a">
+    <path d="M288 56V27m9 34V34" stroke-width="1.6"/>
+    <path d="M280 204V47l21 17v23l18 13v104Z" fill="#173c4d" stroke-width="2"/>
+    <path d="M281 53l19 33-19 30Zm1 66 17-24v53Zm20-22 15 24-15 23Zm-21 34 16 22-16 23Zm37-4-15 25 15 17Z" fill="#6f949b"/>
+    <path stroke="#f0f0e4" stroke-width="2.4" d="M280 50l38 70-38 59m1-57 20-34m-20 37 37 53m-17-113v133"/>
+    <path d="M326 204v-79h4V97l5-11 8-3 5 14v28h4v79Z" fill="#dce4dd"/>
+    <path d="M326 204v-79h4V97l5-11 8-3 5 14v28h4v79Z" fill="url(#glass)"/>
+    <path d="M342 83l5 16v26h4v79h-9Z" fill="#1c4352"/>
+  </g>
+  <use href="#tower" x="314" y="205"/>
+  <!-- Marina Bay · cantilevered roof -->
+  <use href="#bay" x="344" y="209"/><use href="#bay" x="376" y="208"/><use href="#bay" x="408" y="207"/>
+  <path d="M335 136q35-6 113-7-4 10-18 11l-81 2q-9 0-14-6Z" fill="#193e4e"/>
+  <path d="M340 136l101-5" stroke="#e1e7dc" stroke-width="2"/>
+  <path d="M356 133v-4h14v3m19 0v-5h8v-2h9v6m20-2v-5h6v5" stroke="#214654" stroke-width="2"/>
+  <g fill="#193e50">
+    <path d="M22 208v-10h10v-7h21v11h22v-11h16v-6h13v5h15v-11h20v7h5v-22h6v-9h22v24h6v-5h11v-30h23v24h12v-8h15v14h13v14h16v-8h22v13h20v-6h17v8h20v7h11v-13h13v7h31v-5h18v11h23v-13h7v8h13v11Z"/>
+    <path d="M13 209h453v2H13z"/>
+  </g>
+  <path stroke="#f2f1e6" d="M36 196h12m-12 4h12m35-4h17m23-12h12m-12 5h12m31-30v33m-6-33v33m-6-33v33m40-42h13m-13 5h13m-13 5h13m-13 5h13m-13 5h13m-13 5h13m-13 5h13m-13 5h13m22-18v21m5-21v21m25 5h17m-17 5h17m46 0h14m61 3h13"/>
+  <path stroke="#335968" stroke-width="1.5" opacity=".8" d="M0 215h56m10 0h116m9 0h104m20 0h165M43 220h68m8 0h38m14 0h40m36 0h98m7 0h81M22 224h60m8 0h41m10 0h67m74 0h16m11 0h57m5 0h82M76 229h40m17 0h47m15 0h33m36 0h53m33 0h50M50 233h23m19 0h62m48 0h22m107 0h24m16 0h39M119 238h45m85 0h22m29 0h39M91 242h23m29 0h43m98 0h35"/>
+  <path stroke="#e77b50" stroke-width="1.6" d="M223 220h19m-28 4h60m-41 5h25m-23 4h38m-54 5h23m1 5h25m-41 4h14"/>
+</svg>

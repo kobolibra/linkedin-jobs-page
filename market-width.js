@@ -337,7 +337,11 @@ function render(rows,days){
  let region='all',selectedFirm=null,lastSize='';
  const loopDays=playbackIndices(series.keys.length),PLAY_INTERVAL_MS=7600,INSPECTION_HOLD_MS=12000,DISSOLVE_MS=1300;
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- let playing=!motion.matches,started=false,playTimer=null,manualTimer=null;
+ const motionButton=el('trendMotion');
+ // Keep the reader's explicit pause through tab and employer-mode changes.
+ // A temporary inspection hold must never undo it.
+ let paused=motionButton?.getAttribute('aria-pressed')==='true';
+ let playing=!motion.matches&&!paused,started=false,playTimer=null,manualTimer=null;
  let inView=typeof IntersectionObserver!=='function',boardHover=false;
  let sizeObserver=null,visibilityObserver=null,previousFrame=null,dissolveTimer=null;
  let markerRaf=null,trendDay=null,trendRegion=null;
@@ -393,16 +397,25 @@ function render(rows,days){
  const pauseForInspection=()=>{
   clearPlayTimer();clearManualTimer();finishDissolve();playing=false;
   board.classList.remove('is-playing');
-  if(motion.matches)return;
+  if(motion.matches||paused)return;
   manualTimer=setTimeout(()=>{
-   manualTimer=null;if(motion.matches)return;
+   manualTimer=null;if(motion.matches||paused)return;
    playing=true;started=true;
    board.classList.add('is-playing');
    dissolveDay(loopDays[0]);schedulePlay();
   },INSPECTION_HOLD_MS);
  };
+ listen(motionButton,'click',()=>{
+  paused=!paused;
+  motionButton.setAttribute('aria-pressed',String(paused));
+  motionButton.title=paused?'Resume automatic dates':'Pause automatic dates';
+  clearPlayTimer();clearManualTimer();finishDissolve();
+  playing=!motion.matches&&!paused;
+  board.classList.remove('is-playing');
+  if(playing)startIfVisible();
+ });
  listen(motion,'change',()=>{
-  clearPlayTimer();clearManualTimer();finishDissolve();playing=!motion.matches;
+  clearPlayTimer();clearManualTimer();finishDissolve();playing=!motion.matches&&!paused;
   board.classList.toggle('is-playing',playing);
   if(playing)startIfVisible();
  });
