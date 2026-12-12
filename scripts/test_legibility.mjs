@@ -30,14 +30,15 @@ test('list metadata and badges stay at readable sizes',()=>{
  for(const r of ['HK','SG','CN'])assert.match(pass,new RegExp('\\.job\\[data-region="'+r+'"\\] \\.tag\\{color:var\\(--r-'+r.toLowerCase()+'-ink\\)\\}'));
 });
 
-test('job desk selected controls, salary and reader keep AA text contrast on their own surfaces',()=>{
+test('job desk ordinary selection, current and historical salary keep AA text contrast',()=>{
  const desk=css.slice(css.indexOf('/* Job desk:'),css.indexOf('/* Job search. Results'));
  for(const theme of [':root','[data-theme="dark"]']){
   const palette=desk.slice(desk.indexOf(theme)).split('}')[0];
-  for(const name of ['choice','pay','reader']){
+  for(const name of ['choice','pay']){
    const surface=token(palette,'--desk-'+name),ink=token(palette,'--desk-'+name+'-ink');
    assert.ok(surface&&ink,theme+' '+name+' defines its own surfaces');
    assert.ok(ratio(surface,ink)>=4.5,theme+' '+name+' '+ratio(surface,ink).toFixed(2));
+   if(name==='pay')assert.ok(ratio(surface,token(palette,'--desk-pay-history'))>=4.5,theme+' salary history');
   }
  }
 });

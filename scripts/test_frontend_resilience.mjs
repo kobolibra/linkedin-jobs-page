@@ -271,7 +271,7 @@ test('day totals share a precise right edge with desktop cards and mobile region
   'the two mobile breakpoints must not retain an empty third grid track');
 });
 
-test('the active-only switch exposes its state and uses the shared job desk palette',()=>{
+test('the active-only switch exposes its state with the site action color',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const css=readFileSync(new URL('../home.css',import.meta.url),'utf8');
  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
@@ -279,8 +279,7 @@ test('the active-only switch exposes its state and uses the shared job desk pale
  assert.match(html,/<button type="button" class="active-only-toggle" id="activeOnlyToggle" aria-pressed="false"[^>]*>仅看有效/);
  assert.match(app,/activeOnlyEl\.setAttribute\("aria-pressed",String\(activeOnly\)\)/);
  assert.match(css,/#roles \.active-only-toggle \.active-only-ring\{display:none\}/);
- assert.match(css,/#roles \.active-only-toggle\[aria-pressed="true"\]::before\{[^}]*at 18\.5px[^}]*--desk-choice-ink/);
- assert.match(css,/#roles \.active-only-toggle\[aria-pressed="true"\]\{color:var\(--desk-choice-ink\)\}/);
+ assert.match(css,/#roles \.active-only-toggle\[aria-pressed="true"\]::before\{[^}]*at 18\.5px[^}]*--nj-action/);
  assert.match(css,/#roles :is\(input,select,button\):focus-visible\{outline:2px solid/);
 });
 
