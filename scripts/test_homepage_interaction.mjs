@@ -543,12 +543,21 @@ async function mobileDisclosure(browser,engine){
   await measure(width);
   assert.ok(await body.evaluate(el=>el.getBoundingClientRect().width>=el.parentElement.clientWidth-2),'body spans the metadata grid');
   assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'12px');
+  // The JD control is a single triangle in the row's market ink: no text
+  // label, and a different ink from the muted city beside it.
   const metadataType=()=>card.evaluate(el=>{
-   const typography=q=>{const c=getComputedStyle(el.querySelector(q));return [c.color,c.fontFamily,c.fontSize,c.fontWeight,c.letterSpacing];};
-   return [typography('.job-city'),typography('.job-jd-toggle, .job-jd summary')];
+   const toggle=el.querySelector('.job-jd-toggle, .job-jd summary'),swatch=document.createElement('span');
+   swatch.style.color='var(--r-ink)';el.append(swatch);const market=getComputedStyle(swatch).color;swatch.remove();
+   const label=[...toggle.childNodes].filter(n=>n.nodeType===3||(n.nodeType===1&&!n.matches('.job-jd-analytics')&&getComputedStyle(n).display!=='none'&&!n.hidden)).map(n=>n.textContent).join('').trim();
+   return {city:getComputedStyle(el.querySelector('.job-city')).color,toggle:getComputedStyle(toggle).color,market,label,glyph:getComputedStyle(toggle,'::before').maskImage||getComputedStyle(toggle,'::before').webkitMaskImage};
   });
-  let [cityInk,jdInk]=await metadataType();
-  assert.deepEqual(jdInk,cityInk,'mobile JD label keeps the city type and ink');
+  const assertTriangle=(type,where)=>{
+   assert.equal(type.toggle,type.market,where+' JD triangle uses the market ink');
+   assert.notEqual(type.toggle,type.city,where+' JD triangle is not the city ink');
+   assert.equal(type.label,'',where+' JD control has no visible text label');
+   assert.match(type.glyph,/svg/,where+' JD control draws its triangle glyph');
+  };
+  assertTriangle(await metadataType(),'mobile');
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
   assert.deepEqual(await body.evaluate(el=>{
    const c=getComputedStyle(el);return [c.backgroundColor,c.borderTopWidth,c.borderLeftWidth,c.padding,c.color,c.lineHeight];
@@ -577,8 +586,7 @@ async function mobileDisclosure(browser,engine){
   await card.screenshot({path:resolve(out,'jd-open-'+engine+'.png'),animations:'disabled'});
   await page.setViewportSize({width:768,height:600});
   await card.locator('details[open] summary').waitFor();
-  [cityInk,jdInk]=await metadataType();
-  assert.deepEqual(jdInk,cityInk,'desktop JD label keeps the city type and ink');
+  assertTriangle(await metadataType(),'desktop');
   assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'12px');
   const wrapped=await page.locator('.job[data-id="ln:4444304390"]').evaluate(row=>{
    const title=row.querySelector('.job-title').getBoundingClientRect();
@@ -777,6 +785,10 @@ async function rolesPalette(browser,engine,theme){
   };
   const all=await appearance('#regions [data-region="all"]');
   const idle=await appearance('#age');
+  if(theme==='dark'){
+   assert.deepEqual(all,['rgb(19, 35, 51)','rgb(232, 226, 214)'],'dark "all" selection is warm paper, not pale blue');
+   assert.equal(await page.locator('#totop').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(34, 54, 74)','dark corner action is a raised night surface');
+  }
   assert.notDeepEqual(all,idle,'market selection is visible beyond text weight');
   await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
   const marketFills=new Set([all[1]]);

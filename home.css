@@ -805,6 +805,16 @@ html body :is(.gb-fab,#totop){
   border:none;box-shadow:0 2px 8px rgba(15,34,64,.14)
 }
 html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
+/* Dark theme: the action colour is the theme's warm paper, never a pale
+   blue. Floating corner actions are raised night surfaces with a hairline
+   rim; a light-filled chip floating over the list was the loudest object
+   on the page. */
+[data-theme="dark"]{--nj-action:#e8e2d6;--nj-on-action:#132333}
+[data-theme="dark"] body :is(.gb-fab,#totop){
+  background:#22364a;color:#ece6da;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.085),0 8px 22px -8px rgba(0,0,0,.65)
+}
+[data-theme="dark"] body :is(.gb-fab,#totop):hover{background:#2a4158;color:#fff}
 @media(max-width:1120px){
   body.jd-at-edge > :is(.gb-fab,#totop):not(:focus-visible){visibility:hidden;pointer-events:none}
 }
@@ -952,39 +962,50 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #jobs .job .job-city{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #jobs .job .age{color:var(--h-muted);font:500 11.5px var(--sans);font-variant-numeric:tabular-nums}
 #jobs .job .tag{background:color-mix(in srgb,var(--r-dot) 10%,var(--surface));border-radius:4px;font:650 10.5px/1.4 var(--sans);letter-spacing:.035em}
-/* City and JD are peers: the disclosure triangle, not a second font or color,
-   identifies the action. Keep the larger tap target independent of type. */
-#jobs .job .job-city,
+#jobs .job .job-city{color:var(--h-muted);font:400 12px/18px var(--sans);letter-spacing:0}
+/* JD disclosure: one glyph, no label. A small triangle in the row's own
+   market ink (as before 10:02) sits after the city; it turns a quarter on
+   open. Drawn as a vector mask, so it stays crisp and centred while it
+   rotates. A round wash marks hover and focus; the hit area is 32px+. */
 #jobs :is(.job-jd summary,.job-jd-toggle){
-  color:var(--h-muted);font:400 12px/18px var(--sans);letter-spacing:0
+  --jd-ink:var(--r-ink,var(--h-muted));--jd-wash:transparent;
+  display:inline-flex;align-items:center;gap:6px;position:relative;flex:none;
+  /* The glyph is centred in a 20px wash circle; pull it back so the
+     visible gap after the city matches the gaps between other metadata. */
+  height:20px;min-width:0;margin:0 0 0 -5px;padding:0;border:0;border-radius:0;
+  background:radial-gradient(circle at 10px 50%,var(--jd-wash) 9.5px,transparent 10px);
+  color:var(--jd-ink);font:400 12px/18px var(--sans);letter-spacing:0;
+  white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  appearance:none;list-style:none;align-self:center
 }
-#jobs :is(.job-jd summary,.job-jd-toggle){
-  display:inline-flex;align-items:center;gap:4px;position:relative;
-  white-space:nowrap;cursor:pointer
-}
-#jobs .job-jd summary{height:20px}
-#jobs .job-jd summary .jd-label{position:relative;z-index:1}
-#jobs .job-jd summary::after{inset:-5px -4px;z-index:0}
-#jobs .job-jd-analytics{position:relative;z-index:1;order:2;font:500 11.5px/18px var(--sans);letter-spacing:0;color:var(--h-accent)}
-#jobs .job-jd-status{order:3}
-#jobs .job-jd-toggle{
-  appearance:none;border:0;background:transparent;
-  width:auto;min-width:44px;height:28px;padding:0 5px;margin:0;
-  justify-content:center;align-self:center;border-radius:4px
-}
-#jobs .job-jd-toggle::after{content:"";position:absolute;inset:-9px 0}
-#jobs .job-jd-toggle:focus-visible{outline:2px solid var(--h-accent);outline-offset:2px}
-#jobs :is(.job-jd-toggle,.job-jd summary)::before{
-  content:"";order:1;box-sizing:content-box;width:0;height:0;flex:none;
-  border:0;border-left:5px solid currentColor;
-  border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;
-  transform:rotate(0);transform-origin:center
+#jobs .job-jd summary::-webkit-details-marker{display:none}
+#jobs .job-jd summary .jd-label{display:none}
+/* Phones: a 44px touch box, glyph at its leading edge so the visible gap
+   after the salary stays the same as on desktop. */
+#jobs .job-jd-toggle{width:44px;justify-content:flex-start;font-size:0}
+#jobs :is(.job-jd summary,.job-jd-toggle)::before{
+  content:"";order:0;flex:none;width:20px;height:20px;border:0;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8'%3E%3Cpath d='M1.2.6 6.3 3.55a.52.52 0 0 1 0 .9L1.2 7.4A.52.52 0 0 1 .4 6.95V1.05A.52.52 0 0 1 1.2.6Z'/%3E%3C/svg%3E") 50% 50%/6.5px 7.5px no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8'%3E%3Cpath d='M1.2.6 6.3 3.55a.52.52 0 0 1 0 .9L1.2 7.4A.52.52 0 0 1 .4 6.95V1.05A.52.52 0 0 1 1.2.6Z'/%3E%3C/svg%3E") 50% 50%/6.5px 7.5px no-repeat;
+  transform:rotate(0);transform-origin:50% 50%
 }
 #jobs .job-jd[open] summary::before,#jobs .job-jd-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
-@media(prefers-reduced-motion:no-preference){
-  #jobs :is(.job-jd-toggle,.job-jd summary)::before{transition:transform .16s ease-out}
+/* Generous, invisible hit area around the glyph only. */
+#jobs .job-jd summary::after{content:"";position:absolute;left:-6px;top:-7px;width:32px;height:34px}
+#jobs .job-jd-toggle::after{content:"";position:absolute;inset:-7px -6px}
+@media(hover:hover){
+  #jobs :is(.job-jd summary,.job-jd-toggle):hover{--jd-wash:color-mix(in srgb,var(--jd-ink) 13%,transparent)}
 }
-#jobs .job-jd summary:hover .jd-label{text-decoration:underline;text-underline-offset:3px}
+#jobs :is(.job-jd summary,.job-jd-toggle):focus-visible{outline:2px solid var(--h-accent);outline-offset:1px;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){
+  #jobs :is(.job-jd-toggle,.job-jd summary)::before{transition:transform .18s cubic-bezier(.2,.7,.2,1)}
+}
+/* Closed rows keep the triangle in the closed slate, like their text. */
+#jobs .job.expired :is(.job-jd summary,.job-jd-toggle){--jd-ink:var(--closed-ink)}
+#jobs .job-jd-analytics{position:relative;z-index:1;order:2;font:500 11.5px/18px var(--sans);letter-spacing:0;color:var(--h-accent)}
+#jobs .job-jd-analytics:hover{text-decoration:underline;text-underline-offset:3px}
+#jobs .job-jd-status{display:none!important}
+#jobs .job-jd-text .job-jd-note{margin:0;color:var(--h-muted);font:400 12px/18px var(--sans)}
 /* Pre-10:02 prose treatment: transparent, unframed, original scale.
    Keep the current reader slot, so expanding never reflows the metadata. */
 #jobs .job-jd-text:not(:empty){
@@ -996,7 +1017,9 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 /* Same frameless 12px prose, at a readable measure: full-width lines ran
    to ~170 characters on desktop. (Padding <br> runs around lists are
    trimmed when the description is sanitised, in app.js.) */
-#jobs .job-jd-text:not(:empty){max-inline-size:min(100%,88ch)}
+/* The box always takes the full row (a narrower flex item could sit beside
+   the metadata); the measure is capped from the inside. */
+#jobs .job-jd-text:not(:empty){flex:1 1 100%;inline-size:100%;max-inline-size:100%;padding-inline-end:max(0px,100% - 88ch)}
 #jobs .job-jd-text :is(ul,ol){margin:6px 0 1.5em;padding-inline-start:20px}
 #jobs .job-jd-text li + li{margin-top:3px}
 #jobs .job-jd-text li::marker{color:var(--h-faint)}
@@ -1051,7 +1074,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
      Keep the complete history available without breaking the salary badge. */
   #jobs .job-jd-row{
     display:grid;grid-template-columns:minmax(0,max-content) max-content max-content minmax(0,1fr) max-content;
-    column-gap:0;align-items:center;max-width:100%
+    column-gap:0;row-gap:0;align-items:center;max-width:100%
   }
   #jobs .job-jd-row:not(:empty){margin-top:3px}
   #jobs .job .job-city{
@@ -1081,6 +1104,9 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #jobs .job-jd-text,#jobs .jev-analysis-tools{grid-column:1/-1;grid-row:3;order:9}
   #jobs .job-jd-toggle ~ .job-jd-text{display:none}
   #jobs .job-jd-toggle[aria-expanded="true"] ~ .job-jd-text{display:block}
+  /* One 10px step from the metadata line to the prose (two empty grid
+     gaps around the hidden salary history used to add 16px more). */
+  #jobs .job-jd-text:not(:empty){margin-top:10px}
   #jobs .job-jd summary::after{inset:-9px -5px}
   #jobs .job-jd summary{min-height:26px}
   #jobs .job-sub{display:flex;align-items:center;min-width:0}
@@ -1105,6 +1131,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #roles .desk-actions .gb-unread{top:0;right:0}
   #roles .desk-actions button:is(:active,:focus-visible){background:var(--h-control)}
   #roles .desk-actions button svg{width:17px;height:17px}
+  [data-theme="dark"] #roles .desk-actions :is(.gb-fab,#totop){color:var(--h-body);box-shadow:none}
 }
 @media(max-width:359px){
   #roles #kwToggle svg{display:none}
@@ -1138,4 +1165,10 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 @media (max-width:720px) and (pointer:coarse){
   #roles #regions .city-filter{align-self:stretch;height:auto;min-height:42px;margin:-4px 0}
+}
+/* Phones: let the closed-row tint breathe past the logo and the date.
+   Outer shadows paint only outside the box, so layout and row height
+   are untouched. */
+@media (max-width:720px){
+  #jobs .job.expired{box-shadow:-10px 0 0 var(--closed-wash),10px 0 0 var(--closed-wash)}
 }
