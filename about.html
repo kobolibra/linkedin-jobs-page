@@ -16,7 +16,7 @@
   <link rel="preload" href="/assets/fonts/next-journey-serif-regular.woff2?v=1" as="font" type="font/woff2" crossorigin>
   <script src="/about.js?v=4"></script>
   <link rel="stylesheet" href="/styles.css?v=inter-1">
-  <link rel="stylesheet" href="/about.css?v=14">
+  <link rel="stylesheet" href="/about.css?v=14-2">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/next-journey-favicon-32.png?v=2">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/next-journey-mark.svg?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/next-journey-apple-touch-icon.png?v=2">
@@ -40,18 +40,18 @@
         <div class="about-hero-main">
           <p class="about-eyebrow">NEXT JOURNEY <span>/ ABOUT</span></p>
           <h1 id="about-title">From opportunity<br><em>to outcome.</em></h1>
-          <p class="about-boundaries"><span>We don't monitor new openings in real time.</span><span>We don't match roles to your résumé.</span><span>We don't tailor your CV or cover letter to individual job descriptions.</span></p>
           <p class="about-purpose"><strong>We offer a data-driven view of finance hiring and a clear way to manage your applications.</strong><span>Compare recorded roles across regions, institutions and time to make informed choices. Save opportunities worth pursuing, record each stage yourself, and follow your progress in My Journey's Sankey visualization.</span></p>
-          <a class="about-primary-link" href="/">View jobs <span aria-hidden="true">↗</span></a>
+          <a class="about-primary-link" href="/#roles">View jobs <span aria-hidden="true">↗</span></a>
+          <p class="about-boundaries"><span>We don't monitor new openings in real time.</span><span>We don't match roles to your résumé.</span><span>We don't tailor your CV or cover letter to individual job descriptions.</span></p>
         </div>
         <aside class="about-facts" aria-label="Data at a glance">
           <p class="about-small-label">DATA AT A GLANCE</p>
           <dl>
             <div><dt>Source</dt><dd>LinkedIn</dd></div>
-            <div><dt>Refresh</dt><dd>Every 6 hours</dd></div>
+            <div><dt>RSS schedule</dt><dd>Every 6 hours</dd></div>
             <div><dt>Markets</dt><dd>Mainland China<br>Hong Kong<br>Singapore</dd></div>
           </dl>
-          <p>Listings come from LinkedIn, not employers’ career sites. Updates are not live: some roles may be missed, appear late or close between checks. Confirm availability on the original posting.</p>
+          <p>Listings come from LinkedIn, not employers’ career sites. We check feeds on a schedule. Details and status checks run separately, so some roles may be missed, appear late or close between checks. Confirm availability on the original posting.</p>
         </aside>
       </section>
 
@@ -90,10 +90,14 @@
             <p class="about-section-number">01 <span>/ THE HIRING LANDSCAPE</span></p>
             <h2 id="market-title">The Landscape in Numbers</h2>
             <div class="about-feature-list">
-              <article><h3>Active Roles · Institutions · Last Updated</h3><p>Current listings, the institutions represented and the latest recorded update.</p></article>
-              <article><h3>Regional Distribution · New Postings · Market Breadth</h3><p>Compare the distribution of currently active roles by new listing date with daily counts of new roles on each day. New This Week and New Postings count each role once as new: reposts add nothing, expired roles remain counted, and physically deleted roles are removed from their original day. Market Breadth groups the 18 tracked institutions by each role’s original new listing date; a repost never moves it to a newer day. All 18 institutions remain visible in one map: neutral tiles denote no postings on the selected day, while colored tile sizes track recorded role counts. Tiny tiles have a minimum readable footprint. Switch between all regions, Mainland China, Hong Kong and Singapore. Use the global recruitment selector: Direct mode shows classified direct employers; Agency mode shows every other employer; Full mode includes all roles. The selected mode applies to all job-derived statistics and lists, switches without a page reload, and is remembered locally.</p></article>
+              <article><h3>Active roles and institutions</h3><p>The totals cover listings we still track as active and the institutions behind them. Average age counts days since we first saw those roles. Last Updated shows the latest source observation in UTC+8.</p></article>
+              <article><h3>New in 7 Days</h3><p>We compare today and the previous six calendar days with the seven days before them. Today is incomplete. Select the total to browse those listings, including roles that have since closed.</p></article>
+              <article><h3>Active roles by market</h3><p>The stack groups today’s active roles by date first seen. Its slope shows how recently those roles appeared. It cannot tell you how many vacancies were open on a past date.</p></article>
+              <article><h3>Daily additions</h3><p>Each bar counts roles first seen that day. Reposts add nothing. Closed roles still count while we retain their records. Removing a record can change an earlier total.</p></article>
+              <article><h3>Market Breadth</h3><p>All 18 institutions remain visible in one map. Larger, darker tiles show more new roles on the selected day. Pale tiles indicate zero. Small tiles have a minimum size for legibility. Select a date below the map, or pause the seven-day loop.</p></article>
+              <article><h3>Recruitment modes</h3><p>Direct mode shows employers classified as direct. Agency mode includes all remaining employers. Full mode combines both. The selector updates all market charts and the list. This browser remembers your choice.</p></article>
               <article><h3>Top 30 Institutions by Active Roles</h3><p>Bubble size shows active-role count. Horizontal and vertical positions represent the mean and median calendar days since each role was new, respectively; reposting never resets the age. Select an institution to filter the job list.</p></article>
-              <article><h3>Citywalk</h3><p>Explore the distribution of recorded roles across mainland Chinese cities.</p></article>
+              <article><h3>Mainland China by city</h3><p>Explore the distribution of recorded roles across mainland Chinese cities.</p></article>
             </div>
           </section>
 
@@ -101,7 +105,7 @@
             <p class="about-section-number">02 <span>/ FIND &amp; REVIEW ROLES</span></p>
             <h2 id="search-title">Find roles worth a closer look.</h2>
             <div class="about-definition-list">
-              <div><h3>Search &amp; filters</h3><p>Search by title, institution or city. Refine by region, new listing date or status; the full text of job descriptions is not searchable.</p></div>
+              <div><h3>Search &amp; filters</h3><p>Search by title, institution or city. Keep terms short because the full text of job descriptions is not searchable. The list groups roles by when we received a listing or repost. The age beside each role and the date filter use the original new listing date. Reposting never resets that clock.</p></div>
               <div><h3>Job description</h3><p>Expand a listing to review available responsibilities and requirements, or open the original posting on LinkedIn.</p></div>
               <div><h3>Company Insight</h3><p>Compare an institution’s active and closed listings, recent additions and observed listing durations.</p></div>
               <div><h3>Role History</h3><p>On desktop, some roles include earlier listings with the same institution, title and region. Similar records may represent different vacancies.</p></div>
@@ -128,7 +132,7 @@
             </div>
             <div class="about-usage-notes">
               <p><strong>Desktop:</strong> Press <kbd>/</kbd> to focus search or <kbd>T</kbd> to change theme. Open My Journey from the account menu or saved-only view.</p>
-              <p><strong>Mobile:</strong> Swipe left on a job card, away from its buttons, for quick actions. My Journey uses a landscape canvas on portrait screens.</p>
+              <p><strong>Mobile:</strong> Tap the filter button for date, institution and saved roles. Swipe left on a job card, away from its buttons, for quick actions. My Journey uses a landscape canvas on portrait screens.</p>
             </div>
           </section>
 

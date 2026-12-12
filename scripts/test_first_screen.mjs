@@ -131,9 +131,9 @@ test('the reader\'s theme is applied before first paint and the browser chrome f
   const bootstrap = head.indexOf("localStorage.getItem('theme')");
   assert.ok(bootstrap > 0 && bootstrap < head.indexOf('<link rel="stylesheet"'), 'theme script runs before any stylesheet');
   assert.match(head, /prefers-color-scheme: dark/);
-  assert.match(head, /<meta name="theme-color" content="#eff0ef" \/>/);
-  assert.match(head, /t==='dark'\?'#132333':'#eff0ef'/);
-  assert.match(app, /meta\[name="theme-color"\]'\)\?\.setAttribute\('content',t==='dark'\?'#132333':'#eff0ef'\)/);
+  assert.match(head, /<meta name="theme-color" content="#f8f7f2" \/>/);
+  assert.match(head, /t==='dark'\?'#132333':'#f8f7f2'/);
+  assert.match(app, /meta\[name="theme-color"\]'\)\?\.setAttribute\('content',t==='dark'\?'#132333':'#f8f7f2'\)/);
   assert.match(headers, /\/assets\/fonts\/next-journey-serif-\*\n\s+Cache-Control: public, max-age=31536000, immutable/);
 });
 
@@ -162,7 +162,7 @@ test('the numbers are a four-column ledger; provenance is a footnote, the folio 
 test('one grid: the hero splits 3:1 over the same measure as the four-column ledger', () => {
   const grid = home.slice(home.indexOf('/* ---------- First-screen grid'), home.indexOf('/* ---------- Metric band'));
   assert.match(grid, /--nj-measure:min\(1016px,calc\(100vw - 79px\)\);/);
-  assert.match(grid, /--nj-title-fs:clamp\(48px,calc\(25\.6px \+ \.0673 \* var\(--nj-measure\)\),94px\);/);
+  assert.match(grid, /--nj-title-fs:clamp\(46px,calc\(6px \+ \.063 \* var\(--nj-measure\)\),70px\);/);
   assert.match(grid, /@media \(min-width:1000px\)\{\s*\.nj-hero-grid,\.nj-hero-grid\[class\],\.nj-masthead-folio\{grid-template-columns:minmax\(0,3fr\) minmax\(0,1fr\)\}/);
   // The panel's foot padding puts the statement's last baseline on the headline's.
   assert.match(grid, /padding-bottom:calc\(var\(--nj-hero-foot\) \+ var\(--nj-title-fs\) \* \.1395 - var\(--nj-statement-fs\) \* var\(--nj-statement-foot\)\)/);
@@ -171,14 +171,14 @@ test('one grid: the hero splits 3:1 over the same measure as the four-column led
   }
 });
 
-test('phones get the same masthead content, reflowed so the figures fit', () => {
+test('phones keep all three shortcuts and the data, with the tagline omitted', () => {
   const list = index.match(/<div class="nj-market-list">([\s\S]*?)<\/div>/)?.[1] || '';
   assert.deepEqual([...list.matchAll(/class="nj-market-row" data-region="(\w+)"/g)].map(m => m[1]), ['CN', 'HK', 'SG']);
   const panel = index.slice(index.indexOf('<aside class="nj-market-panel"'), index.indexOf('</aside>'));
-  assert.ok(panel.indexOf('nj-market-list') < panel.indexOf('nj-market-statement'), 'DOM order is unchanged; CSS moves the statement');
+  assert.ok(panel.indexOf('nj-market-list') < panel.indexOf('nj-market-statement'), 'market actions precede the optional statement');
   const phone = home.slice(home.indexOf('First screen · phones'));
   assert.match(phone, /@media \(max-width:760px\)\{/);
-  assert.match(phone, /\.nj-market-panel \.nj-market-statement\{order:-1;/);
+  assert.match(phone, /\.nj-market-panel \.nj-market-statement\{display:none/);
   assert.match(phone, /\.nj-market-list\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(index, /<a class="nj-browse-roles" href="#roles">Browse all roles <span aria-hidden="true">↓<\/span><\/a>/);
 });

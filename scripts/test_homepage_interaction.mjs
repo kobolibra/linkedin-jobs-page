@@ -13,7 +13,7 @@ const out=resolve(root,'artifacts/homepage-interaction');mkdirSync(out,{recursiv
 const mime={'.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
 const evidence=[];
 
-async function open(browser,{width,theme='light',touch=false,reducedMotion='no-preference',jobIndex=index}){
+async function open(browser,{width,theme='light',touch=false,reducedMotion='no-preference',jobIndex=index,fragment=''}){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,colorScheme:theme,locale:'zh-CN',timezoneId:'Asia/Shanghai',hasTouch:touch,isMobile:touch&&width<=720,reducedMotion});
  await context.addInitScript(t=>{try{localStorage.setItem('theme',t);}catch{}},theme);
  const page=await context.newPage(),errors=[];
@@ -42,7 +42,7 @@ async function open(browser,{width,theme='light',touch=false,reducedMotion='no-p
   return route.fulfill({status:404,body:''});
  });
  const t0=Date.now();
- await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ await page.goto(base+'/'+fragment,{waitUntil:'domcontentloaded'});
  await page.waitForSelector('#dist svg',{state:'attached',timeout:30000});
  const charts=Date.now()-t0;
  await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&document.querySelector('#jobs .job'),null,{timeout:30000});
@@ -523,10 +523,76 @@ async function jdDisclosure(browser,engine){
  }finally{await context.close();}
 }
 
+// Check real hit areas, the link between headline definitions and the rows,
+// and the folded layout on both sides of the toolbar breakpoint.
+async function boardShortcuts(browser,engine,width){
+ const {context,page,errors,timing}=await open(browser,{width,touch:width<=720,fragment:'#roles'});
+ try{
+  await waitScrollRest(page);
+  const toolbarTop=await page.locator('#roles').evaluate(el=>el.getBoundingClientRect().top);
+  assert.ok(toolbarTop>=0&&toolbarTop<=24,'direct #roles respects the rendered chart height, got '+toolbarTop);
+  const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
+  await toggle.click();
+  assert.equal(await charts.isVisible(),false);
+  await page.locator('[data-preset="week"]').click();
+  await waitScrollRest(page);
+  assert.equal(await page.locator('#age').inputValue(),'0-6');
+  const week=await page.evaluate(()=>({
+   headline:Number(document.getElementById('stat-week').textContent.replace(/\D/g,'')),
+   total:listRuntime.view.rows.length,
+   firstSeen:listRuntime.view.rows.every(i=>listRuntime.meta[i].age<=6),
+   label:document.getElementById('deskContext').textContent
+  }));
+  assert.equal(week.total,week.headline);
+  assert.ok(week.firstSeen&&week.label.includes(week.total.toLocaleString('zh-CN')));
+  await page.locator('#clearFilters').click();
+  await waitScrollRest(page);
+  assert.equal(await page.locator('#age').inputValue(),'all');
+  await page.locator('.nj-market-row[data-region="CN"]').click();
+  await waitScrollRest(page);
+  assert.equal(await page.locator('#activeOnlyToggle').getAttribute('aria-pressed'),'true');
+  assert.ok(await page.evaluate(()=>activeRegion==='CN'&&listRuntime.view.rows.every(i=>listRuntime.meta[i].region==='CN'&&listRuntime.meta[i].status!=='expired')));
+  if(width<=720){
+   await page.locator('#moreFilters').click();
+   assert.ok(await page.locator('#age').isVisible());
+   await page.keyboard.press('Escape');
+   assert.equal(await page.locator('#age').isVisible(),false);
+  }
+  await page.locator('#search').fill('unmatched-zzzz-156094');
+  await page.locator('#emptyReset').click();
+  await waitScrollRest(page);
+  assert.ok(await page.evaluate(()=>!activeOnly&&activeRegion==='all'&&listRuntime.view.rows.length===listRuntime.meta.length));
+  await page.reload();
+  await page.waitForSelector('#jobs .job');
+  await page.evaluate(()=>document.fonts.ready);
+  await waitScrollRest(page);
+  assert.equal(await charts.isVisible(),false);
+  await toggle.click();
+  await page.waitForSelector('#marketWidthMap .mw-tile');
+  // Reopening the board moves the #roles fragment by more than one screen.
+  // Bring both controls into view before dispatching real pointer events.
+  const pause=page.locator('#trendMotion'),prev=page.locator('#marketWidthPrev');
+  await pause.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await waitScrollRest(page);
+  const activate=control=>width<=720?control.tap():control.click();
+  await activate(pause);
+  const device=engine+' '+width;
+  assert.equal(await pause.getAttribute('aria-pressed'),'true',device+' pause should activate');
+  const date=page.locator('#marketWidthDate'),before=await date.innerText();
+  await activate(prev);
+  assert.notEqual(await date.innerText(),before,device+' previous day should change the date');
+  assert.equal(await pause.getAttribute('aria-pressed'),'true',device+' inspection should preserve pause');
+  assert.ok(await page.evaluate(()=>!document.getElementById('marketWidthMap').classList.contains('is-playing')));
+  assert.deepEqual(errors,[]);
+  evidence.push({engine,width,case:'board-shortcuts',timing});
+ }finally{await context.close();}
+}
+
 const engines=(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',');
 for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>engines.includes(name))){
  const browser=await type.launch({headless:true});
  try{
+  for(const width of [390,1280])await boardShortcuts(browser,engine,width);
   await jdDisclosure(browser,engine);
   for(const theme of ['light','dark'])await desktop(browser,engine,theme);
   for(const theme of ['light','dark'])await phone(browser,engine,theme);

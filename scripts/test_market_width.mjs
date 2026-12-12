@@ -229,7 +229,7 @@ test('homepage and About describe an all-in-one daily map, without zero lists or
  assert.match(html,/<h3 id="marketWidthTitle"><span class="mw-heading-label">Market Breadth:<\/span> <span class="mw-title-phrase">18 institutions we watch closely<\/span><\/h3>/);
  assert.match(css,/\.mw-heading-label,\.mw-title-phrase\{white-space:nowrap\}/,'never split the figure label or institution phrase');
  assert.ok(html.includes('new roles across'));
- assert.ok(html.includes('Size and shade reflect new roles on the day; reposts excluded'));
+ assert.ok(html.includes('Darker, larger tiles show more new roles. Reposts excluded.'));
  assert.ok(html.includes('id="marketWidthMap"'));
  assert.ok(html.includes('id="marketWidthDetail"'));
  assert.ok(pos('id="marketWidthTitle"')<pos('id="marketWidthRegions"')&&
@@ -477,7 +477,7 @@ test('editorial cleanup: masthead folio has no top rule and Fig. 1 has no duplic
  assert.doesNotMatch(read('app.js'),/rhythm-avg|rhythm-avg-halo|rhythm-avg-label|\+average\+/,
   'New Postings SVG must never emit an average overlay or annotation');
  assert.doesNotMatch(home,/mw-date-nav output\[data-partial="true"\]::after/,'do not print so far beside a date');
- assert.match(html,/Mean and median listing age define the horizontal and vertical axes/);
+ assert.match(html,/Read mean listing age across and median age up/);
 });
 
 test('the trend marker is synchronized with the selected calendar day',()=>{

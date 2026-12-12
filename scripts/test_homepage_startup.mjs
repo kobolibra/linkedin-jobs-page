@@ -113,6 +113,9 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
    if(guest){
     assert.ok(!requests.includes('/jobs-index.json')&&!requests.includes('/jobs-version.json')&&!requests.includes('/auth/preferences'),'guest never requests protected index or account data');
     assert.ok(state.total<=12);assert.ok(state.loaded<=12);
+    assert.ok((await page.locator('#deskContext').textContent()).includes('预览 '+state.total+' 条'));
+    const dayTotals=await page.locator('#jobs .day-meta').allTextContents();
+    assert.ok(dayTotals.every(text=>Number(text.replace(/\D/g,''))<=state.total),'day counts belong to the sample');
    }else{
     assert.ok(state.total>0);assert.equal(state.total,state.loaded);
     await page.locator('#regions .seg[data-region="CN"]').click();

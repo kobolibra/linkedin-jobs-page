@@ -151,6 +151,7 @@
     const toggle=document.createElement('button');
     toggle.type='button';
     toggle.className='job-jd-toggle';
+    toggle.textContent='JD';
     toggle.setAttribute('aria-expanded','false');
     toggle.setAttribute('aria-label','展开职位描述');
     parent.insertBefore(toggle,details);
