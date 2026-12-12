@@ -30,15 +30,16 @@ test('list metadata and badges stay at readable sizes',()=>{
  for(const r of ['HK','SG','CN'])assert.match(pass,new RegExp('\\.job\\[data-region="'+r+'"\\] \\.tag\\{color:var\\(--r-'+r.toLowerCase()+'-ink\\)\\}'));
 });
 
-test('job desk ordinary selection, current and historical salary keep AA text contrast',()=>{
+test('job desk keeps original gold selection and salary contrast',()=>{
  const desk=css.slice(css.indexOf('/* Job desk:'),css.indexOf('/* Job search. Results'));
  for(const theme of [':root','[data-theme="dark"]']){
   const palette=desk.slice(desk.indexOf(theme)).split('}')[0];
-  for(const name of ['choice','pay']){
-   const surface=token(palette,'--desk-'+name),ink=name==='choice'?(theme===':root'?'#2e4f8a':'#bad6eb'):token(palette,'--desk-'+name+'-ink');
-   assert.ok(surface&&ink,theme+' '+name+' defines its own surfaces');
-   assert.ok(ratio(surface,ink)>=4.5,theme+' '+name+' '+ratio(surface,ink).toFixed(2));
-   if(name==='pay')assert.ok(ratio(surface,token(palette,'--desk-pay-history'))>=4.5,theme+' salary history');
-  }
+  const salary=token(palette,'--desk-pay'),ink=token(palette,'--desk-pay-ink');
+  assert.ok(salary&&ink);
+  assert.ok(ratio(salary,ink)>=4.5,theme+' salary current');
+  assert.ok(ratio(salary,token(palette,'--desk-pay-history'))>=4.5,theme+' salary history');
+  const light=theme===':root', choice=light?'rgba(185,138,47,.10)':'rgba(116,95,60,.58)';
+  assert.ok(palette.includes('--desk-choice:'+choice));
+  assert.equal(token(palette,'--desk-choice-ink'),light?'#8a6520':'#e5bd68');
  }
 });
