@@ -810,16 +810,25 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 
 /* Job desk: separate market identity from ordinary control selection.
-   A surface change is the only resting selection signal; outlines are for focus. */
+   A surface change is the only resting selection signal; outlines are for focus.
+   Three families only: the page's porcelain neutrals (pay, prose, status),
+   the market pigments (tags, market filters) and gold (your selection).
+   Pay and status take the page's cool neutral instead of a warm grey, so
+   the only warm notes left on a row are gold and the HK market. JD prose
+   keeps its confirmed pre-10:02 ink. */
 :root{
   --desk-choice:rgba(185,138,47,.10);--desk-choice-ink:#8a6520;
   --desk-jd-ink:#626b6c;--desk-jd-heading:#2b3031;
-  --desk-pay:#eeece7;--desk-pay-ink:#464440;--desk-pay-history:#67635d;
+  --desk-pay:#e8edf3;--desk-pay-ink:#23354d;--desk-pay-history:#566479;
+  --desk-status:rgba(91,106,128,.13);--desk-status-ink:#4c5b70;
+  --desk-switch-off:#cfd6e0;--desk-switch-knob:#ffffff;--desk-switch-rim:rgba(20,38,65,.22);
 }
 [data-theme="dark"]{
   --desk-choice:rgba(116,95,60,.58);--desk-choice-ink:#e5bd68;
   --desk-jd-ink:#afbabd;--desk-jd-heading:#f5f0e8;
-  --desk-pay:#2c333a;--desk-pay-ink:#e2ded6;--desk-pay-history:#b3aea6;
+  --desk-pay:#213448;--desk-pay-ink:#dfe7ef;--desk-pay-history:#a9b8c6;
+  --desk-status:rgba(169,184,198,.16);--desk-status-ink:#c3ced8;
+  --desk-switch-off:#3a4e61;--desk-switch-knob:#c9d3dc;--desk-switch-rim:rgba(0,0,0,.25);
 }
 /* Job search. Results on the left, actions on the right. */
 #roles{
@@ -841,8 +850,8 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #roles .active-only-toggle{gap:7px;min-height:32px;padding:0;margin:0}
 #roles .active-only-toggle .active-only-ring{display:none}
 #roles .active-only-toggle::before{
-  content:"";width:26px;height:15px;border-radius:10px;
-  background:radial-gradient(circle at 7.5px center,var(--surface) 5px,transparent 5.7px),var(--h-muted);
+  content:"";flex:none;width:26px;height:15px;border-radius:10px;
+  background:radial-gradient(circle at 7.5px center,var(--desk-switch-knob) 5px,var(--desk-switch-rim) 5.4px,transparent 6.2px),var(--desk-switch-off);
 }
 #roles .active-only-toggle[aria-pressed="true"]::before{
   background:radial-gradient(circle at 18.5px center,var(--nj-on-action) 5px,transparent 5.7px),var(--nj-action);
@@ -919,7 +928,10 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #jobs .job .salary-ref{
   box-sizing:border-box;align-items:center;min-height:19px;padding:1px 6px;
   background:var(--desk-pay);color:var(--desk-pay-ink);font:500 11px/1.45 var(--sans);
-  font-variant-numeric:tabular-nums;letter-spacing:0;border:0;border-radius:4px
+  /* Proportional figures: tabular "1"s opened a gap on both sides of the
+     range dash, so "15-20k" read as three tokens. The chip never aligns
+     in a column, so it has no use for tabular widths. */
+  font-variant-numeric:lining-nums proportional-nums;letter-spacing:0;border:0;border-radius:4px
 }
 #jobs .salary-ref-desktop{display:inline-flex;max-width:min(28vw,260px);white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
 #jobs .salary-ref-mobile,#jobs .salary-history-panel{display:none}
@@ -981,6 +993,15 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   letter-spacing:0;overflow-wrap:anywhere
 }
 #jobs .job-jd-text :is(h3,h4){color:var(--desk-jd-heading);font-size:1em;font-weight:700}
+/* Same frameless 12px prose, at a readable measure: full-width lines ran
+   to ~170 characters on desktop. (Padding <br> runs around lists are
+   trimmed when the description is sanitised, in app.js.) */
+#jobs .job-jd-text:not(:empty){max-inline-size:min(100%,88ch)}
+#jobs .job-jd-text :is(ul,ol){margin:6px 0 1.5em;padding-inline-start:20px}
+#jobs .job-jd-text li + li{margin-top:3px}
+#jobs .job-jd-text li::marker{color:var(--h-faint)}
+#jobs .job-jd-text > :last-child,#jobs .job-jd-text > div > :last-child{margin-bottom:0}
+#jobs .job-jd-text :is(b,strong){color:var(--desk-jd-heading)}
 [data-auth-state=guest] .auth-guest-gate:has(+ #empty.show){margin:0;padding:24px 0 0}
 [data-auth-state=guest] .auth-guest-gate:has(+ #empty.show)::before{display:none}
 [data-auth-state=guest] #empty.show{padding:24px 0 48px}
@@ -1097,4 +1118,24 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 @media(max-height:540px) and (max-width:959px){
   #roles{position:relative}
+}
+
+/* Closed roles: explicit but quiet. The solid slate badge was the heaviest
+   mark on any row, so a closed listing drew the eye before live ones. A
+   tinted label keeps the word and the wash; the slate moves onto the page's
+   cool neutral axis instead of the older teal-grey. */
+:root{--closed-ink:#66748a;--closed-wash:rgba(102,116,138,.05)}
+[data-theme="dark"]{--closed-ink:#95a3b3;--closed-wash:rgba(149,163,179,.04)}
+#jobs .job-state-closed,[data-theme="dark"] #jobs .job-state-closed{
+  background:var(--desk-status);color:var(--desk-status-ink);border:0;font-weight:650
+}
+
+/* Phones: the city select shares the segments' box. Its negative margin
+   reached for a taller touch area without the matching height, so its label
+   sat 3px above CN / HK / SG. Grow it symmetrically to the strip's height. */
+@media (max-width:720px){
+  #roles #regions .city-filter{font-size:13px}
+}
+@media (max-width:720px) and (pointer:coarse){
+  #roles #regions .city-filter{align-self:stretch;height:auto;min-height:42px;margin:-4px 0}
 }

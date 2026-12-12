@@ -112,7 +112,29 @@ function safeJdHtml(raw){
   const tpl=document.createElement("template");tpl.innerHTML=String(raw||"");
   const allowed=new Set(["DIV","P","UL","OL","LI","STRONG","B","EM","I","BR","H3","H4","SPAN","INS","DEL"]);
   const clean=(node)=>{for(const child of [...node.childNodes]){if(child.nodeType===1){if(!allowed.has(child.tagName)){child.replaceWith(document.createTextNode(child.textContent||""));continue;}[...child.attributes].forEach(a=>child.removeAttribute(a.name));clean(child);}}};
-  clean(tpl.content);return tpl.innerHTML||esc(String(raw||""));
+  clean(tpl.content);trimJdBreaks(tpl.content);return tpl.innerHTML||esc(String(raw||""));
+}
+// Employer exports pad blocks with <br> runs ("…objectives<br><br><br></li></ul>").
+// A block boundary already ends the line, so a <br> at a block's end or beside
+// a block sibling only adds empty lines. Breaks inside inline runs are kept.
+const JD_BLOCKS=new Set(["DIV","P","UL","OL","LI","H3","H4"]);
+function trimJdBreaks(root){
+  const blank=n=>n&&n.nodeType===3&&!n.textContent.trim();
+  const isBr=n=>n&&n.nodeType===1&&n.tagName==="BR";
+  const isBlock=n=>n&&n.nodeType===1&&JD_BLOCKS.has(n.tagName);
+  const step=(n,dir)=>{let s=n[dir];while(blank(s))s=s[dir];return s;};
+  for(const el of [...root.querySelectorAll("*")])if(JD_BLOCKS.has(el.tagName)){
+    let last=el.lastChild;
+    while(last&&(blank(last)||isBr(last))){const prev=last.previousSibling;if(isBr(last))last.remove();last=prev;}
+  }
+  for(const br of [...root.querySelectorAll("br")]){
+    if(!br.parentNode)continue; // already removed with an earlier run (template nodes are never isConnected)
+    let a=br,b=br;
+    while(isBr(step(a,"previousSibling")))a=step(a,"previousSibling");
+    while(isBr(step(b,"nextSibling")))b=step(b,"nextSibling");
+    if(!isBlock(step(a,"previousSibling"))&&!isBlock(step(b,"nextSibling")))continue;
+    for(let n=a,stop=step(b,"nextSibling");n&&n!==stop;){const next=n.nextSibling;if(isBr(n))n.remove();n=next;}
+  }
 }
 const jdById=new Map();
 // One small, deterministic partition per request; never download the entire JD corpus.
