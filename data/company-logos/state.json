@@ -2688,29 +2688,30 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-13T04:02:22.537915+00:00",
+    "checkedAt": "2026-12-13T04:09:05.837823+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 404,
-        "contentType": "",
+        "status": 429,
+        "contentType": "text/html",
         "attempt": 1,
         "jobId": "4461013126",
-        "reason": "http_error",
+        "reason": "rate_limited",
         "stage": "job"
-      },
+      }
+    ],
+    "httpRetries": [
       {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "status": 404,
-        "contentType": "",
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
+        "status": 429,
+        "contentType": "text/html",
         "attempt": 1,
-        "jobId": "4461002131",
-        "reason": "http_error",
-        "stage": "job"
+        "waitSeconds": 62.15931598812958,
+        "deferred": true
       }
     ]
   },
