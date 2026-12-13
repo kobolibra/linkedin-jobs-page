@@ -6,230 +6,17 @@
     "indexJobs": 15993,
     "websiteJobs": 6138,
     "trackedCompanies": 428,
-    "reviewQueue": 8,
+    "reviewQueue": 0,
     "deferredCompanies": 5,
     "deferredByStatus": {
       "inconclusive": 5
     },
-    "queueByStatus": {
-      "not_started": 8
-    },
-    "queueBySource": {
-      "unlisted": 8
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Anchor Conzult",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-13",
-      "observedFirstOn": "2026-12-12",
-      "observedLastOn": "2026-12-12",
-      "observedJobIds": [
-        "4501386203"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501386203"
-      ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
-    },
-    {
-      "company": "Computershare Entity Solutions",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-13",
-      "observedFirstOn": "2026-12-13",
-      "observedLastOn": "2026-12-13",
-      "observedJobIds": [
-        "4269533056"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4269533056"
-      ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
-    },
-    {
-      "company": "HARMAN International",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-13",
-      "observedFirstOn": "2026-12-13",
-      "observedLastOn": "2026-12-13",
-      "observedJobIds": [
-        "4410165337"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4410165337"
-      ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
-    },
-    {
-      "company": "JSIT for WST (Wholesale Trade) by Singapore Business Federation (SBF)",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-13",
-      "observedFirstOn": "2026-12-13",
-      "observedLastOn": "2026-12-13",
-      "observedJobIds": [
-        "4500547674"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500547674"
-      ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
-    },
-    {
-      "company": "Leica Microsystems",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-13",
-      "observedFirstOn": "2026-12-13",
-      "observedLastOn": "2026-12-13",
-      "observedJobIds": [
-        "4483482193"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4483482193"
-      ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
-    },
-    {
-      "company": "NES Fircroft",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-13",
-      "observedFirstOn": "2026-12-13",
-      "observedLastOn": "2026-12-13",
-      "observedJobIds": [
-        "4501709585"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501709585"
-      ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
-    },
-    {
-      "company": "Onto Innovation",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-13",
-      "observedFirstOn": "2026-12-12",
-      "observedLastOn": "2026-12-12",
-      "observedJobIds": [
-        "4457739319"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4457739319"
-      ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
-    },
-    {
-      "company": "上海基煜基金销售有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-13",
-      "observedFirstOn": "2026-12-13",
-      "observedLastOn": "2026-12-13",
-      "observedJobIds": [
-        "4499577642"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499577642"
-      ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -1931,21 +1718,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Anchor Conzult",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.anchorconzult.com/home",
+          "reviewedOn": "2026-12-13",
+          "note": "官网确认 Anchor Conzult 为招聘咨询公司（Recruitment Consultancy），提供科技/金融科技、金融服务、教育等行业的招聘服务与培训，核心业务为代客户招聘，属猎头/招聘机构。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-13",
       "observedFirstOn": "2026-12-12",
       "observedLastOn": "2026-12-12",
       "observedJobIds": [
         "4501386203"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501386203"
+      ],
       "candidateJobIds": [
         "4501386203"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "queries": [
+        "WebSearch: \"Anchor Conzult\" company consulting recruitment"
+      ],
+      "lastReviewedOn": "2026-12-13",
+      "investigationSummary": "英国招聘咨询公司，为科技、金融、教育等行业客户提供代招聘服务，核心业务为第三方招聘。",
+      "identityStatus": "confirmed",
+      "industry": "招聘服务（猎头/人才招聘咨询）",
+      "industryEvidence": [
+        {
+          "url": "https://www.anchorconzult.com/home",
+          "note": "官网确认 Anchor Conzult 为招聘咨询公司（Recruitment Consultancy），提供科技/金融科技、金融服务、教育等行业的招聘服务与培训，核心业务为代客户招聘，属猎头/招聘机构。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Anchor Conzult",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.anchorconzult.com/home",
+          "reviewedOn": "2026-12-13",
+          "note": "官网确认 Anchor Conzult 为招聘咨询公司（Recruitment Consultancy），提供科技/金融科技、金融服务、教育等行业的招聘服务与培训，核心业务为代客户招聘，属猎头/招聘机构。"
+        }
+      }
     },
     {
       "company": "Angel Hive Recruitment",
@@ -5772,21 +5592,58 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Computershare Entity Solutions",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.computershare.com/us/business/entity-solutions",
+          "reviewedOn": "2026-12-13",
+          "note": "官网确认 Computershare Entity Solutions 为 Computershare 旗下实体技术、实体合规与实体治理服务线。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-13",
       "observedFirstOn": "2026-12-13",
       "observedLastOn": "2026-12-13",
       "observedJobIds": [
         "4269533056"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4269533056"
+      ],
       "candidateJobIds": [
         "4269533056"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "queries": [
+        "WebSearch: Computershare Entity Solutions company business"
+      ],
+      "lastReviewedOn": "2026-12-13",
+      "investigationSummary": "Computershare 为全球证券登记与企业治理金融服务公司，Entity Solutions 是其治理服务线，属自营金融机构。",
+      "identityStatus": "confirmed",
+      "industry": "金融服务（证券登记、企业信托、员工股权计划与公司治理）",
+      "industryEvidence": [
+        {
+          "url": "https://www.computershare.com/us/business/entity-solutions",
+          "note": "官网确认 Computershare Entity Solutions 为 Computershare 旗下实体技术、实体合规与实体治理服务线。"
+        },
+        {
+          "url": "https://www.computershare.com/ch/en",
+          "note": "Computershare 官网确认其为全球领先的证券登记、会议服务、企业信托、员工股权计划管理及资本市场与治理服务公司，属自营金融服务机构。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Computershare Entity Solutions",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.computershare.com/us/business/entity-solutions",
+          "reviewedOn": "2026-12-13",
+          "note": "官网确认 Computershare Entity Solutions 为 Computershare 旗下实体技术、实体合规与实体治理服务线。"
+        }
+      }
     },
     {
       "company": "Connect to the opportunity",
@@ -9209,20 +9066,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "消费电子/音频与汽车互联技术",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-13",
       "observedFirstOn": "2026-12-13",
       "observedLastOn": "2026-12-13",
       "observedJobIds": [
         "4410165337"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4410165337"
+      ],
       "candidateJobIds": [
         "4410165337"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "queries": [
+        "WebSearch: HARMAN International company business Samsung subsidiary"
+      ],
+      "lastReviewedOn": "2026-12-13",
+      "investigationSummary": "消费电子与汽车互联技术公司，三星子公司，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "消费电子/音频与汽车互联技术",
+      "industryEvidence": [
+        {
+          "url": "https://news.samsung.com/global/samsung-electronics-completes-acquisition-of-harman",
+          "note": "三星电子新闻稿确认 HARMAN 为美国音频电子公司，2017 年起为三星电子全资子公司，主营车载互联与消费/企业音频技术，非金融也非招聘公司。"
+        }
+      ]
     },
     {
       "company": "Hartree Partners",
@@ -11571,20 +11443,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "商业联合会/行业协会（批发贸易就业与技能整合项目）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-13",
       "observedFirstOn": "2026-12-13",
       "observedLastOn": "2026-12-13",
       "observedJobIds": [
         "4500547674"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500547674"
+      ],
       "candidateJobIds": [
         "4500547674"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "queries": [
+        "WebSearch: JSIT WST Wholesale Trade Singapore Business Federation job"
+      ],
+      "lastReviewedOn": "2026-12-13",
+      "investigationSummary": "发布主体为新加坡商业联合会，属行业协会/贸易协会，运行政府就业促进项目，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "商业联合会/行业协会（批发贸易就业与技能整合项目）",
+      "industryEvidence": [
+        {
+          "url": "https://www.sbf.org.sg/what-we-do/jobs-and-skills",
+          "note": "新加坡商业联合会（SBF）官网确认 JSIT-WST 为其受政府委托执行的批发贸易行业就业与技能整合项目，SBF 主体为商业联合会/行业协会，非金融也非以代招聘为核心业务的招聘机构；职位由会员企业委托发布。"
+        }
+      ]
     },
     {
       "company": "JST Digital",
@@ -12258,20 +12145,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "显微镜与科学仪器（生命科学）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-13",
       "observedFirstOn": "2026-12-13",
       "observedLastOn": "2026-12-13",
       "observedJobIds": [
         "4483482193"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4483482193"
+      ],
       "candidateJobIds": [
         "4483482193"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "queries": [
+        "WebSearch: Leica Microsystems company microscopes Danaher"
+      ],
+      "lastReviewedOn": "2026-12-13",
+      "investigationSummary": "Danaher 旗下显微镜与科学仪器制造商，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "显微镜与科学仪器（生命科学）",
+      "industryEvidence": [
+        {
+          "url": "https://www.leica-microsystems.com/index.php?id=121",
+          "note": "官网确认 Leica Microsystems 为 Danaher 旗下公司，开发制造显微镜成像与科学仪器，属生命科学仪器行业，非金融也非招聘公司。"
+        }
+      ]
     },
     {
       "company": "Liberty Mutual Insurance",
@@ -13918,21 +13820,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "NES Fircroft",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.nesfircroft.com/industries/power-recruitment/",
+          "reviewedOn": "2026-12-13",
+          "note": "官网确认 NES Fircroft 为全球劳动力解决方案供应商，专业提供白领/灰领/蓝领专业人才招聘、合同用工与派遣，核心业务为代客户招聘与人才供应。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-13",
       "observedFirstOn": "2026-12-13",
       "observedLastOn": "2026-12-13",
       "observedJobIds": [
         "4501709585"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501709585"
+      ],
       "candidateJobIds": [
         "4501709585"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "queries": [
+        "WebSearch: NES Fircroft recruitment agency staffing engineering energy"
+      ],
+      "lastReviewedOn": "2026-12-13",
+      "investigationSummary": "全球工程与技术人才招聘及派遣机构，核心业务为代客户招聘与人才外包。",
+      "identityStatus": "confirmed",
+      "industry": "工程与技术人才招聘/派遣（全球劳动力解决方案）",
+      "industryEvidence": [
+        {
+          "url": "https://www.nesfircroft.com/industries/power-recruitment/",
+          "note": "官网确认 NES Fircroft 为全球劳动力解决方案供应商，专业提供白领/灰领/蓝领专业人才招聘、合同用工与派遣，核心业务为代客户招聘与人才供应。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "NES Fircroft",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://www.nesfircroft.com/industries/power-recruitment/",
+          "reviewedOn": "2026-12-13",
+          "note": "官网确认 NES Fircroft 为全球劳动力解决方案供应商，专业提供白领/灰领/蓝领专业人才招聘、合同用工与派遣，核心业务为代客户招聘与人才供应。"
+        }
+      }
     },
     {
       "company": "Nexus Corporation",
@@ -14532,20 +14467,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "半导体量测与检测设备",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-13",
       "observedFirstOn": "2026-12-12",
       "observedLastOn": "2026-12-12",
       "observedJobIds": [
         "4457739319"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4457739319"
+      ],
       "candidateJobIds": [
         "4457739319"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "queries": [
+        "WebSearch: Onto Innovation company semiconductor metrology inspection"
+      ],
+      "lastReviewedOn": "2026-12-13",
+      "investigationSummary": "半导体量测与检测设备公司，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "半导体量测与检测设备",
+      "industryEvidence": [
+        {
+          "url": "https://ontoinnovation.com/",
+          "note": "官网确认 Onto Innovation 提供半导体价值链的量测、检测、光刻与软件等工艺解决方案，属半导体设备行业，非金融也非招聘公司。"
+        }
+      ]
     },
     {
       "company": "Onyx Singapore Pte Ltd",
@@ -21521,21 +21471,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "上海基煜基金销售有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.fofund.com.cn/",
+          "reviewedOn": "2026-12-13",
+          "note": "官网确认上海基煜基金销售有限公司成立于 2014 年，为经中国证监会批准的独立基金销售机构，专注服务机构投资者，提供基金交易运营与数据研究等数字化服务，属自营金融服务机构。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-13",
       "observedFirstOn": "2026-12-13",
       "observedLastOn": "2026-12-13",
       "observedJobIds": [
         "4499577642"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499577642"
+      ],
       "candidateJobIds": [
         "4499577642"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "queries": [
+        "WebSearch: 上海基煜基金销售有限公司 基金销售 公司"
+      ],
+      "lastReviewedOn": "2026-12-13",
+      "investigationSummary": "经中国证监会批准的独立基金销售机构，专注机构投资者服务，属自营金融机构。",
+      "identityStatus": "confirmed",
+      "industry": "独立基金销售（金融服务）",
+      "industryEvidence": [
+        {
+          "url": "https://www.fofund.com.cn/",
+          "note": "官网确认上海基煜基金销售有限公司成立于 2014 年，为经中国证监会批准的独立基金销售机构，专注服务机构投资者，提供基金交易运营与数据研究等数字化服务，属自营金融服务机构。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "上海基煜基金销售有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.fofund.com.cn/",
+          "reviewedOn": "2026-12-13",
+          "note": "官网确认上海基煜基金销售有限公司成立于 2014 年，为经中国证监会批准的独立基金销售机构，专注服务机构投资者，提供基金交易运营与数据研究等数字化服务，属自营金融服务机构。"
+        }
+      }
     },
     {
       "company": "中国贵州茅台酒厂(集团)有限责任公司",
@@ -22390,5 +22373,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-13T04:05:45.758276+00:00"
+  "generatedAt": "2026-12-13T04:08:25.128684+00:00"
 }
