@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-12T22:01:59.707110+00:00",
+    "checkedAt": "2026-12-13T04:02:22.537915+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-12T22:02:05.517366+00:00",
+    "checkedAt": "2026-12-13T04:02:28.355576+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14759,5 +14759,41 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQEbUqPkqPIQew/company-logo_100_100/company-logo_100_100/0/1647256421749/leica_microsystems_logo?e=2147483647&v=beta&t=t6xYvq-o-JTRNExep7F5VNXOb6MEaUpJZOrhDYq72x0",
     "companyUrl": "https://de.linkedin.com/company/leica-microsystems",
     "sourceJobId": "4483482193"
+  },
+  "computershare entity solutions": {
+    "name": "Computershare Entity Solutions",
+    "checkedAt": "2026-12-13T04:02:15.191965+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "586e087e7e671662bea17e3f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQEza1bemvdwAQ/company-logo_100_100/B4EZU38eMzGYAc-/0/1740400354485/computershare_governance_services_logo?e=2147483647&v=beta&t=nF2MzhGkURRptmND6oi2rYuP9kOOcMQ4TjA4g02IoAE",
+    "companyUrl": "https://www.linkedin.com/company/computershare-governance-services",
+    "sourceJobId": "4269533056"
+  },
+  "jsit for wst (wholesale trade) by singapore business federation (sbf)": {
+    "name": "JSIT for WST (Wholesale Trade) by Singapore Business Federation (SBF)",
+    "checkedAt": "2026-12-13T04:02:16.537719+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "f02202b04d3d7a342c08d86c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHWN9G_PXN8HQ/company-logo_100_100/company-logo_100_100/0/1727058129378/sbf_jsit_for_wst_wholesale_trade_logo?e=2147483647&v=beta&t=5gfmbmBMRJVcF3QEmnnYEcY5M2hSzch-nZdaCPTNSw8",
+    "companyUrl": "https://sg.linkedin.com/company/sbf-jsit-for-wst-wholesale-trade",
+    "sourceJobId": "4500547674"
+  },
+  "上海基煜基金销售有限公司": {
+    "name": "上海基煜基金销售有限公司",
+    "checkedAt": "2026-12-13T04:02:19.485587+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/%E4%B8%8A%E6%B5%B7%E5%9F%BA%E7%85%9C%E5%9F%BA%E9%87%91%E9%94%80%E5%94%AE%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4499577642"
   }
 }
