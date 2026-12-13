@@ -14891,5 +14891,34 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQGI6PbrlFWrxw/company-logo_100_100/B4EaJVtNSAHAAM-/0/1796734244218?e=2147483647&v=beta&t=mSEwpML7zNnVcT9SlN2nUR-DQkJmkXt2s5EGXPnoSbQ",
     "companyUrl": "https://uk.linkedin.com/company/vexis-global",
     "sourceJobId": "4501781370"
+  },
+  "closerstill media germany gmbh": {
+    "name": "CloserStill Media Germany GmbH",
+    "checkedAt": "2026-12-13T22:02:11.659578+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4499908339",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4499908339",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4499908339",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4499908339",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4499908339",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.01057019024277,
+        "deferred": true
+      }
+    ]
   }
 }
