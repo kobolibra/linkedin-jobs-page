@@ -1,22 +1,235 @@
 {
   "version": 1,
-  "sourceCommit": "c4569bdf2792672b8d1ebd3e754a83626774c3ee",
+  "sourceCommit": "9b64b7eefbb39a1c0e1797212527a105a29c0d1c",
   "summary": {
-    "canonicalJobs": 15978,
-    "indexJobs": 15978,
-    "websiteJobs": 6070,
-    "trackedCompanies": 420,
-    "reviewQueue": 0,
+    "canonicalJobs": 15993,
+    "indexJobs": 15993,
+    "websiteJobs": 6138,
+    "trackedCompanies": 428,
+    "reviewQueue": 8,
     "deferredCompanies": 5,
     "deferredByStatus": {
       "inconclusive": 5
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 8
+    },
+    "queueBySource": {
+      "unlisted": 8
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Anchor Conzult",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4501386203"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501386203"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+    },
+    {
+      "company": "Computershare Entity Solutions",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4269533056"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4269533056"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+    },
+    {
+      "company": "HARMAN International",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4410165337"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4410165337"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+    },
+    {
+      "company": "JSIT for WST (Wholesale Trade) by Singapore Business Federation (SBF)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4500547674"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500547674"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+    },
+    {
+      "company": "Leica Microsystems",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4483482193"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4483482193"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+    },
+    {
+      "company": "NES Fircroft",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4501709585"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501709585"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+    },
+    {
+      "company": "Onto Innovation",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4457739319"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4457739319"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+    },
+    {
+      "company": "上海基煜基金销售有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4499577642"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499577642"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1103,7 +1316,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -1707,6 +1920,32 @@
           "note": "官网确认 Anaplan 主营企业决策/规划平台（整合财务、供应链、零售、销售等规划场景的 SaaS），为软件公司而非金融机构或招聘服务商。"
         }
       ]
+    },
+    {
+      "company": "Anchor Conzult",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4501386203"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501386203"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
     },
     {
       "company": "Angel Hive Recruitment",
@@ -4728,7 +4967,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -5522,6 +5761,32 @@
           "note": "官网确认其为根据《竞争条例》(第619章)成立的独立法定机构，负责竞争事务执法，属政府/法定机构，非金融或招聘服务。"
         }
       ]
+    },
+    {
+      "company": "Computershare Entity Solutions",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4269533056"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4269533056"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
     },
     {
       "company": "Connect to the opportunity",
@@ -8331,7 +8596,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -8932,6 +9197,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "HARMAN International",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4410165337"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4410165337"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
     },
     {
       "company": "Hartree Partners",
@@ -11270,6 +11561,32 @@
       ]
     },
     {
+      "company": "JSIT for WST (Wholesale Trade) by Singapore Business Federation (SBF)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4500547674"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500547674"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+    },
+    {
       "company": "JST Digital",
       "sourceStatuses": [
         "resolved_observation",
@@ -11929,6 +12246,32 @@
           "note": "官网「关于朗廷酒店集团」说明其为鹰君集团全资子公司，是全球酒店/度假村/公寓运营商，旗下拥有朗廷、康得思等酒店品牌，非金融或招聘服务公司。"
         }
       ]
+    },
+    {
+      "company": "Leica Microsystems",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4483482193"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4483482193"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
     },
     {
       "company": "Liberty Mutual Insurance",
@@ -13566,6 +13909,32 @@
       }
     },
     {
+      "company": "NES Fircroft",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4501709585"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501709585"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+    },
+    {
       "company": "Nexus Corporation",
       "sourceStatuses": [
         "resolved_observation",
@@ -14151,6 +14520,32 @@
           "note": "官网确认金融壹账通(OneConnect)是平安集团旗下全资科技子公司，面向全球金融机构提供科技服务(TaaS)，构建数字化银行/保险核心等，属金融科技"
         }
       }
+    },
+    {
+      "company": "Onto Innovation",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-12",
+      "observedLastOn": "2026-12-12",
+      "observedJobIds": [
+        "4457739319"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4457739319"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
     },
     {
       "company": "Onyx Singapore Pte Ltd",
@@ -19943,7 +20338,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -19980,7 +20375,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-12T04:05:52.318338+00:00",
+      "observationAt": "2026-12-13T04:05:38.183817+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -21117,6 +21512,32 @@
       }
     },
     {
+      "company": "上海基煜基金销售有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-13",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4499577642"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499577642"
+      ],
+      "observationAt": "2026-12-13T04:05:38.183817+00:00"
+    },
+    {
       "company": "中国贵州茅台酒厂(集团)有限责任公司",
       "sourceStatuses": [
         "unlisted"
@@ -21969,5 +22390,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-12T04:10:04.922873+00:00"
+  "generatedAt": "2026-12-13T04:05:45.758276+00:00"
 }

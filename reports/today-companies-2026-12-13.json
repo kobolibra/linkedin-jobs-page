@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-13",
+  "filter_window": "2026-12-12 12:05 ~ 2026-12-13 12:05 (Beijing)",
+  "target_companies": [
+    {
+      "company": "Anchor Conzult",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-12T10:01:13.693Z"
+    },
+    {
+      "company": "Onto Innovation",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-12T10:01:13.693Z"
+    },
+    {
+      "company": "NES Fircroft",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-12T16:01:35.184Z"
+    },
+    {
+      "company": "Leica Microsystems",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-12T22:01:09.759Z"
+    },
+    {
+      "company": "HARMAN International",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-12T22:01:09.759Z"
+    },
+    {
+      "company": "上海基煜基金销售有限公司",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-13T04:01:30.277Z"
+    },
+    {
+      "company": "Computershare Entity Solutions",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-13T04:01:30.277Z"
+    },
+    {
+      "company": "JSIT for WST (Wholesale Trade) by Singapore Business Federation (SBF)",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-13T04:01:30.277Z"
+    }
+  ],
+  "excluded_companies": [
+    {
+      "company": "HSBC",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-13"
+    },
+    {
+      "company": "BlackRock",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-13"
+    },
+    {
+      "company": "Goldman Sachs",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-13"
+    },
+    {
+      "company": "Deutsche Bank",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-13"
+    },
+    {
+      "company": "BNP Paribas",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-13"
+    },
+    {
+      "company": "渣打环球商业服务有限公司",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-12T10:01:13.693Z"
+    },
+    {
+      "company": "Bank of China (Hong Kong)",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-12T10:01:13.693Z"
+    },
+    {
+      "company": "Achieve Group",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-12T10:01:13.693Z"
+    },
+    {
+      "company": "Genesis Partners",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-12T10:01:13.693Z"
+    },
+    {
+      "company": "Wings Recruitment Partners Limited",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-12T10:01:13.693Z"
+    },
+    {
+      "company": "China Construction Bank (Asia)",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-12T10:01:13.693Z"
+    },
+    {
+      "company": "Michael Page",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-12T10:01:13.693Z"
+    },
+    {
+      "company": "MUFG",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-12T10:01:13.693Z"
+    },
+    {
+      "company": "Millennium",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-12T16:01:35.184Z"
+    },
+    {
+      "company": "StoneX Group Inc.",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-12T22:01:09.759Z"
+    },
+    {
+      "company": "PayPal",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-13T04:01:30.277Z"
+    }
+  ],
+  "total_target": 8,
+  "total_excluded": 16,
+  "total_today_jobs": 48,
+  "total_all_jobs": 15993
+}
