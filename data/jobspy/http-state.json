@@ -1,1 +1,7 @@
-{}
+{
+  "linkedin.com": {
+    "cooldownUntil": 1797133398.995286,
+    "stopUntil": 1797133398.995286,
+    "reason": "persistent HTTP 429: six consecutive responses"
+  }
+}
