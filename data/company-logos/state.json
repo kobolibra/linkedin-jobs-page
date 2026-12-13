@@ -2688,30 +2688,29 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-13T04:09:05.837823+00:00",
+    "checkedAt": "2026-12-13T10:02:38.495014+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
         "jobId": "4461013126",
-        "reason": "rate_limited",
+        "reason": "http_error",
         "stage": "job"
-      }
-    ],
-    "httpRetries": [
+      },
       {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
-        "waitSeconds": 62.15931598812958,
-        "deferred": true
+        "jobId": "4461002131",
+        "reason": "http_error",
+        "stage": "job"
       }
     ]
   },
@@ -5399,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-13T04:02:28.355576+00:00",
+    "checkedAt": "2026-12-13T10:02:36.108644+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14796,5 +14795,53 @@
     "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
     "companyUrl": "https://www.linkedin.com/company/%E4%B8%8A%E6%B5%B7%E5%9F%BA%E7%85%9C%E5%9F%BA%E9%87%91%E9%94%80%E5%94%AE%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4499577642"
+  },
+  "ait worldwide logistics": {
+    "name": "AIT Worldwide Logistics",
+    "checkedAt": "2026-12-13T10:02:25.276569+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "58d1225bb14e311f599c918b.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQEcBJAsE33Prg/company-logo_100_100/company-logo_100_100/0/1630623305619/ait_worldwide_logistics_logo?e=2147483647&v=beta&t=xqD87w3TXD09OCFmSAoNpaJx03Vjb1d-R8D_cB7jonQ",
+    "companyUrl": "https://www.linkedin.com/company/ait-worldwide-logistics",
+    "sourceJobId": "4474871141"
+  },
+  "d'overbroeck's": {
+    "name": "d'Overbroeck's",
+    "checkedAt": "2026-12-13T10:02:27.164608+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "ad5773ccf32c9941de467ecf.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHWL4TGfy964A/company-logo_100_100/B4EZ9qplmNJkAI-/0/1784200714855/doverbroecks_oxford_logo?e=2147483647&v=beta&t=Gtb3pNZuf81WrQac6pTiCHckzz8TJR9qfBEdYbr3pq8",
+    "companyUrl": "https://uk.linkedin.com/company/doverbroecks-oxford",
+    "sourceJobId": "4501757779"
+  },
+  "protocol health": {
+    "name": "PROTOCOL Health",
+    "checkedAt": "2026-12-13T10:02:30.068859+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "f6a920ac5bad15cb39ea0f32.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHB0ETsdFCCPA/company-logo_100_100/B56Z2B8qR1KgAQ-/0/1776001656818/protocolhealthsg_logo?e=2147483647&v=beta&t=cndyL6kNGwYMgWvS5W9w9FXDCceyjMBTcJrsCKT8XjY",
+    "companyUrl": "https://sg.linkedin.com/company/protocolhealthsg",
+    "sourceJobId": "4501759824"
+  },
+  "uber advertising": {
+    "name": "Uber Advertising",
+    "checkedAt": "2026-12-13T10:02:33.107002+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "02aca2b5a342e37a786daeb5.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHyU5PWQmHNqw/company-logo_100_100/B4EZY.QxpFHEAU-/0/1744801307995/uber_advertising_logo?e=2147483647&v=beta&t=7Jn8rbgO2RhNJ2LsRlfoL7h003-o3T3E88yAr0ygGAY",
+    "companyUrl": "https://www.linkedin.com/company/uber-advertising",
+    "sourceJobId": "4492941969"
   }
 }
