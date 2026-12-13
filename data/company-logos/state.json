@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-13T10:02:38.495014+00:00",
+    "checkedAt": "2026-12-13T16:01:55.611066+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-13T10:02:36.108644+00:00",
+    "checkedAt": "2026-12-13T16:01:52.645352+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14843,5 +14843,53 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHyU5PWQmHNqw/company-logo_100_100/B4EZY.QxpFHEAU-/0/1744801307995/uber_advertising_logo?e=2147483647&v=beta&t=7Jn8rbgO2RhNJ2LsRlfoL7h003-o3T3E88yAr0ygGAY",
     "companyUrl": "https://www.linkedin.com/company/uber-advertising",
     "sourceJobId": "4492941969"
+  },
+  "axon": {
+    "name": "Axon",
+    "checkedAt": "2026-12-13T16:01:42.325006+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "84853d307da985ff793e7d0c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHmFbifpO0kLg/company-logo_100_100/company-logo_100_100/0/1706130547752/axon_protect_life_logo?e=2147483647&v=beta&t=z1v3zf2sEtWeiBwNTWKe6wLnMMggpUgvKU8WE37FxEA",
+    "companyUrl": "https://www.linkedin.com/company/axon-protect-life",
+    "sourceJobId": "4440999909"
+  },
+  "mingnav group limited": {
+    "name": "MingNAV Group Limited",
+    "checkedAt": "2026-12-13T16:01:43.731760+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "80e7ec7286754d6bc9cfa1ac.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGGxWljB1q62Q/company-logo_100_100/B56ZiR5wk0HkAc-/0/1754794494779/mingnav_logo?e=2147483647&v=beta&t=wgFH05nnX6c256jXLSDeyxf3DrVapN8aXe0C000fBM4",
+    "companyUrl": "https://hk.linkedin.com/company/mingnav",
+    "sourceJobId": "4500913693"
+  },
+  "novonesis": {
+    "name": "Novonesis",
+    "checkedAt": "2026-12-13T16:01:46.646055+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "25fe1d086470d6d9de740e73.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQE_39yQdpNrAw/company-logo_100_100/B4DZfLGEaJHkAQ-/0/1751459056101/novonesis_logo?e=2147483647&v=beta&t=29pGwi5GHjVgSpDGRKMalHxbKdUrPx-Z3EhMk88JkS8",
+    "companyUrl": "https://www.linkedin.com/company/novonesis",
+    "sourceJobId": "4476804259"
+  },
+  "vexis global": {
+    "name": "Vexis Global",
+    "checkedAt": "2026-12-13T16:01:49.644485+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "18978e9e50e13679be2d091e.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQGI6PbrlFWrxw/company-logo_100_100/B4EaJVtNSAHAAM-/0/1796734244218?e=2147483647&v=beta&t=mSEwpML7zNnVcT9SlN2nUR-DQkJmkXt2s5EGXPnoSbQ",
+    "companyUrl": "https://uk.linkedin.com/company/vexis-global",
+    "sourceJobId": "4501781370"
   }
 }
