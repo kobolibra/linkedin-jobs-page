@@ -505,11 +505,11 @@ body.compact .day[data-day-continuation="1"][data-filter-head="true"] { margin-t
  .ri header {flex-wrap:wrap}
 }
 
-#jobs .job-jd-analytics.ri-mobile {display:none!important}
 @media(max-width:720px){
-  #jobs .job-jd-toggle[aria-expanded="true"] ~ .jev-analysis-tools {display:block;grid-row:3;min-width:0}
-  #jobs .job-jd-toggle[aria-expanded="true"] ~ .jev-analysis-tools .ri-mobile {display:inline-flex!important;margin:5px 0 0;min-height:34px;font-size:12px}
-  #jobs .job-jd-toggle[aria-expanded="true"] ~ .jev-analysis-tools ~ .job-jd-text {grid-row:4}
+  #jobs .job-jd-toggle ~ .job-jd-analytics {grid-row:3;grid-column:1/-1;justify-self:start;margin:5px 0 0;min-height:38px;padding-inline:12px;font-size:12px}
+  #jobs .job-jd-toggle ~ .job-jd-analytics::after {content:" · 职位解读";white-space:pre}
+  #jobs .job-jd-toggle[aria-expanded="true"] ~ .jev-analysis-tools:has(> .jev-result:not([hidden])) {display:block;grid-row:4;min-width:0}
+  #jobs .job-jd-toggle[aria-expanded="true"] ~ .job-jd-text {grid-row:5}
 }
 
 .ri .ri-tag {display:inline-block;vertical-align:top;margin:0 14px 6px 0;max-width:100%;font-size:12px;color:var(--ink-soft)}

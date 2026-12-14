@@ -508,7 +508,7 @@ async function mobileDisclosure(browser,engine){
  const {context,page,errors,timing}=await open(browser,{width,touch:true,reducedMotion:'reduce',jobIndex:{...index,jobs}});
  try{
   await page.route('**/jd-parts/*.json',route=>route.fulfill({json:{details:{
-   'ln:4444304387':{descriptionHtml:'<p>Institutional client services.</p>'}
+   'ln:4444304387':{descriptionHtml:'<p>Institutional client services. Coordinate custody settlement for clients.</p>'}
   }}}));
   const card=page.locator('.job[data-id="ln:4444304387"]'),toggle=card.locator('.job-jd-toggle');
   await toggle.waitFor();
@@ -571,6 +571,9 @@ async function mobileDisclosure(browser,engine){
    assert.match(type.glyph,/svg/,where+' JD control draws its triangle glyph');
   };
   assertTriangle(await metadataType(),'mobile');
+  const action=card.locator('.job-jd-analytics');
+  assert.equal(await action.count(),1);
+  assert.ok(await action.isVisible());
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
   assert.deepEqual(await body.evaluate(el=>{
    const c=getComputedStyle(el);return [c.backgroundColor,c.borderTopWidth,c.borderLeftWidth,c.padding,c.color,c.lineHeight];
@@ -623,7 +626,18 @@ async function mobileDisclosure(browser,engine){
   await toggle.waitFor();
   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
   assert.match(await body.innerText(),/Institutional client services/);
+  await page.route('**/api/role-intelligence/analyze',route=>route.fulfill({json:{analysis:{
+   taxonomyVersion:'ri-7.1.0',model:'gemini-3.5-flash-lite',claims:[
+    {axis:'insight',code:'essence',label:'职位本质',text:'服务机构客户',evidence:[{id:'b1',quote:'Institutional client services'}]}
+   ]}}}));
+  const request=page.waitForRequest(r=>r.url().endsWith('/api/role-intelligence/analyze'));
+  await action.tap();
+  assert.deepEqual((await request).postDataJSON(),{jobId:await card.getAttribute('data-id')});
+  await card.locator('.ri-row summary').tap();
+  await card.locator('.ri-row blockquote').waitFor();
+  assert.ok(await card.evaluate(c=>c.querySelector('.ri').getBoundingClientRect().bottom<=c.querySelector('.job-jd-text').getBoundingClientRect().top));
   await toggle.tap();
+  await action.waitFor({state:'hidden'});
   await body.waitFor({state:'hidden'});
   // Cross the mobile breakpoint repeatedly. Check for async page errors
   // after resize callbacks and their scheduled chart work have settled.
@@ -675,8 +689,8 @@ async function jdDisclosure(browser,engine){
   const summary=expanded.metadata[2];
   assert.ok(await analytics.isVisible()&&expanded.analyticsMiddle>=summary.top&&expanded.analyticsMiddle<=summary.bottom);
   assert.equal(await toggle.getAttribute('aria-controls'),await body.getAttribute('id'));
-  await page.route('**/api/jev/analyze',route=>route.fulfill({status:503,json:{error:'service_unavailable'}}));
-  const analysis=page.waitForResponse(response=>response.url().endsWith('/api/jev/analyze'));
+  await page.route('**/api/role-intelligence/analyze',route=>route.fulfill({status:503,json:{error:'service_unavailable'}}));
+  const analysis=page.waitForResponse(response=>response.url().endsWith('/api/role-intelligence/analyze'));
   await analytics.click();
   await analysis;
   await card.locator('.jev-error').waitFor();

@@ -32,7 +32,7 @@ test('Chinese people authority requires duty evidence',()=>{
  const quote='负责团队成员的绩效考核和招聘。';
  const x=prepare({descriptionText:'岗位职责\n'+quote+'\n任职要求\n曾管理10人团队'});
  const claims=validate({claims:[row('duty','own',quote,'b2'),row('authority','people_management',quote,'b2'),row('authority','people_management','曾管理10人团队','b4')]},x).claims;
- assert.equal(claims.length,2);
+ assert.deepEqual(claims.map(x=>[x.code,x.evidence[0].id]),[['people_management','b2']]);
 });
 test('contact filtering and stateless request',()=>{
  const doc=requestBody(prepare({descriptionText:duty+'\nContact: person@example.com +86 13812345678',privateNotes:'private notes'}));
@@ -149,7 +149,7 @@ test('invalid evidence, network failure then valid compact output',async()=>{
   if(count===2)return Response.json({output_text:JSON.stringify({claims:[{axis:'insight',code:'essence',text:'虚构',ids:['b999']}]})});
   return compact();
  });
- assert.equal(r.attempts.length,3);assert.equal(r.model,'gemini-4-hydrogen');
+ assert.deepEqual(r.attempts.map(x=>x.reason),['network','invalid_output',undefined]);assert.equal(r.model,'gemini-4-hydrogen');
 });
 test('all timeouts stop at three attempts and do not become cache hits',async()=>{
  let n=0;
@@ -171,4 +171,52 @@ test('bounded prompt and response schema, no verbatim copy requested',()=>{
  assert.equal(doc.generation_config.thinking_level,'minimal');
  assert.equal(doc.response_format.schema.properties.claims.maxItems,8);
  assert.ok(!doc.response_format.schema.properties.claims.items.properties.refs);
+});
+
+const brief=(jd,...claims)=>validate({claims:[{...core,refs:[{id:'b1',quote:jd.split('\n')[0]}]},...claims]},prepare({descriptionText:jd})).claims;
+test('bilingual middle-office JD: ten years once, ETF preferred, no substitute path',()=>{
+ const en='10+ years of relevant work experience in asset management or a related industry, ideally with ETF operations experience.';
+ const zh='10 年以上资产管理行业或相关行业相关工作经验，最好具备ETF运营经验。';
+ const jd=[duty,en,zh].join('\n');
+ for(const supplied of [[],[{...row('requirement','alternative',zh,'b3'),text:'10 年以上资管或相关行业经验'}],
+   [{...row('requirement','alternative',en,'b2'),text:en},{...row('requirement','alternative',zh,'b3'),text:zh}]]){
+   const rows=brief(jd,...supplied,{...row('requirement','preferred',en,'b2'),text:'ETF运营经验优先'});
+   const gate=rows.filter(x=>x.axis==='requirement');
+   assert.deepEqual(gate.map(x=>x.code),['qualification','preferred']);
+   assert.match(gate[0].text,/10.*资/);
+   assert.doesNotMatch(gate[0].text,/ETF/);
+   assert.equal(gate[0].evidence.length,2);
+ }
+});
+test('area lists, qualifications in lieu, and independent tenures stay distinct',()=>{
+ const list='5+ years of experience in financial services, data management, data analysis, or related areas.';
+ const degree='Degree or equivalent qualifications.';
+ const rows=brief([duty,list,'5年团队管理经验',degree].join('\n'),row('requirement','alternative',degree,'b4'));
+ assert.deepEqual(rows.filter(x=>x.axis==='requirement').map(x=>x.code),['qualification','qualification','alternative']);
+});
+test('FSS head is securities operations, with no forced change to custody or bank payments',()=>{
+ const fss='Accountable for Securities Services Operations including custody and clearing operations.';
+ const bank='Manage retail loan and deposit processing for clients.';
+ for(const [source,code,want] of [[fss,'OP1_banking_operations','OP2_securities_fund_services'],[fss,'OP6_custody','OP6_custody'],[bank,'OP1_banking_operations','OP1_banking_operations'],[duty,'CS1_relationship_management','CS7_coverage_support']]){
+  const tag=brief(source,row('role',code,source)).find(x=>x.axis==='role');
+  assert.equal(tag.code,want);assert.equal(tag.text,axes.role[want]);assert.equal(tag.label,tag.text);
+ }
+});
+test('reject unsupported approval in summary, employer-only business, outsourced vendors as a contract and generic gaps',()=>{
+ const vendor='Oversee outsourced activity and manage service standards.';
+ const r=validate({claims:[core,{...row('insight','essence',duty),text:'独立审批授信。'},
+   row('business','asset_management','Asset Management','company'),row('condition','outsourced',vendor,'b2'),
+   {...row('insight','verify',duty),text:'未披露层级、薪资、团队规模。'}]},
+   prepare({descriptionText:duty+'\n'+vendor,roleContext:{company:'Asset Management'}}));
+ assert.deepEqual(r.claims.map(x=>x.code),['support']);
+});
+test('proof is advice tied to a duty, with one question and at most three gates',()=>{
+ const lines=[duty,'CFA preferred.','Mandarin is required.','Fixed-term contract.','Minimum 6 years of banking experience.'];
+ const proof={...row('insight','proof',duty),text:'用一笔授信申请展示材料核验和补件过程。'};
+ const rows=brief(lines.join('\n'),row('requirement','preferred',lines[1],'b2'),
+   row('requirement','mandatory',lines[2],'b3'),row('condition','fixed_term',lines[3],'b4'),
+   proof,{...proof,text:'准备第二个案例。'},{...row('insight','verify',duty),text:'由谁签署授信建议？'});
+ assert.deepEqual(rows.filter(x=>x.axis==='condition'||x.axis==='requirement').map(x=>x.code),['mandatory','mandatory','fixed_term']);
+ assert.deepEqual(rows.filter(x=>x.axis==='insight').map(x=>x.code),['proof','verify']);
+ assert.ok(!checked({...proof,refs:[{id:'b4',quote:'Minimum 5 years'}]}).some(x=>x.code==='proof'));
 });

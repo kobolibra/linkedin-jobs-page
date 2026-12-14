@@ -156,8 +156,8 @@ function loadJdDetails(id){
   }
   return jdDetailsPromises.get(shard);
 }
-const ROLE_CACHE_KEY="linkedin-role-intelligence-v7";
-const ROLE_TAXONOMY_VERSION="ri-7.0.0";
+const ROLE_CACHE_KEY="linkedin-role-intelligence-v71";
+const ROLE_TAXONOMY_VERSION="ri-7.1.0";
 const ROLE_CACHE_MAX_ENTRIES=400;
 const ROLE_API_ENDPOINT="/api/role-intelligence/analyze";
 function readRoleAnalysisCache(){try{const value=JSON.parse(storageGet(ROLE_CACHE_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch{return {};}}
@@ -181,17 +181,19 @@ function renderRoleAnalysisResult(container,result){
   const tags=rows.filter(x=>["role","business"].includes(x.axis));
   const remit=rows.filter(x=>["authority","duty"].includes(x.axis)&&x.text!==essence?.text);
   const gates=rows.filter(x=>["condition","requirement"].includes(x.axis));
-  const question=find("verify");
-  const tag=r=>'<details class="ri-tag"><summary>'+roleText(r.label)+'</summary>'+r.evidence.map(e=>'<blockquote>'+roleText(e.quote)+'</blockquote>').join("")+'</details>';
+  const question=find("verify"),proof=find("proof");
+  const posting=rows.find(x=>x.axis==="posting"&&x.code!=="vacancy");
+  const tag=r=>'<details class="ri-tag"><summary>'+roleText(r.axis==="role"?"职能 · ":"业务 · ")+roleText(r.label)+'</summary>'+r.evidence.map(e=>'<blockquote>'+roleText(e.quote)+'</blockquote>').join("")+'</details>';
   const model=({"gemini-3.5-flash-lite":"Gemini 3.5 Flash-Lite","gemini-3.8-flash":"Gemini 3.8 Flash","gemini-4-hydrogen":"Gemini 4 Hydrogen"})[result.model]||"Gemini";
   container.innerHTML='<div class="ri"><header>职位解读 <small>'+roleText(model)+'</small></header>'+
    (result.truncated?'<p>仅分析已保留的正文。</p>':'')+
    (result.conflict?'<p>合同期限有冲突，请核对原文。</p>':'')+
-   (essence?show(essence):"")+tags.map(tag).join("")+
+   (posting?show(posting):"")+(essence?show(essence):"")+tags.map(tag).join("")+
    remit.map(show).join("")+
    (gates.length?'<div class="ri-section">申请条件</div>'+gates.map(show).join(""):"")+
+   (proof||question?'<div class="ri-section">面试准备</div>':"")+
+   (proof?show(proof):"")+
    (question?show({...question,label:"值得追问"}):"")+
-   (!essence&&!remit.length?rows.filter(r=>r.axis==="posting").map(show).join(""):"")+
    '<footer>点按结论查看原文</footer></div>';
   container.querySelector(".ri").addEventListener("click",event=>event.stopPropagation());
   container.hidden=false;
@@ -208,7 +210,7 @@ function roleErrorMessage(status,body){
 function ensureRoleAnalysisPanel(card){
   const body=card.querySelector(".job-jd-text");if(!body||!body.parentNode)return null;
   let tools=body.parentNode.querySelector(".jev-analysis-tools");
-  if(!tools){tools=document.createElement("section");tools.className="jev-analysis-tools";tools.innerHTML='<button class="job-jd-analytics ri-mobile" type="button" aria-label="使用 Gemini 分析职位">Analyze · 职位解读</button><div class="jev-result" hidden></div>';body.parentNode.insertBefore(tools,body);}
+  if(!tools){tools=document.createElement("section");tools.className="jev-analysis-tools";tools.innerHTML='<div class="jev-result" hidden></div>';body.parentNode.insertBefore(tools,body);}
   return tools.querySelector(".jev-result");
 }
 function showRoleAnalysisStatus(panel,message){if(!panel)return;panel.innerHTML=`<p class="jev-status" role="status">${esc(message)}</p>`;panel.hidden=false;}
