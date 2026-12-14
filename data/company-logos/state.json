@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-13T16:01:55.611066+00:00",
+    "checkedAt": "2026-12-14T04:02:31.338829+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-13T16:01:52.645352+00:00",
+    "checkedAt": "2026-12-14T04:02:28.457023+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14894,7 +14894,7 @@
   },
   "closerstill media germany gmbh": {
     "name": "CloserStill Media Germany GmbH",
-    "checkedAt": "2026-12-13T22:02:11.659578+00:00",
+    "checkedAt": "2026-12-14T04:02:37.249263+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14916,9 +14916,57 @@
         "status": 429,
         "contentType": "text/html",
         "attempt": 1,
-        "waitSeconds": 61.01057019024277,
+        "waitSeconds": 61.85058692189037,
         "deferred": true
       }
     ]
+  },
+  "aven hospitality": {
+    "name": "Aven Hospitality",
+    "checkedAt": "2026-12-14T04:02:17.907001+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "edbeca91b4f01c584e043720.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFTLPZ_Ii3qtg/company-logo_100_100/B56Zzi_sDYHwAQ-/0/1773334872649/aven_hospitality_logo?e=2147483647&v=beta&t=l2DDtyiQYkReYxSFDXNuXWO5Rw8Mk_BQeKqvQLoOTZ8",
+    "companyUrl": "https://www.linkedin.com/company/aven-hospitality",
+    "sourceJobId": "4501903742"
+  },
+  "heyremotex": {
+    "name": "HeyRemoteX",
+    "checkedAt": "2026-12-14T04:02:19.588538+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "7453513ca6489e0298678fca.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQFjBLA42-q3XQ/company-logo_100_100/B4DaGmTEYDHYBc-/0/1793791379318?e=2147483647&v=beta&t=FoZLKJ3WNSiCLjtsdZy4ycNiqlcwwwKCMun6p1LhY_w",
+    "companyUrl": "https://www.linkedin.com/company/heyremotex",
+    "sourceJobId": "4500932288"
+  },
+  "morrow": {
+    "name": "MORROW",
+    "checkedAt": "2026-12-14T04:02:22.454374+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "28649404cfe73d96661b6b3c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQFvfA6g5FJXBQ/company-logo_100_100/B4DZjIOJvOH4Ac-/0/1755705810490/morrowofficial_logo?e=2147483647&v=beta&t=t44EuoK9FrPEy35Ij0WHsBW0TPGOvSS3AyrWCb4oOh8",
+    "companyUrl": "https://sg.linkedin.com/company/morrowofficial",
+    "sourceJobId": "4501902618"
+  },
+  "starz advise management pte ltd": {
+    "name": "Starz Advise Management Pte Ltd",
+    "checkedAt": "2026-12-14T04:02:25.453598+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "52619762064438095763e4d7.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQEM1BCkCFSwoQ/company-logo_100_100/company-logo_100_100/0/1630642450821/starzadvise_management_pte_ltd_logo?e=2147483647&v=beta&t=bPM-4rcQohmg5pggbsi0WVUb8fgMjvMM0q6LpsUuFW4",
+    "companyUrl": "https://sg.linkedin.com/company/starzadvise",
+    "sourceJobId": "4501904593"
   }
 }
