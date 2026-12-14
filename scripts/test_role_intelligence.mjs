@@ -10,7 +10,7 @@ const entry={roleContext:{title:'AVP, Commercial Associate',company:'Citi'},jevI
 const input=prepare(entry);
 const row=(axis,code,quote,id='b1')=>({axis,code,text:'工作内容',refs:[{id,quote}]});
 const core=row('duty','support',duty);
-const checked=(...rows)=>validate({claims:[core,...rows]},input).claims;
+const checked=(...rows)=>validate({claims:[core,...rows]},input).claims.filter(x=>x.state!=='原文');
 for(const [name,bad] of [
  ['fake block',row('role','CS7_coverage_support',duty,'b99')],
  ['fabricated quote',row('duty','own','Own all business outcomes')],
@@ -45,7 +45,7 @@ test('REST response and explicit quota failure',async()=>{
   assert.ok(url.endsWith('/v1beta/interactions'));
   return Response.json({status:'completed',steps:[{type:'model_output',content:[{type:'text',text:JSON.stringify({claims:[core]})}]}]});
  });
- assert.equal(r.claims.length,1);
+ assert.equal(r.claims.filter(x=>x.axis==='duty').length,1);
  await assert.rejects(generate(input,'fake',async()=>new Response('',{status:429})),/quota/);
  await assert.rejects(generate(input,'fake',async()=>Response.json({status:'incomplete'})),/incomplete/);
 });
@@ -111,4 +111,16 @@ test('provider outages fail over once per model within one deadline',async()=>{
  let attempts=0;
  await assert.rejects(generate(input,'fake',async()=>{attempts++;return new Response('',{status:503})}),/provider_503/);
  assert.equal(attempts,3);
+});
+
+test('restore omitted experience lines from published JD without inventing minimums',()=>{
+ const i=prepare({jevInput:{jd_text:duty},descriptionHtml:'<li>5-8 years of experience</li><li>Previous banking experience</li><li>Experience in a client facing role.</li>'});
+ const r=validate({claims:[{...core,text:'客户入职与financial spreading'}]},i);
+ assert.equal(r.claims.filter(x=>x.axis==='requirement'&&x.code==='qualification').length,3);
+ assert.equal(r.claims[0].evidence[0].quote,'5-8 years of experience');
+ assert.equal(r.claims.at(-1).text,'客户准入与财报数据标准化');
+});
+test('retain preferred Chinese experience as a preference, not a mandatory gate',()=>{
+ const i=prepare({descriptionText:duty+'\n任职要求\n3至5年银行经验优先'});
+ assert.equal(validate({claims:[core]},i).claims[0].code,'preferred');
 });
