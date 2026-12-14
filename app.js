@@ -198,7 +198,8 @@ function roleErrorMessage(status,body){
   if(status===503)return "Gemini 尚未配置或 API 权限不可用。";
   if(status===404||status===422)return "当前职位缺少可分析的正文，请刷新后查看。";
   if(status===504)return "分析超时，请重试。";
-  return "未能生成可验证的分析结果，请重试。";
+  const errors={unsupported_region:"Gemini 当前不支持此请求的服务地区。",invalid_key:"Gemini 拒绝了 API 密钥，请检查密钥有效性。",billing_required:"当前项目没有可用的免费访问权限。",model_unavailable:"项目暂时无法使用已配置的模型。",invalid_output:"返回的结论没有通过原文证据校验。",cache_error:"分析缓存暂不可用。",incomplete:"Gemini 未完成分析，请稍后重试。",empty_output:"Gemini 未返回正文。"};
+  return errors[body?.error]||("分析暂不可用（"+status+" · "+String(body?.error||"unknown").slice(0,32)+"）。");
 }
 function ensureRoleAnalysisPanel(card){
   const body=card.querySelector(".job-jd-text");if(!body||!body.parentNode)return null;
