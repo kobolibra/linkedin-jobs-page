@@ -15045,5 +15045,34 @@
         "deferred": true
       }
     ]
+  },
+  "castlery": {
+    "name": "Castlery",
+    "checkedAt": "2026-12-14T22:03:16.876600+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501925971",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501925971",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4501925971",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501925971",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501925971",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.995551400976005,
+        "deferred": true
+      }
+    ]
   }
 }
