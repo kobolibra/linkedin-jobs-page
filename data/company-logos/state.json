@@ -2688,30 +2688,29 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-14T04:10:41.293408+00:00",
+    "checkedAt": "2026-12-14T10:02:35.310900+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
         "jobId": "4461013126",
-        "reason": "rate_limited",
+        "reason": "http_error",
         "stage": "job"
-      }
-    ],
-    "httpRetries": [
+      },
       {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
-        "waitSeconds": 62.27689947330051,
-        "deferred": true
+        "jobId": "4461002131",
+        "reason": "http_error",
+        "stage": "job"
       }
     ]
   },
@@ -5399,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-14T04:10:39.921427+00:00",
+    "checkedAt": "2026-12-14T10:02:32.499814+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -14969,5 +14968,53 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQEM1BCkCFSwoQ/company-logo_100_100/company-logo_100_100/0/1630642450821/starzadvise_management_pte_ltd_logo?e=2147483647&v=beta&t=bPM-4rcQohmg5pggbsi0WVUb8fgMjvMM0q6LpsUuFW4",
     "companyUrl": "https://sg.linkedin.com/company/starzadvise",
     "sourceJobId": "4501904593"
+  },
+  "asana": {
+    "name": "Asana",
+    "checkedAt": "2026-12-14T10:02:22.010597+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "aa569351fd9d868377d5c885.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQERbUpXJLqJ-w/company-logo_100_100/B4EZ6RrHb0JkAI-/0/1780560459807/asana_logo?e=2147483647&v=beta&t=TxGsHu5l46eo81QaBBXuKokqm1XA2QQSxFdu23J4Z-k",
+    "companyUrl": "https://www.linkedin.com/company/asana",
+    "sourceJobId": "4499931602"
+  },
+  "kvb global": {
+    "name": "KVB Global",
+    "checkedAt": "2026-12-14T10:02:23.471550+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "44a8f9198637f4a26f944d0b.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHsVcyEEE4Qgw/company-logo_100_100/B56ZXbY3kqGUAU-/0/1743142484691/kvbgc_logo?e=2147483647&v=beta&t=sw5udWJMMHqepxbD4-xcplmqTTTH3rWQzMkHRvpNHcQ",
+    "companyUrl": "https://hk.linkedin.com/company/kvbgc",
+    "sourceJobId": "4499940344"
+  },
+  "singapore post": {
+    "name": "Singapore Post",
+    "checkedAt": "2026-12-14T10:02:26.375643+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "834092f8f4ea8c1d5f111064.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFSINJ2HAGxvg/company-logo_100_100/company-logo_100_100/0/1631676072704/singapore_post_ltd_logo?e=2147483647&v=beta&t=cSxXzVj-NXKhGBRuVw_eJZsYUuhwzIAfflL2g3OF0ic",
+    "companyUrl": "https://sg.linkedin.com/company/singapore-post",
+    "sourceJobId": "4501341408"
+  },
+  "中电科(天津)网络信息安全有限公司": {
+    "name": "中电科(天津)网络信息安全有限公司",
+    "checkedAt": "2026-12-14T10:02:29.375763+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/%E4%B8%AD%E7%94%B5%E7%A7%91-%E5%A4%A9%E6%B4%A5-%E7%BD%91%E7%BB%9C%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4499932451"
   }
 }
