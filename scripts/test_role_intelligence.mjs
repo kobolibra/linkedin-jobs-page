@@ -79,7 +79,7 @@ test('a negated condition cannot become mandatory via a clipped quote',()=>{
  const i=prepare({descriptionText:duty+'\nCFA is not required for this role.'});
  assert.equal(validate({claims:[core,row('requirement','mandatory','required for this role','b2')]},i).claims.length,1);
 });
-test('only quota errors advance the bounded free-tier route, model is preserved',async()=>{
+test('quota errors advance the bounded free-tier route, model is preserved',async()=>{
  const models=[];
  const out=await generate(input,'fake',async(_,opts)=>{
   models.push(JSON.parse(opts.body).model);
@@ -97,4 +97,18 @@ test('never echo provider errors, classify access failures, stop on unsupported 
   await assert.rejects(generate(input,'fake',async()=>{count++;return Response.json({error:{message:message+' sensitive text'}},{status:400})}),e=>e.message===code);
   assert.equal(count,1);
  }
+});
+
+test('provider outages fail over once per model within one deadline',async()=>{
+ const calls=[];
+ const out=await generate(input,'fake',async(_,opts)=>{
+   calls.push(JSON.parse(opts.body).model);
+   if(calls.length===1)return new Response('',{status:503});
+   return Response.json({output_text:JSON.stringify({claims:[core]})});
+ });
+ assert.deepEqual(calls,[MODEL,'gemini-3.8-flash']);
+ assert.equal(out.model,'gemini-3.8-flash');
+ let attempts=0;
+ await assert.rejects(generate(input,'fake',async()=>{attempts++;return new Response('',{status:503})}),/provider_503/);
+ assert.equal(attempts,3);
 });
