@@ -151,6 +151,10 @@ export async function generate(input,key,send=fetch){
    body:JSON.stringify({...body,model}),signal
  });
  if(response.status===429){await response.body?.cancel();continue;}
+ if([500,502,503,504].includes(response.status)&&model!==ROUTE.at(-1)){
+   await response.body?.cancel();
+   continue;
+ }
  if(!response.ok){
    // Classify provider errors without returning raw prompts, keys or vendor messages.
    const info=await response.json().catch(()=>null);
