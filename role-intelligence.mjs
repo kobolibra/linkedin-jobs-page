@@ -1,6 +1,6 @@
 import {ROLE_ARCHETYPES,BUSINESS_LINE_CRITERIA,ROLE_ARCHETYPE_LABELS, ACTIVITY_LABELS, BUSINESS_LINES} from './jev-taxonomy.mjs';
 
-export const VERSION='ri-6.0.0-hydrogen';
+export const VERSION='ri-6.1.0';
 export const MODEL='gemini-4-hydrogen';
 export const ROUTE=[MODEL,'gemini-3.8-flash','gemini-3.5-flash-lite'];
 const roles={
@@ -53,7 +53,7 @@ const rules = [
  'Separate employer from business served, unit, end client, industry and products. Technology in a bank is not banking coverage. Distinguish retail, priority, private, SME, mid-market, corporate and institutions. No line from brand. Separate trade finance from securities trading, custody from asset management, house ALM from client solutions.',
  'CS1 owns coverage, CS7 assists an RM, CS2 owns acquisition. Credit analysis is not approval. Research is not portfolio discretion. Model development is not validation. Trade support is not risk taking. Distinguish first-line controls from independent second-line challenge and third-line audit only with direct evidence.',
  'Title grade only in formal_grade. Infer seniority from scale and autonomy. Lead project, mentor, manage clients, prior management experience and VP never imply staff authority. Authority requires positive explicit current personal remit. Never infer absence from silence.',
- 'Separate mandatory from stated qualifications, preferred, alternatives and inferred skills. Preserve years, AND/OR, language proficiency, permits, licensing, equivalents. Full time does not mean permanent. Do not turn experience years into contract term.',
+ 'Always capture years of experience, prior sector and client-facing experience separately. Use 客户准入 for client onboarding, 财报数据录入与标准化 for financial spreading. Do not embed block IDs in text. Separate mandatory from stated qualifications, preferred, alternatives and inferred skills. Preserve years, AND/OR, language proficiency, permits, licensing, equivalents. Full time does not mean permanent. Do not turn experience years into contract term.',
  'Provide career_capital based on tasks, scope_gap only for substantive ambiguity, up to 3 verify questions grounded in the tasks and unanswered by the JD. Cite both sides of conflicts. Never use requirements as duties. Include only claims supported by quotes. No personal names or contacts.'
 ].join('\n');
 const str={type:'string'};
@@ -68,6 +68,31 @@ export function redact(s){
  return String(s??'').replace(/https?:\/\/\S+|[\w.+-]+@[\w.-]+\.\w+|(?:\+?\d[\s().-]*){8,}/gi,' [redacted] ')
    .replace(/(?:contact (?:person|name)|recruiter|联系人|微信|wechat)\s*[:：].*/gi,'[redacted]').trim();
 }
+
+// Restore narrow, verifiable experience statements even when employer boilerplate
+// filtering or model selection removed them. Keep the original wording for qualifiers.
+function experienceLine(line){
+ const s=line.replace(/^[-•\s]+/,'').trim();
+ if(s.length>220||/not required|optional|无需|不限|不要求/i.test(s))return null;
+ const years=/\d{1,2}(?:\s*(?:-|–|—|to|至|到)\s*\d{1,2})?\+?\s*(?:years?['’]?(?:\s+of)?(?:\s+\w+){0,5}\s+experience|年.{0,24}经验)/i;
+ if(years.test(s))return '经验年限';
+ if(/^(?:previous|prior|relevant) (?:\w+ ){1,4}experience[.]?$/i.test(s)||/^experience in (?:a )?(?:client|customer)[ -](?:relationship|facing)/i.test(s))return '相关经历';
+ return null;
+}
+function reconcileExperience(claims,input){
+ const additions=[];
+ for(const [id,b] of Object.entries(input.blocks)){
+   if(b.section==='metadata'||additions.length>=6)continue;
+   const quote=b.text,label=experienceLine(quote);
+   if(!label)continue;
+   const digits=quote.match(/\d+/g)||[];
+   if(claims.some(x=>x.axis==='requirement'&&x.evidence.some(e=>e.id===id)&&digits.every(n=>(x.text.match(/\d+/g)||[]).includes(n))))continue;
+   const code=cues.preferred.test(quote)?'preferred':cues.alternative.test(quote)?'alternative':cues.mandatory.test(quote)?'mandatory':'qualification';
+   additions.push({axis:'requirement',code,group:labels.requirement,label:code==='qualification'?label:translations[code],text:quote.replace(/^[-•\s]+/,''),state:'原文',evidence:[{id,quote}]});
+ }
+ claims.unshift(...additions);
+}
+
 export function prepare(entry){
  const jd=entry.jevInput||{},ctx=entry.roleContext||{};
  const raw=jd.jd_text?.trim().length>=40?jd.jd_text:entry.descriptionText||String(entry.descriptionHtml||'').replace(/<[^>]+>/g,'\n');
@@ -77,6 +102,15 @@ export function prepare(entry){
    if(/^(?:qualifications?|requirements?|skills|what you bring|任职要求|任职资格|岗位要求|资格要求|教育背景)\b/i.test(s)||/^(任职要求|任职资格|岗位要求|资格要求|教育背景)/.test(s))section='requirements';
    if(/^(?:(?:key |principal |main )?(?:responsibilities|duties)|工作职责|岗位职责|主要职责)/i.test(s))section='duties';
    for(let j=0;j<s.length;j+=700)blocks['b'+(++i)]={section,text:s.slice(j,j+700)};
+ }
+ const source=String(entry.descriptionText||entry.descriptionHtml||'').replace(/<[^>]*>/g,'\n').replace(/&nbsp;/gi,' ');
+ const clean=s=>s.replace(/^[-•\s]+/,'').replace(/\s+/g,' ').trim().toLowerCase();
+ const seen=new Set(Object.values(blocks).map(b=>clean(b.text)));
+ for(const line of source.split(/\n+/)){
+   const value=redact(line);
+   if(!experienceLine(value)||seen.has(clean(value)))continue;
+   seen.add(clean(value));
+   blocks['b'+(++i)]={section:'requirements',text:value};
  }
  for(const [id,value] of Object.entries({title:ctx.title,company:ctx.company,region:ctx.location,unit:jd.employer_metadata})){
    if(value)blocks[id]={section:'metadata',text:redact(value).slice(0,800)};
@@ -133,13 +167,14 @@ export function validate(data,input){
    if(group.length>=(caps[axis]||6)||group.filter(x=>x.code===code).length>=(code==='verify'?3:['duty','requirement','context'].includes(axis)?5:1))continue;
    const state=code==='verify'?'待核实':code==='conflict'?'冲突':
       ['role','business','primary','secondary','seniority','insight','defence'].includes(axis)||code==='inferred_skill'?'研判':'原文依据';
-   rows.push({axis,code,group:labels[axis],label:translations[code]||axes[axis][code],text:text.trim(),state,
+   rows.push({axis,code,group:labels[axis],label:translations[code]||axes[axis][code],text:text.trim().replace(/客户入职/g,'客户准入').replace(/入职跟进/g, /onboard|客户/.test(quote+text)?'客户准入跟进':'入职跟进').replace(/financial spreading/gi,'财报数据标准化'),state,
       evidence:refs.map(({id,quote})=>({id,quote:input.blocks[id].text.slice(input.blocks[id].text.indexOf(quote),input.blocks[id].text.indexOf(quote)+quote.length)}))});
  }
  const ambiguous=rows.some(x=>['non_job','talent_pool','multi_role'].includes(x.code));
  const conflict=rows.some(x=>x.code==='permanent')&&rows.some(x=>x.code==='fixed_term');
  const claims=rows.filter(x=>(!ambiguous||x.axis==='posting'||x.code==='essence')&&(!conflict||!['permanent','fixed_term'].includes(x.code)));
  if(!ambiguous&&!claims.some(x=>x.code==='essence'||x.axis==='duty'))throw Error('invalid_output');
+ if(!ambiguous)reconcileExperience(claims,input);
  return {claims,truncated:input.truncated,conflict,model:MODEL,taxonomyVersion:VERSION};
 }
 export async function generate(input,key,send=fetch){

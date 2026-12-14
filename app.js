@@ -157,7 +157,7 @@ function loadJdDetails(id){
   return jdDetailsPromises.get(shard);
 }
 const ROLE_CACHE_KEY="linkedin-role-intelligence-v6";
-const ROLE_TAXONOMY_VERSION="ri-6.0.0-hydrogen";
+const ROLE_TAXONOMY_VERSION="ri-6.1.0";
 const ROLE_CACHE_MAX_ENTRIES=400;
 const ROLE_API_ENDPOINT="/api/role-intelligence/analyze";
 function readRoleAnalysisCache(){try{const value=JSON.parse(storageGet(ROLE_CACHE_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch{return {};}}
