@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {validate,generate,prepare,requestBody,MODEL,cached,axes} from '../role-intelligence.mjs';
+import {validate,generate,prepare,requestBody,MODEL,cached,axes,resolveSources} from '../role-intelligence.mjs';
 import {analyze} from '../worker.js';
 import {jdShard} from './build_jd_shards.mjs';
 
@@ -9,7 +9,7 @@ const duty='Support senior relationship managers with credit applications and cl
 const entry={roleContext:{title:'AVP, Commercial Associate',company:'Citi'},jevInput:{jd_text:duty+'\nQualifications:\nCorporate banking is preferred.\nMinimum 5 years of banking experience.'}};
 const input=prepare(entry);
 const row=(axis,code,quote,id='b1')=>({axis,code,text:'工作内容',refs:[{id,quote}]});
-const core=row('duty','support',duty);
+const core={...row('duty','support',duty),text:'协助客户经理处理授信申请'};
 const checked=(...rows)=>validate({claims:[core,...rows]},input).claims.filter(x=>x.state!=='原文');
 for(const [name,bad] of [
  ['fake block',row('role','CS7_coverage_support',duty,'b99')],
@@ -219,4 +219,24 @@ test('proof is advice tied to a duty, with one question and at most three gates'
  assert.deepEqual(rows.filter(x=>x.axis==='condition'||x.axis==='requirement').map(x=>x.code),['mandatory','mandatory','fixed_term']);
  assert.deepEqual(rows.filter(x=>x.axis==='insight').map(x=>x.code),['proof','verify']);
  assert.ok(!checked({...proof,refs:[{id:'b4',quote:'Minimum 5 years'}]}).some(x=>x.code==='proof'));
+});
+
+test('compact codes, missing role, and English placeholders in provider output',()=>{
+ const jd='Accountable for the management of Securities Services Operations in China.';
+ const i=prepare({descriptionText:jd});
+ const essence={axis:'insight',code:'essence',zh:'统管中国区证券服务运营。',ids:['b1']};
+ for(const role of [[],[{axis:'role',code:'OP2',zh:'',ids:['b1']}]]){
+   const raw=[essence,...role,{axis:'duty',code:'own',zh:'Lead',ids:['b1']},{axis:'duty',code:'execute',zh:'analyze',ids:['b1']}];
+   const result=validate(resolveSources({claims:raw},i),i);
+   assert.deepEqual(result.claims.map(x=>x.code),['essence','OP2_securities_fund_services']);
+ }
+});
+test('multi-service middle office is broader than trade support, experience alone cannot assign a business',()=>{
+ const jd='Lead end-to-end middle office operations: settlement, cash and asset servicing.';
+ const exp='10+ years of asset management experience.';
+ const rows=brief(jd+'\n'+exp,row('role','OP5_trade_support',jd),row('business','asset_management',exp,'b2'));
+ assert.equal(rows.find(x=>x.axis==='role').code,'OP2_securities_fund_services');
+ assert.ok(!rows.some(x=>x.axis==='business'));
+ const specialist='Support traders with trade confirmations and allocations.';
+ assert.ok(brief(specialist,row('role','OP5_trade_support',specialist)).some(x=>x.code==='OP5_trade_support'));
 });

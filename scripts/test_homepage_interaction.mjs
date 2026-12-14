@@ -627,7 +627,7 @@ async function mobileDisclosure(browser,engine){
   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
   assert.match(await body.innerText(),/Institutional client services/);
   await page.route('**/api/role-intelligence/analyze',route=>route.fulfill({json:{analysis:{
-   taxonomyVersion:'ri-7.1.0',model:'gemini-3.5-flash-lite',claims:[
+   taxonomyVersion:'ri-7.2.0',model:'gemini-3.5-flash-lite',claims:[
     {axis:'insight',code:'essence',label:'职位本质',text:'服务机构客户',evidence:[{id:'b1',quote:'Institutional client services'}]}
    ]}}}));
   const request=page.waitForRequest(r=>r.url().endsWith('/api/role-intelligence/analyze'));
