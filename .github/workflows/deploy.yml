@@ -35,6 +35,9 @@ on:
       - 'privacy.html'
       - 'about.html'
       - '*.js'
+      - 'role-intelligence.mjs'
+      - 'jev-taxonomy.mjs'
+      - 'scripts/test_role_intelligence.mjs'
       - 'account-auth.mjs'
       - 'scripts/browser_assets.mjs'
       - 'account-preferences.mjs'
@@ -187,7 +190,7 @@ jobs:
       - name: Synchronize and verify generated frontend payloads
         run: python scripts/sync_frontend_payloads.py --publish --require-publication
       - name: Test public route-to-asset mapping before packaging
-        run: node --test scripts/test_public_asset_routes.mjs scripts/test_visitor_count.mjs
+        run: node --test scripts/test_role_intelligence.mjs scripts/test_public_asset_routes.mjs scripts/test_visitor_count.mjs
       - name: Verify startup concurrency, cache freshness and guest data boundaries
         run: node --test scripts/test_startup_loading.mjs scripts/test_frontend_resilience.mjs scripts/test_guest_preview.mjs scripts/test_startup_date_scope.mjs scripts/test_employer_mode.mjs
       - name: Verify the exact protected asset directory before deployment
@@ -211,8 +214,3 @@ jobs:
         run: python scripts/verify_application_assets.py
       - name: Verify production visitor counter assets
         run: python scripts/verify_visitor_counter.py
-
-
-
-
-

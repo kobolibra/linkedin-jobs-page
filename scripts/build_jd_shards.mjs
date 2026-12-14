@@ -30,6 +30,16 @@ export function embedCompanyLogos(index='jobs-index.json',manifest='company-logo
 export function buildJdShards(source='jobs-details.json', output='jd-parts') {
   const doc=JSON.parse(readFileSync(source,'utf8'));
   if(!doc.details || typeof doc.details!=='object' || Array.isArray(doc.details)) throw Error('Invalid JD payload');
+  // Bind analysis to published metadata. Never accept arbitrary prompt text from a browser.
+  const index=resolve(source,'..','jobs-index.json');
+  if(existsSync(index)){
+    for(const {link,title,company,location} of JSON.parse(readFileSync(index,'utf8')).jobs||[]){
+      const slug=String(link).match(/\/jobs\/view\/([^/?#]+)/i)?.[1];
+      const id=slug?.match(/\d{5,}/g)?.at(-1)||String(link).match(/[?&]currentJobId=(\d+)/)?.[1];
+      const entry=doc.details['ln:'+id];
+      if(entry)entry.roleContext={title,company,location};
+    }
+  }
   const buckets=Array.from({length:256},()=>({schemaVersion:doc.schemaVersion,source:doc.source,details:{}}));
   for(const [id,entry] of Object.entries(doc.details)) buckets[parseInt(jdShard(id),16)].details[id]=entry;
   rmSync(output,{recursive:true,force:true});

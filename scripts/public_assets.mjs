@@ -22,7 +22,7 @@ const secrets = [
   ['AWS access key', /\bAKIA[0-9A-Z]{16}\b/],
   ['GitHub token', /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,})\b/],
   ['provider secret key', /\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}\b/],
-  ['assigned service credential', /\b(?:GOOGLE_CLIENT_SECRET|GITHUB_CLIENT_SECRET|JEV_API_KEY|TYPESAFE_API_KEY|PRIVATE_REPO_TOKEN|CLOUDFLARE_API_TOKEN|GITHUB_TOKEN)\s*[:=]\s*["'][^"'\r\n]{12,}["']/],
+  ['assigned service credential', /\b(?:GOOGLE_CLIENT_SECRET|GITHUB_CLIENT_SECRET|GEMINI_API_KEY|JEV_API_KEY|TYPESAFE_API_KEY|PRIVATE_REPO_TOKEN|CLOUDFLARE_API_TOKEN|GITHUB_TOKEN)\s*[:=]\s*["'][^"'\r\n]{12,}["']/],
 ];
 
 export function isPublicAsset(path) {
@@ -121,6 +121,3 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const result = process.argv[2] === '--check' ? verifyPublicAssets() : buildPublicAssets();
   console.log('public_assets_verified ' + JSON.stringify(result));
 }
-
-
-
