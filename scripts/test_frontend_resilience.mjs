@@ -105,12 +105,12 @@ function analysisHarness(){
   const entry={descriptionText:'Build and operate reliable data pipelines for core business applications.'};
   const panel={hidden:true},cache={};let calls=0,renders=0,writes=0;
   const card={dataset:{id:'ln:12345678',comp:'ACME',region:'CN'},querySelector(selector){return selector==='.job-title'?{textContent:card.title}:null;},title:'Data Engineer'};
-  const context={JEV_MAX_DESCRIPTION_CHARS:24000,JEV_TAXONOMY_VERSION:'jev-taxonomy-v5.1.0',JEV_API_ENDPOINT:'/api/jev/analyze',jdById:new Map([[card.dataset.id,entry]]),jdBlockText:()=>'',jdFingerprint:async text=>text,readJevCache:()=>cache,writeJevCache(){writes++;},hydrateJd:async()=>{},ensureJevPanel:()=>panel,showJevStatus(){},showJevError(){},renderJevResult(){renders++;},AbortController,setTimeout,clearTimeout,fetch:async()=>{calls++;return {ok:true,json:async()=>({analysis:{taxonomyVersion:'jev-taxonomy-v5.1.0'}})};}};
+  const context={ROLE_MAX_DESCRIPTION_CHARS:24000,ROLE_TAXONOMY_VERSION:'ri-6.0.0-hydrogen',ROLE_API_ENDPOINT:'/api/role-intelligence/analyze',jdById:new Map([[card.dataset.id,entry]]),jdBlockText:()=>'',jdFingerprint:async text=>text,readRoleAnalysisCache:()=>cache,writeRoleAnalysisCache(){writes++;},hydrateJd:async()=>{},ensureRoleAnalysisPanel:()=>panel,showRoleAnalysisStatus(){},showRoleAnalysisError(){},renderRoleAnalysisResult(){renders++;},AbortController,setTimeout,clearTimeout,fetch:async()=>{calls++;return {ok:true,json:async()=>({analysis:{taxonomyVersion:'ri-6.0.0-hydrogen'}})};}};
   vm.createContext(context);
-  vm.runInContext(source.slice(source.indexOf('function jevRequestText('),source.indexOf('const jevText='))+'\n'+source.slice(source.indexOf('const jevRuns=new Set();'),source.indexOf('function addJevControls('))+'\nthis.run=runJevAnalysis;',context);
+  vm.runInContext(source.slice(source.indexOf('function roleRequestText('),source.indexOf('const roleText='))+'\n'+source.slice(source.indexOf('const roleRuns=new Set();'),source.indexOf('function addRoleAnalysisControls('))+'\nthis.run=runRoleAnalysis;',context);
   return {context,card,entry,cache,counts:()=>({calls,renders,writes})};
 }
-test('JEV cache follows title, company, location, metadata and description',async()=>{
+test('Role analysis cache follows title, company, location, metadata and description',async()=>{
   const h=analysisHarness();await h.context.run(h.card);await h.context.run(h.card);
   assert.equal(h.counts().calls,1);
   h.card.title='Director of Engineering';await h.context.run(h.card);assert.equal(h.counts().calls,2);

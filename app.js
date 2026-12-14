@@ -156,108 +156,98 @@ function loadJdDetails(id){
   }
   return jdDetailsPromises.get(shard);
 }
-const JEV_CACHE_KEY="linkedin-jev-analysis-v5.1.0";
-const JEV_TAXONOMY_VERSION="jev-taxonomy-v5.1.0";
-const JEV_CACHE_MAX_ENTRIES=400;
-// The browser deliberately never receives the JEV secret. A same-origin proxy
-// (worker.js) signs the provider request and returns the five-dimension card.
-const JEV_API_ENDPOINT="/api/jev/analyze";
-function readJevCache(){try{const value=JSON.parse(storageGet(JEV_CACHE_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch{return {};}}
-function writeJevCache(value){try{const entries=Object.entries(value);if(entries.length>JEV_CACHE_MAX_ENTRIES){entries.sort((a,b)=>String(b[1]?.analyzedAt||"").localeCompare(String(a[1]?.analyzedAt||"")));value=Object.fromEntries(entries.slice(0,JEV_CACHE_MAX_ENTRIES));}storageSet(JEV_CACHE_KEY,JSON.stringify(value));}catch{}}
+const ROLE_CACHE_KEY="linkedin-role-intelligence-v6";
+const ROLE_TAXONOMY_VERSION="ri-6.0.0-hydrogen";
+const ROLE_CACHE_MAX_ENTRIES=400;
+const ROLE_API_ENDPOINT="/api/role-intelligence/analyze";
+function readRoleAnalysisCache(){try{const value=JSON.parse(storageGet(ROLE_CACHE_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch{return {};}}
+function writeRoleAnalysisCache(value){try{const entries=Object.entries(value);if(entries.length>ROLE_CACHE_MAX_ENTRIES){entries.sort((a,b)=>String(b[1]?.analyzedAt||"").localeCompare(String(a[1]?.analyzedAt||"")));value=Object.fromEntries(entries.slice(0,ROLE_CACHE_MAX_ENTRIES));}storageSet(ROLE_CACHE_KEY,JSON.stringify(value));}catch{}}
 async function jdFingerprint(text){if(window.crypto?.subtle){const bytes=new TextEncoder().encode(String(text||""));const digest=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");}return String(text||"").slice(0,16000);}
 // Block-aware plain text: keeps one line per paragraph / bullet so the worker's fallback cleaner can recognise
 // headings and boilerplate paragraphs. (jdPlainText collapses everything onto one line and is only used for display.)
 function jdBlockText(html){const tpl=document.createElement("template");tpl.innerHTML=String(html||"").replace(/<li\b[^>]*>/gi,"\n- ").replace(/<\/?(p|div|li|ul|ol|h[1-6]|tr|br)\b[^>]*>/gi,"\n");const text=tpl.content.textContent||"";return text.split("\n").map(line=>line.replace(/\s+/g," ").trim()).filter(Boolean).join("\n");}
 // v4 request text: the preprocessed jd_text when the build produced one (schema jev-input-v4), otherwise the raw JD.
-function jevRequestText(entry){const input=entry?.jevInput;if(input&&input.schema==="jev-input-v4"&&typeof input.jd_text==="string"&&input.jd_text.trim().length>=40)return input.jd_text;return jdBlockText(entry?.descriptionHtml||"")||String(entry?.descriptionText||entry?.description||"");}
-function jevRequestData(card,entry){return {jobId:card.dataset.id||"",title:card.querySelector(".job-title-text")?.textContent||card.querySelector(".job-title")?.textContent||"",company:card.dataset.comp||"",location:card.dataset.region||"",description:jevRequestText(entry).slice(0,JEV_MAX_DESCRIPTION_CHARS),jevInput:jevRequestMeta(entry)};}
-function jevRequestMeta(entry){const input=entry?.jevInput;if(!input||input.schema!=="jev-input-v4")return null;return {schema:input.schema,language:input.language||"",evidence_level:input.evidence_level||"",evidence_flags:Array.isArray(input.evidence_flags)?input.evidence_flags:[],employer_metadata:input.employer_metadata||""};}
-function jevPayload(raw){const root=raw?.analysis&&typeof raw.analysis==="object"?raw.analysis:raw||{};const dim=(value,fallback)=>value&&typeof value==="object"?value:{value:fallback,label:fallback,confidence:null,state:"not_stated",candidates:[]};return {taxonomyVersion:root.taxonomyVersion||JEV_TAXONOMY_VERSION,model:root.model||"",postingType:root.postingType||{},roleArchetype:dim(root.roleArchetype,"insufficient_evidence"),primaryActivity:dim(root.primaryActivity,"not_determinable"),businessLine:dim(root.businessLine,"not_stated"),leadershipLevel:dim(root.leadershipLevel,"not_stated"),roleRisk:root.roleRisk&&typeof root.roleRisk==="object"?{...root.roleRisk,flags:Array.isArray(root.roleRisk.flags)?root.roleRisk.flags:[],state:root.roleRisk.state||"none"}:{flags:[],state:"none"},evidence:root.evidence||{}};}
-const jevText=value=>String(value||"Unknown").replaceAll("_"," ").replace(/\b\w/g,m=>m.toUpperCase());
-const jevStateText={low_confidence:"Low confidence",conflicting:"Conflicting evidence",not_applicable:"Not applicable",not_stated:"Evidence incomplete"};
-function renderJevResult(container,result,analyzedAt){
-  const r=jevPayload(result);
-  const sourceNote=evidence=>Array.isArray(evidence)&&evidence[0]?.quote?`<small class="jev-state" title="${esc(evidence[0].quote)}">${evidence[0].source==="title"?"Title":evidence[0].source==="assignment"?"Assignment":"JD"}: “${esc(evidence[0].quote.length>240?evidence[0].quote.slice(0,237)+"…":evidence[0].quote)}”</small>`:"";
-  const row=(label,dim,text)=>{
-    const state=dim.state||"ok";
-    const confidence="";
-    const candidates=label==="Business Line"&&dim.value==="not_stated"&&dim.assignedUnits?.length?`<small class="jev-state">Known organisational unit; commercial business line is not established.</small>`:(state==="low_confidence"||state==="conflicting")&&Array.isArray(dim.candidates)&&dim.candidates.length?`<small class="jev-state">${esc(jevStateText[state])} · candidates: ${dim.candidates.slice(0,3).map(c=>esc(c.label||jevText(c.code))).join(" / ")}</small>`:(state!=="ok"?`<small class="jev-state">${esc(jevStateText[state]||jevText(state))}</small>`:"");
-    return `<div class="jev-field jev-state-${esc(state)}"><dt>${label}</dt><dd><span>${esc(text)}</span>${confidence}${candidates}${sourceNote(dim.evidence)}${label==="Business Line"&&dim.value==="not_stated"&&dim.assignedUnits?.length?sourceNote(dim.assignedUnits[0].evidence):""}${label==="Primary Activity"&&dim.responsibility?.value!=="not_established"&&dim.responsibility?.evidence?.length?`<small class="jev-state">Responsibility: ${esc(dim.responsibility.label)}${sourceNote(dim.responsibility.evidence)}</small>`:""}${label==="Business Line"&&dim.clientSegment?.value!=="not_established"&&dim.clientSegment?.evidence?.length?`<small class="jev-state">Clients: ${esc(dim.clientSegment.label)}${sourceNote(dim.clientSegment.evidence)}</small>`:""}${label==="Leadership Level"&&dim.value==="individual_contributor"?'<small class="jev-state">Hands-on mandate; direct-report authority is not established.</small>':""}</dd></div>`;
+function roleRequestText(entry){const input=entry?.jevInput;if(input&&input.schema==="jev-input-v4"&&typeof input.jd_text==="string"&&input.jd_text.trim().length>=40)return input.jd_text;return jdBlockText(entry?.descriptionHtml||"")||String(entry?.descriptionText||entry?.description||"");}
+function roleRequestData(card,entry){return {context:entry?.roleContext,truncated:entry?.jevInput?.evidence_flags?.includes("truncated"),jobId:card.dataset.id||"",title:card.querySelector(".job-title-text")?.textContent||card.querySelector(".job-title")?.textContent||"",company:card.dataset.comp||"",location:card.dataset.region||"",description:roleRequestText(entry).slice(0,ROLE_MAX_DESCRIPTION_CHARS),jevInput:roleRequestMeta(entry)};}
+function roleRequestMeta(entry){const input=entry?.jevInput;if(!input||input.schema!=="jev-input-v4")return null;return {schema:input.schema,language:input.language||"",evidence_level:input.evidence_level||"",evidence_flags:Array.isArray(input.evidence_flags)?input.evidence_flags:[],employer_metadata:input.employer_metadata||""};}
+function rolePayload(raw){return raw.analysis;}
+const roleText=value=>esc(String(value||""));
+function renderRoleAnalysisResult(container,result){
+  const rows=result.claims;
+  const show=row=>'<details class="ri-row"><summary><span>'+roleText(row.label)+'</span><span>'+roleText(row.text)+' <small>'+roleText(row.state)+' · '+row.evidence.length+' 条依据</small></span></summary>'+
+    row.evidence.map(e=>'<blockquote><b>'+roleText(e.id)+'</b> '+roleText(e.quote)+'</blockquote>').join('')+'</details>';
+  const isLead=x=>["essence","role","business","seniority"].includes(x.code)||["role","business","seniority"].includes(x.axis);
+  const group=(name,axes,open=false)=>{
+    const items=rows.filter(r=>axes.includes(r.axis)&&!isLead(r));
+    return items.length?'<details class="ri-group"'+(open?' open':'')+'><summary>'+name+' <small>'+items.length+'</small></summary>'+items.map(show).join('')+'</details>':"";
   };
-  const a=r.roleArchetype;
-  const archetypeText=[a.familyLabel,a.label,a.specialisationLabel].filter(Boolean).join(" · ")||jevText(a.code);
-  const risk=r.roleRisk;
-  const flags=risk.flags.filter(item=>item.code!=="non_permanent_or_outsourced"||!risk.employment||risk.employment.value==="not_disclosed").map(item=>`<article class="jev-risk jev-risk-${esc(item.severity||"medium")}"><div><strong>${esc(item.label||jevText(item.code))}</strong></div>${item.reason?`<p>${esc(item.reason)}</p>`:""}${sourceNote(item.evidence)}</article>`).join("");
-  const employment=["fixed_term","temporary_agency","contractor","secondment"].includes(risk.employment?.value)?`<p class="jev-state"><strong>${esc(risk.employment.label)}${risk.employment.duration?` · ${esc(risk.employment.duration)}`:""}</strong>${sourceNote(risk.employment.evidence)}</p>`:"";
-  const obligations=(Array.isArray(risk.constraints)?risk.constraints:[]).map(item=>`<p class="jev-state"><strong>${esc(item.label)}</strong>${sourceNote(item.evidence)}</p>`).join("");
-  const questions=(Array.isArray(risk.clarification)?risk.clarification:[]).map(item=>`<p class="jev-state"><strong>${esc(item.label)}</strong></p>`).join("");
-  const empty=!flags&&!employment&&!obligations&&!questions?`<small class="jev-state" title="${risk.state==='not_stated'?'Insufficient evidence to complete the assessment':'No material role-specific finding met the evidence threshold; this is not a no-risk guarantee'}">—</small>`:"";
-  const riskSection=`<section class="jev-risks"><h4>Role Risk</h4>${employment}${obligations}${flags}${questions}${empty}</section>`;
-  container.innerHTML=`<dl class="jev-fields">${row("Role Archetype",a,archetypeText)}${row("Primary Activity",r.primaryActivity,r.primaryActivity.label||jevText(r.primaryActivity.value))}${row("Business Line",r.businessLine,r.businessLine.value==="not_stated"&&r.businessLine.assignedUnits?.length?r.businessLine.assignedUnits.map(x=>x.label).join(" · "):r.businessLine.label||jevText(r.businessLine.value))}${row("Leadership Level",r.leadershipLevel,r.leadershipLevel.label||jevText(r.leadershipLevel.value))}</dl>${riskSection}`;
+  const lead=rows.filter(isLead).sort((a,b)=>Number(b.code==="essence")-Number(a.code==="essence"));
+  container.innerHTML='<div class="ri"><header>Role Intelligence <small>'+roleText(({'gemini-4-hydrogen':'Gemini 4 Hydrogen','gemini-3.8-flash':'Gemini 3.8 Flash','gemini-3.5-flash-lite':'Gemini 3.5 Flash-Lite'})[result.model]||'Gemini')+'</small></header>'+
+   (result.truncated?'<p>原文过长，仅分析已保留的内容。</p>':'')+
+   (result.conflict?'<p>雇佣期限存在冲突，请核对原文。</p>':'')+
+   lead.map(show).join('')+group("工作内容与权责",["primary","secondary","duty","authority"],true)+
+   group("招聘门槛与工作条件",["requirement","condition"],true)+group("客户、产品与组织",["posting","client","defence","context"])+
+   group("职业积累与待核实问题",["insight"],true)+
+   '<footer>点按结论查看原文 · 未列出的权责或条件尚未确认</footer></div>';
+  container.querySelector(".ri").addEventListener("click",event=>event.stopPropagation());
   container.hidden=false;
 }
-function jevErrorMessage(status,body){
-  const retry=Number(body?.retryAfter)||60;
-  if(status===413)return "This job description is too long for analysis.";
-  if(status===422)return "The job description is too short or empty to analyse.";
-  if(status===429)return `Too many analysis requests (maximum 12 per minute). Please retry in ${retry} seconds.`;
-  if(status===403)return "The analysis service rejected this origin. Please retry from the site domain.";
-  if(status===402||body?.error==="provider_credits_required")return "JEV analysis is unavailable because the TypeSafe account has no available API credits.";
-  if(status===503)return "The analysis service is unavailable or misconfigured.";
-  if(status===529||body?.error==="provider_overloaded")return "The model service is busy. Please try again shortly.";
-  if(status===504||body?.error==="provider_timeout")return "Analysis timed out. Please retry.";
-  if(status===502||body?.error==="provider_error")return "The analysis service returned an error. Please retry.";
-  return `Analysis failed (HTTP ${status}${body?.error?` · ${body.error}`:""}).`;
+function roleErrorMessage(status,body){
+  if(status===401)return "请重新登录后分析。";
+  if(status===429)return body?.error==="quota"?"Gemini 额度暂不可用，请稍后再试。":"请求过于频繁，请稍后再试。";
+  if(status===503)return "Gemini 尚未配置或 API 权限不可用。";
+  if(status===404||status===422)return "当前职位缺少可分析的正文，请刷新后查看。";
+  if(status===504)return "分析超时，请重试。";
+  return "未能生成可验证的分析结果，请重试。";
 }
-function ensureJevPanel(card){
+function ensureRoleAnalysisPanel(card){
   const body=card.querySelector(".job-jd-text");if(!body||!body.parentNode)return null;
   let tools=body.parentNode.querySelector(".jev-analysis-tools");
-  if(!tools){tools=document.createElement("section");tools.className="jev-analysis-tools";tools.innerHTML='<div class="jev-result" hidden></div>';body.parentNode.insertBefore(tools,body);}
+  if(!tools){tools=document.createElement("section");tools.className="jev-analysis-tools";tools.innerHTML='<button class="job-jd-analytics ri-mobile" type="button" aria-label="使用 Gemini 分析职位">Analyze · 职位解读</button><div class="jev-result" hidden></div>';body.parentNode.insertBefore(tools,body);}
   return tools.querySelector(".jev-result");
 }
-function showJevStatus(panel,message){if(!panel)return;panel.innerHTML=`<p class="jev-status" role="status">${esc(message)}</p>`;panel.hidden=false;}
-function showJevError(panel,message,retry){if(!panel)return;panel.innerHTML=`<p class="jev-error" role="alert">${esc(message)}</p>`;if(retry){const button=document.createElement("button");button.type="button";button.className="jev-retry";button.textContent="Retry";button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();retry();});panel.appendChild(button);}panel.hidden=false;}
-const JEV_MAX_DESCRIPTION_CHARS=24000;// worker MAX_DESCRIPTION_CHARS; longest real jd_text in the corpus is 14.8k chars
-const jevRuns=new Set();
+function showRoleAnalysisStatus(panel,message){if(!panel)return;panel.innerHTML=`<p class="jev-status" role="status">${esc(message)}</p>`;panel.hidden=false;}
+function showRoleAnalysisError(panel,message,retry){if(!panel)return;panel.innerHTML=`<p class="jev-error" role="alert">${esc(message)}</p>`;if(retry){const button=document.createElement("button");button.type="button";button.className="jev-retry";button.textContent="Retry";button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();retry();});panel.appendChild(button);}panel.hidden=false;}
+const ROLE_MAX_DESCRIPTION_CHARS=24000;// worker MAX_DESCRIPTION_CHARS; longest real jd_text in the corpus is 14.8k chars
+const roleRuns=new Set();
 // Every Analytics click goes through here (delegated from the list root), so a click always produces a visible
 // state — even before the requested JD partition has finished loading, and even when the request fails.
-async function runJevAnalysis(card){
-  const id=card?.dataset?.id||"";if(!id||jevRuns.has(id))return;jevRuns.add(id);
+async function runRoleAnalysis(card){
+  const id=card?.dataset?.id||"";if(!id||roleRuns.has(id))return;roleRuns.add(id);
   const button=card.querySelector(".job-jd-analytics");
   const details=card.querySelector("details.job-jd");if(details&&!details.open)details.open=true;
   if(button){button.setAttribute("aria-busy","true");button.classList.add("is-loading");}
-  let panel=ensureJevPanel(card);
-  showJevStatus(panel,"Loading job description…");
+  let panel=ensureRoleAnalysisPanel(card);
+  showRoleAnalysisStatus(panel,"Loading job description…");
   try{
     let entry=jdById.get(id);
     if(!entry){try{await loadJdDetails(id);}catch{}entry=jdById.get(id);}
-    if(!entry){showJevError(panel,"Job description could not be loaded. Please try again.",()=>runJevAnalysis(card));return;}
-    await hydrateJd(card);panel=ensureJevPanel(card)||panel;
-    const text=jevRequestText(entry).slice(0,JEV_MAX_DESCRIPTION_CHARS);
-    if(!text||text.trim().length<40){showJevError(panel,"This posting does not contain enough description text to analyse.");return;}
-    const requestData=jevRequestData(card,entry),fingerprint=await jdFingerprint(JSON.stringify(requestData)),cache=readJevCache(),record=cache[id];
-    if(record?.taxonomyVersion===JEV_TAXONOMY_VERSION&&record.jdFingerprint===fingerprint&&record.result){renderJevResult(panel,record.result,record.analyzedAt);button?.classList.add("is-cached");return;}
-    showJevStatus(panel,"JEV is analysing the job description…");
+    if(!entry){showRoleAnalysisError(panel,"Job description could not be loaded. Please try again.",()=>runRoleAnalysis(card));return;}
+    await hydrateJd(card);panel=ensureRoleAnalysisPanel(card)||panel;
+    const text=roleRequestText(entry).slice(0,ROLE_MAX_DESCRIPTION_CHARS);
+    if(!text||text.trim().length<40){showRoleAnalysisError(panel,"This posting does not contain enough description text to analyse.");return;}
+    const requestData=roleRequestData(card,entry),fingerprint=await jdFingerprint(JSON.stringify(requestData)),cache=readRoleAnalysisCache(),record=cache[id];
+    if(record?.taxonomyVersion===ROLE_TAXONOMY_VERSION&&record.jdFingerprint===fingerprint&&record.result){renderRoleAnalysisResult(panel,record.result,record.analyzedAt);button?.classList.add("is-cached");return;}
+    showRoleAnalysisStatus(panel,"正在分析岗位职责、权责与招聘条件…");
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
     let response;
-    try{response=await fetch(JEV_API_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(requestData),signal:controller.signal});}
+    try{response=await fetch(ROLE_API_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({jobId:id}),signal:controller.signal});}
     finally{clearTimeout(timer);}
-    if(!response.ok){let body=null;try{body=await response.json();}catch{}showJevError(panel,jevErrorMessage(response.status,body),()=>runJevAnalysis(card));return;}
+    if(!response.ok){let body=null;try{body=await response.json();}catch{}showRoleAnalysisError(panel,roleErrorMessage(response.status,body),()=>runRoleAnalysis(card));return;}
     const payload=await response.json();
-    if(!payload?.analysis||payload.analysis.taxonomyVersion!==JEV_TAXONOMY_VERSION)throw new Error("Invalid analysis response");
-    const normalized=jevPayload(payload),analyzedAt=new Date().toISOString();
-    renderJevResult(panel,normalized,analyzedAt);
+    if(!payload?.analysis||payload.analysis.taxonomyVersion!==ROLE_TAXONOMY_VERSION)throw new Error("Invalid analysis response");
+    const normalized=rolePayload(payload),analyzedAt=new Date().toISOString();
+    renderRoleAnalysisResult(panel,normalized,analyzedAt);
     // Cache only after a successful render, so a failure can never poison later clicks.
-    if(normalized.taxonomyVersion===JEV_TAXONOMY_VERSION){cache[id]={schemaVersion:3,taxonomyVersion:normalized.taxonomyVersion,jdFingerprint:fingerprint,analyzedAt,result:normalized};writeJevCache(cache);button?.classList.add("is-cached");}
+    if(normalized.taxonomyVersion===ROLE_TAXONOMY_VERSION){cache[id]={schemaVersion:3,taxonomyVersion:normalized.taxonomyVersion,jdFingerprint:fingerprint,analyzedAt,result:normalized};writeRoleAnalysisCache(cache);button?.classList.add("is-cached");}
   }catch(error){
-    showJevError(panel,error?.name==="AbortError"?"Analysis timed out (45 seconds). Please retry.":"Network error. Could not reach the analysis service. Please retry.",()=>runJevAnalysis(card));
-  }finally{if(button){button.removeAttribute("aria-busy");button.classList.remove("is-loading");}jevRuns.delete(id);}
+    showRoleAnalysisError(panel,error?.name==="AbortError"?"Analysis timed out (45 seconds). Please retry.":"Network error. Could not reach the analysis service. Please retry.",()=>runRoleAnalysis(card));
+  }finally{if(button){button.removeAttribute("aria-busy");button.classList.remove("is-loading");}roleRuns.delete(id);}
 }
-function addJevControls(body,card,entry){
-  if(window.matchMedia?.("(max-width:720px)").matches)return;
-  const panel=ensureJevPanel(card);if(!panel||panel.dataset.cachedChecked==="true")return;panel.dataset.cachedChecked="true";
-  const id=card.dataset.id||"",existing=readJevCache()[id];
-  if(existing?.taxonomyVersion===JEV_TAXONOMY_VERSION&&existing?.result){jdFingerprint(JSON.stringify(jevRequestData(card,entry))).then(fingerprint=>{if(existing.jdFingerprint===fingerprint&&panel.hidden){renderJevResult(panel,existing.result,existing.analyzedAt);card.querySelector(".job-jd-analytics")?.classList.add("is-cached");}});}
+function addRoleAnalysisControls(body,card,entry){
+  const panel=ensureRoleAnalysisPanel(card);if(!panel||panel.dataset.cachedChecked==="true")return;panel.dataset.cachedChecked="true";
+  const id=card.dataset.id||"",existing=readRoleAnalysisCache()[id];
+  if(existing?.taxonomyVersion===ROLE_TAXONOMY_VERSION&&existing?.result){jdFingerprint(JSON.stringify(roleRequestData(card,entry))).then(fingerprint=>{if(existing.jdFingerprint===fingerprint&&panel.hidden){renderRoleAnalysisResult(panel,existing.result,existing.analyzedAt);card.querySelector(".job-jd-analytics")?.classList.add("is-cached");}});}
 }
 async function hydrateJd(card){
   const body=card.querySelector(".job-jd-text");
@@ -281,7 +271,7 @@ async function hydrateJd(card){
   // with <del>, while inserted text appears inline with <ins>. Do not append
   // a legend, explanatory copy, or a second "current version" block.
   body.innerHTML=tracked||current;
-  addJevControls(body,card,entry);
+  addRoleAnalysisControls(body,card,entry);
   body.dataset.loaded="true";
   delete body.dataset.loading;
 }
@@ -356,12 +346,12 @@ jobsEl.addEventListener("keydown",e=>{
   if(e.key!=="Enter"&&e.key!==" ")return;
   const button=e.target.closest?.(".job-jd-analytics");
   if(!button||!jobsEl.contains(button))return;
-  e.preventDefault();e.stopPropagation();runJevAnalysis(button.closest(".job"));
+  e.preventDefault();e.stopPropagation();runRoleAnalysis(button.closest(".job"));
 },true);
 jobsEl.addEventListener("click",e=>{
   const card=e.target.closest(".job");if(!card||!jobsEl.contains(card))return;
   const id=card.dataset.id;
-  if(e.target.closest(".job-jd-analytics")){e.preventDefault();e.stopPropagation();runJevAnalysis(card);return;}
+  if(e.target.closest(".job-jd-analytics")){e.preventDefault();e.stopPropagation();runRoleAnalysis(card);return;}
   const pay=e.target.closest("button.salary-ref-mobile[aria-controls]");
   if(pay){
     const panel=card.querySelector(".salary-history-panel");
@@ -1456,7 +1446,7 @@ async function renderJobScope(raw,mode){
         // expand-only Analytics control remain reachable.
         const hasJd=job.hasJd===true||Boolean(job.descriptionHtml||job.descriptionText);
         const jdBodyId="job-description-"+encodeURIComponent(id);
-        return '<article class="job'+(reads.has(id)?' read':'')+(favs.has(id)?' is-favorite':'')+(expired?' expired':'')+'" data-status="'+(expired?'expired':'active')+'" data-region="'+r+'" data-city="'+esc(cityFilterValue)+'" data-comp="'+esc(canonicalCompany(job.company))+'" data-level="'+lvl+'" data-age="'+(_ad==null?'':_ad)+'" data-id="'+esc(id)+'" data-search="'+esc(((job.title||'')+' '+canonicalCompany(job.company)+' '+cityLabel).toLowerCase())+'" data-title="'+esc((job.title||'').toLowerCase())+'"'+delay+'>'+(window.CompanyLogos?window.CompanyLogos.markup(canonicalCompany(job.company),monogram(canonicalCompany(job.company)),first&&idx<12):'<div class="mono">'+esc(monogram(canonicalCompany(job.company)))+'</div>')+'<div class="job-main"><div class="job-heading">'+(expired?'<span class="job-state-closed">关闭</span>':'')+'<a class="job-title" href="'+esc(safeJobLink(job.link))+'" target="_blank" rel="noopener">'+jobTitleHtml(job)+'</a></div><div class="job-meta-line">'+(window.JobRoleHistory?JobRoleHistory.button(roleHistoryGroup(job)):'')+'<div class="job-sub'+(job.company?' job-sub-link':'')+'"'+(job.company?' role="button" tabindex="0" title="查看'+esc(job.company)+'的全部职位"':'')+'><span class="job-company-text"><span class="company-name">'+esc(canonicalCompany(job.company)||"未知机构")+_coHtml+'</span></span></div><div class="job-detail-line"><div class="job-jd-row">'+(cityLabel?'<span class="job-city" title="'+esc(cityLabel)+'">'+esc(cityLabel)+'</span>':'')+jobSalaryMarkup(job,"mobile",id)+(hasJd?'<details class="job-jd"><summary aria-label="职位描述" aria-controls="'+esc(jdBodyId)+'" title="查看或收起职位描述"><span class="jd-label" aria-hidden="true">JD</span><span class="job-jd-analytics" role="button" tabindex="0" aria-label="Analytics" hidden>Analytics</span></summary></details>':'')+closedMarkup+(hasJd?'<div class="job-jd-text" id="'+esc(jdBodyId)+'"></div>':'')+'</div><div class="job-right-mobile">'+(_ad!=null?'<span class="age" title="首次收录于'+esc(window.JobDates.fullDay(seenAt(job)))+'">'+(ageLabel(_ad))+'</span>':'')+'<span class="tag">'+r+'</span></div></div><div class="job-meta-end">'+expiredCompanyHtml+'<div class="job-actions" role="group" aria-label="职位操作">'+(window.JobApplications?JobApplications.button(id,favs.has(id)):'')+'<button class="icon-btn star'+(favs.has(id)?' on':'')+'" aria-label="'+(favs.has(id)?'取消收藏':'收藏')+'" aria-pressed="'+favs.has(id)+'" title="'+(favs.has(id)?'取消收藏':'收藏')+'"></button><button class="icon-btn ban" aria-label="屏蔽机构" title="屏蔽该机构"></button></div></div></div></div><div class="job-right"><div class="job-status">'+jobSalaryMarkup(job,"desktop")+(_ad!=null?'<span class="age" title="首次收录于'+esc(window.JobDates.fullDay(seenAt(job)))+'">'+(ageLabel(_ad))+'</span>':'')+'<span class="tag">'+r+'</span></div></div></article>';
+        return '<article class="job'+(reads.has(id)?' read':'')+(favs.has(id)?' is-favorite':'')+(expired?' expired':'')+'" data-status="'+(expired?'expired':'active')+'" data-region="'+r+'" data-city="'+esc(cityFilterValue)+'" data-comp="'+esc(canonicalCompany(job.company))+'" data-level="'+lvl+'" data-age="'+(_ad==null?'':_ad)+'" data-id="'+esc(id)+'" data-search="'+esc(((job.title||'')+' '+canonicalCompany(job.company)+' '+cityLabel).toLowerCase())+'" data-title="'+esc((job.title||'').toLowerCase())+'"'+delay+'>'+(window.CompanyLogos?window.CompanyLogos.markup(canonicalCompany(job.company),monogram(canonicalCompany(job.company)),first&&idx<12):'<div class="mono">'+esc(monogram(canonicalCompany(job.company)))+'</div>')+'<div class="job-main"><div class="job-heading">'+(expired?'<span class="job-state-closed">关闭</span>':'')+'<a class="job-title" href="'+esc(safeJobLink(job.link))+'" target="_blank" rel="noopener">'+jobTitleHtml(job)+'</a></div><div class="job-meta-line">'+(window.JobRoleHistory?JobRoleHistory.button(roleHistoryGroup(job)):'')+'<div class="job-sub'+(job.company?' job-sub-link':'')+'"'+(job.company?' role="button" tabindex="0" title="查看'+esc(job.company)+'的全部职位"':'')+'><span class="job-company-text"><span class="company-name">'+esc(canonicalCompany(job.company)||"未知机构")+_coHtml+'</span></span></div><div class="job-detail-line"><div class="job-jd-row">'+(cityLabel?'<span class="job-city" title="'+esc(cityLabel)+'">'+esc(cityLabel)+'</span>':'')+jobSalaryMarkup(job,"mobile",id)+(hasJd?'<details class="job-jd"><summary aria-label="职位描述" aria-controls="'+esc(jdBodyId)+'" title="查看或收起职位描述"><span class="jd-label" aria-hidden="true">JD</span><span class="job-jd-analytics" role="button" tabindex="0" aria-label="使用 Gemini 分析职位" hidden>Analyze</span></summary></details>':'')+closedMarkup+(hasJd?'<div class="job-jd-text" id="'+esc(jdBodyId)+'"></div>':'')+'</div><div class="job-right-mobile">'+(_ad!=null?'<span class="age" title="首次收录于'+esc(window.JobDates.fullDay(seenAt(job)))+'">'+(ageLabel(_ad))+'</span>':'')+'<span class="tag">'+r+'</span></div></div><div class="job-meta-end">'+expiredCompanyHtml+'<div class="job-actions" role="group" aria-label="职位操作">'+(window.JobApplications?JobApplications.button(id,favs.has(id)):'')+'<button class="icon-btn star'+(favs.has(id)?' on':'')+'" aria-label="'+(favs.has(id)?'取消收藏':'收藏')+'" aria-pressed="'+favs.has(id)+'" title="'+(favs.has(id)?'取消收藏':'收藏')+'"></button><button class="icon-btn ban" aria-label="屏蔽机构" title="屏蔽该机构"></button></div></div></div></div><div class="job-right"><div class="job-status">'+jobSalaryMarkup(job,"desktop")+(_ad!=null?'<span class="age" title="首次收录于'+esc(window.JobDates.fullDay(seenAt(job)))+'">'+(ageLabel(_ad))+'</span>':'')+'<span class="tag">'+r+'</span></div></div></article>';
     }
     if(window.JobListView&&window.JobListQuery){
       const rowDays=new WeakMap();orderedGroups.forEach(([day,group])=>group.items.forEach(job=>rowDays.set(job,{day,label:group.label})));

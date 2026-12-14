@@ -114,7 +114,7 @@ test('About accurately describes posting-day analytics, historical dates and man
  assert.match(jobs,/const stages=\[\['saved','Saved'\]/);
  assert.match(jobs,/const data=graph\(visible,states,\{regions\}\)/);
  assert.match(about,/Direct mode/);assert.match(about,/Agency mode/);assert.match(about,/Full mode/);
- assert.match(app,/const JEV_API_ENDPOINT="\/api\/jev\/analyze"/);
+ assert.match(app,/const ROLE_API_ENDPOINT="\/api\/role-intelligence\/analyze"/);
 });
 test('About preserves all external routes and private asset boundaries',()=>{
  const about=readFileSync(new URL('../about.html',import.meta.url),'utf8');
