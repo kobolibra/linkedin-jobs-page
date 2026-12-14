@@ -85,7 +85,7 @@ test('quota errors advance the bounded free-tier route, model is preserved',asyn
   models.push(JSON.parse(opts.body).model);
   return models.length<3?new Response('',{status:429}):Response.json({output_text:JSON.stringify({claims:[core]})});
  });
- assert.deepEqual(models,['gemini-4-hydrogen','gemini-3.8-flash','gemini-3.5-flash-lite']);
+ assert.deepEqual(models,['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-4-hydrogen']);
  assert.equal(out.model,models[2]);
  let calls=0;
  await assert.rejects(generate(input,'fake',async()=>{calls++;return new Response('',{status:403})}),/configuration/);
@@ -123,4 +123,52 @@ test('restore omitted experience lines from published JD without inventing minim
 test('retain preferred Chinese experience as a preference, not a mandatory gate',()=>{
  const i=prepare({descriptionText:duty+'\n任职要求\n3至5年银行经验优先'});
  assert.equal(validate({claims:[core]},i).claims[0].code,'preferred');
+});
+
+const compact=()=>Response.json({status:'completed',steps:[{type:'model_output',content:[{type:'text',text:JSON.stringify({claims:[{axis:'insight',code:'essence',text:'协助客户经理准备授信申请。',ids:['b1']}]})}]}]});
+test('stalled headers or body use a fresh signal and retain source evidence',async()=>{
+ for(const phase of ['headers','body']){
+  const seen=[];
+  const r=await generate(input,'fake',async(_,opts)=>{
+   seen.push(opts.signal);
+   if(seen.length>1)return compact();
+   const stuck=new Promise(()=>{});
+   return phase==='headers'?stuck:{ok:true,status:200,json:()=>stuck};
+  },[15,1000,1000]);
+  assert.equal(seen[0].aborted,true);
+  assert.equal(seen[1].aborted,false);
+  assert.equal(r.attempts[0].status,'timeout');
+  assert.equal(r.model,'gemini-3.8-flash');
+  assert.equal(r.claims.find(x=>x.code==='essence').evidence[0].quote,duty);
+ }
+});
+test('invalid evidence, network failure then valid compact output',async()=>{
+ let count=0;
+ const r=await generate(input,'fake',async()=>{
+  if(++count===1)throw new TypeError('connection reset');
+  if(count===2)return Response.json({output_text:JSON.stringify({claims:[{axis:'insight',code:'essence',text:'虚构',ids:['b999']}]})});
+  return compact();
+ });
+ assert.equal(r.attempts.length,3);assert.equal(r.model,'gemini-4-hydrogen');
+});
+test('all timeouts stop at three attempts and do not become cache hits',async()=>{
+ let n=0;
+ const env={AUTH_DB:database(),GEMINI_API_KEY:'x'};
+ await assert.rejects(cached(input,env,()=>generate(input,'x',()=>{n++;return new Promise(()=>{})},[8,8,8])),{name:'TimeoutError'});
+ assert.equal(n,3);
+ const r=await cached(input,env,()=>generate(input,'x',compact));
+ assert.equal(r.model,MODEL);
+ const hit=await cached(input,env,()=>assert.fail('repeated model call'));
+ assert.equal(hit.cacheHit,true);
+});
+test('D1 unavailability cannot discard valid analysis',async()=>{
+ const r=await cached(input,{AUTH_DB:{prepare(){throw Error('offline')}},GEMINI_API_KEY:'x'},()=>generate(input,'x',compact));
+ assert.equal(r.model,MODEL);
+});
+test('bounded prompt and response schema, no verbatim copy requested',()=>{
+ const doc=requestBody({});
+ assert.ok(JSON.stringify(doc).length<6500);
+ assert.equal(doc.generation_config.thinking_level,'minimal');
+ assert.equal(doc.response_format.schema.properties.claims.maxItems,8);
+ assert.ok(!doc.response_format.schema.properties.claims.items.properties.refs);
 });

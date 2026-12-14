@@ -31,7 +31,8 @@ export async function analyze(request,env){
    if(!entry)return jsonResponse(404,{error:'missing'});
    const input=prepare(entry);
    if(Object.values(input.blocks).filter(x=>x.section!=='metadata').map(x=>x.text).join('').length<40)return jsonResponse(422,{error:'thin'});
-   return jsonResponse(200,{analysis:await cached(input,env)});
+   const analysis=await cached(input,env);
+   return jsonResponse(200,{analysis},{'X-Role-Cache':analysis.cacheHit?'hit':'miss'});
  }catch(e){
    if(e.message==='configuration')return jsonResponse(503,{error:'configuration'});
    if(e.message==='quota')return jsonResponse(429,{error:'quota'});

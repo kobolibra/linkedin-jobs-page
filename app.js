@@ -156,8 +156,8 @@ function loadJdDetails(id){
   }
   return jdDetailsPromises.get(shard);
 }
-const ROLE_CACHE_KEY="linkedin-role-intelligence-v6";
-const ROLE_TAXONOMY_VERSION="ri-6.1.0";
+const ROLE_CACHE_KEY="linkedin-role-intelligence-v7";
+const ROLE_TAXONOMY_VERSION="ri-7.0.0";
 const ROLE_CACHE_MAX_ENTRIES=400;
 const ROLE_API_ENDPOINT="/api/role-intelligence/analyze";
 function readRoleAnalysisCache(){try{const value=JSON.parse(storageGet(ROLE_CACHE_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch{return {};}}
@@ -174,21 +174,25 @@ function rolePayload(raw){return raw.analysis;}
 const roleText=value=>esc(String(value||""));
 function renderRoleAnalysisResult(container,result){
   const rows=result.claims;
-  const show=row=>'<details class="ri-row"><summary><span>'+roleText(row.label)+'</span><span>'+roleText(row.text)+' <small>'+roleText(row.state)+' · '+row.evidence.length+' 条依据</small></span></summary>'+
+  const show=row=>'<details class="ri-row"><summary><span>'+roleText(row.label)+'</span><span>'+roleText(row.text)+' <small>'+row.evidence.length+' 条原文</small></span></summary>'+
     row.evidence.map(e=>'<blockquote><b>'+roleText(e.id)+'</b> '+roleText(e.quote)+'</blockquote>').join('')+'</details>';
-  const isLead=x=>["essence","role","business","seniority"].includes(x.code)||["role","business","seniority"].includes(x.axis);
-  const group=(name,axes,open=false)=>{
-    const items=rows.filter(r=>axes.includes(r.axis)&&!isLead(r));
-    return items.length?'<details class="ri-group"'+(open?' open':'')+'><summary>'+name+' <small>'+items.length+'</small></summary>'+items.map(show).join('')+'</details>':"";
-  };
-  const lead=rows.filter(isLead).sort((a,b)=>Number(b.code==="essence")-Number(a.code==="essence"));
-  container.innerHTML='<div class="ri"><header>Role Intelligence <small>'+roleText(({'gemini-4-hydrogen':'Gemini 4 Hydrogen','gemini-3.8-flash':'Gemini 3.8 Flash','gemini-3.5-flash-lite':'Gemini 3.5 Flash-Lite'})[result.model]||'Gemini')+'</small></header>'+
-   (result.truncated?'<p>原文过长，仅分析已保留的内容。</p>':'')+
-   (result.conflict?'<p>雇佣期限存在冲突，请核对原文。</p>':'')+
-   lead.map(show).join('')+group("工作内容与权责",["primary","secondary","duty","authority"],true)+
-   group("招聘门槛与工作条件",["requirement","condition"],true)+group("客户、产品与组织",["posting","client","defence","context"])+
-   group("职业积累与待核实问题",["insight"],true)+
-   '<footer>点按结论查看原文 · 未列出的权责或条件尚未确认</footer></div>';
+  const find=key=>rows.find(x=>x.code===key);
+  const essence=find("essence");
+  const tags=rows.filter(x=>["role","business"].includes(x.axis));
+  const remit=rows.filter(x=>["authority","duty"].includes(x.axis)&&x.text!==essence?.text);
+  const gates=rows.filter(x=>["condition","requirement"].includes(x.axis));
+  const question=find("verify");
+  const tag=r=>'<details class="ri-tag"><summary>'+roleText(r.label)+'</summary>'+r.evidence.map(e=>'<blockquote>'+roleText(e.quote)+'</blockquote>').join("")+'</details>';
+  const model=({"gemini-3.5-flash-lite":"Gemini 3.5 Flash-Lite","gemini-3.8-flash":"Gemini 3.8 Flash","gemini-4-hydrogen":"Gemini 4 Hydrogen"})[result.model]||"Gemini";
+  container.innerHTML='<div class="ri"><header>职位解读 <small>'+roleText(model)+'</small></header>'+
+   (result.truncated?'<p>仅分析已保留的正文。</p>':'')+
+   (result.conflict?'<p>合同期限有冲突，请核对原文。</p>':'')+
+   (essence?show(essence):"")+tags.map(tag).join("")+
+   remit.map(show).join("")+
+   (gates.length?'<div class="ri-section">申请条件</div>'+gates.map(show).join(""):"")+
+   (question?show({...question,label:"值得追问"}):"")+
+   (!essence&&!remit.length?rows.filter(r=>r.axis==="posting").map(show).join(""):"")+
+   '<footer>点按结论查看原文</footer></div>';
   container.querySelector(".ri").addEventListener("click",event=>event.stopPropagation());
   container.hidden=false;
 }
@@ -197,7 +201,7 @@ function roleErrorMessage(status,body){
   if(status===429)return body?.error==="quota"?"Gemini 额度暂不可用，请稍后再试。":"请求过于频繁，请稍后再试。";
   if(status===503)return "Gemini 尚未配置或 API 权限不可用。";
   if(status===404||status===422)return "当前职位缺少可分析的正文，请刷新后查看。";
-  if(status===504)return "分析超时，请重试。";
+  if(status===504)return "备用模型也未及时返回，请稍后再试。";
   const errors={unsupported_region:"Gemini 当前不支持此请求的服务地区。",invalid_key:"Gemini 拒绝了 API 密钥，请检查密钥有效性。",billing_required:"当前项目没有可用的免费访问权限。",model_unavailable:"项目暂时无法使用已配置的模型。",invalid_output:"返回的结论没有通过原文证据校验。",cache_error:"分析缓存暂不可用。",incomplete:"Gemini 未完成分析，请稍后重试。",empty_output:"Gemini 未返回正文。"};
   return errors[body?.error]||("分析暂不可用（"+status+" · "+String(body?.error||"unknown").slice(0,32)+"）。");
 }
@@ -211,6 +215,17 @@ function showRoleAnalysisStatus(panel,message){if(!panel)return;panel.innerHTML=
 function showRoleAnalysisError(panel,message,retry){if(!panel)return;panel.innerHTML=`<p class="jev-error" role="alert">${esc(message)}</p>`;if(retry){const button=document.createElement("button");button.type="button";button.className="jev-retry";button.textContent="Retry";button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();retry();});panel.appendChild(button);}panel.hidden=false;}
 const ROLE_MAX_DESCRIPTION_CHARS=24000;// worker MAX_DESCRIPTION_CHARS; longest real jd_text in the corpus is 14.8k chars
 const roleRuns=new Set();
+// These are verbatim source lines, never a generated result or a cache entry.
+function roleExcerpts(text){
+  const lines=String(text).split(/\n/).map(x=>x.trim()).filter(x=>x.length>=8&&x.length<=260);
+  const matches=lines.filter(x=>/years?.{0,30}experience|minimum|must have|fixed.term|mandatory|licen[sc]e|年.{0,15}经验|必须|持证|派遣/i.test(x));
+  return [...new Set(matches)].slice(0,3);
+}
+function showRoleWait(panel,text,message){
+  const lines=roleExcerpts(text);
+  showRoleAnalysisStatus(panel,message);
+  if(panel&&lines.length)panel.innerHTML+='<div class="ri"><small>JD 原文摘录</small>'+lines.map(x=>'<blockquote>'+esc(x)+'</blockquote>').join("")+'</div>';
+}
 // Every Analytics click goes through here (delegated from the list root), so a click always produces a visible
 // state — even before the requested JD partition has finished loading, and even when the request fails.
 async function runRoleAnalysis(card){
@@ -229,20 +244,28 @@ async function runRoleAnalysis(card){
     if(!text||text.trim().length<40){showRoleAnalysisError(panel,"This posting does not contain enough description text to analyse.");return;}
     const requestData=roleRequestData(card,entry),fingerprint=await jdFingerprint(JSON.stringify(requestData)),cache=readRoleAnalysisCache(),record=cache[id];
     if(record?.taxonomyVersion===ROLE_TAXONOMY_VERSION&&record.jdFingerprint===fingerprint&&record.result){renderRoleAnalysisResult(panel,record.result,record.analyzedAt);button?.classList.add("is-cached");return;}
-    showRoleAnalysisStatus(panel,"正在分析岗位职责、权责与招聘条件…");
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
-    let response;
-    try{response=await fetch(ROLE_API_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({jobId:id}),signal:controller.signal});}
-    finally{clearTimeout(timer);}
-    if(!response.ok){let body=null;try{body=await response.json();}catch{}showRoleAnalysisError(panel,roleErrorMessage(response.status,body),()=>runRoleAnalysis(card));return;}
-    const payload=await response.json();
-    if(!payload?.analysis||payload.analysis.taxonomyVersion!==ROLE_TAXONOMY_VERSION)throw new Error("Invalid analysis response");
+    showRoleAnalysisStatus(panel,"正在提炼岗位职责和申请门槛…");
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),35000);
+    const progress=setTimeout(()=>showRoleWait(panel,text,"正在核对证据，先看原文中的要求。"),4000);
+    let response,payload;
+    try{response=await fetch(ROLE_API_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({jobId:id}),signal:controller.signal});
+      payload=await response.json().catch(()=>null);}
+    finally{clearTimeout(timer);clearTimeout(progress);}
+    if(!response.ok){
+      showRoleAnalysisError(panel,roleErrorMessage(response.status,payload),()=>runRoleAnalysis(card));
+      if([429,502,504].includes(response.status)){
+        const lines=roleExcerpts(text);
+        if(lines.length)panel.insertAdjacentHTML("beforeend",'<div class="ri"><small>JD 原文摘录 · 未生成 AI 解读</small>'+lines.map(x=>'<blockquote>'+esc(x)+'</blockquote>').join("")+'</div>');
+      }
+      return;
+    }
+    if(!payload?.analysis||payload.analysis.taxonomyVersion!==ROLE_TAXONOMY_VERSION){showRoleAnalysisError(panel,"分析服务已更新，请刷新页面。");return;}
     const normalized=rolePayload(payload),analyzedAt=new Date().toISOString();
     renderRoleAnalysisResult(panel,normalized,analyzedAt);
     // Cache only after a successful render, so a failure can never poison later clicks.
-    if(normalized.taxonomyVersion===ROLE_TAXONOMY_VERSION){cache[id]={schemaVersion:3,taxonomyVersion:normalized.taxonomyVersion,jdFingerprint:fingerprint,analyzedAt,result:normalized};writeRoleAnalysisCache(cache);button?.classList.add("is-cached");}
+    if(normalized.taxonomyVersion===ROLE_TAXONOMY_VERSION){const latest=readRoleAnalysisCache();latest[id]={schemaVersion:3,taxonomyVersion:normalized.taxonomyVersion,jdFingerprint:fingerprint,analyzedAt,result:normalized};writeRoleAnalysisCache(latest);button?.classList.add("is-cached");}
   }catch(error){
-    showRoleAnalysisError(panel,error?.name==="AbortError"?"Analysis timed out (45 seconds). Please retry.":"Network error. Could not reach the analysis service. Please retry.",()=>runRoleAnalysis(card));
+    showRoleAnalysisError(panel,error?.name==="AbortError"?"网络等待超过 35 秒，请稍后再试。":"Network error. Could not reach the analysis service. Please retry.",()=>runRoleAnalysis(card));
   }finally{if(button){button.removeAttribute("aria-busy");button.classList.remove("is-loading");}roleRuns.delete(id);}
 }
 function addRoleAnalysisControls(body,card,entry){
