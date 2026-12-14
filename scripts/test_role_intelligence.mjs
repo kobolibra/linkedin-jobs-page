@@ -91,3 +91,10 @@ test('only quota errors advance the bounded free-tier route, model is preserved'
  await assert.rejects(generate(input,'fake',async()=>{calls++;return new Response('',{status:403})}),/configuration/);
  assert.equal(calls,1);
 });
+test('never echo provider errors, classify access failures, stop on unsupported region',async()=>{
+ for(const [message,code] of [['User location is not supported','unsupported_region'],['API key not valid','invalid_key'],['Invalid response schema','response_schema']]){
+  let count=0;
+  await assert.rejects(generate(input,'fake',async()=>{count++;return Response.json({error:{message:message+' sensitive text'}},{status:400})}),e=>e.message===code);
+  assert.equal(count,1);
+ }
+});

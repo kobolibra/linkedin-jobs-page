@@ -36,7 +36,9 @@ export async function analyze(request,env){
    if(e.message==='configuration')return jsonResponse(503,{error:'configuration'});
    if(e.message==='quota')return jsonResponse(429,{error:'quota'});
    if(e.name==='TimeoutError'||e.name==='AbortError')return jsonResponse(504,{error:'timeout'});
-   return jsonResponse(502,{error:'analysis_failed'});
+   const code=/^(?:unsupported_region|invalid_key|billing_required|response_schema|api_revision|model_unavailable|provider_[0-9]{3}|empty_output|incomplete|invalid_output)$/.test(e.message)
+     ?e.message:e.name==='SyntaxError'?'invalid_json':e.message?.includes('D1_')?'cache_error':'analysis_failed';
+   return jsonResponse(502,{error:code});
  }
 }
 async function serveFreshIndex(request,env){const response=await env.ASSETS.fetch(request);const headers=new Headers(response.headers);headers.set('cache-control','no-store, no-cache, must-revalidate');return new Response(response.body,{status:response.status,statusText:response.statusText,headers});}

@@ -151,11 +151,28 @@ export async function generate(input,key,send=fetch){
    body:JSON.stringify({...body,model}),signal
  });
  if(response.status===429){await response.body?.cancel();continue;}
- if(!response.ok)throw Error([401,403].includes(response.status)?'configuration':'upstream');
+ if(!response.ok){
+   // Classify provider errors without returning raw prompts, keys or vendor messages.
+   const info=await response.json().catch(()=>null);
+   const reason=String(info?.error?.message||info?.message||'');
+   if(/location|region|country/i.test(reason))throw Error('unsupported_region');
+   if(/api.key|key.invalid|key.expired/i.test(reason))throw Error('invalid_key');
+   if(/billing|paid tier|payment/i.test(reason))throw Error('billing_required');
+   if([401,403].includes(response.status))throw Error('configuration');
+   if(/schema/i.test(reason))throw Error('response_schema');
+   if(/revision/i.test(reason))throw Error('api_revision');
+   if(/model/i.test(reason)&&[400,404].includes(response.status)){
+     if(model!==ROUTE.at(-1))continue;
+     throw Error('model_unavailable');
+   }
+   throw Error('provider_'+response.status);
+ }
  const result=await response.json();
  if(result.status&&result.status!=='completed')throw Error('incomplete');
  const step=result.steps?.filter(s=>s.type==='model_output').at(-1);
- const output=step?.content?.filter(c=>c.type==='text').map(c=>c.text).join('')||result.output_text;
+ const content=step?.content||result.outputs;
+ const output=(Array.isArray(content)?content.filter(c=>c.type==='text').map(c=>c.text).join(''):'')||result.output_text;
+ if(!output)throw Error('empty_output');
  return {...validate(JSON.parse(output),input),model};
  }
  throw Error('quota');
