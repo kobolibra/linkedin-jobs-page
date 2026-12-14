@@ -6,360 +6,17 @@
     "indexJobs": 16026,
     "websiteJobs": 6165,
     "trackedCompanies": 441,
-    "reviewQueue": 13,
-    "deferredCompanies": 5,
+    "reviewQueue": 0,
+    "deferredCompanies": 7,
     "deferredByStatus": {
-      "inconclusive": 5
+      "inconclusive": 7
     },
-    "queueByStatus": {
-      "not_started": 13
-    },
-    "queueBySource": {
-      "unlisted": 13
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "AIT Worldwide Logistics",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-13",
-      "observedLastOn": "2026-12-13",
-      "observedJobIds": [
-        "4474871141"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4474871141"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "Aven Hospitality",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4501903742"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501903742"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "Axon",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4440999909"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4440999909"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "CloserStill Media Germany GmbH",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4499908339"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499908339"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "d'Overbroeck's",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-13",
-      "observedLastOn": "2026-12-13",
-      "observedJobIds": [
-        "4501757779"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501757779"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "HeyRemoteX",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4500932288"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500932288"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "MingNAV Group Limited",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4500913693"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500913693"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "MORROW",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4501902618"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501902618"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "Novonesis",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4476804259"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4476804259"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "PROTOCOL Health",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-13",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4501759824"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501759824"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "Starz Advise Management Pte Ltd",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4501904593"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501904593"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "Uber Advertising",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-13",
-      "observedLastOn": "2026-12-13",
-      "observedJobIds": [
-        "4492941969"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4492941969"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    },
-    {
-      "company": "Vexis Global",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-14",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4501781370"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501781370"
-      ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -1015,20 +672,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "物流 / 国际货运代理",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-13",
       "observedLastOn": "2026-12-13",
       "observedJobIds": [
         "4474871141"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4474871141"
+      ],
       "candidateJobIds": [
         "4474871141"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: AIT Worldwide Logistics global freight forwarding company about"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "investigationSummary": "全球货运代理公司，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "物流 / 国际货运代理",
+      "industryEvidence": [
+        {
+          "url": "https://www.aitworldwide.com/about-ait/",
+          "note": "官网确认 AIT Worldwide Logistics 为全球货运代理与供应链解决方案公司（空运、海运、陆运及仓储），属物流行业，非金融、金融科技或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Akamai Technologies",
@@ -3593,20 +3265,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "酒店科技软件",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-14",
       "observedLastOn": "2026-12-14",
       "observedJobIds": [
         "4501903742"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501903742"
+      ],
       "candidateJobIds": [
         "4501903742"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: Aven Hospitality Hong Kong company"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "investigationSummary": "酒店科技软件公司，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "酒店科技软件",
+      "industryEvidence": [
+        {
+          "url": "https://www.avenhospitality.com/",
+          "note": "官网确认 Aven Hospitality 为酒店行业 AI 商务软件平台（预订引擎、语音代理、酒店零售等），属酒店科技，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "AXA Investment Managers",
@@ -3666,20 +3353,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "公共安全科技（执法技术）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-14",
       "observedLastOn": "2026-12-14",
       "observedJobIds": [
         "4440999909"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4440999909"
+      ],
       "candidateJobIds": [
         "4440999909"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: Axon public safety technology company taser body camera"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "investigationSummary": "公共安全科技公司，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "公共安全科技（执法技术）",
+      "industryEvidence": [
+        {
+          "url": "https://www.axon.com/products",
+          "note": "官网确认 Axon 为公共安全科技公司，主营 TASER 电击武器、执法记录仪及数字证据生态，属公共安全科技行业，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Axway",
@@ -5675,20 +5377,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "会展与B2B活动主办",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-14",
       "observedLastOn": "2026-12-14",
       "observedJobIds": [
         "4499908339"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499908339"
+      ],
       "candidateJobIds": [
         "4499908339"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: CloserStill Media events exhibitions company about"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "investigationSummary": "B2B 会展主办公司，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "会展与B2B活动主办",
+      "industryEvidence": [
+        {
+          "url": "https://www.closerstillmedia.com/about-us",
+          "note": "官网确认 CloserStill Media 为 B2B 会展与活动主办公司（科技、医疗、人力资源、交通基建等领域展会），属会展/活动行业，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "CMC Capital Partners",
@@ -6719,20 +6436,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "教育（独立学校）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-13",
       "observedLastOn": "2026-12-13",
       "observedJobIds": [
         "4501757779"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501757779"
+      ],
       "candidateJobIds": [
         "4501757779"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: d'Overbroeck's independent school Oxford about"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "investigationSummary": "英国独立学校，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "教育（独立学校）",
+      "industryEvidence": [
+        {
+          "url": "https://www.doverbroecks.com/about-us?lang=en",
+          "note": "官网确认 d'Overbroeck's 为位于英国牛津的独立学校（招收 11-18 岁学生），属教育行业，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Da Cheng International Asset Management",
@@ -10081,7 +9813,7 @@
       "indexNotCanonical": false,
       "existingRecord": null,
       "existingIndustry": null,
-      "investigationStatus": "not_started",
+      "investigationStatus": "inconclusive",
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-14",
@@ -10089,11 +9821,21 @@
       "observedJobIds": [
         "4500932288"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500932288"
+      ],
       "candidateJobIds": [
         "4500932288"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: HeyRemoteX company remote staffing app development",
+        "WebSearch: \"HeyRemoteX\"",
+        "WebSearch: HeyRemoteX linkedin app development company website",
+        "WebSearch: heyremotex.com OR \"HeyRemoteX\" company app development APAC"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "remainingQuestion": "无法确认「HeyRemoteX」的准确招聘发布主体与主营业务。职位「Senior Client Account Manager App Dev, APAC」指向应用开发/软件服务或远程人力外包类公司，但未找到可靠官网、监管登记或企业 LinkedIn 主页可确认其实际身份与服务模式，无法判定行业及 protect/delete。"
     },
     {
       "company": "Higgsfield AI",
@@ -13785,21 +13527,55 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "MingNAV Group Limited",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.mingnav.com/",
+          "reviewedOn": "2026-12-14",
+          "note": "官网确认 MingNAV Group 为金融咨询服务公司，主营为机构金融客户提供金融牌照申请、基金结构搭建与合规咨询（含就业中介为次要服务），属金融服务业并以自营业务招聘，非代招聘/猎头核心业务。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-14",
       "observedLastOn": "2026-12-14",
       "observedJobIds": [
         "4500913693"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500913693"
+      ],
       "candidateJobIds": [
         "4500913693"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: MingNAV Group Limited Hong Kong asset management",
+        "WebFetch: https://www.mingnav.com/"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "investigationSummary": "金融牌照与合规咨询公司，属金融服务业，自营招聘。",
+      "identityStatus": "confirmed",
+      "industry": "金融服务咨询（金融牌照与合规）",
+      "industryEvidence": [
+        {
+          "url": "https://www.mingnav.com/",
+          "note": "官网确认 MingNAV Group 为金融咨询服务公司，主营为机构金融客户提供金融牌照申请、基金结构搭建与合规咨询（含就业中介为次要服务），属金融服务业并以自营业务招聘，非代招聘/猎头核心业务。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "MingNAV Group Limited",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.mingnav.com/",
+          "reviewedOn": "2026-12-14",
+          "note": "官网确认 MingNAV Group 为金融咨询服务公司，主营为机构金融客户提供金融牌照申请、基金结构搭建与合规咨询（含就业中介为次要服务），属金融服务业并以自营业务招聘，非代招聘/猎头核心业务。"
+        }
+      }
     },
     {
       "company": "Mirae Asset Global Investments",
@@ -14244,20 +14020,36 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "健康与长寿医疗（生活方式医学）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-14",
       "observedLastOn": "2026-12-14",
       "observedJobIds": [
         "4501902618"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501902618"
+      ],
       "candidateJobIds": [
         "4501902618"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: MORROW Singapore company customer experience eyewear",
+        "WebSearch: MORROW Health Singapore lifestyle medicine official website"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "investigationSummary": "新加坡长寿医疗健康机构，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "健康与长寿医疗（生活方式医学）",
+      "industryEvidence": [
+        {
+          "url": "https://morrow.health/",
+          "note": "官网确认 MORROW 为新加坡长寿与医疗健康机构（健康筛查、生活方式医学、健身与营养等），属医疗健康行业，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "National University Centre for Oral Health, Singapore (NUCOHS)",
@@ -14634,20 +14426,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "工业生物技术（生物解决方案）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-14",
       "observedLastOn": "2026-12-14",
       "observedJobIds": [
         "4476804259"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4476804259"
+      ],
       "candidateJobIds": [
         "4476804259"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: Novonesis biosolutions company enzymes microbes about"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "investigationSummary": "工业生物技术公司，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "工业生物技术（生物解决方案）",
+      "industryEvidence": [
+        {
+          "url": "https://www.novonesis.com/en/biosolutions/animal-and-plant/animal",
+          "note": "官网确认 Novonesis 为生物解决方案公司（酶、益生菌、微生物，源自 Novozymes 与 Chr. Hansen），属工业生物技术行业，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Nxera",
@@ -16935,20 +16742,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "医疗健康（健康筛查诊所）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-13",
       "observedLastOn": "2026-12-14",
       "observedJobIds": [
         "4501759824"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501759824"
+      ],
       "candidateJobIds": [
         "4501759824"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: PROTOCOL Health Singapore company"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "investigationSummary": "新加坡持牌健康筛查诊所，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "医疗健康（健康筛查诊所）",
+      "industryEvidence": [
+        {
+          "url": "https://www.protocolhealth.sg/pages/terms-and-conditions",
+          "note": "官网确认 PROTOCOL Health 为新加坡持牌医疗诊所（Health Protocol Health Pte Ltd，卫生部牌照 R/24M1418/MDS/001/242），主营健康筛查与预防医疗，属医疗健康行业，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Provenance Group",
@@ -19011,21 +18833,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Starz Advise Management Pte Ltd",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://starzadvise.com/",
+          "reviewedOn": "2026-12-14",
+          "note": "官网确认 Starz Advise 为新加坡注册招聘中介（Recruitment Agency），核心业务为替客户代招聘人才，属符合项目范围的招聘服务公司。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-14",
       "observedLastOn": "2026-12-14",
       "observedJobIds": [
         "4501904593"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501904593"
+      ],
       "candidateJobIds": [
         "4501904593"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: Starz Advise Management Pte Ltd Singapore"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "investigationSummary": "招聘中介，符合项目范围。",
+      "identityStatus": "confirmed",
+      "industry": "招聘与人力资源服务",
+      "industryEvidence": [
+        {
+          "url": "https://starzadvise.com/",
+          "note": "官网确认 Starz Advise 为新加坡注册招聘中介（Recruitment Agency），核心业务为替客户代招聘人才，属符合项目范围的招聘服务公司。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Starz Advise Management Pte Ltd",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://starzadvise.com/",
+          "reviewedOn": "2026-12-14",
+          "note": "官网确认 Starz Advise 为新加坡注册招聘中介（Recruitment Agency），核心业务为替客户代招聘人才，属符合项目范围的招聘服务公司。"
+        }
+      }
     },
     {
       "company": "Stavian Talent",
@@ -20899,20 +20754,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "数字广告（出行平台广告）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-13",
       "observedLastOn": "2026-12-13",
       "observedJobIds": [
         "4492941969"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4492941969"
+      ],
       "candidateJobIds": [
         "4492941969"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: Uber Advertising division ads for businesses"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "investigationSummary": "Uber 旗下广告业务，非目标行业。",
+      "identityStatus": "confirmed",
+      "industry": "数字广告（出行平台广告）",
+      "industryEvidence": [
+        {
+          "url": "https://www.uber.com/us/en/advertising/",
+          "note": "官网确认 Uber Advertising 为 Uber 旗下的广告业务部门，向品牌提供 Uber 生态内的数字广告解决方案，属广告科技/数字广告行业，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Undisclosed Employer",
@@ -21308,7 +21178,7 @@
       "indexNotCanonical": false,
       "existingRecord": null,
       "existingIndustry": null,
-      "investigationStatus": "not_started",
+      "investigationStatus": "inconclusive",
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-12-14",
       "observedFirstOn": "2026-12-14",
@@ -21316,11 +21186,22 @@
       "observedJobIds": [
         "4501781370"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501781370"
+      ],
       "candidateJobIds": [
         "4501781370"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "queries": [
+        "WebSearch: Vexis Global portfolio manager Hong Kong",
+        "WebSearch: \"Vexis Global\" Hong Kong investment",
+        "WebSearch: \"Vexis Global\" linkedin OR \"asset management\" OR \"fund\"",
+        "WebSearch: Vexis Global Limited Hong Kong company registration",
+        "WebFetch: https://vexis-global.com/"
+      ],
+      "lastReviewedOn": "2026-12-14",
+      "remainingQuestion": "无法确认「Vexis Global」的准确招聘发布主体与主营业务。职位「Portfolio Manager」指向投资/资产管理类公司，但检索仅发现韩国 ESS（储能）工程公司 VEXIS Global Solutions LLC（vexis-global.com）及已解散的英国 VEXIS GLOBAL LIMITED，均无法对应香港该「Vexis Global」投资主体，故无法判定行业及 protect/delete。"
     },
     {
       "company": "ViewTrade",
@@ -23054,5 +22935,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-14T04:05:47.721552+00:00"
+  "generatedAt": "2026-12-14T04:09:50.912157+00:00"
 }

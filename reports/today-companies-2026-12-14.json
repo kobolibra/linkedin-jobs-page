@@ -5,25 +5,25 @@
     {
       "company": "d'Overbroeck's",
       "category": "target",
-      "reason": "待查证",
+      "reason": "教育（独立学校）",
       "pushTime": "2026-12-13T10:01:49.517Z"
     },
     {
       "company": "PROTOCOL Health",
       "category": "target",
-      "reason": "待查证",
+      "reason": "医疗健康（健康筛查诊所）",
       "pushTime": "2026-12-13T10:01:49.517Z"
     },
     {
       "company": "Uber Advertising",
       "category": "target",
-      "reason": "待查证",
+      "reason": "数字广告（出行平台广告）",
       "pushTime": "2026-12-13T10:01:49.517Z"
     },
     {
       "company": "AIT Worldwide Logistics",
       "category": "target",
-      "reason": "待查证",
+      "reason": "物流 / 国际货运代理",
       "pushTime": "2026-12-13T10:01:49.517Z"
     },
     {
@@ -33,27 +33,21 @@
       "pushTime": "2026-12-13T16:01:02.307Z"
     },
     {
-      "company": "MingNAV Group Limited",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-13T16:01:02.307Z"
-    },
-    {
       "company": "Axon",
       "category": "target",
-      "reason": "待查证",
+      "reason": "公共安全科技（执法技术）",
       "pushTime": "2026-12-13T16:01:02.307Z"
     },
     {
       "company": "Novonesis",
       "category": "target",
-      "reason": "待查证",
+      "reason": "工业生物技术（生物解决方案）",
       "pushTime": "2026-12-13T16:01:02.307Z"
     },
     {
       "company": "CloserStill Media Germany GmbH",
       "category": "target",
-      "reason": "待查证",
+      "reason": "会展与B2B活动主办",
       "pushTime": "2026-12-13T22:01:28.560Z"
     },
     {
@@ -65,19 +59,13 @@
     {
       "company": "Aven Hospitality",
       "category": "target",
-      "reason": "待查证",
+      "reason": "酒店科技软件",
       "pushTime": "2026-12-14T04:01:36.101Z"
     },
     {
       "company": "MORROW",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-14T04:01:36.101Z"
-    },
-    {
-      "company": "Starz Advise Management Pte Ltd",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "健康与长寿医疗（生活方式医学）",
       "pushTime": "2026-12-14T04:01:36.101Z"
     }
   ],
@@ -207,10 +195,22 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-14T04:01:36.101Z"
+    },
+    {
+      "company": "MingNAV Group Limited",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-13T16:01:02.307Z"
+    },
+    {
+      "company": "Starz Advise Management Pte Ltd",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-14T04:01:36.101Z"
     }
   ],
-  "total_target": 13,
-  "total_excluded": 21,
+  "total_target": 11,
+  "total_excluded": 23,
   "total_today_jobs": 54,
   "total_all_jobs": 16026
 }
