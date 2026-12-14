@@ -1,22 +1,365 @@
 {
   "version": 1,
-  "sourceCommit": "9b64b7eefbb39a1c0e1797212527a105a29c0d1c",
+  "sourceCommit": "e9af0d94438e2c65657bef3ad3d701354fd074fe",
   "summary": {
-    "canonicalJobs": 15993,
-    "indexJobs": 15993,
-    "websiteJobs": 6138,
-    "trackedCompanies": 428,
-    "reviewQueue": 0,
+    "canonicalJobs": 16026,
+    "indexJobs": 16026,
+    "websiteJobs": 6165,
+    "trackedCompanies": 441,
+    "reviewQueue": 13,
     "deferredCompanies": 5,
     "deferredByStatus": {
       "inconclusive": 5
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 13
+    },
+    "queueBySource": {
+      "unlisted": 13
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "AIT Worldwide Logistics",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4474871141"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4474871141"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "Aven Hospitality",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501903742"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501903742"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "Axon",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4440999909"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4440999909"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "CloserStill Media Germany GmbH",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4499908339"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499908339"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "d'Overbroeck's",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4501757779"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501757779"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "HeyRemoteX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4500932288"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500932288"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "MingNAV Group Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4500913693"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500913693"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "MORROW",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501902618"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501902618"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "Novonesis",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4476804259"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4476804259"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "PROTOCOL Health",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501759824"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501759824"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "Starz Advise Management Pte Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501904593"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501904593"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "Uber Advertising",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4492941969"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4492941969"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
+      "company": "Vexis Global",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501781370"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501781370"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -662,6 +1005,32 @@
       ]
     },
     {
+      "company": "AIT Worldwide Logistics",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4474871141"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4474871141"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
       "company": "Akamai Technologies",
       "sourceStatuses": [
         "unlisted"
@@ -1103,7 +1472,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -3214,6 +3583,32 @@
       }
     },
     {
+      "company": "Aven Hospitality",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501903742"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501903742"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
       "company": "AXA Investment Managers",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -3259,6 +3654,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "Axon",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4440999909"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4440999909"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
     },
     {
       "company": "Axway",
@@ -4787,7 +5208,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -5242,6 +5663,32 @@
           "jobStatus": "expired"
         }
       ]
+    },
+    {
+      "company": "CloserStill Media Germany GmbH",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4499908339"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499908339"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
     },
     {
       "company": "CMC Capital Partners",
@@ -6260,6 +6707,32 @@
       "investigationSummary": "官网确认 Cursor 是软件开发 AI 工具，和输入既有行业一致；原始区域营销职位是该产品公司的直接职位，不属于金融或招聘服务。",
       "remainingQuestion": null,
       "lastReviewedOn": "2026-11-26"
+    },
+    {
+      "company": "d'Overbroeck's",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4501757779"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501757779"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
     },
     {
       "company": "Da Cheng International Asset Management",
@@ -8453,7 +8926,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -9595,6 +10068,32 @@
           "note": "Official company profile identifies a Hong Kong-founded regulated financial institution providing institutional custody, trading and transfer infrastructure; exact HK roles match wealth and payment operations."
         }
       }
+    },
+    {
+      "company": "HeyRemoteX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4500932288"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500932288"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
     },
     {
       "company": "Higgsfield AI",
@@ -13277,6 +13776,32 @@
       ]
     },
     {
+      "company": "MingNAV Group Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4500913693"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500913693"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
       "company": "Mirae Asset Global Investments",
       "sourceStatuses": [
         "resolved_observation",
@@ -13709,6 +14234,32 @@
       }
     },
     {
+      "company": "MORROW",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501902618"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501902618"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
       "company": "National University Centre for Oral Health, Singapore (NUCOHS)",
       "sourceStatuses": [
         "historical_pending",
@@ -14071,6 +14622,32 @@
           "note": "Official bank identifies retail, agricultural finance and investment business."
         }
       }
+    },
+    {
+      "company": "Novonesis",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4476804259"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4476804259"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
     },
     {
       "company": "Nxera",
@@ -16348,6 +16925,32 @@
       }
     },
     {
+      "company": "PROTOCOL Health",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501759824"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501759824"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
       "company": "Provenance Group",
       "sourceStatuses": [
         "unlisted"
@@ -18399,6 +19002,32 @@
       }
     },
     {
+      "company": "Starz Advise Management Pte Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501904593"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501904593"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
       "company": "Stavian Talent",
       "sourceStatuses": [
         "resolved_observation",
@@ -20260,6 +20889,32 @@
       ]
     },
     {
+      "company": "Uber Advertising",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-13",
+      "observedLastOn": "2026-12-13",
+      "observedJobIds": [
+        "4492941969"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4492941969"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
+    },
+    {
       "company": "Undisclosed Employer",
       "sourceStatuses": [
         "historical_pending",
@@ -20288,7 +20943,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -20325,7 +20980,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-13T04:05:38.183817+00:00",
+      "observationAt": "2026-12-14T04:05:38.695499+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -20640,6 +21295,32 @@
           "note": "Own site identifies VC-focused job board covering investment and operations roles."
         }
       }
+    },
+    {
+      "company": "Vexis Global",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-14",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501781370"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501781370"
+      ],
+      "observationAt": "2026-12-14T04:05:38.695499+00:00"
     },
     {
       "company": "ViewTrade",
@@ -22373,5 +23054,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-13T04:08:25.128684+00:00"
+  "generatedAt": "2026-12-14T04:05:47.721552+00:00"
 }
