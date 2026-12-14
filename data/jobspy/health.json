@@ -2,50 +2,6 @@
   "schemaVersion": "1.0",
   "runs": [
     {
-      "runId": "logos:48468779826:1",
-      "task": "logos",
-      "workflowStatus": "success",
-      "observedAt": "2026-12-10T04:01:57.996025+00:00",
-      "rateLimitWaits": {
-        "serverHints": 0,
-        "clientFallbacks": 0,
-        "deferredQueries": 0
-      },
-      "requests": 1,
-      "retries": 0,
-      "httpStatuses": {
-        "429": 1
-      },
-      "outcomes": {
-        "rate_limited": 1
-      },
-      "stages": {
-        "logos": 1
-      },
-      "detailEndpoints": {},
-      "queries": {},
-      "searchTransport": {},
-      "cooldowns": {
-        "linkedin.com": {
-          "cooldownUntil": 1796875378.7806304,
-          "stopUntil": 1796875378.7806304,
-          "reason": "HTTP 429"
-        }
-      },
-      "livenessTransport": {},
-      "logos": {
-        "candidates": 3,
-        "downloaded": 0,
-        "missing": 1,
-        "placeholders": 0,
-        "blocked": 1,
-        "reusedSources": 0,
-        "httpRetries": 0,
-        "stoppedReason": "RSS logo HTTP 429 deferred to the next publication; cooldown 60.9s",
-        "deferred": 2
-      }
-    },
-    {
       "runId": "logos:48491385945:1",
       "task": "logos",
       "workflowStatus": "success",
@@ -7334,6 +7290,52 @@
         "reusedSources": 0,
         "httpRetries": 0,
         "stoppedReason": "RSS logo HTTP 429 deferred to the next publication; cooldown 61.9s",
+        "deferred": 0
+      }
+    },
+    {
+      "runId": "logos:49210323989:1",
+      "task": "logos",
+      "workflowStatus": "success",
+      "observedAt": "2026-12-14T04:10:43.105858+00:00",
+      "rateLimitWaits": {
+        "serverHints": 0,
+        "clientFallbacks": 0,
+        "deferredQueries": 0
+      },
+      "requests": 2,
+      "retries": 0,
+      "httpStatuses": {
+        "200": 1,
+        "429": 1
+      },
+      "outcomes": {
+        "response": 1,
+        "rate_limited": 1
+      },
+      "stages": {
+        "logos": 2
+      },
+      "detailEndpoints": {},
+      "queries": {},
+      "searchTransport": {},
+      "cooldowns": {
+        "linkedin.com": {
+          "cooldownUntil": 1797221505.303988,
+          "stopUntil": 1797221505.303988,
+          "reason": "HTTP 429"
+        }
+      },
+      "livenessTransport": {},
+      "logos": {
+        "candidates": 2,
+        "downloaded": 0,
+        "missing": 2,
+        "placeholders": 0,
+        "blocked": 1,
+        "reusedSources": 0,
+        "httpRetries": 0,
+        "stoppedReason": "RSS logo HTTP 429 deferred to the next publication; cooldown 62.3s",
         "deferred": 0
       }
     }
