@@ -317,3 +317,36 @@ test('talent pool is not a concrete vacancy, even with apparent managerial dutie
  });
  assert.deepEqual(rows.map(x=>x.code),['talent_pool','essence']);
 });
+
+test('objective setting for direct reports and compact minimum in long bullet survive cleaning',()=>{
+ const title='Head of Finance Operations';
+ const task='Lead the team to deliver custody settlement.';
+ const people='Sets and aligns job descriptions and objectives for direct reports and provides performance feedback.';
+ const exp='Market Knowledge: understand securities services. Minimum15 years + of relevant experience';
+ const input=prepare({roleContext:{title},jevInput:{jd_text:task},descriptionText:[task,people,exp].join('\n')});
+ const rows=validate(resolveSources(draft(),input),input).claims;
+ const team=rows.find(x=>x.axis==='team');
+ assert.equal(team.code,'people_manager');
+ assert.equal(team.evidence[0].quote,people);
+ const gate=rows.find(x=>x.axis==='requirement');
+ assert.equal(gate.code,'mandatory');
+ assert.equal(gate.text,'至少15年相关经验');
+ assert.equal(gate.evidence[0].quote,exp);
+});
+test('infer AMC from mandate and portfolio stakeholders together, never from initials alone',()=>{
+ const jd=['Lead the team to deliver end-to-end middle office operations.','Partner with portfolio managers.',
+ 'Oversee offshored activity and ensure standards.','Manage process improvement projects.'];
+ const rows=report(jd,{value:{zh:'积累跨境基金清算体系建设经验',ids:['b1','b4']}},'AMC Middle Office');
+ assert.equal(codeOf(rows,'team'),'team_lead');
+ assert.equal(codeOf(rows,'business'),'asset_management');
+ assert.equal(codeOf(rows,'risk'),'dependency');
+ assert.doesNotMatch(rows.find(x=>x.code==='career_capital').text,/跨境/);
+ assert.equal(codeOf(report(jd.slice(0,1),{},'AMC Middle Office'),'business'),undefined);
+});
+test('APAC production support plus backup distinguishes coverage from confirmed overtime',()=>{
+ const rows=report(['Provide production data support during APAC hours and backup support for global teams.',
+ '5+ years of experience in financial services, data management, data analysis, or related areas.']);
+ assert.equal(codeOf(rows,'risk'),'coverage');
+ assert.match(rows.find(x=>x.axis==='requirement').text,/数据分析.*5年以上/);
+ assert.equal(codeOf(report(['Support APAC data feeds and operations.']),'risk'),undefined);
+});
