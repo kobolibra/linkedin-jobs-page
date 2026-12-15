@@ -627,7 +627,7 @@ async function mobileDisclosure(browser,engine){
   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
   assert.match(await body.innerText(),/Institutional client services/);
   await page.route('**/api/role-intelligence/analyze',route=>route.fulfill({json:{analysis:{
-   taxonomyVersion:'ri-8.1.0',model:'gemini-3.5-flash-lite',claims:[
+   taxonomyVersion:'ri-8.2.0',model:'gemini-3.5-flash-lite',claims:[
     {axis:'insight',code:'essence',label:'岗位本质',text:'服务机构客户',evidence:[{id:'b1',quote:'Institutional client services'}]},
     {axis:'business',code:'securities_services',label:'Securities Services',evidence:[{id:'b1',quote:'Institutional client services'}]},
     {axis:'role',code:'OP2_securities_fund_services',label:'Securities & Fund Operations',evidence:[{id:'b2',quote:'Coordinate custody settlement for clients.'}]},

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {validate,generate,prepare,requestBody,MODEL,cached,axes,resolveSources} from '../role-intelligence.mjs';
+import {validate,generate,prepare,requestBody,MODEL,cached,axes,resolveSources,decisionBrief} from '../role-intelligence.mjs';
 import {analyze} from '../worker.js';
 import {jdShard} from './build_jd_shards.mjs';
 
@@ -349,4 +349,34 @@ test('APAC production support plus backup distinguishes coverage from confirmed 
  assert.equal(codeOf(rows,'risk'),'coverage');
  assert.match(rows.find(x=>x.axis==='requirement').text,/数据分析.*5年以上/);
  assert.equal(codeOf(report(['Support APAC data feeds and operations.']),'risk'),undefined);
+});
+
+test('paired mandate evidence restores value on an existing result without a provider call',async()=>{
+ const lines=['Accountable for end-to-end delivery of custody and clearing operations.',
+  'Set objectives for direct reports and give feedback.',
+  'Acts as escalation point for country level operational incidents.'];
+ const input=prepare({descriptionText:lines.join('\n')});
+ const old={taxonomyVersion:'ri-8.1.0',claims:report(lines,{role:{code:'OP2',ids:['b1']},
+   duty:{code:'own',zh:'对日常证券交付结果负责',ids:['b1']}})};
+ const env={AUTH_DB:{prepare(){return {run(){},bind(){return this},first(){return {payload:JSON.stringify(old)}}}}}};
+ const r=await cached(input,env,()=>assert.fail('cache hit must not invoke provider'));
+ assert.equal(r.cacheHit,true);
+ assert.equal(r.taxonomyVersion,'ri-8.2.0');
+ assert.deepEqual(r.claims.find(x=>x.code==='career_capital').evidence.map(x=>x.id),['b1','b2']);
+ assert.equal(r.claims.find(x=>x.axis==='duty').evidence[1].id,'b3');
+ assert.deepEqual(decisionBrief(r,input),r);
+});
+test('do not inflate product breadth, invent HR authority or drop explicit licensing',()=>{
+ const lines=['Lead the team in end-to-end middle office operations, settlement and asset servicing.',
+  'Perform process improvement and design new procedures.',
+  'Oversee outsourced services.','Hold AMAC qualification.'];
+ const input=prepare({descriptionText:lines.join('\n')});
+ const claims=report(lines,{role:{code:'OP2',ids:['b1']},duty:{code:'own',zh:'带队处理日常交收任务',ids:['b1']},
+   value:{zh:'主导全品类运营与复杂交付工作。',ids:['b2']},verify:{zh:'直接下属数量是多少？',ids:['b1']}});
+ const r=decisionBrief({claims},input);
+ assert.match(r.claims.find(x=>x.code==='career_capital').text,/流程设计/);
+ assert.ok(!r.claims.some(x=>x.text.includes('全品类')));
+ assert.match(r.claims.find(x=>x.code==='verify').text,/是否/);
+ assert.equal(r.claims.find(x=>x.code==='licence').evidence[0].id,'b4');
+ assert.deepEqual(decisionBrief(r,input),r);
 });
