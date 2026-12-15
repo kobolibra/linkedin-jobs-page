@@ -1,6 +1,6 @@
 import {ROLE_ARCHETYPE_LABELS, ACTIVITY_LABELS, BUSINESS_LINES, EXPLICIT_BUSINESS_TITLE_RULES, LEADERSHIP_LABELS} from './jev-taxonomy.mjs';
 
-export const VERSION='ri-8.1.0';
+export const VERSION='ri-8.2.0';
 export const MODEL='gemini-3.5-flash-lite';
 export const ROUTE=[MODEL,'gemini-3.8-flash','gemini-4-hydrogen'];
 const roles={
@@ -577,10 +577,84 @@ export async function generate(input,key,send=fetch,budgets=[8500,9000,10000]){
    }finally{clearTimeout(timer);}
  }
 }
+// Apply the same evidence checks on a fresh result and on a compatible 8.1
+// cache hit. No second model call. Only use paired, present-tense job evidence.
+export function decisionBrief(result,input){
+ const rows=result.claims.map(r=>({...r}));
+ if(rows.some(x=>['multi_role','non_job','talent_pool'].includes(x.code)))return {...result,taxonomyVersion:VERSION};
+ const find=code=>rows.find(r=>r.code===code);
+ const entries=Object.entries(input.blocks);
+ const evidence=(re,predicate=current)=>{
+   const pair=entries.find(([,b])=>predicate(b)&&re.test(b.text));
+   return pair&&{id:pair[0],quote:pair[1].text};
+ };
+ const distinct=(...refs)=>[...new Map(refs.filter(Boolean).map(r=>[r.id,r])).values()];
+ const set=(axis,code,text,refs)=>{
+   const existing=find(code);
+   const row={axis,code,text,label:translations[code]||labels[axis],group:labels[axis],
+     state:axis==='insight'?'研判':'原文依据',evidence:distinct(...refs)};
+   if(existing)Object.assign(existing,row);
+   else rows.push(row);
+ };
+ const role=rows.find(x=>x.axis==='role')?.code||'';
+ const value=find('career_capital');
+ const team=find('people_manager')||find('manager_of_managers');
+ const work=rows.find(x=>x.axis==='duty');
+ const q=value?.evidence.map(e=>e.quote).join(' ')||'';
+ const unsupported=value&&(
+   /全品类|所有品类|全产品线/.test(value.text)&&!/all (?:products|asset classes)|全品类|全部产品/i.test(q)||
+   /跨境/.test(value.text)&&!/cross.border|跨境/i.test(q)||
+   /投决权|投资决策权/.test(value.text)&&!cues.investment_discretion.test(q)
+ );
+ const settlement=evidence(/custody and clearing operations|托管与清算运营|托管清算/i);
+ const middle=evidence(/end.to.end middle office|端到端中台/i);
+ const change=evidence(/process improvement|implement new procedures|流程改进|实施新程序/i);
+ const control=evidence(/operational (?:risks?|controls?)|control environment|运营风险|控制环境/i);
+ const feeds=evidence(/monitor.{0,25}data feeds|监控.{0,10}数据源/i);
+ const requirements=evidence(/analy[sz].{0,40}requirements|分析.{0,10}需求/i);
+ const operations=/^OP[256]_/.test(role);
+ if(operations&&team&&settlement&&/accountable|responsible|负责/i.test(settlement.quote)){
+   set('insight','career_capital','既对托管清算结果负责，又直接管理人员，可积累通过团队分工和绩效管理改善交付的经验。',[settlement,team.evidence[0]]);
+ }else if(operations&&middle&&change){
+   set('insight','career_capital','既做中台日常运营，也负责流程改造，有机会把一线交收经验转为流程设计能力。',[middle,change]);
+ }else if(!value||unsupported){
+   if(/^TE[58]_/.test(role)&&feeds&&requirements){
+     set('insight','career_capital','从业务需求分析到生产数据监控，可积累把业务规则落实到数据质量检查的经验。',[requirements,feeds]);
+   }else if(operations&&settlement&&control){
+     set('insight','career_capital','同时接触托管清算与运营控制，可积累从交易处理到交收风险管理的经验。',[settlement,control]);
+   }else if(unsupported)rows.splice(rows.indexOf(value),1);
+ }
+ if(work&&operations){
+   const escalation=evidence(/escalation point for (?:country|market)|负责.{0,6}升级处理/i);
+   const vendors=evidence(/oversee.{0,35}outsourced|监督.{0,12}外包/i);
+   if(settlement&&escalation&&/accountable|responsible|负责/i.test(settlement.quote)){
+     set('duty',work.code,'统筹托管清算交付，接手升级的运营问题并跟进解决。',[settlement,escalation]);
+   }else if(middle&&vendors&&broadMiddleOffice(middle.quote)&&/lead|领导/i.test(middle.quote)){
+     set('duty',work.code,'带队完成交易结算、现金清算及资产服务，并监督外包环节的交付。',[middle,vendors]);
+   }
+ }
+ const ask=find('verify');
+ if(ask&&find('team_lead')&&/直属下属|直接下属|编制规模/.test(ask.text)){
+   ask.text='该岗位是否直接负责下属的绩效考核？';
+   ask.evidence=find('team_lead').evidence;
+ }
+ const licence=evidence(/\bhold (?:a |an )?AMAC qualification\b|持有基金(?:业)?从业资格/i,
+   b=>b.section!=='metadata'&&!/not |optional|preferred|preferable|优先|无需|加分/i.test(b.text));
+ if(licence&&!rows.some(x=>['requirement','condition'].includes(x.axis)&&/AMAC|基金(?:业)?从业/i.test(x.text))){
+   const gates=rows.filter(x=>['requirement','condition'].includes(x.axis));
+   const preference=gates.find(x=>x.code==='preferred');
+   if(gates.length>=3&&preference)rows.splice(rows.indexOf(preference),1);
+   if(gates.length<3||preference)set('condition','licence','持有基金从业资格。',[licence]);
+ }
+ return {...result,claims:rows,taxonomyVersion:VERSION};
+}
+// Input, generation schema and validation match 8.1. Only the decision
+// rendering has changed. Invalidate both versions on any generator change.
+const GENERATION_VERSION='ri-8.1.0';
 const pending=new Map();
 export async function cached(input,env,run=generate){
  const db=env.AUTH_DB;
- const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([VERSION,ROUTE,input])));
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([GENERATION_VERSION,ROUTE,input])));
  const id=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
  if(pending.has(id))return pending.get(id);
  const task=(async()=>{
@@ -589,10 +663,10 @@ export async function cached(input,env,run=generate){
    try{
    await db.prepare('CREATE TABLE IF NOT EXISTS role_cache_v6 (id TEXT PRIMARY KEY, payload TEXT NOT NULL, expires INTEGER NOT NULL)').run();
    const hit=await db.prepare('SELECT payload FROM role_cache_v6 WHERE id=? AND expires>?').bind(id,now).first();
-   if(hit)return {...JSON.parse(hit.payload),cacheHit:true};
+   if(hit)return decisionBrief({...JSON.parse(hit.payload),cacheHit:true},input);
    }catch{storage=false;console.warn('role_cache_read_failed');}
    if(!env.GEMINI_API_KEY)throw Error('configuration');
-   const analysis=await run(input,env.GEMINI_API_KEY);
+   const analysis=decisionBrief(await run(input,env.GEMINI_API_KEY),input);
    if(storage)try{
    await db.prepare('INSERT OR REPLACE INTO role_cache_v6 VALUES (?,?,?)').bind(id,JSON.stringify(analysis),now+90*86400000).run();
    await db.prepare('DELETE FROM role_cache_v6 WHERE expires<=?').bind(now).run();
