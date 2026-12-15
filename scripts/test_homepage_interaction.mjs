@@ -627,14 +627,23 @@ async function mobileDisclosure(browser,engine){
   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
   assert.match(await body.innerText(),/Institutional client services/);
   await page.route('**/api/role-intelligence/analyze',route=>route.fulfill({json:{analysis:{
-   taxonomyVersion:'ri-7.2.0',model:'gemini-3.5-flash-lite',claims:[
-    {axis:'insight',code:'essence',label:'职位本质',text:'服务机构客户',evidence:[{id:'b1',quote:'Institutional client services'}]}
+   taxonomyVersion:'ri-8.0.0',model:'gemini-3.5-flash-lite',claims:[
+    {axis:'insight',code:'essence',label:'岗位本质',text:'服务机构客户',evidence:[{id:'b1',quote:'Institutional client services'}]},
+    {axis:'business',code:'securities_services',label:'Securities Services',evidence:[{id:'b1',quote:'Institutional client services'}]},
+    {axis:'role',code:'OP2_securities_fund_services',label:'Securities & Fund Operations',evidence:[{id:'b2',quote:'Coordinate custody settlement for clients.'}]},
+    {axis:'duty',code:'coordinate',label:'协调',text:'协调托管客户的交收流程',evidence:[{id:'b2',quote:'Coordinate custody settlement for clients.'}]},
+    {axis:'insight',code:'career_capital',text:'可积累托管交收协调经验',evidence:[{id:'b2',quote:'Coordinate custody settlement for clients.'}]}
    ]}}}));
   const request=page.waitForRequest(r=>r.url().endsWith('/api/role-intelligence/analyze'));
   await action.tap();
   assert.deepEqual((await request).postDataJSON(),{jobId:await card.getAttribute('data-id')});
-  await card.locator('.ri-row summary').tap();
-  await card.locator('.ri-row blockquote').waitFor();
+  const brief=card.locator('.ri');
+  await brief.waitFor();
+  for(const label of ['岗位本质','业务条线','核心职能','核心职责','团队管理','职位价值','岗位风险'])assert.ok((await brief.innerText()).includes(label),label);
+  assert.ok(await brief.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await card.locator('.ri-value summary').tap();
+  await card.locator('.ri-value blockquote').waitFor();
+  assert.match(await card.locator('.ri-value blockquote').innerText(),/custody settlement/);
   assert.ok(await card.evaluate(c=>c.querySelector('.ri').getBoundingClientRect().bottom<=c.querySelector('.job-jd-text').getBoundingClientRect().top));
   await toggle.tap();
   await action.waitFor({state:'hidden'});

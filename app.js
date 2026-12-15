@@ -156,8 +156,8 @@ function loadJdDetails(id){
   }
   return jdDetailsPromises.get(shard);
 }
-const ROLE_CACHE_KEY="linkedin-role-intelligence-v72";
-const ROLE_TAXONOMY_VERSION="ri-7.2.0";
+const ROLE_CACHE_KEY="linkedin-role-intelligence-v80";
+const ROLE_TAXONOMY_VERSION="ri-8.0.0";
 const ROLE_CACHE_MAX_ENTRIES=400;
 const ROLE_API_ENDPOINT="/api/role-intelligence/analyze";
 function readRoleAnalysisCache(){try{const value=JSON.parse(storageGet(ROLE_CACHE_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch{return {};}}
@@ -174,27 +174,38 @@ function rolePayload(raw){return raw.analysis;}
 const roleText=value=>esc(String(value||""));
 function renderRoleAnalysisResult(container,result){
   const rows=result.claims;
-  const show=row=>'<details class="ri-row"><summary><span>'+roleText(row.label)+'</span><span>'+roleText(row.text)+' <small>'+row.evidence.length+' 条原文</small></span></summary>'+
-    row.evidence.map(e=>'<blockquote><b>'+roleText(e.id)+'</b> '+roleText(e.quote)+'</blockquote>').join('')+'</details>';
-  const find=key=>rows.find(x=>x.code===key);
-  const essence=find("essence");
-  const tags=rows.filter(x=>["role","business"].includes(x.axis));
-  const remit=rows.filter(x=>["authority","duty"].includes(x.axis)&&x.text!==essence?.text);
+  const axis=name=>rows.find(x=>x.axis===name);
+  const find=code=>rows.find(x=>x.code===code);
+  const show=(row,label=row?.label,value=row?.text,kind="")=>{
+    const refs=row?.evidence||[];
+    const captions='<span>'+roleText(label)+'</span><span>'+roleText(value);
+    if(!refs.length)return '<div class="ri-empty">'+captions+'</span></div>';
+    return '<details class="ri-row '+kind+'"><summary>'+captions+
+      ' <small>'+refs.length+' 条原文</small></span></summary>'+
+      refs.map(e=>'<blockquote><b>'+roleText(e.id)+'</b> '+roleText(e.quote)+'</blockquote>').join('')+'</details>';
+  };
+  const posting=axis("posting"),essence=find("essence"),role=axis("role"),business=axis("business");
+  const duty=axis("duty"),power=axis("authority"),team=axis("team"),value=find("career_capital");
+  const risks=rows.filter(x=>x.axis==="risk"),question=find("verify");
   const gates=rows.filter(x=>["condition","requirement"].includes(x.axis));
-  const question=find("verify"),proof=find("proof");
-  const posting=rows.find(x=>x.axis==="posting"&&x.code!=="vacancy");
-  const tag=r=>'<details class="ri-tag"><summary>'+roleText(r.axis==="role"?"职能 · ":"业务 · ")+roleText(r.label)+'</summary>'+r.evidence.map(e=>'<blockquote>'+roleText(e.quote)+'</blockquote>').join("")+'</details>';
   const model=({"gemini-3.5-flash-lite":"Gemini 3.5 Flash-Lite","gemini-3.8-flash":"Gemini 3.8 Flash","gemini-4-hydrogen":"Gemini 4 Hydrogen"})[result.model]||"Gemini";
+  const generic=["multi_role","talent_pool","non_job"].includes(posting?.code);
+  const intro=(posting?show(posting,"招聘类型",posting.label):"")+(essence?show(essence,"岗位本质",essence.text,"ri-lead"):"");
+  const position=show(business,"业务条线",business?.label||"具体服务条线未披露")+
+    show(role,"核心职能",role?.label||"职责不足以判定职能");
+  const work=show(duty,"核心职责",duty?duty.label+" · "+duty.text:"具体交付边界未明确")+
+    (power?show(power,"明确权责",power.label):"")+
+    show(team,"团队管理",team?.text||"未明确是否有直属下属或考核权");
+  const judgement=show(value,"职位价值",value?.text||"职责证据不足，暂不判断职业积累","ri-value")+
+    (risks.length?risks.map(r=>show(r,"岗位风险",r.text,"ri-risk")).join(""):show(null,"岗位风险","原文未证实具体用工或履职约束"))+
+    (question?show(question,"关键追问"):"");
   container.innerHTML='<div class="ri"><header>职位解读 <small>'+roleText(model)+'</small></header>'+
-   (result.truncated?'<p>仅分析已保留的正文。</p>':'')+
-   (result.conflict?'<p>合同期限有冲突，请核对原文。</p>':'')+
-   (posting?show(posting):"")+(essence?show(essence):"")+tags.map(tag).join("")+
-   remit.map(show).join("")+
-   (gates.length?'<div class="ri-section">申请条件</div>'+gates.map(show).join(""):"")+
-   (proof||question?'<div class="ri-section">面试准备</div>':"")+
-   (proof?show(proof):"")+
-   (question?show({...question,label:"值得追问"}):"")+
-   '<footer>点按结论查看原文</footer></div>';
+    (result.truncated?'<p>仅分析已保留的正文。</p>':'')+
+    (result.conflict?'<p>合同期限有冲突，请核对原文。</p>':'')+
+    intro+(generic?"":'<div class="ri-position">'+position+'</div>'+work+
+      '<div class="ri-section">价值与风险 <small>基于 JD 的研判</small></div>'+judgement+
+      (gates.length?'<div class="ri-section">申请条件</div>'+gates.map(r=>show(r)).join(""):""))+
+    '<footer>点按结论查看原文</footer></div>';
   container.querySelector(".ri").addEventListener("click",event=>event.stopPropagation());
   container.hidden=false;
 }
@@ -246,7 +257,7 @@ async function runRoleAnalysis(card){
     if(!text||text.trim().length<40){showRoleAnalysisError(panel,"This posting does not contain enough description text to analyse.");return;}
     const requestData=roleRequestData(card,entry),fingerprint=await jdFingerprint(JSON.stringify(requestData)),cache=readRoleAnalysisCache(),record=cache[id];
     if(record?.taxonomyVersion===ROLE_TAXONOMY_VERSION&&record.jdFingerprint===fingerprint&&record.result){renderRoleAnalysisResult(panel,record.result,record.analyzedAt);button?.classList.add("is-cached");return;}
-    showRoleAnalysisStatus(panel,"正在提炼岗位职责和申请门槛…");
+    showRoleAnalysisStatus(panel,"正在核对业务条线、职责和管理权限…");
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),35000);
     const progress=setTimeout(()=>showRoleWait(panel,text,"正在核对证据，先看原文中的要求。"),4000);
     let response,payload;
