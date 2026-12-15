@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-15T04:11:00.681049+00:00",
+    "checkedAt": "2026-12-15T10:02:47.480705+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-15T04:10:59.350941+00:00",
+    "checkedAt": "2026-12-15T10:02:44.638117+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15103,5 +15103,65 @@
         "deferred": true
       }
     ]
+  },
+  "alpha ladder wealthx": {
+    "name": "Alpha Ladder WealthX",
+    "checkedAt": "2026-12-15T10:02:31.197120+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "882df190e3995ec2bfb365d4.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGtlXKAdIBp1g/company-logo_100_100/B56aD8UdzWHUAM-/0/1790939618854/alphaladderfinance_logo?e=2147483647&v=beta&t=KoYiMYbxPE_jC812hEueUcmfJDo49shzbJe_HoOIqXQ",
+    "companyUrl": "https://www.linkedin.com/company/alphaladderwealthx",
+    "sourceJobId": "4501444174"
+  },
+  "cbtw banking and finance": {
+    "name": "CBTW Banking and Finance",
+    "checkedAt": "2026-12-15T10:02:32.681570+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "abc7a3c9723473e917ac3159.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEPXr1VBAc7uA/img-crop_100/B56ZkERiN8HAAQ-/0/1756713330812?e=2147483647&v=beta&t=4uctitAEMXeWRjwdZ9Uuq6gOeZKVL_FLOFoiFnXdEzM",
+    "companyUrl": "https://sg.linkedin.com/company/cbtw-banking-technology-solutions",
+    "sourceJobId": "4502641066"
+  },
+  "chg": {
+    "name": "CHG",
+    "checkedAt": "2026-12-15T10:02:35.608614+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/chiron-healthcare-group-limited",
+    "sourceJobId": "4501428742"
+  },
+  "hengdian group capital (hgc)": {
+    "name": "Hengdian Group Capital (HgC)",
+    "checkedAt": "2026-12-15T10:02:38.672236+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "f9857e521c369ffc5e277ae6.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEYHGoe9tyfsg/company-logo_100_100/company-logo_100_100/0/1695014688864/_logo?e=2147483647&v=beta&t=9HqBwbjUqVmNcuHLrzkMbQ9sZREQ8G5NRPTeb5y3_8c",
+    "companyUrl": "https://cn.linkedin.com/company/%E6%A8%AA%E5%BA%97%E8%B5%84%E6%9C%AC",
+    "sourceJobId": "4501437138"
+  },
+  "seb": {
+    "name": "SEB",
+    "checkedAt": "2026-12-15T10:02:41.819575+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "2be3efcc285d00c190428cac.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQHlSX6GlUjTDw/company-logo_100_100/B4DZY5lPAVHAAk-/0/1744722784645/seb_logo?e=2147483647&v=beta&t=WsUL4EIBZ-gbSRP46NIdLy2TI2E1PQQjgbQpReBSP7Y",
+    "companyUrl": "https://se.linkedin.com/company/seb",
+    "sourceJobId": "4502624747"
   }
 }
