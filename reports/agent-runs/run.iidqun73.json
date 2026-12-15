@@ -6,7 +6,7 @@
   "branch": "main",
   "startedAt": "2026-12-15T04:05:55.606700+00:00",
   "codeCommit": "2200e553e94c9f2fa95004f6fea3e6957d7631b4",
-  "dataCommit": "578213f312d43fc9431ef754071ad7450d07626b",
+  "dataCommit": "a219ea314c05f953b719de5ee092d4011374435f",
   "checkout": "/workspace/next-journey-runs/run.iidqun73/repo",
   "pythonExecutable": "/root/.pyenv/versions/3.14.8/bin/python3",
   "events": [
@@ -38,6 +38,22 @@
       "argumentsSha256": "2ed6b5ab943568b0ef309283fc95231f6eb0d3dc09b526e886bbb6b069baa547",
       "exitCode": 0,
       "finishedAt": "2026-12-15T04:06:10.856536+00:00"
+    },
+    {
+      "step": "apply-review",
+      "startedAt": "2026-12-15T04:09:59.770091+00:00",
+      "dataCommit": "578213f312d43fc9431ef754071ad7450d07626b",
+      "executable": "/root/.pyenv/versions/3.14.8/bin/python3",
+      "script": "/workspace/next-journey-runs/run.iidqun73/repo/scripts/apply_company_review.py",
+      "argumentFlags": [
+        "--queue",
+        "--code-commit",
+        "--date",
+        "--results"
+      ],
+      "argumentsSha256": "6c557d8624a6947e653b763d4be1458e06b24b71ef31ec9eba5d507dd3c317c2",
+      "exitCode": 0,
+      "finishedAt": "2026-12-15T04:10:15.374952+00:00"
     }
   ],
   "scripts": [
@@ -87,5 +103,7 @@
     }
   ],
   "preparedAt": "2026-12-15T04:06:13.232757+00:00",
-  "auditPublishedAt": "2026-12-15T04:06:13.280516+00:00"
+  "auditPublishedAt": "2026-12-15T04:10:27.750192+00:00",
+  "publicationState": "pending",
+  "finishedAt": "2026-12-15T04:10:27.729113+00:00"
 }
