@@ -5,55 +5,49 @@
     {
       "company": "中电科(天津)网络信息安全有限公司",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-14T10:01:42.454Z"
-    },
-    {
-      "company": "KVB Global",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "网络安全/数据安全",
       "pushTime": "2026-12-14T10:01:42.454Z"
     },
     {
       "company": "Singapore Post",
       "category": "target",
-      "reason": "待查证",
+      "reason": "邮政/电商物流",
       "pushTime": "2026-12-14T10:01:42.454Z"
     },
     {
       "company": "Asana",
       "category": "target",
-      "reason": "待查证",
+      "reason": "企业协作/工作管理软件",
       "pushTime": "2026-12-14T10:01:42.454Z"
     },
     {
       "company": "HighBlock",
       "category": "target",
-      "reason": "待查证",
+      "reason": "加密货币/数字资产交易",
       "pushTime": "2026-12-14T16:01:30.237Z"
     },
     {
       "company": "Pall - Aerospace",
       "category": "target",
-      "reason": "待查证",
+      "reason": "航空航天过滤/分离",
       "pushTime": "2026-12-14T16:01:30.237Z"
     },
     {
       "company": "Nomad Temporary Housing",
       "category": "target",
-      "reason": "待查证",
+      "reason": "企业临时住房/短期住宿服务",
       "pushTime": "2026-12-14T22:02:33.175Z"
     },
     {
       "company": "Castlery",
       "category": "target",
-      "reason": "待查证",
+      "reason": "家具零售/家居电商",
       "pushTime": "2026-12-14T22:02:33.175Z"
     },
     {
       "company": "CETL MOTOR",
       "category": "target",
-      "reason": "待查证",
+      "reason": "新能源汽车电机/电驱动系统",
       "pushTime": "2026-12-15T04:01:37.694Z"
     }
   ],
@@ -261,10 +255,16 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-15T04:01:37.694Z"
+    },
+    {
+      "company": "KVB Global",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-14T10:01:42.454Z"
     }
   ],
-  "total_target": 9,
-  "total_excluded": 34,
+  "total_target": 8,
+  "total_excluded": 35,
   "total_today_jobs": 105,
   "total_all_jobs": 16098
 }

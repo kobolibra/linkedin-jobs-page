@@ -6,260 +6,17 @@
     "indexJobs": 16098,
     "websiteJobs": 6154,
     "trackedCompanies": 450,
-    "reviewQueue": 9,
+    "reviewQueue": 0,
     "deferredCompanies": 7,
     "deferredByStatus": {
       "inconclusive": 7
     },
-    "queueByStatus": {
-      "not_started": 9
-    },
-    "queueBySource": {
-      "unlisted": 9
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "CETL MOTOR",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 3,
-      "websiteJobsForKey": 3,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-15",
-      "observedFirstOn": "2026-12-15",
-      "observedLastOn": "2026-12-15",
-      "observedJobIds": [
-        "4500354784",
-        "4500358678",
-        "4500363471"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500354784",
-        "4500358678",
-        "4500363471"
-      ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
-    },
-    {
-      "company": "Asana",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-15",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4499931602"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499931602"
-      ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
-    },
-    {
-      "company": "Castlery",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-15",
-      "observedFirstOn": "2026-12-15",
-      "observedLastOn": "2026-12-15",
-      "observedJobIds": [
-        "4501925971"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501925971"
-      ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
-    },
-    {
-      "company": "HighBlock",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-15",
-      "observedFirstOn": "2026-12-15",
-      "observedLastOn": "2026-12-15",
-      "observedJobIds": [
-        "4501241265"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501241265"
-      ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
-    },
-    {
-      "company": "KVB Global",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-15",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-15",
-      "observedJobIds": [
-        "4499940344"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499940344"
-      ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
-    },
-    {
-      "company": "Nomad Temporary Housing",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-15",
-      "observedFirstOn": "2026-12-15",
-      "observedLastOn": "2026-12-15",
-      "observedJobIds": [
-        "4500944826"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500944826"
-      ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
-    },
-    {
-      "company": "Pall - Aerospace",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-15",
-      "observedFirstOn": "2026-12-15",
-      "observedLastOn": "2026-12-15",
-      "observedJobIds": [
-        "4501977027"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501977027"
-      ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
-    },
-    {
-      "company": "Singapore Post",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-15",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4501341408"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501341408"
-      ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
-    },
-    {
-      "company": "中电科(天津)网络信息安全有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-15",
-      "observedFirstOn": "2026-12-14",
-      "observedLastOn": "2026-12-14",
-      "observedJobIds": [
-        "4499932451"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499932451"
-      ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -2888,20 +2645,38 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "企业协作/工作管理软件",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-15",
       "observedFirstOn": "2026-12-14",
       "observedLastOn": "2026-12-14",
       "observedJobIds": [
         "4499931602"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499931602"
+      ],
       "candidateJobIds": [
         "4499931602"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "queries": [
+        "WebSearch: Asana work management software company headquarters"
+      ],
+      "lastReviewedOn": "2026-12-15",
+      "identityStatus": "confirmed",
+      "industry": "企业协作/工作管理软件",
+      "industryEvidence": [
+        {
+          "url": "https://asana.com/company",
+          "note": "官网确认 Asana, Inc. 为工作管理（Work Management）SaaS 软件公司，总部旧金山，属非目标行业（企业软件），非金融/金融科技/招聘服务。"
+        },
+        {
+          "url": "https://asana.gcs-web.com/node/11791/html",
+          "note": "SEC 10-K 披露 Asana, Inc. 于 2008 年在特拉华州注册成立，主营工作管理软件。"
+        }
+      ]
     },
     {
       "company": "Ascendant Globalcredit Group",
@@ -5121,20 +4896,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "家具零售/家居电商",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-15",
       "observedFirstOn": "2026-12-15",
       "observedLastOn": "2026-12-15",
       "observedJobIds": [
         "4501925971"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501925971"
+      ],
       "candidateJobIds": [
         "4501925971"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "queries": [
+        "WebSearch: Castlery Singapore online furniture company"
+      ],
+      "lastReviewedOn": "2026-12-15",
+      "identityStatus": "confirmed",
+      "industry": "家具零售/家居电商",
+      "industryEvidence": [
+        {
+          "url": "https://castlery.co/",
+          "note": "官网确认 Castlery 为新加坡家具零售商（2013 年成立），设计并销售现代家具与家居用品，属非目标行业（家具零售），非金融/金融科技/招聘服务。"
+        }
+      ]
     },
     {
       "company": "Cathay Service Subsidiaries",
@@ -5227,9 +5016,9 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "新能源汽车电机/电驱动系统",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-15",
       "observedFirstOn": "2026-12-15",
       "observedLastOn": "2026-12-15",
@@ -5238,13 +5027,35 @@
         "4500358678",
         "4500363471"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500354784",
+        "4500358678",
+        "4500363471"
+      ],
       "candidateJobIds": [
         "4500354784",
         "4500358678",
         "4500363471"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "queries": [
+        "WebSearch: \"CETL MOTOR\" company 自动驾驶 OR 智能驾驶 OR 大模型",
+        "WebSearch: \"CETL MOTOR\"",
+        "WebFetch: https://cetlmotor.com/"
+      ],
+      "lastReviewedOn": "2026-12-15",
+      "identityStatus": "confirmed",
+      "industry": "新能源汽车电机/电驱动系统",
+      "industryEvidence": [
+        {
+          "url": "https://cetlmotor.com/",
+          "note": "官网确认为宁德时代电机科技有限公司（品牌 cETL），主营永磁驱动电机、新能源汽车驱动电机及新能源船艇电推系统，属非目标行业（电机制造），非金融/金融科技/招聘服务。"
+        },
+        {
+          "url": "https://cetlmotor.com/newsinfo/3113241.html",
+          "note": "官网新闻明确「宁德时代电机专注于高性能驱动电机及新能源领域专用电机的研发、制造与销售」，产品覆盖新能源汽车主驱电机、船舶推进电机、工业电机及驱动系统总成。"
+        }
+      ]
     },
     {
       "company": "CFTE - Centre for Finance, Technology and Entrepreneurship",
@@ -10216,20 +10027,41 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "加密货币/数字资产交易",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-15",
       "observedFirstOn": "2026-12-15",
       "observedLastOn": "2026-12-15",
       "observedJobIds": [
         "4501241265"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501241265"
+      ],
       "candidateJobIds": [
         "4501241265"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "queries": [
+        "WebSearch: HighBlock bitv Hong Kong company crypto OR 基金结算",
+        "WebSearch: \"highblock-bitv\" OR \"HighBlock\" 香港 公司",
+        "WebSearch: \"HighBlock Capital Limited\" Hong Kong",
+        "WebSearch: highblock.com OR \"highblock\" crypto exchange OR tokenized securities OR digital asset settlement"
+      ],
+      "lastReviewedOn": "2026-12-15",
+      "identityStatus": "confirmed",
+      "industry": "加密货币/数字资产交易",
+      "industryEvidence": [
+        {
+          "url": "https://a.foresightnews.pro/article/detail/59688",
+          "note": "报道确认 Highblock Limited（HighBlock Capital Limited，香港）由国际数字资产交易平台前高管创立，在香港持牌从事区块链量化交易及数字资产投资组合管理，属加密货币/区块链目标公司。"
+        },
+        {
+          "url": "https://m.offertoday.com/hk/job/J9h-ElOfTSW9NKRdhWbt9Q==",
+          "note": "其招聘信息确认 HighBlock 正在申请香港虚拟资产交易平台（VATP）牌照，开发合规加密交易与托管方案，并涉足 DeFi 与 RWA 代币化，属加密货币/区块链行业。"
+        }
+      ]
     },
     {
       "company": "Himension Capital",
@@ -12663,21 +12495,55 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "KVB Global",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://kvbgc.com/cn/about",
+          "reviewedOn": "2026-12-15",
+          "note": "官网确认 KVB Global（KVB Global Capital/昆仑国际）为跨境金融解决方案提供商，主营智能外汇风险管理、跨境支付、虚拟账户、贸易融资，持有 AFSL、货币服务、MPI、FSPR、MSB 等 11+ 监管牌照，属金融/金融科技目标行业，自营招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-15",
       "observedFirstOn": "2026-12-14",
       "observedLastOn": "2026-12-15",
       "observedJobIds": [
         "4499940344"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499940344"
+      ],
       "candidateJobIds": [
         "4499940344"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "queries": [
+        "WebSearch: KVB Global KVB昆仑国际 金融 外汇 公司",
+        "WebSearch: KVB Global Capital Limited HKEX licensed corporation forex",
+        "WebFetch: https://kvbgc.com/cn/about"
+      ],
+      "lastReviewedOn": "2026-12-15",
+      "identityStatus": "confirmed",
+      "industry": "跨境支付/外汇金融服务",
+      "industryEvidence": [
+        {
+          "url": "https://kvbgc.com/cn/about",
+          "note": "官网确认 KVB Global（KVB Global Capital/昆仑国际）为跨境金融解决方案提供商，主营智能外汇风险管理、跨境支付、虚拟账户、贸易融资，持有 AFSL、货币服务、MPI、FSPR、MSB 等 11+ 监管牌照，属金融/金融科技目标行业，自营招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "KVB Global",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://kvbgc.com/cn/about",
+          "reviewedOn": "2026-12-15",
+          "note": "官网确认 KVB Global（KVB Global Capital/昆仑国际）为跨境金融解决方案提供商，主营智能外汇风险管理、跨境支付、虚拟账户、贸易融资，持有 AFSL、货币服务、MPI、FSPR、MSB 等 11+ 监管牌照，属金融/金融科技目标行业，自营招聘。"
+        }
+      }
     },
     {
       "company": "Kyberlife",
@@ -14748,20 +14614,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "企业临时住房/短期住宿服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-15",
       "observedFirstOn": "2026-12-15",
       "observedLastOn": "2026-12-15",
       "observedJobIds": [
         "4500944826"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500944826"
+      ],
       "candidateJobIds": [
         "4500944826"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "queries": [
+        "WebSearch: Nomad Temporary Housing corporate housing company"
+      ],
+      "lastReviewedOn": "2026-12-15",
+      "identityStatus": "confirmed",
+      "industry": "企业临时住房/短期住宿服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/nomad-temporary-housing-earns-top-ranking-in-2026-among-relocating-employees-302836886.html",
+          "note": "PR Newswire 确认 Nomad Temporary Housing 为全服务全球住房公司，提供企业临时住房/短期住宿管理服务，属非目标行业（住宿服务），非金融/金融科技/招聘服务。"
+        }
+      ]
     },
     {
       "company": "Norinchukin Bank",
@@ -15716,20 +15596,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "航空航天过滤/分离",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-15",
       "observedFirstOn": "2026-12-15",
       "observedLastOn": "2026-12-15",
       "observedJobIds": [
         "4501977027"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501977027"
+      ],
       "candidateJobIds": [
         "4501977027"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "queries": [
+        "WebSearch: Pall Aerospace filtration company Danaher"
+      ],
+      "lastReviewedOn": "2026-12-15",
+      "identityStatus": "confirmed",
+      "industry": "航空航天过滤/分离",
+      "industryEvidence": [
+        {
+          "url": "https://www.pall.com/en/aerospace.html",
+          "note": "官网确认 Pall Aerospace 为 Pall Corporation（丹纳赫集团旗下）航空航天部门，主营航空流体过滤与分离技术，属非目标行业（工业过滤/航空航天），非金融/金融科技/招聘服务。"
+        }
+      ]
     },
     {
       "company": "PAN & COMPANY | HEADHUNTER",
@@ -18858,20 +18752,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "邮政/电商物流",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-15",
       "observedFirstOn": "2026-12-14",
       "observedLastOn": "2026-12-14",
       "observedJobIds": [
         "4501341408"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501341408"
+      ],
       "candidateJobIds": [
         "4501341408"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "queries": [
+        "WebSearch: Singapore Post SingPost postal logistics company"
+      ],
+      "lastReviewedOn": "2026-12-15",
+      "identityStatus": "confirmed",
+      "industry": "邮政/电商物流",
+      "industryEvidence": [
+        {
+          "url": "https://www.singpost.com/corporate/about",
+          "note": "官网确认 Singapore Post (SingPost) 为亚太领先的邮政与电商物流服务商，业务涵盖国内国际邮政、仓储履约、货运与末端派送，属非目标行业（邮政物流），非金融/金融科技/招聘服务。"
+        }
+      ]
     },
     {
       "company": "SITA",
@@ -22596,20 +22504,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "网络安全/数据安全",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-15",
       "observedFirstOn": "2026-12-14",
       "observedLastOn": "2026-12-14",
       "observedJobIds": [
         "4499932451"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499932451"
+      ],
       "candidateJobIds": [
         "4499932451"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "queries": [
+        "WebSearch: 中电科(天津)网络信息安全有限公司 中国电科 网络安全"
+      ],
+      "lastReviewedOn": "2026-12-15",
+      "identityStatus": "confirmed",
+      "industry": "网络安全/数据安全",
+      "industryEvidence": [
+        {
+          "url": "https://www.cetccst.com.cn/about/81/898.html",
+          "note": "中国电科网络安全科技股份有限公司官网确认「中电科(天津)网络信息安全有限公司」（天津网安）为卫士通控股子公司，主营数据安全平台、端到端加密平台及移动安全管理平台，属非目标行业（网络安全/数据安全），非金融/金融科技/招聘服务。"
+        }
+      ]
     },
     {
       "company": "中航安盟财产保险有限公司",
@@ -23422,5 +23344,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-15T04:06:04.195485+00:00"
+  "generatedAt": "2026-12-15T04:10:09.014221+00:00"
 }
