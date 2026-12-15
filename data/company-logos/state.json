@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-15T10:02:47.480705+00:00",
+    "checkedAt": "2026-12-15T22:02:07.681095+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,30 +5398,21 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-15T16:02:29.015692+00:00",
+    "checkedAt": "2026-12-15T22:02:13.491122+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
         "attempt": 1,
         "jobId": "4467705418",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 60.38626487582578,
-        "deferred": true
+        "reason": "no_employer",
+        "stage": "job",
+        "observedName": "",
+        "companyUrl": ""
       }
     ]
   },
@@ -15232,5 +15223,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQHJ2e8EnFhChg/company-logo_100_100/company-logo_100_100/0/1657009377155/van_hessen_bv_logo?e=2147483647&v=beta&t=BfQ-qDa0MLZkPGUcIgixd0UWqU8aNlH5Zm5oQ43-Nn4",
     "companyUrl": "https://nl.linkedin.com/company/van-hessen-bv",
     "sourceJobId": "4502671155"
+  },
+  "skylo": {
+    "name": "Skylo",
+    "checkedAt": "2026-12-15T22:02:03.352795+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "e9ca8df001e23bc193a7e1e2.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEU4gapqiPvCg/company-logo_100_100/company-logo_100_100/0/1722448006188/skylotech_logo?e=2147483647&v=beta&t=PTOhHAjet-Qg8GGie72IoHHCxIvi3LlVqq_yevN-YR8",
+    "companyUrl": "https://www.linkedin.com/company/skylotech",
+    "sourceJobId": "4500385873"
+  },
+  "thundersoft": {
+    "name": "ThunderSoft",
+    "checkedAt": "2026-12-15T22:02:04.727975+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "749d2be073a17538d1017db3.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQH8EqOJtpmnEw/company-logo_100_100/B56ZWPBSvrHsAU-/0/1741861237053/thundersoft_logo?e=2147483647&v=beta&t=aVvmYXGfHjpHpJ3_lmj9nfQuNWRUIk7RJ3dYrRfe0KY",
+    "companyUrl": "https://cn.linkedin.com/company/thundersoft",
+    "sourceJobId": "4501404972"
   }
 }
