@@ -10,6 +10,13 @@ const entry={roleContext:{title:'AVP, Commercial Associate',company:'Citi'},jevI
 const input=prepare(entry);
 const row=(axis,code,quote,id='b1')=>({axis,code,text:'工作内容',refs:[{id,quote}]});
 const core={...row('duty','support',duty),text:'协助客户经理处理授信申请'};
+const empty={code:'unknown',ids:[]};
+const draft=(extra={})=>({
+ posting:{code:'vacancy',ids:['b1']},role:empty,business:empty,
+ essence:{zh:'为客户经理提供授信申请支持。',ids:['b1']},
+ duty:{code:'support',zh:core.text,ids:['b1']},authority:empty,team:empty,
+ value:{zh:'',ids:[]},risk:{...empty,zh:''},gates:[],verify:{zh:'',ids:[]},...extra
+});
 const checked=(...rows)=>validate({claims:[core,...rows]},input).claims.filter(x=>x.state!=='原文');
 for(const [name,bad] of [
  ['fake block',row('role','CS7_coverage_support',duty,'b99')],
@@ -32,7 +39,7 @@ test('Chinese people authority requires duty evidence',()=>{
  const quote='负责团队成员的绩效考核和招聘。';
  const x=prepare({descriptionText:'岗位职责\n'+quote+'\n任职要求\n曾管理10人团队'});
  const claims=validate({claims:[row('duty','own',quote,'b2'),row('authority','people_management',quote,'b2'),row('authority','people_management','曾管理10人团队','b4')]},x).claims;
- assert.deepEqual(claims.map(x=>[x.code,x.evidence[0].id]),[['people_management','b2']]);
+ assert.deepEqual(claims.map(x=>[x.code,x.evidence[0].id]),[['own','b2'],['people_management','b2']]);
 });
 test('contact filtering and stateless request',()=>{
  const doc=requestBody(prepare({descriptionText:duty+'\nContact: person@example.com +86 13812345678',privateNotes:'private notes'}));
@@ -43,7 +50,7 @@ test('REST response and explicit quota failure',async()=>{
  const r=await generate(input,'fake',async(url,init)=>{
   assert.equal(init.headers['x-goog-api-key'],'fake');
   assert.ok(url.endsWith('/v1beta/interactions'));
-  return Response.json({status:'completed',steps:[{type:'model_output',content:[{type:'text',text:JSON.stringify({claims:[core]})}]}]});
+  return Response.json({status:'completed',steps:[{type:'model_output',content:[{type:'text',text:JSON.stringify(draft())}]}]});
  });
  assert.equal(r.claims.filter(x=>x.axis==='duty').length,1);
  await assert.rejects(generate(input,'fake',async()=>new Response('',{status:429})),/quota/);
@@ -83,7 +90,7 @@ test('quota errors advance the bounded free-tier route, model is preserved',asyn
  const models=[];
  const out=await generate(input,'fake',async(_,opts)=>{
   models.push(JSON.parse(opts.body).model);
-  return models.length<3?new Response('',{status:429}):Response.json({output_text:JSON.stringify({claims:[core]})});
+  return models.length<3?new Response('',{status:429}):Response.json({output_text:JSON.stringify(draft())});
  });
  assert.deepEqual(models,['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-4-hydrogen']);
  assert.equal(out.model,models[2]);
@@ -104,7 +111,7 @@ test('provider outages fail over once per model within one deadline',async()=>{
  const out=await generate(input,'fake',async(_,opts)=>{
    calls.push(JSON.parse(opts.body).model);
    if(calls.length===1)return new Response('',{status:503});
-   return Response.json({output_text:JSON.stringify({claims:[core]})});
+   return Response.json({output_text:JSON.stringify(draft())});
  });
  assert.deepEqual(calls,[MODEL,'gemini-3.8-flash']);
  assert.equal(out.model,'gemini-3.8-flash');
@@ -125,7 +132,7 @@ test('retain preferred Chinese experience as a preference, not a mandatory gate'
  assert.equal(validate({claims:[core]},i).claims[0].code,'preferred');
 });
 
-const compact=()=>Response.json({status:'completed',steps:[{type:'model_output',content:[{type:'text',text:JSON.stringify({claims:[{axis:'insight',code:'essence',text:'协助客户经理准备授信申请。',ids:['b1']}]})}]}]});
+const compact=()=>Response.json({status:'completed',steps:[{type:'model_output',content:[{type:'text',text:JSON.stringify(draft())}]}]});
 test('stalled headers or body use a fresh signal and retain source evidence',async()=>{
  for(const phase of ['headers','body']){
   const seen=[];
@@ -146,7 +153,7 @@ test('invalid evidence, network failure then valid compact output',async()=>{
  let count=0;
  const r=await generate(input,'fake',async()=>{
   if(++count===1)throw new TypeError('connection reset');
-  if(count===2)return Response.json({output_text:JSON.stringify({claims:[{axis:'insight',code:'essence',text:'虚构',ids:['b999']}]})});
+  if(count===2)return Response.json({output_text:JSON.stringify(draft({essence:{zh:'虚构',ids:['b999']}}))});
   return compact();
  });
  assert.deepEqual(r.attempts.map(x=>x.reason),['network','invalid_output',undefined]);assert.equal(r.model,'gemini-4-hydrogen');
@@ -169,8 +176,13 @@ test('bounded prompt and response schema, no verbatim copy requested',()=>{
  const doc=requestBody({});
  assert.ok(JSON.stringify(doc).length<6500);
  assert.equal(doc.generation_config.thinking_level,'minimal');
- assert.equal(doc.response_format.schema.properties.claims.maxItems,8);
- assert.ok(!doc.response_format.schema.properties.claims.items.properties.refs);
+ const schema=doc.response_format.schema;
+ assert.equal(schema.properties.gates.maxItems,3);
+ for(const k of ['essence','business','role','duty','team','authority','value','risk']){
+   assert.ok(schema.required.includes(k));
+   assert.equal(schema.properties[k].properties.ids.maxItems,2);
+   assert.ok(!schema.properties[k].properties.refs);
+ }
 });
 
 const brief=(jd,...claims)=>validate({claims:[{...core,refs:[{id:'b1',quote:jd.split('\n')[0]}]},...claims]},prepare({descriptionText:jd})).claims;
@@ -225,9 +237,9 @@ test('compact codes, missing role, and English placeholders in provider output',
  const jd='Accountable for the management of Securities Services Operations in China.';
  const i=prepare({descriptionText:jd});
  const essence={axis:'insight',code:'essence',zh:'统管中国区证券服务运营。',ids:['b1']};
- for(const role of [[],[{axis:'role',code:'OP2',zh:'',ids:['b1']}]]){
-   const raw=[essence,...role,{axis:'duty',code:'own',zh:'Lead',ids:['b1']},{axis:'duty',code:'execute',zh:'analyze',ids:['b1']}];
-   const result=validate(resolveSources({claims:raw},i),i);
+ for(const role of [empty,{code:'OP2',ids:['b1']}])for(const zh of ['Lead','analyze']){
+   const raw=draft({essence,role,duty:{code:'own',zh,ids:['b1']}});
+   const result=validate(resolveSources(raw,i),i);
    assert.deepEqual(result.claims.map(x=>x.code),['essence','OP2_securities_fund_services']);
  }
 });
@@ -239,4 +251,69 @@ test('multi-service middle office is broader than trade support, experience alon
  assert.ok(!rows.some(x=>x.axis==='business'));
  const specialist='Support traders with trade confirmations and allocations.';
  assert.ok(brief(specialist,row('role','OP5_trade_support',specialist)).some(x=>x.code==='OP5_trade_support'));
+});
+
+function report(lines,fields={},title='VP'){
+ const src=prepare({descriptionText:lines.join('\n'),roleContext:{title}});
+ return validate(resolveSources(draft(fields),src),src).claims;
+}
+const codeOf=(rows,axis)=>rows.find(r=>r.axis===axis)?.code;
+for(const [sample,want] of [
+ ['Lead the team to deliver trade settlement and asset servicing.','team_lead'],
+ ['Mentor junior analysts on data quality controls.','informal_mentor_or_lead'],
+ ['Conduct annual performance reviews for team members.','people_manager'],
+ ['直属下属包括两名团队经理，负责团队绩效。','manager_of_managers'],
+ ['This role has no direct reports.','no_reports'],
+ ['Manage client relationships and outsourced vendor contracts.',undefined],
+ ['Prior experience leading a team is preferred.',undefined],
+ ['Lead regional transformation projects and manage the budget.',undefined],
+ ['Report to the Head of Operations and review monthly reports.',undefined],
+ ['Monitor performance of operations and vendor service levels.',undefined]
+])test('management evidence: '+sample,()=>{
+ const rows=report([duty,sample],{team:{code:'people_manager',ids:['b2']}},'Director, Head of Operations');
+ assert.equal(codeOf(rows,'team'),want);
+});
+test('direct reports, delivery leadership and professional judgement remain independent',()=>{
+ const lines=['Own end-to-end securities services operations and custody settlement.',
+ 'Lead the team to improve processes.','Manage 5 direct reports.','Own the budget for regional operations.',
+ 'This role involves rotating shifts.','Minimum 5 years of banking experience.','CFA is preferred.'];
+ const rows=report(lines,{
+   essence:{zh:'为托管客户负责端到端交收。',ids:['b1']},
+   role:{code:'OP2',ids:['b1']},business:{code:'securities_services',ids:['b1']},
+   duty:{code:'own',zh:'主导托管交收，负责流程改进。',ids:['b1','b2']},
+   authority:{code:'budget_authority',ids:['b4']},team:{code:'people_manager',ids:['b3']},
+   value:{zh:'贯通托管交收与流程改进，可积累跨环节运营治理经验。',ids:['b1','b2']},
+   risk:{code:'shift',zh:'岗位需要轮班，需核对夜间覆盖安排。',ids:['b5']},
+   gates:[{code:'mandatory',zh:'至少5年银行经验。',ids:['b6']},{code:'preferred',zh:'持有CFA优先。',ids:['b7']}],
+   verify:{zh:'轮班是否包含周末？',ids:['b5']}
+ });
+ for(const code of ['OP2_securities_fund_services','securities_services','own','budget_authority','people_manager','career_capital','shift','mandatory','preferred','verify','essence'])assert.ok(rows.some(r=>r.code===code),code);
+ assert.ok(rows.every(r=>r.evidence.every(e=>lines.includes(e.quote))));
+});
+test('explicitly no reports and conflicting supervision are handled without assuming seniority',()=>{
+ const lines=[duty,'This role has no direct reports.','Lead a team to manage settlement.'];
+ assert.match(report(lines).find(x=>x.axis==='team').text,/交付.*无直属/);
+ assert.equal(codeOf(report([...lines,'Manage 4 direct reports.']),'team'),'conflict');
+ assert.equal(codeOf(report([duty,'Qualifications','Manage 4 direct reports.']),'team'),undefined);
+});
+test('employment contract in title survives independently from five years of experience',()=>{
+ const rows=report([duty,'5 years of relevant experience.'],{},'Manager, Regulatory Reporting (3-year fixed term)');
+ assert.match(rows.find(x=>x.axis==='risk').text,/3年固定期限/);
+ assert.match(rows.find(x=>x.axis==='requirement').text,/5 years/);
+ assert.equal(codeOf(report([duty,'Oversee outsourced vendors and review contracts.'],{risk:{code:'contingent',zh:'本人属于外包岗',ids:['b2']}}),'risk'),undefined);
+});
+test('no invented value, authority, team, structural risk or promotion from a title',()=>{
+ const rows=report([duty,'Requirements','Minimum 5 years of team management experience.'],{
+  value:{zh:'积累审批经验后可直接晋升总监',ids:['b3']},
+  duty:{code:'decide',zh:'负责作出最终的授信决定',ids:['b1']},
+  risk:{code:'mismatch',zh:'职责与职称明显不符',ids:['b1']},team:{code:'people_manager',ids:['b3']}
+ },'VP, Private Banking');
+ assert.equal(codeOf(rows,'business'),'private_banking');
+ assert.deepEqual(rows.filter(x=>['duty','team','risk'].includes(x.axis)||x.code==='career_capital'),[]);
+});
+test('talent pool is not a concrete vacancy, even with apparent managerial duties',()=>{
+ const rows=report(['Join our talent pool to lead the team.'],{
+ posting:{code:'talent_pool',ids:['b1']},essence:{zh:'人才储备，未列明当前空缺。',ids:['b1']}
+ });
+ assert.deepEqual(rows.map(x=>x.code),['talent_pool','essence']);
 });
