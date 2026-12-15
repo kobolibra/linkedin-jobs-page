@@ -1,22 +1,265 @@
 {
   "version": 1,
-  "sourceCommit": "e9af0d94438e2c65657bef3ad3d701354fd074fe",
+  "sourceCommit": "2200e553e94c9f2fa95004f6fea3e6957d7631b4",
   "summary": {
-    "canonicalJobs": 16026,
-    "indexJobs": 16026,
-    "websiteJobs": 6165,
-    "trackedCompanies": 441,
-    "reviewQueue": 0,
+    "canonicalJobs": 16098,
+    "indexJobs": 16098,
+    "websiteJobs": 6154,
+    "trackedCompanies": 450,
+    "reviewQueue": 9,
     "deferredCompanies": 7,
     "deferredByStatus": {
       "inconclusive": 7
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 9
+    },
+    "queueBySource": {
+      "unlisted": 9
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "CETL MOTOR",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 3,
+      "websiteJobsForKey": 3,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4500354784",
+        "4500358678",
+        "4500363471"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500354784",
+        "4500358678",
+        "4500363471"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
+      "company": "Asana",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4499931602"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499931602"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
+      "company": "Castlery",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4501925971"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501925971"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
+      "company": "HighBlock",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4501241265"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501241265"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
+      "company": "KVB Global",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4499940344"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499940344"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
+      "company": "Nomad Temporary Housing",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4500944826"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500944826"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
+      "company": "Pall - Aerospace",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4501977027"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501977027"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
+      "company": "Singapore Post",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501341408"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501341408"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
+      "company": "中电科(天津)网络信息安全有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4499932451"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499932451"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1144,7 +1387,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -2633,6 +2876,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "Asana",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4499931602"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499931602"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
     },
     {
       "company": "Ascendant Globalcredit Group",
@@ -4842,6 +5111,32 @@
       ]
     },
     {
+      "company": "Castlery",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4501925971"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501925971"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
       "company": "Cathay Service Subsidiaries",
       "sourceStatuses": [
         "unlisted"
@@ -4910,7 +5205,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -4920,6 +5215,36 @@
       ],
       "lastReviewedOn": "2026-11-30",
       "remainingQuestion": "无法确认香港「Cedar Lane Limited」的准确主体与主营业务。职位聚合站显示其招聘「Managing Consultant – Research and Institutional Distribution」（分类为咨询与战略，月薪 $55k–70k），疑似面向机构/金融客户的咨询或资本引介类公司，但无官网或可靠登记信息可确认其实际业务与服务模式，也未确认是否为招聘/猎头机构。"
+    },
+    {
+      "company": "CETL MOTOR",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 3,
+      "websiteJobsForKey": 3,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4500354784",
+        "4500358678",
+        "4500363471"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500354784",
+        "4500358678",
+        "4500363471"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
     },
     {
       "company": "CFTE - Centre for Finance, Technology and Entrepreneurship",
@@ -8658,7 +8983,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -9804,11 +10129,14 @@
     {
       "company": "HeyRemoteX",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-14"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -9827,7 +10155,7 @@
       "candidateJobIds": [
         "4500932288"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -9876,6 +10204,32 @@
           "note": "官网确认 Higgsfield AI 为 2023 年成立于旧金山的 AI 视频/图像生成平台，提供面向创作者与营销团队的 AI 视频生成服务，非金融或招聘服务。"
         }
       ]
+    },
+    {
+      "company": "HighBlock",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4501241265"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501241265"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
     },
     {
       "company": "Himension Capital",
@@ -12300,6 +12654,32 @@
       }
     },
     {
+      "company": "KVB Global",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4499940344"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499940344"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
       "company": "Kyberlife",
       "sourceStatuses": [
         "unlisted"
@@ -14358,6 +14738,32 @@
       "lastReviewedOn": "2026-11-26"
     },
     {
+      "company": "Nomad Temporary Housing",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4500944826"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500944826"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
       "company": "Norinchukin Bank",
       "sourceStatuses": [
         "resolved_observation",
@@ -15298,6 +15704,32 @@
           "note": "官网确认 Outset Global 为全球领先的外包交易解决方案公司，为对冲基金、资产管理公司及家族办公室提供买方交易执行服务，属金融服务行业，自营招聘。"
         }
       }
+    },
+    {
+      "company": "Pall - Aerospace",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4501977027"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501977027"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
     },
     {
       "company": "PAN & COMPANY | HEADHUNTER",
@@ -18416,6 +18848,32 @@
       ]
     },
     {
+      "company": "Singapore Post",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4501341408"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501341408"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
       "company": "SITA",
       "sourceStatuses": [
         "unlisted"
@@ -20813,7 +21271,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -20850,7 +21308,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -21169,11 +21627,14 @@
     {
       "company": "Vexis Global",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-14"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -21192,7 +21653,7 @@
       "candidateJobIds": [
         "4501781370"
       ],
-      "observationAt": "2026-12-14T04:05:38.695499+00:00",
+      "observationAt": "2026-12-15T04:05:56.285471+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -22125,6 +22586,32 @@
       ]
     },
     {
+      "company": "中电科(天津)网络信息安全有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-15",
+      "observedFirstOn": "2026-12-14",
+      "observedLastOn": "2026-12-14",
+      "observedJobIds": [
+        "4499932451"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499932451"
+      ],
+      "observationAt": "2026-12-15T04:05:56.285471+00:00"
+    },
+    {
       "company": "中航安盟财产保险有限公司",
       "sourceStatuses": [
         "unlisted"
@@ -22935,5 +23422,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-14T04:09:50.912157+00:00"
+  "generatedAt": "2026-12-15T04:06:04.195485+00:00"
 }
