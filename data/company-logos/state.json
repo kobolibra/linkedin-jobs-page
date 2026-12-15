@@ -15074,5 +15074,34 @@
         "deferred": true
       }
     ]
+  },
+  "cetl motor": {
+    "name": "CETL MOTOR",
+    "checkedAt": "2026-12-15T04:02:17.885785+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4500354784",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4500354784",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4500354784",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4500354784",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4500354784",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.69884841595921,
+        "deferred": true
+      }
+    ]
   }
 }
