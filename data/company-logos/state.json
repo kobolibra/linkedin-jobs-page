@@ -5398,21 +5398,30 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-15T10:02:44.638117+00:00",
+    "checkedAt": "2026-12-15T16:02:29.015692+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 200,
-        "contentType": "text/html; charset=utf-8",
+        "status": 429,
+        "contentType": "text/html",
         "attempt": 1,
         "jobId": "4467705418",
-        "reason": "no_employer",
-        "stage": "job",
-        "observedName": "",
-        "companyUrl": ""
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.38626487582578,
+        "deferred": true
       }
     ]
   },
@@ -15163,5 +15172,65 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQHlSX6GlUjTDw/company-logo_100_100/B4DZY5lPAVHAAk-/0/1744722784645/seb_logo?e=2147483647&v=beta&t=WsUL4EIBZ-gbSRP46NIdLy2TI2E1PQQjgbQpReBSP7Y",
     "companyUrl": "https://se.linkedin.com/company/seb",
     "sourceJobId": "4502624747"
+  },
+  "mmg limited": {
+    "name": "MMG Limited",
+    "checkedAt": "2026-12-15T16:02:15.583336+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "722c7df017d63c3367ca476f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQGUOJipICi-kg/company-logo_100_100/company-logo_100_100/0/1678175373833/mmg_limited_logo?e=2147483647&v=beta&t=EZimMR34RPsWCEGd9lEz7_UNnvNZX-2j0OqcIWGlIdw",
+    "companyUrl": "https://au.linkedin.com/company/mmg-limited",
+    "sourceJobId": "4500965140"
+  },
+  "pantheon lab limited": {
+    "name": "Pantheon Lab Limited",
+    "checkedAt": "2026-12-15T16:02:16.985499+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "21e49552446482ceafe7f2bd.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEen2RKEx3yZQ/company-logo_100_100/company-logo_100_100/0/1724316004187/pantheonlab_logo?e=2147483647&v=beta&t=ekurxHn0xa-e8Qoi4H3cr8mlT8s7uHSHb2QhAlnZvi4",
+    "companyUrl": "https://sg.linkedin.com/company/pantheonlab",
+    "sourceJobId": "4501481117"
+  },
+  "principles for responsible investment": {
+    "name": "Principles for Responsible Investment",
+    "checkedAt": "2026-12-15T16:02:19.918112+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "26520a18772888fe97c40f5d.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHgdJh1MtjJOg/company-logo_100_100/B4EZpK7t39IIAY-/0/1762193760125/the_pri_logo?e=2147483647&v=beta&t=z1yedEZsZGYhDfbKDeKZJRWo3sMnOmjakxiWfkjGHyw",
+    "companyUrl": "https://uk.linkedin.com/company/the-pri",
+    "sourceJobId": "4501487307"
+  },
+  "relativity": {
+    "name": "Relativity",
+    "checkedAt": "2026-12-15T16:02:22.919443+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "f797d9772a4e1e559eb4c868.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFNkS9M5oMhOg/company-logo_100_100/B56Zz0J9IKJkAQ-/0/1773622776621/relativityhq_logo?e=2147483647&v=beta&t=aAxZcS280LAe46wCaHeA6d8BPqWxa_kamhnk96b7_w4",
+    "companyUrl": "https://www.linkedin.com/company/relativityhq",
+    "sourceJobId": "4493693660"
+  },
+  "van hessen": {
+    "name": "Van Hessen",
+    "checkedAt": "2026-12-15T16:02:26.012471+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "b277faa92456d48cd4b65b4c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQHJ2e8EnFhChg/company-logo_100_100/company-logo_100_100/0/1657009377155/van_hessen_bv_logo?e=2147483647&v=beta&t=BfQ-qDa0MLZkPGUcIgixd0UWqU8aNlH5Zm5oQ43-Nn4",
+    "companyUrl": "https://nl.linkedin.com/company/van-hessen-bv",
+    "sourceJobId": "4502671155"
   }
 }
