@@ -6,388 +6,17 @@
     "indexJobs": 16221,
     "websiteJobs": 6230,
     "trackedCompanies": 464,
-    "reviewQueue": 14,
+    "reviewQueue": 0,
     "deferredCompanies": 7,
     "deferredByStatus": {
       "inconclusive": 7
     },
-    "queueByStatus": {
-      "not_started": 14
-    },
-    "queueBySource": {
-      "unlisted": 14
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "CBTW Banking and Finance",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 2,
-      "websiteJobsForKey": 2,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-15",
-      "observedLastOn": "2026-12-15",
-      "observedJobIds": [
-        "4502640215",
-        "4502641066"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502640215",
-        "4502641066"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "Alpha Ladder WealthX",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-15",
-      "observedLastOn": "2026-12-16",
-      "observedJobIds": [
-        "4501444174"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501444174"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "CHG",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-15",
-      "observedLastOn": "2026-12-15",
-      "observedJobIds": [
-        "4501428742"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501428742"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "Hengdian Group Capital (HgC)",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-15",
-      "observedLastOn": "2026-12-15",
-      "observedJobIds": [
-        "4501437138"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501437138"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "MMG Limited",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-16",
-      "observedLastOn": "2026-12-16",
-      "observedJobIds": [
-        "4500965140"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500965140"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "Pantheon Lab Limited",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-16",
-      "observedLastOn": "2026-12-16",
-      "observedJobIds": [
-        "4501481117"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501481117"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "Principles for Responsible Investment",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-16",
-      "observedLastOn": "2026-12-16",
-      "observedJobIds": [
-        "4501487307"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501487307"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "Relativity",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-16",
-      "observedLastOn": "2026-12-16",
-      "observedJobIds": [
-        "4493693660"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4493693660"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "SEB",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-15",
-      "observedLastOn": "2026-12-15",
-      "observedJobIds": [
-        "4502624747"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502624747"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "Setsco Services Pte Ltd",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-16",
-      "observedLastOn": "2026-12-16",
-      "observedJobIds": [
-        "4500790781"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500790781"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "Skylo",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-16",
-      "observedLastOn": "2026-12-16",
-      "observedJobIds": [
-        "4500385873"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4500385873"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "Tech Mahindra China 马衡达信息技术有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-16",
-      "observedLastOn": "2026-12-16",
-      "observedJobIds": [
-        "4501114149"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501114149"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "ThunderSoft",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-16",
-      "observedLastOn": "2026-12-16",
-      "observedJobIds": [
-        "4501404972"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501404972"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    },
-    {
-      "company": "Van Hessen",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-16",
-      "observedFirstOn": "2026-12-16",
-      "observedLastOn": "2026-12-16",
-      "observedJobIds": [
-        "4502671155"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502671155"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -1498,21 +1127,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Alpha Ladder WealthX",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.alphaladder.com/",
+          "reviewedOn": "2026-12-16",
+          "note": "官网确认 Alpha Ladder Finance 前身为 Metaverse Green Exchange (MVGX)，为新加坡持牌金融机构，持有新加坡金管局(MAS)资本市场服务(CMS)牌照，主营财富管理与金融服务"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-15",
       "observedLastOn": "2026-12-16",
       "observedJobIds": [
         "4501444174"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501444174"
+      ],
       "candidateJobIds": [
         "4501444174"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: Alpha Ladder WealthX Hong Kong wealth management"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "财富管理/金融科技",
+      "industryEvidence": [
+        {
+          "url": "https://www.alphaladder.com/",
+          "note": "官网确认 Alpha Ladder Finance 前身为 Metaverse Green Exchange (MVGX)，为新加坡持牌金融机构，持有新加坡金管局(MAS)资本市场服务(CMS)牌照，主营财富管理与金融服务"
+        },
+        {
+          "url": "https://www.alphaladder.com/alpha-ladder-wealthx-xstocks/",
+          "note": "Alpha Ladder WealthX 为其 Web2.5 财富管理平台，面向机构及合格投资者提供代币化美股等产品，属持牌财富管理机构，招聘 Relationship Manager 为自营业务"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Alpha Ladder WealthX",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.alphaladder.com/",
+          "reviewedOn": "2026-12-16",
+          "note": "官网确认 Alpha Ladder Finance 前身为 Metaverse Green Exchange (MVGX)，为新加坡持牌金融机构，持有新加坡金管局(MAS)资本市场服务(CMS)牌照，主营财富管理与金融服务"
+        }
+      }
     },
     {
       "company": "Alpine Investment",
@@ -5373,9 +5038,9 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "信息技术咨询/科技服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-15",
       "observedLastOn": "2026-12-15",
@@ -5383,12 +5048,31 @@
         "4502640215",
         "4502641066"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502640215",
+        "4502641066"
+      ],
       "candidateJobIds": [
         "4502640215",
         "4502641066"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: CBTW Banking and Finance Singapore company consulting"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "信息技术咨询/科技服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.firmdex.net/company/cbtw-banking-and-finance-4ot1si/",
+          "note": "CBTW 为全球科技解决方案合作伙伴，主营设计、构建并运营AI系统，服务银行等客户；'Banking and Finance' 为其服务银行的业务线，核心为IT咨询/技术服务，非金融机构亦非招聘机构"
+        },
+        {
+          "url": "https://cbtw.tech/insights/fintech-app-development-in-singapore",
+          "note": "CBTW 官网确认其为面向新加坡金融客户的科技/咨询公司（提供金融科技应用开发等服务），自身为软件/咨询公司"
+        }
+      ]
     },
     {
       "company": "Cedar Lane Limited",
@@ -5721,20 +5405,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "医疗服务/医疗保健",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-15",
       "observedLastOn": "2026-12-15",
       "observedJobIds": [
         "4501428742"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501428742"
+      ],
       "candidateJobIds": [
         "4501428742"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: Chiron Healthcare Group Limited Hong Kong CHG"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "医疗服务/医疗保健",
+      "industryEvidence": [
+        {
+          "url": "https://www.chiron.care/en/about-chiron.html",
+          "note": "官网确认 CHG 为香港 Chiron Healthcare Group Limited（楷和医疗集团），由医生及医疗专业人士组成，提供多专科医疗服务，属医疗行业而非金融或招聘机构"
+        }
+      ]
     },
     {
       "company": "China Life Insurance (Overseas) Company Limited",
@@ -10244,21 +9942,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Hengdian Group Capital (HgC)",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.hengdian.com/en/business/subsidiary-81",
+          "reviewedOn": "2026-12-16",
+          "note": "横店集团官网确认 Hengdian Group Capital Co., Ltd. 为横店集团全资子公司，经营范围包括投资管理、资产管理、投资咨询、项目投资及企业管理咨询"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-15",
       "observedLastOn": "2026-12-15",
       "observedJobIds": [
         "4501437138"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501437138"
+      ],
       "candidateJobIds": [
         "4501437138"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: Hengdian Group Capital HgC 横店资本 香港"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "投资管理/资产管理",
+      "industryEvidence": [
+        {
+          "url": "https://www.hengdian.com/en/business/subsidiary-81",
+          "note": "横店集团官网确认 Hengdian Group Capital Co., Ltd. 为横店集团全资子公司，经营范围包括投资管理、资产管理、投资咨询、项目投资及企业管理咨询"
+        },
+        {
+          "url": "https://www.hengdian.com/en/news/detail-11165",
+          "note": "HgC 为横店集团战略投资平台(VC/PE)，聚焦科技、智能制造、医疗、消费娱乐等投资；招聘 Portfolio Manager 为自营投资业务"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Hengdian Group Capital (HgC)",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.hengdian.com/en/business/subsidiary-81",
+          "reviewedOn": "2026-12-16",
+          "note": "横店集团官网确认 Hengdian Group Capital Co., Ltd. 为横店集团全资子公司，经营范围包括投资管理、资产管理、投资咨询、项目投资及企业管理咨询"
+        }
+      }
     },
     {
       "company": "Henkel",
@@ -14425,20 +14159,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "矿业/基本金属",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-16",
       "observedLastOn": "2026-12-16",
       "observedJobIds": [
         "4500965140"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500965140"
+      ],
       "candidateJobIds": [
         "4500965140"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: MMG Limited mining company Minerals and Metals Group"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "矿业/基本金属",
+      "industryEvidence": [
+        {
+          "url": "https://www.mmg.com/zh/%E5%85%AC%E5%8F%B8%E6%A6%82%E5%86%B5/",
+          "note": "官网确认 MMG Limited（五矿资源）为全球矿业公司，主营铜、锌及其他基本金属及贵金属副产品，属矿业而非金融"
+        }
+      ]
     },
     {
       "company": "MOBILIZE Talent Acquisition",
@@ -16313,20 +16061,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "人工智能/科技",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-16",
       "observedLastOn": "2026-12-16",
       "observedJobIds": [
         "4501481117"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501481117"
+      ],
       "candidateJobIds": [
         "4501481117"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: Pantheon Lab Limited Hong Kong AI company"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "人工智能/科技",
+      "industryEvidence": [
+        {
+          "url": "https://www.investhk.gov.hk/sites/default/files/Exhibitor%20Info_Pantheon%20Lab%20Limited%20(EN).pdf",
+          "note": "InvestHK 资料确认 Pantheon Lab Limited 为香港深科技公司，专注生成式AI与数字人技术，属AI/科技行业而非金融或招聘机构"
+        }
+      ]
     },
     {
       "company": "Panthera Partners",
@@ -17320,21 +17082,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Principles for Responsible Investment",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.unpri.org/about-PRI",
+          "reviewedOn": "2026-12-16",
+          "note": "官网确认 PRI 为联合国支持、2006年设立的责任投资倡议组织，全球最大责任投资推动者，服务5000+签署机构、约121万亿美元资产，属投资/金融领域组织，招聘为其自身运营"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-16",
       "observedLastOn": "2026-12-16",
       "observedJobIds": [
         "4501487307"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501487307"
+      ],
       "candidateJobIds": [
         "4501487307"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: Principles for Responsible Investment PRI organization what is it"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "责任投资/ESG投资",
+      "industryEvidence": [
+        {
+          "url": "https://www.unpri.org/about-PRI",
+          "note": "官网确认 PRI 为联合国支持、2006年设立的责任投资倡议组织，全球最大责任投资推动者，服务5000+签署机构、约121万亿美元资产，属投资/金融领域组织，招聘为其自身运营"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Principles for Responsible Investment",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.unpri.org/about-PRI",
+          "reviewedOn": "2026-12-16",
+          "note": "官网确认 PRI 为联合国支持、2006年设立的责任投资倡议组织，全球最大责任投资推动者，服务5000+签署机构、约121万亿美元资产，属投资/金融领域组织，招聘为其自身运营"
+        }
+      }
     },
     {
       "company": "Privee Associates",
@@ -18355,20 +18149,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "法律科技/软件",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-16",
       "observedLastOn": "2026-12-16",
       "observedJobIds": [
         "4493693660"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4493693660"
+      ],
       "candidateJobIds": [
         "4493693660"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: Relativity eDiscovery legal technology software company"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "法律科技/软件",
+      "industryEvidence": [
+        {
+          "url": "https://www.relativity.com/",
+          "note": "官网确认 Relativity（原 kCura）为法律数据与电子取证(eDiscovery)AI软件公司，属法律科技/软件行业而非金融或招聘机构"
+        }
+      ]
     },
     {
       "company": "Renrui HR",
@@ -19010,21 +18818,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "SEB",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://sebgroup.com/",
+          "reviewedOn": "2026-12-16",
+          "note": "官网确认 SEB 为 Skandinaviska Enskilda Banken AB (publ)，北欧领先金融服务集团/银行，主营企业与投资银行、财富管理及零售银行；招聘 Corporate Banking 客户经理为自营银行业务"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-15",
       "observedLastOn": "2026-12-15",
       "observedJobIds": [
         "4502624747"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502624747"
+      ],
       "candidateJobIds": [
         "4502624747"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: SEB Skandinaviska Enskilda Banken bank Sweden"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "银行",
+      "industryEvidence": [
+        {
+          "url": "https://sebgroup.com/",
+          "note": "官网确认 SEB 为 Skandinaviska Enskilda Banken AB (publ)，北欧领先金融服务集团/银行，主营企业与投资银行、财富管理及零售银行；招聘 Corporate Banking 客户经理为自营银行业务"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "SEB",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://sebgroup.com/",
+          "reviewedOn": "2026-12-16",
+          "note": "官网确认 SEB 为 Skandinaviska Enskilda Banken AB (publ)，北欧领先金融服务集团/银行，主营企业与投资银行、财富管理及零售银行；招聘 Corporate Banking 客户经理为自营银行业务"
+        }
+      }
     },
     {
       "company": "Securitas Group",
@@ -19162,20 +19002,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "检测/检验/认证(TIC)",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-16",
       "observedLastOn": "2026-12-16",
       "observedJobIds": [
         "4500790781"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500790781"
+      ],
       "candidateJobIds": [
         "4500790781"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: Setsco Services Pte Ltd Singapore testing inspection certification"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "检测/检验/认证(TIC)",
+      "industryEvidence": [
+        {
+          "url": "https://www.setsco.com/about-setsco-testing-inspection-certification-services-singapore/",
+          "note": "官网确认 SETSCO 为新加坡检测、检验与认证(TIC)服务商，提供测试、检验、认证及咨询，属检测认证行业而非金融或招聘机构"
+        }
+      ]
     },
     {
       "company": "Shikhara Investment Management",
@@ -19505,20 +19359,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "卫星通信/物联网",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-16",
       "observedLastOn": "2026-12-16",
       "observedJobIds": [
         "4500385873"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4500385873"
+      ],
       "candidateJobIds": [
         "4500385873"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: Skylo Technologies satellite NTN connectivity company"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "卫星通信/物联网",
+      "industryEvidence": [
+        {
+          "url": "https://www.skylo.tech/newsroom/vodafone-iot-and-skylo-launch-commercial-satellite-connectivity-service",
+          "note": "官网确认 Skylo Technologies 为卫星非地面网络(NTN)连接服务商，为移动网络提供卫星连接扩展，属卫星通信/物联网行业而非金融或招聘机构"
+        }
+      ]
     },
     {
       "company": "Skyworks Consulting",
@@ -20575,20 +20443,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "信息技术服务/咨询",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-16",
       "observedLastOn": "2026-12-16",
       "observedJobIds": [
         "4501114149"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501114149"
+      ],
       "candidateJobIds": [
         "4501114149"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: Tech Mahindra IT services company"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "信息技术服务/咨询",
+      "industryEvidence": [
+        {
+          "url": "https://insights.techmahindra.com/investors/tml-brsr-fy2026.pdf",
+          "note": "年报确认 Tech Mahindra 主营信息技术（软件与服务），含IT咨询、软件应用开发与维护，属IT服务/咨询而非金融或招聘机构"
+        }
+      ]
     },
     {
       "company": "TechnologyAdvice",
@@ -21414,20 +21296,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "软件/智能系统",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-16",
       "observedLastOn": "2026-12-16",
       "observedJobIds": [
         "4501404972"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501404972"
+      ],
       "candidateJobIds": [
         "4501404972"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: ThunderSoft 中科创达 software embedded company"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "软件/智能系统",
+      "industryEvidence": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2024-03-20/1219348521.PDF",
+          "note": "中科创达(ThunderSoft, Thunder Software Technology) 年报确认其为软件股份有限公司，主营智能系统软件/操作系统技术，属软件/科技而非金融或招聘机构"
+        }
+      ]
     },
     {
       "company": "Time Auction",
@@ -21998,20 +21894,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "食品/天然肠衣",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-16",
       "observedFirstOn": "2026-12-16",
       "observedLastOn": "2026-12-16",
       "observedJobIds": [
         "4502671155"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502671155"
+      ],
       "candidateJobIds": [
         "4502671155"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "queries": [
+        "WebSearch: Van Hessen natural casings company Netherlands"
+      ],
+      "lastReviewedOn": "2026-12-16",
+      "identityStatus": "confirmed",
+      "industry": "食品/天然肠衣",
+      "industryEvidence": [
+        {
+          "url": "https://www.vanhessen.com/en/news/westpol-teeuwissen-fully-owned-by-van-hessen/",
+          "note": "官网确认 Van Hessen 为天然肠衣、肉类及药品原料的全球收采、加工与分销商（隶属 SARIA Group），属食品行业而非金融或招聘机构"
+        }
+      ]
     },
     {
       "company": "Vantage Associates Pte Ltd",
@@ -24079,5 +23989,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-16T04:06:21.222015+00:00"
+  "generatedAt": "2026-12-16T04:10:30.677227+00:00"
 }

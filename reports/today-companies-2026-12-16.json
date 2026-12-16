@@ -3,87 +3,63 @@
   "filter_window": "2026-12-15 12:06 ~ 2026-12-16 12:06 (Beijing)",
   "target_companies": [
     {
-      "company": "Hengdian Group Capital (HgC)",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-15T10:01:50.527Z"
-    },
-    {
       "company": "CHG",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-15T10:01:50.527Z"
-    },
-    {
-      "company": "Alpha Ladder WealthX",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-15T10:01:50.527Z"
-    },
-    {
-      "company": "SEB",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "医疗服务/医疗保健",
       "pushTime": "2026-12-15T10:01:50.527Z"
     },
     {
       "company": "CBTW Banking and Finance",
       "category": "target",
-      "reason": "待查证",
+      "reason": "信息技术咨询/科技服务",
       "pushTime": "2026-12-15T10:01:50.527Z"
     },
     {
       "company": "MMG Limited",
       "category": "target",
-      "reason": "待查证",
+      "reason": "矿业/基本金属",
       "pushTime": "2026-12-15T16:01:37.342Z"
     },
     {
       "company": "Van Hessen",
       "category": "target",
-      "reason": "待查证",
+      "reason": "食品/天然肠衣",
       "pushTime": "2026-12-15T16:01:37.342Z"
     },
     {
       "company": "Pantheon Lab Limited",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-15T16:01:37.342Z"
-    },
-    {
-      "company": "Principles for Responsible Investment",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "人工智能/科技",
       "pushTime": "2026-12-15T16:01:37.342Z"
     },
     {
       "company": "Relativity",
       "category": "target",
-      "reason": "待查证",
+      "reason": "法律科技/软件",
       "pushTime": "2026-12-15T16:01:37.342Z"
     },
     {
       "company": "ThunderSoft",
       "category": "target",
-      "reason": "待查证",
+      "reason": "软件/智能系统",
       "pushTime": "2026-12-15T22:01:24.184Z"
     },
     {
       "company": "Skylo",
       "category": "target",
-      "reason": "待查证",
+      "reason": "卫星通信/物联网",
       "pushTime": "2026-12-15T22:01:24.184Z"
     },
     {
       "company": "Tech Mahindra China 马衡达信息技术有限公司",
       "category": "target",
-      "reason": "待查证",
+      "reason": "信息技术服务/咨询",
       "pushTime": "2026-12-16T04:02:07.933Z"
     },
     {
       "company": "Setsco Services Pte Ltd",
       "category": "target",
-      "reason": "待查证",
+      "reason": "检测/检验/认证(TIC)",
       "pushTime": "2026-12-16T04:02:07.933Z"
     }
   ],
@@ -387,10 +363,34 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-16T04:02:07.933Z"
+    },
+    {
+      "company": "Hengdian Group Capital (HgC)",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-15T10:01:50.527Z"
+    },
+    {
+      "company": "Alpha Ladder WealthX",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-15T10:01:50.527Z"
+    },
+    {
+      "company": "SEB",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-15T10:01:50.527Z"
+    },
+    {
+      "company": "Principles for Responsible Investment",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-15T16:01:37.342Z"
     }
   ],
-  "total_target": 14,
-  "total_excluded": 50,
+  "total_target": 10,
+  "total_excluded": 54,
   "total_today_jobs": 181,
   "total_all_jobs": 16221
 }
