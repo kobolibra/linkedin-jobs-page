@@ -15305,5 +15305,34 @@
         "deferred": true
       }
     ]
+  },
+  "aboitiz foods": {
+    "name": "Aboitiz Foods",
+    "checkedAt": "2026-12-16T22:02:11.505688+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503048228",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503048228",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4503048228",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503048228",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503048228",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.37094657506581,
+        "deferred": true
+      }
+    ]
   }
 }
