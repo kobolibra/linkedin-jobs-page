@@ -1,22 +1,393 @@
 {
   "version": 1,
-  "sourceCommit": "2200e553e94c9f2fa95004f6fea3e6957d7631b4",
+  "sourceCommit": "811d4de35353f0c0d9c7c3c7eb300732bb5d9a99",
   "summary": {
-    "canonicalJobs": 16098,
-    "indexJobs": 16098,
-    "websiteJobs": 6154,
-    "trackedCompanies": 450,
-    "reviewQueue": 0,
+    "canonicalJobs": 16221,
+    "indexJobs": 16221,
+    "websiteJobs": 6230,
+    "trackedCompanies": 464,
+    "reviewQueue": 14,
     "deferredCompanies": 7,
     "deferredByStatus": {
       "inconclusive": 7
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 14
+    },
+    "queueBySource": {
+      "unlisted": 14
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "CBTW Banking and Finance",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 2,
+      "websiteJobsForKey": 2,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4502640215",
+        "4502641066"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502640215",
+        "4502641066"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "Alpha Ladder WealthX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4501444174"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501444174"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "CHG",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4501428742"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501428742"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "Hengdian Group Capital (HgC)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4501437138"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501437138"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "MMG Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4500965140"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500965140"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "Pantheon Lab Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4501481117"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501481117"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "Principles for Responsible Investment",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4501487307"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501487307"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "Relativity",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4493693660"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4493693660"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "SEB",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4502624747"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502624747"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "Setsco Services Pte Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4500790781"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500790781"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "Skylo",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4500385873"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500385873"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "Tech Mahindra China 马衡达信息技术有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4501114149"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501114149"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "ThunderSoft",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4501404972"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501404972"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
+      "company": "Van Hessen",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4502671155"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502671155"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1118,6 +1489,32 @@
       }
     },
     {
+      "company": "Alpha Ladder WealthX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4501444174"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501444174"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
       "company": "Alpine Investment",
       "sourceStatuses": [
         "historical_pending",
@@ -1144,7 +1541,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -4966,6 +5363,34 @@
       ]
     },
     {
+      "company": "CBTW Banking and Finance",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 2,
+      "websiteJobsForKey": 2,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4502640215",
+        "4502641066"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502640215",
+        "4502641066"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
       "company": "Cedar Lane Limited",
       "sourceStatuses": [
         "historical_pending",
@@ -4994,7 +5419,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -5284,6 +5709,32 @@
           "note": "Exact CFO posting explicitly recruits for a client family office; official Chesterton Hong Kong site describes recruitment."
         }
       }
+    },
+    {
+      "company": "CHG",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4501428742"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501428742"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
     },
     {
       "company": "China Life Insurance (Overseas) Company Limited",
@@ -8794,7 +9245,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -9784,6 +10235,32 @@
       }
     },
     {
+      "company": "Hengdian Group Capital (HgC)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4501437138"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501437138"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
       "company": "Henkel",
       "sourceStatuses": [
         "unlisted"
@@ -9966,7 +10443,7 @@
       "candidateJobIds": [
         "4500932288"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -13938,6 +14415,32 @@
       "existingIndustry": null
     },
     {
+      "company": "MMG Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4500965140"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500965140"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
       "company": "MOBILIZE Talent Acquisition",
       "sourceStatuses": [
         "resolved_observation",
@@ -15800,6 +16303,32 @@
       }
     },
     {
+      "company": "Pantheon Lab Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4501481117"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501481117"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
       "company": "Panthera Partners",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -16780,6 +17309,32 @@
       "investigationSummary": "原始 LinkedIn 公司页 postman-platform 与 Postman 官方 API 平台一致，原始 Strategic Account Director 检索结果亦描述销售 Postman 平台的企业客户拓展。其主营为 API 软件，不是金融、招聘或招聘平台业务，故删除。",
       "remainingQuestion": null,
       "lastReviewedOn": "2026-11-26"
+    },
+    {
+      "company": "Principles for Responsible Investment",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4501487307"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501487307"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
     },
     {
       "company": "Privee Associates",
@@ -17790,6 +18345,32 @@
       }
     },
     {
+      "company": "Relativity",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4493693660"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4493693660"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
       "company": "Renrui HR",
       "sourceStatuses": [
         "resolved_observation",
@@ -18420,6 +19001,32 @@
       ]
     },
     {
+      "company": "SEB",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-15",
+      "observedLastOn": "2026-12-15",
+      "observedJobIds": [
+        "4502624747"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502624747"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
       "company": "Securitas Group",
       "sourceStatuses": [
         "unlisted"
@@ -18543,6 +19150,32 @@
           "note": "官网确认 SEKO Logistics 为全球物流与供应链服务商，主营运输、货运代理、仓储与供应链解决方案，非金融或招聘行业。"
         }
       ]
+    },
+    {
+      "company": "Setsco Services Pte Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4500790781"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500790781"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
     },
     {
       "company": "Shikhara Investment Management",
@@ -18860,6 +19493,32 @@
           "note": "官网确认 Sitecore 主营数字体验平台、内容管理系统与营销软件（SaaS），属软件科技行业，非金融/招聘目标行业。"
         }
       ]
+    },
+    {
+      "company": "Skylo",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4500385873"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4500385873"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
     },
     {
       "company": "Skyworks Consulting",
@@ -19906,6 +20565,32 @@
       }
     },
     {
+      "company": "Tech Mahindra China 马衡达信息技术有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4501114149"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501114149"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
       "company": "TechnologyAdvice",
       "sourceStatuses": [
         "unlisted"
@@ -20719,6 +21404,32 @@
       }
     },
     {
+      "company": "ThunderSoft",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4501404972"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501404972"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
+    },
+    {
       "company": "Time Auction",
       "sourceStatuses": [
         "unlisted"
@@ -21179,7 +21890,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -21216,7 +21927,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -21275,6 +21986,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "Van Hessen",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-16",
+      "observedFirstOn": "2026-12-16",
+      "observedLastOn": "2026-12-16",
+      "observedJobIds": [
+        "4502671155"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502671155"
+      ],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00"
     },
     {
       "company": "Vantage Associates Pte Ltd",
@@ -21538,8 +22275,8 @@
         "historical_pending",
         "unlisted"
       ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
+      "activeJobsForKey": 0,
+      "websiteJobsForKey": 0,
       "historicalPendingDates": [
         "2026-12-14"
       ],
@@ -21558,10 +22295,8 @@
       "reviewedJobIds": [
         "4501781370"
       ],
-      "candidateJobIds": [
-        "4501781370"
-      ],
-      "observationAt": "2026-12-15T04:05:56.285471+00:00",
+      "candidateJobIds": [],
+      "observationAt": "2026-12-16T04:06:11.451021+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -23344,5 +24079,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-15T04:10:09.014221+00:00"
+  "generatedAt": "2026-12-16T04:06:21.222015+00:00"
 }
