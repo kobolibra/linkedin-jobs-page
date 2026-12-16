@@ -15276,5 +15276,34 @@
         "deferred": true
       }
     ]
+  },
+  "planet": {
+    "name": "Planet",
+    "checkedAt": "2026-12-16T16:02:12.916841+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4486856497",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4486856497",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4486856497",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4486856497",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4486856497",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.106353691197505,
+        "deferred": true
+      }
+    ]
   }
 }
