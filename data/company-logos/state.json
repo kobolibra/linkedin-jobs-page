@@ -15247,5 +15247,34 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQH8EqOJtpmnEw/company-logo_100_100/B56ZWPBSvrHsAU-/0/1741861237053/thundersoft_logo?e=2147483647&v=beta&t=aVvmYXGfHjpHpJ3_lmj9nfQuNWRUIk7RJ3dYrRfe0KY",
     "companyUrl": "https://cn.linkedin.com/company/thundersoft",
     "sourceJobId": "4501404972"
+  },
+  "setsco services pte ltd": {
+    "name": "Setsco Services Pte Ltd",
+    "checkedAt": "2026-12-16T04:02:50.441610+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4500790781",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4500790781",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4500790781",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4500790781",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4500790781",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.81162929211621,
+        "deferred": true
+      }
+    ]
   }
 }
