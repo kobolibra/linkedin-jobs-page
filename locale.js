@@ -38,6 +38,23 @@ No matches in the preview|预览中没有匹配的职位
 Use a shorter keyword or reset filters.|试试更短的关键词，或重置筛选。
 Sign in to filter all listings.|登录后可在完整列表中筛选。
 Select the star beside a role to save it.|点击职位旁的星标即可收藏。
+Average age|平均在招天数
+Median age|中位在招天数
+All-market roles|全部市场职位
+Click, or tap again, to show these roles|点击或再次轻触查看相关职位
+Your session has expired. Sign in to continue.|会话已过期，请重新登录。
+This sign-in could not be verified. Please try again.|无法验证此次登录，请重试。
+This sign-in has timed out. Please try again.|登录超时，请重试。
+Sign-in was cancelled. You can try again when you are ready.|已取消登录，可随时重试。
+We could not complete sign-in. Please try again.|登录未完成，请重试。
+Your session has expired. Please sign in again.|会话已过期，请再次登录。
+Sign-in is temporarily unavailable. Please try again later.|暂时无法登录，请稍后重试。
+Unable to reach sign-in. Check your connection and try again.|无法连接登录服务，请检查网络后重试。
+You have signed out.|已退出登录。
+You are already signed in.|你已登录。
+Opening Google…|正在打开 Google…
+Use another Google account|使用其他 Google 账号
+Close sign-in|关闭登录窗口
 About|关于
 Full mode|全部模式
 Direct mode|直招模式
@@ -573,7 +590,7 @@ function translate(raw){
  .replace('跨城职位（如','Multi-city roles such as ').replace('）分别计入每个涉及的城市，因此各城市职位之和大于已定位职位。',' count in each city. City totals can exceed mapped roles.')
  .replace(/^(\d+) 个城市 · 放大 /,'$1 cities · ').replace(/^查看(.+)的全部职位$/,'Show all roles at $1').replace('仅显示有效职位','Active roles only').replace('只看有效职位','Active roles only');
  if(!out&&chinese){
-  out=s.replace(/^(\d+) institutions with no new roles$/,'$1 家机构无新增职位').replace(/^if you would like to leave a message$/,'欢迎留言');
+  out=s.replace(/^([\d.]+) days$/,'$1 天').replace(/^(\d+) institutions with no new roles$/,'$1 家机构无新增职位').replace(/^if you would like to leave a message$/,'欢迎留言');
   if(/^[A-Z][a-z]{2}, \d+ [A-Z][a-z]{2} \d{4}$/.test(s))out=new Intl.DateTimeFormat('zh-CN',{dateStyle:'full',timeZone:'UTC'}).format(new Date(s+' UTC'));
   out=out.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,(_,d,m)=>('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.indexOf(m)/4+1)+'月'+d+'日');
  }

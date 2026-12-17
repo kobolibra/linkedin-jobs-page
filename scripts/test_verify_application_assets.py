@@ -31,12 +31,14 @@ def release_response(request, timeout=20):
         }).encode())
     if url == subject.ORIGIN + '/about':
         return Response((Path(subject.__file__).parents[1] / 'about.html').read_bytes())
-    for name in ('job-applications.js', 'job-applications.css', 'calendar-date.js', 'app.js',
-                 'employer-mode.js', 'next-journey-masthead.css', 'account.js', 'home.css',
-                 'list-view.js', 'salary-display.js', 'market-width.js', 'guestbook.js', 'about.css', 'about.js'):
-        if '/' + name in url:
-            return Response((Path(subject.__file__).parents[1] / name).read_bytes())
-    return Response((Path(subject.__file__).parents[1] / 'index.html').read_bytes())
+    root = Path(subject.__file__).parents[1]
+    if '/porcelain.css?' in url:
+        return Response(subject.homepage_release(root)[1])
+    for _, assets in subject.RELEASE_PAGES.values():
+        for name in assets:
+            if '/' + name in url:
+                return Response((root / name).read_bytes())
+    return Response(subject.homepage_release(root)[0].encode())
 
 
 class VerificationTests(unittest.TestCase):
@@ -86,8 +88,8 @@ class VerificationTests(unittest.TestCase):
         def fetch(request, **kwargs):
             url = request.full_url
             if url == subject.ORIGIN + '/':
-                page = (Path(subject.__file__).parents[1] / 'index.html').read_text('utf-8')
-                return Response(page.replace('calendar-date.js?v=market-calendar-3', 'calendar-date.js?v=stale').encode())
+                page = self.fetch(request, **kwargs).read().decode()
+                return Response(page.replace('calendar-date.js?v=', 'calendar-date.js?v=stale-').encode())
             return self.fetch(request, **kwargs)
         with patch.object(subject, 'urlopen', side_effect=fetch):
             with self.assertRaisesRegex(RuntimeError, 'asset reference mismatch'):
@@ -107,7 +109,7 @@ class VerificationTests(unittest.TestCase):
                 subject.verify()
 
     def test_stale_reading_or_about_assets_block_release(self):
-        for name in ('home.css', 'list-view.js', 'salary-display.js', 'market-width.js', 'guestbook.js', 'about.css', 'about.js'):
+        for name in ('porcelain.css', 'locale.js', 'list-view.js', 'salary-display.js', 'market-width.js', 'guestbook.js', 'about.css', 'about.js'):
             def fetch(request, **kwargs):
                 if request.full_url.startswith(subject.ORIGIN + '/' + name + '?'):
                     return Response(b'previous build')
