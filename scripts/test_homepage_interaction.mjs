@@ -225,11 +225,15 @@ async function desktop(browser,engine,theme){
    const svg=document.querySelector('#dist svg'),capture=document.querySelector('#dist .region-hover-capture');
    const r=svg.getBoundingClientRect(),c=capture.getBoundingClientRect();
    const plotRight=Number(svg.dataset.plotRight),viewWidth=svg.viewBox.baseVal.width;
-   return {x:r.left+plotRight/viewWidth*r.width,y:c.top+c.height/2,
-    finalTotal:Number(svg.dataset.finalTotal)};
+   const bins=Number(svg.dataset.dayBins),left=43;
+   // Aim inside the final day's hit interval, not on the SVG's outer edge.
+   const slot=(plotRight-left)/Math.max(1,bins-1);
+   const target=plotRight-slot*.25;
+   return {x:r.left+target/viewWidth*r.width,y:c.top+c.height/2,
+    finalTotal:Number(svg.dataset.finalTotal),target};
   });
-  // Hit the final plotted day centre exactly; the capture rectangle includes
-  // half-day padding, so its far edge can quantize to the penultimate day.
+  // Hit safely inside the final day's interval. The outer SVG edge is not a
+  // reliable pointer target across Chromium and WebKit.
   await page.mouse.move(endpoint.x,endpoint.y);
   // Match whitespace in rendered text (not a literal backslash sequence).
   await page.waitForFunction(expected=>{
