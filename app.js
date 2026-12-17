@@ -533,7 +533,7 @@ renderBlocked();
 function renderKw(){
   kwToggle.classList.toggle("active",blockedKw.size>0);
   const count=blockedKw.size?' ('+blockedKw.size+')':'';
-  kwToggle.innerHTML=IC.ban+'<span class="kw-label-full">Hide jobs by keyword'+count+'</span><span class="kw-label-short">Hide matches'+count+'</span>';
+  kwToggle.innerHTML=IC.ban+'<span class="kw-label">屏蔽词'+count+'</span>';
   if(!blockedKw.size){kwList.innerHTML='<span class="kw-empty">暂无屏蔽词，添加后标题包含该词的职位会被隐藏（不区分大小写）。</span>';return;}
   kwList.innerHTML=[...blockedKw].map(k=>'<span class="bl-chip">'+esc(k)+'<button type="button" data-k="'+esc(k)+'" aria-label="移除屏蔽词">'+IC.x+'</button></span>').join('')+'<button type="button" class="bl-clear" id="kwClear">全部清除</button>';
 }
