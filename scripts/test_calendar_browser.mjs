@@ -60,7 +60,7 @@ for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>en
    const a=state.arrows[i];assert.equal(a.x,[78,143,222][i]);assert.equal(a.count,a.hi-a.lo);
    assert.ok(Math.abs(a.y1-a.y2-a.count/state.max*308)<.03,'true-height arrow changed');
    const label=state.labels.find(l=>l.region===a.region);assert.equal(label.count,a.count);
-   assert.ok(Math.abs(label.box.x-(state.plot.x+a.x/520*state.plot.width)-16)<1,'arrow and label must move together');
+   assert.ok(Math.abs(label.box.x-(state.plot.x+a.x/520*state.plot.width)-Math.max(16,state.plot.width*.031))<1,'arrow and label must move together');
    assert.ok(label.box.right<=state.plot.right+1,'annotation overflow');
    assert.ok(label.box.x>=state.plot.x,'annotation must stay inside the plot');
    if(i){const prev=state.labels[i-1];assert.ok(label.box.x-prev.box.x>=state.plot.width*64/520,'annotations must breathe horizontally');assert.ok(label.box.bottom<=prev.box.y+1,'regional labels overlap');}
