@@ -234,7 +234,7 @@ async function desktop(browser,engine,theme){
   await page.waitForFunction(expected=>{
    const node=document.querySelector('.viz-tip');
    if(!node||node.hidden)return false;
-   const match=node.innerText.match(/Total\\s+([\\d,]+)/);
+   const match=node.innerText.match(/Total\s+([\d,]+)/);
    return Number(match?.[1]?.replace(/,/g,''))===expected;
   },endpoint.finalTotal,{timeout:3000});
   t=await tip(page);
