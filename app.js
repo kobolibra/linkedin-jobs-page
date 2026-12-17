@@ -673,7 +673,7 @@ function renderMarketCoverage(rows){
   for(let i=0;i<leftover;i++)tenths[order[i].i]++;
   document.querySelectorAll('.nj-market-row[data-region]').forEach(row=>{
     const region=row.dataset.region,n=counts[region]||0,share=total?n/total:0,shareText=(tenths[regions.indexOf(region)]/10).toFixed(1);
-    const name=row.querySelector('.nj-market-name')?.textContent||region,value=row.querySelector('.nj-market-value');
+    const name=({CN:'Mainland China',HK:'Hong Kong',SG:'Singapore'})[region]||region,value=row.querySelector('.nj-market-value');
     row.style.setProperty('--share',share.toFixed(4));
     if(value){if(total)animNum(value,n);else value.textContent='—';}
     row.title=total?n.toLocaleString()+' active roles · '+shareText+'% of the three markets':'';

@@ -770,7 +770,7 @@ function translate(raw){
   const [,region,total,date,daily]=timeline;
   const simpleDate=chinese?date.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b/g,(_,d,m)=>('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.indexOf(m==='Sept'?'Sep':m)/4+1)+'月'+d+'日'):date;
   out=chinese?region+'：截至 '+simpleDate+' 共 '+total+' 个有效职位，当日新增 '+daily+' 个':
-    (regions[region]||region)+': '+total+' active roles through '+date+'; '+daily+' recorded that day';
+    (regions[region]||region)+': '+total+' active role'+(total==='1'?'':'s')+' through '+date+'; '+daily+' recorded that day';
  }
  if(!out&&!chinese)out=s
  .replace(/^访问数 ([\d,]+)(?:；)?/,'Visits: $1. ').replace(/^上次成功更新：|上次成功更新：/,'Last updated: ').replace('；统计服务暂不可用','; visit count service unavailable').trimEnd()

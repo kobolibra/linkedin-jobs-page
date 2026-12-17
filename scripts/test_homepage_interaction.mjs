@@ -939,8 +939,11 @@ async function bilingualMasthead(browser,engine){
     chart:document.querySelector('.region-spark-hit').getAttribute('aria-label'),
     visits:document.querySelector('#busuanzi_value_site_pv').getAttribute('aria-label')};
   });
+  await page.setViewportSize({width:1024,height:900});
+  await page.evaluate(()=>document.fonts.ready);await settle(page);
   const english=await read();
   assert.doesNotMatch(english.chart+english.visits,/[\p{Script=Han}]/u);
+  assert.ok(english.gap>=15,engine+' English tablet headline crosses into coverage: '+JSON.stringify(english));
   await page.locator('#language').click();
   for(const width of [1024,1200,1280]){
    await page.setViewportSize({width,height:900});
