@@ -16,7 +16,7 @@
    if(!available){state('unavailable','Sign-in is temporarily unavailable. Please try again later.');retry.hidden=false;return;}
    state(params.has('error')?'error':'ready',errors[params.get('error')]||(params.has('signed_out')?'You have signed out.':''));
    // An existing session is a shortcut, never a prerequisite for signing in.
-   try{const current=await read('/auth/session');if(!leaving&&current.response.ok&&current.data?.user){existing.hidden=false;resume.hidden=false;document.getElementById('authExistingName').textContent='Signed in as '+(current.data.user.name||'your account');document.getElementById('signInTitle').textContent='Welcome back';document.getElementById('authIntro').textContent='You are already signed in.';label.textContent='Use another Google account';}}catch{}
+   try{const current=await read('/auth/session');if(!leaving&&current.response.ok&&current.data?.user){const name=String(current.data.user.name||'').trim();existing.hidden=!name;resume.hidden=false;document.getElementById('authExistingName').textContent=name;document.getElementById('signInTitle').textContent='Welcome back';document.getElementById('authIntro').textContent='You are already signed in.';label.textContent='Use another Google account';}}catch{}
   }catch{state('error','Unable to reach sign-in. Check your connection and try again.');retry.hidden=false;}finally{loading=false;}
  }
  google.addEventListener('click',event=>{if(!available||leaving){event.preventDefault();return;}leaving=true;retry.hidden=true;state('redirecting','');watchdog=setTimeout(()=>{leaving=false;state('error','Not redirected? Please try again.');retry.hidden=false;},15000);});

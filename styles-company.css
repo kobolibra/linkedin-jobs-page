@@ -32,7 +32,7 @@
 /* ---------- 指标：四项平等，基线对齐，无格线 ---------- */
 .co-kpis { display:flex;align-items:baseline;gap:var(--s5);margin:var(--s5) 0 0;border:0; }
 .co-kpi { padding:0;border:0;min-width:0; }
-.co-k { margin:0 0 6px;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap; }
+.co-k { margin:0 0 6px;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:none;color:var(--ink-faint);white-space:normal; }
 .co-v { margin:0;font-family:var(--serif);font-optical-sizing:auto;font-size:26px;font-weight:700;line-height:.95;letter-spacing:-.035em;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap; }
 .co-v small { font-family:var(--sans);font-size:10px;font-weight:650;letter-spacing:0;color:var(--ink-faint);margin-left:2px; }
 
@@ -43,15 +43,15 @@
 /* ---------- 区块 ---------- */
 .co-sec { padding:0;margin-top:26px;border:0; }
 .co-sec + .co-sec { border-top:0; }
-.co-h { display:flex;align-items:center;gap:var(--s2);margin:0 0 var(--s3);font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700; }
-.co-hint { display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:8.5px;letter-spacing:.08em;text-transform:none;color:var(--ink-faint);white-space:nowrap; }
+.co-h { display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 var(--s3);font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:none;color:var(--ink-soft);font-weight:700; }
+.co-hint { display:inline-flex;align-items:center;gap:3px;margin-left:auto;font-size:8.5px;letter-spacing:.08em;text-transform:none;color:var(--ink-faint);white-space:nowrap; }
 .co-sw { display:inline-block;width:9px;height:0;border-top-width:1.5px;position:relative;top:-1px; }
 .co-sw-med { border-top-style:solid;border-top-color:var(--navy); }
-.co-sw-mean { border-top-style:dashed;border-top-color:var(--gold);margin-left:5px; }
+.co-sw-mean { border-top-style:dashed;border-top-color:var(--gold);margin-left:2px; }
 
 /* ---------- 分布直方（三层色彩编码）---------- */
 .co-hist { display:grid;gap:1px; }
-.co-bar { position:relative;display:grid;grid-template-columns:46px 1fr 18px 26px;align-items:center;gap:10px;width:100%;padding:5px 0;border:0;border-radius:0;background:none;font-family:var(--sans);text-align:left;cursor:pointer; }
+.co-bar { position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) 30px 28px;align-items:center;gap:10px;width:100%;padding:5px 0;border:0;border-radius:0;background:none;font-family:var(--sans);text-align:left;cursor:pointer; }
 .co-bar-l { font-size:11px;color:var(--ink-soft);white-space:nowrap;transition:color .18s var(--ease); }
 .co-bar-t { height:4px;background:color-mix(in srgb,var(--line-strong) 62%,transparent);overflow:hidden;min-width:0;border-radius:2px; }
 [data-theme="dark"] .co-bar-t { background:color-mix(in srgb,var(--ink) 14%,transparent); }
@@ -110,7 +110,7 @@
 .co-fact { display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:var(--s3); }
 .co-fact-k { font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap; }
 .co-fact b { margin:0;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right; }
-.co-note { margin:0;font-family:var(--serif);font-optical-sizing:auto;font-size:12px;line-height:1.72;color:var(--ink-soft);padding:0;border:0; }
+.co-note { margin:0;text-wrap:pretty;font-family:var(--sans);font-optical-sizing:auto;font-size:12px;line-height:1.72;color:var(--ink-soft);padding:0;border:0; }
 
 /* ---------- 紧凑密度 ---------- */
 body.compact .co-kpis { margin-top:var(--s4);gap:var(--s4); }
@@ -143,7 +143,7 @@ body.compact .co-note { font-size:11px;line-height:1.6; }
 @media (min-width:900px) {
   .content-row { flex-direction:row;align-items:flex-start;gap:var(--s5); }
   .content-row > #jobs { order:0;flex:1 1 auto; }
-  .co-panel.on { order:1;flex:0 0 300px;width:300px;max-width:none;margin:var(--s6) 0 0;padding:var(--s5);position:sticky;top:104px;max-height:calc(100vh - 128px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin; }
+  .co-panel.on { order:1;flex:0 0 300px;width:300px;max-width:none;margin:var(--s6) 0 0;padding:var(--s5);position:sticky;top:calc(var(--co-toolbar,90px) + 14px);max-height:max(144px,calc(100vh - var(--co-toolbar,90px) - 38px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin; }
 }
 @media (min-width:1060px) {
   .content-row { gap:var(--s6); }
@@ -163,7 +163,7 @@ body.compact .co-note { font-size:11px;line-height:1.6; }
   .co-panel.on { padding:var(--s4); }
   .co-kpis { gap:var(--s3) var(--s3); }
   .co-v { font-size:21px; }
-  .co-bar { grid-template-columns:44px 1fr 18px 26px;gap:8px; }
+  .co-bar { gap:8px; }
   .co-facts { margin-bottom:10px;padding-bottom:10px; }
   .co-note { font-size:11px;line-height:1.6; }
 }
@@ -191,9 +191,9 @@ body.compact .co-note { font-size:11px;line-height:1.6; }
 .co-table th,.co-table td { padding:7px 2px;text-align:right;vertical-align:middle;overflow-wrap:anywhere; }
 .co-table th { font-weight:500; }
 .co-table thead th { font-size:10px;color:var(--ink-faint);border-bottom:1px solid var(--line); }
-.co-table th:first-child { text-align:left;width:32%; }
+.co-table th:first-child { text-align:left;width:39%; }
 .co-table td { font-family:var(--mono);color:var(--ink); }
-.co-kpis,body.compact .co-kpis { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:10px; }
+.co-kpis,body.compact .co-kpis { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px; }
 .co-k { letter-spacing:.04em; }
 .co-close-metrics { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0; }
 .co-close-metrics dt { font-size:10px;color:var(--ink-faint); }
@@ -205,6 +205,7 @@ body.compact .co-note { font-size:11px;line-height:1.6; }
 .co-history[open] summary { margin-bottom:6px; }
 .co-panel [hidden] { display:none ; }
 @media (max-width:420px) { .co-kpis,body.compact .co-kpis { grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px; } }
+.co-panel .co-h { letter-spacing:0; }
 .co-note + .co-note { margin-top:10px; }
 .co-quality { margin:12px 0 0;font-size:10px;line-height:1.6;color:var(--ink-faint); }
 .co-quality:empty { display:none; }

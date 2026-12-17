@@ -176,16 +176,17 @@ function renderRoleAnalysisResult(container,result){
   const rows=result.claims;
   const axis=name=>rows.find(x=>x.axis===name);
   const find=code=>rows.find(x=>x.code===code);
-  const show=(row,label=row?.label,value=row?.text,kind="")=>{
+  const show=(row,label=row?.label,value=row?.text,kind="",qualifier="")=>{
     const refs=row?.evidence||[];
     // Generated prose is not interface copy; preserve its language and
     // the evidence exactly. UI labels remain independently localizable.
-    const authored=Boolean(row&&value&&/[\p{Script=Han}]/u.test(value)&&value!==row.label);
+    const authored=Boolean(row&&row.axis!=="team"&&value&&/[\p{Script=Han}]/u.test(value)&&value!==row.label);
     const valueHtml=authored?'<span data-source-language lang="zh-Hans">'+roleText(value)+'</span>':roleText(value);
-    const captions='<span class="ri-label">'+roleText(label)+'</span><span>'+valueHtml;
-    if(!refs.length)return '<div class="ri-empty">'+captions+'</span></div>';
+    const prefix=qualifier?'<span class="ri-qualifier">'+roleText(qualifier)+'</span><span aria-hidden="true"> · </span>':'';
+    const captions='<span class="ri-label">'+roleText(label)+'</span><span class="ri-value-text">'+prefix+valueHtml+'</span>';
+    if(!refs.length)return '<div class="ri-empty">'+captions+'</div>';
     return '<details class="ri-row '+kind+'"><summary>'+captions+
-      ' <small>'+refs.length+' 条原文</small></span></summary>'+
+      '<small class="ri-evidence-count">'+refs.length+' 条原文</small></summary>'+
       refs.map(e=>'<blockquote><b>'+roleText(e.id)+'</b> '+roleText(e.quote)+'</blockquote>').join('')+'</details>';
   };
   const posting=axis("posting"),essence=find("essence"),role=axis("role"),business=axis("business");
@@ -197,7 +198,7 @@ function renderRoleAnalysisResult(container,result){
   const intro=(posting?show(posting,"招聘类型",posting.label):"")+(essence?show(essence,"岗位本质",essence.text,"ri-lead"):"");
   const position=show(business,"业务条线",business?.label||"具体服务条线未披露")+
     show(role,"核心职能",role?.label||"职责不足以判定职能");
-  const work=show(duty,"核心职责",duty?duty.label+" · "+duty.text:"具体交付边界未明确")+
+  const work=show(duty,"核心职责",duty?.text||"具体交付边界未明确","",duty?.label)+
     (power?show(power,"明确权责",power.label):"")+
     show(team,"团队管理",team?.text||"未明确是否有直属下属或考核权");
   const judgement=show(value,"职位价值",value?.text||"职责证据不足，暂不判断职业积累","ri-value")+
@@ -363,7 +364,7 @@ addEventListener('account-preferences',()=>{
     const lists=window.AccountPreferences.snapshot();
     for(const [key,set] of [['favs',favs],['reads',reads],['blocked',blocked],['blockedKw',blockedKw]]){set.clear();for(const value of lists[key])set.add(value);}
     if(typeof renderReady!=='undefined'&&renderReady){
-      for(const card of jobCards){const favorite=favs.has(card.dataset.id);card.classList.toggle('read',reads.has(card.dataset.id));card.classList.toggle('is-favorite',favorite);card.querySelectorAll('.star').forEach(button=>{button.classList.toggle('on',favorite);button.classList.toggle('is-favorite',favorite);button.title=favorite?'取消收藏':'收藏';button.setAttribute('aria-pressed',String(favorite));button.setAttribute('aria-label',button.title);});}
+      for(const card of jobCards){const favorite=favs.has(card.dataset.id);card.classList.toggle('read',reads.has(card.dataset.id));card.classList.toggle('is-favorite',favorite);card.querySelectorAll('.star').forEach(button=>{button.classList.toggle('on',favorite);button.classList.toggle('is-favorite',favorite);button.title=favorite?'取消收藏':'收藏此职位';button.setAttribute('aria-pressed',String(favorite));button.setAttribute('aria-label',button.title);});}
       for(const section of daySections)if(section._jobCards)section._favoriteCards=new Set(section._jobCards.filter(card=>favs.has(card.dataset.id)));
       renderBlocked();renderKw();apply();
     }
@@ -409,7 +410,7 @@ jobsEl.addEventListener("click",e=>{
   if(e.target.closest(".job-jd-toggle")){hydrateJd(card);return;}
   if(e.target.closest(".job-title")){reads.add(id);saveReads();card.classList.add("read");return;}
   const star=e.target.closest(".star");
-  if(star){e.preventDefault();const account=window.AccountPreferences;const isFavorite=account?account.toggleFavorite(id):!favs.has(id);if(isFavorite)favs.add(id);else favs.delete(id);card.classList.toggle("is-favorite",isFavorite);card.querySelectorAll(".star").forEach(button=>{button.classList.toggle("on",isFavorite);button.classList.toggle("is-favorite",isFavorite);button.title=isFavorite?"取消收藏":"收藏";button.setAttribute("aria-pressed",String(isFavorite));button.setAttribute("aria-label",button.title);});const section=card.closest(".day");if(section?._favoriteCards){if(isFavorite)section._favoriteCards.add(card);else section._favoriteCards.delete(card);}if(!account)saveFavs();if(favOnly)refreshFavoriteFilterView();return;}
+  if(star){e.preventDefault();const account=window.AccountPreferences;const isFavorite=account?account.toggleFavorite(id):!favs.has(id);if(isFavorite)favs.add(id);else favs.delete(id);card.classList.toggle("is-favorite",isFavorite);card.querySelectorAll(".star").forEach(button=>{button.classList.toggle("on",isFavorite);button.classList.toggle("is-favorite",isFavorite);button.title=isFavorite?"取消收藏":"收藏此职位";button.setAttribute("aria-pressed",String(isFavorite));button.setAttribute("aria-label",button.title);});const section=card.closest(".day");if(section?._favoriteCards){if(isFavorite)section._favoriteCards.add(card);else section._favoriteCards.delete(card);}if(!account)saveFavs();if(favOnly)refreshFavoriteFilterView();return;}
   const ban=e.target.closest(".ban");
   if(ban){e.preventDefault();const c=card.dataset.comp;if(c){if(blocked.has(c))blocked.delete(c);else blocked.add(c);saveBlocked();renderBlocked();apply();}return;}
   const sub=e.target.closest(".job-sub-link");
@@ -531,7 +532,8 @@ blockedBar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 renderBlocked();
 function renderKw(){
   kwToggle.classList.toggle("active",blockedKw.size>0);
-  kwToggle.innerHTML=IC.ban+'<span>屏蔽词'+(blockedKw.size?' ('+blockedKw.size+')':'')+'</span>';
+  const count=blockedKw.size?' ('+blockedKw.size+')':'';
+  kwToggle.innerHTML=IC.ban+'<span class="kw-label-full">Hide jobs by keyword'+count+'</span><span class="kw-label-short">Hide matches'+count+'</span>';
   if(!blockedKw.size){kwList.innerHTML='<span class="kw-empty">暂无屏蔽词，添加后标题包含该词的职位会被隐藏（不区分大小写）。</span>';return;}
   kwList.innerHTML=[...blockedKw].map(k=>'<span class="bl-chip">'+esc(k)+'<button type="button" data-k="'+esc(k)+'" aria-label="移除屏蔽词">'+IC.x+'</button></span>').join('')+'<button type="button" class="bl-clear" id="kwClear">全部清除</button>';
 }
@@ -753,20 +755,30 @@ function describeResults(){
   filterButton.querySelector("span").textContent=extra?"筛选 · "+extra:"筛选";
   clearFilters.hidden=!filtered;
   emptyReset.hidden=!filtered||!none;
-  const labels=[favOnly?"收藏":null,companyEl.value!=="all"?companyEl.value:null,ageEl.value!=="all"?ageEl.selectedOptions[0]?.textContent:null];
+  // Compose the selected-state summary from locale-aware parts. A dictionary
+  // lookup on a sentence like "45 listings · 收藏" cannot localize the suffix.
+  const zh=document.documentElement.lang.startsWith("zh");
+  const label=(english,chinese)=>zh?chinese:english;
+  const localText=value=>value&&(window.translateUI?.(value)||value);
+  const regionNames={CN:"Mainland China",HK:"Hong Kong",SG:"Singapore"};
+  const labels=[favOnly?label("Saved roles","已收藏职位"):null,companyEl.value!=="all"?companyEl.value:null,
+    ageEl.value!=="all"?localText(ageEl.selectedOptions[0]?.textContent):null];
   if(activeCity!=="all")labels.push(cityEl.selectedOptions[0]?.textContent);
-  if(activeRegion!=="all"&&activeCity==="all")labels.unshift(REGIONS[activeRegion]?.label);
+  if(activeRegion!=="all"&&activeCity==="all")labels.unshift(zh?REGIONS[activeRegion]?.label:regionNames[activeRegion]);
   const summary=labels.filter(Boolean).join(" · ");
-  const detail=summary||"按收录或重发日期排列";
-  const records=!activeOnly&&size!=null?"共 "+size.toLocaleString("zh-CN")+" 条 · ":"";
-  context.textContent=guest?"预览 "+(size??0)+" 条 · 登录查看全部":records+detail;
-  context.title=guest?"公开预览最多 12 条。有效职位数以完整市场为准。":detail+"。职位旁的天数从首次收录起算。";
+  const detail=summary||label("By date recorded or reposted","按收录或重发日期排列");
+  const n=new Intl.NumberFormat(zh?"zh-CN":"en-US").format(size??0);
+  const records=!activeOnly&&size!=null?label(n+(size===1?" listing":" listings")+" · ","共 "+n+" 条 · "):"";
+  context.textContent=guest?label("Preview of "+n+" · Sign in for all roles","预览 "+n+" 条 · 登录查看全部"):records+detail;
+  context.title=guest?label("Public preview shows up to 12 listings. Active-role totals cover the full market.","公开预览最多 12 条。有效职位数以完整市场为准。"):
+    detail+label(". Listing age starts on the date first recorded.","。职位旁的天数从首次收录起算。");
   if(none&&message){
     message.textContent=guest?"预览中没有匹配的职位":favOnly?"没有符合条件的收藏":"没有符合条件的职位";
     message.nextElementSibling.textContent=guest?"登录后可在完整列表中筛选。":favOnly?"点击职位旁的星标即可收藏。":"试试更短的关键词，或重置筛选。";
   }
 }
 document.addEventListener("jobsfilterchange",describeResults);
+window.addEventListener("languagechangeui",()=>{if(renderReady)describeResults();});
 const jdPlainText=html=>String(html||"").replace(/<br\s*\/?>/gi," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
 jobsEl.innerHTML=Array.from({length:6}).map(()=>'<div class="sk"><div class="sk-box sk-mono"></div><div><div class="sk-box sk-l1"></div><div class="sk-box sk-l2"></div></div></div>').join("");
 // Keep immutable publication-event totals separate from mutable job records.
@@ -1133,8 +1145,8 @@ async function renderJobScope(raw,mode){
       const hits=daily.map((n,i)=>{
         if(!n)return '';
         const current=new Date(tMin+i*dayMs);
-        const label=REGIONS[k].label+' · '+regional[i+1]+' currently active roles posted by '+
-          regionTickFormat.format(current)+' · +'+n+' posted that day';
+        const label=REGIONS[k].label+' · '+regional[i+1]+' currently active roles first recorded by '+
+          regionTickFormat.format(current)+' · +'+n+' first recorded that day';
         return '<circle class="region-spark-hit" cx="'+trendX(i+1).toFixed(2)+
           '" cy="'+trendY((lower[i+1]+upper[i+1])/2).toFixed(2)+
           '" r="5" data-bin="'+i+'" data-count="'+n+
@@ -1325,7 +1337,7 @@ async function renderJobScope(raw,mode){
         const sum=values.reduce((a,b)=>a+b,0);
         const lines=regionOrder.map((k,ri)=>({k,ri})).reverse()
           .map(({k,ri})=>window.VizTip.row(regionName[k],countFormat.format(values[ri]),k)).join('');
-        window.VizTip.show('<span class="viz-tip-title">Open roles posted by '+tipDate.format(new Date(tMin+(i-1)*dayMs))+'</span>'+
+        window.VizTip.show('<span class="viz-tip-title">Currently active roles first recorded by '+tipDate.format(new Date(tMin+(i-1)*dayMs))+'</span>'+
           lines+window.VizTip.row('Total',countFormat.format(sum)),e.clientX,e.clientY);
       };
       capture.addEventListener('pointermove',inspect);
@@ -1490,7 +1502,7 @@ async function renderJobScope(raw,mode){
         // expand-only Analytics control remain reachable.
         const hasJd=job.hasJd===true||Boolean(job.descriptionHtml||job.descriptionText);
         const jdBodyId="job-description-"+encodeURIComponent(id);
-        return '<article class="job'+(reads.has(id)?' read':'')+(favs.has(id)?' is-favorite':'')+(expired?' expired':'')+'" data-status="'+(expired?'expired':'active')+'" data-region="'+r+'" data-city="'+esc(cityFilterValue)+'" data-comp="'+esc(canonicalCompany(job.company))+'" data-level="'+lvl+'" data-age="'+(_ad==null?'':_ad)+'" data-id="'+esc(id)+'" data-search="'+esc(((job.title||'')+' '+canonicalCompany(job.company)+' '+cityLabel).toLowerCase())+'" data-title="'+esc((job.title||'').toLowerCase())+'"'+delay+'>'+(window.CompanyLogos?window.CompanyLogos.markup(canonicalCompany(job.company),monogram(canonicalCompany(job.company)),first&&idx<12):'<div class="mono">'+esc(monogram(canonicalCompany(job.company)))+'</div>')+'<div class="job-main"><div class="job-heading">'+(expired?'<span class="job-state-closed">关闭</span>':'')+'<a class="job-title" href="'+esc(safeJobLink(job.link))+'" target="_blank" rel="noopener">'+jobTitleHtml(job)+'</a></div><div class="job-meta-line">'+(window.JobRoleHistory?JobRoleHistory.button(roleHistoryGroup(job)):'')+'<div class="job-sub'+(job.company?' job-sub-link':'')+'"'+(job.company?' role="button" tabindex="0" title="查看'+esc(job.company)+'的全部职位"':'')+'><span class="job-company-text"><span class="company-name">'+esc(canonicalCompany(job.company)||"未知机构")+_coHtml+'</span></span></div><div class="job-detail-line"><div class="job-jd-row">'+(cityLabel?'<span class="job-city" title="'+esc(cityLabel)+'">'+esc(cityLabel)+'</span>':'')+jobSalaryMarkup(job,"mobile",id)+(hasJd?'<details class="job-jd"><summary aria-label="职位描述" aria-controls="'+esc(jdBodyId)+'" title="查看或收起职位描述"><span class="jd-label" aria-hidden="true">JD</span><span class="job-jd-analytics" role="button" tabindex="0" aria-label="使用 Gemini 分析职位" hidden>Analyze</span></summary></details>':'')+closedMarkup+(hasJd?'<div class="job-jd-text" id="'+esc(jdBodyId)+'"></div>':'')+'</div><div class="job-right-mobile">'+(_ad!=null?'<span class="age" title="首次收录于'+esc(window.JobDates.fullDay(seenAt(job)))+'">'+(ageLabel(_ad))+'</span>':'')+'<span class="tag">'+r+'</span></div></div><div class="job-meta-end">'+expiredCompanyHtml+'<div class="job-actions" role="group" aria-label="职位操作">'+(window.JobApplications?JobApplications.button(id,favs.has(id)):'')+'<button class="icon-btn star'+(favs.has(id)?' on':'')+'" aria-label="'+(favs.has(id)?'取消收藏':'收藏')+'" aria-pressed="'+favs.has(id)+'" title="'+(favs.has(id)?'取消收藏':'收藏')+'"></button><button class="icon-btn ban" aria-label="屏蔽机构" title="屏蔽该机构"></button></div></div></div></div><div class="job-right"><div class="job-status">'+jobSalaryMarkup(job,"desktop")+(_ad!=null?'<span class="age" title="首次收录于'+esc(window.JobDates.fullDay(seenAt(job)))+'">'+(ageLabel(_ad))+'</span>':'')+'<span class="tag">'+r+'</span></div></div></article>';
+        return '<article class="job'+(reads.has(id)?' read':'')+(favs.has(id)?' is-favorite':'')+(expired?' expired':'')+'" data-status="'+(expired?'expired':'active')+'" data-region="'+r+'" data-city="'+esc(cityFilterValue)+'" data-comp="'+esc(canonicalCompany(job.company))+'" data-level="'+lvl+'" data-age="'+(_ad==null?'':_ad)+'" data-id="'+esc(id)+'" data-search="'+esc(((job.title||'')+' '+canonicalCompany(job.company)+' '+cityLabel).toLowerCase())+'" data-title="'+esc((job.title||'').toLowerCase())+'"'+delay+'>'+(window.CompanyLogos?window.CompanyLogos.markup(canonicalCompany(job.company),monogram(canonicalCompany(job.company)),first&&idx<12):'<div class="mono">'+esc(monogram(canonicalCompany(job.company)))+'</div>')+'<div class="job-main"><div class="job-heading">'+(expired?'<span class="job-state-closed">已关闭</span>':'')+'<a class="job-title" href="'+esc(safeJobLink(job.link))+'" target="_blank" rel="noopener">'+jobTitleHtml(job)+'</a></div><div class="job-meta-line">'+(window.JobRoleHistory?JobRoleHistory.button(roleHistoryGroup(job)):'')+'<div class="job-sub'+(job.company?' job-sub-link':'')+'"'+(job.company?' role="button" tabindex="0" title="查看'+esc(job.company)+'的全部职位"':'')+'><span class="job-company-text"><span class="company-name">'+esc(canonicalCompany(job.company)||"未知机构")+_coHtml+'</span></span></div><div class="job-detail-line"><div class="job-jd-row">'+(cityLabel?'<span class="job-city" title="'+esc(cityLabel)+'">'+esc(cityLabel)+'</span>':'')+jobSalaryMarkup(job,"mobile",id)+(hasJd?'<details class="job-jd"><summary aria-label="职位描述" aria-controls="'+esc(jdBodyId)+'" title="查看或收起职位描述"><span class="jd-label" aria-hidden="true">JD</span><span class="job-jd-analytics" role="button" tabindex="0" aria-label="使用 Gemini 分析职位" hidden>Analyze</span></summary></details>':'')+closedMarkup+(hasJd?'<div class="job-jd-text" id="'+esc(jdBodyId)+'"></div>':'')+'</div><div class="job-right-mobile">'+(_ad!=null?'<span class="age" title="首次收录于'+esc(window.JobDates.fullDay(seenAt(job)))+'">'+(ageLabel(_ad))+'</span>':'')+'<span class="tag">'+r+'</span></div></div><div class="job-meta-end">'+expiredCompanyHtml+'<div class="job-actions" role="group" aria-label="职位操作">'+(window.JobApplications?JobApplications.button(id,favs.has(id)):'')+'<button class="icon-btn star'+(favs.has(id)?' on':'')+'" aria-label="'+(favs.has(id)?'取消收藏':'收藏此职位')+'" aria-pressed="'+favs.has(id)+'" title="'+(favs.has(id)?'取消收藏':'收藏此职位')+'"></button><button class="icon-btn ban" aria-label="屏蔽机构" title="屏蔽该机构"></button></div></div></div></div><div class="job-right"><div class="job-status">'+jobSalaryMarkup(job,"desktop")+(_ad!=null?'<span class="age" title="首次收录于'+esc(window.JobDates.fullDay(seenAt(job)))+'">'+(ageLabel(_ad))+'</span>':'')+'<span class="tag">'+r+'</span></div></div></article>';
     }
     if(window.JobListView&&window.JobListQuery){
       const rowDays=new WeakMap();orderedGroups.forEach(([day,group])=>group.items.forEach(job=>rowDays.set(job,{day,label:group.label})));
@@ -1626,6 +1638,8 @@ function countLoadedActiveJobs(){
 function updateJobCount(count){
   const total=window.AuthGuest?.count()??count;
   activeCountEl.textContent=total>=1000?total.toLocaleString("zh-CN"):total;
+  const countLabel=document.getElementById("activeJobCountLabel");
+  if(countLabel)countLabel.textContent=total===1?"active role":"active roles";
   activeOnlyEl.setAttribute("aria-pressed",String(activeOnly));
   activeOnlyEl.title=activeOnly?"取消仅显示有效职位":"仅显示有效职位";
 }
@@ -1747,7 +1761,7 @@ totop.addEventListener("click",()=>{if(jobsEl._jobView)jobsEl._jobView.jump++;sc
   const refresh=()=>{
     if(!selected||!sheet)return;
     const favorite=favs.has(selected.dataset.id), hidden=blocked.has(selected.dataset.comp);
-    sheet.querySelector('[data-action="favorite"]').textContent=favorite?'取消收藏':'收藏';
+    sheet.querySelector('[data-action="favorite"]').textContent=favorite?'取消收藏':'收藏此职位';
     sheet.querySelector('[data-action="favorite"]').setAttribute('aria-pressed',String(favorite));
     sheet.querySelector('[data-action="block"]').textContent=hidden?'取消屏蔽机构':'屏蔽机构';
     sheet.querySelector('[data-action="block"]').setAttribute('aria-pressed',String(hidden));
@@ -1765,7 +1779,11 @@ totop.addEventListener("click",()=>{if(jobsEl._jobView)jobsEl._jobView.jump++;sc
         if(event.target.closest('.job-sheet-close')){sheet.close();return;}
         const action=event.target.closest('[data-action]');if(!action||!selected)return;
         if(action.dataset.action==='application'){window.JobApplications?.open(selected,action,true);return;}
-        selected.querySelector(action.dataset.action==='favorite'?'.star':'.ban')?.click();refresh();
+        selected.querySelector(action.dataset.action==='favorite'?'.star':'.ban')?.click();
+        // Blocking can remove the virtualized row. Undo stays in the list's
+        // blocked-organizations control rather than on a stale dialog target.
+        if(action.dataset.action==='block'||!selected.isConnected){sheet.close();return;}
+        refresh();
       });
       sheet.addEventListener('close',()=>{if(returnFocus?.isConnected&&returnFocus.getClientRects().length)returnFocus.focus({preventScroll:true});selected=null;});
     }

@@ -18,50 +18,48 @@
   const css = `@layer components {
   @keyframes gbFadeUp { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none;} }
   @keyframes gbPop { 0%{transform:scale(1)} 40%{transform:scale(1.4)} 100%{transform:scale(1)} }
-  .gb-fab {position:fixed;left:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--h-muted);border-radius:3px;font:500 12px var(--sans)}
+  .gb-fab {
+    position:fixed;z-index:120;display:grid;place-items:center;padding:0;border:0;
+    border-radius:var(--radius);background:var(--nj-action);color:var(--nj-on-action);cursor:pointer;
+  }
+  .gb-fab:hover { transform:none;background:var(--h-accent); }
+  .gb-fab:focus-visible,.gb-modal button:focus-visible { outline:2px solid var(--h-accent);outline-offset:3px; }
+  .gb-fab svg { width:15px; height:15px; }
   .gb-unread { display:none; position:absolute; top:-5px; right:-5px; min-width:18px; height:18px; padding:0 5px; align-items:center; justify-content:center; border:2px solid var(--surface); border-radius:999px; background:#d94f63; color:#fff; font-family:var(--mono); font-size:10px; line-height:1; font-weight:700; font-variant-numeric:tabular-nums; box-shadow:0 3px 10px rgba(0,0,0,.22); }
   .gb-unread.show { display:inline-flex; }
-  .gb-fab:hover {color:var(--nj-accent)}
-  .gb-fab svg { width:17px; height:17px; }
-  [data-theme="dark"] .gb-fab { color:var(--navy); background:linear-gradient(180deg,var(--gold-hi),var(--gold)); }
   @media (min-width:721px){
-    .gb-fab {position:fixed;left:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--h-muted);border-radius:3px;font:500 12px var(--sans)}
-    .gb-fab svg { width:15px; height:15px; }
-    .gb-fab:hover {color:var(--nj-accent)}
+    .gb-fab { left:var(--corner-action-inset,20px); bottom:var(--corner-action-inset,20px); height:var(--corner-action-size,36px); width:var(--corner-action-size,36px); }
   }
   @media (max-width:720px){
-    .gb-fab {position:fixed;left:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--h-muted);border-radius:3px;font:500 12px var(--sans)}
-    .gb-fab svg { width:16px; height:16px; }
-    .gb-fab span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-    .gb-fab .gb-unread { position:absolute; width:auto; height:18px; clip:auto; overflow:visible; white-space:nowrap; }
+    .gb-fab { left:max(16px,env(safe-area-inset-left)); bottom:max(16px,env(safe-area-inset-bottom)); width:40px; height:40px; }
+    .gb-fab svg { width:17px; height:17px; }
   }
   .gb-overlay { position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(8,16,28,.46); backdrop-filter:blur(4px); opacity:0; pointer-events:none; transition:opacity .25s; }
   .gb-overlay.open { opacity:1; pointer-events:auto; }
-  .gb-modal { position:relative; width:100%; max-width:480px; height:min(680px,84vh); max-height:84vh; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line-strong); border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,.4); transform:translateY(14px) scale(.98); transition:transform .28s cubic-bezier(.34,1.4,.5,1); overflow:hidden; }
+  .gb-modal { position:relative; width:100%; max-width:480px; max-height:min(680px,84vh); max-height:min(680px,84dvh); display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 16px 64px rgba(0,0,0,.24); transform:translateY(6px); transition:transform .18s ease-out; overflow:hidden; }
   .gb-overlay.open .gb-modal { transform:none; }
   .gb-head { display:flex; align-items:flex-start; gap:12px; padding:20px 22px 16px; border-bottom:1px solid var(--line); }
-  .gb-head h2 { font-family:var(--serif); font-size:21px; font-weight:650; letter-spacing:-.02em; color:var(--navy); margin:0; user-select:none; }
-  .gb-sub { display:block; font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--ink-faint); margin-top:5px; }
+  .gb-head h2 { font-family:var(--h-serif); font-size:21px; font-weight:650; letter-spacing:-.02em; color:var(--h-ink); margin:0; user-select:none; }
+  .gb-sub { display:block; font:400 12px/1.5 var(--sans); color:var(--h-muted); margin-top:4px; }
   .gb-close { margin-left:auto; flex:none; width:30px; height:30px; display:grid; place-items:center; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); color:var(--ink-soft); font-size:17px; line-height:1; cursor:pointer; transition:background .15s,color .15s; }
   .gb-close:hover { background:var(--line); color:var(--ink); }
-  .gb-body { flex:1; min-height:0; padding:18px 22px 22px; overflow-y:auto; scrollbar-gutter:stable; overscroll-behavior:contain; overflow-anchor:none; }
+  .gb-body { flex:0 1 auto; min-height:0; padding:18px 22px 22px; overflow-y:auto; scrollbar-gutter:stable; overscroll-behavior:contain; overflow-anchor:none; }
   .gb-form { margin-bottom:20px; }
-  .gb-name { width:100%; max-width:260px; display:block; padding:9px 12px; border:1px solid var(--line-strong); border-radius:9px; background:var(--surface-2); font-size:14px; color:var(--ink); font-family:var(--sans); margin-bottom:10px; }
+  .gb-name { width:100%; display:block; padding:9px 12px; border:1px solid var(--line-strong); border-radius:9px; background:var(--surface-2); font-size:14px; color:var(--ink); font-family:var(--sans); margin-bottom:10px; }
   .gb-text { width:100%; min-height:80px; resize:vertical; display:block; padding:10px 12px; border:1px solid var(--line-strong); border-radius:9px; background:var(--surface-2); font-size:14px; color:var(--ink); font-family:var(--sans); line-height:1.55; }
   .gb-name:focus, .gb-text:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 18%,transparent); }
-  .gb-actions { display:flex; align-items:center; gap:14px; margin-top:10px; }
+  .gb-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:10px; }
   .gb-count { font-family:var(--mono); font-size:11px; color:var(--ink-faint); margin-right:auto; font-variant-numeric:tabular-nums; }
-  .gb-err { color:#b4534b; font-size:12px; margin-right:auto; }
-  .gb-submit { font-family:var(--sans); font-size:13px; font-weight:650; color:var(--surface); background:linear-gradient(180deg,var(--navy-2),var(--navy)); border:0; border-radius:9px; padding:10px 22px; cursor:pointer; transition:transform .15s, box-shadow .2s, opacity .2s; box-shadow:var(--shadow,0 6px 18px rgba(0,0,0,.12)); }
-  .gb-submit:hover { transform:translateY(-1px); }
+  .gb-err { flex-basis:100%; color:var(--h-down); font-size:12px; margin-right:auto; }
+  .gb-submit { font-family:var(--sans); font-size:13px; font-weight:650; color:var(--nj-on-action); background:var(--nj-action); border:0; border-radius:6px; padding:10px 18px; cursor:pointer; transition:opacity .15s; }
+  .gb-submit:hover { opacity:.9; }
   .gb-submit:disabled { opacity:.5; cursor:default; transform:none; }
-  [data-theme="dark"] .gb-submit { color:var(--navy); background:linear-gradient(180deg,var(--gold-hi),var(--gold)); }
   .gb-list { display:flex; flex-direction:column; }
   .gb-msg { position:relative; padding:14px 2px; border-bottom:1px solid var(--line); }
   .gb-msg:last-child { border-bottom:0; }
   .gb-pin { display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--gold-deep,#806238); background:var(--accent-soft); border-radius:5px; padding:2px 7px; margin-bottom:6px; }
-  .gb-meta { display:flex; align-items:baseline; gap:10px; }
-  .gb-mname { font-size:14px; font-weight:650; color:var(--ink); }
+  .gb-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; }
+  .gb-mname { overflow-wrap:anywhere; font-size:14px; font-weight:650; color:var(--ink); }
   .gb-mtime { font-family:var(--mono); font-size:11px; color:var(--ink-faint); font-variant-numeric:tabular-nums; }
   .gb-mtext { font-size:14px; color:var(--ink-soft); line-height:1.65; margin-top:4px; white-space:pre-wrap; word-break:break-word; }
   .gb-tools { display:flex; align-items:center; gap:8px; margin-top:9px; flex-wrap:wrap; }
@@ -76,6 +74,8 @@
   .gb-admin { color:var(--navy-2); }
   .gb-del:hover { color:#b4534b; border-color:color-mix(in srgb,#b4534b 40%,transparent); }
   .gb-replies { margin:10px 0 0 14px; padding-left:14px; border-left:2px solid var(--line); display:flex; flex-direction:column; gap:10px; }
+  .gb-replies .gb-replies { margin-left:0; padding-left:8px; }
+  .gb-replies .gb-replies .gb-replies { padding-left:0; border:none; }
   .gb-reply { font-size:13px; }
   .gb-reply .gb-mname { font-size:13px; }
   .gb-reply .gb-mtext { margin-top:2px; font-size:13px; }
@@ -87,10 +87,23 @@
   .gb-rcancel { font-size:12px; color:var(--ink-faint); background:none; border:0; cursor:pointer; }
   .gb-rsubmit { font-size:12px; font-weight:650; color:var(--surface); background:var(--navy); border:0; border-radius:7px; padding:6px 16px; cursor:pointer; }
   [data-theme="dark"] .gb-rsubmit { color:var(--navy); background:var(--gold); }
-  .gb-state { text-align:center; padding:36px 20px; color:var(--ink-faint); font-size:14px; }
-  .gb-state .gb-big { font-family:var(--serif); font-size:17px; color:var(--ink-soft); margin-bottom:6px; }
-  .gb-toast { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); background:var(--navy); color:var(--surface); font-size:12.5px; padding:8px 16px; border-radius:8px; box-shadow:var(--shadow-strong,0 10px 28px rgba(0,0,0,.2)); opacity:0; transition:opacity .25s; pointer-events:none; z-index:5; white-space:nowrap; }
+  .gb-state { text-align:center; padding:14px 0; color:var(--h-muted); font-size:13px; }
+  .gb-toast { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); background:var(--navy); color:var(--surface); font-size:12.5px; padding:8px 16px; border-radius:8px; box-shadow:var(--shadow-strong,0 10px 28px rgba(0,0,0,.2)); opacity:0; transition:opacity .25s; pointer-events:none; z-index:5; width:max-content; max-width:calc(100% - 24px); overflow-wrap:anywhere; }
   .gb-toast.show { opacity:1; }
+  @media (max-width:480px){
+    .gb-overlay { padding:12px; }
+    .gb-head { padding:16px; }
+    .gb-body { padding:14px 16px 16px; scrollbar-gutter:auto; }
+    .gb-form { margin-bottom:12px; }
+    .gb-modal :is(input,textarea) { font-size:16px; }
+    .gb-modal :is(input,textarea)::placeholder { font-size:13px; }
+    .gb-close { width:36px; height:36px; }
+    .gb-replies { margin-left:4px; padding-left:8px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .gb-overlay,.gb-modal,.gb-toast { transition:none; }
+    .gb-like.pop svg { animation:none; }
+  }
   [data-theme="dark"] .gb-toast { background:var(--gold); color:var(--navy); }
   }
   `;
@@ -106,7 +119,9 @@
   fab.className = "gb-fab";
   fab.type = "button";
   fab.setAttribute("aria-label", "留言");
-  fab.innerHTML = BUBBLE + "<span>留言</span><b class=\"gb-unread\" id=\"gbUnread\" aria-label=\"新留言\"></b>";
+  fab.title = "留言";
+  fab.setAttribute("aria-haspopup", "dialog");
+  fab.innerHTML = BUBBLE + "<b class=\"gb-unread\" id=\"gbUnread\" aria-label=\"新留言\"></b>";
   const corner=document.body;corner.appendChild(fab);
 
   // Keep the real controls and their event handlers. While the sticky list
@@ -135,13 +150,14 @@
   // ===== 弹窗 =====
   const overlay = document.createElement("div");
   overlay.className = "gb-overlay";
+  overlay.inert = true;
   overlay.innerHTML =
     '<div class="gb-modal" role="dialog" aria-modal="true" aria-label="留言板">' +
-      '<div class="gb-head"><div><h2 id="gbTitle">留言板</h2><span class="gb-sub">if you would like to leave a message</span></div>' +
+      '<div class="gb-head"><div><h2 id="gbTitle">留言板</h2><span class="gb-sub">留言公开，请勿填写个人信息。</span></div>' +
         '<button class="gb-close" id="gbClose" type="button" aria-label="关闭">&times;</button></div>' +
       '<div class="gb-body">' +
         '<form class="gb-form" id="gbForm">' +
-          '<input class="gb-name" id="gbName" type="text" aria-label="留言昵称" placeholder="昵称（可留空，默认匿名）" maxlength="40" autocomplete="off" />' +
+          '<input class="gb-name" id="gbName" type="text" aria-label="留言昵称" placeholder="昵称（可空）" maxlength="40" autocomplete="off" />' +
           '<textarea class="gb-text" id="gbText" aria-label="留言内容" placeholder="写点什么…（最多 500 字）" maxlength="500"></textarea>' +
           '<div class="gb-actions"><span class="gb-count" id="gbCount">0 / 500</span><button type="submit" class="gb-submit" id="gbSubmit">发布留言</button></div>' +
         '</form>' +
@@ -267,7 +283,7 @@
       '<span class="gb-mtime">' + esc(fmtTime(r.time)) + '</span>' +
       '<div class="gb-mtext">' + esc(r.text) + '</div>' +
       '<div class="gb-tools">' +
-        '<button class="gb-act gb-small gb-like' + (liked ? ' liked' : '') + '" data-act="like" data-id="' + esc(r.id) + '">' + HEART + '<span class="gb-likenum">' + (Math.max(0,Number(r.likes)||0)) + '</span></button>' +
+        '<button class="gb-act gb-small gb-like' + (liked ? ' liked' : '') + '" data-act="like" aria-pressed="' + liked + '" aria-label="点赞" data-id="' + esc(r.id) + '">' + HEART + '<span class="gb-likenum">' + (Math.max(0,Number(r.likes)||0)) + '</span></button>' +
         '<button class="gb-act gb-small" data-act="reply" data-id="' + esc(r.id) + '">回复' + (replies.length ? ' · ' + replies.length : '') + '</button>' +
         (isAdmin ? '<button class="gb-act gb-small gb-del" data-act="del" data-id="' + esc(r.id) + '">删除</button>' : '') +
       '</div>' +
@@ -284,7 +300,7 @@
       '<div class="gb-meta"><span class="gb-mname"' + (m.name ? " data-author" : "") + '>' + esc(m.name || "匿名") + '</span><span class="gb-mtime">' + esc(fmtTime(m.time)) + '</span></div>' +
       '<div class="gb-mtext">' + esc(m.text) + '</div>' +
       '<div class="gb-tools">' +
-        '<button class="gb-act gb-like' + (liked ? ' liked' : '') + '" data-act="like" data-id="' + esc(m.id) + '">' + HEART + '<span class="gb-likenum">' + (Math.max(0,Number(m.likes)||0)) + '</span></button>' +
+        '<button class="gb-act gb-like' + (liked ? ' liked' : '') + '" data-act="like" aria-pressed="' + liked + '" aria-label="点赞" data-id="' + esc(m.id) + '">' + HEART + '<span class="gb-likenum">' + (Math.max(0,Number(m.likes)||0)) + '</span></button>' +
         '<button class="gb-act" data-act="reply" data-id="' + esc(m.id) + '">回复' + (replies.length ? ' · ' + replies.length : '') + '</button>' +
         (isAdmin ? '<button class="gb-act gb-admin" data-act="pin" data-id="' + esc(m.id) + '">' + (m.pinned ? '取消置顶' : '置顶') + '</button><button class="gb-act gb-admin gb-del" data-act="del" data-id="' + esc(m.id) + '">删除</button>' : '') +
       '</div>' +
@@ -297,7 +313,7 @@
     const body = overlay.querySelector(".gb-body");
     const scrollTop = body.scrollTop;
     const list = sortMsgs(messages);
-    if (!list.length) { listEl.innerHTML = '<div class="gb-state"><div class="gb-big">还没有留言</div>来抢个沙发吧 🛋️</div>'; return; }
+    if (!list.length) { listEl.innerHTML = '<div class="gb-state">还没有留言</div>'; return; }
     listEl.innerHTML = list.map(msgHTML).join("");
     body.scrollTop = scrollTop;
     if (replyOpen && !preserveFocus) { const t = listEl.querySelector('.gb-rform[data-id="' + replyOpen + '"] .gb-rtext'); if (t) t.focus({ preventScroll:true }); }
@@ -357,6 +373,7 @@
     previousOverflow = document.body.style.overflow;
     previousGutter = document.documentElement.style.scrollbarGutter;
     document.documentElement.style.scrollbarGutter = "stable";
+    overlay.inert = false;
     overlay.classList.add("open");
     document.body.style.overflow = "hidden";
     if (loaded) { if (renderedMessages !== JSON.stringify(messages) && !replyOpen) render({ preserveFocus:true }); markSeen(); }
@@ -364,7 +381,7 @@
     load({ markSeen: true });
     closeEl.focus({ preventScroll:true });
   }
-  function closeModal() { overlay.classList.remove("open"); document.body.style.overflow = previousOverflow; document.documentElement.style.scrollbarGutter = previousGutter; fab.focus({ preventScroll:true }); }
+  function closeModal() { overlay.inert = true; overlay.classList.remove("open"); document.body.style.overflow = previousOverflow; document.documentElement.style.scrollbarGutter = previousGutter; fab.focus({ preventScroll:true }); }
   fab.addEventListener("click", openModal);
   // Explicit About-page deep link: open the existing guestbook after navigation.
   // Remove the query flag so refresh does not reopen the dialog unexpectedly.
@@ -462,6 +479,7 @@
     storeSet(LS_LIKES, JSON.stringify([...likedSet]));
     if (btn) {
       btn.classList.toggle("liked", !liked);
+      btn.setAttribute("aria-pressed", String(!liked));
       const num = btn.querySelector(".gb-likenum"); if (num && m) num.textContent = m.likes;
       btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
     }
@@ -473,6 +491,7 @@
         storeSet(LS_LIKES, JSON.stringify([...likedSet]));
         if (btn) {
           btn.classList.toggle("liked", liked);
+          btn.setAttribute("aria-pressed", String(liked));
           const num = btn.querySelector(".gb-likenum"); if (num && m) num.textContent = m.likes;
         }
         toast("点赞暂时没有同步，请稍后再试～");

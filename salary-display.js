@@ -10,44 +10,46 @@
   const mobile=window.matchMedia?.('(max-width:720px)');
   const disclosures=new WeakMap();
 
-  // Observe just the expanded descriptions. Corner tools must not cover
-  // text while reading, but should return as soon as it clears the edge.
+  // Watch the expanded row, not just its source text. Analysis mounts
+  // before that text and can span several screens on a phone. The CSS
+  // only yields *floating* tools at the edge; docked controls stay put.
   const nearEdge=new Set();
   let edgeObserver;
   const updateCorners=()=>document.body.classList.toggle('jd-at-edge',nearEdge.size>0);
-  const watchDescription=(body,open)=>{
-    if(!edgeObserver||!body)return;
-    if(open)edgeObserver.observe(body);
+  const watchDescription=(row,open)=>{
+    if(!edgeObserver||!row)return;
+    if(open)edgeObserver.observe(row);
     else{
-      edgeObserver.unobserve(body);
-      if(nearEdge.delete(body))updateCorners();
+      edgeObserver.unobserve(row);
+      if(nearEdge.delete(row))updateCorners();
     }
   };
   const resetEdge=()=>{
     edgeObserver?.disconnect();edgeObserver=null;
     nearEdge.clear();updateCorners();
-    if(innerWidth>1120||!window.IntersectionObserver)return;
-    edgeObserver=new IntersectionObserver(entries=>{
+    if(innerWidth>1360||!window.IntersectionObserver)return;
+    edgeObserver=new IntersectionObserver((entries,observer)=>{
+      if(observer!==edgeObserver)return;
       for(const entry of entries){
-        if(entry.isIntersecting&&entry.target.isConnected)nearEdge.add(entry.target);
+        if(entry.isIntersecting&&entry.target.isConnected&&entry.target.querySelector('details.job-jd[open],.job-jd-toggle[aria-expanded="true"]'))nearEdge.add(entry.target);
         else nearEdge.delete(entry.target);
         if(!entry.target.isConnected)edgeObserver?.unobserve(entry.target);
       }
       updateCorners();
     },{rootMargin:'-'+Math.max(0,innerHeight-84)+'px 0px 0px 0px'});
-    host.querySelectorAll('details.job-jd[open] ~ .job-jd-text,.job-jd-toggle[aria-expanded="true"] ~ .job-jd-text').forEach(body=>watchDescription(body,true));
+    host.querySelectorAll('details.job-jd[open],.job-jd-toggle[aria-expanded="true"]').forEach(el=>watchDescription(el.closest('.job'),true));
   };
   resetEdge();
   window.addEventListener('resize',resetEdge,{passive:true});
   host.addEventListener('toggle',event=>{
     const el=event.target;
-    if(el.matches('details.job-jd'))watchDescription(el.parentElement?.querySelector('.job-jd-text'),el.open);
+    if(el.matches('details.job-jd'))watchDescription(el.closest('.job'),el.open);
   },true);
   const upgradeJd=article=>{
     // Reuse the same body on rotation, including in-flight and cached JDs.
     const saved=disclosures.get(article);
     if(!mobile?.matches){
-      if(!saved)return;
+      if(!saved){if(article.querySelector('details.job-jd[open]'))watchDescription(article,true);return;}
       const {details,toggle,analytics}=saved;
       details.open=toggle.getAttribute('aria-expanded')==='true';
       if(analytics){
@@ -59,7 +61,7 @@
       return;
     }
     if(saved){
-      watchDescription(saved.body,saved.toggle.getAttribute('aria-expanded')==='true');
+      watchDescription(article,saved.toggle.getAttribute('aria-expanded')==='true');
       return;
     }
     const details=article.querySelector('details.job-jd');
@@ -82,14 +84,14 @@
     if(analytics){toggle.after(analytics);analytics.hidden=!open;}
     // A virtualized row may restore details.open before this observer runs.
     // Its native toggle event cannot reach the list after detachment.
-    if(open){watchDescription(body,true);window.hydrateJd?.(article);}
+    if(open){watchDescription(article,true);window.hydrateJd?.(article);}
   };
   host.addEventListener('click',event=>{
     const toggle=event.target?.closest?.('.job-jd-toggle');
     if(!toggle||!host.contains(toggle))return;
     event.preventDefault();
     const open=toggle.getAttribute('aria-expanded')==='true';
-    watchDescription(toggle.parentElement.querySelector('.job-jd-text'),!open);
+    watchDescription(toggle.closest('.job'),!open);
     toggle.setAttribute('aria-expanded',open?'false':'true');
     const analytics=toggle.parentElement.querySelector('.job-jd-analytics');
     if(analytics)analytics.hidden=open;
@@ -105,5 +107,8 @@
   host.querySelectorAll('.job').forEach(upgradeJd);
   new MutationObserver(mutations=>{
     for(const mutation of mutations)mutation.addedNodes.forEach(convert);
+    // A filter or virtual-list replacement may remove the last open
+    // article before IntersectionObserver delivers its exit callback.
+    for(const row of nearEdge)if(!row.isConnected)watchDescription(row,false);
   }).observe(host,{childList:true,subtree:true});
 })();

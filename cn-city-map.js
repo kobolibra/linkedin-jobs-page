@@ -148,8 +148,8 @@
     // The frame starts where the land does: the atlas leaves 100 units of empty
     // sea on the west. The size key sits in the open south-west below Tibet.
     const VB=[100,6,800,584];
-    const svg=node('svg',{viewBox:VB.join(' '),class:'cn-map-svg',role:'group','aria-label':'中国城市职位分布图，含台湾与南海诸岛。圆的面积表示涉及职位数，详见图中图例。'});
-    svg.append(node('title',{},'CN active roles by city'),node('desc',{},'按地级市展示有效CN职位；跨城职位分别计入明确涉及的城市。'));
+    const svg=node('svg',{viewBox:VB.join(' '),class:'cn-map-svg',role:'group','aria-label':'CN city map. Circle area represents the number of active roles linked to each city.'});
+    svg.append(node('title',{},'CN active roles by city'),node('desc',{},'Active roles by prefecture-level city. A role tied to multiple cities is counted in each.'));
     const land=node('g',{class:'cn-map-land','aria-hidden':'true'});
     for(const province of atlas.provinces||[])land.append(node('path',{d:province.path,class:'cn-map-province','fill-rule':'evenodd'}));
     if(!atlas.provinces)for(const city of atlas.cities)land.append(node('path',{d:city.path,class:'cn-map-province','fill-rule':'evenodd'}));
@@ -360,7 +360,7 @@
     aside.append(detail);
     const rankHead=html('div','cn-map-rank-head');
     rankHead.append(html('span','cn-map-rank-title','城市排名'),html('span','cn-map-rank-unit','涉及职位'));
-    const rank=html('ol','cn-map-ranking');rank.setAttribute('aria-label','按涉及职位数排列的城市');
+    const rank=html('ol','cn-map-ranking');rank.setAttribute('aria-label','Cities ranked by role count');
     const table=html('div','cn-map-rank-table');
     const rankButtons=new Map(),COLLAPSED=8;
     // Cities with the same count share a place (1, 2, 3, 3, 5); within a tie
@@ -428,7 +428,7 @@
       head.append(title,html('span','cn-map-detail-rank',position>=0?(tied.has(id)?'并列第 ':'第 ')+places[position]+' / '+s.ranked.length:''));
       const figures=html('p','cn-map-detail-count');
       const jobs=html('span','cn-map-detail-metric'),firms=html('span','cn-map-detail-metric cn-map-company-count');
-      jobs.append(html('strong','',number(count)),document.createTextNode('职位'));
+      jobs.append(html('strong','',number(count)),document.createTextNode(english?(count===1?' role':' roles'):'职位'));
       firms.append(html('strong','',number(s.companies.get(id)?.size||0)),document.createTextNode('家机构'));
       figures.append(jobs,firms);
       const facts=html('dl','cn-map-detail-facts');

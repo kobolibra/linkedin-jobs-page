@@ -1,6 +1,185 @@
 // Interface strings only. Job and company data retain their source spelling.
 (()=>{
-const pairs=`Role analysis|职位解读
+const pairs=`Find and review roles|查找与查看职位
+Totals cover roles still marked active and the organizations listing them. Listing age is measured from the first recorded date. Last Updated shows the most recent successful data update (UTC+8).|总数包括仍标为有效的职位及发布这些职位的机构。职位天数从首次收录日算起。最后更新显示最近一次成功更新数据的时间（UTC+8）。
+Each bar counts roles first recorded that day. Reposts do not add to the count. Closed listings still count if their records are retained; removing records can revise past totals.|每根柱表示当天首次收录的职位。重发不重复计入。已关闭但仍保留记录的职位继续计入；移除记录可能改变历史数字。
+Larger bubbles represent more active roles. The axes show average and median days since first recorded; reposting does not reset listing age. If a bubble moves to avoid overlap, a line points to its plotted position. Select an institution to see its roles, or switch to the table.|气泡越大，有效职位越多。横轴和纵轴分别为自首次收录起的平均和中位天数，重发不重新计时。若为避免重叠而挪动气泡，细线指向其实际位置。可选中机构查看其职位，也可切换到表格。
+Search job titles, organizations or cities. Job descriptions are not searched. The list groups roles by the date we recorded the listing or its repost. Listing age and the date filter use the first recorded date.|可按职位名称、机构或城市搜索，不搜索职位描述全文。列表按职位或重发的收录日期分组；职位天数和日期筛选以首次收录日为准。
+Role history|职位历史
+Role analysis|职位解读
+Saved roles, hidden organizations, excluded keywords, read status and application history are stored in your site account and synced across devices signed into that account. Existing local records are imported once into the first account that uses sync. Accounts stay separate. Your browser automatically syncs pending changes when it reconnects. Theme and display density stay on this device.|收藏、屏蔽机构、屏蔽词、已读状态和申请记录保存在网站账号中，并在登录同一账号的设备之间同步。当前浏览器的既有记录只会迁入首次使用同步的账号。不同账号的记录分开保存。网络恢复后，浏览器会自动补传待同步的更改。主题和显示密度只保存在本机。
+When you request a role analysis, the site sends the job description and relevant context to Google Gemini after filtering contact details. Google may use content submitted to free services to improve its products. Saved roles, applications and account information are not sent. Analysis of the same role can be reused across accounts for up to 90 days.|使用职位解读时，网站会把过滤联系方式后的职位描述和相关背景提交给 Google Gemini。免费服务可能用这些内容改进产品。收藏、申请记录和账号信息不会提交。同一职位的解读结果可跨账号复用，缓存最长有效期为 90 天。
+Signing out ends your current session. To request deletion of your account and related data, contact the site administrator through Feedback. Messages are public. Do not post your email address, account details or other personal information. Google’s privacy policy applies to Google sign-in.|退出登录会结束当前会话。如需删除账号及相关数据，可通过网站留言板联系管理员。留言是公开的，请勿填写邮箱、账号资料或其他个人信息。通过 Google 登录时，适用 Google 的隐私政策。
+Privacy policy|隐私政策
+Use another Google account|换用其他 Google 账号
+You are already signed in.|你已登录。
+Search jobs|搜索职位
+Cancel|取消
+Listings with the same title|同名职位记录
+Welcome back|欢迎回来
+Signed in as|当前登录账号：
+Not redirected? Please try again.|未跳转到 Google？请重试。
+Please try connecting again.|请重试连接。
+About · Next Journey|关于 · Next Journey
+Sign in · Next Journey|登录 · Next Journey
+Privacy policy · Next Journey|隐私政策 · Next Journey
+Next Journey home|Next Journey 首页
+Page navigation|页面导航
+Data at a glance|数据概览
+Guide contents|本页目录
+Jump to section|跳转到章节
+Footer navigation|页脚导航
+CN active roles by city|中国大陆各城市有效职位
+CN city map. Circle area represents the number of active roles linked to each city.|中国大陆城市招聘地图。圆的面积代表各城市涉及的有效职位数。
+Active roles by prefecture-level city. A role tied to multiple cities is counted in each.|按地级市统计有效职位；跨城职位分别计入所涉及的城市。
+Cities ranked by role count|按涉及职位数排列的城市
+Top 30 by market|前 30 家机构按市场筛选
+Top 30 institutions by active roles. Axes show average and median listing age.|有效职位数前 30 家机构；横轴为平均在招天数，纵轴为中位在招天数。
+Column colours by market|柱形颜色对应市场
+30-day new postings, one column per day stacked by market. Each column provides the exact date and count.|过去 30 天的新增职位。每根柱按市场堆叠，可查看当天日期和新增数。
+Market Breadth region|招聘广度市场筛选
+New roles by institution|按机构统计新增职位
+Market Breadth daily filters and information|招聘广度日期筛选与说明
+Selected date|所选日期
+Previous day|前一天
+Next day|后一天
+Bubble colors|气泡颜色图例
+The horizontal axis shows average listing age; the vertical axis shows median age. The dashed line marks where the two are equal. Larger bubbles represent more active roles. Colour shows the leading market or a mix of markets. Select a bubble to see that organization’s jobs.|横轴为平均在招天数，纵轴为中位在招天数。虚线表示两者相等。气泡越大，有效职位越多；颜色表示主要招聘市场或跨市场分布。选择气泡可查看该机构的职位。
+Relationship Management & Coverage|客户关系管理与覆盖
+Acquisition & Direct Sales|客户拓展与直销
+Product Specialist & Advisory|产品专家与顾问服务
+Customer Service & Frontline|客户服务与一线业务
+Investment Banking & Financing Origination|投资银行与融资项目承揽
+Markets Sales|金融市场产品销售
+Investment Research & Strategy|投资研究与策略
+Portfolio Management|投资组合管理
+Quantitative Research & Modelling|量化研究与建模
+Trading & Market Making|交易与做市
+Credit Risk & Underwriting|信用风险与授信审查
+Financial Crime, KYC & AML|金融犯罪防控、客户尽调与反洗钱
+Compliance & Regulatory Advisory|合规与监管咨询
+Enterprise, Operational & Business Risk|全面风险、操作风险与业务风险管理
+Internal Audit|内部审计
+Independent Model Validation|独立模型验证
+Corporate & Employee Investigations|企业及员工行为调查
+Banking Operations|银行运营
+Securities & Fund Operations|证券与基金运营
+Client Onboarding & Implementation|客户准入与服务实施
+Product Management|产品管理
+Business Analysis & Requirements|业务分析与需求管理
+Strategy & Business Management|战略与业务管理
+Experience Design & Research|用户体验设计与研究
+Project, Programme & Change Management|项目、项目群与变革管理
+Software Engineering|软件工程
+Platform, Infrastructure & SRE|平台、基础设施与站点可靠性工程
+Technology Architecture|技术架构
+Cybersecurity|网络安全
+Data Engineering|数据工程
+Data Science & Machine Learning|数据科学与机器学习
+Technology Management & Delivery|技术管理与交付
+Data Analytics & Business Intelligence|数据分析与商业智能
+Finance, Accounting & FP&A|财务、会计与财务规划分析
+Treasury & ALM|资金与资产负债管理
+HR & People Services|人力资源与员工服务
+Marketing & Communications|市场营销与传播
+Administration & Corporate Services|行政与企业服务
+Actuarial & Insurance Pricing|精算与保险定价
+Legal Counsel|法律顾问
+Insurance Underwriting|保险核保
+Insurance Claims|保险理赔
+Other Clear Profession|其他明确职能
+Occupational Mandate Unclear|职能尚不明确
+Not Applicable|不适用
+Client Coverage Support / Assistant RM|客户覆盖支持与客户经理助理
+Trade & Supply Chain Finance Structuring|贸易及供应链融资方案
+Private Equity & Direct Investment|私募股权及直接投资
+Agency Trade Execution|代理交易执行
+Credit Analysis & Recommendations|信贷分析与建议
+Market Risk|市场风险
+Operational & Non-Financial Risk|操作与非财务风险
+First-Line Business Controls|业务一线控制
+Independent Liquidity Risk Oversight|独立流动性风险监督
+Fund Valuation & Accounting|基金估值与会计
+Trade Support & Confirmation|交易支持及确认
+Custody & Corporate Actions|托管与公司行动
+Product Control & P&L Verification|产品控制与损益核验
+Regulatory Reporting|监管报送
+Budgeting & Business Performance Analysis|预算与经营分析
+Bancassurance Distribution|银保渠道经营
+Reinsurance Placement|再保险安排
+Personal / Retail Banking|个人与零售银行
+Wealth & Affluent Banking|财富管理与富裕客群服务
+Private Banking|私人银行
+Commercial / SME Banking|商业银行与中小企业金融
+Corporate Banking|公司银行
+Corporate & Institutional Banking|企业与机构银行
+Institutional Banking|机构银行
+Transaction Banking|交易银行
+Securities Services|证券服务
+Global Markets|全球金融市场
+Investment Banking|投资银行
+Asset Management|资产管理
+Insurance|保险
+Corporate & Shared Functions|集团职能与共享服务
+Multiple Business Lines|多条业务线
+Other Explicit Business|其他明确业务
+Business Assignment Unclear|业务归属尚不明确
+Private Markets|私募市场
+Brokerage|经纪业务
+Exchange / CCP / CSD|交易所、中央对手方及中央证券存管机构
+Payments & Acquiring|支付与收单
+Consumer Finance|消费金融
+Reinsurance|再保险
+Financial Technology|金融科技
+Years of experience|经验年限
+Relevant experience|相关经历
+Asset Management (inferred)|资产管理（推断）
+Mandatory requirement|硬性门槛
+Stated requirement|列明要求
+Preferred|优先
+Alternative qualification|替代路径
+Inferred skill|推断能力
+People management|人员管理
+Credit approval|授信审批
+Investment discretion|投资决定
+Own client portfolio|独立客户组合
+Individual performance target|个人业绩指标
+Budget authority|预算权
+Licence requirement|牌照资质
+Fixed-term contract|定期合同
+Permanent contract|长期合同
+Shift work|轮班
+Outsourced role|派遣外包
+Business travel|出差
+Work authorization|工作许可
+Client acquisition|开拓客户
+Development programme|培养项目
+Talent pool|人才储备
+Multiple roles|多岗招聘
+Not a specific vacancy|非具体职位
+Owns the outcome|负责结果
+Makes decisions|决策
+Makes recommendations|建议
+Independent challenge|独立质询
+Execution|执行
+Coordination|协调
+Support|支持
+Monitoring|监测
+Manages managers who have their own teams|管理多层团队，有下属经理负责带人
+Formal people-management responsibilities|承担正式人员管理职责
+Leads team delivery; direct reports and appraisal authority are not confirmed|牵头团队交付，直属下属及考核权未确认
+Provides mentoring; direct people management is not confirmed|承担带教，未确认直接管理下属
+Individual delivery; direct people management is not confirmed|以个人交付为主，未确认直接管理下属
+Explicitly no direct reports|明确无直属下属
+Conflicting management language; confirm reporting lines|人员管理表述有冲突，需确认汇报关系
+Manages direct reports, sets their objectives and gives performance feedback|直接管理下属，负责设定工作目标和绩效反馈
+Formal management responsibility, including performance reviews|负责团队成员绩效考核，有正式管理职责
+Has confirmed direct reports and people-management responsibility|明确有直属下属，承担人员管理职责
+Leads team delivery, explicitly without direct reports|负责团队交付，明确无直属下属
+Messages are public. Don’t include personal information.|留言公开，请勿填写个人信息。
+Like|点赞
+Unlike|取消点赞
+Role analysis|职位解读
 Career value and risks|价值与风险
 Assessment based on the job description|基于 JD 的研判
 Application requirements|申请条件
@@ -40,8 +219,8 @@ Reload|重新加载
 No exclusions yet. Hide roles by adding keywords from their titles. Matching ignores case.|暂无屏蔽词，添加后标题包含该词的职位会被隐藏（不区分大小写）。
 Remove keyword|移除屏蔽词
 Unblock|取消屏蔽
-Unblock employer|取消屏蔽机构
-Block this employer|屏蔽该机构
+Show jobs from this organization|取消屏蔽机构
+Hide jobs from this organization|屏蔽该机构
 Job actions|职位操作
 Show or hide job description|查看或收起职位描述
 Analyze with Gemini|使用 Gemini 分析职位
@@ -130,7 +309,7 @@ Admin mode on|已进入管理员模式
 Incorrect password|密码错误
 Verification failed. Try again later.|验证失败，后台可能没连通～
 Admin session expired. Sign in again.|管理员身份已失效，请重新解锁
-All employers|全部机构
+All organizations|全部机构
 Account settings|账号设置
 Preparing sync…|正在准备账号同步…
 Saved roles, applications, exclusions and reading history sync across devices.|收藏、申请进度、屏蔽与已读状态随账号同步
@@ -250,18 +429,23 @@ Area = active roles|面积代表有效职位数
 Read mean listing age across and median age up. The dashed diagonal marks parity. Bubble area shows active roles and colour shows the dominant hiring market or a diversified mix. Select a bubble to see roles.|横轴为平均在招天数，纵轴为中位天数。虚线表示两者相等。面积表示有效职位数，颜色表示主要招聘市场。点击气泡查看职位。
 Job listings|职位列表
 active roles|个有效职位
+active role|个有效职位
 roles|个职位
 Active only|仅看有效
 All|全部
 City|城市
 Unspecified|城市未标明
 All dates|全部时间
-All employers|全部机构
+All organizations|全部机构
 Today|今天
 Past 7 days|近 7 天
 Saved|收藏
 Compact|紧凑
-Keywords|屏蔽词
+Hide matches|屏蔽词
+Hide jobs by keyword|屏蔽词
+Hide jobs whose titles contain any of these keywords.|标题含匹配关键词的职位将被隐藏。
+Hide jobs by title keyword|管理屏蔽词
+Hide jobs whose titles contain any of these keywords.|隐藏标题含这些关键词的职位
 Add keyword|添加屏蔽词
 Search roles, employers or cities|搜索职位、机构或城市
 Reset|重置筛选
@@ -301,8 +485,9 @@ Role history|职位历史
 Company Insight|机构概览
 Analyze|分析
 Job description|职位描述
-Block employer|屏蔽机构
+Hide organization|屏蔽机构
 Remove from saved|取消收藏
+Save|收藏此职位
 Saved only|只看收藏
 Switch to dark mode|切换至暗色
 Switch to light mode|切换至亮色
@@ -463,8 +648,8 @@ pairs.push(...[
   "有效职位与招聘机构"
  ],
  [
-  "The totals cover listings we still track as active and the institutions behind them. Average age counts days since we first saw those roles. Last Updated shows the latest source observation in UTC+8.",
-  "统计仍标记为有效的职位及其所属机构。在招天数自首次发现起计，更新时间为最近一次来源观测时间（UTC+8）。"
+  "Totals cover roles still marked active and the organizations listing them. Listing age is measured from the first recorded date. Last Updated shows the most recent successful data update (UTC+8).",
+  "总数包括仍标为有效的职位及发布这些职位的机构。职位天数从首次收录日算起。最后更新显示最近一次成功更新数据的时间（UTC+8）。"
  ],
  [
   "We compare today and the previous six calendar days with the seven days before them. Today is incomplete. Select the total to browse those listings, including roles that have since closed.",
@@ -479,8 +664,8 @@ pairs.push(...[
   "每日新增"
  ],
  [
-  "Each bar counts roles first seen that day. Reposts add nothing. Closed roles still count while we retain their records. Removing a record can change an earlier total.",
-  "按首次收录日期统计，重复发布不另计。保留的已关闭职位仍计入，移除历史记录时总数可能改变。"
+  "Each bar counts roles first recorded that day. Reposts do not add to the count. Closed listings still count if their records are retained; removing records can revise past totals.",
+  "每根柱表示当天首次收录的职位。重发不重复计入。已关闭但仍保留记录的职位继续计入；移除记录可能改变历史数字。"
  ],
  [
   "Market Breadth",
@@ -503,8 +688,8 @@ pairs.push(...[
   "有效职位最多的 30 家机构"
  ],
  [
-  "Bubble size shows active-role count. Horizontal and vertical positions represent the mean and median calendar days since each role was new, respectively; reposting never resets the age. Select an institution to filter the job list.",
-  "面积代表有效职位数，横纵轴分别为平均和中位在招天数。重复发布不重置天数。选择机构可筛选职位，也可以切换表格。"
+  "Larger bubbles represent more active roles. The axes show average and median days since first recorded; reposting does not reset listing age. If a bubble moves to avoid overlap, a line points to its plotted position. Select an institution to see its roles, or switch to the table.",
+  "气泡越大，有效职位越多。横轴和纵轴分别为自首次收录起的平均和中位天数，重发不重新计时。若为避免重叠而挪动气泡，细线指向其实际位置。可选中机构查看其职位，也可切换到表格。"
  ],
  [
   "Mainland China by city",
@@ -519,16 +704,16 @@ pairs.push(...[
   "/ 查找和查看职位"
  ],
  [
-  "Find roles worth a closer look.",
-  "发现值得深入了解的机会。"
+  "Find and review roles",
+  "查找与查看职位"
  ],
  [
   "Search & filters",
   "搜索与筛选"
  ],
  [
-  "Search by title, institution or city. Keep terms short because the full text of job descriptions is not searchable. The list groups roles by when we received a listing or repost. The age beside each role and the date filter use the original new listing date. Reposting never resets that clock.",
-  "按标题、机构或城市搜索，不搜索职位描述全文。列表按收录或重新发布日期分组。职位的在招天数和日期筛选始终依据原始首次收录日。"
+  "Search job titles, organizations or cities. Job descriptions are not searched. The list groups roles by the date we recorded the listing or its repost. Listing age and the date filter use the first recorded date.",
+  "可按职位名称、机构或城市搜索，不搜索职位描述全文。列表按职位或重发的收录日期分组；职位天数和日期筛选以首次收录日为准。"
  ],
  [
   "Expand a listing to review available responsibilities and requirements, or open the original posting on LinkedIn.",
@@ -539,16 +724,16 @@ pairs.push(...[
   "比较机构的有效和已关闭职位、近期新增与在招时长。"
  ],
  [
-  "Role History",
-  "历史记录"
+  "Role history",
+  "职位历史"
  ],
  [
   "On desktop, some roles include earlier listings with the same institution, title and region. Similar records may represent different vacancies.",
   "桌面端部分职位可查看同机构、同地区、同标题的早期记录。这些记录可能对应不同岗位。"
  ],
  [
-  "Role Intelligence",
-  "职位分析"
+  "Role analysis",
+  "职位解读"
  ],
  [
   "Open a job description and select Analyze on desktop or mobile. Gemini reviews the published job text for business context, responsibilities, decision rights and hiring requirements. Expand a conclusion to check its source. Unstated conditions remain unconfirmed. This feature does not assess your suitability for the role.",
@@ -752,6 +937,11 @@ pairs.push(...[
  ]
 ]);
 const en=new Map(pairs.map(([a,b])=>[b,a])),zh=new Map(pairs);
+// Mixed-language labels in previously cached analyses are taxonomy, not quotations.
+for(const [raw,label] of [['客户覆盖支持 / Assistant RM','Client Coverage Support / Assistant RM'],['Asset Management（推断）','Asset Management (inferred)']]){
+ en.set(raw,label);zh.set(raw,zh.get(label));
+}
+
 const keys=new WeakMap();
 let chinese=false;
 try{chinese=localStorage.getItem('nj-language')==='zh'}catch{}
@@ -759,33 +949,66 @@ function translate(raw){
  const s=raw.trim();
  if(!s)return raw;
  let out=(chinese?zh:en).get(s);
+ const bubble=s.match(/^(.*) · ([\d,]+) 个职位 · 平均 ([\d.]+) 天 · 中位 ([\d.]+) 天\. Show these roles$/);
+ if(!out&&bubble){
+  const [,name,n,avg,med]=bubble;
+  out=chinese?`${name} · ${n} 个有效职位 · 平均 ${avg} 天 · 中位 ${med} 天。查看职位`:
+    `${name} · ${n} active ${n==='1'?'role':'roles'} · Average ${avg} days · Median ${med} days. View roles`;
+ }
+ const cityRank=s.match(/^(并列)?第\s*(\d+)\s*\/\s*(\d+)$/);
+ if(!out&&!chinese&&cityRank)out=`${cityRank[1]?'Tied rank':'Rank'} ${cityRank[2]} of ${cityRank[3]}`;
+ const cityView=s.match(/^(长三角|珠三角|京津冀)城市放大图$/);
+ if(!out&&!chinese&&cityView)out=({'长三角':'Yangtze River Delta','珠三角':'Pearl River Delta','京津冀':'Beijing–Tianjin–Hebei'})[cityView[1]]+' close-up';
+ const postingBar=s.match(/^(\d{1,2}) ([A-Z]{3,4}): (\d+) new postings( so far)?((?:, (?:CN|HK|SG|OTHER) \d+)*)$/);
+ if(!out&&chinese&&postingBar){
+  const [,day,month,n,partial,markets]=postingBar;
+  const m=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'].indexOf(month.slice(0,3))+1;
+  if(m)out=`${m}月${day}日：${partial?'截至目前，':''}新增 ${n} 个职位${markets.replace(/, /g,'；').replace(/OTHER/g,'其他地区')}`;
+ }
+ const breadth=s.match(/^(.*) · (No new roles|[\d,]+ new roles?) · (\d{4}-\d{2}-\d{2}) · (all regions|CN|HK|SG)$/);
+ if(!out&&chinese&&breadth){
+  const [,name,activity,date,region]=breadth;
+  out=`${name} · ${activity==='No new roles'?'无新增职位':'新增 '+activity.split(' ')[0]+' 个职位'} · ${date} · ${region==='all regions'?'全部地区':region}`;
+ }
+ const history=s.match(/^(Show|Hide|View all) ([\d,]+) listings(?: with this exact title)?$/);
+ if(!out&&chinese&&history)out=(history[1]==='Hide'?'收起':'查看')+history[2]+' 条同名职位记录';
+ if(!out&&chinese&&s.match(/^[\d,]+ listings?$/))out=s.replace(/ listings?$/,' 条职位记录');
  const regions={'中国大陆':'Mainland China','大陆':'Mainland China','香港':'Hong Kong','新加坡':'Singapore'};
  const localizedRegions={'Mainland China':'中国大陆','Hong Kong':'香港','Singapore':'新加坡'};
  const share=s.match(/^([\d,]+) active roles · ([\d.]+)% of the three markets$/);
  const showRoles=s.match(/^Show ([\d,]+) (Mainland China|Hong Kong|Singapore) roles$/);
  if(!out&&chinese&&share)out='有效职位 '+share[1]+' 个，占三地 '+share[2]+'%';
  if(!out&&chinese&&showRoles)out='查看'+localizedRegions[showRoles[2]]+'的 '+showRoles[1]+' 个职位';
- const timeline=s.match(/^([^·]+?) · (\d+) currently active roles posted by (.+?) · \+(\d+) posted that day$/);
+ const monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const shortZhDate=value=>value.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b/g,
+  (_,d,m)=>(monthNames.indexOf(m==='Sept'?'Sep':m)+1)+'月'+d+'日');
+ const chartDate=s.match(/^Currently active roles first recorded by (.+)$/);
+ if(!out&&chinese&&chartDate){
+  const parsed=new Date(chartDate[1].replace(/\bSept\b/,'Sep')+' UTC');
+  const date=Number.isNaN(parsed.getTime())?shortZhDate(chartDate[1]):new Intl.DateTimeFormat('zh-CN',{dateStyle:'full',timeZone:'UTC'}).format(parsed);
+  out='首次收录不晚于 '+date+'、目前仍在招的职位';
+ }
+ const timeline=s.match(/^([^·]+?) · (\d+) currently active roles first recorded by (.+?) · \+(\d+) first recorded that day$/);
  if(!out&&timeline){
   const [,region,total,date,daily]=timeline;
-  const simpleDate=chinese?date.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b/g,(_,d,m)=>('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.indexOf(m==='Sept'?'Sep':m)/4+1)+'月'+d+'日'):date;
-  out=chinese?region+'：截至 '+simpleDate+' 共 '+total+' 个有效职位，当日新增 '+daily+' 个':
-    (regions[region]||region)+': '+total+' active role'+(total==='1'?'':'s')+' through '+date+'; '+daily+' recorded that day';
+  out=chinese?region+'：首次收录不晚于 '+shortZhDate(date)+'、目前仍在招的职位 '+total+' 个；其中 '+daily+' 个在当天首次收录':
+    (regions[region]||region)+': '+total+' currently active role'+(total==='1'?'':'s')+' first recorded by '+date+'; '+daily+' first recorded that day';
  }
  if(!out&&!chinese)out=s
  .replace(/^访问数 ([\d,]+)(?:；)?/,'Visits: $1. ').replace(/^上次成功更新：|上次成功更新：/,'Last updated: ').replace('；统计服务暂不可用','; visit count service unavailable').trimEnd()
- .replace(/^屏蔽词 \(([\d,]+)\)$/,"Keywords ($1)").replace(/^([\d,]+) 条原文$/,(_,n)=>n+(n==="1"?" source excerpt":" source excerpts"))
- .replace(/^已屏蔽机构 /,'Blocked employers ').replace(/^回复 · /,'Reply · ').replace(/^留言，有 (.+) 条新留言$/,'Feedback · $1 new')
+ .replace(/^屏蔽词 \(([\d,]+)\)$/,"Hide jobs by keyword ($1)").replace(/^排除词 \(([\d,]+)\)$/,"Hide matches ($1)").replace(/^([\d,]+) 条原文$/,(_,n)=>n+(n==="1"?" excerpt":" excerpts"))
+ .replace(/^已屏蔽机构 /,'Hidden organizations ').replace(/^回复 · /,'Reply · ').replace(/^留言，有 (.+) 条新留言$/,'Feedback · $1 new')
  .replace(/^(\d+) 分钟前$/,'$1m ago').replace(/^(\d+) 小时前$/,'$1h ago')
  .replace(/^首次收录于/,'First seen ').replace(/^关闭日期 /,'Closed ').replace(/^薪资历史 /,'Salary history ').replace('，当前薪资 ', ', current salary ').replace(/^薪资 /,'Salary ').replace('；查看历史薪资',', view salary history')
  .replace(/^共 ([\d,]+) 条 · /,'$1 listings · ').replace('按收录或重发日期排列','By date recorded or reposted').replace(/^筛选 · /,'Filters · ').replace(/^有效 ([\d,]+)$/,'$1 active').replace(/^预览 (\d+) 条 · 登录查看全部$/,'Preview of $1 · Sign in for all roles')
  .replace(/^(\d+)天前$/,'$1d ago').replace(/^([\d–]+) 天前$/,'$1 days ago').replace(/^(\d+) 天及以上$/,'$1+ days')
+ .replace(/^(.+) 在 (CN|HK|SG|OTHER) 的有效职位：([\d,]+)$/,(m,org,region,count)=>count+(count==='1'?' active role':' active roles')+' at '+org+' · '+region)
  .replace(/^全部 (\d+) 个城市$/,'All $1 cities').replace(/第\s*(\d+)\s*\/\s*(\d+)/,'Rank $1/$2')
  .replace(/^共 (.+) 个 CN 有效职位，其中 (.+) 个（(.*)）只标注到省份或“中国”，未计入地图与排名。$/,'Of $1 active CN roles, $2 ($3) lack city data and are excluded.')
  .replace('跨城职位（如','Multi-city roles such as ').replace('）分别计入每个涉及的城市，因此各城市职位之和大于已定位职位。',' count in each city. City totals can exceed mapped roles.')
  .replace(/^(\d+) 个城市 · 放大 /,'$1 cities · ').replace(/^查看(.+)的全部职位$/,'Show all roles at $1').replace('仅显示有效职位','Active roles only').replace('只看有效职位','Active roles only');
  if(!out&&chinese){
-  out=s.replace(/^Keywords \(([\d,]+)\)$/,'屏蔽词 ($1)').replace(/^([\d,]+) source excerpts?$/,'$1 条原文').replace(/^([\d.]+) days$/,'$1 天').replace(/^(\d+) institutions with no new roles$/,'$1 家机构无新增职位').replace(/^if you would like to leave a message$/,'欢迎留言');
+  out=s.replace(/^Hide jobs by keyword \(([\d,]+)\)$/,'屏蔽词 ($1)').replace(/^Hide matches \(([\d,]+)\)$/,'屏蔽词 ($1)').replace(/^([\d,]+) excerpts?$/,'$1 条原文').replace(/^([\d.]+) days$/,'$1 天').replace(/^(\d+) institutions with no new roles$/,'$1 家机构无新增职位').replace(/^if you would like to leave a message$/,'欢迎留言');
   if(/^[A-Z][a-z]{2}, \d+ [A-Z][a-z]{2,3} \d{4}$/.test(s)){
    const when=new Date(s.replace(/\bSept\b/,'Sep')+' UTC');
    if(!Number.isNaN(when.getTime()))out=new Intl.DateTimeFormat('zh-CN',{dateStyle:'full',timeZone:'UTC'}).format(when);
@@ -797,7 +1020,8 @@ function translate(raw){
 window.translateUI=translate;
 function apply(node){
  const text=node.nodeType===3,el=text?node.parentElement:node;
- if(!el||el.nodeType!==1||el.closest('script,style,#language,.ri blockquote,[data-source-language],.gb-mtext,.gb-mname[data-author],.job-title,.company-name,.mono,.job-city,.gb-content,#company option:not([value="all"])'))return;
+ if(!el||el.nodeType!==1||el.closest('script,style,#language,#coPanel,.ri blockquote,[data-source-language],.gb-mtext,.gb-mname[data-author],.job-title,.job-history-link,.job-history-heading p,.mono,.job-city,.gb-content,#company option:not([value="all"])'))return;
+ if(el.closest('.company-name')&&!el.closest('.co-count'))return;
  if(el.closest('.job-jd-text')&&!el.closest('.job-jd-note'))return;
  if(text&&el.closest('.bl-chip'))return;
  if(text&&node.data.trim()==='.'&&!el.matches('.nj-title-period'))return;
@@ -817,9 +1041,10 @@ function scan(root){
  const walk=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
  while(walk.nextNode())apply(walk.currentNode);
 }
-const language=document.querySelector('#language');
+const language=document.querySelector('#language'),pageTitle=document.title;
 function sync(){
  document.documentElement.lang=chinese?'zh-CN':'en';
+ if(pageTitle&&!document.querySelector('#marketCharts'))document.title=translate(pageTitle);
  if(language){
   language.textContent=chinese?'简中':'EN';
   const target=chinese?'切换为英文':'Switch to Simplified Chinese';

@@ -153,7 +153,7 @@ test('New Postings stacks each day by market in the same sand/sage/terracotta pa
  const css=readFileSync(new URL('../styles-refinement.css',import.meta.url),'utf8');
  const home=readFileSync(new URL('../home.css',import.meta.url),'utf8');
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(html,/styles-refinement\.css\?v=closed-title-line-1/);
+ assert.match(html,/styles-refinement\.css\?v=closed-title-line-\d+/);
  assert.match(html,/home\.css\?v=[A-Za-z0-9._-]+/);
  assert.match(source,/const STACK=\["HK","SG","CN","OTHER"\];/,'daily columns stack in the regional chart order');
  assert.match(source,/class="rhythm-seg '\+r\.toLowerCase\(\)/);

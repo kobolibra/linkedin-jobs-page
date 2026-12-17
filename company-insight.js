@@ -5,12 +5,12 @@
 (function(){
   const DAY=864e5;
   const BINS=[
-    {v:'0',label:'今天',min:0,max:1,tier:'fresh'},
-    {v:'1-7',label:'1–7 天',min:1,max:8,tier:'fresh'},
-    {v:'8-14',label:'8–14 天',min:8,max:15,tier:'mid'},
-    {v:'15-21',label:'15–21 天',min:15,max:22,tier:'stale'},
-    {v:'22-28',label:'22–28 天',min:22,max:29,tier:'stale'},
-    {v:'29+',label:'≥29 天',min:29,max:Infinity,tier:'stale'}
+    {v:'0',label:'今天',en:'Today',min:0,max:1,tier:'fresh'},
+    {v:'1-7',label:'1–7 天',en:'1–7 days',min:1,max:8,tier:'fresh'},
+    {v:'8-14',label:'8–14 天',en:'8–14 days',min:8,max:15,tier:'mid'},
+    {v:'15-21',label:'15–21 天',en:'15–21 days',min:15,max:22,tier:'stale'},
+    {v:'22-28',label:'22–28 天',en:'22–28 days',min:22,max:29,tier:'stale'},
+    {v:'29+',label:'≥29 天',en:'29+ days',min:29,max:Infinity,tier:'stale'}
   ];
   const quant=(a,p)=>{if(!a.length)return null;const i=(a.length-1)*p,lo=Math.floor(i);return a[lo]+(a[Math.ceil(i)]-a[lo])*(i-lo);};
   const num=n=>n==null?'—':String(Math.round(n*10)/10);
@@ -68,86 +68,208 @@
     s.beyondQ3=s.close.n?activeLifetimes.filter(d=>d>s.close.q3).length:0;
     return s;
   }
+  const english=()=>/^en\b/i.test(document.documentElement.lang);
+  const roles=n=>n===1?'role':'roles';
+  const dayUnit=n=>english()?(num(n)==='1'?'day':'days'):'天';
+  const days=n=>n==null?'—':`${num(n)} ${dayUnit(n)}`;
+  function range({q1,q3,n}){
+    if(!n)return '';
+    const span=num(q1)===num(q3)?days(q1):`${num(q1)}–${num(q3)} ${english()?'days':'天'}`;
+    return (english()?'Middle 50%: ':'中间 50%：')+span;
+  }
   function change(current,previous){
-    const d=current-previous;
-    if(!d)return '与前7天持平';
-    return '比前7天'+(d>0?'增加 ':'减少 ')+Math.abs(d)+' 个'+(previous>=5?'（'+signed(Math.round(d/previous*100))+'%）':'');
+    const d=current-previous,en=english();
+    if(!d)return en?'unchanged':'与前 7 天持平';
+    const percent=previous>=5?Math.round(Math.abs(d)*100/previous):0;
+    const delta=percent?signed(Math.sign(d)*percent)+'%':'';
+    if(en)return (d>0?'up ':'down ')+Math.abs(d)+(delta?` (${delta})`:'');
+    return '比前 7 天'+(d>0?'增加 ':'减少 ')+Math.abs(d)+' 个'+(delta?`（${delta}）`:'');
   }
   function insights(s){
     if(!s.total)return [];
-    const notes=[],a=s.weeks[0],b=s.weeks[1];
-    if(!s.active)notes.push('当前没有有效职位。');
+    const en=english(),notes=[],a=s.weeks[0],b=s.weeks[1];
+    if(!s.active)notes.push(en?'No active roles.':'当前没有有效职位。');
     if(!s.missingStart&&!s.missingEnd&&!s.invalidOrder&&a.added+a.closed+b.added+b.closed===0){
-      notes.push('近14天未记录到新增或关闭，近期没有可见的职位流转。');
+      notes.push(en?'No postings, reposts or closures were recorded in the past 14 days.':'近 14 天未记录到发布、重发或关闭。');
     }else{
-      const flow=a.balance>0?'新增多于关闭 '+a.balance+' 个':a.balance<0?'关闭多于新增 '+(-a.balance)+' 个':'新增与关闭数量相当';
-      notes.push('发布节奏：近7天发布或重发 '+a.added+' 个，'+change(a.added,b.added)+'；关闭 '+a.closed+' 个，'+change(a.closed,b.closed)+'。'+flow+'。');
+      const added=change(a.added,b.added),closed=change(a.closed,b.closed);
+      if(en){
+        const flow=a.balance>0?`Postings exceeded closures by ${a.balance}`:a.balance<0?`Closures exceeded postings by ${-a.balance}`:'Postings and closures were equal';
+        notes.push(`Past 7 days vs. prior 7 days: ${a.added} ${roles(a.added)} posted or reposted, ${added}; ${a.closed} marked closed, ${closed}. ${flow}.`);
+      }else{
+        const flow=a.balance>0?`发布和重发比关闭多 ${a.balance} 个`:a.balance<0?`关闭比发布和重发多 ${-a.balance} 个`:'发布和重发数与关闭数相同';
+        notes.push(`近 7 天发布或重发 ${a.added} 个职位，${added}；标记关闭 ${a.closed} 个，${closed}。${flow}。`);
+      }
     }
     if(a.close.n>=5&&b.close.n>=5){
       const d=a.close.median-b.close.median;
-      notes.push('关闭用时：近7天关闭的 '+a.close.n+' 个职位，中位 '+num(a.close.median)+' 天；前7天 '+b.close.n+' 个，中位 '+num(b.close.median)+' 天，'+(Math.abs(d)<.05?'基本持平':(d>0?'延长 ':'缩短 ')+num(Math.abs(d))+' 天')+'。');
+      if(en){
+        const delta=Math.abs(d)<.05?'unchanged':days(Math.abs(d))+(d>0?' longer':' shorter');
+        notes.push(`Median time to closure: ${days(a.close.median)} for ${a.close.n} roles in the past 7 days, ${delta} compared with ${days(b.close.median)} for ${b.close.n} roles in the previous 7 days.`);
+      }else{
+        const delta=Math.abs(d)<.05?'基本持平':(d>0?'延长 ':'缩短 ')+days(Math.abs(d));
+        notes.push(`近 7 天关闭的 ${a.close.n} 个职位，关闭用时中位数为 ${days(a.close.median)}；前 7 天为 ${days(b.close.median)}（${b.close.n} 个职位），${delta}。`);
+      }
     }else if(s.close.n){
-      notes.push('关闭用时变化：近两周可用样本分别为 '+a.close.n+' / '+b.close.n+' 个，暂不足以比较速度变化。');
+      notes.push(en
+        ?`Too few dated closures to compare time to closure: ${a.close.n} in the past 7 days and ${b.close.n} in the previous 7 days.`
+        :`近 7 天和前 7 天可计算关闭用时的职位分别有 ${a.close.n} 个和 ${b.close.n} 个，样本不足以比较。`);
     }
     if(s.close.n>=5&&s.close.mean-s.close.median>=2&&s.close.mean>s.close.median*1.25){
-      notes.push('长周期职位拉高了平均数：比中位数高 '+num(s.close.mean-s.close.median)+' 天；典型关闭用时更宜参考中位数。');
+      const gap=days(s.close.mean-s.close.median);
+      notes.push(en
+        ?`Longer listings raised the average time to closure ${gap} above the median. The median better reflects a typical listing.`
+        :`长周期职位拉高了平均数：平均关闭用时比中位数高 ${gap}，中位数更能反映典型情况。`);
     }
     if(s.open.n){
-      let note='有效存量：'+s.oldActive+' / '+s.open.n+' 个（'+pct(s.oldActive,s.open.n)+'）自首次记录起至少30天。';
-      if(s.close.n>=10)note+=s.beyondQ3+' 个有效职位已超过历史关闭用时的75%分位（'+num(s.close.q3)+' 天）。';
-      notes.push(note);
+      const n=s.open.n,old=s.oldActive,share=pct(old,n);
+      if(en){
+        const known=n===s.active?'':' with known dates';
+        let note=`${old} of ${n} active ${roles(n)}${known} (${share}) ${old===1?'was':'were'} first recorded at least 30 days ago.`;
+        if(s.close.n>=10)note+=` ${s.beyondQ3} active ${roles(s.beyondQ3)} ${s.beyondQ3===1?'is':'are'} older than the 75th percentile for time to closure (${days(s.close.q3)}).`;
+        notes.push(note);
+      }else{
+        let note=`${n} 个${n===s.active?'':'有日期记录的'}有效职位中，${old} 个（${share}）距首次记录已满 30 天。`;
+        if(s.close.n>=10)note+=`${s.beyondQ3} 个有效职位已超过历史关闭用时的第 75 百分位数（${days(s.close.q3)}）。`;
+        notes.push(note);
+      }
     }
     return notes;
   }
   window.CompanyInsight={summarize,insights};
   const $=id=>document.getElementById(id),panel=$('coPanel');
   if(!panel)return;
-  const days=n=>num(n)+(n==null?'':' 天');
-  function render(comp,records,ageSel){
-    const s=summarize(records);
-    if(!comp||!s.total){panel.classList.remove('on','in');document.body.classList.remove('co-open');return;}
-    $('coName').textContent=comp;$('coName').title=comp;
-    $('coRegions').innerHTML=['CN','HK','SG','OTHER'].filter(k=>s.regions[k]).map(k=>'<span class="co-chip" data-region="'+k+'" title="'+k+' 全部记录 '+s.regions[k]+' 个（含已关闭）"><i></i>'+k+' '+s.regions[k]+'</span>').join('');
-    $('coStatus').innerHTML='<span class="co-status-active">有效 <b>'+s.active+'</b></span><span class="co-status-expired">关闭 <b>'+s.expired+'</b></span>';
+  // This panel owns both static and generated strings. Never translate a
+  // completed sentence, a company name or a status via the global word map.
+  function localizeLabels(){
+    const en=english(),find=selector=>panel.querySelector(selector);
+    const clear=en?'Clear organization filter':'清除机构筛选';
+    $('coClose').title=clear;
+    $('coClose').setAttribute('aria-label',clear);
+    find('.co-eyebrow').textContent=en?'Company Insight':'机构概览';
+    function metric(id,label,title){
+      const el=$(id).previousElementSibling;
+      el.textContent=label;
+      if(title)el.title=title;
+    }
+    metric('coCount',en?'Active roles':'有效职位');
+    metric('coFresh',en?'Posted · past 7 days':'近 7 天发布',
+      en?'Roles posted or reposted in the past 7 days, including those since marked closed.':'近 7 天发布或重发的职位，包含其后标记关闭的职位。');
+    metric('coMed',en?'Median listing age':'在招天数中位数',
+      en?'Median days since active roles were first recorded. Reposts do not reset the clock.':'有效职位距首次记录的天数中位数，重发不重置。');
+    metric('coMean',en?'Average listing age':'平均在招天数',
+      en?'Average days since active roles were first recorded. Reposts do not reset the clock.':'有效职位距首次记录的平均天数，重发不重置。');
+    const median=en?'Median':'中位数',average=en?'Average':'平均数';
+    // Preserve the nested hints, legend swatches and live sample size.
+    find('#coHistSec .co-h').firstChild.textContent=en?'Days since first recorded':'距首次记录的天数';
+    find('#coHistSec .co-hint').textContent=en?'Select to filter':'点击筛选';
+    find('#coAxisSec .co-h').firstChild.textContent=en?'Listing age distribution':'在招天数分布';
+    find('.co-sw-med').nextSibling.textContent=median;
+    find('.co-sw-mean').nextSibling.textContent=average;
+    const heading=find('#coCloseSec .co-h');
+    heading.firstChild.textContent=en?'Time to closure':'关闭用时';
+    heading.title=en?'Days from the first record to the observed closure. Reposts do not reset the start date.':'从首次记录到标记关闭的天数。重新发布不重置起点。';
+    $('coCloseSample').title=en?'Closed roles with a measurable duration / all closed roles':'可计算时长的关闭职位数 / 关闭职位总数';
+    metric('coCloseMed',median);
+    metric('coCloseMean',average);
+    find('.co-foot .co-h').textContent=en?'Hiring activity':'招聘分析';
+    find('.co-history summary').textContent=en?'Past four weeks':'近 4 周明细';
+    $('coRhythm').setAttribute('aria-label',en?'Postings, reposts and closures in four consecutive 7-day periods':'最近四个 7 天时段的发布、重发与关闭职位');
+  }
+  function rhythm(weeks){
+    const en=english();
+    // Today is day zero. The labels must match floor(age / 7) exactly.
+    const periods=en?['Past 7 days','Prior 7 days','14–20 days ago','21–27 days ago']:['近 7 天','前 7 天','14–20 天前','21–27 天前'];
+    const balance=en?'Posted or reposted roles minus observed closures among retained records. Not the change in active roles: reopened and deleted listings are not tracked as separate events.':'保留记录中的发布和重发数减去关闭数。差额不等于有效职位数量变化，重开和已清理的记录不计为独立事件。';
+    const posted=en?'Roles posted or reposted, counted once by latest posting date.':'按最近一次发布或重发日期统计，每个职位只计一次。';
+    return `<thead><tr><th scope="col">${en?'Period':'时段'}</th><th scope="col" title="${posted}">${en?'Posted':'发布'}</th><th scope="col">${en?'Closed':'关闭'}</th><th scope="col" title="${balance}">${en?'Balance':'差额'}</th></tr></thead><tbody>`
+      +weeks.map((w,i)=>`<tr><th scope="row">${periods[i]}</th><td>${w.added}</td><td>${w.closed}</td><td>${signed(w.balance)}</td></tr>`).join('')+'</tbody>';
+  }
+  function quality(s){
+    const en=english(),gaps=[];
+    if(s.missingStart)gaps.push(en?`${s.missingStart} with no valid start date`:`${s.missingStart} 条缺可用起始日期`);
+    if(s.missingEnd)gaps.push(en?`${s.missingEnd} with no valid closure date`:`${s.missingEnd} 条缺可用关闭日期`);
+    if(s.invalidOrder)gaps.push(en?`${s.invalidOrder} with closure before the start`:`${s.invalidOrder} 条起止日期倒置`);
+    if(!gaps.length)return '';
+    return en?`Excluded from the relevant duration metrics: ${gaps.join('; ')}.`:`未纳入对应时长计算：${gaps.join('；')}。`;
+  }
+  function draw(s,ageSel){
+    const en=english();
+    $('coRegions').innerHTML=['CN','HK','SG','OTHER'].filter(k=>s.regions[k]).map(k=>{
+      const label=k==='OTHER'?(en?'Other':'其他'):k,n=s.regions[k];
+      const title=en?`${label}: ${n} ${roles(n)} in total, including closed roles`:`${label} 全部记录 ${n} 个（含已关闭）`;
+      return `<span class="co-chip" data-region="${k}" title="${title}"><i></i>${label} ${n}</span>`;
+    }).join('');
+    $('coStatus').innerHTML=`<span class="co-status-active">${en?'Active':'有效'} <b>${s.active}</b></span><span class="co-status-expired">${en?'Closed':'已关闭'} <b>${s.expired}</b></span>`;
+    const {confirmed,snapshot,other}=s.reasons;
+    $('coStatus').title=en?`Closed or removed on LinkedIn: ${confirmed}; missing from a full company snapshot: ${snapshot}; other or unknown: ${other}`:`关闭依据：LinkedIn 关闭/移除 ${confirmed}；完整抓取中消失 ${snapshot}；其他或未记录 ${other}`;
     $('coCount').textContent=s.active;
     $('coFresh').textContent=s.weeks[0].added;
-    $('coMed').innerHTML=num(s.open.median)+(s.open.n?'<small>天</small>':'');
-    $('coMean').innerHTML=num(s.open.mean)+(s.open.n?'<small>天</small>':'');
+    const ageValue=n=>n==null?'—':`${num(n)} <small>${dayUnit(n)}</small>`;
+    $('coMed').innerHTML=ageValue(s.open.median);
+    $('coMean').innerHTML=ageValue(s.open.mean);
     $('coHistSec').hidden=!s.open.n;
     const max=Math.max(1,...s.open.buckets.map(b=>b.count));
     $('coHist').innerHTML=s.open.buckets.map(b=>{
       const selected=ageSel===b.v;
-      return '<button type="button" class="co-bar '+b.tier+(!b.count?' empty':'')+(selected?' active':'')+'" data-age="'+b.v+'" aria-pressed="'+selected+'"'+(!b.count?' disabled':'')+' title="有效 '+b.count+' 个；按首次记录日期筛选职位列表">'
-        +'<span class="co-bar-l">'+b.label+'</span><span class="co-bar-t"><span class="co-bar-f" data-w="'+b.count/max*100+'"></span></span>'
-        +'<span class="co-bar-v tnum">'+b.count+'</span><span class="co-bar-p tnum">'+pct(b.count,s.open.n)+'</span></button>';
+      const label=en?b.en:b.label;
+      const title=en?`${b.count} active ${roles(b.count)}; filter listings by date first recorded`:`有效 ${b.count} 个；按首次记录日期筛选职位列表`;
+      return `<button type="button" class="co-bar ${b.tier}${!b.count?' empty':''}${selected?' active':''}" data-age="${b.v}" aria-pressed="${selected}"${!b.count?' disabled':''} title="${title}">`
+        +`<span class="co-bar-l">${label}</span><span class="co-bar-t"><span class="co-bar-f" data-w="${b.count/max*100}"></span></span>`
+        +`<span class="co-bar-v tnum">${b.count}</span><span class="co-bar-p tnum">${pct(b.count,s.open.n)}</span></button>`;
     }).join('');
     $('coAxisSec').hidden=s.open.n<3;
     if(s.open.n>=3){
       const span=Math.max(s.open.values[s.open.n-1],1),pos=d=>d/span*100,groups=new Map();
-      for(const d of s.open.values){const age=d;groups.set(age,(groups.get(age)||0)+1);}
-      $('coPlot').innerHTML='<span class="co-band" style="left:'+pos(s.open.q1)+'%;width:'+(pos(s.open.q3)-pos(s.open.q1))+'%"></span>'
-        +[...groups].map(([age,n])=>'<span class="co-tick" style="left:'+pos(age)+'%;width:'+Math.min(4,1+Math.log2(n))+'px" title="距首次记录 '+age+' 天：'+n+' 个有效职位"></span>').join('')
-        +'<span class="co-mk co-mean" style="left:'+pos(s.open.mean)+'%"></span><span class="co-mk co-med" style="left:'+pos(s.open.median)+'%"></span>';
-      $('coScale').innerHTML='<span>0 天</span><span>'+num(span)+' 天</span>';
+      for(const age of s.open.values)groups.set(age,(groups.get(age)||0)+1);
+      $('coPlot').innerHTML=`<span class="co-band" title="${range(s.open)}" style="left:${pos(s.open.q1)}%;width:${pos(s.open.q3)-pos(s.open.q1)}%"></span>`
+        +[...groups].map(([age,n])=>{
+          const title=en?`${days(age)} since first recorded: ${n} active ${roles(n)}`:`距首次记录 ${days(age)}：${n} 个有效职位`;
+          return `<span class="co-tick" style="left:${pos(age)}%;width:${Math.min(4,1+Math.log2(n))}px" title="${title}"></span>`;
+        }).join('')
+        +`<span class="co-mk co-mean" title="${en?'Average: ':'平均数：'}${days(s.open.mean)}" style="left:${pos(s.open.mean)}%"></span><span class="co-mk co-med" title="${en?'Median: ':'中位数：'}${days(s.open.median)}" style="left:${pos(s.open.median)}%"></span>`;
+      $('coScale').innerHTML=`<span>${days(0)}</span><span>${days(span)}</span>`;
+    }else{
+      $('coPlot').textContent=$('coScale').textContent='';
     }
-    $('coOpenRange').textContent=s.open.n?'中间50%：'+num(s.open.q1)+'–'+num(s.open.q3)+' 天':'';
+    $('coOpenRange').textContent=range(s.open);
     $('coCloseSec').hidden=!s.expired;
-    $('coCloseSample').textContent=s.close.n+' / '+s.expired+' 个';
+    $('coCloseSample').textContent=`${s.close.n} / ${s.expired}${en?'':' 个'}`;
     $('coCloseMed').textContent=days(s.close.median);
     $('coCloseMean').textContent=days(s.close.mean);
-    $('coCloseRange').textContent=s.close.n?'中间50%：'+num(s.close.q1)+'–'+num(s.close.q3)+' 天':'';
-    $('coRhythm').innerHTML='<thead><tr><th scope="col">时间窗口</th><th scope="col">发布</th><th scope="col">关闭</th><th scope="col" title="当前保留记录中的新增数减关闭数；不是有效职位库存的实际变化，重开及已清理历史不在事件统计内">差额</th></tr></thead><tbody>'
-      +s.weeks.map((w,i)=>'<tr><th scope="row">'+['近7天','前7天','14–21天前','21–28天前'][i]+'</th><td>'+w.added+'</td><td>'+w.closed+'</td><td>'+signed(w.balance)+'</td></tr>').join('')+'</tbody>';
-    $('coFoot').innerHTML=insights(s).map(note=>'<p class="co-note">'+note+'</p>').join('');
-    const gaps=[];
-    if(s.missingStart)gaps.push(s.missingStart+' 条缺可用起始日期');
-    if(s.missingEnd)gaps.push(s.missingEnd+' 条缺可用关闭日期');
-    if(s.invalidOrder)gaps.push(s.invalidOrder+' 条起止日期倒置');
-    $('coQuality').textContent=gaps.length?'未纳入对应时长计算：'+gaps.join('；')+'。':'';
-    $('coStatus').title='关闭依据：LinkedIn关闭/移除 '+s.reasons.confirmed+'；完整抓取中消失 '+s.reasons.snapshot+'；其他或未记录 '+s.reasons.other;
-    panel.classList.add('on');document.body.classList.add('co-open');
-    requestAnimationFrame(()=>{panel.classList.add('in');$('coHist').querySelectorAll('.co-bar-f').forEach(f=>{f.style.width=f.dataset.w+'%';});});
+    $('coCloseRange').textContent=range(s.close);
+    $('coRhythm').innerHTML=rhythm(s.weeks);
+    $('coFoot').innerHTML=insights(s).map(note=>`<p class="co-note">${note}</p>`).join('');
+    $('coQuality').textContent=quality(s);
+    requestAnimationFrame(()=>{
+      if(!panel.classList.contains('on'))return;
+      panel.classList.add('in');
+      $('coHist').querySelectorAll('.co-bar-f').forEach(f=>{f.style.width=f.dataset.w+'%';});
+    });
   }
+  let current=null;
+  function render(comp,records,ageSel){
+    const s=summarize(records);
+    if(!comp||!s.total){
+      current=null;
+      panel.classList.remove('on','in');document.body.classList.remove('co-open');return;
+    }
+    current={s,ageSel};
+    $('coName').textContent=comp;$('coName').title=comp;
+    panel.classList.add('on');document.body.classList.add('co-open');
+    draw(s,ageSel);
+  }
+  // The filter toolbar wraps and grows when the block list opens. A fixed
+  // sticky offset can put the company heading and close button underneath it.
+  const toolbar=$('roles');
+  if(toolbar&&window.ResizeObserver){
+    new ResizeObserver(()=>panel.style.setProperty('--co-toolbar',toolbar.offsetHeight+'px')).observe(toolbar);
+  }
+  localizeLabels();
+  window.addEventListener('languagechangeui',()=>{
+    localizeLabels();
+    if(current)draw(current.s,current.ageSel);
+  });
   $('coHist').addEventListener('click',e=>{
     const b=e.target.closest('.co-bar');
     if(!b||b.disabled||b.classList.contains('empty'))return;
