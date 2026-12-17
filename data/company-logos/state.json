@@ -15447,5 +15447,46 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQH2uTAxZFULsQ/company-logo_100_100/B56Zj1QiTuHcAY-/0/1756461409975/ultima_markets_logo?e=2147483647&v=beta&t=pUcZ6tE2GFw7i02i9CyDbvV3qNoSTTGcyOQntoBWI6M",
     "companyUrl": "https://mu.linkedin.com/company/ultima-markets",
     "sourceJobId": "4503447677"
+  },
+  "bossard asia": {
+    "name": "Bossard Asia",
+    "checkedAt": "2026-12-17T22:02:07.570850+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "4b29b1baa2fc3459f92d818f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQGFsDLlagtgpA/company-logo_100_100/company-logo_100_100/0/1642125016438/bossard_asia_logo?e=2147483647&v=beta&t=WHdFkuwKZTY49uXEWK_PL16kafEFlnGy5COhgCfwBz8",
+    "companyUrl": "https://sg.linkedin.com/company/bossard-asia",
+    "sourceJobId": "4501115290"
+  },
+  "eka finance": {
+    "name": "Eka Finance",
+    "checkedAt": "2026-12-17T22:02:08.907504+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501679914",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501679914",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4501679914",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501679914",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501679914",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.86552113692969,
+        "deferred": true
+      }
+    ]
   }
 }
