@@ -1,3 +1,5 @@
+@layer tokens, base, layout, components, utilities;
+@layer components {
 /* =========================================================
    Company Insight 面板 · 视觉系统 3/3
    设计策略：用「面」而不是「线」来分区。
@@ -13,8 +15,8 @@
 .co-card { position:relative;background:none;border:0;border-radius:0;box-shadow:none; }
 
 /* ---------- 抬头：公司名直接作为标题 ---------- */
-.co-eyebrow { display:none !important; }
-.co-mono { display:none !important; }
+.co-eyebrow { display:none ; }
+.co-mono { display:none ; }
 
 .co-head { position:relative;padding:0; }
 .co-close { position:absolute;top:-2px;right:-6px;width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:4px;background:none;color:var(--ink-faint);cursor:pointer;z-index:3;opacity:.55;transition:color .18s var(--ease),opacity .18s var(--ease); }
@@ -172,14 +174,14 @@ body.compact .co-note { font-size:11px;line-height:1.6; }
 }
 
 /* Unified borderless glass treatment for Company Insight. */
-.co-panel.on{background:var(--glass-light,rgba(255,255,255,.30)) !important;border:0 !important;box-shadow:var(--glass-shadow,0 12px 30px rgba(26,25,22,.055),inset 0 1px 0 rgba(255,255,255,.48)) !important;backdrop-filter:var(--glass-blur,blur(16px) saturate(1.12));-webkit-backdrop-filter:var(--glass-blur,blur(16px) saturate(1.12));}
+.co-panel.on{background:var(--surface);border:0 ;box-shadow:var(--glass-shadow,0 12px 30px rgba(26,25,22,.055),inset 0 1px 0 rgba(255,255,255,.48)) ;backdrop-filter:var(--glass-blur,blur(16px) saturate(1.12));-webkit-backdrop-filter:var(--glass-blur,blur(16px) saturate(1.12));}
 .co-close{background:rgba(255,255,255,.12);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28);}
 .co-bar-t{background:rgba(255,255,255,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.30);}
 .co-band{box-shadow:inset 0 1px 0 rgba(255,255,255,.26);}
-[data-theme="dark"] .co-panel.on{background:rgba(255,255,255,.07) !important;box-shadow:var(--glass-shadow) !important;}
+[data-theme="dark"] .co-panel.on{background:rgba(255,255,255,.07) ;box-shadow:var(--glass-shadow) ;}
 [data-theme="dark"] .co-close,[data-theme="dark"] .co-bar-t{background:rgba(255,255,255,.08);}
 
-@media print { .co-panel { display:none !important; } }
+@media print { .co-panel { display:none ; } }
 /* Original active-job visual hierarchy, with compact closure statistics. */
 .co-status { display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:10px;font-size:12px;color:var(--ink-soft); }
 .co-status b { font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums; }
@@ -201,8 +203,10 @@ body.compact .co-note { font-size:11px;line-height:1.6; }
 .co-history summary { cursor:pointer;font-size:11px;color:var(--ink-soft);padding:5px 0; }
 .co-history summary:focus-visible { outline:1.5px solid var(--gold);outline-offset:3px; }
 .co-history[open] summary { margin-bottom:6px; }
-.co-panel [hidden] { display:none !important; }
+.co-panel [hidden] { display:none ; }
 @media (max-width:420px) { .co-kpis,body.compact .co-kpis { grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px; } }
 .co-note + .co-note { margin-top:10px; }
 .co-quality { margin:12px 0 0;font-size:10px;line-height:1.6;color:var(--ink-faint); }
 .co-quality:empty { display:none; }
+
+}

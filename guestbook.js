@@ -15,22 +15,22 @@
   const LS_OWNER_ALERTS = "gbOwnerAlertsEnabled";
 
   // ===== 样式 =====
-  const css = `
+  const css = `@layer components {
   @keyframes gbFadeUp { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none;} }
   @keyframes gbPop { 0%{transform:scale(1)} 40%{transform:scale(1.4)} 100%{transform:scale(1)} }
-  .gb-fab { position:fixed; left:22px; bottom:22px; height:42px; z-index:120; display:inline-flex; align-items:center; gap:8px; padding:0 18px 0 15px; border:1px solid var(--line-strong); border-radius:999px; background:linear-gradient(180deg,var(--navy-2),var(--navy)); color:var(--surface); font-family:var(--sans); font-size:13px; font-weight:650; cursor:pointer; box-shadow:var(--shadow-strong,0 10px 28px rgba(0,0,0,.18)); transition:transform .18s, box-shadow .2s; }
+  .gb-fab {position:fixed;left:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--h-muted);border-radius:3px;font:500 12px var(--sans)}
   .gb-unread { display:none; position:absolute; top:-5px; right:-5px; min-width:18px; height:18px; padding:0 5px; align-items:center; justify-content:center; border:2px solid var(--surface); border-radius:999px; background:#d94f63; color:#fff; font-family:var(--mono); font-size:10px; line-height:1; font-weight:700; font-variant-numeric:tabular-nums; box-shadow:0 3px 10px rgba(0,0,0,.22); }
   .gb-unread.show { display:inline-flex; }
-  .gb-fab:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(0,0,0,.22); }
+  .gb-fab:hover {color:var(--nj-accent)}
   .gb-fab svg { width:17px; height:17px; }
   [data-theme="dark"] .gb-fab { color:var(--navy); background:linear-gradient(180deg,var(--gold-hi),var(--gold)); }
   @media (min-width:721px){
-    .gb-fab { left:var(--corner-action-inset,20px); bottom:var(--corner-action-inset,20px); height:var(--corner-action-size,36px); gap:7px; padding:0 14px 0 12px; font-size:12px; box-shadow:0 6px 18px rgba(0,0,0,.16); }
+    .gb-fab {position:fixed;left:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--h-muted);border-radius:3px;font:500 12px var(--sans)}
     .gb-fab svg { width:15px; height:15px; }
-    .gb-fab:hover { transform:none; box-shadow:0 9px 22px rgba(0,0,0,.2); }
+    .gb-fab:hover {color:var(--nj-accent)}
   }
   @media (max-width:720px){
-    .gb-fab { left:16px; bottom:max(16px,env(safe-area-inset-bottom)); width:40px; height:40px; justify-content:center; padding:0; border-color:color-mix(in srgb,var(--line-strong) 72%,transparent); }
+    .gb-fab {position:fixed;left:16px;bottom:16px;z-index:120;display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--h-muted);border-radius:3px;font:500 12px var(--sans)}
     .gb-fab svg { width:16px; height:16px; }
     .gb-fab span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
     .gb-fab .gb-unread { position:absolute; width:auto; height:18px; clip:auto; overflow:visible; white-space:nowrap; }
@@ -92,15 +92,7 @@
   .gb-toast { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); background:var(--navy); color:var(--surface); font-size:12.5px; padding:8px 16px; border-radius:8px; box-shadow:var(--shadow-strong,0 10px 28px rgba(0,0,0,.2)); opacity:0; transition:opacity .25s; pointer-events:none; z-index:5; white-space:nowrap; }
   .gb-toast.show { opacity:1; }
   [data-theme="dark"] .gb-toast { background:var(--gold); color:var(--navy); }
-  .gb-scrollnav { position:fixed; left:11px; top:50%; width:24px; height:min(720px,calc(100vh - 48px)); transform:translateY(-50%); z-index:90; display:block; }
-  .gb-scrollnav:not(.ready) { display:none; }
-  .gb-tick { position:absolute; left:0; width:12px; height:2px; padding:0; border:0; border-radius:2px; background:var(--line-strong); opacity:.45; transform:translateY(-50%); cursor:pointer; transition:width .18s ease-out,background .18s ease-out,opacity .18s ease-out; }
-  .gb-tick:hover { width:12px; opacity:.72; }
-  .gb-tick.on { background:var(--gold); opacity:.9; }
-  .gb-tick.cur { width:12px; background:var(--gold-deep); opacity:1; }
-  [data-theme="dark"] .gb-tick.cur { background:var(--gold-hi); }
-  .gb-ticklabel { display:none; }
-  @media (max-width:720px){ .gb-scrollnav { display:none; } }
+  }
   `;
   const style = document.createElement("style");
   style.textContent = css;
@@ -515,127 +507,4 @@
   }
   function adminFail() { isAdmin = false; adminKey = ""; storeRemove(LS_ADMIN); render(); toast("管理员身份已失效，请重新解锁"); }
 
-  // ===== 左侧滚动定位条（第一根=顶部，之后每根对应一天）=====
-  (function () {
-    const jobsEl = document.getElementById("jobs");
-    const nav = document.createElement("div");
-    nav.className = "gb-scrollnav";
-    nav.setAttribute("aria-hidden", "true");
-    document.body.appendChild(nav);
-
-    const desktopNav=matchMedia("(min-width:721px)");
-    let targets = [];
-    function toolbarH() { const t = document.querySelector(".toolbar"); return t ? t.getBoundingClientRect().height : 0; }
-    function offset() { return toolbarH() + 14; }
-    function scrollTop() { return document.scrollingElement ? document.scrollingElement.scrollTop : window.scrollY; }
-    function scrollableBottom() { return window.innerHeight + scrollTop() >= document.documentElement.scrollHeight - 2; }
-    function fitHeight(count) {
-      const viewportMax = Math.max(44, window.innerHeight - 48);
-      const desired = Math.max(44, (Math.max(1, count) - 1) * 12 + 24);
-      nav.style.height = Math.min(720, viewportMax, desired) + "px";
-    }
-
-    function build() {
-      if(!desktopNav.matches){targets=[];nav.classList.remove("ready");return;}
-      const seenDays = new Set();
-      const days = jobsEl ? Array.prototype.slice.call(jobsEl.querySelectorAll(".day")).filter(d => {
-        if (d.style.display === "none" || seenDays.has(d.dataset.dayKey)) return false;
-        seenDays.add(d.dataset.dayKey); return true;
-      }) : [];
-      if (!days.length) {
-        targets = [];
-        nav.innerHTML = "";
-        nav.classList.remove("ready");
-        return;
-      }
-      targets = [{ el: null, label: "顶部·总览" }].concat(days.map(d => {
-        const dd = d.querySelector(".day-date");
-        return { el: d, label: dd ? dd.textContent.trim() : "" };
-      }));
-      fitHeight(targets.length);
-      const n = targets.length;
-      nav.innerHTML = targets.map((t, i) => {
-        const f = n > 1 ? i / (n - 1) : 0;
-        const pos = (6 + f * 88).toFixed(2);
-        return '<button class="gb-tick" type="button" tabindex="-1" data-i="' + i + '" style="top:' + pos + '%"><span class="gb-ticklabel">' + esc(t.label) + '</span></button>';
-      }).join("");
-      nav.classList.toggle("ready", targets.length > 1);
-      update();
-    }
-
-    function buildPreview(data) {
-      if (!desktopNav.matches || targets.length || !Array.isArray(data)) return;
-      const keys = [...new Set(data.map(j => j && (j.firstSeen)).filter(Boolean).map(v => {
-        return window.JobDates.key(v);
-      }).filter(Boolean))].sort().reverse();
-      if (!keys.length) return;
-      targets = [{ el: null, label: "顶部·总览" }].concat(keys.map(key => ({ el: null, label: window.JobDates.fullDay(key,{weekday:true}) })));
-      fitHeight(targets.length);
-      const n = targets.length;
-      nav.innerHTML = targets.map((t, i) => {
-        const f = n > 1 ? i / (n - 1) : 0;
-        const pos = (3 + f * 94).toFixed(2);
-        return '<button class="gb-tick" type="button" tabindex="-1" data-i="' + i + '" style="top:' + pos + '%"><span class="gb-ticklabel">' + esc(t.label) + '</span></button>';
-      }).join("");
-      nav.classList.add("ready");
-    }
-
-    function update() {
-      if (!desktopNav.matches || !targets.length) return;
-      const off = offset();
-      let active = 0;
-      const view=jobsEl?._jobView;
-      if(view){const key=view.activeDay();active=Math.max(0,targets.findIndex(t=>t.el?.dataset.dayKey===key));}
-      for (let i = 1; !view && i < targets.length; i++) {
-        const el = targets[i].el || (targets[i].label && jobsEl && jobsEl.querySelector('.day[data-day-key="' + targets[i].label + '"]'));
-        if (el) targets[i].el = el;
-        if (!el) continue;
-        if (el.getBoundingClientRect().top - off <= 1) active = i; else break;
-      }
-      if (scrollableBottom()) active = targets.length - 1;
-      const ticks = nav.children;
-      for (let i = 0; i < ticks.length; i++) {
-        ticks[i].classList.toggle("on", i <= active);
-        ticks[i].classList.toggle("cur", i === active);
-      }
-    }
-
-    nav.addEventListener("click", e => {
-      const t = e.target.closest(".gb-tick"); if (!t) return;
-      const i = +t.dataset.i;
-      const tgt = targets[i];
-      const el = tgt && (tgt.el || (tgt.label && jobsEl && jobsEl.querySelector('.day[data-day-key="' + tgt.label + '"]')));
-      if (el) tgt.el = el;
-      if (!tgt || (!el && i === 0)) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-      if (!el) return;
-      if(jobsEl?._jobView){jobsEl._jobView.scrollToDay(el.dataset.dayKey);return;}
-      const y = scrollTop() + el.getBoundingClientRect().top - offset();
-      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-    });
-
-    let raf = 0;
-    function scheduleUpdate() {
-      if (!desktopNav.matches || raf) return;
-      raf = requestAnimationFrame(() => { raf = 0; update(); });
-    }
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    document.addEventListener("scroll", scheduleUpdate, { passive: true, capture: true });
-    document.scrollingElement?.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    window.addEventListener("load", scheduleUpdate, { once: true });
-    // Filtering can run several times while the user is typing. Rebuilding
-    // the scroll navigation synchronously on every keystroke adds a second
-    // full DOM pass on top of the job-card filter. Coalesce it into one frame.
-    let buildRaf = 0;
-    const scheduleBuild = () => {
-      if (buildRaf) return;
-      buildRaf = requestAnimationFrame(() => { buildRaf = 0; build(); });
-    };
-    desktopNav.addEventListener("change",scheduleBuild);
-    document.addEventListener("jobsfilterchange", scheduleBuild);
-    if (window.__jobsDataPromise) window.__jobsDataPromise.then(buildPreview).catch(() => {});
-
-    build();
-    scheduleUpdate();
-  })();
 })();

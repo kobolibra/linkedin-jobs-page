@@ -87,7 +87,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;"
 function jobTitleHtml(job){
   const grade=job.globalGrade;
   const suffix=typeof grade==='string'&&/^(?:Band [1-9]\d*(?: \/ [1-9]\d*)*(?: \/ Managing Director)?|Managing Director)$/.test(grade)?' · '+esc(grade):'';
-  return '<span class="job-title-text">'+esc(job.title)+'</span>'+suffix;
+  return '<span class="job-title-text">'+esc(String(job.title||"").replace(/(\p{Script=Han})([a-zA-Z])|([a-zA-Z])(\p{Script=Han})/gu,m=>m.split("").join(" ")))+'</span>'+suffix;
 }
 function safeJobLink(value){try{const url=new URL(String(value));return url.protocol==="https:"&&(url.hostname==="linkedin.com"||url.hostname.endsWith(".linkedin.com"))?url.href:"#";}catch{return "#";}}
 // Salary belongs to the row model, not a post-render decoration. Both
@@ -340,7 +340,7 @@ const ageMatch=(sel,d)=>{if(sel==="all")return true;if(d==null)return false;if(s
 function levelOf(t){t=(t||"").toLowerCase();if(/\bintern(s|ship)?\b/.test(t)||/实习/.test(t))return"Intern";if(/\b(md|managing director|director|head of)\b/.test(t)||/总监|主管/.test(t))return"Director+";if(/\b(vp|svp|evp|vice president)\b/.test(t)||/副总裁/.test(t))return"VP";if(/associate/.test(t)||/经理/.test(t))return"Associate";if(/analyst/.test(t)||/分析师|专员/.test(t))return"Analyst";return"Other";}
 let instantModeMetrics=false;
 const numberFrames=new WeakMap();
-function animNum(el,target,suffix){suffix=suffix||"";cancelAnimationFrame(numberFrames.get(el)||0);if(reduce||instantModeMetrics){el.innerHTML=target.toLocaleString()+suffix;return;}const dur=420,start=performance.now();const step=now=>{const p=Math.min((now-start)/dur,1),e=1-Math.pow(1-p,3);el.innerHTML=Math.round(target*e).toLocaleString()+suffix;if(p<1)numberFrames.set(el,requestAnimationFrame(step));else numberFrames.delete(el);};numberFrames.set(el,requestAnimationFrame(step));}
+function animNum(el,target,suffix=''){el.innerHTML=target.toLocaleString('en-US')+suffix;}
 const favs=new Set(storageList("favs"));
 const reads=new Set(storageList("reads"));
 const blocked=new Set(storageList("blocked"));

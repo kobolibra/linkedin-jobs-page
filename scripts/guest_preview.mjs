@@ -1,6 +1,7 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createRequire} from 'node:module';
+import {windows} from './breadth_windows.mjs';
 const require=createRequire(import.meta.url),dates=require('../calendar-date.js');
 const {FIRMS,firmIndex}=require('../market-width.js');
 const regions=['CN','HK','SG'];
@@ -107,6 +108,7 @@ export function publicPreviewPayload(data,index,now=Date.now()){
 }
 export function buildGuestPreview(root='.'){
  const index=JSON.parse(readFileSync(resolve(root,'jobs-index.json'),'utf8'));
+ writeFileSync(resolve(root,'breadth.json'),JSON.stringify(windows(index)));
  const detailPath=resolve(root,'jobs-details.json'),details=existsSync(detailPath)?JSON.parse(readFileSync(detailPath,'utf8')):{};
  const now=Date.now();
  const payload=publicPreviewPayload(previewData(index,details,now),index,now);

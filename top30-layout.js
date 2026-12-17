@@ -33,6 +33,7 @@
   const LABEL_MAX = 22;
   const companyLabel = (name) => {
     const full = String(name || '').trim().replace(/\s+/g, ' ');
+    if(full==='渣打环球商业服务有限公司')return 'Standard Chartered GBS · CN';
     const alias = LABEL_ALIASES[full.toLowerCase()];
     if (alias) return alias;
     const acronym = full.match(/\(([A-Z][A-Z0-9&]{1,7})\)\s*$/);
@@ -219,13 +220,13 @@
       // to 2.8–4.5 units, making the chart feel empty and visually timid.
       // Use a restrained area-like scale: the minimum remains legible, while
       // volume differences are not flattened by an oversized base radius.
-      const desiredR = 6 + Math.sqrt(item.total / maxTotal) * 14;
+      const desiredR = Math.sqrt(item.total / maxTotal) * 21;
       const rawX = x(s.mean), rawY = y(s.median);
       const totalText = String(item.total);
       const countMetrics = opts.measureCount?.(totalText)
         || { width: totalText.length * 0.65 * px.count, ascent: 0.78 * px.count, descent: 0.03 * px.count };
       return {
-        name, total: item.total, i, mean: s.mean, median: s.median, desiredR,
+        name, kind:item.kind, total: item.total, i, mean: s.mean, median: s.median, desiredR,
         rawX, rawY, px: rawX, py: rawY, countMetrics,
         region: dominantRegion(item),
         mix: item.mix || { CN: item.CN || 0, HK: item.HK || 0, SG: item.SG || 0 },
@@ -321,6 +322,8 @@
     };
     // Larger institutions choose first and keep the best slots.
     [...points].sort((a, b) => b.total - a.total || a.i - b.i).forEach((p) => {
+      const limit=opts.phone?3:opts.width<900?6:8;
+      if(p.i>=limit && !(p.mean===Math.max(...points.map(q=>q.mean)) || p.median===Math.max(...points.map(q=>q.median))))return;
       p.labelW = textWidth(p.label);
       p.labelBox = null;
       const slot = slotFor(p);
@@ -370,8 +373,8 @@
     // and the larger area still reads as larger.
     const paintOrder = [...points].sort((a, b) => b.total - a.total || b.i - a.i);
     const pointMarkup = paintOrder.map((p, index) => {
-      const count = placeCount(p, paintOrder.slice(index + 1), u);
-      const regionClass = ' region-' + String(p.region || 'MIX').toLowerCase();
+      const count = p.r>=8 && placeCount(p, paintOrder.slice(index + 1), u);
+      const regionClass = (['Agency','Intermediary'].includes(p.kind)?' agency':'')+' region-' + String(p.region || 'MIX').toLowerCase();
       const displaced = Math.hypot(p.px - p.rawX, p.py - p.rawY) > 3;
       const positionLeader = displaced
         ? '<line class="bubble-position-leader" x1="' + p.rawX.toFixed(1) + '" y1="' + p.rawY.toFixed(1)
@@ -501,6 +504,8 @@
       if (!name) return;
       if (!counts.has(name)) counts.set(name, { total: 0, CN: 0, HK: 0, SG: 0, ages: [] });
       const item = counts.get(name);
+      const type=job.employerType;
+      item.kind=type==='direct_employer'?'Direct':type==='recruitment_agency'?'Agency':type==='intermediary'?'Intermediary':type==='recruitment_platform'?'Platform':'Other';
       item.total += 1;
       const region = fnNorm(job.location);
       if (item[region] != null) item[region] += 1;
@@ -525,12 +530,35 @@
     const available = host.clientWidth || (column ? column.clientWidth - pad : 0);
     const width = Math.max(phone ? 640 : 0, available || 0);
     lastRender = { rows, mode, width };
-    const svg = buildSvg(computeLayout(top, { width, phone, measure: labelMeasure(phone), measureCount: countMeasure(phone) }));
+    const layout = computeLayout(top, { width, phone, measure: labelMeasure(phone), measureCount: countMeasure(phone) });
+    const svg=buildSvg(layout);
     if (!opts.quiet) host.classList.remove('is-ready');
     host.classList.remove('is-inspecting');
     g.VizTip?.hide(); // Never leave a stale tooltip over a newly filtered chart.
     wire(host);
     host.innerHTML = svg;
+    const button=document.createElement('button'),table=document.createElement('table');
+    button.className='chart-view';button.type='button';
+    table.innerHTML='<thead><tr>'+['Institution','Type','Active roles','Mean days','Median days'].map((title,i)=>'<th><button data-col="'+i+'">'+title+'</button></th>').join('')+'</tr></thead>';
+    const body=table.createTBody();
+    const records=layout.points.map(p=>[companyLabel(p.name),p.kind,p.total,+p.mean.toFixed(1),+p.median.toFixed(1)]);
+    const fill=()=>{body.replaceChildren();for(const row of records){const tr=body.insertRow();for(const v of row)tr.insertCell().textContent=v;}};
+    fill();
+    let direction=1;
+    table.onclick=e=>{
+      if(!e.target.matches('button'))return;
+      const k=Number(e.target.dataset.col);direction*=-1;
+      records.sort((a,b)=>direction*(k<2?a[k].localeCompare(b[k]):a[k]-b[k]));fill();
+    };
+    const graphic=host.querySelector('svg');
+    const switchView=()=>{
+      const active=host.dataset.view==='table';
+      table.hidden=!active;graphic.style.display=active?'none':'';
+      button.textContent=active?'Chart':'Table';
+      host.classList.toggle('tabular',active);
+    };
+    button.onclick=()=>{host.dataset.view=table.hidden?'table':'chart';switchView()};
+    host.prepend(button);host.append(table);switchView();
     host.dataset.layout = MARK;
     if (!refreshAfterFonts && document.fonts?.status === 'loading') {
       refreshAfterFonts = true;

@@ -1,0 +1,618 @@
+// Interface strings only. Job and company data retain their source spelling.
+(()=>{
+const pairs=`All employers|全部机构
+Account settings|账号设置
+Preparing sync…|正在准备账号同步…
+Saved roles, applications, exclusions and reading history sync across devices.|收藏、申请进度、屏蔽与已读状态随账号同步
+Sync now|立即同步
+Sign out|退出登录
+My account|我的账号
+Synced|已同步
+Retry|重试
+Sign out|退出登录
+Loading…|加载中…
+Saved roles|我的收藏
+Keyword exclusions|关键词屏蔽
+Search jobs|搜索职位
+South China Sea islands|南海诸岛
+Taiwan|台湾
+Yangtze Delta|长三角
+Pearl River Delta|珠三角
+Beijing region|京津冀
+Share of mapped roles|占已定位职位
+Job count|职位
+employers|家机构
+None|无
+Top employers|主要招聘机构
+Guangzhou–Foshan|“广州–佛山”
+NEW ←  AVERAGE LISTING AGE (DAYS)  → OLDER|新 ← 平均在招天数 → 久
+MEDIAN LISTING AGE (DAYS) → OLDER|中位在招天数 → 久
+Apr|4月
+Jul|7月
+Oct|10月
+Jan|1月
+In progress|统计中
+About|关于
+Full mode|全部模式
+Direct mode|直招模式
+Agency mode|中介模式
+Sign in|登录
+The Hiring Landscape|金融招聘动态
+Where finance|金融业，
+is hiring|正在何处招聘
+.|？
+Market Coverage|市场覆盖
+Active Roles|有效职位
+Mainland China|中国大陆
+Hong Kong|香港
+Singapore|新加坡
+Watch the market.|跟踪市场变化，
+Glean signal from the noise.|识别招聘趋势，
+Find your next move.|发现下一个机会。
+The Landscape in Numbers|市场概览
+Browse all roles|浏览全部职位
+across three markets|覆盖三个市场
+Institutions|招聘机构
+with active listings|目前有在招职位
+New in 7 Days|近七日新增
+including closed listings|含已关闭职位
+vs the prior 7 days|较此前七日
+Average Listing Age|平均在招天数
+days since first seen · active roles|有效职位自首次收录起计
+Source|数据来源
+Last Updated|最后更新
+Visits|访问量
+Hide charts|隐藏图表
+Show charts|显示图表
+Active roles by market|各市场有效职位
+Active today, grouped by date first seen.|当前有效职位，按首次收录日期分组。
+New postings · 30 days|近三十日发布职位
+Market breadth|招聘广度
+New roles at 18 tracked institutions · Reposts excluded|跟踪 18 家机构的新增职位 · 不含重复发布
+new roles across|个新增职位，覆盖
+institutions|家机构
+Darker, larger tiles show more new roles. Reposts excluded.|面积越大、颜色越深，新增职位越多。已排除重复发布。
+ALL|全部地区
+Top 30 institutions|招聘规模前 30 家机构
+Citywalk · Mainland China|城市招聘地图 · 中国大陆
+Expand|展开
+Collapse|收起
+Table|表格
+Chart|图表
+Institution|机构
+Type|类型
+Active roles|在招职位
+Mean days|平均天数
+Median days|中位天数
+Direct|直招
+Agency|猎头
+Intermediary|中介
+Other|其他
+Platform|平台
+Mostly Mainland China|主要在中国大陆
+Mostly Hong Kong|主要在香港
+Mostly Singapore|主要在新加坡
+No market above 60%|单一市场不超过 60%
+Area = active roles|面积代表有效职位数
+Read mean listing age across and median age up. The dashed diagonal marks parity. Bubble area shows active roles and colour shows the dominant hiring market or a diversified mix. Select a bubble to see roles.|横轴为平均在招天数，纵轴为中位天数。虚线表示两者相等。面积表示有效职位数，颜色表示主要招聘市场。点击气泡查看职位。
+Job listings|职位列表
+active roles|个有效职位
+roles|个职位
+Active only|仅看有效
+All|全部
+City|城市
+Unspecified|城市未标明
+All dates|全部时间
+All employers|全部机构
+Today|今天
+Past 7 days|近 7 天
+Saved|收藏
+Compact|紧凑
+Exclusions|屏蔽词
+Add keyword|添加屏蔽词
+Search roles, employers or cities|搜索职位、机构或城市
+Reset|重置筛选
+Filters|筛选
+Close|关闭
+Closed|已关闭
+Feedback|留言
+Message board|留言板
+Leave a message|欢迎留言
+Post message|发布留言
+Loading messages…|留言加载中…
+Data notes|数据说明
+Source: LinkedIn. Check the original posting before applying.|来源为 LinkedIn，定时采集。申请前请核对原帖。
+Explore the full job directory|浏览完整职位库
+Sign in to access all roles|登录查看全部职位
+Loading history…|正在加载历史数据…
+History unavailable · Showing one day|历史数据不足，已切换至单日
+Loading city map…|正在加载城市地图…
+Active CN roles|CN 有效职位
+Mapped to a city|已定位到城市
+Cities|涉及城市
+Multi-city roles|跨城职位
+City ranking|城市排名
+Roles|涉及职位
+Area = roles|圆面积 = 涉及职位
+This city only|仅此城市
+Shared|跨城共享
+Map source and licence|地图数据来源与许可
+No matching roles|未找到匹配的职位
+Try another search or clear filters.|试试调整筛选条件或清空搜索关键词。
+Back to top|回到顶部
+View options|视图设置
+Continue with Google|使用 Google 登录
+Continue with GitHub|使用 GitHub 登录
+Sign out|退出登录
+Role history|职位历史
+Company Insight|机构概览
+Analyze|分析
+Job description|职位描述
+Block employer|屏蔽机构
+Remove from saved|取消收藏
+Saved only|只看收藏
+Switch to dark mode|切换至暗色
+Switch to light mode|切换至亮色`.split('\n').map(line=>line.split('|'));
+pairs.push(...[
+ [
+  "Skip to content",
+  "跳到正文"
+ ],
+ [
+  "Back to jobs",
+  "返回职位"
+ ],
+ [
+  "/ ABOUT",
+  "/ 关于"
+ ],
+ [
+  "From opportunity",
+  "从发现机会"
+ ],
+ [
+  "to outcome.",
+  "到收获结果。"
+ ],
+ [
+  "We offer a data-driven view of finance hiring and a clear way to manage your applications.",
+  "通过金融招聘数据了解市场，管理你的求职进度。"
+ ],
+ [
+  "Compare recorded roles across regions, institutions and time to make informed choices. Save opportunities worth pursuing, record each stage yourself, and follow your progress in My Journey's Sankey visualization.",
+  "按地区、机构和时间比较职位，收藏感兴趣的机会，记录每个阶段，并通过「我的求职」桑基图跟踪进展。"
+ ],
+ [
+  "View jobs",
+  "查看职位"
+ ],
+ [
+  "We don't monitor new openings in real time.",
+  "本站不实时监测新职位。"
+ ],
+ [
+  "We don't match roles to your résumé.",
+  "不提供简历匹配。"
+ ],
+ [
+  "We don't tailor your CV or cover letter to individual job descriptions.",
+  "不代写针对单个职位的简历或求职信。"
+ ],
+ [
+  "DATA AT A GLANCE",
+  "数据概览"
+ ],
+ [
+  "RSS schedule",
+  "RSS 更新频率"
+ ],
+ [
+  "Every 6 hours",
+  "每六小时"
+ ],
+ [
+  "Markets",
+  "市场范围"
+ ],
+ [
+  "Listings come from LinkedIn, not employers’ career sites. We check feeds on a schedule. Details and status checks run separately, so some roles may be missed, appear late or close between checks. Confirm availability on the original posting.",
+  "职位来自 LinkedIn。职位采集、详情及状态核验分别定时进行，可能存在遗漏、延迟或两次检查之间已关闭的情况。请以原帖为准。"
+ ],
+ [
+  "COVERAGE",
+  "覆盖范围"
+ ],
+ [
+  "tracked firms",
+  "家重点机构"
+ ],
+ [
+  "We follow 18 selected institutions and supplement their LinkedIn listings with roles found through keyword searches. Coverage is selective, not a complete picture of finance hiring.",
+  "我们跟踪 18 家机构，并通过关键词搜索补充其他职位。覆盖范围有限，不能代表整个金融招聘市场。"
+ ],
+ [
+  "View tracked firms",
+  "查看重点机构"
+ ],
+ [
+  "IN THIS GUIDE",
+  "本页目录"
+ ],
+ [
+  "Find & review roles",
+  "查找和查看职位"
+ ],
+ [
+  "My Journey",
+  "我的求职"
+ ],
+ [
+  "Access & sync",
+  "账号与同步"
+ ],
+ [
+  "Guestbook",
+  "留言板"
+ ],
+ [
+  "/ THE HIRING LANDSCAPE",
+  "/ 招聘市场"
+ ],
+ [
+  "Active roles and institutions",
+  "有效职位与招聘机构"
+ ],
+ [
+  "The totals cover listings we still track as active and the institutions behind them. Average age counts days since we first saw those roles. Last Updated shows the latest source observation in UTC+8.",
+  "统计仍标记为有效的职位及其所属机构。在招天数自首次发现起计，更新时间为最近一次来源观测时间（UTC+8）。"
+ ],
+ [
+  "We compare today and the previous six calendar days with the seven days before them. Today is incomplete. Select the total to browse those listings, including roles that have since closed.",
+  "比较含今天在内的七个自然日与此前七日。今天尚未结束。点击数字可查看该批职位，包括后来关闭的职位。"
+ ],
+ [
+  "The stack groups today’s active roles by date first seen. Its slope shows how recently those roles appeared. It cannot tell you how many vacancies were open on a past date.",
+  "按首次发现日期展示当前仍有效的职位。曲线斜率反映新增分布，不能用来推断历史在招数量。"
+ ],
+ [
+  "Daily additions",
+  "每日新增"
+ ],
+ [
+  "Each bar counts roles first seen that day. Reposts add nothing. Closed roles still count while we retain their records. Removing a record can change an earlier total.",
+  "按首次收录日期统计，重复发布不另计。保留的已关闭职位仍计入，移除历史记录时总数可能改变。"
+ ],
+ [
+  "Market Breadth",
+  "招聘广度"
+ ],
+ [
+  "Select an end date and a 1, 7 or 30 day window. Area represents newly recorded roles at 18 tracked institutions. Employers with no additions are listed separately.",
+  "跟踪 18 家机构的首次新增。选择结束日期和 1、7 或 30 日窗口。零新增机构另列，不占图形面积。"
+ ],
+ [
+  "Recruitment modes",
+  "招聘模式"
+ ],
+ [
+  "Direct mode shows employers classified as direct. Agency mode includes all remaining employers. Full mode combines both. The selector updates all market charts and the list. This browser remembers your choice.",
+  "直招模式仅含直接雇主，中介模式涵盖其余招聘方，全部模式包含两者。选择同步更新图表及列表，保存在当前浏览器。"
+ ],
+ [
+  "Top 30 Institutions by Active Roles",
+  "有效职位最多的 30 家机构"
+ ],
+ [
+  "Bubble size shows active-role count. Horizontal and vertical positions represent the mean and median calendar days since each role was new, respectively; reposting never resets the age. Select an institution to filter the job list.",
+  "面积代表有效职位数，横纵轴分别为平均和中位在招天数。重复发布不重置天数。选择机构可筛选职位，也可以切换表格。"
+ ],
+ [
+  "Mainland China by city",
+  "中国大陆城市"
+ ],
+ [
+  "Explore the distribution of recorded roles across mainland Chinese cities.",
+  "按城市了解已收录职位的分布。"
+ ],
+ [
+  "/ FIND & REVIEW ROLES",
+  "/ 查找和查看职位"
+ ],
+ [
+  "Find roles worth a closer look.",
+  "发现值得深入了解的机会。"
+ ],
+ [
+  "Search & filters",
+  "搜索与筛选"
+ ],
+ [
+  "Search by title, institution or city. Keep terms short because the full text of job descriptions is not searchable. The list groups roles by when we received a listing or repost. The age beside each role and the date filter use the original new listing date. Reposting never resets that clock.",
+  "按标题、机构或城市搜索，不搜索职位描述全文。列表按收录或重新发布日期分组。职位的在招天数和日期筛选始终依据原始首次收录日。"
+ ],
+ [
+  "Expand a listing to review available responsibilities and requirements, or open the original posting on LinkedIn.",
+  "展开查看已收录的职责和要求，或前往 LinkedIn 阅读原帖。"
+ ],
+ [
+  "Compare an institution’s active and closed listings, recent additions and observed listing durations.",
+  "比较机构的有效和已关闭职位、近期新增与在招时长。"
+ ],
+ [
+  "Role History",
+  "历史记录"
+ ],
+ [
+  "On desktop, some roles include earlier listings with the same institution, title and region. Similar records may represent different vacancies.",
+  "桌面端部分职位可查看同机构、同地区、同标题的早期记录。这些记录可能对应不同岗位。"
+ ],
+ [
+  "Role Intelligence",
+  "职位分析"
+ ],
+ [
+  "Open a job description and select Analyze on desktop or mobile. Gemini reviews the published job text for business context, responsibilities, decision rights and hiring requirements. Expand a conclusion to check its source. Unstated conditions remain unconfirmed. This feature does not assess your suitability for the role.",
+  "展开职位描述并点击分析。Gemini 根据原文梳理业务背景、职责、决策权限和招聘要求。展开结论可核对出处。未披露条件保持未确认，不评估个人匹配度。"
+ ],
+ [
+  "/ APPLICATION TRACKING",
+  "/ 求职跟踪"
+ ],
+ [
+  "Saved roles",
+  "已收藏职位"
+ ],
+ [
+  "Star roles to build a shortlist, filter out unwanted institutions or title keywords, and see which listings you have opened.",
+  "收藏机会，屏蔽机构或标题关键词，查看已读记录。"
+ ],
+ [
+  "Application progress",
+  "申请进展"
+ ],
+ [
+  "Record each stage yourself—Applied, Recruiter Contact, interviews, Offer, No Response or Rejected. Your history is preserved; the site does not infer outcomes from LinkedIn.",
+  "自行记录已申请、招聘方联系、面试、录用、无回复或拒绝。本站保留历史，不从 LinkedIn 推断结果。"
+ ],
+ [
+  "Sankey visualization",
+  "桑基图"
+ ],
+ [
+  "Follow saved roles from their regions through your recorded application stages and outcomes. The width of each flow represents the number of roles, not the likelihood of an offer. Saved roles in the selected recruitment mode are included, regardless of the job-list filters. Full mode includes all saved roles; switching modes never deletes your application history.",
+  "从地区到申请阶段和结果，流线宽度表示职位数量，不代表录用概率。范围取决于招聘模式，不受职位列表筛选影响。全部模式包含所有收藏，切换模式不会删除申请历史。"
+ ],
+ [
+  "/ YOUR ACCOUNT",
+  "/ 你的账号"
+ ],
+ [
+  "Across devices",
+  "跨设备同步"
+ ],
+ [
+  "Before sign-in",
+  "登录前"
+ ],
+ [
+  "View the hiring overview and up to 12 latest active listings, filtered to the selected mode. The same public sample is used in every mode. Sign in with Google to search the full list and manage your applications.",
+  "查看市场概览和最多 12 条最新有效职位。各模式对同一公开样本进行筛选。使用 Google 登录后可搜索全部职位并管理申请。"
+ ],
+ [
+  "After sign-in",
+  "登录后"
+ ],
+ [
+  "Saved roles, exclusions, read markers and application history sync across devices. Offline changes are retried when you reconnect; theme and list density are saved locally in each browser.",
+  "收藏、屏蔽、已读和申请历史跨设备同步。恢复网络后自动重试，主题和密度仅保存在本机。"
+ ],
+ [
+  "Privacy policy",
+  "隐私政策"
+ ],
+ [
+  "Desktop:",
+  "桌面端"
+ ],
+ [
+  "Press",
+  "按"
+ ],
+ [
+  "to focus search or",
+  "聚焦搜索框，或按"
+ ],
+ [
+  "to change theme. Open My Journey from the account menu or saved-only view.",
+  "切换主题。从账号菜单或收藏视图打开「我的求职」。"
+ ],
+ [
+  "Mobile:",
+  "移动端"
+ ],
+ [
+  "Tap the filter button for date, institution and saved roles. Swipe left on a job card, away from its buttons, for quick actions. My Journey uses a landscape canvas on portrait screens.",
+  "点击筛选选择日期、机构和收藏。在职位卡片非按钮区域向左滑动可查看快捷操作。竖屏时求职图表使用横向画布。"
+ ],
+ [
+  "/ DATA NOTES",
+  "/ 数据说明"
+ ],
+ [
+  "Is “new” the original posting date?",
+  "新增日期是原始发布日期吗？"
+ ],
+ [
+  "Not necessarily. It is the earliest date retained in the site’s records; some historical entries use dates recovered from the source. Reposting never resets the listing’s age or its new listing date.",
+  "不一定。它是本站保留的最早记录日期，部分历史日期由数据源恢复。重复发布不会重置日期或在招天数。"
+ ],
+ [
+  "Does “active” mean a role is still open?",
+  "有效职位一定还在招聘吗？"
+ ],
+ [
+  "Not necessarily. “Active” means the site has not marked the role as closed; “closed” does not mean the position has been filled. Check the original listing before applying.",
+  "不一定。有效表示本站尚未将其标记为关闭。关闭也不表示已招满，请申请前核实原帖。"
+ ],
+ [
+  "Why are some job descriptions incomplete?",
+  "为什么部分职位描述不完整？"
+ ],
+ [
+  "Full-description collection currently prioritizes selected roles in mainland China. Some Hong Kong and Singapore listings include only summary details; check LinkedIn for the original description.",
+  "完整描述优先覆盖部分中国大陆职位。港新部分职位仅有摘要，请查看 LinkedIn 原文。"
+ ],
+ [
+  "Can I apply directly on Next Journey?",
+  "可以在本站直接申请吗？"
+ ],
+ [
+  "No. We don't submit applications. Open the original LinkedIn listing and follow the employer’s application instructions.",
+  "本站不代为投递。请打开 LinkedIn 原帖并遵照招聘方说明申请。"
+ ],
+ [
+  "/ GUESTBOOK",
+  "/ 留言板"
+ ],
+ [
+  "Feedback & conversation",
+  "反馈与交流"
+ ],
+ [
+  "Questions and suggestions are welcome. No sign-in is required, and names are optional. Messages are public and limited to 500 characters; please do not share sensitive information.",
+  "无需登录，昵称可选。留言公开，限 500 字，请勿填写敏感信息。"
+ ],
+ [
+  "Open Guestbook",
+  "打开留言板"
+ ],
+ [
+  "Jobs home",
+  "职位首页"
+ ],
+ [
+  "Privacy",
+  "隐私"
+ ],
+ [
+  "Back to top ↑",
+  "回到顶部 ↑"
+ ],
+ [
+  "ACCOUNT & PRIVACY",
+  "账号与隐私说明"
+ ],
+ [
+  "Account and privacy",
+  "账号与隐私"
+ ],
+ [
+  "Google handles sign-in. We keep your stable Google identifier, display name and verified email to identify your account. We do not receive your Google password or retain provider access tokens long term.",
+  "登录通过 Google 完成。网站保存 Google 账号的稳定标识、显示名称及已验证的邮箱，用于识别你的网站账号；网站不获取你的 Google 密码，也不长期保存登录提供商的访问令牌。"
+ ],
+ [
+  "Saved roles, excluded employers and keywords, and read status sync across devices. Existing browser records migrate once to the first syncing account. Accounts are kept separate thereafter. Account-specific caches and pending changes stay in this browser and sync when reconnected. Theme and density stay local.",
+  "收藏、屏蔽机构、屏蔽词和已读状态保存在网站账号中，在使用同一账号的浏览器和设备间同步。当前浏览器原有记录会一次性迁入首次使用同步的账号，之后不同账号独立保存。浏览器保留账号专属缓存及待同步更改；网络恢复后自动补传。主题和显示密度仍为本地设置。"
+ ],
+ [
+  "When you request a role analysis, job text with contact details filtered out and role context are sent to Google Gemini. Free services may use content for product improvement. Saved roles, applications and account details are excluded. Results can be reused across accounts and are cached for 90 days.",
+  "点击职位分析时，网站会将经过联系方式过滤的招聘正文和职位背景提交给 Google Gemini，免费服务可能将内容用于改进产品。不会提交收藏、申请记录或账号信息。相同职位分析结果可跨账号复用，服务端缓存有效期为 90 天。"
+ ],
+ [
+  "Signing out revokes this session. Contact the administrator via the guestbook to delete your account and associated data. Google’s privacy policy applies to Google sign-in.",
+  "退出登录将撤销当前会话。如需删除账号及关联数据，请通过网站留言板联系管理员。Google 登录适用 Google 的隐私政策。"
+ ],
+ [
+  "Back to jobs",
+  "返回网站"
+ ],
+ [
+  "Skip to sign in",
+  "跳到登录"
+ ],
+ [
+  "LinkedIn finance jobs",
+  "LinkedIn 金融职位"
+ ],
+ [
+  "Continue browsing",
+  "继续浏览"
+ ],
+ [
+  "Try again",
+  "重试"
+ ],
+ [
+  "New accounts are created automatically",
+  "首次登录将自动创建账号"
+ ],
+ [
+  "Back to roles",
+  "返回职位"
+ ]
+]);
+const en=new Map(pairs.map(([a,b])=>[b,a])),zh=new Map(pairs);
+const keys=new WeakMap();
+let chinese=false;
+try{chinese=localStorage.getItem('nj-language')==='zh'}catch{}
+function translate(raw){
+ const s=raw.trim();
+ if(!s)return raw;
+ let out=(chinese?zh:en).get(s);
+ if(!out&&!chinese)out=s
+ .replace(/^有效 ([\d,]+)$/,'$1 active').replace(/^预览 (\d+) 条 · 登录查看全部$/,'Preview of $1 · Sign in for all roles')
+ .replace(/^(\d+)天前$/,'$1d ago').replace(/^([\d–]+) 天前$/,'$1 days ago').replace(/^(\d+) 天及以上$/,'$1+ days')
+ .replace(/^全部 (\d+) 个城市$/,'All $1 cities').replace(/第\s*(\d+)\s*\/\s*(\d+)/,'Rank $1/$2')
+ .replace(/^共 (.+) 个 CN 有效职位，其中 (.+) 个（(.*)）只标注到省份或“中国”，未计入地图与排名。$/,'Of $1 active CN roles, $2 ($3) lack city data and are excluded.')
+ .replace('跨城职位（如','Multi-city roles such as ').replace('）分别计入每个涉及的城市，因此各城市职位之和大于已定位职位。',' count in each city. City totals can exceed mapped roles.')
+ .replace(/^(\d+) 个城市 · 放大 /,'$1 cities · ').replace(/^查看(.+)的全部职位$/,'Show all roles at $1').replace('仅显示有效职位','Active roles only').replace('只看有效职位','Active roles only');
+ if(!out&&chinese){
+  out=s.replace(/^(\d+) institutions with no new roles$/,'$1 家机构无新增职位').replace(/^if you would like to leave a message$/,'欢迎留言');
+  if(/^[A-Z][a-z]{2}, \d+ [A-Z][a-z]{2} \d{4}$/.test(s))out=new Intl.DateTimeFormat('zh-CN',{dateStyle:'full',timeZone:'UTC'}).format(new Date(s+' UTC'));
+  out=out.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,(_,d,m)=>('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.indexOf(m)/4+1)+'月'+d+'日');
+ }
+ return raw.replace(s,()=>out||s);
+}
+function apply(node){
+ const text=node.nodeType===3,el=text?node.parentElement:node;
+ if(!el||el.nodeType!==1||el.closest('script,style,textarea,.job-title,.company-name,.mono,.job-city,.gb-content,#company option:not([value="all"]),.job-jd-text'))return;
+ if(text&&node.data.trim()==='.'&&!el.matches('.nj-title-period'))return;
+ for(const name of text?['text']:['placeholder','aria-label','title']){
+  const value=text?node.data:el.getAttribute(name);
+  if(!value||!value.trim())continue;
+  let cache=keys.get(node);if(!cache)keys.set(node,cache={});
+  const src=cache[name]?.value===value?cache[name].src:value;
+  const result=translate(src);
+  cache[name]={src,value:result};
+  if(result!==value){if(text)node.data=result;else el.setAttribute(name,result)}
+ }
+}
+function scan(root){
+ apply(root);
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
+ while(walk.nextNode())apply(walk.currentNode);
+}
+const language=document.querySelector('#language');
+function sync(){
+ document.documentElement.lang=chinese?'zh-CN':'en';
+ if(language)language.textContent=chinese?'EN':'中文';
+ scan(document.body);
+}
+language?.addEventListener('click',()=>{
+ chinese=!chinese;try{localStorage.setItem('nj-language',chinese?'zh':'en')}catch{}
+ sync();window.dispatchEvent(new Event("languagechangeui"));
+});
+sync();
+new MutationObserver(records=>{
+ for(const r of records){
+  if(r.type==='childList'){for(const node of r.addedNodes)if(node.isConnected)scan(node)}
+  else apply(r.target);
+ }
+}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']});
+const panel=document.querySelector('#listSettings'),trigger=document.querySelector('#listOptions');
+panel?.addEventListener('toggle',()=>{
+ const r=trigger.getBoundingClientRect();
+ panel.style.top=Math.min(innerHeight-80,r.bottom+5)+'px';panel.style.right=Math.max(12,innerWidth-r.right)+'px';
+});
+panel?.addEventListener('click',e=>{if(e.target.closest('button'))panel.hidePopover()});
+})();

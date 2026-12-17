@@ -6,11 +6,13 @@
   let catalog=Object.create(null),fallback='';
   function setManifest(data,defaultImage){
     catalog=Object.create(null);
-    if(data&&typeof data==='object'&&!Array.isArray(data))for(const[name,src]of Object.entries(data))if(safe(src))catalog[key(name)]=src;
-    fallback=safe(defaultImage)?defaultImage:'';
+    if(data&&typeof data==='object'&&!Array.isArray(data))for(const[name,src]of Object.entries(data))if(safe(src)&&src!==defaultImage)catalog[key(name)]=src;
+    fallback='';
   }
   function markup(company,letter,eager=false){
-    const src=catalog[key(company)]||fallback;
+    const src=catalog[key(company)];
+    const words=company.trim().split(/\s+/);
+    letter=/^\p{Script=Han}/u.test(company)?company.slice(0,2):words.slice(0,2).map(w=>w[0]).join('').toUpperCase()||letter;
     if(!src)return '<div class="mono">'+esc(letter)+'</div>';
     return '<div class="mono has-company-logo" data-monogram="'+esc(letter)+'"><img class="company-logo" src="'+esc(src)+'" alt="" width="24" height="24" loading="'+(eager?'eager':'lazy')+'" decoding="async" fetchpriority="'+(eager?'auto':'low')+'" /></div>';
   }

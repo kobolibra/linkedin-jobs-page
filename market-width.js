@@ -1,9 +1,4 @@
-/* Market Width: one integrated 18-institution market map. Muted neutral
-   placeholders indicate zero new postings (no visible zero digits). Positive
-   posting tiles preserve their relative count proportions, with a tiny visual
-   floor for genuinely unreadable cells. Positive and zero-value tiles share
-   the regular squarified treemap with no forced center or perimeter bands.
-   Counts use each role's original firstSeen day, never its repost day. */
+/* First-seen cohorts only. Zero values are listed outside the quantitative area. */
 (function(root){
 'use strict';
 const dates=(typeof module!=='undefined'&&module.exports)?require('./calendar-date.js'):root?.JobDates;
@@ -139,50 +134,8 @@ function treemap(values,width=640,height=340){
  commit();
  return out;
 }
-/* A zero datum has no quantitative area, but the user needs all eighteen
-   institutions visible in one coherent mosaic. Give neutral placeholders a
-   small, NON-QUANTITATIVE visual footprint, then distribute the remaining
-   area among positive counts. A small display floor is used only when a
-   strictly proportional positive cell would be too tiny to label. */
 function marketTiles(values,width=640,height=340){
- const W=Math.max(1,Number(width)||640),H=Math.max(1,Number(height)||340);
- const input=(values||[]).map(n=>Math.max(0,Number(n)||0));
- const positive=input.map((count,i)=>({i,count})).filter(t=>t.count>0);
- const zeros=input.map((count,i)=>({i,count})).filter(t=>t.count===0);
- if(!positive.length){
-  return treemap(input.map((_,i)=>({i,count:1})),W,H)
-   .map(r=>({...r,count:0,zero:true,visualFloor:false}));
- }
- const total=positive.reduce((sum,t)=>sum+t.count,0);
- const zeroShare=Math.min(.30,zeros.length*.020);
- // Preserve the original squarified placement. Raise the display-only
- // floor only for extreme skew so a 700:1 positive cell is not a 7px sliver.
- const minEdge=Math.max(18,Math.min(22,W*.045));
- const readableFloor=Math.max(.0135,minEdge*Math.max(W,H)/(W*H));
- const floor=Math.min(readableFloor,(1-zeroShare)/Math.max(1,positive.length*1.4));
- let free=1-zeroShare,remainingTotal=total;
- let unassigned=[...positive],allocated=[];
- // Water filling makes floor-adjustments local while preserving the ratios
- // of all other positive institutions.
- while(unassigned.length){
-  const tiny=unassigned.filter(t=>free*t.count/remainingTotal<floor-1e-10);
-  if(!tiny.length){
-   allocated.push(...unassigned.map(t=>({i:t.i,weight:free*t.count/remainingTotal,visualFloor:false})));
-   break;
-  }
-  allocated.push(...tiny.map(t=>({i:t.i,weight:floor,visualFloor:true})));
-  free-=tiny.length*floor;
-  remainingTotal-=tiny.reduce((sum,t)=>sum+t.count,0);
-  unassigned=unassigned.filter(t=>!tiny.some(a=>a.i===t.i));
- }
- const weighted=[
-  ...allocated.map(t=>({i:t.i,count:t.weight})),
-  ...zeros.map(t=>({i:t.i,count:zeroShare/zeros.length}))
- ];
- const floored=new Set(allocated.filter(t=>t.visualFloor).map(t=>t.i));
- return treemap(weighted,W,H).map(r=>({
-  ...r,count:input[r.i],zero:input[r.i]===0,visualFloor:floored.has(r.i)
- }));
+ return treemap(values.map((count,i)=>({i,count})),width,height);
 }
 /* Numeric color semantics, fixed across firms, dates, and regions:
    0 = neutral absence. For n>0, the same count always yields the same
@@ -335,105 +288,56 @@ function render(rows,days){
  const updatedAt=latestUpdate(rows);
  let day=initialDay(series,updatedAt);
  let region='all',selectedFirm=null,lastSize='';
- const loopDays=playbackIndices(series.keys.length),PLAY_INTERVAL_MS=7600,INSPECTION_HOLD_MS=12000,DISSOLVE_MS=1300;
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const motionButton=el('trendMotion');
- // Keep the reader's explicit pause through tab and employer-mode changes.
- // A temporary inspection hold must never undo it.
- let paused=motionButton?.getAttribute('aria-pressed')==='true';
- let playing=!motion.matches&&!paused,started=false,playTimer=null,manualTimer=null;
- let inView=typeof IntersectionObserver!=='function',boardHover=false;
- let sizeObserver=null,visibilityObserver=null,previousFrame=null,dissolveTimer=null;
- let markerRaf=null,trendDay=null,trendRegion=null;
- const clearPlayTimer=()=>{if(playTimer!==null){clearTimeout(playTimer);playTimer=null;}};
- const clearManualTimer=()=>{if(manualTimer!==null){clearTimeout(manualTimer);manualTimer=null;}};
- const finishDissolve=()=>{
-  if(dissolveTimer!==null){clearTimeout(dissolveTimer);dissolveTimer=null;}
-  previousFrame?.remove();previousFrame=null;
-  board.classList.remove('mw-new-frame','is-revealed');
- };
- function dissolveDay(next){
-  if(next===day)return;
-  finishDissolve();
-  if(motion.matches){day=next;draw();return;}
-  // Keep the previous complete treemap painted in an inert overlay while
-  // the next complete snapshot slowly emerges underneath. No sliding tiles,
-  // intermediate false shapes, label reflow or changes to the data model.
-  const previous=board.cloneNode(true);
-  previous.removeAttribute('id');
-  previous.className='mw-previous-frame';
-  previous.setAttribute('aria-hidden','true');
-  previous.inert=true;
-  previous.querySelectorAll('button').forEach(button=>{button.tabIndex=-1;});
-  board.after(previous);previousFrame=previous;
-  board.classList.add('mw-new-frame');
-  day=next;draw();
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-   if(previousFrame!==previous)return;
-   previous.classList.add('is-fading');
-   board.classList.add('is-revealed');
-  }));
-  dissolveTimer=setTimeout(finishDissolve,DISSOLVE_MS+80);
- }
- const canAdvance=()=>playing&&inView&&!document.hidden&&!boardHover&&!board.contains(document.activeElement);
- const schedulePlay=()=>{
-  clearPlayTimer();
-  if(!canAdvance()||loopDays.length<2)return;
-  playTimer=setTimeout(()=>{
-   playTimer=null;
-   if(!canAdvance())return;
-   dissolveDay(nextPlaybackDay(day,loopDays));schedulePlay();
-  },PLAY_INTERVAL_MS);
- };
- const startIfVisible=()=>{
-  if(!inView||!playing||loopDays.length<2)return;
-  // The initial frame already shows the latest complete day. Do not flash
-  // backward to day one when the chart first enters the viewport.
-  if(!started)started=true;
-  board.classList.add('is-playing');schedulePlay();
- };
- // Manual inspection takes precedence. Restart the seven-day sequence after
- // an idle window, preserving the complete 30-day strip for exploration.
- const pauseForInspection=()=>{
-  clearPlayTimer();clearManualTimer();finishDissolve();playing=false;
-  board.classList.remove('is-playing');
-  if(motion.matches||paused)return;
-  manualTimer=setTimeout(()=>{
-   manualTimer=null;if(motion.matches||paused)return;
-   playing=true;started=true;
-   board.classList.add('is-playing');
-   dissolveDay(loopDays[0]);schedulePlay();
-  },INSPECTION_HOLD_MS);
- };
- listen(motionButton,'click',()=>{
-  paused=!paused;
-  motionButton.setAttribute('aria-pressed',String(paused));
-  motionButton.title=paused?'Resume automatic dates':'Pause automatic dates';
-  clearPlayTimer();clearManualTimer();finishDissolve();
-  playing=!motion.matches&&!paused;
-  board.classList.remove('is-playing');
-  if(playing)startIfVisible();
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),DISSOLVE_MS=200;
+ let markerRaf=null,trendDay=null,trendRegion=null,sizeObserver,span=1,periods,request=0;
+ const periodButtons=el('periods'),status=el('periodStatus');
+ const mode=document.documentElement.dataset.employerMode||'full';
+ const valuesFor=()=>periods?.[series.keys[day]]?.[span]?.[region];
+ listen(periodButtons,'click',async e=>{
+   if(!e.target.matches('button'))return;
+   const n=parseInt(e.target.textContent),id=++request;
+   if(n>1&&!periods){
+     status.textContent='Loading history…';
+     try{
+       const response=await fetch('/breadth.json',{cache:'no-cache',signal:events.signal});
+       if(!response.ok)throw Error();
+       periods=(await response.json())[mode];
+     }catch{if(id!==request||events.signal.aborted)return;}
+   }
+   if(id!==request||events.signal.aborted)return;
+   span=n;draw();
  });
- listen(motion,'change',()=>{
-  clearPlayTimer();clearManualTimer();finishDissolve();playing=!motion.matches&&!paused;
-  board.classList.toggle('is-playing',playing);
-  if(playing)startIfVisible();
- });
- const datum=i=>series.counts[region][day][i];
+ const datum=i=>(valuesFor()||series.counts[region][day])[i];
  const label=i=>{
   const n=datum(i),what=n>0?fmt(n)+' new '+(n===1?'role':'roles'):'No new roles';
-  return DISPLAY[i]+' · '+what+' · '+series.keys[day]+' · '+(region==='all'?'all regions':region);
+  return DISPLAY[i]+' · '+what+' · '+span+'D · '+series.keys[day]+' · '+(region==='all'?'all regions':region);
  };
  const quietDetail=()=>{if(selectedFirm===null){detail.textContent='';detail.hidden=true;}};
  const explain=i=>{detail.textContent=label(i);detail.hidden=false;};
  function draw(){
-  const data=daily(series,region,day),values=data.values;
+  const data=daily(series,region,day),rolling=valuesFor();
+  status.textContent=span>1&&!rolling?'History unavailable · Showing one day':'';
+  if(!rolling)span=1;
+  periodButtons.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(parseInt(b.textContent)===span)));
+  const values=rolling||data.values;
+  data.total=values.reduce((a,b)=>a+b,0);data.firms=values.filter(Boolean).length;
+  board.querySelectorAll('.mw-tile').forEach(b=>{if(!values[b.dataset.firm])b.remove()});
+  board.dataset.empty=String(!data.total);
+  const inactive=el('inactive');
+  inactive.replaceChildren();
+  if(data.firms<18){
+    const d=document.createElement('details'),summary=document.createElement('summary');
+    summary.textContent=(18-data.firms)+' institutions with no new roles';
+    d.append(summary,DISPLAY.filter((_,i)=>!values[i]).join(' · '));inactive.append(d);
+  }
   rootEl.classList.toggle('is-all-zero',data.firms===0);
   const width=Math.max(1,Math.round(board.getBoundingClientRect().width||540));
   const height=Math.max(1,Math.round(board.getBoundingClientRect().height||320));
   const tiles=marketTiles(values,width,height);
-  // Keep the 18 live tile nodes stable. During autoplay, an inert overlay
-  // retains the old frame while the new, complete geometry dissolves in.
+  if(!motion.matches&&lastSize&&board.animate){
+   board.getAnimations().forEach(a=>a.cancel());
+   board.animate([{opacity:.8},{opacity:1}],{duration:180,easing:'ease-out'});
+  }
   for(const tile of tiles){
    let button=board.querySelector('.mw-tile[data-firm="'+tile.i+'"]');
    if(!button){
@@ -472,8 +376,9 @@ function render(rows,days){
    if(button)fitTileContent(button,tile,tile.zero);
   }
   count.textContent=fmt(data.total);firms.textContent=data.firms+'/18';
-  date.textContent=prettyDate(series.keys[day]);date.title=dates.fullDay(series.keys[day]);date.setAttribute('aria-label',series.keys[day]);
+  date.textContent=(span>1?prettyDate(dates.addDays(series.keys[day],1-span))+' – ':'')+prettyDate(series.keys[day]);date.title=dates.fullDay(series.keys[day]);date.setAttribute('aria-label',series.keys[day]);
   date.dataset.partial=String(!isComplete(series.keys[day],updatedAt));
+  if(date.dataset.partial==='true'&&!status.textContent)status.textContent='In progress';
   if(strip)drawStrip();
   prev.disabled=day===0;next.disabled=day===last;
   tabs.querySelectorAll('[data-market-region]').forEach(tab=>{
@@ -568,16 +473,22 @@ function render(rows,days){
  });
  function chooseDay(next){
   // Navigation always allows all 30 days, even while autoplay is enabled.
-  pauseForInspection();
+
   const to=Math.max(0,Math.min(last,next));if(to===day)return;day=to;draw();
  }
  function chooseRegion(value){
   if(!REGIONS.includes(value)||value===region)return;
-  finishDissolve();region=value;draw();schedulePlay();
+  region=value;draw();
  }
- listen(board,'pointerenter',()=>{boardHover=true;clearPlayTimer();});
- listen(board,'pointerleave',()=>{boardHover=false;schedulePlay();});
- listen(document,'visibilitychange',schedulePlay);
+
+
+
+ let dragFrame=0,dragDay;
+ listen(strip,'pointermove',e=>{
+  if(e.buttons!==1)return;
+  const r=strip.getBoundingClientRect();dragDay=Math.round(last*(e.clientX-r.left)/r.width);
+  if(!dragFrame)dragFrame=requestAnimationFrame(()=>{dragFrame=0;chooseDay(dragDay)});
+ });
  listen(prev,'click',()=>chooseDay(day-1));
  listen(next,'click',()=>chooseDay(day+1));
  listen(tabs,'click',e=>{
@@ -598,14 +509,14 @@ function render(rows,days){
  });
  listen(board,'focusin',e=>{
   const tile=e.target.closest('.mw-tile');if(tile)explain(Number(tile.dataset.firm));
-  clearPlayTimer();
+
  });
  listen(board,'focusout',e=>{
   if(e.target.closest('.mw-tile'))quietDetail();
-  requestAnimationFrame(schedulePlay);
+
  });
  listen(board,'click',e=>{
-  pauseForInspection(); // Inspecting a firm must never be interrupted by a loop tick.
+   // Inspecting a firm must never be interrupted by a loop tick.
   const tile=e.target.closest('.mw-tile');if(!tile)return;
   const chosen=Number(tile.dataset.firm);
   selectedFirm=selectedFirm===chosen?null:chosen;
@@ -625,14 +536,6 @@ function render(rows,days){
   available[(idx+step+available.length)%available.length].focus();e.preventDefault();
  });
  draw();
- if(inView)startIfVisible();
- if(typeof IntersectionObserver==='function'){
-  visibilityObserver=new IntersectionObserver(entries=>{
-   inView=entries.some(entry=>entry.isIntersecting);
-   startIfVisible();
-  },{threshold:0.01});
-  visibilityObserver.observe(rootEl.closest('.ac-col-market')||rootEl);
- }
  // Never rebuild tiles inside a resize notification. A breakpoint may
  // also change the footer height and other charts during the same layout.
  let sizeFrame=0;
@@ -644,7 +547,7 @@ function render(rows,days){
    const box=board.getBoundingClientRect();
    if(!box.width||!box.height)return;
    const size=Math.round(box.width)+'x'+Math.round(box.height);
-   if(size!==lastSize){finishDissolve();draw();}
+   if(size!==lastSize){draw();}
   });
  }
  if(typeof ResizeObserver==='function'){
@@ -652,9 +555,9 @@ function render(rows,days){
   sizeObserver.observe(board);
  }else if(root?.addEventListener)listen(root,'resize',queueSize);
  rootEl._mwPlaybackCleanup=()=>{
-  cancelAnimationFrame(sizeFrame);
-  clearPlayTimer();clearManualTimer();finishDissolve();stopMarker();events.abort();
-  visibilityObserver?.disconnect();sizeObserver?.disconnect();
+  cancelAnimationFrame(sizeFrame);cancelAnimationFrame(dragFrame);
+  stopMarker();events.abort();
+  sizeObserver?.disconnect();
  };
 }
 const api={FIRMS,DISPLAY,COMPACT,MICRO,REGIONS,firmIndex,aggregate,daily,limit,treemap,marketTiles,colorLevel,colorPosition,tileTypography,initialDay,latestUpdate,playbackIndices,nextPlaybackDay,trendGeometry,trendPointAt,render};

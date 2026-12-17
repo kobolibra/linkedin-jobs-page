@@ -123,7 +123,11 @@
      the CN pigment used by every other figure, area proportional to roles. */
   function render(atlas,rows) {
     const s=summarize(rows,atlas);panel.replaceChildren();
-    const shortName=id=>s.index.byId.get(id).name.replace(/市$/,'');
+    const english=document.documentElement.lang==='en';
+    const shortName=id=>{
+      const city=s.index.byId.get(id);
+      return english&&city.en?city.en:city.name.replace(/市$/,'');
+    };
     // 1 · Ledger
     const ledger=html('div','cn-map-ledger');
     for(const [label,value,note] of [
@@ -367,7 +371,7 @@
       if(prev&&prev[1]===count){tied.add(id);tied.add(prev[0]);}
     });
     // Columns line up across rows: the longest name and count set their width.
-    table.style.setProperty('--name-ch',String(Math.min(4,Math.max(2,...s.ranked.map(([id])=>[...shortName(id)].length)))));
+    table.style.setProperty('--name-ch',String(Math.min(english?7:4,Math.max(2,...s.ranked.map(([id])=>[...shortName(id)].length)))));
     table.style.setProperty('--count-ch',String(Math.max(1,...s.ranked.map(([,count])=>number(count).length))));
     table.style.setProperty('--place-ch',String(String(s.ranked.length).length));
     s.ranked.forEach(([id,count],i)=>{
@@ -420,7 +424,7 @@
       const city=s.index.byId.get(id),count=s.counts.get(id)||0,own=s.exclusive.get(id)||0;
       const head=html('div','cn-map-detail-head');
       const position=s.ranked.findIndex(([key])=>key===id);
-      const title=html('div','cn-map-detail-title');title.append(html('h4','',shortName(id)),html('span','cn-map-detail-en',city.en||''));
+      const title=html('div','cn-map-detail-title');title.append(html('h4','',shortName(id)),html('span','cn-map-detail-en',english?'':city.en||''));
       head.append(title,html('span','cn-map-detail-rank',position>=0?(tied.has(id)?'并列第 ':'第 ')+places[position]+' / '+s.ranked.length:''));
       const figures=html('p','cn-map-detail-count');
       const jobs=html('span','cn-map-detail-metric'),firms=html('span','cn-map-detail-metric cn-map-company-count');
@@ -485,6 +489,7 @@
       } finally {clearTimeout(timer);pending=null;}
     })();return pending;
   }
+  window.addEventListener('languagechangeui',()=>{if(ready&&atlasCache)render(atlasCache,window.AuthGuest?.chartRows||window.__jobsScopedRows||[]);});
   window.addEventListener('employermodescoped',()=>{if(ready&&atlasCache)render(atlasCache,window.AuthGuest?.chartRows||window.__jobsScopedRows||[]);});
   toggle.addEventListener('click',()=>{
     const expanded=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(expanded));toggle.textContent=expanded?'Collapse':'Expand';panel.hidden=!expanded;if(expanded)load();
