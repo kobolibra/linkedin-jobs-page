@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-16T10:01:58.341908+00:00",
+    "checkedAt": "2026-12-17T04:08:40.644388+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-16T10:02:02.516741+00:00",
+    "checkedAt": "2026-12-17T04:08:46.589561+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15363,5 +15363,17 @@
         "deferred": true
       }
     ]
+  },
+  "shinhan bank": {
+    "name": "Shinhan Bank",
+    "checkedAt": "2026-12-17T04:08:39.320673+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "b6f441d1a0f6bd76ccadfdfe.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQGXLs0erknPYg/company-logo_100_100/company-logo_100_100/0/1679378148257/shinhan_bank_logo?e=2147483647&v=beta&t=Q_PQ2PNP7loccyDIKskzwIOG_oau_nUo3aNQ-gKcYxE",
+    "companyUrl": "https://kr.linkedin.com/company/shinhan-bank",
+    "sourceJobId": "4502327002"
   }
 }
