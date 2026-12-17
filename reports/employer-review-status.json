@@ -1,22 +1,131 @@
 {
   "version": 1,
-  "sourceCommit": "811d4de35353f0c0d9c7c3c7eb300732bb5d9a99",
+  "sourceCommit": "1f65d5559c5f987f0cb187471b77126978090fd8",
   "summary": {
-    "canonicalJobs": 16221,
-    "indexJobs": 16221,
-    "websiteJobs": 6230,
-    "trackedCompanies": 464,
-    "reviewQueue": 0,
+    "canonicalJobs": 16312,
+    "indexJobs": 16312,
+    "websiteJobs": 6216,
+    "trackedCompanies": 468,
+    "reviewQueue": 4,
     "deferredCompanies": 7,
     "deferredByStatus": {
       "inconclusive": 7
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 4
+    },
+    "queueBySource": {
+      "unlisted": 4
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Aboitiz Foods",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-17",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4503048228"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503048228"
+      ],
+      "observationAt": "2026-12-17T04:05:45.489245+00:00"
+    },
+    {
+      "company": "Analogic",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-17",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4502143801"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502143801"
+      ],
+      "observationAt": "2026-12-17T04:05:45.489245+00:00"
+    },
+    {
+      "company": "Planet",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-17",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4486856497"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4486856497"
+      ],
+      "observationAt": "2026-12-17T04:05:45.489245+00:00"
+    },
+    {
+      "company": "Shinhan Bank",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-17",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4502327002"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502327002"
+      ],
+      "observationAt": "2026-12-17T04:05:45.489245+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -64,6 +173,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "Aboitiz Foods",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-17",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4503048228"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503048228"
+      ],
+      "observationAt": "2026-12-17T04:05:45.489245+00:00"
     },
     {
       "company": "Acadian Asset Management",
@@ -1206,7 +1341,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "observationAt": "2026-12-17T04:05:45.489245+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -1769,6 +1904,32 @@
           "note": "Official group describes institutional and individual investment management."
         }
       }
+    },
+    {
+      "company": "Analogic",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-17",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4502143801"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502143801"
+      ],
+      "observationAt": "2026-12-17T04:05:45.489245+00:00"
     },
     {
       "company": "Anaplan",
@@ -5103,7 +5264,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "observationAt": "2026-12-17T04:05:45.489245+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -8943,7 +9104,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "observationAt": "2026-12-17T04:05:45.489245+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -10154,8 +10315,8 @@
         "historical_pending",
         "unlisted"
       ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
+      "activeJobsForKey": 0,
+      "websiteJobsForKey": 0,
       "historicalPendingDates": [
         "2026-12-14"
       ],
@@ -10174,10 +10335,8 @@
       "reviewedJobIds": [
         "4500932288"
       ],
-      "candidateJobIds": [
-        "4500932288"
-      ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "candidateJobIds": [],
+      "observationAt": "2026-12-17T04:05:45.489245+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -16803,6 +16962,32 @@
       }
     },
     {
+      "company": "Planet",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-17",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4486856497"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4486856497"
+      ],
+      "observationAt": "2026-12-17T04:05:45.489245+00:00"
+    },
+    {
       "company": "Plexus Resource Solutions",
       "sourceStatuses": [
         "unlisted"
@@ -19088,6 +19273,32 @@
           "note": "Official site describes Asia equity investment manager with Hong Kong office."
         }
       }
+    },
+    {
+      "company": "Shinhan Bank",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-17",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4502327002"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502327002"
+      ],
+      "observationAt": "2026-12-17T04:05:45.489245+00:00"
     },
     {
       "company": "Shutterstock",
@@ -21786,7 +21997,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "observationAt": "2026-12-17T04:05:45.489245+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -21823,7 +22034,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "observationAt": "2026-12-17T04:05:45.489245+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -22206,7 +22417,7 @@
         "4501781370"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-16T04:06:11.451021+00:00",
+      "observationAt": "2026-12-17T04:05:45.489245+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -23989,5 +24200,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-16T04:10:30.677227+00:00"
+  "generatedAt": "2026-12-17T04:05:54.569412+00:00"
 }
