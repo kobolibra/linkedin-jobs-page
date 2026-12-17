@@ -1,6 +1,108 @@
 // Interface strings only. Job and company data retain their source spelling.
 (()=>{
-const pairs=`All employers|全部机构
+const pairs=`Synced to account|已同步至账号
+Syncing…|正在同步…
+Offline · Sync will retry automatically|暂未同步 · 恢复网络后自动重试
+Storage unavailable. Keep this page open until sync completes.|浏览器存储不可用，当前更改请保持页面打开直至同步
+Storage full. Keep this page open until sync completes.|浏览器存储已满，请保持页面打开直至同步
+Reconnect to sync changes before signing out.|尚有更改未同步，请恢复网络后再退出
+Sign-out failed. Check your connection and try again.|退出失败，请检查网络后重试
+Could not load your account or page. Check your connection and try again.|账号或页面加载失败，请检查网络后重试。
+Reload|重新加载
+No exclusions yet. Hide roles by adding keywords from their titles. Matching ignores case.|暂无屏蔽词，添加后标题包含该词的职位会被隐藏（不区分大小写）。
+Remove keyword|移除屏蔽词
+Unblock|取消屏蔽
+Unblock employer|取消屏蔽机构
+Block this employer|屏蔽该机构
+Job actions|职位操作
+Show or hide job description|查看或收起职位描述
+Analyze with Gemini|使用 Gemini 分析职位
+Loading job description…|正在加载职位描述…
+Could not load the job description. Try again later.|职位描述暂时无法加载，请稍后重试。
+Other regions|其他地区
+Unknown employer|未知机构
+Hiring type|招聘类型
+Role overview|岗位本质
+Business line|业务条线
+Service line undisclosed|具体服务条线未披露
+Core function|核心职能
+Insufficient evidence to identify the function|职责不足以判定职能
+Key responsibilities|核心职责
+Scope of delivery unclear|具体交付边界未明确
+Decision rights|明确权责
+Team management|团队管理
+Direct reports and appraisal authority unspecified|未明确是否有直属下属或考核权
+Career value|职位价值
+Insufficient evidence to assess career value|职责证据不足，暂不判断职业积累
+Role risks|岗位风险
+No specific employment or work restrictions confirmed|原文未证实具体用工或履职约束
+Questions to ask|关键追问
+Sign in again to analyze this role.|请重新登录后分析。
+Gemini quota unavailable. Try again later.|Gemini 额度暂不可用，请稍后再试。
+Too many requests. Try again later.|请求过于频繁，请稍后再试。
+Gemini configuration or API access unavailable.|Gemini 尚未配置或 API 权限不可用。
+Refresh to check for a job description.|当前职位缺少可分析的正文，请刷新后查看。
+The fallback model timed out. Try again later.|备用模型也未及时返回，请稍后再试。
+Gemini is unavailable in this region.|Gemini 当前不支持此请求的服务地区。
+Gemini rejected the API key. Check its validity.|Gemini 拒绝了 API 密钥，请检查密钥有效性。
+Free access unavailable for this project.|当前项目没有可用的免费访问权限。
+Configured models unavailable for this project.|项目暂时无法使用已配置的模型。
+The analysis could not be verified against the job description.|返回的结论没有通过原文证据校验。
+Analysis cache unavailable.|分析缓存暂不可用。
+Gemini could not complete the analysis. Try again later.|Gemini 未完成分析，请稍后重试。
+Gemini returned no text.|Gemini 未返回正文。
+Checking business line, responsibilities and authority…|正在核对业务条线、职责和管理权限…
+Checking evidence. Review the original requirements below.|正在核对证据，先看原文中的要求。
+Analysis service updated. Refresh the page.|分析服务已更新，请刷新页面。
+Request timed out after 35 seconds. Try again later.|网络等待超过 35 秒，请稍后再试。
+Up to 12 roles are shown. Active counts cover the entire market.|公开预览最多 12 条。有效职位数以完整市场为准。
+Showing saved jobs. Updates are temporarily unavailable.|当前使用上次保存的职位数据，最新同步暂不可用。
+Try again|重新获取
+Hiring type unavailable|招聘类型数据暂不可用
+Cached roles lack hiring type. Use Full mode or reconnect for updates.|当前缓存还没有招聘类型信息。请选择 Full mode 或重新连接网络获取最新数据。
+Page rendering failed|页面数据处理失败
+Jobs downloaded but could not be displayed. Reload this page.|职位数据已获取，但页面渲染发生错误。请重新加载。
+Page resources unavailable|页面资源加载失败
+Required scripts failed to load. Refresh and try again.|必要的页面脚本未完整加载，请刷新重试。
+Access to jobs restricted|职位数据访问受限
+Job data temporarily unavailable|职位数据文件暂不可用
+Job data missing (HTTP 404). Try again later.|服务器未找到本次数据文件（HTTP 404），请稍后再试。
+Could not load jobs|职位数据加载失败
+Download timed out. Check your connection and try again.|数据下载超时，请检查网络连接后重试。
+Could not fetch or read data. Check your connection and try again.|数据请求或解析失败，请检查网络后重试。
+Show closed roles too|取消仅显示有效职位
+New messages|新留言
+Display name|留言昵称
+Name (optional, defaults to anonymous)|昵称（可留空，默认匿名）
+Message|留言内容
+Write a message… (500 characters max)|写点什么…（最多 500 字）
+Just now|刚刚
+Reply name|回复昵称
+Name (optional)|昵称（可空）
+Reply text|回复内容
+Reply… (500 characters max)|回复…（最多 500 字）
+Anonymous|匿名
+Reply|回复
+Delete|删除
+Unpin|取消置顶
+Pin|置顶
+📌 Pinned|📌 置顶
+Refresh unavailable. Showing existing messages.|暂时无法更新，已保留当前留言
+Posting…|发布中…
+Could not post. Try again later.|发布失败，后台可能还没连通～
+Could not reply. Try again later.|回复失败，后台可能没连通～
+Could not save your like. Try again later.|点赞暂时没有同步，请稍后再试～
+Action failed|操作失败～
+Delete this message and its replies?|确定删除吗？子回复也会一并删除。
+Could not delete|删除失败～
+Exit admin mode?|退出管理员模式？
+Admin mode off|已退出管理员模式
+Enter admin password|请输入管理员密码：
+Admin mode on|已进入管理员模式
+Incorrect password|密码错误
+Verification failed. Try again later.|验证失败，后台可能没连通～
+Admin session expired. Sign in again.|管理员身份已失效，请重新解锁
+All employers|全部机构
 Account settings|账号设置
 Preparing sync…|正在准备账号同步…
 Saved roles, applications, exclusions and reading history sync across devices.|收藏、申请进度、屏蔽与已读状态随账号同步
@@ -583,6 +685,9 @@ function translate(raw){
  if(!s)return raw;
  let out=(chinese?zh:en).get(s);
  if(!out&&!chinese)out=s
+ .replace(/^已屏蔽机构 /,'Blocked employers ').replace(/^回复 · /,'Reply · ').replace(/^留言，有 (.+) 条新留言$/,'Feedback · $1 new')
+ .replace(/^(\d+) 分钟前$/,'$1m ago').replace(/^(\d+) 小时前$/,'$1h ago')
+ .replace(/^首次收录于/,'First seen ').replace(/^关闭日期 /,'Closed ').replace(/^薪资历史 /,'Salary history ').replace('，当前薪资 ', ', current salary ').replace(/^薪资 /,'Salary ').replace('；查看历史薪资',', view salary history')
  .replace(/^共 ([\d,]+) 条 · /,'$1 listings · ').replace('按收录或重发日期排列','By date recorded or reposted').replace(/^筛选 · /,'Filters · ').replace(/^有效 ([\d,]+)$/,'$1 active').replace(/^预览 (\d+) 条 · 登录查看全部$/,'Preview of $1 · Sign in for all roles')
  .replace(/^(\d+)天前$/,'$1d ago').replace(/^([\d–]+) 天前$/,'$1 days ago').replace(/^(\d+) 天及以上$/,'$1+ days')
  .replace(/^全部 (\d+) 个城市$/,'All $1 cities').replace(/第\s*(\d+)\s*\/\s*(\d+)/,'Rank $1/$2')
@@ -596,14 +701,16 @@ function translate(raw){
  }
  return raw.replace(s,()=>out||s);
 }
+window.translateUI=translate;
 function apply(node){
  const text=node.nodeType===3,el=text?node.parentElement:node;
- if(!el||el.nodeType!==1||el.closest('script,style,textarea,.job-title,.company-name,.mono,.job-city,.gb-content,#company option:not([value="all"]),.job-jd-text'))return;
+ if(!el||el.nodeType!==1||el.closest('script,style,.gb-mtext,.gb-mname[data-author],.job-title,.company-name,.mono,.job-city,.gb-content,#company option:not([value="all"]),.job-jd-text'))return;
  if(text&&node.data.trim()==='.'&&!el.matches('.nj-title-period'))return;
  for(const name of text?['text']:['placeholder','aria-label','title']){
   const value=text?node.data:el.getAttribute(name);
   if(!value||!value.trim())continue;
   let cache=keys.get(node);if(!cache)keys.set(node,cache={});
+  if(text&&el.closest("textarea"))continue;
   const src=cache[name]?.value===value?cache[name].src:value;
   const result=translate(src);
   cache[name]={src,value:result};

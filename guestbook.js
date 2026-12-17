@@ -263,7 +263,7 @@
     let inner = replies.map(replyNodeHTML).join("");
     if (replyOpen === r.id) inner += replyFormHTML(r.id);
     return '<div class="gb-reply" data-id="' + esc(r.id) + '">' +
-      '<span class="gb-mname">' + esc(r.name || "匿名") + '</span> ' +
+      '<span class="gb-mname"' + (r.name ? " data-author" : "") + '>' + esc(r.name || "匿名") + '</span> ' +
       '<span class="gb-mtime">' + esc(fmtTime(r.time)) + '</span>' +
       '<div class="gb-mtext">' + esc(r.text) + '</div>' +
       '<div class="gb-tools">' +
@@ -281,7 +281,7 @@
     if (replyOpen === m.id) inner += replyFormHTML(m.id);
     return '<div class="gb-msg" data-id="' + esc(m.id) + '">' +
       (m.pinned ? '<span class="gb-pin">📌 置顶</span>' : '') +
-      '<div class="gb-meta"><span class="gb-mname">' + esc(m.name || "匿名") + '</span><span class="gb-mtime">' + esc(fmtTime(m.time)) + '</span></div>' +
+      '<div class="gb-meta"><span class="gb-mname"' + (m.name ? " data-author" : "") + '>' + esc(m.name || "匿名") + '</span><span class="gb-mtime">' + esc(fmtTime(m.time)) + '</span></div>' +
       '<div class="gb-mtext">' + esc(m.text) + '</div>' +
       '<div class="gb-tools">' +
         '<button class="gb-act gb-like' + (liked ? ' liked' : '') + '" data-act="like" data-id="' + esc(m.id) + '">' + HEART + '<span class="gb-likenum">' + (Math.max(0,Number(m.likes)||0)) + '</span></button>' +
@@ -485,7 +485,7 @@
       .catch(err => { if (String(err.message) === "401") adminFail(); else toast("操作失败～"); });
   }
   function doDelete(id) {
-    if (!confirm("确定删除吗？子回复也会一并删除。")) return;
+    if (!confirm(window.translateUI?.("确定删除吗？子回复也会一并删除。") ?? "确定删除吗？子回复也会一并删除。")) return;
     post("/delete", { id: id }, true)
       .then(() => { messages = removeNode(messages, id); render(); })
       .catch(err => { if (String(err.message) === "401") adminFail(); else toast("删除失败～"); });
@@ -498,8 +498,8 @@
     if (clicks >= 3) { clicks = 0; adminPrompt(); }
   });
   function adminPrompt() {
-    if (isAdmin) { if (confirm("退出管理员模式？")) { isAdmin = false; adminKey = ""; storeRemove(LS_ADMIN); render(); toast("已退出管理员模式"); } return; }
-    const key = prompt("请输入管理员密码："); if (!key) return;
+    if (isAdmin) { if (confirm(window.translateUI?.("退出管理员模式？") ?? "退出管理员模式？")) { isAdmin = false; adminKey = ""; storeRemove(LS_ADMIN); render(); toast("已退出管理员模式"); } return; }
+    const key = prompt(window.translateUI?.("请输入管理员密码：") ?? "请输入管理员密码："); if (!key) return;
     fetch(API + "/verify", { method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Key": key }, body: "{}" })
       .then(r => r.json())
       .then(res => { if (res && res.ok) { adminKey = key; isAdmin = true; storeSet(LS_ADMIN,key,true); render(); toast("已进入管理员模式"); } else { toast("密码错误"); } })
