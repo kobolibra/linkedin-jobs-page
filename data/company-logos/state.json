@@ -15334,5 +15334,34 @@
         "deferred": true
       }
     ]
+  },
+  "analogic": {
+    "name": "Analogic",
+    "checkedAt": "2026-12-17T04:01:57.650885+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4502143801",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4502143801",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4502143801",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4502143801",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4502143801",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.955959696429964,
+        "deferred": true
+      }
+    ]
   }
 }
