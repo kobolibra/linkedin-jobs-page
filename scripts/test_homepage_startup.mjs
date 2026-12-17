@@ -9,7 +9,8 @@ import {previewData,publicPreviewPayload,weeklyFlow} from './guest_preview.mjs';
 const root=resolve(new URL('..',import.meta.url).pathname);
 const base='http://127.0.0.1:47651';
 const index=JSON.parse(readFileSync(resolve(root,'jobs-index.json'),'utf8'));
-const html=readFileSync(resolve(root,'index.html'),'utf8');
+// The startup fixture exercises app behavior, not speculative network connections.
+const html=readFileSync(resolve(root,'index.html'),'utf8').replace(/<link\b[^>]*\brel=["'](?:preconnect|dns-prefetch)["'][^>]*>/gi,'');
 const source=readFileSync(resolve(root,'app.js'),'utf8');
 const out=resolve(root,'artifacts/homepage-startup');mkdirSync(out,{recursive:true});
 const mime={'.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
@@ -43,6 +44,11 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
   }
   requests.push(path);
   const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
+  if(path.startsWith('/__startup_feedback'))return json(request.method()==='GET'?[]:{});
+  if(path==='/__startup_visits'){
+   const cb=url.searchParams.get('jsonpCallback');
+   return route.fulfill({contentType:'application/javascript',body:cb?cb+'({site_pv:1})':''});
+  }
   if(path==='/auth/session')return json(guest?{error:'unauthorized'}:{enabled:true,user:{id:'startup-test',name:'Regression'},csrf:'test-only'},guest?401:200);
   if(path==='/auth/preferences')return json({userId:'startup-test',entries:[],cursor:0,more:false,acknowledged:[]});
   if(path==='/api/public-preview')return json(preview);
@@ -52,7 +58,15 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
   if(path==='/app.js')return route.fulfill({contentType:'application/javascript',body:broken?originalBug(source):source});
   const file=resolve(root,'.'+decodeURIComponent(path));
   if(!file.startsWith(root+'/'))return route.fulfill({status:403,body:''});
-  if(existsSync(file))return route.fulfill({contentType:mime[extname(file)]||'application/octet-stream',body:readFileSync(file)});
+  if(existsSync(file)){
+   const fixtureUrls={
+    '/guestbook.js':['https://guestbook-api.claudecowork.workers.dev',base+'/__startup_feedback'],
+    '/visitor-count.js':['https://busuanzi.ibruce.info/busuanzi',base+'/__startup_visits']
+   };
+   const redirect=fixtureUrls[path];
+   const body=redirect?readFileSync(file,'utf8').replace(...redirect):readFileSync(file);
+   return route.fulfill({contentType:mime[extname(file)]||'application/octet-stream',body});
+  }
   // Decorative assets are not necessary for behavior; never stub application code.
   if(/\.(?:png|webp|ico|woff2?|svg)$/.test(path))return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"/>'});
   return route.fulfill({status:404,body:'Not found'});
@@ -91,7 +105,7 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
    }
    assert.equal(rightEdge.headerPadding,rightEdge.cardPadding,'date header and card end padding must match');
    console.log('Day heading right-edge geometry:',JSON.stringify(rightEdge));
-   await page.evaluate(()=>scrollTo(0,0));
+   await page.evaluate(()=>scrollTo({top:0,left:0,behavior:'instant'}));
    await assertRegionProjections(page);
    await assertRegionVisualBalance(page);
    // New This Week has one definition for guests and signed-in readers:
@@ -118,11 +132,34 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
     assert.ok(dayTotals.every(text=>Number(text.replace(/\D/g,''))<=state.total),'day counts belong to the sample');
    }else{
     assert.ok(state.total>0);assert.equal(state.total,state.loaded);
-    await page.locator('#regions .seg[data-region="CN"]').click();
-    await page.waitForFunction(()=>activeRegion==='CN');
-    const cn=await page.evaluate(()=>listRuntime.view.rows.every(i=>listRuntime.meta[i].region==='CN'));
+    // Move to real (not synthetic) filter targets, independent of the prior
+    // chart measurement. Sticky toolbar placement and scroll must settle
+    // before a WebKit pointer sequence; only one input is sent per control.
+    const chooseRegion=async region=>{
+     const selector='#regions .seg[data-region="'+region+'"]',button=page.locator(selector);
+     await button.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+     await page.evaluate(selector=>new Promise((resolve,reject)=>{
+      const el=document.querySelector(selector),start=performance.now();let priorKey='',stable=0;
+      const frame=()=>{
+       const rect=el.getBoundingClientRect();
+       const center=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+       const key=[scrollY,rect.top,rect.left,rect.width,rect.height].join(',');
+       stable=key===priorKey&&el.contains(center)?stable+1:0;priorKey=key;
+       if(stable>=4){resolve();return;}
+       if(performance.now()-start>5000){reject(new Error("Filter target did not settle: "+JSON.stringify({selector,rect:[rect.x,rect.y,rect.width,rect.height],scrollY,hit:center?.getAttribute("class")})));return;}
+       requestAnimationFrame(frame);
+      };requestAnimationFrame(frame);
+     }),selector);
+     await button.click();
+     await page.waitForFunction(region=>{
+      const active=document.querySelector('#regions .seg[data-region="'+region+'"]');
+      return activeRegion===region&&active?.getAttribute('aria-selected')==='true';
+     },region,{timeout:5000});
+    };
+    await chooseRegion('CN');
+    const cn=await page.evaluate(()=>listRuntime.view.rows.length>0&&listRuntime.view.rows.every(i=>listRuntime.meta[i].region==='CN'));
     assert.ok(cn,'region filter still works');
-    await page.locator('#regions .seg[data-region="all"]').click();
+    await chooseRegion('all');
     await page.locator('#search').fill('HSBC');
     await page.waitForFunction(()=>searchEl.value==='HSBC'&&listRuntime.view.rows.every(i=>listRuntime.meta[i].search.includes('hsbc')));
     await page.locator('#search').fill('');
