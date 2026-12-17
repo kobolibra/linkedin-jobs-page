@@ -32,6 +32,12 @@ Jul|7月
 Oct|10月
 Jan|1月
 In progress|统计中
+No matching jobs|没有符合条件的职位
+No matching saved jobs|没有符合条件的收藏
+No matches in the preview|预览中没有匹配的职位
+Use a shorter keyword or reset filters.|试试更短的关键词，或重置筛选。
+Sign in to filter all listings.|登录后可在完整列表中筛选。
+Select the star beside a role to save it.|点击职位旁的星标即可收藏。
 About|关于
 Full mode|全部模式
 Direct mode|直招模式
@@ -560,7 +566,7 @@ function translate(raw){
  if(!s)return raw;
  let out=(chinese?zh:en).get(s);
  if(!out&&!chinese)out=s
- .replace(/^有效 ([\d,]+)$/,'$1 active').replace(/^预览 (\d+) 条 · 登录查看全部$/,'Preview of $1 · Sign in for all roles')
+ .replace(/^共 ([\d,]+) 条 · /,'$1 listings · ').replace('按收录或重发日期排列','By date recorded or reposted').replace(/^筛选 · /,'Filters · ').replace(/^有效 ([\d,]+)$/,'$1 active').replace(/^预览 (\d+) 条 · 登录查看全部$/,'Preview of $1 · Sign in for all roles')
  .replace(/^(\d+)天前$/,'$1d ago').replace(/^([\d–]+) 天前$/,'$1 days ago').replace(/^(\d+) 天及以上$/,'$1+ days')
  .replace(/^全部 (\d+) 个城市$/,'All $1 cities').replace(/第\s*(\d+)\s*\/\s*(\d+)/,'Rank $1/$2')
  .replace(/^共 (.+) 个 CN 有效职位，其中 (.+) 个（(.*)）只标注到省份或“中国”，未计入地图与排名。$/,'Of $1 active CN roles, $2 ($3) lack city data and are excluded.')

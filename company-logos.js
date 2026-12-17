@@ -3,14 +3,14 @@
   const safe=src=>typeof src==='string'&&/^assets\/company-logos\/[a-f0-9]{24}\.(webp|svg)$/.test(src);
   const key=name=>String(name||'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
   const esc=value=>String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let catalog=Object.create(null),fallback='';
+  let catalog=Object.create(null);
   function setManifest(data,defaultImage){
     catalog=Object.create(null);
     if(data&&typeof data==='object'&&!Array.isArray(data))for(const[name,src]of Object.entries(data))if(safe(src)&&src!==defaultImage)catalog[key(name)]=src;
-    fallback='';
   }
   function markup(company,letter,eager=false){
     const src=catalog[key(company)];
+    company=String(company||'');
     const words=company.trim().split(/\s+/);
     letter=/^\p{Script=Han}/u.test(company)?company.slice(0,2):words.slice(0,2).map(w=>w[0]).join('').toUpperCase()||letter;
     if(!src)return '<div class="mono">'+esc(letter)+'</div>';
@@ -19,7 +19,6 @@
   function failed(img){
     if(!img?.matches?.('img.company-logo'))return;
     const box=img.parentElement;
-    if(fallback&&img.getAttribute('src')!==fallback&&!img.dataset.fallbackTried){img.dataset.fallbackTried='true';img.src=fallback;return;}
     if(box){box.classList.remove('has-company-logo');box.textContent=box.dataset.monogram||'';}
   }
   document.addEventListener('error',event=>failed(event.target),true);

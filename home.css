@@ -1,5 +1,5 @@
 @layer tokens, base, layout, components, utilities;
-@layer components {
+@layer tokens {
 /* =====================================================================
    Next Journey · Homepage design system
    Owns the homepage surface above the job list: tokens, masthead, metric
@@ -1188,7 +1188,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   .masthead .nj-title{max-width:720px}
   .nj-market-row::after{height:3px}
 
-  #headerTools .nj-account-divider{display:none}
+
   #language,#periods button,.chart-view,#listOptions,.top50-chart th button{
     color:var(--h-body);background:none;border:0;padding:6px;font:550 12px/1.4 var(--sans)
   }
@@ -1227,11 +1227,11 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 @layer utilities {
   :where(a[href],button:not(:disabled),select,summary,[role=button],input[type=checkbox],input[type=radio]){cursor:pointer}
-  :focus-visible{outline:2px solid var(--nj-accent);outline-offset:3px}
+  :focus-visible:not(#employerMode){outline:2px solid var(--nj-accent);outline-offset:3px}
   [hidden]{display:none}
 }
 @layer tokens {
-  :root{--data-width:1280px;--control-radius:3px;--interactive:#334eac}
+  :root{--data-width:1280px;--interactive:#334eac}
   [data-theme=dark]{--interactive:#b0c7ff}
 }
 @layer components {
@@ -1255,9 +1255,9 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   @media(max-width:480px){
     .nj-masthead-top .nj-brand-row{display:grid;grid-template-columns:1fr;height:auto;gap:0;padding-top:12px}
     .nj-brand-row>.nj-brand .nj-brand-name{display:block;font-size:17px}
-    #headerTools{width:100%;grid-template-columns:1fr 1.6fr 42px 36px 60px;justify-self:stretch;margin:4px 0}
+    #headerTools{width:100%;grid-template-columns:50px 96px 1fr 32px 52px;justify-self:stretch;margin:4px 0}
     #headerTools .nj-mode-label{font-size:11px}
-    .gb-fab{opacity:.95}
+
   }
 }
 @layer components {
@@ -1268,4 +1268,8 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   }
   .cn-map-detail-en:empty{display:none}
   #roles #listOptions{color:var(--h-body)}
+}
+@layer components {
+  html body .footer .gb-fab{position:static;flex:none;width:auto;height:auto;padding:5px 9px;display:inline-flex}
+  .footer{flex-wrap:wrap}
 }

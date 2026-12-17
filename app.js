@@ -1028,7 +1028,7 @@ async function renderJobScope(raw,mode){
     // As the accumulated bands rise towards the right, the inset editorial
     // readings advance gently rightward too, rather than forming a rigid column.
     // Keep every value inside the existing left whitespace, never in a side panel.
-    const labelX=Object.fromEntries(regionOrder.map(k=>[k,measureX[k]+16*TW/axisCssWidth]));
+    const labelX=Object.fromEntries(regionOrder.map(k=>[k,measureX[k]+Math.max(.031*TW,16*TW/axisCssWidth)]));
     const directLabels='<div class="region-end-labels" aria-hidden="true">'+
       regionOrder.map((k,i)=>{
         const count=snapshotCounts[i];

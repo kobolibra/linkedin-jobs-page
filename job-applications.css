@@ -88,7 +88,7 @@
 .application-trigger[data-stage]{color:var(--ap-step-color,var(--ink-soft))}.ap-steps button.is-recorded .ap-step-dot{background:var(--ap-step-color);border-color:var(--ap-step-color)}.ap-steps button[aria-pressed=true]{background:color-mix(in srgb,var(--ap-step-color) 9%,transparent)}.ap-steps button .ap-step-check{color:var(--ap-step-color)}
 .ap-outcomes button[data-stage=no_response]{color:var(--ap-tone-no_response)}.ap-outcomes button[data-stage=no_response][aria-pressed=true]{border-color:var(--ap-tone-no_response);background:color-mix(in srgb,var(--ap-tone-no_response) 10%,transparent)}.ap-outcomes button[data-stage=rejected]{color:var(--ap-tone-rejected)}.ap-outcomes button[data-stage=rejected][aria-pressed=true]{border-color:var(--ap-tone-rejected);background:color-mix(in srgb,var(--ap-tone-rejected) 10%,transparent)}
 /* Match the existing borderless analytics card; retain its original content and layout. */
-.application-journey-entry{border:0;border-radius:3px;background:var(--surface);box-shadow:none;backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
+.application-journey-entry{border:0;border-radius:3px;background:var(--surface);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .application-journey-entry .application-journey-toggle,.application-journey-entry .application-journey-toggle:hover{border:0;border-radius:var(--control-radius,8px);background:var(--surface);box-shadow:none}
 @media(max-width:720px){.application-journey-entry{border-radius:3px}}
 

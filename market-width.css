@@ -34,7 +34,7 @@
 [data-theme="dark"] .analytics-card > .ac-col-market {
   --mw-map-ground:var(--surface);
   --mw-zero-ink:#d1ddec;
-  --mw-ramp-light:#364c49;--mw-ramp-deep:#46665c;
+  --mw-ramp-light:#46665c;--mw-ramp-deep:#364c49;
   --mw-active-ink:var(--ink);--mw-accent:var(--ink);
 }
 .analytics-card > .ac-col-market h3 {
@@ -61,10 +61,10 @@
 }
 .mw-tab.active {
   color:var(--ink);font-weight:700;
-  background:color-mix(in srgb,var(--ink) 8%,var(--glass-light));
+  background:color-mix(in srgb,var(--ink) 8%,var(--surface));
 }
 [data-theme="dark"] .mw-tab.active {
-  background:color-mix(in srgb,var(--ink) 12%,var(--glass-light));
+  background:color-mix(in srgb,var(--ink) 12%,var(--surface));
 }
 .mw-tab:not(.active):hover {background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink)}
 .mw-encoding {
@@ -256,4 +256,8 @@
 }
 @media(prefers-reduced-motion:reduce){.mw-tile-face{transition:none}}
 
+}
+@layer components{
+ .mw-tile.is-micro .mw-tile-face{padding:0}
+ .mw-tile.is-micro .mw-tile-lockup[hidden]{display:none}
 }

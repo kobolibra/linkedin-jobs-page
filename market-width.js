@@ -167,6 +167,10 @@ function fitTileContent(button,rect,zero){
  const name=button.querySelector('.mw-tile-name');
  const count=button.querySelector('.mw-tile-count');
  const lockup=button.querySelector('.mw-tile-lockup');
+ const tiny=rect.w<28||rect.h<32;
+ button.classList.toggle('is-micro',tiny);
+ lockup.hidden=tiny;
+ if(tiny)return;
  const initial=tileTypography(rect.w,rect.h);
  const allowed=rect.w>=82&&rect.h>=70
   ?[DISPLAY[rect.i],COMPACT[rect.i],MICRO[rect.i]]
