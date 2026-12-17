@@ -942,7 +942,7 @@ async function boardShortcuts(browser,engine,width){
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await languageControl.tap();
    assert.equal(await languageControl.textContent(),'EN');
-   assert.match(await page.locator('#kwToggle').innerText(),/^Keywords$/);
+   assert.equal((await page.locator('#kwToggle').innerText()).trim(),'Keywords');
   }
   assert.deepEqual(errors,[]);
   evidence.push({engine,width,case:'board-shortcuts',timing});
