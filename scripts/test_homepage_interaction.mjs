@@ -231,6 +231,7 @@ async function desktop(browser,engine,theme){
   // Hit the final plotted day centre exactly; the capture rectangle includes
   // half-day padding, so its far edge can quantize to the penultimate day.
   await page.mouse.move(endpoint.x,endpoint.y);
+  // Match whitespace in rendered text (not a literal backslash sequence).
   await page.waitForFunction(expected=>{
    const node=document.querySelector('.viz-tip');
    if(!node||node.hidden)return false;
