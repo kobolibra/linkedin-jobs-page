@@ -614,7 +614,8 @@ async function mobileDisclosure(browser,engine){
      overflow:document.documentElement.scrollWidth-innerWidth};
    }));
    assert.equal(rows.length,5);
-   assert.deepEqual(rows.map(r=>r.closed).filter(Boolean),['12 Dec','12 Dec','12 Dec']);
+   const closedLabel=(await page.locator('html').getAttribute('lang')).startsWith('zh')?'12月12日':'12 Dec';
+   assert.deepEqual(rows.map(r=>r.closed).filter(Boolean),Array(3).fill(closedLabel));
    assert.ok(rows.find(r=>r.noJD)?.aligned,'salary stays beside the date without a JD at '+w+': '+JSON.stringify(rows));
    for(const row of rows){
     if(row.noJD)continue;
@@ -654,6 +655,26 @@ async function mobileDisclosure(browser,engine){
   const action=card.locator('.job-jd-analytics');
   assert.equal(await action.count(),1);
   assert.ok(await action.isVisible());
+  for(const lang of ['en','zh','en']){
+   const control=page.locator('#language');
+   if((await page.locator('html').getAttribute('lang')).split('-')[0]!==lang)await control.tap();
+   for(const w of [320,390,430]){
+    await measure(w);
+    const alignment=await action.evaluate(el=>{
+     const row=el.closest('.job'),range=document.createRange();
+     range.selectNodeContents(el);
+     const text=range.getBoundingClientRect(),button=el.getBoundingClientRect();
+     const description=row.querySelector('.job-jd-text').getBoundingClientRect();
+     const metadata=row.querySelector('.job-jd-toggle').getBoundingClientRect();
+     return {leftDelta:text.left-description.left, metadataGap:button.top-metadata.bottom,
+      proseGap:description.top-button.bottom,height:button.height,text:el.textContent.trim()};
+    });
+    assert.ok(Math.abs(alignment.leftDelta)<=1&&alignment.metadataGap>=0&&alignment.proseGap>=0&&alignment.height>=38,
+     engine+' '+w+' '+lang+' keeps Analyze aligned with and above the JD: '+JSON.stringify(alignment));
+    assert.match(alignment.text,lang==='en'?/^Analyze$/:/[\p{Script=Han}]/u);
+   }
+  }
+  await measure(width);
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
   assert.deepEqual(await body.evaluate(el=>{
    const c=getComputedStyle(el);return [c.backgroundColor,c.borderTopWidth,c.borderLeftWidth,c.padding,c.color,c.lineHeight];
@@ -730,6 +751,20 @@ async function mobileDisclosure(browser,engine){
   await toggle.tap();
   await action.waitFor({state:'hidden'});
   await body.waitFor({state:'hidden'});
+  // Exercise the restored mobile sheet without the provider. Keyboard opening
+  // and touch activation share exactly the same dialog as the swipe gesture.
+  await card.locator('.job-title').press('Shift+F10');
+  const sheet=page.locator('.job-action-sheet[open]');
+  const save=sheet.locator('[data-action=favorite]');
+  await save.waitFor();
+  assert.equal(await sheet.evaluate(e=>getComputedStyle(e).borderRadius),'24px');
+  assert.equal(await save.evaluate(e=>getComputedStyle(e).borderRadius),'13px');
+  assert.equal(await save.innerText(),'Save');
+  await save.tap();
+  await page.waitForFunction(()=>document.querySelector('.job-action-sheet [data-action=favorite]')?.textContent==='Remove from saved');
+  await save.tap();
+  await sheet.locator('.job-sheet-close').tap();
+  await sheet.waitFor({state:'hidden'});
   // Cross the mobile breakpoint repeatedly. Check for async page errors
   // after resize callbacks and their scheduled chart work have settled.
   for(const w of [721,720,844,320,width]){
@@ -907,7 +942,7 @@ async function boardShortcuts(browser,engine,width){
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await languageControl.tap();
    assert.equal(await languageControl.textContent(),'EN');
-   assert.match(await page.locator('#kwToggle').innerText(),/Hide matches/);
+   assert.match(await page.locator('#kwToggle').innerText(),/^Keywords$/);
   }
   assert.deepEqual(errors,[]);
   evidence.push({engine,width,case:'board-shortcuts',timing});
@@ -1055,8 +1090,20 @@ async function localizedSavedAndExclusions(browser,engine){
   const kw=page.locator('#kwToggle'),saveList=page.locator('#favToggle');
   assert.equal(await company.textContent(),'All organizations');
   assert.equal((await badge.textContent()).trim(),'2 active roles');
-  assert.match(await kw.textContent(),/Hide jobs by keyword/);
+  assert.match(await kw.textContent(),/^Keywords$/);
+  const rail=row.locator('.job-actions');
+  // The restored capsule should appear for either pointer or keyboard, with
+  // the same anchored layout. Tab into it without first hovering the row.
+  await row.locator('.job-title').press('Tab');
+  await star.focus();
+  assert.ok(await star.evaluate(e=>e.matches(':focus-visible')));
+  assert.equal(await rail.evaluate(e=>getComputedStyle(e).opacity),'1');
   await row.hover();
+  const buttonStyle=await rail.evaluate(e=>({radius:getComputedStyle(e).borderRadius,
+   background:getComputedStyle(e).backgroundImage, icon:getComputedStyle(e.querySelector('.star'),'::before').width}));
+  assert.equal(buttonStyle.radius,'999px');
+  assert.match(buttonStyle.background,/linear-gradient/);
+  assert.equal(buttonStyle.icon,'12px');
   assert.equal(await star.getAttribute('title'),'Save');
   await star.click();
   await page.waitForFunction(()=>document.querySelector('.is-favorite .star')?.title==='Remove from saved');
@@ -1070,10 +1117,11 @@ async function localizedSavedAndExclusions(browser,engine){
   assert.equal(await summary.textContent(),'1 listing · Saved roles');
   await saveList.click();
   await kw.click();
+  assert.equal(await page.locator('.kw-help').innerText(),'Hide jobs whose titles contain any of these keywords.');
   const field=page.locator('#kwInput');
   await field.fill('hideable');await field.press('Enter');
   await page.waitForFunction(()=>listRuntime.view.rows.length===1&&!document.querySelector('#jobs .job-title').textContent.includes('Hideable'));
-  assert.match(await kw.textContent(),/Hide jobs by keyword \(1\)/);
+  assert.match(await kw.textContent(),/Keywords \(1\)/);
   assert.equal(await kw.getAttribute('aria-label'),'Hide jobs by title keyword');
   await page.locator('#kwClear').click();
   await page.waitForFunction(()=>listRuntime.view.rows.length===2);
@@ -1084,13 +1132,13 @@ async function localizedSavedAndExclusions(browser,engine){
    await field.press('Enter');
   }
   await page.evaluate(()=>window.AccountPreferences.flush());
-  await page.waitForFunction(()=>window.AccountPreferences.snapshot().blockedKw.length===16&&document.getElementById('kwToggle').textContent.includes('Hide jobs by keyword (16)'));
-  for(const width of [320,390,721]){
+  await page.waitForFunction(()=>window.AccountPreferences.snapshot().blockedKw.length===16&&document.getElementById('kwToggle').textContent.includes('Keywords (16)'));
+  for(const width of [320,390,720,721,1024,1140,1280]){
    await page.setViewportSize({width,height:900});
    await page.evaluate(()=>document.fonts.ready);await settle(page);
-   assert.equal((await kw.innerText()).trim(),'Hide matches (16)');
+   assert.equal((await kw.innerText()).trim(),'Keywords (16)');
    const clip=await kw.evaluate(button=>{
-    const range=document.createRange();range.selectNodeContents(button.querySelector('.kw-label-short'));
+    const range=document.createRange();range.selectNodeContents(button.querySelector('.kw-label'));
     const box=button.getBoundingClientRect();
     const old=button.scrollWidth>button.clientWidth+1;
     return old||[...range.getClientRects()].some(r=>r.left<box.left-1||r.right>box.right+1||r.top<box.top-1||r.bottom>box.bottom+1);

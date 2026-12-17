@@ -1101,11 +1101,21 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #jobs :is(.job-city,.salary-ref-mobile,.salary-history-panel) + :is(.job-jd-toggle,.job-jd){margin-inline-start:5px}
   #jobs .job-jd-row>.closed-date{display:block;grid-column:5;grid-row:1;padding-left:6px;justify-self:end}
   #jobs .job-jd-text,#jobs .jev-analysis-tools{grid-column:1/-1;grid-row:3;order:9}
+  /* The expanded reader, its text action and its prose share one left edge.
+     The target remains tall without using horizontal visual indentation. */
+  #jobs .job-jd-toggle ~ .job-jd-analytics{
+    grid-area:3 / 1 / auto / -1;justify-self:start;
+    min-height:38px;margin:3px 0 0;padding:0 10px 0 0;
+    font-size:12px
+  }
+  #jobs .job-jd-toggle[aria-expanded="true"] ~ .jev-analysis-tools:has(> .jev-result:not([hidden])){display:block;grid-row:4;min-width:0}
+  #jobs .job-jd-toggle[aria-expanded="true"] ~ .job-jd-text{grid-row:5}
   #jobs .job-jd-toggle ~ .job-jd-text{display:none}
   #jobs .job-jd-toggle[aria-expanded="true"] ~ .job-jd-text{display:block}
-  /* One 10px step from the metadata line to the prose (two empty grid
-     gaps around the hidden salary history used to add 16px more). */
-  #jobs .job-jd-text:not(:empty){margin-top:10px}
+  /* Do not double the space after Analyze when the first block is a
+     heading. Headings inside the description retain their own rhythm. */
+  #jobs .job-jd-text:not(:empty){margin-top:6px}
+  #jobs .job-jd-text > :is(h3,h4):first-child{margin-block-start:0}
   #jobs .job-jd summary::after{inset:-9px -5px}
   #jobs .job-jd summary{min-height:26px}
   #jobs .job-sub{display:flex;align-items:center;min-width:0}
@@ -1272,11 +1282,8 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 
 @layer components {
-#roles #kwToggle .kw-label-short{display:none}
 .kw-help{margin:0 0 8px;color:var(--h-muted);font:500 12px/1.45 var(--sans)}
 @media(max-width:1139px){
-  #roles #kwToggle .kw-label-full{display:none}
-  #roles #kwToggle .kw-label-short{display:inline}
   #roles #kwToggle{white-space:normal}
   #roles #kwToggle svg{display:none}
   #roles #kwToggle span{min-width:0;white-space:normal;line-height:1.15;text-align:center}

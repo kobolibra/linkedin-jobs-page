@@ -441,8 +441,7 @@ Today|今天
 Past 7 days|近 7 天
 Saved|收藏
 Compact|紧凑
-Hide matches|屏蔽词
-Hide jobs by keyword|屏蔽词
+Keywords|屏蔽词
 Hide jobs whose titles contain any of these keywords.|标题含匹配关键词的职位将被隐藏。
 Hide jobs by title keyword|管理屏蔽词
 Hide jobs whose titles contain any of these keywords.|隐藏标题含这些关键词的职位
@@ -996,7 +995,7 @@ function translate(raw){
  }
  if(!out&&!chinese)out=s
  .replace(/^访问数 ([\d,]+)(?:；)?/,'Visits: $1. ').replace(/^上次成功更新：|上次成功更新：/,'Last updated: ').replace('；统计服务暂不可用','; visit count service unavailable').trimEnd()
- .replace(/^屏蔽词 \(([\d,]+)\)$/,"Hide jobs by keyword ($1)").replace(/^排除词 \(([\d,]+)\)$/,"Hide matches ($1)").replace(/^([\d,]+) 条原文$/,(_,n)=>n+(n==="1"?" excerpt":" excerpts"))
+ .replace(/^屏蔽词 \(([\d,]+)\)$/,"Keywords ($1)").replace(/^([\d,]+) 条原文$/,(_,n)=>n+(n==="1"?" excerpt":" excerpts"))
  .replace(/^已屏蔽机构 /,'Hidden organizations ').replace(/^回复 · /,'Reply · ').replace(/^留言，有 (.+) 条新留言$/,'Feedback · $1 new')
  .replace(/^(\d+) 分钟前$/,'$1m ago').replace(/^(\d+) 小时前$/,'$1h ago')
  .replace(/^首次收录于/,'First seen ').replace(/^关闭日期 /,'Closed ').replace(/^薪资历史 /,'Salary history ').replace('，当前薪资 ', ', current salary ').replace(/^薪资 /,'Salary ').replace('；查看历史薪资',', view salary history')
@@ -1008,7 +1007,7 @@ function translate(raw){
  .replace('跨城职位（如','Multi-city roles such as ').replace('）分别计入每个涉及的城市，因此各城市职位之和大于已定位职位。',' count in each city. City totals can exceed mapped roles.')
  .replace(/^(\d+) 个城市 · 放大 /,'$1 cities · ').replace(/^查看(.+)的全部职位$/,'Show all roles at $1').replace('仅显示有效职位','Active roles only').replace('只看有效职位','Active roles only');
  if(!out&&chinese){
-  out=s.replace(/^Hide jobs by keyword \(([\d,]+)\)$/,'屏蔽词 ($1)').replace(/^Hide matches \(([\d,]+)\)$/,'屏蔽词 ($1)').replace(/^([\d,]+) excerpts?$/,'$1 条原文').replace(/^([\d.]+) days$/,'$1 天').replace(/^(\d+) institutions with no new roles$/,'$1 家机构无新增职位').replace(/^if you would like to leave a message$/,'欢迎留言');
+  out=s.replace(/^Keywords \(([\d,]+)\)$/,'屏蔽词 ($1)').replace(/^([\d,]+) excerpts?$/,'$1 条原文').replace(/^([\d.]+) days$/,'$1 天').replace(/^(\d+) institutions with no new roles$/,'$1 家机构无新增职位').replace(/^if you would like to leave a message$/,'欢迎留言');
   if(/^[A-Z][a-z]{2}, \d+ [A-Z][a-z]{2,3} \d{4}$/.test(s)){
    const when=new Date(s.replace(/\bSept\b/,'Sep')+' UTC');
    if(!Number.isNaN(when.getTime()))out=new Intl.DateTimeFormat('zh-CN',{dateStyle:'full',timeZone:'UTC'}).format(when);
