@@ -2,123 +2,6 @@
   "schemaVersion": "1.0",
   "runs": [
     {
-      "runId": "jobs:49060969196:1",
-      "task": "jobs",
-      "workflowStatus": "failure",
-      "observedAt": "2026-12-13T03:28:27.210664+00:00",
-      "rateLimitWaits": {
-        "serverHints": 0,
-        "clientFallbacks": 6,
-        "deferredQueries": 5
-      },
-      "requests": 6,
-      "retries": 0,
-      "httpStatuses": {
-        "429": 6
-      },
-      "outcomes": {
-        "rate_limited": 6,
-        "query_deferred": 5
-      },
-      "stages": {
-        "search": 6
-      },
-      "detailEndpoints": {},
-      "queries": {
-        "Bank of America::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "BBVA::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "BlackRock::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "BNP Paribas::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "Citi::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "DBS Bank::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "Deutsche Bank::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "Fidelity International::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "Goldman Sachs::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "HSBC::CN": "failed@start=0: persistent LinkedIn rate limit; shared circuit opened",
-        "Invesco::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "JPMorgan Chase::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "Morgan Stanley::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "Natixis::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "Schroders::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "Societe Generale::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "Standard Chartered::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "State Street::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses",
-        "UBS::CN": "failed@start=0: shared circuit open: persistent HTTP 429: six consecutive responses"
-      },
-      "searchTransport": {
-        "Standard Chartered::CN": {
-          "requests": 1,
-          "retries": 0,
-          "httpStatuses": {
-            "429": 1
-          },
-          "rateLimitedPages": [
-            0
-          ]
-        },
-        "Citi::CN": {
-          "requests": 1,
-          "retries": 0,
-          "httpStatuses": {
-            "429": 1
-          },
-          "rateLimitedPages": [
-            0
-          ]
-        },
-        "JPMorgan Chase::CN": {
-          "requests": 1,
-          "retries": 0,
-          "httpStatuses": {
-            "429": 1
-          },
-          "rateLimitedPages": [
-            0
-          ]
-        },
-        "BNP Paribas::CN": {
-          "requests": 1,
-          "retries": 0,
-          "httpStatuses": {
-            "429": 1
-          },
-          "rateLimitedPages": [
-            0
-          ]
-        },
-        "Societe Generale::CN": {
-          "requests": 1,
-          "retries": 0,
-          "httpStatuses": {
-            "429": 1
-          },
-          "rateLimitedPages": [
-            0
-          ]
-        },
-        "HSBC::CN": {
-          "requests": 1,
-          "retries": 0,
-          "httpStatuses": {
-            "429": 1
-          },
-          "rateLimitedPages": [
-            0
-          ]
-        }
-      },
-      "cooldowns": {
-        "linkedin.com": {
-          "cooldownUntil": 1797133398.995286,
-          "stopUntil": 1797133398.995286,
-          "reason": "persistent HTTP 429: six consecutive responses"
-        }
-      },
-      "livenessTransport": {},
-      "details": {},
-      "liveness": {}
-    },
-    {
       "runId": "logos:49064493685:1",
       "task": "logos",
       "workflowStatus": "success",
@@ -8176,64 +8059,108 @@
         "gone": 0
       },
       "liveness": {}
+    },
+    {
+      "runId": "logos:50026754157:1",
+      "task": "logos",
+      "workflowStatus": "success",
+      "observedAt": "2026-12-17T10:02:00.845667+00:00",
+      "rateLimitWaits": {
+        "serverHints": 0,
+        "clientFallbacks": 0,
+        "deferredQueries": 0
+      },
+      "requests": 1,
+      "retries": 0,
+      "httpStatuses": {
+        "429": 1
+      },
+      "outcomes": {
+        "rate_limited": 1
+      },
+      "stages": {
+        "logos": 1
+      },
+      "detailEndpoints": {},
+      "queries": {},
+      "searchTransport": {},
+      "cooldowns": {
+        "linkedin.com": {
+          "cooldownUntil": 1797501781.9242904,
+          "stopUntil": 1797501781.9242904,
+          "reason": "HTTP 429"
+        }
+      },
+      "livenessTransport": {},
+      "logos": {
+        "candidates": 7,
+        "downloaded": 0,
+        "missing": 1,
+        "placeholders": 0,
+        "blocked": 1,
+        "reusedSources": 0,
+        "httpRetries": 0,
+        "stoppedReason": "RSS logo HTTP 429 deferred to the next publication; cooldown 61.1s",
+        "deferred": 6
+      }
     }
   ],
   "queryFailureStreaks": {
     "Bank of America::CN": 0,
-    "BBVA::CN": 0,
-    "BlackRock::CN": 0,
-    "BNP Paribas::CN": 0,
-    "Citi::CN": 1,
-    "DBS Bank::CN": 0,
-    "Deutsche Bank::CN": 0,
-    "Fidelity International::CN": 0,
-    "Goldman Sachs::CN": 0,
-    "HSBC::CN": 0,
-    "Invesco::CN": 0,
-    "JPMorgan Chase::CN": 0,
-    "Morgan Stanley::CN": 1,
-    "Natixis::CN": 0,
-    "Schroders::CN": 0,
-    "Societe Generale::CN": 0,
-    "Standard Chartered::CN": 0,
-    "State Street::CN": 0,
-    "UBS::CN": 0,
     "Bank of America::HK": 0,
     "Bank of America::SG": 0,
+    "BBVA::CN": 0,
     "BBVA::HK": 0,
     "BBVA::SG": 0,
+    "BlackRock::CN": 0,
     "BlackRock::HK": 0,
     "BlackRock::SG": 0,
+    "BNP Paribas::CN": 0,
     "BNP Paribas::HK": 0,
     "BNP Paribas::SG": 0,
+    "Citi::CN": 1,
     "Citi::HK": 0,
     "Citi::SG": 0,
+    "DBS Bank::CN": 0,
     "DBS Bank::HK": 0,
     "DBS Bank::SG": 0,
+    "Deutsche Bank::CN": 0,
     "Deutsche Bank::HK": 0,
     "Deutsche Bank::SG": 0,
+    "Fidelity International::CN": 0,
     "Fidelity International::HK": 1,
     "Fidelity International::SG": 9,
+    "Goldman Sachs::CN": 0,
     "Goldman Sachs::HK": 0,
     "Goldman Sachs::SG": 0,
+    "HSBC::CN": 0,
     "HSBC::HK": 0,
     "HSBC::SG": 0,
+    "Invesco::CN": 0,
     "Invesco::HK": 0,
     "Invesco::SG": 9,
+    "JPMorgan Chase::CN": 0,
     "JPMorgan Chase::HK": 0,
     "JPMorgan Chase::SG": 0,
+    "Morgan Stanley::CN": 1,
     "Morgan Stanley::HK": 0,
     "Morgan Stanley::SG": 0,
+    "Natixis::CN": 0,
     "Natixis::HK": 0,
     "Natixis::SG": 0,
+    "Schroders::CN": 0,
     "Schroders::HK": 0,
     "Schroders::SG": 0,
+    "Societe Generale::CN": 0,
     "Societe Generale::HK": 0,
     "Societe Generale::SG": 0,
+    "Standard Chartered::CN": 0,
     "Standard Chartered::HK": 0,
     "Standard Chartered::SG": 0,
+    "State Street::CN": 0,
     "State Street::HK": 0,
     "State Street::SG": 0,
+    "UBS::CN": 0,
     "UBS::HK": 0,
     "UBS::SG": 0
   }

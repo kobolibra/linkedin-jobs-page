@@ -15375,5 +15375,34 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQGXLs0erknPYg/company-logo_100_100/company-logo_100_100/0/1679378148257/shinhan_bank_logo?e=2147483647&v=beta&t=Q_PQ2PNP7loccyDIKskzwIOG_oau_nUo3aNQ-gKcYxE",
     "companyUrl": "https://kr.linkedin.com/company/shinhan-bank",
     "sourceJobId": "4502327002"
+  },
+  "2c2p": {
+    "name": "2C2P",
+    "checkedAt": "2026-12-17T10:02:00.719422+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503449389",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503449389",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4503449389",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503449389",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503449389",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.149734707094964,
+        "deferred": true
+      }
+    ]
   }
 }
