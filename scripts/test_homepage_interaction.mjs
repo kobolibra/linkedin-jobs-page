@@ -12,7 +12,7 @@ const index=JSON.parse(readFileSync(resolve(root,'jobs-index.json'),'utf8'));
 // Do not open speculative browser connections before the fixture route is active.
 const html=readFileSync(resolve(root,'index.html'),'utf8').replace(/<link\b[^>]*\brel=["'](?:preconnect|dns-prefetch)["'][^>]*>/gi,'');
 const out=resolve(root,'artifacts/homepage-interaction');mkdirSync(out,{recursive:true});
-const mime={'.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
+const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
 const evidence=[];
 
 async function open(browser,{width,theme='light',touch=false,reducedMotion='no-preference',jobIndex=index,fragment=''}){
