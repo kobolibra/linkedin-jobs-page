@@ -823,22 +823,16 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   body.jd-at-edge > :is(.gb-fab,#totop):not(:focus-visible){visibility:hidden;pointer-events:none}
 }
 
-/* Job desk: separate market identity from ordinary control selection.
-   A surface change is the only resting selection signal; outlines are for focus.
-   Three families only: the page's porcelain neutrals (pay, prose, status),
-   the market pigments (tags, market filters) and gold (your selection).
-   Pay and status take the page's cool neutral instead of a warm grey, so
-   the only warm notes left on a row are gold and the HK market. JD prose
-   keeps its confirmed pre-10:02 ink. */
+/* Job desk: market pigments identify regions. Blue marks user selections. */
 :root{
-  --desk-choice:rgba(185,138,47,.10);--desk-choice-ink:#8a6520;
+  --desk-choice:rgba(51,78,172,.10);--desk-choice-ink:#334eac;
   --desk-jd-ink:#626b6c;--desk-jd-heading:#2b3031;
   --desk-pay:#e8edf3;--desk-pay-ink:#23354d;--desk-pay-history:#566479;
   --desk-status:rgba(91,106,128,.13);--desk-status-ink:#4c5b70;
   --desk-switch-off:#cfd6e0;--desk-switch-knob:#ffffff;--desk-switch-rim:rgba(20,38,65,.22);
 }
 [data-theme="dark"]{
-  --desk-choice:rgba(116,95,60,.58);--desk-choice-ink:#e5bd68;
+  --desk-choice:rgba(176,199,255,.16);--desk-choice-ink:#b0c7ff;
   --desk-jd-ink:#afbabd;--desk-jd-heading:#f5f0e8;
   --desk-pay:#213448;--desk-pay-ink:#dfe7ef;--desk-pay-history:#a9b8c6;
   --desk-status:rgba(169,184,198,.16);--desk-status-ink:#c3ced8;
@@ -926,7 +920,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #roles #regions .city-filter.on{
   color:var(--r-cn-ink);background-color:var(--cn-bg);border:0;box-shadow:none;font-weight:650
 }
-#roles .pill.active .star-ic{fill:var(--gold)}
+#roles .pill.active .star-ic{fill:currentColor}
 #roles :is(input,select,button):focus-visible{outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none}
 #roles :is(.search input,.kw-form input):focus{
   outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none
