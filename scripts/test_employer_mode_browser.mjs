@@ -131,7 +131,6 @@ try{
     const iconInk=svg=>{const r=svg.getBoundingClientRect(),b=svg.getBBox(),v=svg.viewBox.baseVal,k=r.width/v.width;return {left:r.left+(b.x-v.x-.75)*k,right:r.left+(b.x+b.width-v.x+.75)*k,center:(r.left+r.right)/2};};
     const themeInk=iconInk(themeIcon),accountInk=accountIcon?iconInk(accountIcon):null;
     const language=document.getElementById('language').getBoundingClientRect();
-    const stacked=matchMedia('(max-width:480px)').matches;
     const modeThemeGap=language.left-(chevronBox.left+(pathBox.x+pathBox.width+.7)*scale);
     const faceCenterDelta=Math.abs((labelInk.left+chevronBox.right)/2-(rects[2].left+rects[2].right)/2);
     const hit=(r)=>document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2)===mode;
@@ -148,8 +147,8 @@ try{
     const oldDivider=nodes[4].querySelector('.account-control');
     const name=nodes[0].querySelector('.nj-brand-name');
     const actualAccount=nodes[4].firstElementChild?.getBoundingClientRect();
-    return {ordered:rects.every((r,i)=>i===0||(stacked&&i===1&&rects[0].bottom<=r.top)||r.left>=rects[i-1].right-1),
-     aligned:rects.every((r,i)=>stacked&&i===0||Math.abs(middle(r)-middle(stacked?rects[1]:row))<=1),
+    return {ordered:rects.every((r,i)=>i===0||r.left>=rects[i-1].right-1),
+     aligned:rects.every(r=>Math.abs(middle(r)-middle(row))<=1),
      within:rects.every(r=>r.left>=row.left-1&&r.right<=row.right+1),
      accountFits:!!actualAccount&&actualAccount.left>=rects[4].left-1&&actualAccount.right<=rects[4].right+1,
      labelFits:labelWidth<=mode.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),
@@ -157,11 +156,11 @@ try{
      pickerHitTargets:hit(labelInk)&&hit(chevronBox),
      modeThemeBreathingRoom:modeThemeGap>=1&&language.right<=rects[3].left+1&&language.width>=36&&Math.abs(middle(language)-middle(rects[2]))<=1,
      balancedModeFace:faceCenterDelta<=1,
-     brandAboutBreathingRoom:stacked?rects[0].bottom<=rects[1].top:brandAboutGap>=(desktop?23:7),
+     brandAboutBreathingRoom:brandAboutGap>=(desktop?23:7),
      guestThemeGap,guestThemeBreathingRoom:guestThemeGap===null||(guestThemeGap>=7&&guestThemeGap<=(desktop?32:24)),
      brandFits:nodes[0].scrollWidth<=nodes[0].clientWidth+1,
      nameVisible:getComputedStyle(name).display!=='none',
-     nameExpected:true,
+     nameExpected:!matchMedia('(max-width:387px)').matches,
      layout:desktop?'desktop':'compact',
      aboutBreathingRoom:aboutGap>=aboutMin&&aboutGap<=(desktop?52:34),
      dividerSymmetry:!accountIcon||(centerDelta<=1&&inkDelta<=1.5),

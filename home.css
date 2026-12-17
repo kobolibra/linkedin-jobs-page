@@ -83,9 +83,9 @@
 
 /* ---------- First-screen grid ----------
    One measure (the 1280px content width) in four equal columns carries the
-   whole first screen: the hero splits 3:1, the numbers 1:1:1:1 and the
-   figures below 2:2, so every vertical rule and every column of text lands
-   on the same three lines. Type follows the measure rather than the
+   first screen. The figures and four-column ledger keep a shared grid;
+   the hero balances the actual headline ink against a closer coverage panel.
+   Type follows the measure rather than the
    viewport, so 1280, 1440 and 1920 compose identically. */
 :root{
   --nj-measure:min(1280px,calc(100vw - 80px));
@@ -1239,13 +1239,14 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #headerTools{display:grid;grid-template-columns:var(--rail-about) var(--rail-mode) 42px var(--rail-theme) var(--rail-account);gap:0}
   #headerTools .nj-about-link{white-space:nowrap}
   @media(max-width:480px){
-    #headerTools{--rail-about:43px;--rail-mode:88px;--rail-account:44px;--rail-divider-inset:7px;grid-template-columns:var(--rail-about) var(--rail-mode) 34px var(--rail-theme) var(--rail-account)}
-    #headerTools .nj-mode-label{font-size:11px}
+    #headerTools{--rail-about:50px;--rail-mode:89px;--rail-account:48px;--rail-divider-inset:6px;grid-template-columns:var(--rail-about) var(--rail-mode) 36px var(--rail-theme) var(--rail-account)}
+    #headerTools .nj-mode-label,#headerTools .nj-employer-mode select{font-size:11px}
     #headerTools .nj-account-slot .auth-guest-sign{width:44px;gap:2px}
   }
-  @media(min-width:370px) and (max-width:393px){
+  @media(min-width:388px) and (max-width:480px){
     .nj-brand-row>.nj-brand{gap:3px}
-    .nj-brand-name{font-size:13px}
+    .nj-brand-row>.nj-brand .nj-brand-mark{width:clamp(18px,calc(16vw - 46px),23px);height:clamp(18px,calc(16vw - 46px),23px)}
+    .nj-brand-row>.nj-brand .nj-brand-name{font-size:clamp(11.75px,calc(10vw - 27.25px),16px)}
   }
 }
 @layer components {
@@ -1258,4 +1259,11 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 @layer components {
   .footer{flex-wrap:wrap}
+}
+@layer components {
+  @media(max-width:387px){
+    .nj-brand-row>.nj-brand .nj-brand-name{display:none}
+    .nj-brand-row>.nj-brand{gap:0}
+    .nj-brand-row>.nj-brand .nj-brand-mark{width:24px;height:24px}
+  }
 }
