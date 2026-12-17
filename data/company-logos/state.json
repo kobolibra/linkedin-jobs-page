@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-17T04:08:40.644388+00:00",
+    "checkedAt": "2026-12-17T16:02:49.559719+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-17T04:08:46.589561+00:00",
+    "checkedAt": "2026-12-17T16:02:55.408388+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15378,31 +15378,74 @@
   },
   "2c2p": {
     "name": "2C2P",
-    "checkedAt": "2026-12-17T10:02:00.719422+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-17T16:02:58.529279+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503449389",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503449389",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4503449389",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503449389",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4503449389",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.149734707094964,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "f2575f2a4ad5d0bdf92d9337.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFAW2tDjNK0Kg/company-logo_100_100/B56Zou_IdaHIAQ-/0/1761724893483/2c2p_logo?e=2147483647&v=beta&t=7ZuxrkY8LrXip2UFNhCR5ZGK8YSgj25hRijHsQ3kA-Q",
+    "companyUrl": "https://sg.linkedin.com/company/2c2p",
+    "sourceJobId": "4503449389"
+  },
+  "bunge": {
+    "name": "Bunge",
+    "checkedAt": "2026-12-17T16:02:36.288540+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "b5b35ca2bf9feca33e884d26.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFJQ0GVco3UXw/company-logo_100_100/company-logo_100_100/0/1720012233520/bunge_logo?e=2147483647&v=beta&t=zYtS2MhHaIkcyYdfk-saWONExz0HOilQbZn7QSb6b18",
+    "companyUrl": "https://www.linkedin.com/company/bunge",
+    "sourceJobId": "4503469341"
+  },
+  "energy exemplar": {
+    "name": "Energy Exemplar",
+    "checkedAt": "2026-12-17T16:02:37.613807+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "d3b6277331ca83437ef497ea.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQGpD4MqvbSfvA/company-logo_100_100/B4EaHW.YQ1I0AI-/0/1794608039178/energy_exemplar_logo?e=2147483647&v=beta&t=nyqsTRYc-xcore8WgiGzauDk-QzN2p_RrXWnmgM4Ncw",
+    "companyUrl": "https://www.linkedin.com/company/energy-exemplar",
+    "sourceJobId": "4502413832"
+  },
+  "ineos styrolution": {
+    "name": "INEOS Styrolution",
+    "checkedAt": "2026-12-17T16:02:40.552941+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "7c1c41486d36ecfa83bdd020.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQFGKbjk0Iaa5A/company-logo_100_100/company-logo_100_100/0/1709889114076/styrolution_logo?e=2147483647&v=beta&t=3QtA4r0PNkupg8X2nPANyjBSXOvh8mZrsDjCDvf5jmk",
+    "companyUrl": "https://de.linkedin.com/company/styrolution",
+    "sourceJobId": "4502337679"
+  },
+  "navy region japan fleet and family readiness (ffr)": {
+    "name": "Navy Region Japan Fleet and Family Readiness (FFR)",
+    "checkedAt": "2026-12-17T16:02:43.556795+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "ff4d4a9a1e005c843050d7c5.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQFT18u9dyTn-Q/company-logo_100_100/company-logo_100_100/0/1698083788307?e=2147483647&v=beta&t=TVBh5KAdJ4XUzplyapRFkNWd9_jbGaAboO4S9l80kQU",
+    "companyUrl": "https://jp.linkedin.com/company/nrjffr",
+    "sourceJobId": "4499438391"
+  },
+  "ultima markets": {
+    "name": "Ultima Markets",
+    "checkedAt": "2026-12-17T16:02:46.557919+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "512915646541f8e00799ad84.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQH2uTAxZFULsQ/company-logo_100_100/B56Zj1QiTuHcAY-/0/1756461409975/ultima_markets_logo?e=2147483647&v=beta&t=pUcZ6tE2GFw7i02i9CyDbvV3qNoSTTGcyOQntoBWI6M",
+    "companyUrl": "https://mu.linkedin.com/company/ultima-markets",
+    "sourceJobId": "4503447677"
   }
 }
