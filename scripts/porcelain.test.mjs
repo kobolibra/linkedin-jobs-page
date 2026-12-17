@@ -4,6 +4,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {windows} from './breadth_windows.mjs';
 import {anonymousBrowserAsset} from './browser_assets.mjs';
 import market from '../market-width.js';
+import top30 from '../top30-layout.js';
 import dates from '../calendar-date.js';
 
 test('only aggregate asset is anonymous',()=>{
@@ -13,12 +14,16 @@ test('only aggregate asset is anonymous',()=>{
 test('no forced cascade overrides',()=>{
  for(const file of readdirSync('.').filter(n=>n.endsWith('.css')))assert.doesNotMatch(readFileSync(file,'utf8'),/!\s*important/i,file);
 });
-test('area has no artificial floor or zero placeholders',()=>{
+test('neutral tiles carry no counts and normal positive tiles preserve relative area',()=>{
  const tiles=market.marketTiles([0,3,1,...Array(15).fill(0)]);
- assert.equal(tiles.length,2);
- const areas=tiles.map(t=>t.w*t.h);
- assert.ok(Math.abs(areas[0]/areas[1]-3)<.001);
- assert.equal(market.marketTiles([0,0]).length,0);
+ assert.equal(tiles.length,18);
+ const active=tiles.filter(t=>!t.zero);
+ assert.deepEqual(active.map(t=>t.count).sort(),[1,3]);
+ const area=n=>active.find(t=>t.count===n).w*active.find(t=>t.count===n).h;
+ assert.ok(Math.abs(area(3)/area(1)-3)<.001);
+ const muted=market.marketTiles(Array(18).fill(0));
+ assert.equal(muted.length,18);
+ assert.ok(muted.every(t=>t.count===0&&t.zero));
 });
 test('rolling counts agree with original first-seen dates across regions and modes',()=>{
  const index=JSON.parse(readFileSync('jobs-index.json'));
@@ -42,4 +47,17 @@ test('rolling counts agree with original first-seen dates across regions and mod
  }
  const sample=windows({updatedAt:index.updatedAt,jobs:[{firstSeen:index.updatedAt}]});
  assert.equal(sample.full[dates.key(index.updatedAt)][7],undefined);
+});
+
+test('Top 30 tries collision-free labels beyond the highest ranks and preserves readable small bubbles',()=>{
+ const entries=Array.from({length:30},(_,i)=>{
+  const total=90-i*3;return ['Firm '+i,{total,CN:total,HK:0,SG:0,ages:Array(total).fill(4*i+1)}];
+ });
+ for(const [width,phone] of [[640,true],[1016,false]]){
+  const {points}=top30.computeLayout(entries,{width,phone});
+  const labeled=points.filter(p=>p.labelBox);
+  assert.ok(labeled.length>=24,'rank alone must not hide a name with room');
+  assert.ok(points.every((p,i)=>p.total===entries[i][1].total&&p.r>=6));
+  assert.ok(points.every((p,i)=>i===0||p.r<points[i-1].r));
+ }
 });

@@ -4,9 +4,10 @@
   const key=name=>String(name||'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
   const esc=value=>String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let catalog=Object.create(null);
-  function setManifest(data,defaultImage){
+  function setManifest(data){
+    // Explicit employer assets win even when the same SVG is the catalog fallback.
     catalog=Object.create(null);
-    if(data&&typeof data==='object'&&!Array.isArray(data))for(const[name,src]of Object.entries(data))if(safe(src)&&src!==defaultImage)catalog[key(name)]=src;
+    if(data&&typeof data==='object'&&!Array.isArray(data))for(const[name,src]of Object.entries(data))if(safe(src))catalog[key(name)]=src;
   }
   function markup(company,letter,eager=false){
     const src=catalog[key(company)];

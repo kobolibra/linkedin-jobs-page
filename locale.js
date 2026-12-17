@@ -1,6 +1,34 @@
 // Interface strings only. Job and company data retain their source spelling.
 (()=>{
-const pairs=`Synced to account|已同步至账号
+const pairs=`Role analysis|职位解读
+Career value and risks|价值与风险
+Assessment based on the job description|基于 JD 的研判
+Application requirements|申请条件
+Open a finding to see its source.|点按结论查看原文
+Only the available job description text was analyzed.|仅分析已保留的正文。
+The posting gives conflicting contract durations. Check the source.|合同期限有冲突，请核对原文。
+Job description excerpts|JD 原文摘录
+Job description excerpts · AI analysis unavailable|JD 原文摘录 · 未生成 AI 解读
+Analysis text is in Simplified Chinese; source excerpts are unchanged.|分析正文为简体中文，原文摘录保留来源语言。
+Enter a keyword from the job title, then press Enter.|输入职位标题关键词后回车，例如：实习 / 外包 / 猎头
+Exclude keywords in job titles|屏蔽标题关键词
+Clear all|全部清除
+Compact view|紧凑排列
+Toggle list density|切换密度
+How Active Roles Are Distributed: Mapping Geographic Density Over Time|有效职位如何分布：各地招聘密度与时间变化
+New Postings:|新增发布：
+A Rolling 30-Day Snapshot|滚动 30 日概览
+Market Breadth:|招聘广度：
+18 institutions we watch closely|重点跟踪的 18 家机构
+Top 30 Institutions by Active Roles: Who Is Hiring and Where?|有效职位数前 30 家机构：谁在招聘，在哪里招聘？
+Citywalk: A City-Level View of CN Roles|城市漫步：中国大陆城市招聘分布
+Daily activity at 18 institutions; neutral tiles indicate no new roles|18 家机构的每日招聘动态；中性色方块表示无新增职位
+Use the date controls to see roles first recorded that day across 18 tracked institutions. Larger, darker tiles indicate more new roles. Institutions with no new roles appear as neutral tiles. Reposts are excluded.|用日期按钮查看 18 家机构当天首次收录的职位。方块越大、颜色越深，新增职位越多；没有新增职位的机构用中性色方块表示。不含重发职位。
+Bubble size indicates active roles|气泡大小反映有效职位数
+Darker, larger tiles show more new roles. Reposts excluded.|方块越大、颜色越深，新增职位越多。不含重发职位。
+Actions|操作
+Analyze|解读
+Synced to account|已同步至账号
 Syncing…|正在同步…
 Offline · Sync will retry automatically|暂未同步 · 恢复网络后自动重试
 Storage unavailable. Keep this page open until sync completes.|浏览器存储不可用，当前更改请保持页面打开直至同步
@@ -233,7 +261,7 @@ Today|今天
 Past 7 days|近 7 天
 Saved|收藏
 Compact|紧凑
-Exclusions|屏蔽词
+Keywords|屏蔽词
 Add keyword|添加屏蔽词
 Search roles, employers or cities|搜索职位、机构或城市
 Reset|重置筛选
@@ -277,7 +305,49 @@ Block employer|屏蔽机构
 Remove from saved|取消收藏
 Saved only|只看收藏
 Switch to dark mode|切换至暗色
-Switch to light mode|切换至亮色`.split('\n').map(line=>line.split('|'));
+Switch to light mode|切换至亮色
+Site navigation|网站导航
+Key metrics|核心数据
+Loading visit count|访问数加载中
+Top 30 institutions by number of roles|职位数量最多的 30 家公司
+Page actions|页面操作
+Filter by market|按地区筛选
+Filter by Mainland China city|按中国大陆城市筛选
+Filter by date first recorded|按首次记录日期筛选
+Filter by institution|按机构筛选
+Clear institution filter|清除机构筛选
+Roles posted or reposted in the past 7 days, including roles that have since closed|近7天发布或重发的职位，包含其后关闭的职位
+Median days since first recorded for active roles. Reposting does not reset this measure.|有效职位距首次记录的天数中位数，重发不重置
+Median listing age|在招天数中位数
+Average days since first recorded for active roles. Reposting does not reset this measure.|有效职位距首次记录的平均天数，重发不重置
+Days since first recorded|距首次记录的天数
+Listing age distribution|在招天数分布
+Time to close is measured from the date first recorded to the recorded closure date. Reposting does not reset the start date.|标记关闭日期减首次记录日期；重新发布不重置起点。这是观测到的职位存续时长
+Time to close|关闭用时
+Median|中位数
+Mean|平均数
+Hiring activity|招聘分析
+Past four weeks|近4周明细
+Roles posted and closed in the last four seven-day periods|最近四个7天窗口的发布与关闭职位
+No active roles.|当前没有有效职位。
+No postings or closures were recorded in the past 14 days.|近14天未记录到新增或关闭，近期没有可见的职位流转。
+As many roles were posted as closed|新增与关闭数量相当
+Period|时间窗口
+New postings|发布
+Net change|差额
+Postings minus closures among retained records. This is not the change in active roles; reopened roles and deleted records are excluded.|当前保留记录中的新增数减关闭数；不是有效职位库存的实际变化，重开及已清理历史不在事件统计内
+Past 7 days|近7天
+Prior 7 days|前7天
+14–21 days ago|14–21天前
+21–28 days ago|21–28天前
+No messages yet|还没有留言
+Could not load messages. Try again.|留言加载失败，请重试。
+Save role|收藏职位
+Remove from saved roles|从收藏中移除
+Feedback|反馈
+Open feedback|打开反馈
+New Postings: A Rolling 30-Day Snapshot|新增发布：滚动 30 日概览
+Market Breadth: 18 institutions we watch closely|招聘广度：重点跟踪的 18 家机构`.split('\n').map(line=>line.split('|'));
 pairs.push(...[
  [
   "Skip to content",
@@ -685,6 +755,7 @@ function translate(raw){
  if(!s)return raw;
  let out=(chinese?zh:en).get(s);
  if(!out&&!chinese)out=s
+ .replace(/^屏蔽词 \(([\d,]+)\)$/,"Keywords ($1)").replace(/^([\d,]+) 条原文$/,(_,n)=>n+(n==="1"?" source excerpt":" source excerpts"))
  .replace(/^已屏蔽机构 /,'Blocked employers ').replace(/^回复 · /,'Reply · ').replace(/^留言，有 (.+) 条新留言$/,'Feedback · $1 new')
  .replace(/^(\d+) 分钟前$/,'$1m ago').replace(/^(\d+) 小时前$/,'$1h ago')
  .replace(/^首次收录于/,'First seen ').replace(/^关闭日期 /,'Closed ').replace(/^薪资历史 /,'Salary history ').replace('，当前薪资 ', ', current salary ').replace(/^薪资 /,'Salary ').replace('；查看历史薪资',', view salary history')
@@ -695,7 +766,7 @@ function translate(raw){
  .replace('跨城职位（如','Multi-city roles such as ').replace('）分别计入每个涉及的城市，因此各城市职位之和大于已定位职位。',' count in each city. City totals can exceed mapped roles.')
  .replace(/^(\d+) 个城市 · 放大 /,'$1 cities · ').replace(/^查看(.+)的全部职位$/,'Show all roles at $1').replace('仅显示有效职位','Active roles only').replace('只看有效职位','Active roles only');
  if(!out&&chinese){
-  out=s.replace(/^([\d.]+) days$/,'$1 天').replace(/^(\d+) institutions with no new roles$/,'$1 家机构无新增职位').replace(/^if you would like to leave a message$/,'欢迎留言');
+  out=s.replace(/^Keywords \(([\d,]+)\)$/,'屏蔽词 ($1)').replace(/^([\d,]+) source excerpts?$/,'$1 条原文').replace(/^([\d.]+) days$/,'$1 天').replace(/^(\d+) institutions with no new roles$/,'$1 家机构无新增职位').replace(/^if you would like to leave a message$/,'欢迎留言');
   if(/^[A-Z][a-z]{2}, \d+ [A-Z][a-z]{2} \d{4}$/.test(s))out=new Intl.DateTimeFormat('zh-CN',{dateStyle:'full',timeZone:'UTC'}).format(new Date(s+' UTC'));
   out=out.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,(_,d,m)=>('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.indexOf(m)/4+1)+'月'+d+'日');
  }
@@ -704,7 +775,9 @@ function translate(raw){
 window.translateUI=translate;
 function apply(node){
  const text=node.nodeType===3,el=text?node.parentElement:node;
- if(!el||el.nodeType!==1||el.closest('script,style,.gb-mtext,.gb-mname[data-author],.job-title,.company-name,.mono,.job-city,.gb-content,#company option:not([value="all"]),.job-jd-text'))return;
+ if(!el||el.nodeType!==1||el.closest('script,style,#language,.ri blockquote,[data-source-language],.gb-mtext,.gb-mname[data-author],.job-title,.company-name,.mono,.job-city,.gb-content,#company option:not([value="all"])'))return;
+ if(el.closest('.job-jd-text')&&!el.closest('.job-jd-note'))return;
+ if(text&&el.closest('.bl-chip'))return;
  if(text&&node.data.trim()==='.'&&!el.matches('.nj-title-period'))return;
  for(const name of text?['text']:['placeholder','aria-label','title']){
   const value=text?node.data:el.getAttribute(name);
@@ -725,7 +798,11 @@ function scan(root){
 const language=document.querySelector('#language');
 function sync(){
  document.documentElement.lang=chinese?'zh-CN':'en';
- if(language)language.textContent=chinese?'EN':'中文';
+ if(language){
+  language.textContent=chinese?'简中':'EN';
+  const target=chinese?'切换为英文':'Switch to Simplified Chinese';
+  language.setAttribute('title',target);language.setAttribute('aria-label',target);
+ }
  scan(document.body);
 }
 language?.addEventListener('click',()=>{
@@ -739,10 +816,4 @@ new MutationObserver(records=>{
   else apply(r.target);
  }
 }).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']});
-const panel=document.querySelector('#listSettings'),trigger=document.querySelector('#listOptions');
-panel?.addEventListener('toggle',()=>{
- const r=trigger.getBoundingClientRect();
- panel.style.top=Math.min(innerHeight-80,r.bottom+5)+'px';panel.style.right=Math.max(12,innerWidth-r.right)+'px';
-});
-panel?.addEventListener('click',e=>{if(e.target.closest('button'))panel.hidePopover()});
 })();

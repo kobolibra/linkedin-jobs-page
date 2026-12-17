@@ -23,7 +23,7 @@
   border-left:1px solid var(--viz-rule);
   --mw-quiet:var(--viz-quiet);--mw-ink:var(--viz-secondary);
   --mw-rule:var(--viz-rule);--mw-map-ground:var(--surface);
-  --mw-ramp-light:#e4eae4;--mw-ramp-deep:#96b4a3;
+  --mw-ramp-light:#d8e0f4;--mw-ramp-deep:#9badd7;
   /* Absence is the softest, low-chroma porcelain of the SAME indigo ramp,
      rather than an unrelated gray rectangle or a fourth data category. */
   --mw-zero:color-mix(in oklab,var(--mw-ramp-light) 34%,var(--mw-map-ground));
@@ -34,7 +34,7 @@
 [data-theme="dark"] .analytics-card > .ac-col-market {
   --mw-map-ground:var(--surface);
   --mw-zero-ink:#d1ddec;
-  --mw-ramp-light:#46665c;--mw-ramp-deep:#364c49;
+  --mw-ramp-light:#58688b;--mw-ramp-deep:#465779;
   --mw-active-ink:var(--ink);--mw-accent:var(--ink);
 }
 .analytics-card > .ac-col-market h3 {
