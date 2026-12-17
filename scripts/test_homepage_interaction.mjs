@@ -221,14 +221,25 @@ async function desktop(browser,engine,theme){
 
   // Fig. 01 crosshair reading matches the plotted right-edge total.
   const capture=page.locator('#dist .region-hover-capture');await capture.scrollIntoViewIfNeeded();await settle(page);
-  const box=await capture.boundingBox();
-  // The final day owns a full slot at the right edge, not a sub-pixel sliver.
-  const slotPx=await page.evaluate(()=>{const svg=document.querySelector('#dist svg');return Number(document.querySelector('#dist .region-hover-capture').getAttribute('width'))/Number(svg.dataset.dayBins)*svg.getBoundingClientRect().width/svg.viewBox.baseVal.width;});
-  await page.mouse.move(box.x+box.width-slotPx*.45,box.y+box.height/2);
+  const endpoint=await page.evaluate(()=>{
+   const svg=document.querySelector('#dist svg'),capture=document.querySelector('#dist .region-hover-capture');
+   const r=svg.getBoundingClientRect(),c=capture.getBoundingClientRect();
+   const plotRight=Number(svg.dataset.plotRight),viewWidth=svg.viewBox.baseVal.width;
+   return {x:r.left+plotRight/viewWidth*r.width,y:c.top+c.height/2,
+    finalTotal:Number(svg.dataset.finalTotal)};
+  });
+  // Hit the final plotted day centre exactly; the capture rectangle includes
+  // half-day padding, so its far edge can quantize to the penultimate day.
+  await page.mouse.move(endpoint.x,endpoint.y);
+  await page.waitForFunction(expected=>{
+   const node=document.querySelector('.viz-tip');
+   if(!node||node.hidden)return false;
+   const match=node.innerText.match(/Total\\s+([\\d,]+)/);
+   return Number(match?.[1]?.replace(/,/g,''))===expected;
+  },endpoint.finalTotal,{timeout:3000});
   t=await tip(page);
-  const finalTotal=await page.evaluate(()=>Number(document.querySelector('#dist svg').dataset.finalTotal));
-  const total=Number((t?.text.match(/Total\s+([\d,]+)/)||[])[1]?.replace(/,/g,''));
-  assert.equal(total,finalTotal,'the right-edge reading equals the plotted cumulative total');
+  const total=Number((t?.text.match(/Total\\s+([\\d,]+)/)||[])[1]?.replace(/,/g,''));
+  assert.equal(total,endpoint.finalTotal,'the right-edge reading equals the plotted cumulative total');
   await page.mouse.move(0,0);
 
   const selectedDay=()=>page.evaluate(()=>[...document.querySelectorAll('.mw-strip-day')].findIndex(b=>b.classList.contains('is-selected')));
