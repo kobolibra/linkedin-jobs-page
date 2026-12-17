@@ -781,9 +781,10 @@ async function boardShortcuts(browser,engine,width){
    assert.equal(await page.locator('#age').isVisible(),false);
   }
   await page.locator('#search').fill('unmatched-zzzz-156094');
+  await page.waitForFunction(()=>listRuntime.view.rows.length===0&&!document.getElementById('emptyReset').hidden);
   await page.locator('#emptyReset').click();
+  await page.waitForFunction(()=>!activeOnly&&activeRegion==='all'&&listRuntime.view.rows.length===listRuntime.meta.length);
   await waitScrollRest(page);
-  assert.ok(await page.evaluate(()=>!activeOnly&&activeRegion==='all'&&listRuntime.view.rows.length===listRuntime.meta.length));
   await page.reload();
   await page.waitForSelector('#jobs .job');
   await page.evaluate(()=>document.fonts.ready);
@@ -791,17 +792,32 @@ async function boardShortcuts(browser,engine,width){
   assert.equal(await charts.isVisible(),false);
   await toggle.click();
   await page.waitForSelector('#marketWidthMap .mw-tile');
-  // Reopening the board moves the #roles fragment by more than one screen.
-  // Bring both controls into view before dispatching real pointer events.
-  const prev=page.locator('#marketWidthPrev');
-  await prev.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
-  await waitScrollRest(page);
+  // The fragment and fold/expand sequences above exercise real scrolling.
+  // Reopening shifts #roles again; end any residual Safari scroll animation
+  // before testing the independent date controls with real pointer input.
+  await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';});
   const activate=control=>width<=720?control.tap():control.click();
+  const date=page.locator('#marketWidthDate');
+  const moveDate=async(id,offset)=>{
+   const button=page.locator('#'+id);
+   await button.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+   await waitScrollRest(page);
+   await page.waitForFunction(id=>{
+    const button=document.getElementById(id),r=button.getBoundingClientRect();
+    return !button.disabled&&button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+   },id);
+   const before=await date.getAttribute('aria-label');
+   const expected=await page.evaluate(([before,offset])=>window.JobDates.addDays(before,offset),[before,offset]);
+   assert.notEqual(expected,before);
+   await activate(button);
+   await page.waitForFunction(expected=>document.getElementById('marketWidthDate').getAttribute('aria-label')===expected,expected,{timeout:5000});
+   assert.equal(await date.getAttribute('aria-label'),expected,engine+' '+width+' '+id);
+  };
   assert.equal(await page.locator('#trendMotion').count(),0);
-  const device=engine+' '+width;
-  const date=page.locator('#marketWidthDate'),before=await date.innerText();
-  await activate(prev);
-  assert.notEqual(await date.innerText(),before,device+' previous day should change the date');
+  const before=await date.getAttribute('aria-label');
+  await moveDate('marketWidthPrev',-1);
+  await moveDate('marketWidthNext',1);
+  assert.equal(await date.getAttribute('aria-label'),before);
   assert.ok(await page.evaluate(()=>!document.getElementById('marketWidthMap').classList.contains('is-playing')));
   assert.deepEqual(errors,[]);
   evidence.push({engine,width,case:'board-shortcuts',timing});
