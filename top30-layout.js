@@ -33,7 +33,6 @@
   const LABEL_MAX = 22;
   const companyLabel = (name) => {
     const full = String(name || '').trim().replace(/\s+/g, ' ');
-    if(full==='渣打环球商业服务有限公司')return 'Standard Chartered GBS · CN';
     const alias = LABEL_ALIASES[full.toLowerCase()];
     if (alias) return alias;
     const acronym = full.match(/\(([A-Z][A-Z0-9&]{1,7})\)\s*$/);
@@ -220,7 +219,7 @@
       // to 2.8–4.5 units, making the chart feel empty and visually timid.
       // Use a restrained area-like scale: the minimum remains legible, while
       // volume differences are not flattened by an oversized base radius.
-      const desiredR = Math.sqrt(item.total / maxTotal) * 21;
+      const desiredR = 6 + Math.sqrt(item.total / maxTotal) * 14;
       const rawX = x(s.mean), rawY = y(s.median);
       const totalText = String(item.total);
       const countMetrics = opts.measureCount?.(totalText)
@@ -322,8 +321,6 @@
     };
     // Larger institutions choose first and keep the best slots.
     [...points].sort((a, b) => b.total - a.total || a.i - b.i).forEach((p) => {
-      const limit=opts.phone?3:opts.width<900?6:8;
-      if(p.i>=limit && !(p.mean===Math.max(...points.map(q=>q.mean)) || p.median===Math.max(...points.map(q=>q.median))))return;
       p.labelW = textWidth(p.label);
       p.labelBox = null;
       const slot = slotFor(p);
@@ -373,7 +370,7 @@
     // and the larger area still reads as larger.
     const paintOrder = [...points].sort((a, b) => b.total - a.total || b.i - a.i);
     const pointMarkup = paintOrder.map((p, index) => {
-      const count = p.r>=8 && placeCount(p, paintOrder.slice(index + 1), u);
+      const count = placeCount(p, paintOrder.slice(index + 1), u);
       const regionClass = (['Agency','Intermediary'].includes(p.kind)?' agency':'')+' region-' + String(p.region || 'MIX').toLowerCase();
       const displaced = Math.hypot(p.px - p.rawX, p.py - p.rawY) > 3;
       const positionLeader = displaced

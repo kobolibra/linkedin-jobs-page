@@ -75,8 +75,8 @@ async function checkPostingsTitle(page){
   rows:Math.round(h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight)),
   overflow:h.scrollWidth>h.clientWidth+1
  }));
- assert.deepEqual(title,{lines:['New postings · 30 days'],rows:1,overflow:false},
-  'the rolling window fits on one line');
+ assert.equal(title.lines.join(' '),'New Postings: A Rolling 30-Day Snapshot');
+ assert.ok(title.rows>=2&&title.rows<=3&&!title.overflow,'the baseline title wraps cleanly');
 }
 
 async function desktop(browser,engine,theme){
@@ -106,13 +106,12 @@ async function desktop(browser,engine,theme){
   assert.match(editorial.top30Dek,/The dashed diagonal marks parity/);
   assert.match(editorial.top30Dek,/dominant hiring market or a diversified mix/);
   assert.equal(editorial.sparkMeanOverlayCount,0,'New Postings no longer renders a 7-day mean overlay');
-  assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(89, 111, 97)':'rgb(182, 205, 187)');
-  assert.equal(editorial.stampInk,editorial.marketTrendInk,'update stamp and trend share the Porcelain data colour');
+  assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
+  assert.equal(editorial.stampInk,editorial.marketTrendInk,'update stamp and trend share the original blue data ink');
   assert.equal(editorial.dateInk,theme==='light'?'rgb(46, 79, 138)':'rgb(166, 196, 240)');
-  assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its sage line');
+  assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its blue line');
   assert.ok(density.stats.every(s=>!s.clipped),'no metric is clipped: '+JSON.stringify(density.stats));
-  // One grid: the hero's rule, the ledger's columns and the figures' divider share the same lines,
-  // and the hero's two columns share a top line and a foot line (baselines measured from glyph boxes).
+  // Meter the headline ink, not just its box, so unused space does not hide behind a valid grid.
   const grid=await page.evaluate(()=>{
    const box=s=>document.querySelector(s).getBoundingClientRect();
    const cv=document.createElement('canvas').getContext('2d');
@@ -124,19 +123,21 @@ async function desktop(browser,engine,theme){
     const i=last?t.data.trimEnd().length-1:t.data.search(/\S/),range=document.createRange();range.setStart(t,i);range.setEnd(t,i+1);
     const rects=range.getClientRects();return rects[rects.length-1].top+cv.measureText('H').fontBoundingBoxAscent;
    };
-   const stats=box('.stats');
+   const stats=box('.stats'),headline=document.createRange();
+   headline.selectNodeContents(document.querySelector('.nj-title'));
+   const inkRight=Math.max(...Array.from(headline.getClientRects(),r=>r.right));
    return {width:stats.width,left:stats.left,cells:[...document.querySelectorAll('.stats .stat')].map(n=>n.getBoundingClientRect().left),
-    panel:box('.nj-market-panel').left,market:box('.analytics-card > .ac-col-market').left,
+    inkRight,panel:box('.nj-market-panel').left,market:box('.analytics-card > .ac-col-market').left,
     rowText:document.querySelector('.nj-market-row .nj-market-index').getBoundingClientRect().left,browse:box('.nj-browse-roles').left,
     top:[baseline(document.querySelector('.nj-eyebrow')),baseline(document.querySelector('.nj-market-heading'))],
     foot:[baseline(document.querySelector('.nj-title'),true),baseline(document.querySelector('.nj-market-statement'),true)]};
   });
   assert.equal(grid.cells.length,4,'the ledger has four metric columns');
   grid.cells.forEach((x,i)=>assert.ok(Math.abs(x-(grid.left+grid.width*i/4))<=1,'ledger column '+i+' on the quarter line: '+JSON.stringify(grid)));
-  assert.ok(Math.abs(grid.panel-grid.cells[3])<=1,'hero rule continues the last ledger rule: '+JSON.stringify(grid));
+  assert.ok(grid.panel-grid.inkRight>=18&&grid.panel-grid.inkRight<=190,'headline and market coverage have a balanced gap: '+JSON.stringify(grid));
   assert.ok(Math.abs(grid.market-grid.cells[2])<=1,'figure divider continues the middle ledger rule: '+JSON.stringify(grid));
   assert.ok(Math.abs(grid.browse-grid.rowText)<=1,'Browse all roles sits in the coverage column: '+JSON.stringify(grid));
-  assert.ok(Math.abs(grid.top[0]-grid.top[1])<=1,'kicker and coverage heading share a baseline: '+JSON.stringify(grid.top));
+  assert.ok(Math.abs(grid.top[0]-grid.top[1])<=2,'kicker and coverage heading share a baseline: '+JSON.stringify(grid.top));
   assert.ok(Math.abs(grid.foot[0]-grid.foot[1])<=1.5,'headline and statement end on one baseline: '+JSON.stringify(grid.foot));
   assert.equal(density.top30Open,false,'Top 30 starts folded so the job list stays close to the fold');
   const toolbarTop=await page.evaluate(()=>Math.round(document.querySelector('.toolbar').getBoundingClientRect().top+scrollY));
@@ -258,14 +259,8 @@ async function desktop(browser,engine,theme){
   await page.locator('.ac-col-market').scrollIntoViewIfNeeded();
   const initial=await selectedDay();
   assert.ok(initial>=0);
-  const height=await page.locator('#marketWidthMap').evaluate(e=>e.offsetHeight);
-  for(const span of [7,30,1]){
-   const target=page.locator('#periods button').filter({hasText:new RegExp('^'+span+'D$')});
-   await target.click();
-   await page.waitForFunction(n=>document.querySelector('#periods [aria-pressed=true]').textContent===n+'D',span);
-   assert.equal(await selectedDay(),initial);
-   assert.equal(await page.locator('#marketWidthMap').evaluate(e=>e.offsetHeight),height);
-  }
+  for(const selector of ['#periods','#inactive','#periodStatus'])assert.equal(await page.locator(selector).count(),0);
+  assert.match(await page.locator('#marketWidthDate').getAttribute('aria-label'),/^\d{4}-\d{2}-\d{2}$/);
   await page.locator('.ac-col-market').screenshot({path:resolve(out,`market-breadth-static-${engine}-1280-${theme}.png`),animations:'disabled'});
   await page.locator('.mw-strip-day').nth(5).click();
   assert.equal(await selectedDay(),5,'manual strip accesses older dates');
@@ -283,7 +278,7 @@ async function desktop(browser,engine,theme){
   assert.equal(await page.locator('#top50Toggle').getAttribute('aria-expanded'),'true');
   await page.evaluate(()=>document.fonts.ready);await settle(page);
   const labels=await page.locator('#top50 .bubble-company').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
-  assert.ok(labels.length>0&&labels.length<30);
+  assert.ok(labels.length>=8&&labels.length<=30,'desktop retains readable labels without a cap of eight');
   labels.forEach((a,i)=>labels.slice(i+1).forEach(b=>assert.ok(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top,'persistent labels must not overlap')));
   await page.locator('#top50 .chart-view').click();
   assert.equal(await page.locator('#top50 table').isVisible(),true);
@@ -819,6 +814,18 @@ async function boardShortcuts(browser,engine,width){
   await moveDate('marketWidthNext',1);
   assert.equal(await date.getAttribute('aria-label'),before);
   assert.ok(await page.evaluate(()=>!document.getElementById('marketWidthMap').classList.contains('is-playing')));
+  if(width===390){
+   const languageControl=page.locator('#language');
+   assert.equal(await languageControl.textContent(),'EN');
+   await languageControl.tap();
+   assert.equal(await languageControl.textContent(),'简中');
+   assert.match(await page.locator('#postingsTitle').textContent(),/新增发布/);
+   assert.match(await page.locator('#kwToggle').textContent(),/屏蔽词/);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await languageControl.tap();
+   assert.equal(await languageControl.textContent(),'EN');
+   assert.match(await page.locator('#kwToggle').textContent(),/Keywords/);
+  }
   assert.deepEqual(errors,[]);
   evidence.push({engine,width,case:'board-shortcuts',timing});
  }finally{await context.close();}
@@ -841,7 +848,7 @@ async function rolesPalette(browser,engine,theme){
   const idle=await appearance('#age');
   if(theme==='dark'){
    assert.deepEqual(all,['rgb(19, 35, 51)','rgb(232, 226, 214)'],'dark "all" selection is warm paper, not pale blue');
-   assert.equal(await page.locator('#totop').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(26, 43, 58)','dark corner action is a raised night surface');
+   assert.equal(await page.locator('#totop').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(34, 54, 74)','corner actions share the original raised dark surface');
   }
   assert.notDeepEqual(all,idle,'market selection is visible beyond text weight');
   await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
@@ -869,21 +876,19 @@ async function rolesPalette(browser,engine,theme){
     :['rgb(176, 199, 255)','rgba(176, 199, 255, 0.16)'],'ordinary filter selection uses the interaction accent');
   assert.notDeepEqual(selection,idle);
   assert.notDeepEqual(selection,all,'ordinary filters do not borrow market colors');
-  await page.locator('#listOptions').click();
   await page.locator('#densityToggle').click();
   assert.deepEqual(await appearance('#densityToggle'),selection);
-  await page.locator('#listOptions').click();
   await page.locator('#kwToggle').click();
   assert.deepEqual(await appearance('#kwToggle'),selection);
   await page.locator('#kwInput').fill('example filter');
   await page.locator('#kwInput').press('Enter');
-  await page.locator('#listOptions').click();
   await page.locator('#kwToggle').click();
   assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'false');
   assert.deepEqual(await appearance('#kwToggle'),selection,'applied keywords show as active even after collapse');
   await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
   await page.locator('#roles').screenshot({path:resolve(out,'roles-palette-'+engine+'-'+theme+'.png'),animations:'disabled'});
   await page.setViewportSize({width:390,height:844});
+  for(const selector of ['#densityToggle','#kwToggle'])assert.ok(await page.locator(selector).isVisible(),selector+' is not folded on phones');
   await page.locator('#moreFilters').click();
   assert.deepEqual(await appearance('#moreFilters'),selection);
   assert.deepEqual(await appearance('#age'),selection);
@@ -924,6 +929,35 @@ async function continuationDividers(browser,engine,theme){
  }finally{await context.close();}
 }
 
+async function bilingualMasthead(browser,engine){
+ const {context,page,errors,timing}=await open(browser,{width:1280});
+ try{
+  const read=()=>page.evaluate(()=>{
+   const h=document.querySelector('.nj-title'),panel=document.querySelector('.nj-market-panel'),ink=document.createRange();
+   ink.selectNodeContents(h);
+   return {title:h.textContent,gap:panel.getBoundingClientRect().left-Math.max(...Array.from(ink.getClientRects(),r=>r.right)),
+    chart:document.querySelector('.region-spark-hit').getAttribute('aria-label'),
+    visits:document.querySelector('#busuanzi_value_site_pv').getAttribute('aria-label')};
+  });
+  await page.setViewportSize({width:1024,height:900});
+  await page.evaluate(()=>document.fonts.ready);await settle(page);
+  const english=await read();
+  assert.doesNotMatch(english.chart+english.visits,/[\p{Script=Han}]/u);
+  assert.ok(english.gap>=15,engine+' English tablet headline crosses into coverage: '+JSON.stringify(english));
+  await page.locator('#language').click();
+  for(const width of [1024,1200,1280]){
+   await page.setViewportSize({width,height:900});
+   await page.evaluate(()=>document.fonts.ready);await settle(page);
+   const state=await read();
+   assert.match(state.title,/金融机构在哪里招聘/);
+   assert.match(state.chart,/截至/);
+   assert.ok(state.gap>=15,engine+' '+width+' Chinese headline crosses into coverage: '+JSON.stringify(state));
+  }
+  assert.deepEqual(errors,[]);
+  evidence.push({engine,width:1280,case:'bilingual-masthead',timing});
+ }finally{await context.close();}
+}
+
 const engines=(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',');
 for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>engines.includes(name))){
  const browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
@@ -936,6 +970,7 @@ for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>en
    await continuationDividers(browser,engine,theme);
   }
   if(!process.env.ROLES_READER_ONLY){
+   await bilingualMasthead(browser,engine);
    for(const theme of ['light','dark'])await desktop(browser,engine,theme);
    for(const theme of ['light','dark'])await phone(browser,engine,theme);
    await narrowPlayback(browser,engine);

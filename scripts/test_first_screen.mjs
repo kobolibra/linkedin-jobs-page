@@ -159,11 +159,11 @@ test('the numbers are a four-column ledger; provenance is a footnote, the folio 
   assert.match(app, /\(change>0\?'\+':'\\u2212'\)/);
 });
 
-test('one grid: the hero splits 3:1 over the same measure as the four-column ledger', () => {
+test('the hero and folio use compact coverage columns independently of the ledger', () => {
   const grid = home.slice(home.indexOf('/* ---------- First-screen grid'), home.indexOf('/* ---------- Metric band'));
   assert.match(grid, /--nj-measure:min\(1280px,calc\(100vw - 80px\)\);/);
-  assert.match(grid, /--nj-title-fs:clamp\(48px,calc\(25\.6px \+ \.0673 \* var\(--nj-measure\)\),94px\);/);
-  assert.match(grid, /@media \(min-width:1000px\)\{\s*\.nj-hero-grid,\.nj-hero-grid\[class\],\.nj-masthead-folio\{grid-template-columns:minmax\(0,3fr\) minmax\(0,1fr\)\}/);
+  assert.match(grid, /--nj-title-fs:clamp\(48px,calc\(25\.6px \+ \.0673 \* var\(--nj-measure\)\),98px\);/);
+  assert.match(grid, /@media \(min-width:1000px\)\{\s*\.nj-hero-grid,\.nj-hero-grid\[class\],\.nj-masthead-folio\{grid-template-columns:minmax\(0,56fr\) minmax\(240px,44fr\)\}/);
   // The panel's foot padding puts the statement's last baseline on the headline's.
   assert.match(grid, /padding-bottom:calc\(var\(--nj-hero-foot\) \+ var\(--nj-title-fs\) \* \.1395 - var\(--nj-statement-fs\) \* var\(--nj-statement-foot\)\)/);
   for (const [lh, foot] of [...grid.matchAll(/--nj-statement-lh:([\d.]+);--nj-statement-foot:([\d.]+)/g)].map(m => [+m[1], +m[2]])) {

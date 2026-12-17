@@ -178,7 +178,11 @@ function renderRoleAnalysisResult(container,result){
   const find=code=>rows.find(x=>x.code===code);
   const show=(row,label=row?.label,value=row?.text,kind="")=>{
     const refs=row?.evidence||[];
-    const captions='<span>'+roleText(label)+'</span><span>'+roleText(value);
+    // Generated prose is not interface copy; preserve its language and
+    // the evidence exactly. UI labels remain independently localizable.
+    const authored=Boolean(row&&value&&/[\p{Script=Han}]/u.test(value)&&value!==row.label);
+    const valueHtml=authored?'<span data-source-language lang="zh-Hans">'+roleText(value)+'</span>':roleText(value);
+    const captions='<span class="ri-label">'+roleText(label)+'</span><span>'+valueHtml;
     if(!refs.length)return '<div class="ri-empty">'+captions+'</span></div>';
     return '<details class="ri-row '+kind+'"><summary>'+captions+
       ' <small>'+refs.length+' 条原文</small></span></summary>'+
@@ -199,7 +203,9 @@ function renderRoleAnalysisResult(container,result){
   const judgement=show(value,"职位价值",value?.text||"职责证据不足，暂不判断职业积累","ri-value")+
     (risks.length?risks.map(r=>show(r,"岗位风险",r.text,"ri-risk")).join(""):show(null,"岗位风险","原文未证实具体用工或履职约束"))+
     (question?show(question,"关键追问"):"");
+  const generatedChinese=rows.some(row=>/[\p{Script=Han}]/u.test(String(row?.text||"")));
   container.innerHTML='<div class="ri"><header>职位解读 <small>'+roleText(model)+'</small></header>'+
+    (generatedChinese?'<p class="ri-language"><small>分析正文为简体中文，原文摘录保留来源语言。</small></p>':'')+
     (result.truncated?'<p>仅分析已保留的正文。</p>':'')+
     (result.conflict?'<p>合同期限有冲突，请核对原文。</p>':'')+
     intro+(generic?"":'<div class="ri-position">'+position+'</div>'+work+
@@ -667,7 +673,7 @@ function renderMarketCoverage(rows){
   for(let i=0;i<leftover;i++)tenths[order[i].i]++;
   document.querySelectorAll('.nj-market-row[data-region]').forEach(row=>{
     const region=row.dataset.region,n=counts[region]||0,share=total?n/total:0,shareText=(tenths[regions.indexOf(region)]/10).toFixed(1);
-    const name=row.querySelector('.nj-market-name')?.textContent||region,value=row.querySelector('.nj-market-value');
+    const name=({CN:'Mainland China',HK:'Hong Kong',SG:'Singapore'})[region]||region,value=row.querySelector('.nj-market-value');
     row.style.setProperty('--share',share.toFixed(4));
     if(value){if(total)animNum(value,n);else value.textContent='—';}
     row.title=total?n.toLocaleString()+' active roles · '+shareText+'% of the three markets':'';

@@ -167,10 +167,10 @@ test('New Postings stacks each day by market in the same sand/sage/terracotta pa
   assert.ok(home.includes('--r-'+k+'-area:'+area));
   assert.ok(home.includes('--'+k+':var(--r-'+k+'-ink)'),'hover and badges use the same market ink');
  }
- assert.match(html,/Active roles by market/);
+ assert.match(html,/How Active Roles Are Distributed: Mapping Geographic Density Over Time/);
  assert.match(html,/Active today, grouped by date first seen/);
- assert.match(html,/Top 30 institutions/);
- assert.match(html,/Citywalk · Mainland China/);
+ assert.match(html,/Top 30 Institutions by Active Roles: Who Is Hiring and Where\?/);
+ assert.match(html,/Citywalk: A City-Level View of CN Roles/);
  assert.doesNotMatch(css,/#dist \.region-series\.other/);
  assert.doesNotMatch(html,/class="region-chart-legend"/,'the regional chart now uses direct labels only');
  assert.doesNotMatch(home,/rhythm-avg|rhythm-avg-halo|rhythm-avg-label/,'retired average chart presentation is removed');
@@ -255,7 +255,7 @@ test('masthead and summary labels use natural case, while geography acronyms rem
   assert.ok(!html.includes(legacy),'unexpected all-caps label: '+legacy);
  }
  assert.match(html,/>CN<\/button>/);
- assert.match(html,/<h3 id="postingsTitle">New postings · 30 days<\/h3>/,
+ assert.match(html,/<h3 id="postingsTitle">New Postings:<br> A Rolling 30-Day Snapshot<\/h3>/,
   'state the window in the title');
  // Cache generations are independent of editorial case; require a versioned asset without freezing its generation.
  assert.match(html,/next-journey-masthead\.css\?v=mode-rail-\d+"/);

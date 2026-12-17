@@ -508,12 +508,12 @@ async function inspectMosaic(page,nonzero){
   });
   return {board:{w:board.width,h:board.height,x:board.x,y:board.y},rects};
  });
- assert.equal(details.rects.length,nonzero,'zero activity cannot consume area');
+ assert.equal(details.rects.length,18,'one integrated cloud must always include all 18 firms');
  const badGap=details.rects.filter(t=>t.w>2&&t.h>2&&Object.values(t.inset).some(v=>Math.abs(v-.5)>.1));
  assert.equal(badGap.length,0,'each tile must use a .5px inset for a 1px shared hairline: '+JSON.stringify(badGap));
  assert.ok(details.rects.every(t=>t.cornerRadius==='1px'),'tight mosaic corners must be barely rounded');
 
- assert.equal(new Set(details.rects.map(t=>t.i)).size,nonzero,'unique institutional tiles');
+ assert.equal(new Set(details.rects.map(t=>t.i)).size,18,'unique institutional tiles');
  assert.equal(details.rects.filter(t=>!t.zero).length,nonzero,'correct hiring breadth');
  assert.ok(details.rects.every(t=>t.name.length>0),'every rectangle names its firm');
  assert.ok(details.rects.every(t=>t.zero?t.count===null:t.count!==null),
@@ -549,12 +549,17 @@ async function inspectMosaic(page,nonzero){
  assert.ok(details.rects.every(t=>t.w>0&&t.h>0&&t.x>=details.board.x-1&&t.y>=details.board.y-1));
  const totalArea=details.rects.reduce((sum,t)=>sum+t.area,0);
  const boardArea=details.board.w*details.board.h;
- assert.ok(Math.abs(totalArea-(nonzero?boardArea:0))<=boardArea*.001,
-  'positive tiles fully cover the mosaic: '+JSON.stringify({boardArea,totalArea,board:details.board,rects:details.rects.map(t=>({i:t.i,count:t.count,area:t.area,x:t.x,y:t.y,w:t.w,h:t.h}))}));
- const readable=details.rects.filter(t=>t.w>=28&&t.h>=32);
- for(const t of details.rects.filter(t=>!readable.includes(t))){
-   assert.ok(t.aria.includes(t.count+' new role'));
-   assert.ok(await page.locator('.mw-tile[data-firm="'+t.i+'"] .mw-tile-lockup').isHidden());
+ assert.ok(Math.abs(totalArea-boardArea)<=boardArea*.001,
+  'all 18 tiles fully cover the mosaic: '+JSON.stringify({boardArea,totalArea,board:details.board,rects:details.rects.map(t=>({i:t.i,count:t.count,area:t.area,x:t.x,y:t.y,w:t.w,h:t.h}))}));
+ const readable=[];
+ for(const t of details.rects){
+  const lockup=page.locator('.mw-tile[data-firm="'+t.i+'"] .mw-tile-lockup');
+  if(await lockup.isVisible())readable.push(t);
+  else{
+   assert.ok(t.w<28||t.h<32,'a regular-size tile must render its label');
+   assert.ok(t.aria.startsWith(t.name)||t.aria.length>t.name.length,'tiny tiles still expose an institutional name');
+   assert.ok(t.aria.includes(t.zero?'No new roles':t.count+' new role'),'tiny tiles still expose the exact state or count');
+  }
  }
  const over=readable.filter(t=>t.contentWidth>t.nameWidth+1||t.contentHeight>t.nameHeight+1);
  assert.equal(over.length,0,'firm tokens must fit without being clipped: '+JSON.stringify(over));
@@ -576,7 +581,8 @@ try{
    const page=await make(width,theme);
    await page.evaluate(([rows,dates])=>window.MarketWidth.render(rows,dates),[regular,days]);
    await renderLeft(page,regular,theme);
-   assert.equal(await page.locator('#marketWidthTitle').textContent(),'Market breadth');
+   assert.equal(await page.locator('#marketWidthTitle').textContent(),'Market Breadth: 18 institutions we watch closely');
+   assert.equal(await page.locator('#periodStatus, #periods, #inactive').count(),0,'the daily map exposes no toggle or redundant summaries');
    assert.equal(await summary(page),'14 new roles across 4/18 institutions');
    assert.equal(await page.locator('.mw-encoding').textContent(),'Darker, larger tiles show more new roles. Reposts excluded.');
    const trend=await page.evaluate(()=>{
@@ -595,10 +601,10 @@ try{
    });
    assert.ok(trend.line?.startsWith('M ')&&((trend.line.match(/ C /g)||[]).length===29),
     '30 daily readings form a smooth cubic trend, not a histogram');
-   assert.equal(trend.stroke,theme==='light'?'rgb(89, 111, 97)':'rgb(182, 205, 187)',
+   assert.equal(trend.stroke,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)',
     'Market Breadth 30-day line uses the HISTORICAL Porcelain blue DATA / dark chart pigment in '+theme+' theme');
    assert.equal(trend.strokeWidth,2.2,'Market Breadth line remains crisp and visually distinct');
-   assert.equal(trend.pointInk,trend.stroke,'selected dot matches the SAME celadon blue as the line');
+   assert.equal(trend.pointInk,trend.stroke,'selected dot matches the same porcelain blue as the line');
    assert.equal(trend.hitTargets,30,'line chart preserves full 30-day manual inspection');
    assert.equal(trend.markerDay,27,'point starts on the displayed latest complete day');
    assert.match(trend.markerTransform,/translate\([\d.]+ [\d.]+\)/);
@@ -608,11 +614,23 @@ try{
     'summary and dates occupy the SAME row at '+width+'px: '+JSON.stringify(trend));
    const initial=await inspectMosaic(page,4);
    assert.ok(await page.locator('.mw-tile:not(.mw-is-zero)').count()===4);
-   const positives=initial.rects;
-   assert.equal(await page.locator('#inactive summary').textContent(),'14 institutions with no new roles');
-   assert.equal(new Set(positives.map(t=>t.faceBg)).size,4);
-   assert.deepEqual(positives.map(t=>Number(t.count)).sort((a,b)=>a-b),[2,3,4,5]);
-   assert.ok(positives.every(t=>{const [r,g,b]=rgb(t.faceBg);return g>=r&&g>=b;}),'neutral sage scale');
+   const zeros=initial.rects.filter(t=>t.zero),positives=initial.rects.filter(t=>!t.zero);
+   const zeroBg=zeros[0].faceBg;
+   assert.equal(new Set(zeros.map(t=>t.faceBg)).size,1,
+    'zeros must always share one neutral background');
+   assert.equal(new Set(positives.map(t=>t.faceBg)).size,4,
+    'the controlled sample of four distinct counts must have four unique tones');
+   const ordered=[...positives].sort((a,b)=>Number(a.count)-Number(b.count));
+   if(theme==='light')assert.ok(lum(zeroBg)>lum(ordered[0].faceBg),
+    'no-posting porcelain should recede as a lighter tint, never a dark gray interruption');
+   else assert.ok(lum(zeroBg)<lum(ordered[0].faceBg),
+    'dark-mode zero tiles must stay a subtle shade behind the active indigo ramp');
+   assert.deepEqual(ordered.map(t=>Number(t.count)),[2,3,4,5]);
+   assert.ok(positives.every(t=>Math.hypot(...rgb(t.faceBg).map((v,i)=>v-rgb(zeroBg)[i]))>25),
+    'positive indigo tiles remain distinct from matching porcelain-blue zero tiles');
+   if(theme==='light')assert.ok(positives.every(t=>{
+    const [r,g,b]=rgb(t.faceBg);return b>r&&b>g&&r>=175;
+   }),'approved Soft Indigo C remains bright with blue-violet tint, not mint or turquoise');
    const accent=theme==='light'?'rgb(16, 43, 68)':'rgb(245, 240, 232)';
    assert.ok(positives.every(t=>t.countInk===accent),
     'precise counts use high-contrast site-compatible text');
@@ -632,10 +650,10 @@ try{
      dist:rect('.ac-col-density'),post:rect('.ac-col-postings'),top:rect('.ac-col-top50'),
      board:rect('#marketWidthMap'),footer:rect('.mw-footer'),
      heading:rect('#marketWidthTitle'),
-     titlePhrase:rect('#marketWidthTitle'),
+     titlePhrase:rect('.mw-title-phrase'),
      titlePhraseLines:(()=>{
        const range=document.createRange();
-       range.selectNodeContents(document.querySelector('#marketWidthTitle'));
+       range.selectNodeContents(document.querySelector('.mw-title-phrase'));
        return range.getClientRects().length;
      })(),
      summary:rect('.mw-summary'),date:rect('.mw-date-nav'),
@@ -662,7 +680,7 @@ try{
    else assert.ok(bounds.tabs.y>=bounds.heading.b-2,
     'smaller screens keep full-size headings above the right-aligned tabs');
    assert.equal(bounds.titlePhraseLines,1,
-    'the complete Market breadth phrase stays on one line');
+    'the complete 18 institutions we watch closely phrase stays on one line');
    assert.ok(bounds.titlePhrase.x+bounds.titlePhrase.w<=bounds.right.x+bounds.right.w+1,
     'the unbroken Market Width subtitle must stay within its panel');
    if(width>1100)assert.ok(Math.abs((bounds.tabs.y+bounds.tabs.h/2)-(bounds.heading.y+bounds.heading.h/2))<18,
@@ -727,7 +745,7 @@ try{
     await page.locator('.ac-col-market').screenshot({path:new URL('artifacts/market-width/mosaic-'+width+'-'+theme+'.png',source).pathname,animations:'disabled'});
     await page.locator('.analytics-card').screenshot({path:new URL('artifacts/market-width/analytics-'+width+'-'+theme+'.png',source).pathname,animations:'disabled'});
    }
-   console.log('18-company coverage PASS '+width+'px '+theme);
+   console.log('18-company integrated mosaic PASS '+width+'px '+theme);
    await page.close();
   }
  }
@@ -736,7 +754,7 @@ try{
  for(const width of [360,320]){
   const phone=await make(width,'light');
   const title=await phone.evaluate(()=>{
-   const phrase=document.querySelector('#marketWidthTitle');
+   const phrase=document.querySelector('.mw-title-phrase');
    const range=document.createRange();range.selectNodeContents(phrase);
    const p=phrase.getBoundingClientRect(),panel=document.querySelector('.ac-col-market').getBoundingClientRect();
    const tabs=document.querySelector('#marketWidthRegions').getBoundingClientRect();
@@ -745,7 +763,7 @@ try{
    return {lines:range.getClientRects().length,right:p.right,panelRight:panel.right,
     text:phrase.textContent,scroll:document.documentElement.scrollWidth,intersection};
   });
-  assert.equal(title.text,'Market breadth');
+  assert.equal(title.text,'18 institutions we watch closely');
   assert.equal(title.lines,1,'complete institution count and phrase occupy one line at '+width+'px');
   assert.ok(title.right<=title.panelRight+1&&title.scroll<=width+2,
    'the unbroken Market Width title fits a '+width+'px viewport: '+JSON.stringify(title));

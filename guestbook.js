@@ -107,7 +107,7 @@
   fab.type = "button";
   fab.setAttribute("aria-label", "留言");
   fab.innerHTML = BUBBLE + "<span>留言</span><b class=\"gb-unread\" id=\"gbUnread\" aria-label=\"新留言\"></b>";
-  const footer=document.querySelector(".footer")||document.body;footer.appendChild(fab);
+  const corner=document.body;corner.appendChild(fab);
 
   // Keep the real controls and their event handlers. While the sticky list
   // toolbar is visible, neither corner may cover a title, region or action.
@@ -118,7 +118,7 @@
     const bar = document.getElementById("roles");
     let inView = false;
     const placeActions = () => {
-      const destination = phone.matches && inView ? dock : footer;
+      const destination = phone.matches && inView ? dock : corner;
       if (fab.parentNode === destination) return;
       const focused = document.activeElement;
       destination.append(fab);(destination===dock?dock:document.body).append(backToTop);
