@@ -239,7 +239,7 @@ async function desktop(browser,engine,theme){
    return Number(match?.[1]?.replace(/,/g,''))===expected;
   },endpoint.finalTotal,{timeout:3000});
   t=await tip(page);
-  const total=Number((t?.text.match(/Total\\s+([\\d,]+)/)||[])[1]?.replace(/,/g,''));
+  const total=Number((t?.text.match(/Total\s+([\d,]+)/)||[])[1]?.replace(/,/g,''));
   assert.equal(total,endpoint.finalTotal,'the right-edge reading equals the plotted cumulative total');
   await page.mouse.move(0,0);
 
