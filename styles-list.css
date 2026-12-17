@@ -1,3 +1,5 @@
+@layer tokens, base, layout, components, utilities;
+@layer components {
 /* =========================================================
    LinkedIn 金融职位 · 视觉系统 2/2
    工具栏 · 职位列表 · 页脚 · 响应式 · 打印
@@ -47,7 +49,7 @@ select.ctrl.on { border-color:var(--gold);background-color:var(--accent-soft);co
 .blocked-bar.open .bl-caret { transform:rotate(180deg); }
 .bl-list { display:none;flex-wrap:wrap;align-items:center;gap:var(--s2);width:100%; }
 .blocked-bar.open .bl-list { display:flex; }
-.bl-chip { display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:2px 4px 2px 11px;transition:border-color .2s var(--ease); }
+.bl-chip { display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line-strong);border-radius:3px;padding:2px 4px 2px 11px;transition:border-color .2s var(--ease); }
 .bl-chip:hover { border-color:var(--ink-faint); }
 .bl-chip button { border:0;background:transparent;cursor:pointer;color:var(--ink-faint);display:grid;place-items:center;padding:2px;border-radius:50%;transition:color .15s; }
 .bl-chip button svg { width:11px;height:11px; }
@@ -102,7 +104,7 @@ select.ctrl.on { border-color:var(--gold);background-color:var(--accent-soft);co
 }
 /* 地区色导轨：原设计 */
 .job::before {
-  content:"";position:absolute;left:-4px;top:10px;bottom:10px;width:3px;border-radius:999px;
+  content:"";position:absolute;left:-4px;top:10px;bottom:10px;width:3px;border-radius:3px;
   background:var(--region,var(--line-strong));opacity:0;transition:opacity 70ms ease-out;
 }
 .job:hover { background-color:color-mix(in srgb,var(--region,var(--surface-2)) 7%,transparent); }
@@ -112,12 +114,12 @@ select.ctrl.on { border-color:var(--gold);background-color:var(--accent-soft);co
    existing divider color when that date continues in the next block. */
 #jobs.job-windowed > .day:has(+ .day[data-day-continuation="1"]) > .job:last-child { border-bottom-width:1px; }
 .job.hidden { display:none; }
-#jobs.fav-only .job:not(.is-favorite) { display:none !important; }
-#jobs[data-fast-region="CN"] .job:not([data-region="CN"]),#jobs[data-fast-region="HK"] .job:not([data-region="HK"]),#jobs[data-fast-region="SG"] .job:not([data-region="SG"]),#jobs[data-fast-region="OTHER"] .job:not([data-region="OTHER"]) { display:none !important; }
+#jobs.fav-only .job:not(.is-favorite) { display:none ; }
+#jobs[data-fast-region="CN"] .job:not([data-region="CN"]),#jobs[data-fast-region="HK"] .job:not([data-region="HK"]),#jobs[data-fast-region="SG"] .job:not([data-region="SG"]),#jobs[data-fast-region="OTHER"] .job:not([data-region="OTHER"]) { display:none ; }
 .job.read .job-title { color:var(--ink-faint);font-weight:400; }
 .job.read .mono { opacity:.45; }
 /* 首字母方块：原设计的地区色块 */
-.mono { width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-optical-sizing:auto;font-weight:700;font-size:17px;color:var(--region,var(--navy));background:var(--region-bg,var(--surface-2));border:1.5px solid color-mix(in srgb,var(--region,var(--navy)) 22%,transparent);user-select:none;letter-spacing:-.02em; }
+.mono { width:44px;height:44px;border-radius:3px;display:grid;place-items:center;font-family:var(--serif);font-optical-sizing:auto;font-weight:700;font-size:17px;color:var(--region,var(--navy));background:var(--region-bg,var(--surface-2));border:1.5px solid color-mix(in srgb,var(--region,var(--navy)) 22%,transparent);user-select:none;letter-spacing:-.02em; }
 .job-main { min-width:0; }
 .job-title { font-family:var(--serif);font-optical-sizing:auto;font-size:16.5px;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.3;letter-spacing:-.012em; }
 .job-title:hover { color:var(--region,var(--navy));text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px; }
@@ -171,7 +173,7 @@ select.ctrl.on { border-color:var(--gold);background-color:var(--accent-soft);co
 .jev-error { color:#9e303d; }
 .jev-retry { margin-top:7px;padding:4px 9px;border:1px solid var(--line-strong);border-radius:5px;background:var(--surface);color:var(--ink);font:10.5px var(--sans);cursor:pointer; }
 .jev-retry:hover { border-color:var(--gold);background:var(--surface-2); }
-.job-jd-analytics[hidden] { display:none !important; }
+.job-jd-analytics[hidden] { display:none ; }
 .job-jd-analytics { display:inline-flex;align-items:center;margin-left:8px;padding:2px 6px;border:1px solid var(--line-strong);border-radius:4px;color:var(--ink-faint);font:700 9px var(--mono);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;vertical-align:middle; }
 .job-jd-analytics:hover,.job-jd-analytics:focus-visible { color:var(--ink);border-color:var(--gold);outline:none; }
 .job-jd-analytics.is-loading { color:var(--gold);cursor:wait; }
@@ -185,7 +187,7 @@ select.ctrl.on { border-color:var(--gold);background-color:var(--accent-soft);co
 .lvl { font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap;min-width:56px;text-align:right; }
 .age { font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.02em;color:var(--ink-faint);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:44px;text-align:right; }
 /* 地区标签：原设计的胶囊形 */
-.tag { display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:17px;font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:0 7px;border-radius:999px;color:var(--region,var(--other));background:var(--region-bg);border:1px solid color-mix(in srgb,var(--region,var(--other)) 16%,transparent);white-space:nowrap; }
+.tag { display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:17px;font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:0 7px;border-radius:3px;color:var(--region,var(--other));background:var(--region-bg);border:1px solid color-mix(in srgb,var(--region,var(--other)) 16%,transparent);white-space:nowrap; }
 .icon-btn { width:26px;height:26px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;color:var(--ink-faint);border-radius:6px;transition:color .18s var(--ease),background-color .18s var(--ease); }
 .icon-btn svg { width:15px;height:15px; }
 .job .icon-btn::before{content:"";display:block;width:15px;height:15px;background:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;}
@@ -201,7 +203,7 @@ select.ctrl.on { border-color:var(--gold);background-color:var(--accent-soft);co
 /* ---------- Skeleton / empty / footer ---------- */
 .sk { padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:var(--s4);align-items:center; }
 .sk-box { background:linear-gradient(90deg,var(--line) 25%,var(--surface-2) 37%,var(--line) 63%);background-size:400% 100%;animation:sh 1.4s ease infinite;border-radius:5px; }
-.sk-mono { width:44px;height:44px;border-radius:10px; }
+.sk-mono { width:44px;height:44px;border-radius:3px; }
 .sk-l1 { height:13px;width:56%;margin-bottom:8px; }
 .sk-l2 { height:10px;width:32%; }
 @media (prefers-reduced-motion:reduce) { .sk-box { animation:none; } }
@@ -291,7 +293,7 @@ body.compact .day-head { padding-bottom:6px; }
   /* Mobile: keep only city + arrow in the control row; JD body starts below. */
   .job-jd { display:contents;order:0;flex:0 0 auto;min-width:0;margin-top:5px; }
   .job-jd summary { order:0;margin-top:0;white-space:nowrap; }
-  .job-jd-analytics:not([hidden]) { display:inline-flex!important;min-height:26px; }
+  .job-jd-analytics:not([hidden]) { display:inline-flex;min-height:26px; }
   .job-jd-text { flex:1 1 100%;order:1;width:100%;max-width:100%;min-width:0;margin-top:6px;overflow-wrap:anywhere; }
   .jev-analysis-tools { flex:1 1 100%;order:2;width:100%;min-width:100%; }
   .job-sub { flex:1 1 auto;order:1;min-width:0;align-self:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
@@ -330,14 +332,14 @@ body.compact .day-head { padding-bottom:6px; }
 /* ---------- Print ---------- */
 /* Uniform base plane: avoid nested translucent slabs and horizontal color bands. */
 .masthead{border-bottom:0;}
-.top50-chart{background:transparent !important;border-radius:0;box-shadow:none !important;}
+.top50-chart{background:transparent ;border-radius:0;box-shadow:none ;}
 .toolbar{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;}
 .icon-btn{background:transparent;box-shadow:none;}
 .icon-btn:hover{background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);}
 
 /* Unified borderless glass controls and list surfaces. */
 .toolbar{background:color-mix(in srgb,var(--bg) 62%,transparent);border-bottom:0;box-shadow:0 8px 24px rgba(26,25,22,.045),inset 0 1px 0 rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(1.14);-webkit-backdrop-filter:blur(18px) saturate(1.14);}
-.search input,select.ctrl,.segmented,.pill,.kw-form input,.bl-chip{border:0;background:var(--glass-light,rgba(255,255,255,.30));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 5px 16px rgba(26,25,22,.035);backdrop-filter:blur(12px) saturate(1.12);-webkit-backdrop-filter:blur(12px) saturate(1.12);}
+.search input,select.ctrl,.segmented,.pill,.kw-form input,.bl-chip{border:0;background:var(--surface);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 5px 16px rgba(26,25,22,.035);backdrop-filter:blur(12px) saturate(1.12);-webkit-backdrop-filter:blur(12px) saturate(1.12);}
 .search input:focus,.kw-form input:focus,select.ctrl:focus{border:0;box-shadow:0 0 0 3px var(--accent-soft),inset 0 1px 0 rgba(255,255,255,.42);}
 .seg{background:transparent;}.seg:hover{background:rgba(255,255,255,.18);}.segmented{padding:3px;}
 .pill:hover,.bl-chip:hover{border:0;background:rgba(255,255,255,.28);}
@@ -351,10 +353,10 @@ body.compact .day-head { padding-bottom:6px; }
 /* Final plane normalization: controls float on one shared page surface. */
 /* The bar is position:sticky, so while stuck it paints over the feed: keep it on the opaque page
    canvas (var(--bg) matches body at rest - no seam) instead of transparent, or rows show through. */
-.toolbar{background:var(--bg) !important;transition:background .3s;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
-.top50-chart{background:var(--glass-soft,rgba(255,255,255,.18)) !important;border-radius:18px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22) !important;}
-.ac-col-top50{border-left:0 !important;}
-.icon-btn{background:transparent !important;box-shadow:none !important;}
+.toolbar{background:var(--bg) ;transition:background .3s;box-shadow:none ;backdrop-filter:none ;-webkit-backdrop-filter:none ;}
+.top50-chart{background:var(--surface);border-radius:3px ;box-shadow:inset 0 1px 0 rgba(255,255,255,.22) ;}
+.ac-col-top50{border-left:0 ;}
+.icon-btn{background:transparent ;box-shadow:none ;}
 
 /* Keep the job list on the shared page plane; only metadata badges float.
    Hover is deliberately a solid tint: gradients made the row read as a bright
@@ -385,7 +387,7 @@ body.compact .day-head { padding-bottom:6px; }
 }
 
 @media print {
-  body::before,.toolbar,.totop,.theme-toggle,.mast-stack,.analytics,.icon-btn,.blocked-bar,.kw-panel { display:none !important; }
+  body::before,.toolbar,.totop,.theme-toggle,.mast-stack,.analytics,.icon-btn,.blocked-bar,.kw-panel { display:none ; }
   body { background:#fff;color:#000; }
   .shell { max-width:none;padding:0; }
   .job { break-inside:avoid;page-break-inside:avoid; }
@@ -426,10 +428,10 @@ body.compact .day[data-day-continuation="1"][data-filter-head="true"] { margin-t
 
 /* Final post-Top-30 rhythm: the list stylesheet loads after styles.css, so keep the toolbar gap here. */
 @media (min-width:721px){
-  .toolbar{margin-top:0 !important;}
+  .toolbar{margin-top:0 ;}
 }
 @media (max-width:720px){
-  .toolbar{margin-top:8px !important;}
+  .toolbar{margin-top:8px ;}
 }
 
 /* Filled favorite state: keep the default star outlined, but use a filled mask when saved. */
@@ -445,7 +447,7 @@ body.compact .day[data-day-continuation="1"][data-filter-head="true"] { margin-t
 .job.expired .mono { filter:grayscale(.75); }
 .status-expired {
   display:inline-flex; align-items:center; height:18px; padding:0 7px; border:1px solid color-mix(in srgb, var(--muted) 42%, transparent);
-  border-radius:999px; color:var(--muted); background:color-mix(in srgb, var(--muted) 9%, transparent);
+  border-radius:3px; color:var(--muted); background:color-mix(in srgb, var(--muted) 9%, transparent);
   font-size:10px; letter-spacing:.01em; white-space:nowrap;
 }
 .status-expired-company { position:absolute;inset-inline-end:8px;top:41px;margin:0;z-index:2; }
@@ -529,4 +531,6 @@ body.compact .day[data-day-continuation="1"][data-filter-head="true"] { margin-t
  .ri-row>summary,.ri-empty {grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0}
  .ri .ri-position .ri-row>summary,.ri .ri-position .ri-empty {grid-template-columns:62px minmax(0,1fr)}
  .ri-empty>span:first-child {font-size:12px}
+}
+
 }

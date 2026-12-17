@@ -9,7 +9,7 @@ const source=readFileSync(new URL('../app.js',import.meta.url),'utf8');
 function loader(fetch) {
   const context={fetch,AbortController,setTimeout,clearTimeout};
   vm.createContext(context);
-  vm.runInContext(source.slice(source.indexOf('const jdById=new Map();'),source.indexOf('const JEV_CACHE_KEY'))+'\nthis.load=loadJdDetails;this.entries=jdById;this.shard=jdShard;',context);
+  vm.runInContext(source.slice(source.indexOf('const jdById=new Map();'),source.indexOf('const ROLE_CACHE_KEY'))+'\nthis.load=loadJdDetails;this.entries=jdById;this.shard=jdShard;',context);
   return context;
 }
 test('partitions preserve every JD, preprocessing and revision exactly; rebuild removes stale files',()=>{
@@ -48,5 +48,5 @@ test('both JEV and JD expansion pass the job ID to the partition loader',()=>{
   assert.match(source,/await loadJdDetails\(id\)/);
   assert.match(source,/await loadJdDetails\(card.dataset.id\)/);
   assert.doesNotMatch(source,/fetch\("jobs-details.json"/);
-  assert.match(source,/jdFingerprint\(JSON.stringify\(jevRequestData\(card,entry\)\)\)/);
+  assert.match(source,/jdFingerprint\(JSON.stringify\(roleRequestData\(card,entry\)\)\)/);
 });

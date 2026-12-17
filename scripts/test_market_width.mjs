@@ -142,80 +142,22 @@ test('one positive, all zero and all 18 positive are handled deterministically',
  assert.doesNotMatch(read('market-width.js'),/toneOf|mw-tone-/);
 });
 
-test('one coherent mosaic contains all 18 firms even when 17 are zero',()=>{
- const values=Array(18).fill(0);values[12]=1;
- const tiles=marketTiles(values,600,340);
- assert.equal(tiles.length,18);
- assert.deepEqual(new Set(tiles.map(t=>t.i)).size,18);
- assert.equal(tiles.filter(t=>t.zero).length,17);
- assert.equal(tiles.find(t=>t.i===12).count,1);
- assert.equal(tiles.find(t=>t.i===12).zero,false);
- assert.ok(tiles.filter(t=>t.zero).every(t=>t.count===0),'placeholder count is zero, never fabricated');
- const area=tiles.reduce((sum,t)=>sum+t.w*t.h,0);
- assert.ok(Math.abs(area-600*340)<1e-5);
- assert.deepEqual(tiles,marketTiles(values,600,340),'stable data returns a stable cloud');
-});
-
-test('four positive and fourteen zero cells geometrically cover the whole board',()=>{
- const values=Array(18).fill(0);values[1]=2;values[12]=3;values[11]=4;values[16]=5;
- for(const [w,h] of [[505,319],[350,290],[580,340]]){
-  const tiles=marketTiles(values,w,h);
-  const sum=tiles.reduce((a,t)=>a+t.w*t.h,0);
-  assert.equal(tiles.length,18);
-  assert.ok(Math.abs(sum-w*h)<1e-6,'geometry total: '+JSON.stringify({w,h,sum,tiles}));
+test('positive values alone fill the board, preserving exact areas even for skewed data',()=>{
+ for(const input of [[1],[2,3,4,5],[700,1],[],Array(18).fill(1)]){
+  const values=[...input,...Array(18-input.length).fill(0)].reverse();
+  for(const [w,h] of [[505,319],[350,290],[580,340]]){
+   const tiles=marketTiles(values,w,h);
+   assert.equal(tiles.length,input.length);
+   assert.equal(new Set(tiles.map(t=>t.i)).size,input.length);
+   assert.deepEqual(tiles,marketTiles(values,w,h));
+   for(const t of tiles){
+    assert.equal(t.count,values[t.i]);assert.ok(t.count>0);
+    assert.ok(Math.abs(t.w*t.h/(w*h)-t.count/values.reduce((a,b)=>a+b,0))<1e-6);
+   }
+  }
  }
 });
-test('the original mixed treemap includes active tiles on the outside, without a forced zero ring',()=>{
- const edge=(t,W,H)=>Math.abs(t.x)<1e-7||Math.abs(t.y)<1e-7||
-  Math.abs(t.x+t.w-W)<1e-7||Math.abs(t.y+t.h-H)<1e-7;
- for(const [W,H] of [[350,290],[505,319],[640,340],[960,400]]){
-  const counts=Array.from({length:18},(_,i)=>i===1?2:i===11?4:i===12?3:i===16?5:0);
-  const tiles=marketTiles(counts,W,H);
-  assert.equal(tiles.length,18);
-  assert.equal(tiles.filter(t=>!t.zero).length,4);
-  assert.ok(tiles.filter(t=>!t.zero).some(t=>edge(t,W,H)),
-   'active tiles must be allowed on the normal outer edge, not artificially ringed');
-  assert.ok(tiles.every(t=>!('zone' in t)),'never impose core/perimeter zones');
-  const total=tiles.reduce((sum,t)=>sum+t.w*t.h,0);
-  assert.ok(Math.abs(total-W*H)<1e-5);
-  assert.deepEqual(tiles,marketTiles(counts,W,H),'original mixed order must be stable');
- }
- assert.doesNotMatch(read('market-width.js'),/zeroPerimeter|zone:'perimeter'|zone:'core'/);
-});
-
-test('all 18 zero institutions still produce an 18-cell muted mosaic',()=>{
- const tiles=marketTiles(Array(18).fill(0),390,290);
- assert.equal(tiles.length,18);
- assert.equal(tiles.filter(t=>t.zero).length,18);
- assert.ok(tiles.every(t=>t.w>0&&t.h>0));
- assert.ok(Math.abs(tiles.reduce((a,t)=>a+t.w*t.h,0)-390*290)<1e-5);
-});
-
-test('among normal active tiles, relative area follows actual posting counts',()=>{
- const values=Array(18).fill(0);values[0]=8;values[1]=4;values[2]=2;
- const tiles=marketTiles(values,610,340);
- const byIndex=i=>tiles.find(t=>t.i===i);
- const a=byIndex(0).w*byIndex(0).h,b=byIndex(1).w*byIndex(1).h,c=byIndex(2).w*byIndex(2).h;
- assert.equal(tiles.length,18);
- assert.equal(tiles.filter(t=>!t.zero).length,3);
- assert.ok(Math.abs(a/b-2)<1e-8,'8 vs 4 needs a 2:1 active area ratio');
- assert.ok(Math.abs(b/c-2)<1e-8,'4 vs 2 needs a 2:1 active area ratio');
- assert.ok(!byIndex(0).visualFloor&&!byIndex(1).visualFloor&&!byIndex(2).visualFloor);
-});
-
-test('extremely skewed counts preserve an honestly labeled legibility floor',()=>{
- const values=Array(18).fill(0);values[0]=2000;values[1]=1;
- const tiles=marketTiles(values,400,300);
- assert.equal(tiles.length,18);
- assert.equal(tiles.find(t=>t.i===1).count,1);
- assert.equal(tiles.find(t=>t.i===1).visualFloor,true);
- assert.ok(tiles.find(t=>t.i===1).w*tiles.find(t=>t.i===1).h>1000);
- const tiny=tiles.find(t=>t.i===1);
- assert.ok(Math.min(tiny.w,tiny.h)>=18,
-  'smallest active rectangle must fit a micro name and count: '+JSON.stringify(tiny));
-});
-
-test('homepage and About describe an all-in-one daily map, without zero lists or visible numeric zero tiles',()=>{
+test('homepage and About describe activity and separated inactive institutions',()=>{
  const html=read('index.html'),css=read('market-width.css'),js=read('market-width.js');
  const pos=s=>html.indexOf(s);
  assert.ok(pos('class="analytics-left"')<pos('id="dist"')&&pos('id="dist"')<pos('id="spark"'));
@@ -226,8 +168,8 @@ test('homepage and About describe an all-in-one daily map, without zero lists or
  assert.ok(!html.includes('id="distNote"'),'unnecessary first-seen footnote is completely removed');
  assert.match(css,/\.analytics-card > \.ac-col-market[\s\S]*?grid-column:2/);
  assert.equal((html.match(/data-market-region=/g)||[]).length,4);
- assert.match(html,/<h3 id="marketWidthTitle"><span class="mw-heading-label">Market Breadth:<\/span> <span class="mw-title-phrase">18 institutions we watch closely<\/span><\/h3>/);
- assert.match(css,/\.mw-heading-label,\.mw-title-phrase\{white-space:nowrap\}/,'never split the figure label or institution phrase');
+ assert.match(html,/New roles at 18 tracked institutions · Reposts excluded/);
+ assert.match(html,/id="inactive"/);
  assert.ok(html.includes('new roles across'));
  assert.ok(html.includes('Darker, larger tiles show more new roles. Reposts excluded.'));
  assert.ok(html.includes('id="marketWidthMap"'));
@@ -249,12 +191,12 @@ test('homepage and About describe an all-in-one daily map, without zero lists or
  assert.match(js,/lockup\.append\(name\)/);
  assert.match(js,/lockup\.append\(amount\)/);
  assert.match(js,/function marketTiles\(/);
- for(const ver of ['market-width.js?v=new-labels-mobile-20261118','market-width.css?v=market-trend-line-30'])assert.ok(html.includes(ver));
+ for(const ver of ['market-width.js?v=porcelain-1','market-width.css?v=market-trend-line-30'])assert.ok(html.includes(ver));
  assert.match(read('app.js'),/window\.MarketWidth\?\.render\(window\.AuthGuest\?\.marketBreadthRows\|\|data,days\)/);
  assert.match(read('account.js'),/'top30-layout\.js','market-width\.js'/);
  assert.match(read('scripts/browser_assets.mjs'),/'\/market-width\.js'/);
  assert.ok(read('scripts/public_assets.mjs').includes("'market-width.js', 'market-width.css'"));
- assert.match(read('about.html'),/All 18 institutions remain visible in one map/);
+ assert.match(read('about.html'),/Zero|zero|no additions/);
  assert.doesNotMatch(read('about.html'),/remain visible outside the map|only institutions with qualifying new postings appear/);
 });
 
@@ -276,7 +218,7 @@ test('one ordered perceptual ramp replaces categorical institution colors',()=>{
  assert.match(css,/--mw-zero:color-mix\(in oklab,var\(--mw-ramp-light\) 34%,var\(--mw-map-ground\)\)/);
  assert.match(css,/--mw-zero-ink:#526379/);
  assert.match(css,/--mw-zero-ink:#d1ddec/);
- assert.match(css,/--mw-ramp-light:#d8e0f4;--mw-ramp-deep:#9badd7/);
+ assert.match(css,/--mw-ramp-light:#e4eae4;--mw-ramp-deep:#96b4a3/);
  assert.match(css,/--mw-active-ink:#102b44;--mw-accent:#102b44/);
  assert.match(css,/color-mix\(in oklab,var\(--mw-ramp-light\),var\(--mw-ramp-deep\) var\(--mw-tone,0%\)\)/);
  assert.match(css,/--mw-seam:\.5px/);
@@ -286,7 +228,7 @@ test('one ordered perceptual ramp replaces categorical institution colors',()=>{
  assert.doesNotMatch(css,/\.mw-hue-|--mw-paint-|--mw-tone-\d|linear-gradient\(/);
  assert.match(css,/\.mw-is-zero \{--mw-tile-fill:var\(--mw-zero\);--mw-tile-ink:var\(--mw-zero-ink\)\}/);
  assert.match(css,/\.mw-is-active \.mw-tile-count \{color:var\(--mw-accent\)\}/);
- assert.match(css,/background:var\(--glass-light\)/);
+ assert.match(css,/background:var\(--surface\)/);
  assert.match(css,/\.mw-detail\s*\{[\s\S]*?position:absolute/);
  assert.match(css,/\.mw-detail\[hidden\]/);
  assert.doesNotMatch(html,/Active institutions are grouped in the center|Neutral inactive institutions sit around the perimeter/);
@@ -357,8 +299,8 @@ test('numerical ramp remains light-first and accessible at both extremes, in bot
  const lum=x=>{const c=channel(x).map(v=>linear(v/255));return c[0]*.2126+c[1]*.7152+c[2]*.0722};
  const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
  const endpoints=[
-  ['light','#d8e0f4','#9badd7','#102b44'],
-  ['dark','#58688b','#465779','#f5f0e8']
+  ['light','#e4eae4','#96b4a3','#102b44'],
+  ['dark','#46665c','#364c49','#f5f0e8']
  ];
  for(const [theme,start,end,ink] of endpoints){
   assert.ok(css.includes(start)&&css.includes(end),'missing fixed '+theme+' ramp endpoints');
@@ -366,8 +308,8 @@ test('numerical ramp remains light-first and accessible at both extremes, in bot
    'AA small-name and exact-count text at both endpoints '+theme);
   assert.ok(lum(start)>lum(end),'higher numbers must be perceptually darker '+theme);
  }
- assert.ok(lum('#d8e0f4')>.72,'indigo low-count tiles stay bright enough to read as porcelain blue');
- assert.ok(lum('#9badd7')>.40,'higher-count tones retain luminous mid-blue depth');
+ assert.ok(lum('#e4eae4')>.72,'low-count tiles stay bright');
+ assert.ok(lum('#96b4a3')>.40,'higher-count tones retain luminous contrast');
  assert.ok(css.includes('var(--mw-ramp-light) 34%,var(--mw-map-ground)'),
   'zero tiles must share the same pigment family as positive tiles, softened by the background');
  assert.ok(global.includes('--navy:#16395a'),'use the website navy as art direction');
@@ -400,38 +342,14 @@ test('Market Width opens on the latest ended calendar day, independent of its vo
 });
 
 
-test('seven-day Market Width loop is exactly the newest seven calendar days, including the last partial day',()=>{
- const window=playbackIndices(30);
- assert.deepEqual(window,[23,24,25,26,27,28,29]);
- assert.deepEqual(playbackIndices(7),[0,1,2,3,4,5,6]);
- assert.deepEqual(playbackIndices(3),[0,1,2]);
- assert.deepEqual(playbackIndices(0),[]);
- assert.deepEqual(playbackIndices(-3),[]);
- let selected=window[0],seen=[selected];
- for(let i=0;i<7;i++){selected=nextPlaybackDay(selected,window);seen.push(selected);}
- assert.deepEqual(seen,[23,24,25,26,27,28,29,23],
-  'the latest day wraps to the first of the same seven, never to day zero of the 30-day history');
- assert.equal(nextPlaybackDay(3,window),23,'starting outside the seven-day range jumps to its oldest day');
- assert.equal(nextPlaybackDay(1,[]),1,'empty input never changes the selection');
- const js=read('market-width.js'),html=read('index.html');
- assert.match(js,/const loopDays=playbackIndices\(series.keys.length\)/);
- assert.match(js,/listen\(document,'visibilitychange',schedulePlay\)/);
- assert.match(js,/listen\(board,'pointerenter'/);
- assert.match(js,/pauseForInspection\(\);\s*const to=Math.max/,'manual navigation holds playback');
- assert.match(js,/playing=!motion.matches/,'autoplay defaults to running unless reduced motion is requested');
- assert.doesNotMatch(html,/id="marketWidthPlay"/,'no redundant Play button');
- assert.match(js,/PLAY_INTERVAL_MS=7600/,'daily frames need readable dwell time');
- assert.match(js,/DISSOLVE_MS=1300/,'slow dissolve avoids a distracting flicker');
- assert.match(js,/if\(!started\)started=true/,'first visible frame must not jump to the oldest loop day');
- assert.match(js,/dissolveDay\(loopDays\[0\]\)/,'returning from manual history must dissolve, never flash');
- assert.match(js,/previous\.inert=true/,'the crossfade ghost cannot capture keyboard focus');
- assert.match(js,/board\.after\(previous\)/,'old and new snapshots have independent frame geometry');
- const css=read('market-width.css'),home=read('home.css');
- assert.match(css,/\.mw-previous-frame\.is-fading\{opacity:0\}/);
- assert.match(css,/\.mw-map-board\.mw-new-frame\.is-revealed\{/);
- assert.doesNotMatch(css,/transition:left/,'no arbitrary tile motion implying continuity between dates');
- assert.match(home,/border-top:1px solid var\(--h-rule\);border-bottom:1px solid var\(--h-rule\)/,
-  'the top metric rule belongs to the same fine-line system as the rest of the page');
+test('manual windows replace playback and preserve precise dates',()=>{
+ const html=read('index.html'),js=read('market-width.js');
+ assert.doesNotMatch(html,/id="trendMotion"/);
+ assert.doesNotMatch(js,/schedulePlay|setInterval|PLAY_INTERVAL_MS/);
+ for(const n of [1,7,30])assert.ok(html.includes('>'+n+'D</button>'));
+ assert.match(js,/listen\(strip,'pointermove'/);
+ assert.match(js,/fetch\('\/breadth.json'/);
+ assert.match(js,/motion.matches/);
 });
 
 test('Market Breadth uses a shape-preserving 30-day smooth trend, not daily columns',()=>{
@@ -468,8 +386,8 @@ test('editorial cleanup: masthead folio has no top rule and Fig. 1 has no duplic
  const porcelain=read('PORCELAIN_DESIGN_AUDIT.md');
  assert.match(porcelain,/DATA #334EAC/,'historical Porcelain design explicitly defines its blue data color');
  assert.match(porcelain,/FAINTDATA #BAD6EB/,'historical Porcelain design explicitly defines the pale blue');
- assert.match(home,/--h-market-porcelain-data:#334eac/,'light mode restores the original Porcelain DATA pigment');
- assert.match(home,/--h-market-porcelain-data:#bad6eb/,'dark mode restores the original Porcelain --chart pigment');
+ assert.match(home,/--h-market-porcelain-data:#596f61/,'light mode restores the original Porcelain DATA pigment');
+ assert.match(home,/--h-market-porcelain-data:#b6cdbb/,'dark mode restores the original Porcelain --chart pigment');
  assert.match(home,/\.mw-trend-line\{[^}]*stroke:var\(--h-market-porcelain-data\)/);
  assert.match(home,/\.mw-trend-point\{[^}]*fill:var\(--h-market-porcelain-data\)/);
  assert.doesNotMatch(home,/#63bbc8|#8ed4dc|--h-market-celadon/,

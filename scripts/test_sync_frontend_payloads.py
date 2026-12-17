@@ -39,7 +39,7 @@ class FrontendPayloadSyncTests(unittest.TestCase):
             subprocess.run(("git", "clone", str(remote), str(checkout)), check=True, capture_output=True)
             # The real asset pack statically imports guest_preview.mjs at module load time.
             # Include it in the isolated checkout, even when reading only PUBLIC_FILES.
-            for name in ("sync_frontend_payloads.py", "build_jd_shards.mjs", "public_assets.mjs", "guest_preview.mjs", "posting_event_history.py"):
+            for name in ("sync_frontend_payloads.py", "build_jd_shards.mjs", "public_assets.mjs", "guest_preview.mjs", "breadth_windows.mjs", "posting_event_history.py"):
                 target = checkout / "scripts" / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ROOT / "scripts" / name, target)
@@ -68,7 +68,7 @@ class FrontendPayloadSyncTests(unittest.TestCase):
                     continue
                 target = checkout / name
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text("<html></html>" if name == "index.html" else "", encoding="utf-8")
+                target.write_text('<html><link rel="stylesheet" href="styles.css" /></html>' if name == "index.html" else "", encoding="utf-8")
             for name in ("a" * 24 + ".svg", "b" * 24 + ".webp"):
                 asset = checkout / "assets" / "company-logos" / name
                 asset.parent.mkdir(parents=True, exist_ok=True)

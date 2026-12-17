@@ -161,7 +161,7 @@ test('the numbers are a four-column ledger; provenance is a footnote, the folio 
 
 test('one grid: the hero splits 3:1 over the same measure as the four-column ledger', () => {
   const grid = home.slice(home.indexOf('/* ---------- First-screen grid'), home.indexOf('/* ---------- Metric band'));
-  assert.match(grid, /--nj-measure:min\(1016px,calc\(100vw - 79px\)\);/);
+  assert.match(grid, /--nj-measure:min\(1280px,calc\(100vw - 80px\)\);/);
   assert.match(grid, /--nj-title-fs:clamp\(48px,calc\(25\.6px \+ \.0673 \* var\(--nj-measure\)\),94px\);/);
   assert.match(grid, /@media \(min-width:1000px\)\{\s*\.nj-hero-grid,\.nj-hero-grid\[class\],\.nj-masthead-folio\{grid-template-columns:minmax\(0,3fr\) minmax\(0,1fr\)\}/);
   // The panel's foot padding puts the statement's last baseline on the headline's.

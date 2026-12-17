@@ -48,7 +48,7 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
   if(path==='/api/public-preview')return json(preview);
   if(path==='/jobs-index.json')return guest?json({error:'unauthorized'},401):json(document);
   if(path==='/jobs-version.json')return guest?json({error:'unauthorized'},401):json({dataVersion:document.dataVersion});
-  if(path==='/')return route.fulfill({contentType:'text/html',body:html.replace('<html lang="zh-CN">',`<html lang="zh-CN" data-auth-state="${guest?'guest':'authenticated'}">`)});
+  if(path==='/')return route.fulfill({contentType:'text/html',body:html.replace('<html lang="en">',`<html lang="en" data-auth-state="${guest?'guest':'authenticated'}">`)});
   if(path==='/app.js')return route.fulfill({contentType:'application/javascript',body:broken?originalBug(source):source});
   const file=resolve(root,'.'+decodeURIComponent(path));
   if(!file.startsWith(root+'/'))return route.fulfill({status:403,body:''});
@@ -113,7 +113,7 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
    if(guest){
     assert.ok(!requests.includes('/jobs-index.json')&&!requests.includes('/jobs-version.json')&&!requests.includes('/auth/preferences'),'guest never requests protected index or account data');
     assert.ok(state.total<=12);assert.ok(state.loaded<=12);
-    assert.ok((await page.locator('#deskContext').textContent()).includes('预览 '+state.total+' 条'));
+    assert.ok((await page.locator('#deskContext').textContent()).includes('Preview of '+state.total+' ·'));
     const dayTotals=await page.locator('#jobs .day-meta').allTextContents();
     assert.ok(dayTotals.every(text=>Number(text.replace(/\D/g,''))<=state.total),'day counts belong to the sample');
    }else{

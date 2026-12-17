@@ -1,6 +1,7 @@
 /* Homepage interaction acceptance on the real shipped page and canonical data:
    keyboard, touch, date navigation, drill-down, mobile density and overflow,
    tooltip bounds and load timing. Auth endpoints are local fixtures only. */
+import {windows} from './breadth_windows.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,mkdirSync,writeFileSync} from 'node:fs';
 import {resolve,extname} from 'node:path';
@@ -33,6 +34,7 @@ async function open(browser,{width,theme='light',touch=false,reducedMotion='no-p
   const json=body=>route.fulfill({contentType:'application/json',body:JSON.stringify(body)});
   if(path==='/auth/session')return json({enabled:true,user:{id:'interaction-test',name:'Regression'},csrf:'test-only'});
   if(path==='/auth/preferences')return json({userId:'interaction-test',entries:[],cursor:0,more:false,acknowledged:[]});
+  if(path==='/breadth.json')return json(windows(jobIndex));
   if(path==='/jobs-index.json')return json(jobIndex);
   if(path==='/jobs-version.json')return json({dataVersion:jobIndex.dataVersion});
   if(path==='/')return route.fulfill({contentType:'text/html',body:html.replace('<html lang="zh-CN">','<html lang="zh-CN" data-auth-state="authenticated">')});
@@ -73,8 +75,8 @@ async function checkPostingsTitle(page){
   rows:Math.round(h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight)),
   overflow:h.scrollWidth>h.clientWidth+1
  }));
- assert.deepEqual(title,{lines:['New Postings:','A Rolling 30-Day Snapshot'],rows:2,overflow:false},
-  'the colon ends line one and the complete rolling window fits line two');
+ assert.deepEqual(title,{lines:['New postings · 30 days'],rows:1,overflow:false},
+  'the rolling window fits on one line');
 }
 
 async function desktop(browser,engine,theme){
@@ -104,10 +106,10 @@ async function desktop(browser,engine,theme){
   assert.match(editorial.top30Dek,/The dashed diagonal marks parity/);
   assert.match(editorial.top30Dek,/dominant hiring market or a diversified mix/);
   assert.equal(editorial.sparkMeanOverlayCount,0,'New Postings no longer renders a 7-day mean overlay');
-  assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
+  assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(89, 111, 97)':'rgb(182, 205, 187)');
   assert.equal(editorial.stampInk,editorial.marketTrendInk,'update stamp and trend share the Porcelain data colour');
   assert.equal(editorial.dateInk,theme==='light'?'rgb(46, 79, 138)':'rgb(166, 196, 240)');
-  assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its celadon-blue line');
+  assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its sage line');
   assert.ok(density.stats.every(s=>!s.clipped),'no metric is clipped: '+JSON.stringify(density.stats));
   // One grid: the hero's rule, the ledger's columns and the figures' divider share the same lines,
   // and the hero's two columns share a top line and a foot line (baselines measured from glyph boxes).
@@ -217,69 +219,61 @@ async function desktop(browser,engine,theme){
   // Segments always add up to the printed daily count.
   assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#spark .rhythm-point')].every(g=>[...g.querySelectorAll('.rhythm-seg')].reduce((n,s)=>n+Number(s.dataset.count),0)===Number(g.dataset.total))));
 
-  // Fig. 01 crosshair reading matches the plotted right-edge total.
-  const capture=page.locator('#dist .region-hover-capture');await capture.scrollIntoViewIfNeeded();await settle(page);
-  const box=await capture.boundingBox();
-  // The final day owns a full slot at the right edge, not a sub-pixel sliver.
-  const slotPx=await page.evaluate(()=>{const svg=document.querySelector('#dist svg');return Number(document.querySelector('#dist .region-hover-capture').getAttribute('width'))/Number(svg.dataset.dayBins)*svg.getBoundingClientRect().width/svg.viewBox.baseVal.width;});
-  await page.mouse.move(box.x+box.width-slotPx*.45,box.y+box.height/2);
-  t=await tip(page);
-  const finalTotal=await page.evaluate(()=>Number(document.querySelector('#dist svg').dataset.finalTotal));
-  const total=Number((t?.text.match(/Total\s+([\d,]+)/)||[])[1]?.replace(/,/g,''));
-  assert.equal(total,finalTotal,'the right-edge reading equals the plotted cumulative total');
+  // WebKit can truncate fractional pointer coordinates. Use whole screen
+  // pixels from the painted SVG, not a guessed fraction of a 1px day.
+  const capture=page.locator('#dist .region-hover-capture');
+  await capture.scrollIntoViewIfNeeded();await settle(page);
+  const targets=await capture.evaluate(rect=>{
+   const svg=rect.ownerSVGElement,ctm=svg.getScreenCTM(),c=rect.getBoundingClientRect();
+   const screenX=x=>new DOMPoint(x,0).matrixTransform(ctm).x;
+   const right=Number(svg.dataset.plotRight),y=Math.round(c.top+c.height/2);
+   // Read the first point as a control: a hard-coded last-day response must fail.
+   const first=svg.querySelector('.region-spark-hit[data-bin="0"]');
+   const left=Number(first.getAttribute('cx'));
+   const last={guide:right,total:Number(svg.dataset.finalTotal),y};
+   return [
+    {x:Math.floor(screenX(left))-2,guide:left,total:Number(first.dataset.stacked),y},
+    {...last,x:Math.ceil(screenX(right))},
+    {...last,x:Math.ceil(screenX(right))+2}
+   ];
+  });
+  for(const target of targets){
+   await page.mouse.move(target.x,target.y);await settle(page);
+   const reading=await page.evaluate(()=>{
+    const guide=document.querySelector('#dist .region-crosshair');
+    const tip=document.querySelector('.viz-tip:not([hidden])');
+    const row=Array.from(tip?.querySelectorAll('.viz-tip-row')||[]).find(r=>r.querySelector('.viz-tip-key')?.textContent==='Total');
+    return {guide:guide.style.display==='none'?null:Number(guide.getAttribute('x1')),
+     total:Number(row?.querySelector('b')?.textContent.replace(/,/g,'')),title:tip?.querySelector('.viz-tip-title')?.innerText};
+   });
+   const where=JSON.stringify({engine,theme,target,reading});
+   assert.match(reading.title||'',/^Open roles posted by /,where);
+   assert.equal(reading.guide,target.guide,'crosshair matches the plotted date: '+where);
+   assert.equal(reading.total,target.total,'tooltip matches the plotted cumulative total: '+where);
+  }
   await page.mouse.move(0,0);
 
-  // Seven-day Market Breadth auto-loop: visible, no transport control;
-  // the full 30-day history remains manually navigable.
-  const mw=await page.evaluate(()=>({key:document.getElementById('marketWidthDate').getAttribute('aria-label'),days:document.querySelectorAll('.mw-strip-day').length}));
-  assert.equal(mw.days,30);
-  assert.equal(await page.locator('#marketWidthPlay').count(),0);
-  await page.locator('.ac-col-market').scrollIntoViewIfNeeded();
-  await page.waitForFunction(()=>document.getElementById('marketWidthMap').classList.contains('is-playing'),null,{timeout:7000});
   const selectedDay=()=>page.evaluate(()=>[...document.querySelectorAll('.mw-strip-day')].findIndex(b=>b.classList.contains('is-selected')));
+  assert.equal(await page.locator('.mw-strip-day').count(),30);
+  await page.locator('.ac-col-market').scrollIntoViewIfNeeded();
   const initial=await selectedDay();
-  assert.ok(initial>=23&&initial<=29,'autoplay uses only the latest seven dates');
-  if((engine==='chromium'&&theme==='light')||(engine==='webkit'&&theme==='dark')){
-   await page.locator('.ac-col-market').screenshot({path:resolve(out,`market-breadth-autoplay-${engine}-1280-${theme}.png`),animations:'disabled'});
+  assert.ok(initial>=0);
+  const height=await page.locator('#marketWidthMap').evaluate(e=>e.offsetHeight);
+  for(const span of [7,30,1]){
+   const target=page.locator('#periods button').filter({hasText:new RegExp('^'+span+'D$')});
+   await target.click();
+   await page.waitForFunction(n=>document.querySelector('#periods [aria-pressed=true]').textContent===n+'D',span);
+   assert.equal(await selectedDay(),initial);
+   assert.equal(await page.locator('#marketWidthMap').evaluate(e=>e.offsetHeight),height);
   }
-  await page.mouse.move(0,0);
-  if(engine==='chromium'&&theme==='light'){
-   const before=await selectedDay();
-   await page.waitForFunction(()=>!!document.querySelector('.mw-previous-frame'),null,{timeout:13000});
-   const dissolve=await page.evaluate(()=>{
-    const ghost=document.querySelector('.mw-previous-frame');
-    return {inert:ghost.inert,hidden:ghost.getAttribute('aria-hidden'),
-     duration:parseFloat(getComputedStyle(ghost).transitionDuration),
-     nodes:ghost.querySelectorAll('.mw-tile').length,
-     live:document.querySelectorAll('#marketWidthMap > .mw-tile').length,
-     boardHeight:document.getElementById('marketWidthMap').getBoundingClientRect().height};
-   });
-   assert.ok(dissolve.inert&&dissolve.hidden==='true',
-    'previous frame must never intercept mouse or keyboard input');
-   assert.ok(dissolve.duration>=1.2,'frames should dissolve slowly, not flash');
-   assert.equal(dissolve.nodes,18,'the old mosaic stays fully intact during the transition');
-   assert.equal(dissolve.live,18,'the next mosaic also keeps all 18 live institutions');
-   assert.ok(dissolve.boardHeight>=280,'autoplay must not resize the board');
-   await page.waitForFunction(previous=>{
-    const day=[...document.querySelectorAll('.mw-strip-day')].findIndex(b=>b.classList.contains('is-selected'));
-    return day!==previous&&day>=23&&day<=29;
-   },before,{timeout:13000});
-   assert.equal(await selectedDay(),before===29?23:before+1,'automatic day switch follows seven-day sequence');
-   assert.equal(Number(await page.locator('.mw-trend-indicator').getAttribute('data-day')),await selectedDay(),
-    'moving point and current date are synchronized in auto playback');
-   await page.waitForFunction(()=>!document.querySelector('.mw-previous-frame'),null,{timeout:4000});
-  }
+  await page.locator('.ac-col-market').screenshot({path:resolve(out,`market-breadth-static-${engine}-1280-${theme}.png`),animations:'disabled'});
   await page.locator('.mw-strip-day').nth(5).click();
   assert.equal(await selectedDay(),5,'manual strip accesses older dates');
   await page.locator('#marketWidthNext').click();
   assert.equal(await selectedDay(),6,'date arrows remain usable');
   assert.equal(await page.locator('#marketWidthMap').evaluate(el=>el.classList.contains('is-playing')),false,'inspection holds the loop');
-  if(engine==='chromium'&&theme==='light'){
-   await page.mouse.move(0,0);
-   await page.waitForFunction(()=>document.getElementById('marketWidthMap').classList.contains('is-playing'),null,{timeout:16000});
-   assert.ok((await selectedDay())>=23,'automatic loop resumes after idle inspection');
-  }
-
+  await page.waitForTimeout(1600);
+  assert.equal(await selectedDay(),6,'date remains stationary after manual inspection');
   // Top 30: opening it is remembered across visits.
   await page.locator('#top50Toggle').click();
   assert.equal(await page.locator('#top50').isHidden(),false);
@@ -287,8 +281,18 @@ async function desktop(browser,engine,theme){
   await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&document.querySelector('#top50 .bubble-row'),null,{timeout:30000});
   assert.equal(await page.locator('#top50').isHidden(),false,'an opened Top 30 stays open on the next visit');
   assert.equal(await page.locator('#top50Toggle').getAttribute('aria-expanded'),'true');
+  await page.evaluate(()=>document.fonts.ready);await settle(page);
+  const labels=await page.locator('#top50 .bubble-company').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
+  assert.ok(labels.length>0&&labels.length<30);
+  labels.forEach((a,i)=>labels.slice(i+1).forEach(b=>assert.ok(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top,'persistent labels must not overlap')));
+  await page.locator('#top50 .chart-view').click();
+  assert.equal(await page.locator('#top50 table').isVisible(),true);
+  assert.equal(await page.locator('#top50 tbody tr').count(),30);
+  await page.locator('#top50 .chart-view').click();
   // Keyboard focus shows exact numbers; Enter drills into the institution.
-  const bubble=page.locator('#top50 .bubble-row').last();await bubble.scrollIntoViewIfNeeded();
+  // Keep the previous table toggle click from hovering over a moving SVG.
+  await page.mouse.move(0,0);
+  const bubble=page.locator('#top50 .bubble-row').last();await bubble.scrollIntoViewIfNeeded();await settle(page);
   await bubble.focus();
   t=await tip(page);const company=await bubble.getAttribute('data-company');
   assert.ok(t&&t.text.includes(company)&&/Active roles/.test(t.text),'focused bubble shows its exact numbers');
@@ -326,7 +330,7 @@ async function desktop(browser,engine,theme){
 
   await page.screenshot({path:resolve(out,`${engine}-${width}-${theme}.png`)});
   assert.equal(errors.length,0,errors.join('\n'));
-  evidence.push({engine,width,theme,timing,marketWidthDefault:mw.key});
+  evidence.push({engine,width,theme,timing,marketWidthDefault:initial});
  }finally{await context.close();}
 }
 
@@ -392,10 +396,10 @@ async function phone(browser,engine,theme){
   assert.equal(await page.locator('.nj-browse-roles').getAttribute('href'),'#roles');
   assert.equal(await page.locator('#marketWidthPlay').count(),0);
   await page.locator('.ac-col-market').scrollIntoViewIfNeeded();
-  await page.waitForFunction(()=>document.getElementById('marketWidthMap').classList.contains('is-playing'),null,{timeout:7000});
+  assert.equal(await page.locator('#marketWidthMap.is-playing').count(),0);
   const day=await page.evaluate(()=>[...document.querySelectorAll('.mw-strip-day')].findIndex(b=>b.classList.contains('is-selected')));
-  assert.ok(day>=23&&day<=29,'touch autoplay uses latest seven days');
-  if(engine==='webkit'&&theme==='dark')await page.locator('.ac-col-market').screenshot({path:resolve(out,'market-breadth-autoplay-webkit-390-dark.png'),animations:'disabled'});
+  assert.ok(day>=23&&day<=29,'initial date is recent');
+  if(engine==='webkit'&&theme==='dark')await page.locator('.ac-col-market').screenshot({path:resolve(out,'market-breadth-static-webkit-390-dark.png'),animations:'disabled'});
   await page.locator('.mw-strip-day').nth(5).tap();
   assert.equal(await page.evaluate(()=>[...document.querySelectorAll('.mw-strip-day')].findIndex(b=>b.classList.contains('is-selected'))),5);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1));
@@ -639,7 +643,7 @@ async function mobileDisclosure(browser,engine){
   assert.deepEqual((await request).postDataJSON(),{jobId:await card.getAttribute('data-id')});
   const brief=card.locator('.ri');
   await brief.waitFor();
-  for(const label of ['岗位本质','业务条线','核心职能','核心职责','团队管理','职位价值','岗位风险'])assert.ok((await brief.innerText()).includes(label),label);
+  for(const label of ['Role overview','Business line','Core function','Key responsibilities','Team management','Career value','Role risks'])assert.ok((await brief.innerText()).includes(label),label);
   assert.ok(await brief.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   await card.locator('.ri-value summary').tap();
   await card.locator('.ri-value blockquote').waitFor();
@@ -789,17 +793,15 @@ async function boardShortcuts(browser,engine,width){
   await page.waitForSelector('#marketWidthMap .mw-tile');
   // Reopening the board moves the #roles fragment by more than one screen.
   // Bring both controls into view before dispatching real pointer events.
-  const pause=page.locator('#trendMotion'),prev=page.locator('#marketWidthPrev');
-  await pause.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  const prev=page.locator('#marketWidthPrev');
+  await prev.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
   await waitScrollRest(page);
   const activate=control=>width<=720?control.tap():control.click();
-  await activate(pause);
+  assert.equal(await page.locator('#trendMotion').count(),0);
   const device=engine+' '+width;
-  assert.equal(await pause.getAttribute('aria-pressed'),'true',device+' pause should activate');
   const date=page.locator('#marketWidthDate'),before=await date.innerText();
   await activate(prev);
   assert.notEqual(await date.innerText(),before,device+' previous day should change the date');
-  assert.equal(await pause.getAttribute('aria-pressed'),'true',device+' inspection should preserve pause');
   assert.ok(await page.evaluate(()=>!document.getElementById('marketWidthMap').classList.contains('is-playing')));
   assert.deepEqual(errors,[]);
   evidence.push({engine,width,case:'board-shortcuts',timing});
@@ -823,7 +825,7 @@ async function rolesPalette(browser,engine,theme){
   const idle=await appearance('#age');
   if(theme==='dark'){
    assert.deepEqual(all,['rgb(19, 35, 51)','rgb(232, 226, 214)'],'dark "all" selection is warm paper, not pale blue');
-   assert.equal(await page.locator('#totop').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(34, 54, 74)','dark corner action is a raised night surface');
+   assert.equal(await page.locator('#totop').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(26, 43, 58)','dark corner action is a raised night surface');
   }
   assert.notDeepEqual(all,idle,'market selection is visible beyond text weight');
   await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
@@ -847,16 +849,19 @@ async function rolesPalette(browser,engine,theme){
   await page.locator('#age').selectOption('0-6');
   const selection=await appearance('#age');
   assert.deepEqual(selection,theme==='light'
-    ?['rgb(138, 101, 32)','rgba(185, 138, 47, 0.1)']
-    :['rgb(229, 189, 104)','rgba(116, 95, 60, 0.58)'],'ordinary filter selection matches the verified pre-10:02 ink and fill');
+    ?['rgb(51, 78, 172)','rgba(51, 78, 172, 0.1)']
+    :['rgb(176, 199, 255)','rgba(176, 199, 255, 0.16)'],'ordinary filter selection uses the interaction accent');
   assert.notDeepEqual(selection,idle);
   assert.notDeepEqual(selection,all,'ordinary filters do not borrow market colors');
+  await page.locator('#listOptions').click();
   await page.locator('#densityToggle').click();
   assert.deepEqual(await appearance('#densityToggle'),selection);
+  await page.locator('#listOptions').click();
   await page.locator('#kwToggle').click();
   assert.deepEqual(await appearance('#kwToggle'),selection);
   await page.locator('#kwInput').fill('example filter');
   await page.locator('#kwInput').press('Enter');
+  await page.locator('#listOptions').click();
   await page.locator('#kwToggle').click();
   assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'false');
   assert.deepEqual(await appearance('#kwToggle'),selection,'applied keywords show as active even after collapse');

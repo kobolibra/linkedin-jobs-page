@@ -1,3 +1,5 @@
+@layer tokens, base, layout, components, utilities;
+@layer components {
 /* Next Journey / account utility v3.
    Single outline glyph in masthead; identity lives inside the popover. */
 .account-host .header-utility{gap:4px;align-items:center}
@@ -7,7 +9,7 @@
 .account-host .header-utility .account-trigger:hover,.account-host .header-utility .account-trigger[aria-expanded="true"]{background:var(--surface-2);box-shadow:none}
 .account-host .header-utility .account-person-icon{display:block;width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .account-host .header-utility .account-trigger:focus-visible,.account-host .header-utility .account-panel button:focus-visible{outline:2px solid var(--nj-accent,#527b91);outline-offset:2px}
-.account-host .header-utility .account-panel{box-sizing:border-box;top:49px;right:0;width:304px;max-width:calc(100vw - 24px);padding:21px 20px 13px;border:1px solid var(--nj-rule,var(--line));border-radius:10px;background:var(--surface);box-shadow:0 16px 48px #0d26331e,0 2px 8px #0d263309;z-index:100}
+.account-host .header-utility .account-panel{box-sizing:border-box;top:49px;right:0;width:304px;max-width:calc(100vw - 24px);padding:21px 20px 13px;border:1px solid var(--nj-rule,var(--line));border-radius:3px;background:var(--surface);box-shadow:0 16px 48px #0d26331e,0 2px 8px #0d263309;z-index:100}
 .account-identity{display:flex;align-items:center;gap:12px;padding:0 0 17px;margin-bottom:14px;border-bottom:1px solid var(--nj-rule,var(--line));min-width:0}
 .account-panel-monogram{box-sizing:border-box;display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:6px;background:var(--nj-ink,#19364b);color:var(--surface,#fff);font:600 16px/1 var(--sans,system-ui)}
 [data-theme="dark"] .account-panel-monogram{background:var(--nj-ink,#e5e9ec);color:#10273b}
@@ -21,3 +23,5 @@
 .account-host .header-utility .account-panel .account-logout{border-top:1px solid var(--nj-rule,var(--line));border-radius:0;margin-top:8px;padding-top:14px}
 @media(max-width:720px){.account-host .header-utility .account-trigger{flex-basis:40px;width:40px;height:40px;min-height:40px}.account-host .header-utility .account-panel{top:48px;right:0}.account-host .header-utility .account-control::before{margin-left:1px;margin-right:3px}}
 @media(prefers-reduced-motion:reduce){.account-host .header-utility .account-trigger,.account-host .header-utility .account-panel button{transition:none}}
+
+}

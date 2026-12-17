@@ -1,3 +1,5 @@
+@layer tokens, base, layout, components, utilities;
+@layer components {
 /* Market Breadth — quiet analytical editorial, consistent with density and
    rolling-trend charts. Layout remains two aligned columns, not a floating card. */
 .analytics-card > .analytics-left{min-width:0;grid-column:1;display:grid;grid-template-rows:minmax(0,1.85fr) minmax(0,1fr)}
@@ -18,10 +20,10 @@
 .analytics-card > .ac-col-market {
   position:relative;grid-column:2;display:flex;flex-direction:column;
   min-width:0;min-height:0;padding:21px 20px 18px;
-  border-left:1px solid var(--viz-rule)!important;
+  border-left:1px solid var(--viz-rule);
   --mw-quiet:var(--viz-quiet);--mw-ink:var(--viz-secondary);
   --mw-rule:var(--viz-rule);--mw-map-ground:var(--surface);
-  --mw-ramp-light:#d8e0f4;--mw-ramp-deep:#9badd7;
+  --mw-ramp-light:#e4eae4;--mw-ramp-deep:#96b4a3;
   /* Absence is the softest, low-chroma porcelain of the SAME indigo ramp,
      rather than an unrelated gray rectangle or a fourth data category. */
   --mw-zero:color-mix(in oklab,var(--mw-ramp-light) 34%,var(--mw-map-ground));
@@ -32,11 +34,11 @@
 [data-theme="dark"] .analytics-card > .ac-col-market {
   --mw-map-ground:var(--surface);
   --mw-zero-ink:#d1ddec;
-  --mw-ramp-light:#58688b;--mw-ramp-deep:#465779;
+  --mw-ramp-light:#46665c;--mw-ramp-deep:#364c49;
   --mw-active-ink:var(--ink);--mw-accent:var(--ink);
 }
 .analytics-card > .ac-col-market h3 {
-  margin:0!important;color:var(--mw-ink);
+  margin:0;color:var(--mw-ink);
   font:600 12px/1.45 var(--sans);letter-spacing:.015em;
   text-transform:none;text-wrap:balance;
 }
@@ -49,7 +51,7 @@
 .mw-tabs {
   box-sizing:border-box;display:inline-flex;align-items:center;
   flex:none;gap:2px;height:35px;padding:3px;
-  border:0;border-radius:7px;background:var(--glass-light);
+  border:0;border-radius:7px;background:var(--surface);
 }
 .mw-tab {
   appearance:none;flex:none;min-width:38px;height:28px;padding:5px 10px;
@@ -59,10 +61,10 @@
 }
 .mw-tab.active {
   color:var(--ink);font-weight:700;
-  background:color-mix(in srgb,var(--ink) 8%,var(--glass-light));
+  background:color-mix(in srgb,var(--ink) 8%,var(--surface));
 }
 [data-theme="dark"] .mw-tab.active {
-  background:color-mix(in srgb,var(--ink) 12%,var(--glass-light));
+  background:color-mix(in srgb,var(--ink) 12%,var(--surface));
 }
 .mw-tab:not(.active):hover {background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink)}
 .mw-encoding {
@@ -222,7 +224,7 @@
   .analytics-left .spark {display:block}
   .analytics-card > .ac-col-market {
     grid-column:1;padding:18px 15px 17px;
-    border-left:0!important;border-top:1px solid var(--mw-rule)!important;
+    border-left:0;border-top:1px solid var(--mw-rule);
   }
   .analytics-card > .ac-col-market h3 {font-size:12px}
   .mw-topline {gap:7px;margin-bottom:12px}
@@ -253,3 +255,9 @@
   .mw-detail {right:15px;bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){.mw-tile-face{transition:none}}
+
+}
+@layer components{
+ .mw-tile.is-micro .mw-tile-face{padding:0}
+ .mw-tile.is-micro .mw-tile-lockup[hidden]{display:none}
+}

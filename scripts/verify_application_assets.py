@@ -51,16 +51,31 @@ def _expected_public_total(index):
 # Keep the page reference and byte checks on the same manifest.
 RELEASE_PAGES = {
     '/': ('index.html', (
-        'job-applications.js', 'job-applications.css', 'calendar-date.js', 'app.js',
-        'employer-mode.js', 'next-journey-masthead.css', 'account.js', 'home.css',
+        'job-applications.js', 'porcelain.css', 'calendar-date.js', 'app.js',
+        'employer-mode.js', 'account.js', 'locale.js', 'top30-layout.js', 'company-logos.js', 'cn-city-map.js',
         'list-view.js', 'salary-display.js', 'market-width.js', 'guestbook.js',
     )),
-    '/about': ('about.html', ('about.css', 'about.js')),
+    '/about': ('about.html', ('about.css', 'about.js', 'locale.js')),
 }
 
 
+def homepage_release(root):
+    """Reproduce the ordered public CSS bundle independently of the Worker."""
+    html = (root / 'index.html').read_text('utf-8')
+    sheets = []
+
+    def link(match):
+        sheets.append((root / match[1]).read_bytes())
+        return '<link rel="stylesheet" href="/porcelain.css?v=1" />' if len(sheets) == 1 else ''
+
+    html = re.sub(r'<link rel="stylesheet" href="/?([\w-]+\.css)[^"]*" />', link, html)
+    if not sheets:
+        raise RuntimeError('Missing homepage styles')
+    return html, b'\n'.join(sheets)
+
+
 def verify_page(root, route, document, assets):
-    local = (root / document).read_text('utf-8')
+    local = homepage_release(root)[0] if route == '/' else (root / document).read_text('utf-8')
     with urlopen(request(ORIGIN + route), timeout=20) as response:
         if response.status != 200:
             raise RuntimeError(f'Production page is unavailable: {route}')
@@ -90,7 +105,7 @@ def _verify():
     # A pinned literal asset version caused a false failure after the date fix.
     tracked_assets = dict.fromkeys(name for _, assets in RELEASE_PAGES.values() for name in assets)
     for name in tracked_assets:
-        expected = (root / name).read_bytes()
+        expected = homepage_release(root)[1] if name == 'porcelain.css' else (root / name).read_bytes()
         digest = hashlib.sha256(expected).hexdigest()
         with urlopen(request(f'{ORIGIN}/{name}?verify={digest}'), timeout=20) as response:
             actual = hashlib.sha256(response.read()).hexdigest()

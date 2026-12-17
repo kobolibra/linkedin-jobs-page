@@ -13,7 +13,7 @@ function write(root, path, data) {
 }
 function fixture() {
   const root = mkdtempSync(join(tmpdir(),'public-assets-'));
-  for (const name of PUBLIC_FILES) write(root,name,name==='index.html'?'<script src="app.js?v=1"></script><img src="'+logo+'">':'');
+  for (const name of PUBLIC_FILES) write(root,name,name==='index.html'?'<link rel="stylesheet" href="styles.css?v=1" /><script src="app.js?v=1"></script><img src="'+logo+'">':'');
   const index = {jobs:[{title:'Analyst',link:'https://www.linkedin.com/jobs/view/12345',hasJd:true}],companyLogos:{acme:logo},companyLogoFallback:logo};
   write(root,'jobs-index.json',JSON.stringify(index));write(root,'company-logos.json',JSON.stringify({acme:logo}));
   write(root,logo,'<svg xmlns="http://www.w3.org/2000/svg"></svg>');
@@ -31,7 +31,13 @@ test('both public deployments contain only browser assets, unchanged JD and work
   const out=join(root,'public-assets');
   for(const name of ['worker.js','account-auth.mjs','account-preferences.mjs','migrations/0001_accounts.sql','migrations/0002_account_sync.sql','jobs.json','jobs-details.json','pv.json','data','scripts','server-new.js','app.js.map','assets/private.py','assets/.env.svg'])assert.equal(isPublicAsset(name),false,name);
   assert.equal(readdirSync(out).includes('worker.js'),false);
-  for(const name of PUBLIC_FILES.concat([logo,'avatars/backgrounds/public.jpg','jd-parts/'+jdShard('ln:12345')+'.json']))assert.deepEqual(readFileSync(join(out,name)),readFileSync(join(root,name)),name);
+  for(const name of PUBLIC_FILES.concat([logo,'avatars/backgrounds/public.jpg','jd-parts/'+jdShard('ln:12345')+'.json'])){
+    if(name==='index.html'){
+      const expected=readFileSync(join(root,name),'utf8').replace('styles.css?v=1','/porcelain.css?v=1');
+      assert.equal(readFileSync(join(out,name),'utf8'),expected);
+      assert.deepEqual(readFileSync(join(out,'porcelain.css')),readFileSync(join(root,'styles.css')));
+    }else assert.deepEqual(readFileSync(join(out,name)),readFileSync(join(root,name)),name);
+  }
   write(out,'jobs.json','stale previous export');buildPublicAssets(root);assert.equal(readdirSync(out).includes('jobs.json'),false);
 });
 test('the predeploy gate rejects injected source, raw data, archives and source maps',t=>{

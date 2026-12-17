@@ -1,3 +1,5 @@
+@layer tokens, base, layout, components, utilities;
+@layer components {
 /* =====================================================================
    Fig. 05 · Citywalk
    One figure on the homepage grid. A ledger of four figures; the map in
@@ -12,14 +14,14 @@
 .analytics-card > .ac-col-cn-map{
   grid-column:1 / -1;
   --cm-land:#e5e9e8;--cm-border:var(--h-panel,#fbfcfb);
-  --cm-data:var(--r-cn-bar,#c9726c);--cm-rim:var(--r-cn-dot,#b4463f);--cm-ink:var(--r-cn-ink,#a13b38);
+  --cm-data:var(--r-cn-bar,#ba5d57);--cm-rim:var(--r-cn-dot,#b4463f);--cm-ink:var(--r-cn-ink,#a13b38);
   --cm-tint:color-mix(in srgb,var(--cm-data) 22%,var(--cm-land));
   --cm-bleed:24px;
 }
 [data-theme="dark"] .analytics-card > .ac-col-cn-map{--cm-land:#273b4b}
 .cn-map-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .cn-map-head .top50-toggle{flex:0 0 auto}
-#cnCityMap[hidden]{display:none!important}
+#cnCityMap[hidden]{display:none}
 
 /* Ledger: four equal columns that bleed to the panel edges, so each divider
    falls on a quarter of the figure, as in the masthead's numbers. */
@@ -197,4 +199,6 @@ body.anim .cn-map-stage.is-entering .cn-map-city-marks{animation:cn-map-fade .3s
 @media (prefers-reduced-motion:reduce){
   .cn-map-city,.cn-map-bubble,.cn-map-rank,.cn-map-rank-chevron{transition:none}
   .cn-map-stage.is-entering .cn-map-bubble,.cn-map-stage.is-entering .cn-map-city-marks{animation:none}
+}
+
 }

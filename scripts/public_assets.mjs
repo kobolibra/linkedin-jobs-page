@@ -1,4 +1,4 @@
-import {cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync} from 'node:fs';
+import {writeFileSync,cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync} from 'node:fs';
 import {relative, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {buildGuestPreview} from './guest_preview.mjs';
@@ -6,14 +6,14 @@ import {buildGuestPreview} from './guest_preview.mjs';
 // Only browser assets belong in the Worker static asset bundle.
 // Worker entry points, provider rules, build inputs and repository metadata stay private.
 export const PUBLIC_FILES = [
-  'preview-index.json', 'auth-guest.js', 'auth-guest.css', 'guest-resume.js', 'auth-login-design.css', 'account.js', 'account-sync.js', 'auth-login.js', 'auth.css', 'account-identity.css', 'login.html', 'privacy.html', 'about.html', 'about.css', 'about.js',
+  'preview-index.json', 'auth-guest.js', 'auth-guest.css', 'guest-resume.js', 'auth-login-design.css', 'account.js', 'account-sync.js', 'auth-login.js', 'auth.css', 'account-identity.css', 'login.html', 'privacy.html', 'about.html', 'about.css', 'about.js','locale.js','breadth.json',
   'site.webmanifest', 'favicon.ico', 'apple-touch-icon.png', 'index.html', '_headers', 'jobs-index.json', 'jobs-version.json', 'company-logos.json',
   'cn-city-map.js', 'cn-city-map.css', 'market-width.js', 'market-width.css', 'assets/maps/cn-cities.json', 'assets/maps/NOTICE.txt',
   'calendar-date.js', 'employer-mode.js', 'job-store.js', 'list-query.js', 'list-view.js', 'job-applications.js', 'job-applications.css',
   'app.js', 'company-insight.js', 'company-logos.js', 'editorial-mapping.js',
   'guestbook.js', 'row-fixes.js', 'row-hover.js', 'salary-display.js', 'top30-layout.js',
   'ui-refinement.js', 'visitor-count.js', 'layout-fixes.css', 'styles-company.css',
-  'styles-cursor.css', 'styles-list.css', 'styles-refinement.css', 'styles.css', 'next-journey-masthead.css', 'home.css',
+  'styles-list.css', 'styles-refinement.css', 'styles.css', 'next-journey-masthead.css', 'home.css',
 ];
 const optional = new Set(['CNAME', 'robots.txt', 'sitemap.xml', '.nojekyll']);
 const roots = new Set(PUBLIC_FILES);
@@ -26,7 +26,7 @@ const secrets = [
 ];
 
 export function isPublicAsset(path) {
-  if (roots.has(path) || optional.has(path)) return true;
+  if (path==='porcelain.css'||roots.has(path) || optional.has(path)) return true;
   if (path.includes('\\') || path.split('/').some(p => !p || p.startsWith('.'))) return false;
   return /^jd-parts\/[a-f0-9]{2}\.json$/.test(path)
     || /^(?:assets|avatars)\/[^\s]+\.(?:webp|svg|png|jpe?g|gif|avif|ico|woff2?|ttf|otf)$/i.test(path);
@@ -114,6 +114,16 @@ export function buildPublicAssets(source = '.', destination = 'public-assets') {
     mkdirSync(resolve(target, '..'), {recursive: true});
     cpSync(resolve(root, name), target);
   }
+  const page=resolve(output,'index.html');
+  const sources=[];
+  const html=readFileSync(page,'utf8').replace(/<link rel="stylesheet" href="\/?([\w-]+\.css)[^"]*" \/>/g,(_,name)=>{
+    if(!roots.has(name))throw Error('Unlisted stylesheet '+name);
+    sources.push(readFileSync(resolve(output,name),'utf8'));
+    return sources.length===1?'<link rel="stylesheet" href="/porcelain.css?v=1" />':'';
+  });
+  if(!sources.length)throw Error('Empty homepage stylesheet');
+  writeFileSync(resolve(output,'porcelain.css'),sources.join('\n'));
+  writeFileSync(page,html);
   return verifyPublicAssets(output);
 }
 

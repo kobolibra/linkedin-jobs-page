@@ -1,3 +1,5 @@
+@layer tokens, base, layout, components, utilities;
+@layer components {
 /* Next Journey editorial masthead. Scoped to the area above .stats only. */
 :root {
   --nj-ink:#1f2b35; --nj-body:#344854; --nj-secondary:#536b78;
@@ -208,3 +210,5 @@
 }
 @media(prefers-reduced-motion:reduce){#headerTools .nj-about-link,#headerTools select{transition:none}}
 @media print{#headerTools{display:none}}
+
+}

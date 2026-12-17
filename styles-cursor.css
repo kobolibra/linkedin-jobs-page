@@ -1,9 +1,0 @@
-/* Keep the system's basic arrow on every page surface and control.
-   Only cursor appearance is overridden; input and click behavior is unchanged. */
-html,
-body,
-body *,
-body *::before,
-body *::after {
-  cursor: default !important;
-}
