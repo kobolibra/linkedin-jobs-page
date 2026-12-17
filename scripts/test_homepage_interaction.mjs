@@ -19,6 +19,10 @@ async function open(browser,{width,theme='light',touch=false,reducedMotion='no-p
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,colorScheme:theme,locale:'zh-CN',timezoneId:'Asia/Shanghai',hasTouch:touch,isMobile:touch&&width<=720,reducedMotion});
  await context.addInitScript(t=>{try{localStorage.setItem('theme',t);}catch{}},theme);
  const page=await context.newPage(),errors=[];
+ // A stateful local account fixture: write -> read -> acknowledge mirrors
+ // the real sync contract, so late account events cannot erase seeded UI state.
+ const preferenceRows=new Map(),preferenceOps=new Set();
+ let preferenceRevision=0;
  page.on('pageerror',e=>errors.push(e.message));
  page.on('console',m=>{if(m.type()==='error'&&m.text().includes('[jobs]'))errors.push(m.text());});
  await context.route('**/*',route=>{
@@ -42,7 +46,21 @@ async function open(browser,{width,theme='light',touch=false,reducedMotion='no-p
   }
   if(path==='/auth/providers')return json({enabled:true,providers:['google']});
   if(path==='/auth/session')return json({enabled:true,user:{id:'interaction-test',name:'Regression'},csrf:'test-only'});
-  if(path==='/auth/preferences')return json({userId:'interaction-test',entries:[],cursor:0,more:false,acknowledged:[]});
+  if(path==='/auth/preferences'){
+   if(route.request().method()==='POST'){
+    const operations=route.request().postDataJSON()?.operations||[];
+    for(const operation of operations){
+     const {id,kind,item,present}=operation;
+     if(preferenceOps.has(id))continue;
+     preferenceOps.add(id);
+     preferenceRows.set(JSON.stringify([kind,item]),{kind,item,present,revision:++preferenceRevision});
+    }
+    return json({userId:'interaction-test',acknowledged:operations.map(row=>row.id)});
+   }
+   const since=Number(url.searchParams.get('since')||0);
+   const entries=[...preferenceRows.values()].filter(row=>row.revision>since).sort((a,b)=>a.revision-b.revision);
+   return json({userId:'interaction-test',entries,cursor:entries.at(-1)?.revision||since,more:false});
+  }
   if(path==='/breadth.json')return json(windows(jobIndex));
   if(path==='/jobs-index.json')return json(jobIndex);
   if(path==='/jobs-version.json')return json({dataVersion:jobIndex.dataVersion});
@@ -1059,11 +1077,14 @@ async function localizedSavedAndExclusions(browser,engine){
   assert.equal(await kw.getAttribute('aria-label'),'Hide jobs by title keyword');
   await page.locator('#kwClear').click();
   await page.waitForFunction(()=>listRuntime.view.rows.length===2);
-  await page.evaluate(()=>{
-   for(let i=0;i<16;i++)blockedKw.add('unmatched-keyword-test-'+i);
-   renderKw();
-  });
-  await page.waitForFunction(()=>document.getElementById('kwToggle').textContent.includes('Hide jobs by keyword (16)'));
+  // Use the same form and account operations as a real user. Do not write
+  // to the transient render set: the account sync will legitimately replace it.
+  for(let i=0;i<16;i++){
+   await field.fill('unmatched-keyword-test-'+i);
+   await field.press('Enter');
+  }
+  await page.evaluate(()=>window.AccountPreferences.flush());
+  await page.waitForFunction(()=>window.AccountPreferences.snapshot().blockedKw.length===16&&document.getElementById('kwToggle').textContent.includes('Hide jobs by keyword (16)'));
   for(const width of [320,390,721]){
    await page.setViewportSize({width,height:900});
    await page.evaluate(()=>document.fonts.ready);await settle(page);
