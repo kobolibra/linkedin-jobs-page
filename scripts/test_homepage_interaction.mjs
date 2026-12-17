@@ -929,6 +929,32 @@ async function continuationDividers(browser,engine,theme){
  }finally{await context.close();}
 }
 
+async function bilingualMasthead(browser,engine){
+ const {context,page,errors,timing}=await open(browser,{width:1280});
+ try{
+  const read=()=>page.evaluate(()=>{
+   const h=document.querySelector('.nj-title'),panel=document.querySelector('.nj-market-panel'),ink=document.createRange();
+   ink.selectNodeContents(h);
+   return {title:h.textContent,gap:panel.getBoundingClientRect().left-Math.max(...Array.from(ink.getClientRects(),r=>r.right)),
+    chart:document.querySelector('.region-spark-hit').getAttribute('aria-label'),
+    visits:document.querySelector('#busuanzi_value_site_pv').getAttribute('aria-label')};
+  });
+  const english=await read();
+  assert.doesNotMatch(english.chart+english.visits,/[\p{Script=Han}]/u);
+  await page.locator('#language').click();
+  for(const width of [1024,1200,1280]){
+   await page.setViewportSize({width,height:900});
+   await page.evaluate(()=>document.fonts.ready);await settle(page);
+   const state=await read();
+   assert.match(state.title,/金融机构在哪里招聘/);
+   assert.match(state.chart,/截至/);
+   assert.ok(state.gap>=15,engine+' '+width+' Chinese headline crosses into coverage: '+JSON.stringify(state));
+  }
+  assert.deepEqual(errors,[]);
+  evidence.push({engine,width:1280,case:'bilingual-masthead',timing});
+ }finally{await context.close();}
+}
+
 const engines=(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',');
 for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>engines.includes(name))){
  const browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
@@ -941,6 +967,7 @@ for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>en
    await continuationDividers(browser,engine,theme);
   }
   if(!process.env.ROLES_READER_ONLY){
+   await bilingualMasthead(browser,engine);
    for(const theme of ['light','dark'])await desktop(browser,engine,theme);
    for(const theme of ['light','dark'])await phone(browser,engine,theme);
    await narrowPlayback(browser,engine);

@@ -191,8 +191,8 @@ Direct mode|直招模式
 Agency mode|中介模式
 Sign in|登录
 The Hiring Landscape|金融招聘动态
-Where finance|金融业，
-is hiring|正在何处招聘
+Where finance|金融机构
+is hiring|在哪里招聘
 .|？
 Market Coverage|市场覆盖
 Active Roles|有效职位
@@ -309,6 +309,11 @@ Switch to light mode|切换至亮色
 Site navigation|网站导航
 Key metrics|核心数据
 Loading visit count|访问数加载中
+Visit count unavailable|统计服务暂不可用，尚未取得访问总数
+Next Journey · home|Next Journey · 首页
+Recruitment mode|招聘范围
+Change the scope of all job data and charts|切换全部职位数据及图表的统计范围
+Market coverage|市场覆盖
 Top 30 institutions by number of roles|职位数量最多的 30 家公司
 Page actions|页面操作
 Filter by market|按地区筛选
@@ -754,7 +759,21 @@ function translate(raw){
  const s=raw.trim();
  if(!s)return raw;
  let out=(chinese?zh:en).get(s);
+ const regions={'中国大陆':'Mainland China','大陆':'Mainland China','香港':'Hong Kong','新加坡':'Singapore'};
+ const localizedRegions={'Mainland China':'中国大陆','Hong Kong':'香港','Singapore':'新加坡'};
+ const share=s.match(/^([\d,]+) active roles · ([\d.]+)% of the three markets$/);
+ const showRoles=s.match(/^Show ([\d,]+) (Mainland China|Hong Kong|Singapore) roles$/);
+ if(!out&&chinese&&share)out='有效职位 '+share[1]+' 个，占三地 '+share[2]+'%';
+ if(!out&&chinese&&showRoles)out='查看'+localizedRegions[showRoles[2]]+'的 '+showRoles[1]+' 个职位';
+ const timeline=s.match(/^([^·]+?) · (\d+) currently active roles posted by (.+?) · \+(\d+) posted that day$/);
+ if(!out&&timeline){
+  const [,region,total,date,daily]=timeline;
+  const simpleDate=chinese?date.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b/g,(_,d,m)=>('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.indexOf(m==='Sept'?'Sep':m)/4+1)+'月'+d+'日'):date;
+  out=chinese?region+'：截至 '+simpleDate+' 共 '+total+' 个有效职位，当日新增 '+daily+' 个':
+    (regions[region]||region)+': '+total+' active roles through '+date+'; '+daily+' recorded that day';
+ }
  if(!out&&!chinese)out=s
+ .replace(/^访问数 ([\d,]+)(?:；)?/,'Visits: $1. ').replace(/^上次成功更新：|上次成功更新：/,'Last updated: ').replace('；统计服务暂不可用','; visit count service unavailable').trimEnd()
  .replace(/^屏蔽词 \(([\d,]+)\)$/,"Keywords ($1)").replace(/^([\d,]+) 条原文$/,(_,n)=>n+(n==="1"?" source excerpt":" source excerpts"))
  .replace(/^已屏蔽机构 /,'Blocked employers ').replace(/^回复 · /,'Reply · ').replace(/^留言，有 (.+) 条新留言$/,'Feedback · $1 new')
  .replace(/^(\d+) 分钟前$/,'$1m ago').replace(/^(\d+) 小时前$/,'$1h ago')
@@ -767,8 +786,11 @@ function translate(raw){
  .replace(/^(\d+) 个城市 · 放大 /,'$1 cities · ').replace(/^查看(.+)的全部职位$/,'Show all roles at $1').replace('仅显示有效职位','Active roles only').replace('只看有效职位','Active roles only');
  if(!out&&chinese){
   out=s.replace(/^Keywords \(([\d,]+)\)$/,'屏蔽词 ($1)').replace(/^([\d,]+) source excerpts?$/,'$1 条原文').replace(/^([\d.]+) days$/,'$1 天').replace(/^(\d+) institutions with no new roles$/,'$1 家机构无新增职位').replace(/^if you would like to leave a message$/,'欢迎留言');
-  if(/^[A-Z][a-z]{2}, \d+ [A-Z][a-z]{2} \d{4}$/.test(s))out=new Intl.DateTimeFormat('zh-CN',{dateStyle:'full',timeZone:'UTC'}).format(new Date(s+' UTC'));
-  out=out.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,(_,d,m)=>('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.indexOf(m)/4+1)+'月'+d+'日');
+  if(/^[A-Z][a-z]{2}, \d+ [A-Z][a-z]{2,3} \d{4}$/.test(s)){
+   const when=new Date(s.replace(/\bSept\b/,'Sep')+' UTC');
+   if(!Number.isNaN(when.getTime()))out=new Intl.DateTimeFormat('zh-CN',{dateStyle:'full',timeZone:'UTC'}).format(when);
+  }
+  out=out.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b/g,(_,d,m)=>('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.indexOf(m==='Sept'?'Sep':m)/4+1)+'月'+d+'日');
  }
  return raw.replace(s,()=>out||s);
 }

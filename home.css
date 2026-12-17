@@ -1238,6 +1238,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 @layer components {
   #headerTools{display:grid;grid-template-columns:var(--rail-about) var(--rail-mode) 42px var(--rail-theme) var(--rail-account);gap:0}
   #headerTools .nj-about-link{white-space:nowrap}
+  :lang(zh) #headerTools .nj-about-link{justify-content:center}
   @media(max-width:480px){
     #headerTools{--rail-about:50px;--rail-mode:89px;--rail-account:48px;--rail-divider-inset:6px;grid-template-columns:var(--rail-about) var(--rail-mode) 36px var(--rail-theme) var(--rail-account)}
     #headerTools .nj-mode-label,#headerTools .nj-employer-mode select{font-size:11px}
