@@ -5,25 +5,19 @@
     {
       "company": "Planet",
       "category": "target",
-      "reason": "待查证",
+      "reason": "卫星对地观测与地球数据（卫星影像与分析）",
       "pushTime": "2026-12-16T16:01:28.233Z"
     },
     {
       "company": "Aboitiz Foods",
       "category": "target",
-      "reason": "待查证",
+      "reason": "食品与农业综合（饲料、动物营养与食品）",
       "pushTime": "2026-12-16T22:01:18.310Z"
     },
     {
       "company": "Analogic",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-17T04:01:20.755Z"
-    },
-    {
-      "company": "Shinhan Bank",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "安检与医疗成像技术（CT、X 射线探测器、爆炸物检测）",
       "pushTime": "2026-12-17T04:01:20.755Z"
     }
   ],
@@ -279,10 +273,16 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-17T04:01:20.755Z"
+    },
+    {
+      "company": "Shinhan Bank",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-17T04:01:20.755Z"
     }
   ],
-  "total_target": 4,
-  "total_excluded": 42,
+  "total_target": 3,
+  "total_excluded": 43,
   "total_today_jobs": 133,
   "total_all_jobs": 16312
 }

@@ -6,126 +6,17 @@
     "indexJobs": 16312,
     "websiteJobs": 6216,
     "trackedCompanies": 468,
-    "reviewQueue": 4,
+    "reviewQueue": 0,
     "deferredCompanies": 7,
     "deferredByStatus": {
       "inconclusive": 7
     },
-    "queueByStatus": {
-      "not_started": 4
-    },
-    "queueBySource": {
-      "unlisted": 4
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Aboitiz Foods",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-17",
-      "observedFirstOn": "2026-12-17",
-      "observedLastOn": "2026-12-17",
-      "observedJobIds": [
-        "4503048228"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503048228"
-      ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00"
-    },
-    {
-      "company": "Analogic",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-17",
-      "observedFirstOn": "2026-12-17",
-      "observedLastOn": "2026-12-17",
-      "observedJobIds": [
-        "4502143801"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502143801"
-      ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00"
-    },
-    {
-      "company": "Planet",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-17",
-      "observedFirstOn": "2026-12-17",
-      "observedLastOn": "2026-12-17",
-      "observedJobIds": [
-        "4486856497"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4486856497"
-      ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00"
-    },
-    {
-      "company": "Shinhan Bank",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-17",
-      "observedFirstOn": "2026-12-17",
-      "observedLastOn": "2026-12-17",
-      "observedJobIds": [
-        "4502327002"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502327002"
-      ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -185,20 +76,39 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "食品与农业综合（饲料、动物营养与食品）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-17",
       "observedFirstOn": "2026-12-17",
       "observedLastOn": "2026-12-17",
       "observedJobIds": [
         "4503048228"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503048228"
+      ],
       "candidateJobIds": [
         "4503048228"
       ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00"
+      "observationAt": "2026-12-17T04:05:45.489245+00:00",
+      "queries": [
+        "WebSearch: Aboitiz Foods company official website agribusiness animal nutrition",
+        "WebFetch: https://www.aboitizfoods.com/strengthening-the-food-value-chain-across-the-asia-pacific/"
+      ],
+      "lastReviewedOn": "2026-12-17",
+      "identityStatus": "confirmed",
+      "industry": "食品与农业综合（饲料、动物营养与食品）",
+      "industryEvidence": [
+        {
+          "url": "https://www.aboitizfoods.com/strengthening-the-food-value-chain-across-the-asia-pacific/",
+          "note": "官网确认 Aboitiz Foods 为 Aboitiz Equity Ventures 旗下综合性食品与农业企业，主营饲料、特种营养与食品（品牌 Pilmico、Gold Coin），自营招聘农场/饲料业务销售岗位，非金融、招聘或加密货币行业。"
+        },
+        {
+          "url": "https://www.linkedin.com/company/aboitiz-foods",
+          "note": "企业 LinkedIn 主页确认同名食品农业公司主体，招聘「Regional Technical Sales Manager – Farm & Integrator Solutions」为其自营业务岗位。"
+        }
+      ]
     },
     {
       "company": "Acadian Asset Management",
@@ -1916,20 +1826,39 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "安检与医疗成像技术（CT、X 射线探测器、爆炸物检测）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-17",
       "observedFirstOn": "2026-12-17",
       "observedLastOn": "2026-12-17",
       "observedJobIds": [
         "4502143801"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502143801"
+      ],
       "candidateJobIds": [
         "4502143801"
       ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00"
+      "observationAt": "2026-12-17T04:05:45.489245+00:00",
+      "queries": [
+        "WebSearch: Analogic Corporation official website security CT medical imaging",
+        "WebFetch: https://www.analogic.com/imaging-and-detection/"
+      ],
+      "lastReviewedOn": "2026-12-17",
+      "identityStatus": "confirmed",
+      "industry": "安检与医疗成像技术（CT、X 射线探测器、爆炸物检测）",
+      "industryEvidence": [
+        {
+          "url": "https://www.analogic.com/imaging-and-detection/",
+          "note": "官网确认 Analogic 为先进成像、检测、自动化与电力技术企业，主营 CT、X 射线平板探测器、爆炸物检测系统（EDS）等安检与医疗成像/检测方案，自营招聘机场服务工程师岗位，非金融、招聘或加密货币行业。"
+        },
+        {
+          "url": "https://www.analogic.com/press-release-analogic-and-leidos-complete-combination-of-security-enterprise-solutions-businesses/",
+          "note": "官网新闻稿确认 Analogic 总部位于美国，为航空安检、口岸边境、关键基础设施、医疗与工业市场提供成像与检测方案的全球供应商。"
+        }
+      ]
     },
     {
       "company": "Anaplan",
@@ -16972,20 +16901,39 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "卫星对地观测与地球数据（卫星影像与分析）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-17",
       "observedFirstOn": "2026-12-17",
       "observedLastOn": "2026-12-17",
       "observedJobIds": [
         "4486856497"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4486856497"
+      ],
       "candidateJobIds": [
         "4486856497"
       ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00"
+      "observationAt": "2026-12-17T04:05:45.489245+00:00",
+      "queries": [
+        "WebSearch: Planet Labs official website satellite imagery earth observation",
+        "WebFetch: https://www.planet.com/sheets/wef-2024/india/"
+      ],
+      "lastReviewedOn": "2026-12-17",
+      "identityStatus": "confirmed",
+      "industry": "卫星对地观测与地球数据（卫星影像与分析）",
+      "industryEvidence": [
+        {
+          "url": "https://www.planet.com/sheets/wef-2024/india/",
+          "note": "官网确认 Planet（Planet Labs PBC）为全球近实时卫星影像数据与洞察提供商，主营对地观测卫星影像与地球数据分析，自营招聘国防与情报客户成功经理岗位，非金融、招聘或加密货币行业。"
+        },
+        {
+          "url": "https://www.linkedin.com/company/planet-labs",
+          "note": "企业 LinkedIn 主页确认同名 Planet Labs 主体，招聘「Customer Success Manager, Defence & Intelligence」为其自营卫星数据业务岗位。"
+        }
+      ]
     },
     {
       "company": "Plexus Resource Solutions",
@@ -19284,21 +19232,58 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Shinhan Bank",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.shinhan.com/en/index.jsp",
+          "reviewedOn": "2026-12-17",
+          "note": "官网确认 Shinhan Bank（신한은행）为韩国商业银行，提供企业与个人银行及各类金融服务，自营招聘香港分行信贷审查等岗位，属直接雇主。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-17",
       "observedFirstOn": "2026-12-17",
       "observedLastOn": "2026-12-17",
       "observedJobIds": [
         "4502327002"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502327002"
+      ],
       "candidateJobIds": [
         "4502327002"
       ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00"
+      "observationAt": "2026-12-17T04:05:45.489245+00:00",
+      "queries": [
+        "WebSearch: Shinhan Bank official website bank Korea",
+        "WebFetch: https://www.shinhan.com/en/index.jsp"
+      ],
+      "lastReviewedOn": "2026-12-17",
+      "identityStatus": "confirmed",
+      "industry": "银行",
+      "industryEvidence": [
+        {
+          "url": "https://www.shinhan.com/en/index.jsp",
+          "note": "官网确认 Shinhan Bank（신한은행）为韩国商业银行，提供企业与个人银行及各类金融服务，自营招聘香港分行信贷审查等岗位，属直接雇主。"
+        },
+        {
+          "url": "https://www.linkedin.com/company/shinhan-bank",
+          "note": "企业 LinkedIn 主页确认同名韩国银行主体，招聘香港分行信贷审查岗（여신심사역）为其自营银行业务岗位。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Shinhan Bank",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.shinhan.com/en/index.jsp",
+          "reviewedOn": "2026-12-17",
+          "note": "官网确认 Shinhan Bank（신한은행）为韩国商业银行，提供企业与个人银行及各类金融服务，自营招聘香港分行信贷审查等岗位，属直接雇主。"
+        }
+      }
     },
     {
       "company": "Shutterstock",
@@ -24200,5 +24185,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-17T04:05:54.569412+00:00"
+  "generatedAt": "2026-12-17T04:07:51.188567+00:00"
 }
