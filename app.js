@@ -1302,11 +1302,12 @@ async function renderJobScope(raw,mode){
       guide.style.display='none';
       const capture=document.createElementNS(ns,'rect');
       capture.setAttribute('class','region-hover-capture');
-      // Every day owns an equal slot centred on its x, so the first and last
-      // days (including the final total) are as easy to reach as any other.
-      const slot=plotW/(bins-1);
-      capture.setAttribute('x',(left-slot/2).toFixed(2));capture.setAttribute('y',String(top));
-      capture.setAttribute('width',(plotW+slot).toFixed(2));capture.setAttribute('height',String(base-top));
+      // A day can be narrower than a whole CSS pixel. Keep the true day
+      // boundaries inside the plot; give the endpoints extra room only in
+      // the unused SVG margins, where inspect() clamps to the first/last day.
+      const pad=Math.min(left,right,Math.max(6,plotW/(bins-1)/2));
+      capture.setAttribute('x',(left-pad).toFixed(2));capture.setAttribute('y',String(top));
+      capture.setAttribute('width',(plotW+2*pad).toFixed(2));capture.setAttribute('height',String(base-top));
       projectionSvg.append(guide,capture);
       const tipDate={format:date=>window.JobDates.fullDay(date)};
       const inspect=e=>{

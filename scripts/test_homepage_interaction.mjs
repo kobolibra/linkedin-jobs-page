@@ -219,32 +219,38 @@ async function desktop(browser,engine,theme){
   // Segments always add up to the printed daily count.
   assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#spark .rhythm-point')].every(g=>[...g.querySelectorAll('.rhythm-seg')].reduce((n,s)=>n+Number(s.dataset.count),0)===Number(g.dataset.total))));
 
-  // Fig. 01 crosshair reading matches the plotted right-edge total.
-  const capture=page.locator('#dist .region-hover-capture');await capture.scrollIntoViewIfNeeded();await settle(page);
-  const endpoint=await page.evaluate(()=>{
-   const svg=document.querySelector('#dist svg'),capture=document.querySelector('#dist .region-hover-capture');
-   const r=svg.getBoundingClientRect(),c=capture.getBoundingClientRect();
-   const plotRight=Number(svg.dataset.plotRight),viewWidth=svg.viewBox.baseVal.width;
-   const bins=Number(svg.dataset.dayBins),left=43;
-   // Aim inside the final day's hit interval, not on the SVG's outer edge.
-   const slot=(plotRight-left)/Math.max(1,bins-1);
-   const target=plotRight-slot*.25;
-   return {x:r.left+target/viewWidth*r.width,y:c.top+c.height/2,
-    finalTotal:Number(svg.dataset.finalTotal),target};
+  // WebKit can truncate fractional pointer coordinates. Use whole screen
+  // pixels from the painted SVG, not a guessed fraction of a 1px day.
+  const capture=page.locator('#dist .region-hover-capture');
+  await capture.scrollIntoViewIfNeeded();await settle(page);
+  const targets=await capture.evaluate(rect=>{
+   const svg=rect.ownerSVGElement,ctm=svg.getScreenCTM(),c=rect.getBoundingClientRect();
+   const screenX=x=>new DOMPoint(x,0).matrixTransform(ctm).x;
+   const right=Number(svg.dataset.plotRight),y=Math.round(c.top+c.height/2);
+   // Read the first point as a control: a hard-coded last-day response must fail.
+   const first=svg.querySelector('.region-spark-hit[data-bin="0"]');
+   const left=Number(first.getAttribute('cx'));
+   const last={guide:right,total:Number(svg.dataset.finalTotal),y};
+   return [
+    {x:Math.floor(screenX(left))-2,guide:left,total:Number(first.dataset.stacked),y},
+    {...last,x:Math.ceil(screenX(right))},
+    {...last,x:Math.ceil(screenX(right))+2}
+   ];
   });
-  // Hit safely inside the final day's interval. The outer SVG edge is not a
-  // reliable pointer target across Chromium and WebKit.
-  await page.mouse.move(endpoint.x,endpoint.y);
-  // Match whitespace in rendered text (not a literal backslash sequence).
-  await page.waitForFunction(expected=>{
-   const node=document.querySelector('.viz-tip');
-   if(!node||node.hidden)return false;
-   const match=node.innerText.match(/Total\s+([\d,]+)/);
-   return Number(match?.[1]?.replace(/,/g,''))===expected;
-  },endpoint.finalTotal,{timeout:3000});
-  t=await tip(page);
-  const total=Number((t?.text.match(/Total\s+([\d,]+)/)||[])[1]?.replace(/,/g,''));
-  assert.equal(total,endpoint.finalTotal,'the right-edge reading equals the plotted cumulative total');
+  for(const target of targets){
+   await page.mouse.move(target.x,target.y);await settle(page);
+   const reading=await page.evaluate(()=>{
+    const guide=document.querySelector('#dist .region-crosshair');
+    const tip=document.querySelector('.viz-tip:not([hidden])');
+    const row=Array.from(tip?.querySelectorAll('.viz-tip-row')||[]).find(r=>r.querySelector('.viz-tip-key')?.textContent==='Total');
+    return {guide:guide.style.display==='none'?null:Number(guide.getAttribute('x1')),
+     total:Number(row?.querySelector('b')?.textContent.replace(/,/g,'')),title:tip?.querySelector('.viz-tip-title')?.innerText};
+   });
+   const where=JSON.stringify({engine,theme,target,reading});
+   assert.match(reading.title||'',/^Open roles posted by /,where);
+   assert.equal(reading.guide,target.guide,'crosshair matches the plotted date: '+where);
+   assert.equal(reading.total,target.total,'tooltip matches the plotted cumulative total: '+where);
+  }
   await page.mouse.move(0,0);
 
   const selectedDay=()=>page.evaluate(()=>[...document.querySelectorAll('.mw-strip-day')].findIndex(b=>b.classList.contains('is-selected')));
@@ -275,6 +281,7 @@ async function desktop(browser,engine,theme){
   await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&document.querySelector('#top50 .bubble-row'),null,{timeout:30000});
   assert.equal(await page.locator('#top50').isHidden(),false,'an opened Top 30 stays open on the next visit');
   assert.equal(await page.locator('#top50Toggle').getAttribute('aria-expanded'),'true');
+  await page.evaluate(()=>document.fonts.ready);await settle(page);
   const labels=await page.locator('#top50 .bubble-company').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
   assert.ok(labels.length>0&&labels.length<30);
   labels.forEach((a,i)=>labels.slice(i+1).forEach(b=>assert.ok(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top,'persistent labels must not overlap')));
@@ -283,7 +290,9 @@ async function desktop(browser,engine,theme){
   assert.equal(await page.locator('#top50 tbody tr').count(),30);
   await page.locator('#top50 .chart-view').click();
   // Keyboard focus shows exact numbers; Enter drills into the institution.
-  const bubble=page.locator('#top50 .bubble-row').last();await bubble.scrollIntoViewIfNeeded();
+  // Keep the previous table toggle click from hovering over a moving SVG.
+  await page.mouse.move(0,0);
+  const bubble=page.locator('#top50 .bubble-row').last();await bubble.scrollIntoViewIfNeeded();await settle(page);
   await bubble.focus();
   t=await tip(page);const company=await bubble.getAttribute('data-company');
   assert.ok(t&&t.text.includes(company)&&/Active roles/.test(t.text),'focused bubble shows its exact numbers');
