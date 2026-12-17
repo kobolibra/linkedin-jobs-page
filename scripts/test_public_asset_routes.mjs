@@ -72,7 +72,7 @@ test('About uses homepage vocabulary with one product thesis and six coherent se
  assert.match(home,/The Landscape in Numbers/);
  assert.match(about,/The Landscape in Numbers/);
  assert.match(about,/Company Insight/);
- assert.match(about,/Role History/);
+ assert.match(about,/Role history/);
  assert.match(about,/My Journey/);
  assert.equal((about.match(/class="about-hero"/g)||[]).length,1);
  assert.equal((about.match(/class="about-purpose"/g)||[]).length,1);
@@ -101,8 +101,10 @@ test('About accurately describes posting-day analytics, historical dates and man
  const about=readFileSync(new URL('../about.html',import.meta.url),'utf8');
  const jobs=readFileSync(new URL('../job-applications.js',import.meta.url),'utf8');
  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
- assert.match(about,/Horizontal and vertical positions represent the mean and median calendar days since each role was new/);
- assert.match(about,/full text of job descriptions is not searchable/);
+ assert.match(about,/The axes show average and median days since first recorded; reposting does not reset listing age/);
+ assert.match(about,/a line points to its plotted position/);
+ assert.match(about,/Job descriptions are not searched/);
+ assert.match(about,/Listing age and the date filter use the first recorded date/);
  assert.match(about,/Record each stage yourself/);
  assert.match(about,/Your history is preserved/);
  assert.match(about,/width of each flow represents the number of roles, not the likelihood of an offer/);

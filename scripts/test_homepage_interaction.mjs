@@ -9,15 +9,20 @@ import {chromium,webkit} from 'playwright';
 const root=resolve(new URL('..',import.meta.url).pathname);
 const base='http://127.0.0.1:47652';
 const index=JSON.parse(readFileSync(resolve(root,'jobs-index.json'),'utf8'));
-const html=readFileSync(resolve(root,'index.html'),'utf8');
+// Do not open speculative browser connections before the fixture route is active.
+const html=readFileSync(resolve(root,'index.html'),'utf8').replace(/<link\b[^>]*\brel=["'](?:preconnect|dns-prefetch)["'][^>]*>/gi,'');
 const out=resolve(root,'artifacts/homepage-interaction');mkdirSync(out,{recursive:true});
-const mime={'.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
+const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
 const evidence=[];
 
 async function open(browser,{width,theme='light',touch=false,reducedMotion='no-preference',jobIndex=index,fragment=''}){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,colorScheme:theme,locale:'zh-CN',timezoneId:'Asia/Shanghai',hasTouch:touch,isMobile:touch&&width<=720,reducedMotion});
  await context.addInitScript(t=>{try{localStorage.setItem('theme',t);}catch{}},theme);
  const page=await context.newPage(),errors=[];
+ // A stateful local account fixture: write -> read -> acknowledge mirrors
+ // the real sync contract, so late account events cannot erase seeded UI state.
+ const preferenceRows=new Map(),preferenceOps=new Set();
+ let preferenceRevision=0;
  page.on('pageerror',e=>errors.push(e.message));
  page.on('console',m=>{if(m.type()==='error'&&m.text().includes('[jobs]'))errors.push(m.text());});
  await context.route('**/*',route=>{
@@ -32,14 +37,44 @@ async function open(browser,{width,theme='light',touch=false,reducedMotion='no-p
    });
   }
   const json=body=>route.fulfill({contentType:'application/json',body:JSON.stringify(body)});
+  if(path.startsWith('/__fixture_feedback')){
+   return json(route.request().method()==='GET'?[]:{});
+  }
+  if(path==='/__fixture_visits'){
+   const cb=url.searchParams.get('jsonpCallback');
+   return route.fulfill({contentType:'application/javascript',body:cb?cb+'({site_pv:1})':''});
+  }
+  if(path==='/auth/providers')return json({enabled:true,providers:['google']});
   if(path==='/auth/session')return json({enabled:true,user:{id:'interaction-test',name:'Regression'},csrf:'test-only'});
-  if(path==='/auth/preferences')return json({userId:'interaction-test',entries:[],cursor:0,more:false,acknowledged:[]});
+  if(path==='/auth/preferences'){
+   if(route.request().method()==='POST'){
+    const operations=route.request().postDataJSON()?.operations||[];
+    for(const operation of operations){
+     const {id,kind,item,present}=operation;
+     if(preferenceOps.has(id))continue;
+     preferenceOps.add(id);
+     preferenceRows.set(JSON.stringify([kind,item]),{kind,item,present,revision:++preferenceRevision});
+    }
+    return json({userId:'interaction-test',acknowledged:operations.map(row=>row.id)});
+   }
+   const since=Number(url.searchParams.get('since')||0);
+   const entries=[...preferenceRows.values()].filter(row=>row.revision>since).sort((a,b)=>a.revision-b.revision);
+   return json({userId:'interaction-test',entries,cursor:entries.at(-1)?.revision||since,more:false});
+  }
   if(path==='/breadth.json')return json(windows(jobIndex));
   if(path==='/jobs-index.json')return json(jobIndex);
   if(path==='/jobs-version.json')return json({dataVersion:jobIndex.dataVersion});
   if(path==='/')return route.fulfill({contentType:'text/html',body:html.replace('<html lang="zh-CN">','<html lang="zh-CN" data-auth-state="authenticated">')});
   const file=resolve(root,'.'+decodeURIComponent(path));
-  if(file.startsWith(root+'/')&&existsSync(file))return route.fulfill({contentType:mime[extname(file)]||'application/octet-stream',body:readFileSync(file)});
+  if(file.startsWith(root+'/')&&existsSync(file)){
+   const fixtureUrls={
+    '/guestbook.js':['https://guestbook-api.claudecowork.workers.dev',base+'/__fixture_feedback'],
+    '/visitor-count.js':['https://busuanzi.ibruce.info/busuanzi',base+'/__fixture_visits']
+   };
+   const redirect=fixtureUrls[path];
+   const body=redirect?readFileSync(file,'utf8').replace(...redirect):readFileSync(file);
+   return route.fulfill({contentType:mime[extname(file)]||'application/octet-stream',body});
+  }
   if(/\.(?:png|webp|ico|woff2?|svg)$/.test(path))return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg"/>'});
   return route.fulfill({status:404,body:''});
  });
@@ -103,8 +138,8 @@ async function desktop(browser,engine,theme){
   }));
   assert.equal(editorial.folioBorder,'0px','source/landscape folio must have no top separator');
   assert.equal(editorial.redundantLegend,0,'region colors are identified inside Fig. 01, not repeated above it');
-  assert.match(editorial.top30Dek,/The dashed diagonal marks parity/);
-  assert.match(editorial.top30Dek,/dominant hiring market or a diversified mix/);
+  assert.match(editorial.top30Dek,/The dashed line marks where the two are equal/);
+  assert.match(editorial.top30Dek,/leading market or a mix of markets/);
   assert.equal(editorial.sparkMeanOverlayCount,0,'New Postings no longer renders a 7-day mean overlay');
   assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
   assert.equal(editorial.stampInk,editorial.marketTrendInk,'update stamp and trend share the original blue data ink');
@@ -248,7 +283,7 @@ async function desktop(browser,engine,theme){
      total:Number(row?.querySelector('b')?.textContent.replace(/,/g,'')),title:tip?.querySelector('.viz-tip-title')?.innerText};
    });
    const where=JSON.stringify({engine,theme,target,reading});
-   assert.match(reading.title||'',/^Open roles posted by /,where);
+   assert.match(reading.title||'',/^Currently active roles first recorded by /,where);
    assert.equal(reading.guide,target.guide,'crosshair matches the plotted date: '+where);
    assert.equal(reading.total,target.total,'tooltip matches the plotted cumulative total: '+where);
   }
@@ -493,6 +528,52 @@ async function narrowPlayback(browser,engine){
   evidence.push({engine,width:320,theme:'dark',touch:true,timing,reducedMotionBounds:bounds});
  }finally{await context.close();}
 }
+async function checkRoleAnalysisGrid(page,brief,engine,width){
+ // Check the actual disclosure, not just the panel's outer scroll width.
+ // Keep source excerpts and generated text intact across language changes.
+ const language=page.locator('#language');
+ for(const lang of ['en','zh']){
+  if(lang==='zh')await language.evaluate(el=>el.click());
+  for(const w of [320,768,1280]){
+   await page.setViewportSize({width:w,height:844});
+   await settle(page);
+   const quote=brief.locator('.ri-value blockquote');
+   if(!await quote.isVisible())await brief.locator('.ri-value summary').press('Enter');
+   await quote.waitFor();
+   assert.equal((await quote.textContent()).trim(),'b2 Coordinate custody settlement for clients.');
+   const check=await brief.evaluate(panel=>{
+    const rect=el=>el.getBoundingClientRect(),x=el=>rect(el).left;
+    const rows=[...panel.querySelectorAll('.ri-row>summary,.ri-empty')];
+    const origin=x(panel),valueLeft=x(panel.querySelector('.ri-value-text'));
+    const faults=[];
+    for(const row of rows){
+     const label=row.querySelector('.ri-label'),value=row.querySelector('.ri-value-text'),count=row.querySelector('.ri-evidence-count');
+     const a=rect(label),b=rect(value),c=count&&rect(count);
+     const narrow=panel.clientWidth<512;
+     if(Math.abs(a.left-origin)>1||Math.abs(b.left-valueLeft)>1||a.height>parseFloat(getComputedStyle(label).lineHeight)+1||
+        (narrow?b.top<a.bottom||Math.abs(b.left-origin)>1:b.left-a.right<8||Math.abs(a.top-b.top)>3)||
+        (c&&(Math.abs(c.right-rect(panel).right)>1||Math.abs(c.top-a.top)>3||c.left-(narrow?a.right:b.right)<7)))
+      faults.push(label.textContent);
+    }
+    const ui=panel.cloneNode(true);
+    ui.querySelectorAll('blockquote,[data-source-language]').forEach(el=>el.remove());
+    return {faults,overflow:panel.scrollWidth>panel.clientWidth+1,quoteAligned:Math.abs(x(panel.querySelector('.ri-value blockquote'))-valueLeft)<1,
+     header:panel.querySelector('header').firstChild.textContent.trim(),ui:ui.innerText||ui.textContent,body:panel.querySelector('.ri-value [data-source-language]').textContent};
+   });
+   const where=engine+' '+lang+' '+w+' role analysis';
+   assert.deepEqual(check.faults,[],where+' labels, values and excerpt counts');
+   assert.ok(!check.overflow&&check.quoteAligned,where+' aligned sources');
+   assert.equal(check.header,lang==='en'?'Role analysis':'职位解读',where);
+   if(lang==='en')assert.doesNotMatch(check.ui,/\p{Script=Han}/u,where+' interface');
+   assert.equal(check.body,'可积累托管交收协调经验',where);
+  }
+ }
+ await language.evaluate(el=>el.click());
+ await page.setViewportSize({width,height:844});
+ await settle(page);
+}
+
+
 async function mobileDisclosure(browser,engine){
  const width=390;
  const jobs=['Shanghai','Hangzhou-Shaoxing Metropolitan Area','Beijing'].map((city,i)=>({
@@ -631,6 +712,7 @@ async function mobileDisclosure(browser,engine){
     {axis:'business',code:'securities_services',label:'Securities Services',evidence:[{id:'b1',quote:'Institutional client services'}]},
     {axis:'role',code:'OP2_securities_fund_services',label:'Securities & Fund Operations',evidence:[{id:'b2',quote:'Coordinate custody settlement for clients.'}]},
     {axis:'duty',code:'coordinate',label:'协调',text:'协调托管客户的交收流程',evidence:[{id:'b2',quote:'Coordinate custody settlement for clients.'}]},
+    {axis:'requirement',code:'mandatory',label:'硬性门槛',text:'要求托管交收经验',evidence:[{id:'b1',quote:'Institutional client services'},{id:'b2',quote:'Coordinate custody settlement for clients.'}]},
     {axis:'insight',code:'career_capital',text:'可积累托管交收协调经验',evidence:[{id:'b2',quote:'Coordinate custody settlement for clients.'}]}
    ]}}}));
   const request=page.waitForRequest(r=>r.url().endsWith('/api/role-intelligence/analyze'));
@@ -643,6 +725,7 @@ async function mobileDisclosure(browser,engine){
   await card.locator('.ri-value summary').tap();
   await card.locator('.ri-value blockquote').waitFor();
   assert.match(await card.locator('.ri-value blockquote').innerText(),/custody settlement/);
+  await checkRoleAnalysisGrid(page,brief,engine,width);
   assert.ok(await card.evaluate(c=>c.querySelector('.ri').getBoundingClientRect().bottom<=c.querySelector('.job-jd-text').getBoundingClientRect().top));
   await toggle.tap();
   await action.waitFor({state:'hidden'});
@@ -820,11 +903,11 @@ async function boardShortcuts(browser,engine,width){
    await languageControl.tap();
    assert.equal(await languageControl.textContent(),'简中');
    assert.match(await page.locator('#postingsTitle').textContent(),/新增发布/);
-   assert.match(await page.locator('#kwToggle').textContent(),/屏蔽词/);
+   assert.match(await page.locator('#kwToggle').innerText(),/屏蔽词/);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await languageControl.tap();
    assert.equal(await languageControl.textContent(),'EN');
-   assert.match(await page.locator('#kwToggle').textContent(),/Keywords/);
+   assert.match(await page.locator('#kwToggle').innerText(),/Hide matches/);
   }
   assert.deepEqual(errors,[]);
   evidence.push({engine,width,case:'board-shortcuts',timing});
@@ -950,11 +1033,98 @@ async function bilingualMasthead(browser,engine){
    await page.evaluate(()=>document.fonts.ready);await settle(page);
    const state=await read();
    assert.match(state.title,/金融机构在哪里招聘/);
-   assert.match(state.chart,/截至/);
+   assert.match(state.chart,/首次收录不晚于/);
    assert.ok(state.gap>=15,engine+' '+width+' Chinese headline crosses into coverage: '+JSON.stringify(state));
   }
   assert.deepEqual(errors,[]);
   evidence.push({engine,width:1280,case:'bilingual-masthead',timing});
+ }finally{await context.close();}
+}
+
+async function localizedSavedAndExclusions(browser,engine){
+ const rows=[
+  ['Financial Analyst', 'Sample Bank'],
+  ['Hideable Analyst', 'Sample Bank']
+ ].map(([title,company],i)=>({title,company,location:'SG',city:'Singapore',link:'https://www.linkedin.com/jobs/view/'+(4444406001+i),
+   firstSeen:'2026-12-15',jobStatus:'active',employerType:'direct_employer',hasJd:false}));
+ const {context,page,errors,timing}=await open(browser,{width:1280,reducedMotion:'reduce',jobIndex:{...index,jobs:rows}});
+ try{
+  const row=page.locator('#jobs .job').filter({hasText:'Financial Analyst'}),star=row.locator('.star');
+  const summary=page.locator('#deskContext'),badge=page.locator('.desk-total');
+  const company=page.locator('#company option[value="all"]');
+  const kw=page.locator('#kwToggle'),saveList=page.locator('#favToggle');
+  assert.equal(await company.textContent(),'All organizations');
+  assert.equal((await badge.textContent()).trim(),'2 active roles');
+  assert.match(await kw.textContent(),/Hide jobs by keyword/);
+  await row.hover();
+  assert.equal(await star.getAttribute('title'),'Save');
+  await star.click();
+  await page.waitForFunction(()=>document.querySelector('.is-favorite .star')?.title==='Remove from saved');
+  await saveList.click();
+  await page.waitForFunction(()=>document.getElementById('deskContext').textContent==='1 listing · Saved roles');
+  assert.equal((await badge.textContent()).trim(),'1 active role');
+  await page.locator('#language').click();
+  assert.equal(await summary.textContent(),'共 1 条 · 已收藏职位');
+  assert.match(await kw.textContent(),/屏蔽词/);
+  await page.locator('#language').click();
+  assert.equal(await summary.textContent(),'1 listing · Saved roles');
+  await saveList.click();
+  await kw.click();
+  const field=page.locator('#kwInput');
+  await field.fill('hideable');await field.press('Enter');
+  await page.waitForFunction(()=>listRuntime.view.rows.length===1&&!document.querySelector('#jobs .job-title').textContent.includes('Hideable'));
+  assert.match(await kw.textContent(),/Hide jobs by keyword \(1\)/);
+  assert.equal(await kw.getAttribute('aria-label'),'Hide jobs by title keyword');
+  await page.locator('#kwClear').click();
+  await page.waitForFunction(()=>listRuntime.view.rows.length===2);
+  // Use the same form and account operations as a real user. Do not write
+  // to the transient render set: the account sync will legitimately replace it.
+  for(let i=0;i<16;i++){
+   await field.fill('unmatched-keyword-test-'+i);
+   await field.press('Enter');
+  }
+  await page.evaluate(()=>window.AccountPreferences.flush());
+  await page.waitForFunction(()=>window.AccountPreferences.snapshot().blockedKw.length===16&&document.getElementById('kwToggle').textContent.includes('Hide jobs by keyword (16)'));
+  for(const width of [320,390,721]){
+   await page.setViewportSize({width,height:900});
+   await page.evaluate(()=>document.fonts.ready);await settle(page);
+   assert.equal((await kw.innerText()).trim(),'Hide matches (16)');
+   const clip=await kw.evaluate(button=>{
+    const range=document.createRange();range.selectNodeContents(button.querySelector('.kw-label-short'));
+    const box=button.getBoundingClientRect();
+    const old=button.scrollWidth>button.clientWidth+1;
+    return old||[...range.getClientRects()].some(r=>r.left<box.left-1||r.right>box.right+1||r.top<box.top-1||r.bottom>box.bottom+1);
+   });
+   assert.equal(clip,false,engine+' '+width+' keeps the complete exclusion label inside its control');
+  }
+  assert.deepEqual(errors,[]);
+  evidence.push({engine,width:1280,case:'localized-saved-and-exclusions',timing});
+ }finally{await context.close();}
+}
+
+async function localizedSupportPages(browser,engine){
+ const {context,page,timing}=await open(browser,{width:960});
+ try{
+  for(const [path,title,anchor] of [
+   ['/about.html','About · Next Journey','Find and review roles'],
+   ['/login.html','Sign in · Next Journey','Skip to sign in'],
+   ['/privacy.html','Privacy policy · Next Journey','application history'],
+  ]){
+   await page.goto(base+path,{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(t=>document.title===t,title);
+   assert.ok((await page.locator('body').innerText()).includes(anchor),path+' English '+anchor);
+   if(path==='/login.html'){
+    await page.waitForFunction(()=>document.getElementById('signInTitle').textContent==='Welcome back');
+    assert.equal(await page.locator('#authExistingName').innerText(),'Regression');
+   }
+   await page.locator('#language').click();
+   assert.match(await page.title(),/[\p{Script=Han}]/u,path+' localized browser title');
+   assert.equal(await page.locator('#language').innerText(),'简中');
+   if(path==='/login.html')assert.equal(await page.locator('#signInTitle').innerText(),'欢迎回来');
+   await page.locator('#language').click();
+   assert.equal(await page.title(),title);
+  }
+  evidence.push({engine,width:960,case:'localized-support-pages',timing});
  }finally{await context.close();}
 }
 
@@ -970,6 +1140,8 @@ for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>en
    await continuationDividers(browser,engine,theme);
   }
   if(!process.env.ROLES_READER_ONLY){
+   await localizedSavedAndExclusions(browser,engine);
+   await localizedSupportPages(browser,engine);
    await bilingualMasthead(browser,engine);
    for(const theme of ['light','dark'])await desktop(browser,engine,theme);
    for(const theme of ['light','dark'])await phone(browser,engine,theme);

@@ -454,7 +454,7 @@ test('editorial cleanup: masthead folio has no top rule and Fig. 1 has no duplic
  assert.doesNotMatch(read('app.js'),/rhythm-avg|rhythm-avg-halo|rhythm-avg-label|\+average\+/,
   'New Postings SVG must never emit an average overlay or annotation');
  assert.doesNotMatch(home,/mw-date-nav output\[data-partial="true"\]::after/,'do not print so far beside a date');
- assert.match(html,/Read mean listing age across and median age up/);
+ assert.match(html,/The horizontal axis shows average listing age; the vertical axis shows median age/);
 });
 
 test('the trend marker is synchronized with the selected calendar day',()=>{
