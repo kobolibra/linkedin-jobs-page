@@ -352,7 +352,7 @@ test('Market Width shares a half-pixel tile inset for a single-pixel mosaic hair
 });
 
 test('numerical ramp remains light-first and accessible at both extremes, in both themes',()=>{
- const css=read('market-width.css'),global=read('styles.css');
+ const css=read('market-width.css');
  const channel=x=>x.match(/[a-f0-9]{2}/gi).map(v=>parseInt(v,16));
  const linear=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4;
  const lum=x=>{const c=channel(x).map(v=>linear(v/255));return c[0]*.2126+c[1]*.7152+c[2]*.0722};
@@ -371,7 +371,7 @@ test('numerical ramp remains light-first and accessible at both extremes, in bot
  assert.ok(lum('#9badd7')>.40,'higher-count tones retain luminous mid-blue depth');
  assert.ok(css.includes('var(--mw-ramp-light) 34%,var(--mw-map-ground)'),
   'zero tiles must share the same pigment family as positive tiles, softened by the background');
- assert.ok(global.includes('--navy:#16395a'),'use the website navy as art direction');
+ assert.ok(css.includes('--mw-active-ink:#102b44;--mw-accent:#102b44'),'Market Breadth keeps its own dark indigo ink independent of the site controls');
 });
 
 
