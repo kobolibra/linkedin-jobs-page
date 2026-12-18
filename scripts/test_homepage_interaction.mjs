@@ -1174,6 +1174,8 @@ async function localizedSavedAndExclusions(browser,engine){
     assert.deepEqual(layout,{count:3,full:true,aligned:true,heading:true},engine+' '+width+' scope and quick filters');
     await page.locator('#roles').evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}));
     await settle(page);
+    assert.equal(await field.evaluate(el=>el.offsetHeight===40 && el.form.offsetHeight<=44),true,engine+' '+width+' compact keyword entry');
+    await page.locator('#roles').evaluate(el=>el.scrollTop=0);
     if([320,390,430].includes(width))await page.locator('#roles').screenshot({path:resolve(out,engine+'-scope-'+width+'.png'),animations:'disabled'});
    }
    const clip=await kw.evaluate(button=>{

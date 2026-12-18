@@ -1149,6 +1149,8 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 
 }
 @media(max-width:389px){
+  #roles .toolbar-inner{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+  #roles #age,#roles .comp-group{grid-column:span 1}
   #roles .desk-heading{column-gap:6px}
   #roles .desk-total{font-size:11px;gap:3px}
   #roles .desk-total b{font-size:12px}

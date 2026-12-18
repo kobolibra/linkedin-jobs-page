@@ -269,8 +269,10 @@ body.compact .day-head { padding-bottom:6px; }
   .comp-group select.ctrl { flex:1;min-width:0;max-width:none;width:auto; }
   .pill { flex:1 1 calc(50% - 4px);justify-content:center; }
   .count { margin-left:0;width:100%;text-align:right; }
-  .kw-form { flex-direction:column; }
-  .kw-form button { width:100%; }
+  .kw-form { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px; }
+  .kw-form input { min-width:0;width:100%;font-size:16px; }
+  .kw-form input::placeholder { font-size:13px; }
+  .kw-form button { min-height:40px;padding-inline:11px;border-radius:var(--control-radius); }
   .day { margin-top:var(--s6); }
   .job { grid-template-columns:38px 1fr;gap:var(--s3);padding:12px 0; }
   .job::before { left:-6px; }
