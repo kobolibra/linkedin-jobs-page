@@ -866,7 +866,10 @@ async function jdDisclosure(browser,engine){
 
 // A contrasting strip behind the sticky rail exposes even one uncovered pixel.
 async function checkStickyEdges(page,engine,width){
- const box=await page.locator('#roles').boundingBox();
+ const box=await page.locator('#roles').evaluate(el=>{
+  const {left,right,top,height}=el.getBoundingClientRect();
+  return {left,right,y:top,height,vw:innerWidth,vh:innerHeight};
+ });
  assert.ok(Math.abs(box.y)<1);
  const y=Math.round(box.height/2);
  const probe=await page.evaluateHandle(y=>{
@@ -876,20 +879,26 @@ async function checkStickyEdges(page,engine,width){
   return band;
  },y);
  try{
-  const shot=await page.screenshot({clip:{x:0,y:y+1,width,height:2}});
-  const pixels=await page.evaluate(async({data,x,right,width})=>{
+  // Sample an uncut viewport in image coordinates. A cropped WebKit
+  // capture can exclude the scrollbar and leave a transparent canvas tail.
+  const shot=await page.screenshot({path:resolve(out,engine+'-edge-probe-'+width+'.png')});
+  const pixels=await page.evaluate(async({data,box,y})=>{
    const image=new Image();
    image.src='data:image/png;base64,'+data;
    await image.decode();
    const canvas=document.createElement('canvas');
-   canvas.width=width;
+   canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
    const ctx=canvas.getContext('2d');
    ctx.drawImage(image,0,0);
    const colors=[];
-   for(let i=1;i<=12;i++)for(const pos of [Math.floor(x)-i,Math.ceil(right)+i-1])
-    colors.push([...ctx.getImageData(pos,0,1,1).data].join(','));
+   const row=Math.floor((y+2)*canvas.height/box.vh);
+   for(let i=.5;i<12;i++)for(const pos of [box.left-i,box.right+i]){
+    const col=Math.floor(pos*canvas.width/box.vw);
+    if(col<0||col>=canvas.width)throw Error('Gutter outside viewport '+JSON.stringify(box));
+    colors.push([...ctx.getImageData(col,row,1,1).data].join(','));
+   }
    return [...new Set(colors)];
-  },{data:shot.toString('base64'),x:box.x,right:box.x+box.width,width});
+  },{data:shot.toString('base64'),box,y});
   assert.deepEqual(pixels,['247,246,242,255'],engine+' '+width+' sticky edges cover protruding rows');
  }finally{await probe.evaluate(el=>el.remove());await probe.dispose()}
 }
