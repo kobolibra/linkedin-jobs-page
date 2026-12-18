@@ -1,0 +1,276 @@
+{
+  "date": "2026-12-18",
+  "filter_window": "2026-12-17 12:05 ~ 2026-12-18 12:05 (Beijing)",
+  "target_companies": [
+    {
+      "company": "INEOS Styrolution",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "Ultima Markets",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "2C2P",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "Navy Region Japan Fleet and Family Readiness (FFR)",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "Bunge",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-17T16:01:54.677Z"
+    },
+    {
+      "company": "Energy Exemplar",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-17T16:01:54.677Z"
+    },
+    {
+      "company": "Eka Finance",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-17T22:01:16.877Z"
+    },
+    {
+      "company": "Bossard Asia",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-17T22:01:16.877Z"
+    },
+    {
+      "company": "深圳市海格金谷工业科技有限公司",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-18T04:01:37.460Z"
+    },
+    {
+      "company": "汇丰环球客户服务(广东)有限公司",
+      "category": "target",
+      "reason": "待查证",
+      "pushTime": "2026-12-18T04:01:37.460Z"
+    }
+  ],
+  "excluded_companies": [
+    {
+      "company": "Goldman Sachs",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-18"
+    },
+    {
+      "company": "Morgan Stanley",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-18"
+    },
+    {
+      "company": "Jump Trading",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-18"
+    },
+    {
+      "company": "HSBC",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-18"
+    },
+    {
+      "company": "Invesco",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-18"
+    },
+    {
+      "company": "Citi",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-18"
+    },
+    {
+      "company": "Deutsche Bank",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-18"
+    },
+    {
+      "company": "Bloomberg",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-18"
+    },
+    {
+      "company": "State Street",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-18"
+    },
+    {
+      "company": "BNP Paribas",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T09:47:33Z"
+    },
+    {
+      "company": "DBS Bank",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T09:47:33Z"
+    },
+    {
+      "company": "Standard Chartered",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T09:47:33Z"
+    },
+    {
+      "company": "UBS",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T09:47:33Z"
+    },
+    {
+      "company": "Amethyst Partners",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "Hong Kong Exchanges and Clearing Limited (HKEX)",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "Jefferies",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "Argyll Scott",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "Raffles Family Office",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "IQ-EQ",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "One Arrow Consulting Group",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "One Paramount Recruitment Limited",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "Vox Partners Group",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "Hays",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "PFCC Talent Solutions",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "Pontoon Solutions",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T16:01:54.677Z"
+    },
+    {
+      "company": "ACCA Careers",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T16:01:54.677Z"
+    },
+    {
+      "company": "Standard Chartered Singapore",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T16:01:54.677Z"
+    },
+    {
+      "company": "Societe Generale",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T21:49:46Z"
+    },
+    {
+      "company": "Visa",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T22:01:16.877Z"
+    },
+    {
+      "company": "Olive Asset Management",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T22:01:16.877Z"
+    },
+    {
+      "company": "Michael Page",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T22:01:16.877Z"
+    },
+    {
+      "company": "Gravitas Recruitment Group (Global) Ltd",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-17T22:01:16.877Z"
+    },
+    {
+      "company": "渣打环球商业服务有限公司",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-18T04:01:37.460Z"
+    },
+    {
+      "company": "Linnovate Partners",
+      "category": "excluded",
+      "reason": "blacklist exact match (financial/headhunter)",
+      "pushTime": "2026-12-18T04:01:37.460Z"
+    }
+  ],
+  "total_target": 10,
+  "total_excluded": 34,
+  "total_today_jobs": 151,
+  "total_all_jobs": 16405
+}

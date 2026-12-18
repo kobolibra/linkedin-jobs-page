@@ -1,22 +1,287 @@
 {
   "version": 1,
-  "sourceCommit": "1f65d5559c5f987f0cb187471b77126978090fd8",
+  "sourceCommit": "27c26553922cd9e9eb4a4967f6f43d8581443599",
   "summary": {
-    "canonicalJobs": 16312,
-    "indexJobs": 16312,
-    "websiteJobs": 6216,
-    "trackedCompanies": 468,
-    "reviewQueue": 0,
+    "canonicalJobs": 16405,
+    "indexJobs": 16405,
+    "websiteJobs": 6254,
+    "trackedCompanies": 478,
+    "reviewQueue": 10,
     "deferredCompanies": 7,
     "deferredByStatus": {
       "inconclusive": 7
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 10
+    },
+    "queueBySource": {
+      "unlisted": 10
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "2C2P",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4503449389"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503449389"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
+      "company": "Bossard Asia",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4501115290"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501115290"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
+      "company": "Bunge",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4503469341"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503469341"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
+      "company": "Eka Finance",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4501679914"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501679914"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
+      "company": "Energy Exemplar",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4502413832"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502413832"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
+      "company": "INEOS Styrolution",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4502337679"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502337679"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
+      "company": "Navy Region Japan Fleet and Family Readiness (FFR)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4499438391"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499438391"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
+      "company": "Ultima Markets",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4503447677"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503447677"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
+      "company": "汇丰环球客户服务(广东)有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4502039921"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502039921"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
+      "company": "深圳市海格金谷工业科技有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4502059128"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502059128"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -64,6 +329,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "2C2P",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4503449389"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503449389"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
     },
     {
       "company": "Aboitiz Foods",
@@ -1251,7 +1542,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00",
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -4350,6 +4641,32 @@
       ]
     },
     {
+      "company": "Bossard Asia",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4501115290"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501115290"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
       "company": "Brunel",
       "sourceStatuses": [
         "resolved_observation",
@@ -4512,6 +4829,32 @@
           "note": "官网确认 Buddy Bites 为香港狗粮/猫粮品牌，以订阅制直营配送（direct-to-customer）销售宠物食品并回馈收容所，主营宠物食品电商，非金融、金融科技或招聘服务行业。"
         }
       ]
+    },
+    {
+      "company": "Bunge",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4503469341"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503469341"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
     },
     {
       "company": "Bureau Veritas",
@@ -5193,7 +5536,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00",
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -7312,6 +7655,32 @@
       }
     },
     {
+      "company": "Eka Finance",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4501679914"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4501679914"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
       "company": "ELSA, Corp",
       "sourceStatuses": [
         "unlisted"
@@ -7391,6 +7760,32 @@
           "jobStatus": "active"
         }
       ]
+    },
+    {
+      "company": "Energy Exemplar",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4502413832"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502413832"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
     },
     {
       "company": "Enflame",
@@ -9033,7 +9428,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00",
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -10265,7 +10660,7 @@
         "4500932288"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00",
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -11400,6 +11795,32 @@
           "note": "官网确认 INEOS Aromatics 为 INEOS 旗下业务单元，主营 PTA（精对苯二甲酸）与 PX（对二甲苯）石化产品，非金融/招聘目标行业。"
         }
       ]
+    },
+    {
+      "company": "INEOS Styrolution",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4502337679"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502337679"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
     },
     {
       "company": "Inex One",
@@ -14679,6 +15100,32 @@
           "note": "官网确认 NUCOHS 为新加坡国立大学口腔医学中心，属国家专科口腔医疗中心，提供口腔、牙科及颌面疾病的综合诊疗服务，隶属 NUHS/NUS 学术健康体系，非金融或招聘服务行业。"
         }
       ]
+    },
+    {
+      "company": "Navy Region Japan Fleet and Family Readiness (FFR)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-17",
+      "observedJobIds": [
+        "4499438391"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4499438391"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
     },
     {
       "company": "NeoRecruit",
@@ -21954,6 +22401,32 @@
       ]
     },
     {
+      "company": "Ultima Markets",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-17",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4503447677"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503447677"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
       "company": "Undisclosed Employer",
       "sourceStatuses": [
         "historical_pending",
@@ -21982,7 +22455,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00",
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -22019,7 +22492,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00",
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -22402,7 +22875,7 @@
         "4501781370"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-17T04:05:45.489245+00:00",
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -23894,6 +24367,32 @@
       "observedJobs": []
     },
     {
+      "company": "汇丰环球客户服务(广东)有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4502039921"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502039921"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+    },
+    {
       "company": "浙商银行股份有限公司",
       "sourceStatuses": [
         "unlisted"
@@ -23993,6 +24492,32 @@
           "note": "官网确认海思科医药集团是集研发、生产、销售于一体的国际化医药企业（002653.SZ），聚焦麻醉镇痛、慢病代谢、呼吸、自免、肿瘤等领域；属制药行业而非金融、金融科技或招聘服务行业。"
         }
       ]
+    },
+    {
+      "company": "深圳市海格金谷工业科技有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-18",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4502059128"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502059128"
+      ],
+      "observationAt": "2026-12-18T04:05:49.493695+00:00"
     },
     {
       "company": "第一三共",
@@ -24185,5 +24710,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-17T04:07:51.188567+00:00"
+  "generatedAt": "2026-12-18T04:05:58.017130+00:00"
 }
