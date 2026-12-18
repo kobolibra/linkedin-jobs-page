@@ -118,6 +118,12 @@ async function desktop(browser,engine,theme){
  const width=1280,{context,page,errors,timing}=await open(browser,{width,theme});
  try{
   await checkPostingsTitle(page);
+  if(theme==='light'){
+   const brand=page.locator('.nj-brand');
+   await brand.hover();
+   await page.waitForFunction(()=>getComputedStyle(document.querySelector('.nj-brand-name')).color==='rgb(128, 92, 32)',null,{timeout:3000});
+   await page.mouse.move(1,1);
+  }
   // Layout density: no metric overflows its cell and the page never scrolls sideways.
   const density=await page.evaluate(()=>({
    overflow:document.documentElement.scrollWidth-innerWidth,
