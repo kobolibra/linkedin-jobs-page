@@ -5,61 +5,37 @@
     {
       "company": "INEOS Styrolution",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-17T10:01:23.915Z"
-    },
-    {
-      "company": "Ultima Markets",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-17T10:01:23.915Z"
-    },
-    {
-      "company": "2C2P",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "化工（苯乙烯材料）",
       "pushTime": "2026-12-17T10:01:23.915Z"
     },
     {
       "company": "Navy Region Japan Fleet and Family Readiness (FFR)",
       "category": "target",
-      "reason": "待查证",
+      "reason": "军队家庭支持与休闲服务",
       "pushTime": "2026-12-17T10:01:23.915Z"
     },
     {
       "company": "Bunge",
       "category": "target",
-      "reason": "待查证",
+      "reason": "农产品与食品（农业综合企业）",
       "pushTime": "2026-12-17T16:01:54.677Z"
     },
     {
       "company": "Energy Exemplar",
       "category": "target",
-      "reason": "待查证",
+      "reason": "能源市场仿真软件",
       "pushTime": "2026-12-17T16:01:54.677Z"
-    },
-    {
-      "company": "Eka Finance",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-17T22:01:16.877Z"
     },
     {
       "company": "Bossard Asia",
       "category": "target",
-      "reason": "待查证",
+      "reason": "工业紧固件与装配技术",
       "pushTime": "2026-12-17T22:01:16.877Z"
     },
     {
       "company": "深圳市海格金谷工业科技有限公司",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-18T04:01:37.460Z"
-    },
-    {
-      "company": "汇丰环球客户服务(广东)有限公司",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "工业气体现场制气与运营服务",
       "pushTime": "2026-12-18T04:01:37.460Z"
     }
   ],
@@ -267,10 +243,34 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-18T04:01:37.460Z"
+    },
+    {
+      "company": "Ultima Markets",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "2C2P",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-17T10:01:23.915Z"
+    },
+    {
+      "company": "Eka Finance",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-17T22:01:16.877Z"
+    },
+    {
+      "company": "汇丰环球客户服务(广东)有限公司",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-18T04:01:37.460Z"
     }
   ],
-  "total_target": 10,
-  "total_excluded": 34,
+  "total_target": 6,
+  "total_excluded": 38,
   "total_today_jobs": 151,
   "total_all_jobs": 16405
 }

@@ -6,282 +6,17 @@
     "indexJobs": 16405,
     "websiteJobs": 6254,
     "trackedCompanies": 478,
-    "reviewQueue": 10,
+    "reviewQueue": 0,
     "deferredCompanies": 7,
     "deferredByStatus": {
       "inconclusive": 7
     },
-    "queueByStatus": {
-      "not_started": 10
-    },
-    "queueBySource": {
-      "unlisted": 10
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "2C2P",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-18",
-      "observedFirstOn": "2026-12-17",
-      "observedLastOn": "2026-12-17",
-      "observedJobIds": [
-        "4503449389"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503449389"
-      ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
-    },
-    {
-      "company": "Bossard Asia",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-18",
-      "observedFirstOn": "2026-12-18",
-      "observedLastOn": "2026-12-18",
-      "observedJobIds": [
-        "4501115290"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501115290"
-      ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
-    },
-    {
-      "company": "Bunge",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-18",
-      "observedFirstOn": "2026-12-18",
-      "observedLastOn": "2026-12-18",
-      "observedJobIds": [
-        "4503469341"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503469341"
-      ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
-    },
-    {
-      "company": "Eka Finance",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-18",
-      "observedFirstOn": "2026-12-18",
-      "observedLastOn": "2026-12-18",
-      "observedJobIds": [
-        "4501679914"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4501679914"
-      ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
-    },
-    {
-      "company": "Energy Exemplar",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-18",
-      "observedFirstOn": "2026-12-18",
-      "observedLastOn": "2026-12-18",
-      "observedJobIds": [
-        "4502413832"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502413832"
-      ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
-    },
-    {
-      "company": "INEOS Styrolution",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-18",
-      "observedFirstOn": "2026-12-17",
-      "observedLastOn": "2026-12-18",
-      "observedJobIds": [
-        "4502337679"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502337679"
-      ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
-    },
-    {
-      "company": "Navy Region Japan Fleet and Family Readiness (FFR)",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-18",
-      "observedFirstOn": "2026-12-17",
-      "observedLastOn": "2026-12-17",
-      "observedJobIds": [
-        "4499438391"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4499438391"
-      ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
-    },
-    {
-      "company": "Ultima Markets",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-18",
-      "observedFirstOn": "2026-12-17",
-      "observedLastOn": "2026-12-18",
-      "observedJobIds": [
-        "4503447677"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503447677"
-      ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
-    },
-    {
-      "company": "汇丰环球客户服务(广东)有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-18",
-      "observedFirstOn": "2026-12-18",
-      "observedLastOn": "2026-12-18",
-      "observedJobIds": [
-        "4502039921"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502039921"
-      ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
-    },
-    {
-      "company": "深圳市海格金谷工业科技有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-18",
-      "observedFirstOn": "2026-12-18",
-      "observedLastOn": "2026-12-18",
-      "observedJobIds": [
-        "4502059128"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502059128"
-      ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -340,21 +75,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "2C2P",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://2c2p.com/news/2c2p-unveils-new-priorities-branding/",
+          "reviewedOn": "2026-12-18",
+          "note": "官网确认 2C2P 为 Antom 东南亚分支，区域性领先的全套支付平台，主营支付受理与增值服务，属自营金融科技业务。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-18",
       "observedFirstOn": "2026-12-17",
       "observedLastOn": "2026-12-17",
       "observedJobIds": [
         "4503449389"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503449389"
+      ],
       "candidateJobIds": [
         "4503449389"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "queries": [
+        "WebSearch: 2C2P company payments fintech Southeast Asia Ant Group business"
+      ],
+      "lastReviewedOn": "2026-12-18",
+      "identityStatus": "confirmed",
+      "industry": "支付/金融科技",
+      "industryEvidence": [
+        {
+          "url": "https://2c2p.com/news/2c2p-unveils-new-priorities-branding/",
+          "note": "官网确认 2C2P 为 Antom 东南亚分支，区域性领先的全套支付平台，主营支付受理与增值服务，属自营金融科技业务。"
+        },
+        {
+          "url": "https://www.antgroup.com/news-media/press-releases/1650270812000",
+          "note": "蚂蚁集团新闻确认 2C2P 为东南亚支付平台，连接 250 种支付方式，服务电商、金融服务等商户。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "2C2P",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://2c2p.com/news/2c2p-unveils-new-priorities-branding/",
+          "reviewedOn": "2026-12-18",
+          "note": "官网确认 2C2P 为 Antom 东南亚分支，区域性领先的全套支付平台，主营支付受理与增值服务，属自营金融科技业务。"
+        }
+      }
     },
     {
       "company": "Aboitiz Foods",
@@ -4651,20 +4422,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "工业紧固件与装配技术",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-18",
       "observedFirstOn": "2026-12-18",
       "observedLastOn": "2026-12-18",
       "observedJobIds": [
         "4501115290"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501115290"
+      ],
       "candidateJobIds": [
         "4501115290"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "queries": [
+        "WebSearch: Bossard Asia company fasteners industrial supplies business"
+      ],
+      "lastReviewedOn": "2026-12-18",
+      "identityStatus": "confirmed",
+      "industry": "工业紧固件与装配技术",
+      "industryEvidence": [
+        {
+          "url": "https://www.bossard.com.cn/cn-zh-cn/about-us/bossard-china/",
+          "note": "官网确认 Bossard 柏中为全球性紧固和装配技术解决方案提供商，主营紧固产品、装配技术、智能工厂物流与装配，非目标行业。"
+        }
+      ]
     },
     {
       "company": "Brunel",
@@ -4841,20 +4626,38 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "农产品与食品（农业综合企业）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-18",
       "observedFirstOn": "2026-12-18",
       "observedLastOn": "2026-12-18",
       "observedJobIds": [
         "4503469341"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503469341"
+      ],
       "candidateJobIds": [
         "4503469341"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "queries": [
+        "WebSearch: Bunge company agribusiness commodity trading business"
+      ],
+      "lastReviewedOn": "2026-12-18",
+      "identityStatus": "confirmed",
+      "industry": "农产品与食品（农业综合企业）",
+      "industryEvidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1144519/000114451922000017/bg-20211231.htm",
+          "note": "SEC 年报备案确认 Bunge Limited 为领先的全球农业综合企业与食品公司（NYSE: BG），非目标行业。"
+        },
+        {
+          "url": "https://www.bunge.com/en/agriculture",
+          "note": "官网确认主营油籽、谷物等农产品采购、储存、加工、销售与分销。"
+        }
+      ]
     },
     {
       "company": "Bureau Veritas",
@@ -7664,21 +7467,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Eka Finance",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://ekafinance.com/",
+          "reviewedOn": "2026-12-18",
+          "note": "官网确认 Eka Finance 为量化金融、数字资产与预测市场领域的招聘/搜索公司，核心业务为连接金融机构与技术人才，属代招聘/猎头。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-18",
       "observedFirstOn": "2026-12-18",
       "observedLastOn": "2026-12-18",
       "observedJobIds": [
         "4501679914"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4501679914"
+      ],
       "candidateJobIds": [
         "4501679914"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "queries": [
+        "WebSearch: Eka Finance recruitment executive search quantitative trading London"
+      ],
+      "lastReviewedOn": "2026-12-18",
+      "identityStatus": "confirmed",
+      "industry": "金融量化招聘/猎头",
+      "industryEvidence": [
+        {
+          "url": "https://ekafinance.com/",
+          "note": "官网确认 Eka Finance 为量化金融、数字资产与预测市场领域的招聘/搜索公司，核心业务为连接金融机构与技术人才，属代招聘/猎头。"
+        },
+        {
+          "url": "https://rocketreach.co/eka-finance-profile_b5ccb4eef42e0ae1",
+          "note": "第三方资料确认其为专注投行与对冲基金量化招聘的猎头公司，覆盖伦敦、纽约、香港等市场。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Eka Finance",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://ekafinance.com/",
+          "reviewedOn": "2026-12-18",
+          "note": "官网确认 Eka Finance 为量化金融、数字资产与预测市场领域的招聘/搜索公司，核心业务为连接金融机构与技术人才，属代招聘/猎头。"
+        }
+      }
     },
     {
       "company": "ELSA, Corp",
@@ -7772,20 +7611,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "能源市场仿真软件",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-18",
       "observedFirstOn": "2026-12-18",
       "observedLastOn": "2026-12-18",
       "observedJobIds": [
         "4502413832"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502413832"
+      ],
       "candidateJobIds": [
         "4502413832"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "queries": [
+        "WebSearch: Energy Exemplar company PLEXOS energy market simulation software business"
+      ],
+      "lastReviewedOn": "2026-12-18",
+      "identityStatus": "confirmed",
+      "industry": "能源市场仿真软件",
+      "industryEvidence": [
+        {
+          "url": "https://www.energyexemplar.com/",
+          "note": "官网确认 Energy Exemplar 提供 PLEXOS 能源市场建模与仿真软件（电力、燃气、水务），为软件公司，非目标行业。"
+        }
+      ]
     },
     {
       "company": "Enflame",
@@ -11807,20 +11660,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "化工（苯乙烯材料）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-18",
       "observedFirstOn": "2026-12-17",
       "observedLastOn": "2026-12-18",
       "observedJobIds": [
         "4502337679"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502337679"
+      ],
       "candidateJobIds": [
         "4502337679"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "queries": [
+        "WebSearch: INEOS Styrolution company styrenics chemicals business"
+      ],
+      "lastReviewedOn": "2026-12-18",
+      "identityStatus": "confirmed",
+      "industry": "化工（苯乙烯材料）",
+      "industryEvidence": [
+        {
+          "url": "https://www.ineos-styrolution.com/INTERSHOP/static/WFS/Styrolution-Portal-Site/-/Styrolution-Portal/zh_CN/About%20Us/INEOS%20Styrolution-Company-Portrait-2020.pdf",
+          "note": "官方公司简介确认 INEOS Styrolution 为全球领先的苯乙烯材料供应商，生产苯乙烯单体、聚苯乙烯、ABS 等，非目标行业。"
+        }
+      ]
     },
     {
       "company": "Inex One",
@@ -15112,20 +14979,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "军队家庭支持与休闲服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-18",
       "observedFirstOn": "2026-12-17",
       "observedLastOn": "2026-12-17",
       "observedJobIds": [
         "4499438391"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4499438391"
+      ],
       "candidateJobIds": [
         "4499438391"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "queries": [
+        "WebSearch: Navy Region Japan Fleet and Family Readiness program US Navy recreation family support"
+      ],
+      "lastReviewedOn": "2026-12-18",
+      "identityStatus": "confirmed",
+      "industry": "军队家庭支持与休闲服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.usajobs.gov/job/858877500",
+          "note": "USAJOBS 官方职位公告确认 Fleet and Family Readiness (FFR) 为美国海军计划，提供舰队战备、家庭战备与住房/休闲（MWR）服务，属政府军队支持服务，非目标行业。"
+        }
+      ]
     },
     {
       "company": "NeoRecruit",
@@ -22410,21 +22291,57 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Ultima Markets",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.ultimamarkets.com/cn/about-us/",
+          "reviewedOn": "2026-12-18",
+          "note": "官网确认 Ultima Markets 为受监管的差价合约经纪商，提供外汇、商品、指数、股票等 CFD 交易，属自营金融服务业务。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-18",
       "observedFirstOn": "2026-12-17",
       "observedLastOn": "2026-12-18",
       "observedJobIds": [
         "4503447677"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503447677"
+      ],
       "candidateJobIds": [
         "4503447677"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "queries": [
+        "WebSearch: Ultima Markets broker forex CFD trading company"
+      ],
+      "lastReviewedOn": "2026-12-18",
+      "identityStatus": "confirmed",
+      "industry": "在线外汇/差价合约经纪",
+      "industryEvidence": [
+        {
+          "url": "https://www.ultimamarkets.com/cn/about-us/",
+          "note": "官网确认 Ultima Markets 为受监管的差价合约经纪商，提供外汇、商品、指数、股票等 CFD 交易，属自营金融服务业务。"
+        },
+        {
+          "url": "https://www.ultimaonlinetrading.com/cn/",
+          "note": "官网确认 Ultima Markets (Pty) Ltd 为南非 FSCA 授权及监管的持牌金融服务提供商（FSP 52497）。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Ultima Markets",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.ultimamarkets.com/cn/about-us/",
+          "reviewedOn": "2026-12-18",
+          "note": "官网确认 Ultima Markets 为受监管的差价合约经纪商，提供外汇、商品、指数、股票等 CFD 交易，属自营金融服务业务。"
+        }
+      }
     },
     {
       "company": "Undisclosed Employer",
@@ -24376,21 +24293,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "汇丰环球客户服务(广东)有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.qcc.com/creport/15d5911d35879bea33efda4f36f0a57d.html",
+          "reviewedOn": "2026-12-18",
+          "note": "企查查登记信息确认公司隶属于汇丰集团，经营信息技术与流程外包、软件外包及信息技术咨询，为汇丰集团全球分支机构提供后台运营支持，属汇丰自营金融服务运营中心。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-18",
       "observedFirstOn": "2026-12-18",
       "observedLastOn": "2026-12-18",
       "observedJobIds": [
         "4502039921"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502039921"
+      ],
       "candidateJobIds": [
         "4502039921"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "queries": [
+        "WebSearch: 汇丰环球客户服务 广东 有限公司 HSBC 业务 公司"
+      ],
+      "lastReviewedOn": "2026-12-18",
+      "identityStatus": "confirmed",
+      "industry": "银行后台运营/金融服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.qcc.com/creport/15d5911d35879bea33efda4f36f0a57d.html",
+          "note": "企查查登记信息确认公司隶属于汇丰集团，经营信息技术与流程外包、软件外包及信息技术咨询，为汇丰集团全球分支机构提供后台运营支持，属汇丰自营金融服务运营中心。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "汇丰环球客户服务(广东)有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.qcc.com/creport/15d5911d35879bea33efda4f36f0a57d.html",
+          "reviewedOn": "2026-12-18",
+          "note": "企查查登记信息确认公司隶属于汇丰集团，经营信息技术与流程外包、软件外包及信息技术咨询，为汇丰集团全球分支机构提供后台运营支持，属汇丰自营金融服务运营中心。"
+        }
+      }
     },
     {
       "company": "浙商银行股份有限公司",
@@ -24504,20 +24453,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "工业气体现场制气与运营服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-18",
       "observedFirstOn": "2026-12-18",
       "observedLastOn": "2026-12-18",
       "observedJobIds": [
         "4502059128"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502059128"
+      ],
       "candidateJobIds": [
         "4502059128"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00"
+      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "queries": [
+        "WebSearch: 深圳市海格金谷工业科技有限公司 主营业务 公司"
+      ],
+      "lastReviewedOn": "2026-12-18",
+      "identityStatus": "confirmed",
+      "industry": "工业气体现场制气与运营服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.qcc.com/csusong/ec30c79dfb4172f071bdf1704b8eca5b.html",
+          "note": "企查查登记信息确认公司专业从事工业气体现场运营服务，主营大宗工业气体现场制气及稀有气体供应（氧气、氮气、氩气、氦气）及气体工厂托管运营，非目标行业。"
+        }
+      ]
     },
     {
       "company": "第一三共",
@@ -24710,5 +24673,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-18T04:05:58.017130+00:00"
+  "generatedAt": "2026-12-18T04:08:05.745695+00:00"
 }
