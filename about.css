@@ -273,7 +273,7 @@
 /* Use the same paper, ink and link colours as the job board. */
 :root:not([data-theme="dark"]) .about-page{
   --bg:#f6f7f9;--surface:#fff;--ink:#1b2b42;--ink-soft:#52647c;
-  --navy:#203e73;--navy-2:#2e4f8a;--gold-deep:#334eac;--gold:#334eac;
+  --navy:#203e73;--navy-2:#2e4f8a;--gold-deep:#79571b;--gold:#936b24;
 }
 @media screen{
   [data-theme="dark"] .about-page{--gold-deep:#bad6eb;--gold:#bad6eb}

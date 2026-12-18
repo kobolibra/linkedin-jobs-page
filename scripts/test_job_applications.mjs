@@ -199,7 +199,7 @@ test('My Journey matches the existing site regional, Porcelain and Top 30 colors
  const blocks=[...sheet.matchAll(/(?:\[data-theme="dark"\]\s*)?\.application-journey\s*\{([^}]+)\}/g)].slice(0,2);
  assert.equal(blocks.length,2);
  const expected=[
-  {canvas:'#FBFCFB',source_cn:'#9C2A33',source_hk:'#8A6520',source_sg:'#536F32',source_other:'#357585',source_unknown:'#526F93',source:'#16395A',applied:'#081F5C',contact:'#334EAC',first:'#405D9C',second:'#52679D',final:'#5E6094',offer:'#536F32',no_response:'#8A6520',rejected:'#9C2A33',waiting:'#526F78'},
+  {canvas:'#FBFCFB',source_cn:'#9C2A33',source_hk:'#8A6520',source_sg:'#536F32',source_other:'#357585',source_unknown:'#526F93',source:'#16395A',applied:'#081F5C',contact:'#275F61',first:'#405D9C',second:'#52679D',final:'#5E6094',offer:'#536F32',no_response:'#8A6520',rejected:'#9C2A33',waiting:'#526F78'},
   {canvas:'#1A2B3A',source_cn:'#DF8B79',source_hk:'#E5BD68',source_sg:'#A9C195',source_other:'#93B4C4',source_unknown:'#AFC5E9',source:'#F5F0E8',applied:'#AFC5E9',contact:'#B5C8F2',first:'#AEC5EC',second:'#BBBEE0',final:'#D2BDD8',offer:'#A9C195',no_response:'#E5BD68',rejected:'#DF8B79',waiting:'#AFBABD'}
  ];
  const luma=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);

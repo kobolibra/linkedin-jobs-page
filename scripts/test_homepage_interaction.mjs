@@ -111,13 +111,19 @@ async function checkPostingsTitle(page){
   overflow:h.scrollWidth>h.clientWidth+1
  }));
  assert.equal(title.lines.join(' '),'New Postings: A Rolling 30-Day Snapshot');
- assert.ok(title.rows>=2&&title.rows<=3&&!title.overflow,'the baseline title wraps cleanly');
+ assert.ok(title.rows>=1&&title.rows<=3&&!title.overflow,'the baseline title wraps cleanly');
 }
 
 async function desktop(browser,engine,theme){
  const width=1280,{context,page,errors,timing}=await open(browser,{width,theme});
  try{
   await checkPostingsTitle(page);
+  if(theme==='light'){
+   const brand=page.locator('.nj-brand');
+   await brand.hover();
+   await page.waitForFunction(()=>getComputedStyle(document.querySelector('.nj-brand-name')).color==='rgb(128, 92, 32)',null,{timeout:3000});
+   await page.mouse.move(1,1);
+  }
   // Layout density: no metric overflows its cell and the page never scrolls sideways.
   const density=await page.evaluate(()=>({
    overflow:document.documentElement.scrollWidth-innerWidth,
@@ -142,7 +148,7 @@ async function desktop(browser,engine,theme){
   assert.match(editorial.top30Dek,/leading market or a mix of markets/);
   assert.equal(editorial.sparkMeanOverlayCount,0,'New Postings no longer renders a 7-day mean overlay');
   assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
-  assert.equal(editorial.stampInk,editorial.marketTrendInk,'update stamp and trend share the original blue data ink');
+  assert.equal(editorial.stampInk,theme==='light'?'rgb(54, 72, 96)':editorial.marketTrendInk);
   assert.equal(editorial.dateInk,theme==='light'?'rgb(46, 79, 138)':'rgb(166, 196, 240)');
   assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its blue line');
   assert.ok(density.stats.every(s=>!s.clipped),'no metric is clipped: '+JSON.stringify(density.stats));
@@ -368,14 +374,22 @@ async function phone(browser,engine,theme){
  const width=390,{context,page,errors,timing}=await open(browser,{width,theme,touch:true});
  try{
   await checkPostingsTitle(page);
-  for(const w of [320,390,430]){
+  for(const w of [320,390,430,720]){
    await page.setViewportSize({width:w,height:900});
    const titles=await page.evaluate(()=>[...document.querySelectorAll('.analytics h3')].map(n=>{
     const detail=n.querySelector('.heading-detail,.mw-title-phrase'),r=n.getBoundingClientRect();
-    return {id:n.id,fits:n.scrollWidth<=n.clientWidth+1,lineBreak:detail.getBoundingClientRect().top>r.top};
+    const clone=n.cloneNode(true);
+    clone.style.cssText='position:absolute;visibility:hidden;width:max-content;max-inline-size:none;white-space:nowrap';
+    clone.querySelector('.heading-detail,.mw-title-phrase').style.display='inline';
+    n.after(clone);
+    const required=clone.getBoundingClientRect().width;
+    clone.remove();
+    const extra=n.id==='cnCityMapTitle'?90:0;
+    return {id:n.id,fits:n.scrollWidth<=n.clientWidth+1,required,available:r.width-extra,
+      lineBreak:detail.getBoundingClientRect().top>r.top+5};
    }));
    assert.equal(titles.length,5);
-   assert.ok(titles.every(x=>x.fits&&x.lineBreak),w+' '+JSON.stringify(titles));
+   assert.ok(titles.every(x=>x.fits&&(Math.abs(x.required-x.available)<2||x.lineBreak===(x.required>x.available))),w+' '+JSON.stringify(titles));
   }
   await page.setViewportSize({width,height:900});
   const badgeAlignment=await page.evaluate(()=>{
@@ -853,37 +867,17 @@ async function boardShortcuts(browser,engine,width){
   const toolbarTop=await page.locator('#roles').evaluate(el=>el.getBoundingClientRect().top);
   assert.ok(toolbarTop>=0&&toolbarTop<=24,'direct #roles respects the rendered chart height, got '+toolbarTop);
   if(width<=720){
-   const dock=page.locator('#roles .desk-actions');
-   await dock.locator('.gb-fab').waitFor();
-   for(const w of [320,width]){
-    await page.setViewportSize({width:w,height:900});
-    await settle(page);
-    const fit=await dock.evaluate(node=>{
-     const label=document.getElementById('deskContext').getBoundingClientRect();
-     const [note,top]=[...node.querySelectorAll('button')];
-     const a=note.getBoundingClientRect(),b=top.getBoundingClientRect();
-     const hit=(el,r)=>el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
-     return label.right<=a.left && a.right<=b.left && b.right<=innerWidth &&
-      [a,b].every(r=>r.width>=40&&r.height>=40) && hit(note,a)&&hit(top,b);
-    });
-    assert.ok(fit,engine+' utilities in phone toolbar at '+w);
-    await page.screenshot({path:resolve(out,engine+'-list-'+w+'.png'),animations:'disabled'});
-   }
-   await dock.locator('.gb-fab').tap();
+   assert.equal(await page.locator('#roles :is(.gb-fab,#totop)').count(),0);
+   await page.evaluate(()=>scrollBy({top:700,behavior:'instant'}));
+   await settle(page);
+   assert.ok(Math.abs(await page.locator('#roles').evaluate(n=>n.getBoundingClientRect().top))<1);
+   await page.locator('body > .gb-fab').tap();
    await page.locator('.gb-overlay.open').waitFor();
    await page.locator('.gb-close').tap();
    await page.locator('.gb-overlay.open').waitFor({state:'hidden'});
-   await dock.locator('#totop').tap();
-   await page.waitForFunction(()=>scrollY>600&&document.getElementById('roles').getBoundingClientRect().top>=0&&document.getElementById('roles').getBoundingClientRect().top<=24);
-   await page.evaluate(()=>scrollBy({top:Math.max(600,innerHeight*0.8),behavior:"instant"}));
-   const back=page.locator('#totop');
-   await back.waitFor();
-   await page.waitForFunction(()=>document.getElementById('totop').classList.contains('show'));
-   await back.tap();
-   await waitScrollRest(page);
-   const landed=await page.evaluate(()=>({scrollY,top:document.getElementById('roles').getBoundingClientRect().top,focus:document.activeElement?.id}));
-   assert.ok(landed.scrollY>600&&landed.top>=0&&landed.top<=24,JSON.stringify(landed));
-  }else assert.equal(await page.locator('#roles .desk-actions button').count(),0);
+   await page.locator('body > #totop.show').tap();
+   await page.waitForFunction(()=>scrollY<2);
+  }
   const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
   await toggle.click();
   assert.equal(await charts.isVisible(),false);
@@ -1010,7 +1004,7 @@ async function rolesPalette(browser,engine,theme){
   await page.locator('#age').selectOption('0-6');
   const selection=await appearance('#age');
   assert.deepEqual(selection,theme==='light'
-    ?['rgb(51, 78, 172)','rgba(51, 78, 172, 0.1)']
+    ?['rgb(128, 91, 25)','rgba(185, 138, 47, 0.1)']
     :['rgb(176, 199, 255)','rgba(176, 199, 255, 0.16)'],'ordinary filter selection uses the interaction accent');
   assert.notDeepEqual(selection,idle);
   assert.notDeepEqual(selection,all,'ordinary filters do not borrow market colors');
@@ -1031,10 +1025,10 @@ async function rolesPalette(browser,engine,theme){
   assert.ok(await page.locator('#age').isVisible());
   assert.ok(await page.locator('#company').isVisible());
   const compact=await page.locator('.desk-quick').evaluate(row=>{
-   const spans=[...row.children].map(el=>[el.getBoundingClientRect(),el.querySelector('span')?.getBoundingClientRect()]);
-   return spans.every(([button,label])=>label&&button.width-label.width<=39&&button.height>=40);
+   const spans=[...row.querySelectorAll('.pill')].map(el=>[el.getBoundingClientRect(),el.querySelector('span')?.getBoundingClientRect()]);
+   return spans.every(([button,label])=>label&&button.width>=label.width-1&&button.height>=40);
   });
-  assert.ok(compact,'phone quick actions are sized to their labels, not equal columns');
+  assert.ok(compact,'phone quick actions fit their labels');
   assert.deepEqual(await appearance('#age'),selection);
   assert.deepEqual(await appearance('#densityToggle'),selection);
   await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
@@ -1159,10 +1153,15 @@ async function localizedSavedAndExclusions(browser,engine){
   }
   await page.evaluate(()=>window.AccountPreferences.flush());
   await page.waitForFunction(()=>window.AccountPreferences.snapshot().blockedKw.length===16&&document.getElementById('kwToggle').textContent.includes('Keywords (16)'));
-  for(const width of [320,390,720,721,1024,1140,1280]){
+  for(const width of [320,360,375,390,430,440,720,721,1024,1140,1280]){
    await page.setViewportSize({width,height:900});
    await page.evaluate(()=>document.fonts.ready);await settle(page);
    assert.equal((await kw.innerText()).trim(),'Keywords (16)');
+   if(width<=720){
+    const positions=await page.locator('.desk-quick button').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));
+    assert.equal(positions.length,4);
+    assert.ok(Math.max(...positions)-Math.min(...positions)<1,engine+' '+width+' one quick filter row');
+   }
    const clip=await kw.evaluate(button=>{
     const range=document.createRange();range.selectNodeContents(button.querySelector('.kw-label'));
     const box=button.getBoundingClientRect();

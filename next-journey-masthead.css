@@ -3,7 +3,7 @@
 /* Next Journey editorial masthead. Scoped to the area above .stats only. */
 :root {
   --nj-ink:#1f2b35; --nj-body:#344854; --nj-secondary:#536b78;
-  --nj-muted:#637b87; --nj-rule:#c8d1d3; --nj-accent:#527b91;
+  --nj-muted:#637b87; --nj-rule:#c8d1d3;
 }
 [data-theme="dark"] {
   --nj-ink:#f5f0e8; --nj-body:#d2dcdf; --nj-secondary:#bfced6;
