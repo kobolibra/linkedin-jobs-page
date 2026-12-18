@@ -227,8 +227,17 @@ try {
       assert.equal(before.knob,'none');
       assert.ok(before.height>=36);
       await button.evaluate(el=>el.setAttribute('aria-pressed','true'));
+      // The thumb should reach the far inset of the real rail, regardless
+      // of the chosen compact dimensions or an in-flight CSS transition.
+      await page.waitForFunction(()=>{
+        const track=document.querySelector('#activeOnlyToggle .active-track');
+        const rail=getComputedStyle(track), thumb=getComputedStyle(track,'::before');
+        const travel=track.clientWidth-parseFloat(rail.paddingLeft)-parseFloat(rail.paddingRight)-parseFloat(thumb.width);
+        if(!(travel>0)||thumb.transform==='none')return false;
+        const matrix=new DOMMatrixReadOnly(thumb.transform);
+        return Math.abs(matrix.m41-travel)<.05&&Math.abs(matrix.m42)<.05;
+      });
       const after=await appearance();
-      await page.waitForFunction(()=>getComputedStyle(document.querySelector('.active-track'),'::before').transform==='matrix(1, 0, 0, 1, 12, 0)');
       assert.equal(after.border,'0px');
       assert.notEqual(after.background,before.background);
       assert.equal(after.width,before.width,'changing the filter must not shift nearby controls');
