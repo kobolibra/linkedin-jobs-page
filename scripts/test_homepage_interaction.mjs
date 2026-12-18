@@ -150,14 +150,14 @@ async function desktop(browser,engine,theme){
   assert.equal(editorial.sparkMeanOverlayCount,0,'New Postings no longer renders a 7-day mean overlay');
   assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
   assert.equal(editorial.stampInk,theme==='light'?'rgb(41, 56, 75)':editorial.marketTrendInk);
-  assert.equal(editorial.dateInk,theme==='light'?'rgb(32, 62, 115)':'rgb(166, 196, 240)');
+  assert.equal(editorial.dateInk,theme==='light'?'rgb(20, 38, 65)':'rgb(243, 239, 231)');
   if(theme==='light'){
    const colors=await page.evaluate(()=>Object.fromEntries(['.job:not(.read):not(.expired) .job-title','.job-sub-link','.job-city','.age','.closed-date','.co-count'].map(selector=>{
     const node=document.querySelector('#jobs '+selector);
     return [selector,node?getComputedStyle(node).color:null];
    })));
    assert.equal(colors['.job:not(.read):not(.expired) .job-title'],'rgb(27, 43, 66)','Dec 16 title ink');
-   assert.equal(colors['.job-sub-link'],'rgb(41, 56, 75)');
+   assert.equal(colors['.job-sub-link'],'rgb(63, 63, 63)');
    for(const key of ['.job-city','.age','.closed-date','.co-count'])if(colors[key]){
     const [r,g,b]=colors[key].match(/\d+/g).map(Number);
     assert.ok(r===g&&g===b&&r<=101,key+' neutral secondary ink '+colors[key]);
@@ -715,7 +715,7 @@ async function mobileDisclosure(browser,engine){
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
   assert.deepEqual(await body.evaluate(el=>{
    const c=getComputedStyle(el);return [c.backgroundColor,c.borderTopWidth,c.borderLeftWidth,c.padding,c.color,c.lineHeight];
-  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(80, 80, 80)','18px'],'original unframed prose on phones');
+  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(68, 68, 68)','18px'],'original unframed prose on phones');
 
   const historyCard=page.locator('.job[data-id="ln:4444304388"]');
   const pay=historyCard.locator('button.salary-ref-mobile');
@@ -1035,7 +1035,33 @@ async function rolesPalette(browser,engine,theme){
    assert.ok(edges.length>0);
    for(const edge of edges)assert.deepEqual(edge,['0px','0px','0px','0px','none'],css+' has no resting border or inset ring');
   };
+  const luminance=rgb=>{
+   const values=rgb.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).map(n=>n/255);
+   return values.map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+    .reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);
+  };
+  const ratio=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+  const [rail,knob,surface]=await page.locator('#activeOnlyToggle .active-track').evaluate(track=>[
+   getComputedStyle(track).backgroundColor,getComputedStyle(track,'::before').backgroundColor,
+   getComputedStyle(track.closest('#roles')).backgroundColor
+  ]);
+  assert.equal(await page.locator('#activeOnlyToggle').getAttribute('aria-pressed'),'false');
+  assert.ok(ratio(rail,surface)>=3&&ratio(knob,rail)>=3,'off state rail and thumb each retain visible contrast');
+  const scope=page.locator('#activeOnlyToggle');
+  await scope.hover();
+  await scope.click();
+  assert.equal(await scope.getAttribute('aria-pressed'),'true');
+  const [onInk,onRail,onThumb]=await scope.evaluate(el=>{
+   const track=el.querySelector('.active-track');
+   return [getComputedStyle(el).color,getComputedStyle(track).backgroundColor,
+    getComputedStyle(track,'::before').backgroundColor];
+  });
+  assert.equal(onInk,onRail,'hover does not erase selected switch ink');
+  assert.ok(ratio(onInk,surface)>=4.5&&ratio(onThumb,onRail)>=3,'on switch label and thumb remain legible');
+  await scope.click();
+  assert.equal(await scope.getAttribute('aria-pressed'),'false');
   const all=await appearance('#regions [data-region="all"]');
+  assert.ok(ratio(...all)>=4.5,'All label retains text contrast');
   const idle=await appearance('#age');
   if(theme==='dark'){
    assert.deepEqual(all,['rgb(19, 35, 51)','rgb(232, 226, 214)'],'dark "all" selection is warm paper, not pale blue');
@@ -1054,7 +1080,7 @@ async function rolesPalette(browser,engine,theme){
     el.append(swatch);const color=getComputedStyle(swatch).backgroundColor;swatch.remove();return color;
    },r);
    assert.equal(fill,reference,'selected market retains its original market color');
-   assert.notEqual(ink,fill);
+   assert.ok(ratio(ink,fill)>=4.5,r+' market label retains text contrast');
    marketFills.add(fill);
    await borderless(selector);
   }
@@ -1064,7 +1090,7 @@ async function rolesPalette(browser,engine,theme){
   const selection=await appearance('#age');
   assert.deepEqual(selection,theme==='light'
     ?['rgb(128, 91, 25)','rgba(185, 138, 47, 0.1)']
-    :['rgb(176, 199, 255)','rgba(176, 199, 255, 0.16)'],'ordinary filter selection uses the interaction accent');
+    :['rgb(234, 208, 158)','rgba(225, 185, 113, 0.16)'],'ordinary filter selection uses the same warm accent family');
   assert.notDeepEqual(selection,idle);
   assert.notDeepEqual(selection,all,'ordinary filters do not borrow market colors');
   await page.locator('#densityToggle').click();

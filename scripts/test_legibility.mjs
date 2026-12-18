@@ -30,16 +30,27 @@ test('list metadata and badges stay at readable sizes',()=>{
  for(const r of ['HK','SG','CN'])assert.match(pass,new RegExp('\\.job\\[data-region="'+r+'"\\] \\.tag\\{color:var\\(--r-'+r.toLowerCase()+'-ink\\)\\}'));
 });
 
-test('job desk uses theme-specific selection and salary contrast',()=>{
- const desk=css.slice(css.indexOf('/* Job desk:'),css.indexOf('/* Job search. Results'));
- for(const theme of [':root','[data-theme="dark"]']){
-  const palette=desk.slice(desk.indexOf(theme)).split('}')[0];
+test('job desk uses theme-specific selection, switch and salary contrast',()=>{
+ const palettes=[...css.matchAll(/(:root|\[data-theme="dark"\])\s*\{\s*--desk-choice:([^}]+)\}/g)];
+ assert.equal(palettes.length,2,'both desk palettes are defined');
+ for(const [,theme,values] of palettes){
+  const light=theme===':root';
+  const palette='--desk-choice:'+values;
+  const page=light?'#f6f6f6':'#132333',panel=light?'#ffffff':'#1a2b3a';
   const salary=token(palette,'--desk-pay'),ink=token(palette,'--desk-pay-ink');
-  assert.ok(salary&&ink);
+  assert.ok(salary&&ink,theme+' salary surface and text');
   assert.ok(ratio(salary,ink)>=4.5,theme+' salary current');
   assert.ok(ratio(salary,token(palette,'--desk-pay-history'))>=4.5,theme+' salary history');
-  const light=theme===':root', choice=light?'rgba(185,138,47,.10)':'rgba(176,199,255,.16)';
-  assert.ok(palette.includes('--desk-choice:'+choice));
-  assert.equal(token(palette,'--desk-choice-ink'),light?'#805b19':'#b0c7ff');
+  const [r,g,b,alpha]=palette.match(/--desk-choice:rgba\(([^)]+)\)/)[1].split(',').map(Number);
+  assert.ok(r>g&&g>b,theme+' selected wash is warm');
+  for(const surface of [page,panel]){
+   const bg=surface.slice(1).match(/../g).map(v=>parseInt(v,16));
+   const mixed='#'+bg.map((v,i)=>Math.round(v*(1-alpha)+[r,g,b][i]*alpha).toString(16).padStart(2,'0')).join('');
+   assert.ok(ratio(mixed,token(palette,'--desk-choice-ink'))>=4.5,theme+' selected label on '+surface);
+   for(const key of ['--desk-subject','--desk-meta','--desk-jd-ink'])assert.ok(ratio(surface,token(palette,key))>=4.5,theme+' '+key+' on '+surface);
+   assert.ok(ratio(surface,token(palette,'--desk-focus'))>=3,theme+' focus outline on '+surface);
+  }
+  const rail=token(palette,'--desk-switch-off'),thumb=token(palette,'--desk-switch-knob');
+  assert.ok(ratio(rail,page)>=3&&ratio(thumb,rail)>=3,theme+' switch off-state boundaries');
  }
 });
