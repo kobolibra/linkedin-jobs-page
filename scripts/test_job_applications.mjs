@@ -222,7 +222,7 @@ test('My Journey preserves regions and distinguishes charcoal-to-copper stages',
  assert.match(site,/--hk:#b07c22/);
  assert.match(site,/--sg:#6e8a46/);
  assert.match(site,/--other:#357585/);
- assert.match(site,/--navy:#302c29/);
+ assert.match(site,/--navy:#19345b/);
  // Homepage figures share one region system; dark-mode HK is amber, as in My Journey.
  const home=readFileSync(new URL('../home.css',import.meta.url),'utf8');
  assert.match(home,/--r-hk-ink:#e5bd68/);
