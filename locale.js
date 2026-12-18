@@ -390,7 +390,7 @@ New in 7 Days|近七日新增
 including closed listings|含已关闭职位
 vs the prior 7 days|较此前七日
 Average Listing Age|平均在招天数
-days since first seen · active roles|有效职位自首次收录起计
+days since first seen|自首次收录起计
 Source|数据来源
 Last Updated|最后更新
 Visits|访问量

@@ -30,7 +30,7 @@ test('list metadata and badges stay at readable sizes',()=>{
  for(const r of ['HK','SG','CN'])assert.match(pass,new RegExp('\\.job\\[data-region="'+r+'"\\] \\.tag\\{color:var\\(--r-'+r.toLowerCase()+'-ink\\)\\}'));
 });
 
-test('job desk uses blue selection and salary contrast',()=>{
+test('job desk uses theme-specific selection and salary contrast',()=>{
  const desk=css.slice(css.indexOf('/* Job desk:'),css.indexOf('/* Job search. Results'));
  for(const theme of [':root','[data-theme="dark"]']){
   const palette=desk.slice(desk.indexOf(theme)).split('}')[0];
@@ -38,8 +38,8 @@ test('job desk uses blue selection and salary contrast',()=>{
   assert.ok(salary&&ink);
   assert.ok(ratio(salary,ink)>=4.5,theme+' salary current');
   assert.ok(ratio(salary,token(palette,'--desk-pay-history'))>=4.5,theme+' salary history');
-  const light=theme===':root', choice=light?'rgba(51,78,172,.10)':'rgba(176,199,255,.16)';
+  const light=theme===':root', choice=light?'rgba(185,138,47,.10)':'rgba(176,199,255,.16)';
   assert.ok(palette.includes('--desk-choice:'+choice));
-  assert.equal(token(palette,'--desk-choice-ink'),light?'#334eac':'#b0c7ff');
+  assert.equal(token(palette,'--desk-choice-ink'),light?'#805b19':'#b0c7ff');
  }
 });

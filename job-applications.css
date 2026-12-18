@@ -355,7 +355,7 @@
  * This is NOT a new external palette. Exact colors are drawn from:
  *   styles.css: --surface, --navy, --cn, --hk, --sg, --other
  *   styles-refinement.css: the #spark Porcelain series
- *   top30-layout.js: #081F5C / #334EAC / #7096D1 chart blues
+ *   top30-layout.js: navy and muted teal stages
  *
  * Visual contract: color-coded source regions from the site, a cohesive
  * blue-to-periwinkle process, editorial warm result accents. Wide bands
@@ -377,7 +377,7 @@
  --ap-tone-source_other:#357585;   --ap-flow-source_other:#8ABEC7;
  --ap-tone-source_unknown:#526F93; --ap-flow-source_unknown:#B3C9DC;
  --ap-tone-applied:#081F5C;        --ap-flow-applied:#A2B5DB;
- --ap-tone-contact:#334EAC;        --ap-flow-contact:#7096D1;
+ --ap-tone-contact:#275F61;        --ap-flow-contact:#82B3AF;
  --ap-tone-first:#405D9C;          --ap-flow-first:#9EAFD4;
  --ap-tone-second:#52679D;         --ap-flow-second:#A7ACD1;
  --ap-tone-final:#5E6094;          --ap-flow-final:#B8B6D6;

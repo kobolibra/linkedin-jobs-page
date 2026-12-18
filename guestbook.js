@@ -122,30 +122,7 @@
   fab.title = "留言";
   fab.setAttribute("aria-haspopup", "dialog");
   fab.innerHTML = BUBBLE + "<b class=\"gb-unread\" id=\"gbUnread\" aria-label=\"新留言\"></b>";
-  const corner=document.body;corner.appendChild(fab);
-
-  // Keep the real controls and their event handlers. While the sticky list
-  // toolbar is visible, neither corner may cover a title, region or action.
-  const dock = document.querySelector("#roles .desk-actions");
-  const backToTop = document.getElementById("totop");
-  if (dock && backToTop && window.IntersectionObserver) {
-    const phone = matchMedia("(max-width:720px) and (min-height:541px)");
-    const bar = document.getElementById("roles");
-    let inView = false;
-    const placeActions = () => {
-      const destination = phone.matches && inView ? dock : corner;
-      if (fab.parentNode === destination) return;
-      const focused = document.activeElement;
-      destination.append(fab);(destination===dock?dock:document.body).append(backToTop);
-      if (focused === fab || focused === backToTop) focused.focus({preventScroll:true});
-    };
-    const barVisibility = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      placeActions();
-    });
-    barVisibility.observe(bar);
-    phone.addEventListener("change", placeActions);
-  }
+  document.body.appendChild(fab);
 
   // ===== 弹窗 =====
   const overlay = document.createElement("div");

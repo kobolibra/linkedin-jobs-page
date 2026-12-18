@@ -1737,29 +1737,25 @@ document.addEventListener("keydown",e=>{
 });
 const totop=document.getElementById("totop");
 const phoneList=matchMedia("(max-width:720px)");
-const rolesToolbar=document.getElementById("roles");
-function syncBackToList(){
-  const toolbarTop=rolesToolbar.getBoundingClientRect().top;
-  totop.classList.toggle("show",phoneList.matches?toolbarTop < -rolesToolbar.offsetHeight:window.scrollY>600);
+// Move one button so keyboard order follows the visible controls at each width.
+function positionActiveFilter(){
+  const target=phoneList.matches?kwToggle.parentElement:countEl;
+  if(activeOnlyEl.parentElement===target)return;
+  const focused=document.activeElement===activeOnlyEl;
+  target.append(activeOnlyEl);
+  if(focused)activeOnlyEl.focus({preventScroll:true});
 }
-function labelBackToList(){
-  const label=phoneList.matches?"返回职位列表":"回到顶部";
-  const translated=window.translateUI?.(label)??label;
-  totop.setAttribute("aria-label",translated);
-  totop.title=translated;
-  syncBackToList();
+phoneList.addEventListener("change",positionActiveFilter);
+positionActiveFilter();
+
+function syncBackToTop(){
+  totop.classList.toggle("show",window.scrollY>600);
 }
-addEventListener("scroll",syncBackToList,{passive:true});
-phoneList.addEventListener("change",labelBackToList);
-addEventListener("languagechangeui",labelBackToList);
-labelBackToList();
-// Cancel pending virtual-list anchor adjustments before changing position.
+addEventListener("scroll",syncBackToTop,{passive:true});
+syncBackToTop();
 totop.addEventListener("click",()=>{
   if(jobsEl._jobView)jobsEl._jobView.jump++;
-  if(phoneList.matches){
-    rolesToolbar.focus({preventScroll:true});
-    rolesToolbar.scrollIntoView({block:"start",behavior:"instant"});
-  }else scrollTo({top:0,left:0,behavior:"instant"});
+  scrollTo({top:0,left:0,behavior:"instant"});
 });
 
 // A single delegated gesture handler keeps large lists inexpensive.
