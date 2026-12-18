@@ -220,14 +220,15 @@ try {
       const button=page.locator('#activeOnlyToggle');
       const appearance=()=>button.evaluate(el=>{
         const s=getComputedStyle(el), r=el.getBoundingClientRect();
-        return {background:s.backgroundColor,check:getComputedStyle(el.querySelector('.status-check')).opacity,border:s.borderWidth,height:r.height,width:r.width};
+        const track=el.querySelector('.active-track');
+        return {background:getComputedStyle(track).backgroundColor,knob:getComputedStyle(track,'::before').transform,border:s.borderWidth,height:r.height,width:r.width};
       });
       const before=await appearance();
-      assert.equal(before.check,'0');
+      assert.equal(before.knob,'none');
       assert.ok(before.height>=36);
       await button.evaluate(el=>el.setAttribute('aria-pressed','true'));
       const after=await appearance();
-      assert.equal(after.check,'1');
+      await page.waitForFunction(()=>getComputedStyle(document.querySelector('.active-track'),'::before').transform==='matrix(1, 0, 0, 1, 12, 0)');
       assert.equal(after.border,'0px');
       assert.notEqual(after.background,before.background);
       assert.equal(after.width,before.width,'changing the filter must not shift nearby controls');

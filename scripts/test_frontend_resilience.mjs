@@ -276,7 +276,7 @@ test('the active-only switch exposes its state with the site action color',()=>{
  const css=readFileSync(new URL('../home.css',import.meta.url),'utf8');
  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
  assert.match(html,/styles-list\.css\?v=[A-Za-z0-9._-]+"/);
- assert.match(html,/<button type="button" class="active-only-toggle" id="activeOnlyToggle" aria-pressed="false"[^>]*>[\s\S]*?仅看有效<\/button>/);
+ assert.match(html,/<button type="button" class="active-only-toggle" id="activeOnlyToggle" aria-pressed="false"[^>]*>[\s\S]*?仅看有效<\/span><\/button>/);
  assert.match(app,/activeOnlyEl\.setAttribute\("aria-pressed",String\(activeOnly\)\)/);
  assert.doesNotMatch(html,/active-only-ring/);
  assert.match(css,/#roles \.active-only-toggle\[aria-pressed="true"\]\{[^}]*--desk-choice/);
