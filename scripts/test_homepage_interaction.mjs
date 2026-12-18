@@ -106,7 +106,7 @@ const inViewport=(box,width)=>box&&box.left>=0&&box.right<=width&&box.top>=0&&bo
 
 async function checkPostingsTitle(page){
  const title=await page.locator('#postingsTitle').evaluate(h=>({
-  lines:h.innerText.split('\n').map(s=>s.trim()),
+  lines:h.innerText.split('\n').map(s=>s.trim()).filter(Boolean),
   rows:Math.round(h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight)),
   overflow:h.scrollWidth>h.clientWidth+1
  }));
