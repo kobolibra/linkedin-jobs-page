@@ -2,7 +2,7 @@
 @layer tokens {
 :root {
   --control-radius:3px; --control-height:36px;
-  --analytics-heading:#302c29;
+  --analytics-heading:#19345b;
   --ui-divider:rgba(61,57,41,.10);
   --closed-ink:#66645c; --closed-wash:rgba(106,99,76,.055);
 }

@@ -8,12 +8,12 @@
   <meta property="og:title" content="Next Journey | Finance Careers" />
   <meta property="og:description" content="查看中国大陆、香港和新加坡的金融招聘趋势、职位与机构动态。" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="theme-color" content="#f6f6f6" />
   <script>
   /* Apply the reader's theme before first paint, so dark-mode readers never
      see the light page flash and the browser chrome matches the page.
      app.js keeps both in sync when the theme is toggled. */
-  (function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').setAttribute('content',t==='dark'?'#132333':'#f7f6f2');}catch(e){}})();
+  (function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').setAttribute('content',t==='dark'?'#132333':'#f6f6f6');}catch(e){}})();
   </script>
   <meta name="robots" content="index, follow" />
   <meta name="keywords" content="LinkedIn 招聘,金融职位,香港招聘,新加坡招聘,中国大陆金融招聘,Investment Banking,Private Equity,Analyst,Associate" />
@@ -29,8 +29,8 @@
        statement and every key figure render in it at first paint. -->
   <link rel="preload" href="/assets/fonts/next-journey-serif-regular.woff2?v=1" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/next-journey-serif-italic-masthead.woff2?v=1" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=ink-1" />
-  <link rel="stylesheet" href="styles-list.css?v=ink-1" />
+  <link rel="stylesheet" href="styles.css?v=classic-1" />
+  <link rel="stylesheet" href="styles-list.css?v=classic-1" />
   <link rel="stylesheet" href="layout-fixes.css?v=roles-reader-2" />
   <link rel="stylesheet" href="styles-company.css?v=dec17-locale-3" />
   <link rel="stylesheet" href="styles-refinement.css?v=closed-title-line-4" />
@@ -46,13 +46,13 @@
   <link rel="stylesheet" href="/next-journey-masthead.css?v=mode-rail-15" />
   <link rel="stylesheet" href="/account-identity.css?v=4" />
   <!-- Homepage design system: tokens, masthead, metrics and figure chrome. Loaded last so it owns the homepage surface. -->
-  <link rel="stylesheet" href="/home.css?v=ink-1" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/next-journey-favicon-32.png?v=4" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/next-journey-favicon-48.png?v=4" />
-  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/next-journey-mark.svg?v=6" />
-  <link rel="mask-icon" href="/assets/next-journey-mark-mono.svg?v=4" color="#252220" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/next-journey-apple-touch-icon.png?v=4" />
-  <link rel="manifest" href="/site.webmanifest?v=4" />
+  <link rel="stylesheet" href="/home.css?v=classic-1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/next-journey-favicon-32.png?v=5" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/next-journey-favicon-48.png?v=5" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/next-journey-mark.svg?v=7" />
+  <link rel="mask-icon" href="/assets/next-journey-mark-mono.svg?v=5" color="#10273b" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/next-journey-apple-touch-icon.png?v=5" />
+  <link rel="manifest" href="/site.webmanifest?v=5" />
   <meta name="apple-mobile-web-app-title" content="Next Journey" />
   <!-- Download code with the document; execution still waits for account isolation. -->
   <link rel="preload" as="script" href="calendar-date.js?v=porcelain-1" />
@@ -61,7 +61,7 @@
   <link rel="preload" as="script" href="list-query.js?v=porcelain-1" />
   <link rel="preload" as="script" href="list-view.js?v=porcelain-1" />
   <link rel="preload" as="script" href="job-store.js?v=porcelain-1" />
-  <link rel="preload" as="script" href="app.js?v=grove-1" />
+  <link rel="preload" as="script" href="app.js?v=classic-1" />
   <link rel="preload" as="script" href="job-applications.js?v=porcelain-1" />
   <link rel="preload" as="script" href="row-fixes.js?v=porcelain-1" />
   <link rel="preload" as="script" href="row-hover.js?v=porcelain-1" />
@@ -81,7 +81,7 @@
     <header class="masthead">
       <div class="nj-masthead-top">
         <div class="nj-brand-row">
-          <a class="nj-brand" href="/" aria-label="Next Journey · 首页"><img class="nj-brand-mark" src="/assets/next-journey-mark.svg?v=6" width="28" height="28" alt=""><span class="nj-brand-name">Next Journey</span></a>
+          <a class="nj-brand" href="/" aria-label="Next Journey · 首页"><img class="nj-brand-mark" src="/assets/next-journey-mark.svg?v=7" width="28" height="28" alt=""><span class="nj-brand-name">Next Journey</span></a>
           <div class="header-utility nj-header-tools" id="headerTools">
             <nav class="nj-top-nav" aria-label="网站导航"><a class="nj-about-link nav-control" href="/about">About</a></nav>
             <div class="nj-employer-mode">
@@ -198,7 +198,7 @@
     <div class="content-row"><main id="jobs"></main><aside class="co-panel" id="coPanel" aria-labelledby="coName" aria-live="polite"><div class="co-card"><div class="co-head"><p class="co-eyebrow">Company Insight</p><button class="co-close" id="coClose" aria-label="清除机构筛选" title="清除机构筛选"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><div class="co-id"><span class="co-mono" id="coMono">—</span><h2 class="co-name" id="coName">—</h2></div><div class="co-meta" id="coRegions"></div><div class="co-status" id="coStatus"></div></div><div class="co-kpis"><div class="co-kpi"><p class="co-k">有效职位</p><p class="co-v tnum" id="coCount">—</p></div><div class="co-kpi co-kpi-fresh"><p class="co-k" title="近7天发布或重发的职位，包含其后关闭的职位">7日发布</p><p class="co-v tnum" id="coFresh">—</p></div><div class="co-kpi"><p class="co-k" title="有效职位距首次记录的天数中位数，重发不重置">在招天数中位数</p><p class="co-v tnum" id="coMed">—</p></div><div class="co-kpi"><p class="co-k" title="有效职位距首次记录的平均天数，重发不重置">平均在招天数</p><p class="co-v tnum" id="coMean">—</p></div></div><section class="co-sec" id="coHistSec"><h3 class="co-h">距首次记录的天数<span class="co-hint">点击筛选</span></h3><div class="co-hist" id="coHist"></div></section><section class="co-sec" id="coAxisSec"><h3 class="co-h">在招天数分布<span class="co-hint"><i class="co-sw co-sw-med"></i>中位<i class="co-sw co-sw-mean"></i>平均</span></h3><div class="co-axis"><div class="co-plot" id="coPlot"></div><div class="co-scale" id="coScale"></div></div><p class="co-range" id="coOpenRange"></p></section><section class="co-sec" id="coCloseSec"><h3 class="co-h" title="标记关闭日期减首次记录日期；重新发布不重置起点。这是观测到的职位存续时长">关闭用时<span class="co-hint" id="coCloseSample" title="可计算时长的关闭职位数 / 关闭职位总数"></span></h3><dl class="co-close-metrics"><div><dt>中位数</dt><dd id="coCloseMed">—</dd></div><div><dt>平均数</dt><dd id="coCloseMean">—</dd></div></dl><p class="co-range" id="coCloseRange"></p></section><section class="co-foot"><h3 class="co-h">招聘分析</h3><div id="coFoot"></div><details class="co-history"><summary>近4周明细</summary><table class="co-table" id="coRhythm" aria-label="最近四个7天窗口的发布与关闭职位"></table></details><p class="co-quality" id="coQuality"></p></section></div></aside></div>
     <div class="empty" id="empty" role="status" aria-live="polite"><div class="big">没有符合条件的职位</div><div>试试更短的关键词，或重置筛选。</div><button type="button" class="empty-reset" id="emptyReset" hidden>重置筛选</button></div><footer class="footer"><span>来源为 LinkedIn，定时采集。申请前请核对原帖。</span><a href="/about#faq-title">数据说明</a></footer>
   </div><button class="totop" id="totop" aria-label="回到顶部"></button>
-<script type="application/json" id="appScripts">["calendar-date.js?v=porcelain-1","visitor-count.js?v=porcelain-1","company-logos.js?v=dec17-baseline-2","list-query.js?v=porcelain-1","list-view.js?v=porcelain-1","job-store.js?v=porcelain-1","app.js?v=grove-1","job-applications.js?v=porcelain-1","row-fixes.js?v=porcelain-1","row-hover.js?v=porcelain-1","top30-layout.js?v=dec17-locale-3","ui-refinement.js?v=porcelain-1","cn-city-map.js?v=dec17-locale-3","market-width.js?v=dec17-baseline-2","salary-display.js?v=dec17-locale-3","company-insight.js?v=dec17-locale-3","guestbook.js?v=dec18-ink"]</script>
+<script type="application/json" id="appScripts">["calendar-date.js?v=porcelain-1","visitor-count.js?v=porcelain-1","company-logos.js?v=dec17-baseline-2","list-query.js?v=porcelain-1","list-view.js?v=porcelain-1","job-store.js?v=porcelain-1","app.js?v=classic-1","job-applications.js?v=porcelain-1","row-fixes.js?v=porcelain-1","row-hover.js?v=porcelain-1","top30-layout.js?v=dec17-locale-3","ui-refinement.js?v=porcelain-1","cn-city-map.js?v=dec17-locale-3","market-width.js?v=dec17-baseline-2","salary-display.js?v=dec17-locale-3","company-insight.js?v=dec17-locale-3","guestbook.js?v=dec18-ink"]</script>
 <script src="/guest-resume.js?v=porcelain-1" defer></script>
 </body>
 </html>

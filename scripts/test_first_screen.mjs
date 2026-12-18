@@ -131,9 +131,9 @@ test('the reader\'s theme is applied before first paint and the browser chrome f
   const bootstrap = head.indexOf("localStorage.getItem('theme')");
   assert.ok(bootstrap > 0 && bootstrap < head.indexOf('<link rel="stylesheet"'), 'theme script runs before any stylesheet');
   assert.match(head, /prefers-color-scheme: dark/);
-  assert.match(head, /<meta name="theme-color" content="#f7f6f2" \/>/);
-  assert.match(head, /t==='dark'\?'#132333':'#f7f6f2'/);
-  assert.match(app, /meta\[name="theme-color"\]'\)\?\.setAttribute\('content',t==='dark'\?'#132333':'#f7f6f2'\)/);
+  assert.match(head, /<meta name="theme-color" content="#f6f6f6" \/>/);
+  assert.match(head, /t==='dark'\?'#132333':'#f6f6f6'/);
+  assert.match(app, /meta\[name="theme-color"\]'\)\?\.setAttribute\('content',t==='dark'\?'#132333':'#f6f6f6'\)/);
   assert.match(headers, /\/assets\/fonts\/next-journey-serif-\*\n\s+Cache-Control: public, max-age=31536000, immutable/);
 });
 

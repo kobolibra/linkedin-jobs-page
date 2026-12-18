@@ -23,7 +23,7 @@ function setTheme(t){
   tbtn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
   storageSet('theme',t);
   // Browser chrome (mobile address bar, tab strip) matches the page ground.
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t==='dark'?'#132333':'#f7f6f2');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t==='dark'?'#132333':'#f6f6f6');
 }
 setTheme(storageGet('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 tbtn.addEventListener('click',()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));

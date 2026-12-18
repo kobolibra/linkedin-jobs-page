@@ -10,21 +10,21 @@
 
 /* ---------- Tokens ---------- */
 :root{
-  --bg:#f7f6f2;--surface:#ffffff;--ink:#2c2926;--line:#e0ded6;
-  --h-ink:#211f1d;--nj-ink:var(--h-ink);--nj-rule:#cfcbbf;--nj-accent:#805c20;
-  --nj-action:#302c29;--nj-on-action:#ffffff;
-  --h-body:#45413d;
-  --h-muted:#67615b;
+  --bg:#f6f6f6;--surface:#ffffff;--ink:#1b2b42;--line:#dfdfdf;
+  --h-ink:#142641;--nj-ink:var(--h-ink);--nj-rule:#cecece;--nj-accent:#805c20;
+  --nj-action:#19345b;--nj-on-action:#ffffff;
+  --h-body:#29384b;
+  --h-muted:#606060;
   --h-faint:#706f65;
-  --h-rule:#d8d5ca;
-  --h-rule-soft:#e6e3da;
+  --h-rule:#d6d6d6;
+  --h-rule-soft:#e4e4e4;
   --h-panel:#ffffff;
   --h-panel-edge:rgba(42,40,31,.075);
   --h-panel-shadow:none;
-  --h-accent:#694829;
+  --h-accent:#203e73;
   --h-market-porcelain-data:#334eac;
-  --day-ink:#202020;--day-rule:rgba(0,0,0,.21);
-  --navy:#302c29;--navy-2:#694829;--surface-2:#eeece5;--line-strong:#cbc7bb;
+  --day-ink:#203e73;--day-rule:rgba(32,32,32,.24);
+  --navy:#19345b;--navy-2:#203e73;--surface-2:#eeeeee;--line-strong:#cacaca;
   --h-control:rgba(42,40,31,.045);
   --h-control-active:#ffffff;
   --h-control-shadow:0 1px 2px rgba(42,40,31,.12),0 0 0 .5px rgba(42,40,31,.06);
@@ -65,7 +65,7 @@
   --r-cn-dot:#e48d84; --r-hk-dot:#ddb15c; --r-sg-dot:#9fc27a; --r-mix-dot:#9aaab3;
   --r-cn-area:#714344; --r-hk-area:#68533d; --r-sg-area:#455941;
   --r-cn-edge:#eea09a; --r-hk-edge:#e0b36b; --r-sg-edge:#add084;
-  --tip-bg:#f3efe7; --tip-ink:#292623; --tip-muted:#67615b; --tip-rule:rgba(42,40,31,.12);
+  --tip-bg:#f3efe7; --tip-ink:#292623; --tip-muted:#606060; --tip-rule:rgba(42,40,31,.12);
 }
 }
 @layer components {
@@ -587,10 +587,10 @@
    touch targets grow through invisible hit areas, not larger chrome.
    ===================================================================== */
 :root{
-  --ink-faint:#69685e;
-  --h-faint:#68685e;
-  --h-muted:#655f59;
-  --ink-soft:#68635d;
+  --ink-faint:#656565;
+  --h-faint:#656565;
+  --h-muted:#606060;
+  --ink-soft:#595959;
 }
 [data-theme="dark"]{
   /* 3.85:1 → 5.50:1 on panels; 4.24:1 → 6.07:1 on the page. */
@@ -803,7 +803,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
 /* 3 · Figure panel */
 .analytics-card,[data-theme="dark"] .analytics-card{border-radius:9px}
-:root{--h-panel-shadow:none}
+:root{--h-panel-shadow:0 1px 1px rgba(20,33,43,.03),0 6px 18px -12px rgba(20,33,43,.14)}
 [data-theme="dark"]{--h-panel-shadow:none}
 @media (max-width:720px){.analytics-card,[data-theme="dark"] .analytics-card{border-radius:3px}}
 
@@ -833,10 +833,10 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 /* Job desk: market pigments identify regions. Personal selections use warm gold in daylight. */
 :root{
   --desk-choice:rgba(185,138,47,.10);--desk-choice-ink:#805b19;
-  --desk-jd-ink:#333333;--desk-jd-heading:#181818;
-  --desk-pay:#ebebeb;--desk-pay-ink:#252525;--desk-pay-history:#555555;
+  --desk-jd-ink:#505050;--desk-jd-heading:#1b2b42;
+  --desk-pay:#ebebeb;--desk-pay-ink:#1b2b42;--desk-pay-history:#555555;
   --desk-status:rgba(0,0,0,.055);--desk-status-ink:#454545;
-  --desk-switch-off:#818181;--desk-switch-knob:#ffffff;--desk-switch-rim:rgba(59,54,39,.24);
+  --desk-switch-off:#bebebe;--desk-switch-knob:#ffffff;--desk-switch-rim:rgba(59,54,39,.24);
 }
 [data-theme="dark"]{
   --desk-choice:rgba(176,199,255,.16);--desk-choice-ink:#b0c7ff;
@@ -866,22 +866,22 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 .desk-context::before{content:"";border-left:1px solid var(--h-rule);margin-right:14px}
 .desk-heading .count{display:inline-flex;align-items:center;width:auto;margin-left:auto;color:var(--h-body);font:500 12.5px/1.4 var(--sans)}
 #roles .active-only-toggle{
-  display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 3px;
+  display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0;
   border:0;border-radius:var(--control-radius);background:transparent;
   font:550 12.5px/1.4 var(--sans);color:var(--h-body);white-space:nowrap;cursor:pointer
 }
 .active-track{
-  display:flex;align-items:center;flex:none;width:28px;height:16px;padding:2px;
+  display:flex;align-items:center;flex:none;width:26px;height:15px;padding:2px;
   box-sizing:border-box;background:var(--desk-switch-off);border-radius:12px;
   box-shadow:inset 0 0 0 1px var(--desk-switch-rim)
 }
 .active-track::before{
-  content:"";width:12px;height:12px;border-radius:50%;background:var(--desk-switch-knob);
+  content:"";width:11px;height:11px;border-radius:50%;background:var(--desk-switch-knob);
   box-shadow:0 1px 2px var(--desk-switch-rim)
 }
 #roles .active-only-toggle[aria-pressed="true"]{color:var(--desk-choice-ink)}
 .active-only-toggle[aria-pressed="true"] .active-track{background:var(--desk-choice-ink)}
-.active-only-toggle[aria-pressed="true"] .active-track::before{transform:translateX(12px);background:var(--nj-on-action)}
+.active-only-toggle[aria-pressed="true"] .active-track::before{transform:translateX(11px);background:var(--nj-on-action)}
 @media(prefers-reduced-motion:no-preference){
   .active-track::before{transition:transform .14s ease-out}
 }
@@ -949,16 +949,8 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #roles :is(.search input,.kw-form input):focus{
   outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none
 }
-/* Neutral ink throughout the listing. Region hues belong to badges and charts. */
-:root:not([data-theme="dark"]) :is(#roles,#jobs,.job-action-sheet,.job-history-heading,.job-history-item){
-  --ink:#171717;--h-ink:var(--ink);--h-body:#363636;
-  --ink-soft:#515151;--h-muted:#585858;--ink-faint:#606060;--h-faint:var(--ink-faint);
-  --line:rgba(0,0,0,.105);--h-rule:rgba(0,0,0,.16);--h-rule-soft:var(--line);
-  --h-accent:#333333;color:var(--ink)
-}
-:root:not([data-theme="dark"]) #jobs .job-title:hover{color:var(--ink)}
-:root:not([data-theme="dark"]) #jobs .job.read:not(.expired) .job-title:not(:hover){color:#414141}
-:root:not([data-theme="dark"]) #jobs .job .job-sub-link:hover{color:var(--ink)}
+/* Dec 16 title and date hierarchy. Supporting text stays neutral in daylight. */
+:root:not([data-theme="dark"]) #jobs .job.read:not(.expired) .job-title:not(:hover){color:#484848}
 #jobs .day-head{border-bottom-color:var(--day-rule);padding-bottom:10px}
 #jobs .day-date{font:600 19px/1.35 var(--h-serif);letter-spacing:-.018em;color:var(--day-ink)}
 #jobs .day-meta{font:500 12px/1.4 var(--sans);color:var(--h-muted);font-variant-numeric:tabular-nums}
@@ -1060,10 +1052,11 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 [data-auth-state=guest] #empty.show{padding:24px 0 48px}
 .empty-reset:not([hidden]){padding:10px 16px;margin-top:16px;font:600 13px var(--sans);background:var(--nj-action);color:var(--nj-on-action);border:0;border-radius:6px;cursor:pointer}
 @media(min-width:1140px){
-  #roles .toolbar-inner{grid-template-columns:minmax(0,1fr) max-content 104px minmax(104px,145px) repeat(3,max-content);column-gap:8px}
+  #roles .toolbar-inner{display:grid;grid-template-columns:minmax(0,1fr) max-content 124px 160px repeat(3,max-content);column-gap:8px}
   #roles .toolbar-inner .pill{padding-inline:9px}
   #roles #age{width:100%;max-width:none;min-width:0}
   #roles .comp-group{max-width:none}
+  #roles .search{width:100%;min-width:0}
   #roles .city-filter.on{min-width:86px;width:86px;max-width:86px;flex-basis:86px}
 }
 @media(min-width:721px) and (max-width:1139px){
@@ -1080,7 +1073,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   /* The listing scope remains beside the count. Reset belongs to the summary. */
   #roles .desk-heading{
     display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;
-    grid-template-rows:40px minmax(28px,auto);gap:0 8px;margin:-5px 0 5px
+    grid-template-rows:40px minmax(20px,auto);gap:0 8px;margin:-5px 0 8px
   }
   .desk-heading h2{font-size:17px;letter-spacing:0}
   #roles .desk-total{gap:4px;font-size:11.5px;line-height:1.2}
@@ -1259,18 +1252,13 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   [hidden]{display:none}
 }
 @layer tokens {
-  :root{--data-width:1280px;--interactive:#694829}
+  :root{--data-width:1280px;--interactive:#203e73}
   [data-theme=dark]{--interactive:#b0c7ff}
 }
 @layer components {
-  .analytics-card,[data-theme=dark] .analytics-card{border-radius:0;box-shadow:none}
-  @media(min-width:1140px){
-    #roles .toolbar-inner{display:flex;flex-wrap:nowrap}
-    #roles .search{flex:1;min-width:160px}
-    #roles .toolbar-inner .pill{flex-shrink:0}
-    #roles #age{width:125px}
-    #roles .comp-group{width:160px}
-  }
+  :root:not([data-theme=dark]) .analytics-card{border-radius:9px;box-shadow:var(--h-panel-shadow)}
+  [data-theme=dark] .analytics-card{border-radius:0;box-shadow:none}
+
 }
 @layer components {
   #headerTools{display:grid;grid-template-columns:var(--rail-about) var(--rail-mode) 42px var(--rail-theme) var(--rail-account);gap:0}

@@ -149,12 +149,19 @@ async function desktop(browser,engine,theme){
   assert.match(editorial.top30Dek,/leading market or a mix of markets/);
   assert.equal(editorial.sparkMeanOverlayCount,0,'New Postings no longer renders a 7-day mean overlay');
   assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
-  assert.equal(editorial.stampInk,theme==='light'?'rgb(69, 65, 61)':editorial.marketTrendInk);
-  assert.equal(editorial.dateInk,theme==='light'?'rgb(32, 32, 32)':'rgb(166, 196, 240)');
+  assert.equal(editorial.stampInk,theme==='light'?'rgb(41, 56, 75)':editorial.marketTrendInk);
+  assert.equal(editorial.dateInk,theme==='light'?'rgb(32, 62, 115)':'rgb(166, 196, 240)');
   if(theme==='light'){
-   const colors=await page.locator('#jobs :is(.job-title,.job-sub-link,.job-city,.age,.closed-date,.co-count)').evaluateAll(nodes=>
-    [...new Set(nodes.slice(0,80).map(n=>getComputedStyle(n).color))]);
-   assert.ok(colors.length>=2&&colors.every(c=>{const [r,g,b]=c.match(/\d+/g).map(Number);return r===g&&g===b&&r<=96}), 'Neutral, distinct listing text tones: '+colors.join(' / '));
+   const colors=await page.evaluate(()=>Object.fromEntries(['.job:not(.read):not(.expired) .job-title','.job-sub-link','.job-city','.age','.closed-date','.co-count'].map(selector=>{
+    const node=document.querySelector('#jobs '+selector);
+    return [selector,node?getComputedStyle(node).color:null];
+   })));
+   assert.equal(colors['.job:not(.read):not(.expired) .job-title'],'rgb(27, 43, 66)','Dec 16 title ink');
+   assert.equal(colors['.job-sub-link'],'rgb(41, 56, 75)');
+   for(const key of ['.job-city','.age','.closed-date','.co-count'])if(colors[key]){
+    const [r,g,b]=colors[key].match(/\d+/g).map(Number);
+    assert.ok(r===g&&g===b&&r<=101,key+' neutral secondary ink '+colors[key]);
+   }
   }
   assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its blue line');
   assert.ok(density.stats.every(s=>!s.clipped),'no metric is clipped: '+JSON.stringify(density.stats));
@@ -708,7 +715,7 @@ async function mobileDisclosure(browser,engine){
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
   assert.deepEqual(await body.evaluate(el=>{
    const c=getComputedStyle(el);return [c.backgroundColor,c.borderTopWidth,c.borderLeftWidth,c.padding,c.color,c.lineHeight];
-  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(51, 51, 51)','18px'],'original unframed prose on phones');
+  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(80, 80, 80)','18px'],'original unframed prose on phones');
 
   const historyCard=page.locator('.job[data-id="ln:4444304388"]');
   const pay=historyCard.locator('button.salary-ref-mobile');
@@ -899,7 +906,7 @@ async function checkStickyEdges(page,engine,width){
    }
    return [...new Set(colors)];
   },{data:shot.toString('base64'),box,y});
-  assert.deepEqual(pixels,['247,246,242,255'],engine+' '+width+' sticky edges cover protruding rows');
+  assert.deepEqual(pixels,['246,246,246,255'],engine+' '+width+' sticky edges cover protruding rows');
  }finally{await probe.evaluate(el=>el.remove());await probe.dispose()}
 }
 
