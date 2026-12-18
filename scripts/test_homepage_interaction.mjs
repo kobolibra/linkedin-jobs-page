@@ -106,7 +106,7 @@ const inViewport=(box,width)=>box&&box.left>=0&&box.right<=width&&box.top>=0&&bo
 
 async function checkPostingsTitle(page){
  const title=await page.locator('#postingsTitle').evaluate(h=>({
-  lines:h.innerText.split('\n').map(s=>s.trim()),
+  lines:h.innerText.split('\n').map(s=>s.trim()).filter(Boolean),
   rows:Math.round(h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight)),
   overflow:h.scrollWidth>h.clientWidth+1
  }));
@@ -368,6 +368,16 @@ async function phone(browser,engine,theme){
  const width=390,{context,page,errors,timing}=await open(browser,{width,theme,touch:true});
  try{
   await checkPostingsTitle(page);
+  for(const w of [320,390,430]){
+   await page.setViewportSize({width:w,height:900});
+   const titles=await page.evaluate(()=>[...document.querySelectorAll('.analytics h3')].map(n=>{
+    const detail=n.querySelector('.heading-detail,.mw-title-phrase'),r=n.getBoundingClientRect();
+    return {id:n.id,fits:n.scrollWidth<=n.clientWidth+1,lineBreak:detail.getBoundingClientRect().top>r.top};
+   }));
+   assert.equal(titles.length,5);
+   assert.ok(titles.every(x=>x.fits&&x.lineBreak),w+' '+JSON.stringify(titles));
+  }
+  await page.setViewportSize({width,height:900});
   const badgeAlignment=await page.evaluate(()=>{
    const originalCompact=document.body.classList.contains('compact');
    const heading=document.createElement('div');
@@ -864,7 +874,15 @@ async function boardShortcuts(browser,engine,width){
    await page.locator('.gb-close').tap();
    await page.locator('.gb-overlay.open').waitFor({state:'hidden'});
    await dock.locator('#totop').tap();
-   await page.waitForFunction(()=>scrollY<2&&!document.querySelector('.desk-actions button'));
+   await page.waitForFunction(()=>scrollY>600&&document.getElementById('roles').getBoundingClientRect().top>=0&&document.getElementById('roles').getBoundingClientRect().top<=24);
+   await page.evaluate(()=>scrollBy({top:Math.max(600,innerHeight*0.8),behavior:"instant"}));
+   const back=page.locator('#totop');
+   await back.waitFor();
+   await page.waitForFunction(()=>document.getElementById('totop').classList.contains('show'));
+   await back.tap();
+   await waitScrollRest(page);
+   const landed=await page.evaluate(()=>({scrollY,top:document.getElementById('roles').getBoundingClientRect().top,focus:document.activeElement?.id}));
+   assert.ok(landed.scrollY>600&&landed.top>=0&&landed.top<=24,JSON.stringify(landed));
   }else assert.equal(await page.locator('#roles .desk-actions button').count(),0);
   const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
   await toggle.click();
@@ -888,10 +906,12 @@ async function boardShortcuts(browser,engine,width){
   assert.equal(await page.locator('#activeOnlyToggle').getAttribute('aria-pressed'),'true');
   assert.ok(await page.evaluate(()=>activeRegion==='CN'&&listRuntime.view.rows.every(i=>listRuntime.meta[i].region==='CN'&&listRuntime.meta[i].status!=='expired')));
   if(width<=720){
-   await page.locator('#moreFilters').click();
-   assert.ok(await page.locator('#age').isVisible());
+   assert.equal(await page.locator('#moreFilters').count(),0);
+   for(const selector of ['#age','#company','#favToggle','#densityToggle','#kwToggle'])
+    assert.ok(await page.locator(selector).isVisible(),selector+' stays visible on mobile');
+   await page.locator('#kwToggle').click();
    await page.keyboard.press('Escape');
-   assert.equal(await page.locator('#age').isVisible(),false);
+   assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'false');
   }
   await page.locator('#search').fill('unmatched-zzzz-156094');
   await page.waitForFunction(()=>listRuntime.view.rows.length===0&&!document.getElementById('emptyReset').hidden);
@@ -1007,11 +1027,17 @@ async function rolesPalette(browser,engine,theme){
   await page.locator('#roles').screenshot({path:resolve(out,'roles-palette-'+engine+'-'+theme+'.png'),animations:'disabled'});
   await page.setViewportSize({width:390,height:844});
   for(const selector of ['#densityToggle','#kwToggle'])assert.ok(await page.locator(selector).isVisible(),selector+' is not folded on phones');
-  await page.locator('#moreFilters').click();
-  assert.deepEqual(await appearance('#moreFilters'),selection);
+  assert.equal(await page.locator('#moreFilters').count(),0);
+  assert.ok(await page.locator('#age').isVisible());
+  assert.ok(await page.locator('#company').isVisible());
+  const compact=await page.locator('.desk-quick').evaluate(row=>{
+   const spans=[...row.children].map(el=>[el.getBoundingClientRect(),el.querySelector('span')?.getBoundingClientRect()]);
+   return spans.every(([button,label])=>label&&button.width-label.width<=39&&button.height>=40);
+  });
+  assert.ok(compact,'phone quick actions are sized to their labels, not equal columns');
   assert.deepEqual(await appearance('#age'),selection);
   assert.deepEqual(await appearance('#densityToggle'),selection);
-  await borderless('#roles :is(.search input,.segmented,select,.pill,.seg,#moreFilters)');
+  await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),'phone has no page overflow');
   await page.locator('#roles').screenshot({path:resolve(out,'roles-palette-'+engine+'-390-'+theme+'.png'),animations:'disabled'});
   assert.deepEqual(errors,[]);
@@ -1153,6 +1179,29 @@ async function localizedSavedAndExclusions(browser,engine){
 async function localizedSupportPages(browser,engine){
  const {context,page,timing}=await open(browser,{width:960});
  try{
+  await page.goto(base+'/about.html',{waitUntil:'domcontentloaded'});
+  for(const width of [320,390,1280]){
+   await page.setViewportSize({width,height:850});
+   for(const dark of [false,true]){
+    if((await page.locator('html').getAttribute('data-theme')==='dark')!==dark)
+     await page.locator('#aboutThemeToggle').click();
+    assert.equal(await page.locator('.about-primary-link').getAttribute('href'),'/#roles');
+    const metrics=await page.evaluate(()=>{
+     const rgb=s=>s.match(/[0-9.]+/g).slice(0,3).map(Number);
+     const lum=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+       .reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+     const c=getComputedStyle(document.querySelector('.about-primary-link'));
+     const pair=[lum(rgb(c.color)),lum(rgb(c.backgroundColor))].sort((a,b)=>b-a);
+     return {ratio:(pair[0]+.05)/(pair[1]+.05),overflow:document.documentElement.scrollWidth-innerWidth,
+      menu:[...document.querySelectorAll('.about-header-nav .nav-control')].map(n=>[n.getBoundingClientRect().height,n.scrollWidth-n.clientWidth])};
+    });
+    assert.ok(metrics.ratio>=4.5,JSON.stringify(metrics));
+    assert.ok(metrics.overflow<=1&&metrics.menu.every(([h,overflow])=>h>=40&&overflow<=1),JSON.stringify(metrics));
+    await page.locator('.about-hero').screenshot({path:resolve(out,'about-'+engine+'-'+width+'-'+dark+'.png'),animations:'disabled'});
+   }
+  }
+  await page.locator('#aboutThemeToggle').click();
+  await page.setViewportSize({width:960,height:900});
   for(const [path,title,anchor] of [
    ['/about.html','About · Next Journey','Find and review roles'],
    ['/login.html','Sign in · Next Journey','Skip to sign in'],

@@ -1,9 +1,15 @@
 @layer tokens, base, layout, components, utilities;
 @layer components {
 /* Next Journey · About. A restrained editorial guide, separate from the homepage. */
-.about-page{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.about-page{
+  --about-action-bg:#193d59;--about-action-hover:#315a75;--about-action-ink:#fff;
+  background:var(--bg);color:var(--ink);font-family:var(--sans)
+}
+[data-theme="dark"] .about-page{
+  --about-action-bg:#dce7f0;--about-action-hover:#f0f5fa;--about-action-ink:#132333
+}
 .about-page *{box-sizing:border-box}
-.about-page a{color:inherit;text-decoration:none}
+.about-page :where(a){color:inherit;text-decoration:none}
 .about-page button{font-family:inherit}
 .about-page :is(a,button,summary):focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .about-page h1,.about-page h2,.about-page h3,.about-page p{margin:0}
@@ -31,8 +37,9 @@
 .about-purpose{max-width:620px;padding-top:21px;margin:0;border-top:1px solid var(--line-strong);color:var(--ink);font-size:16px;line-height:1.9}
 .about-purpose strong{display:block;margin-bottom:5px;color:var(--navy);font-weight:700;line-height:1.75}
 .about-purpose span{display:block}
-.about-primary-link,.about-closing>a{display:inline-flex;align-items:center;justify-content:space-between;gap:45px;min-height:47px;background:#193d59;color:#fff;padding:12px 17px;border-radius:3px;font-size:12px;font-weight:650;transition:background .18s}
-.about-primary-link:hover,.about-closing>a:hover{background:#315a75}
+.about-primary-link,.about-closing>a{display:inline-flex;align-items:center;justify-content:space-between;gap:45px;min-height:47px;background:var(--about-action-bg);color:var(--about-action-ink);padding:12px 17px;border-radius:3px;font-size:12px;font-weight:650}
+.about-primary-link:hover,.about-closing>a:hover{background:var(--about-action-hover)}
+.about-primary-link{margin-block:16px 12px}
 .about-primary-link span,.about-closing>a span{font-size:20px;font-weight:400;line-height:1}
 .about-start-nav{align-self:center;padding:24px 0;border-top:2px solid var(--navy);border-bottom:1px solid var(--line-strong)}
 .about-start-label,.about-small-label{display:block;color:var(--ink-faint);font:650 10px/1.6 var(--mono);letter-spacing:.095em}
@@ -273,4 +280,21 @@
 }
 .about-page .about-feature-list p{line-height:1.65;max-width:68ch}
 
+}
+
+@layer components {
+  .about-header-nav{gap:8px}
+  .about-header-nav .nav-control{min-height:40px;height:40px;color:var(--ink-soft)}
+  .about-header-nav :is(#language,.about-theme-toggle){width:40px;min-width:40px;border-radius:6px}
+  .about-header-nav .about-home-link{gap:5px;padding-inline:8px}
+  .about-header-nav .about-home-link span{margin:0}
+  .about-header-nav .about-current{margin-right:8px}
+  .about-header-nav .nav-control:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+  @media(max-width:520px){
+    .about-header{gap:6px}
+    .about-header-nav{gap:2px}
+    .about-header-nav .about-current{display:none}
+    .about-header-nav .about-home-link{padding-inline:4px}
+    .about-header-nav :is(#language,.about-theme-toggle){width:36px;min-width:36px}
+  }
 }

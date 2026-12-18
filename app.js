@@ -722,25 +722,12 @@ for(const button of [clearFilters,emptyReset]){
     visitRoles();
   });
 }
-const filterButton=document.getElementById("moreFilters");
-function showFilters(expanded){
-  filterButton.setAttribute("aria-expanded",String(expanded));
-  filterButton.parentElement.classList.toggle("show-filters",expanded);
-  if(!expanded){
-    kwPanel.classList.remove("open");
-    kwToggle.setAttribute("aria-expanded","false");
-  }
-}
-filterButton.addEventListener("click",()=>showFilters(filterButton.getAttribute("aria-expanded")!=="true"));
 document.getElementById("roles").addEventListener("keydown",event=>{
   if(event.key!=="Escape")return;
   if(kwPanel.classList.contains("open")){
     kwPanel.classList.remove("open");
     kwToggle.setAttribute("aria-expanded","false");
     kwToggle.focus();
-  }else if(filterButton.getAttribute("aria-expanded")==="true"){
-    showFilters(false);
-    filterButton.focus();
   }
 });
 function describeResults(){
@@ -752,7 +739,6 @@ function describeResults(){
   const message=emptyEl.querySelector(".big");
   const none=emptyEl.classList.contains("show");
   favEl.setAttribute("aria-pressed",String(favOnly));
-  filterButton.querySelector("span").textContent=extra?"筛选 · "+extra:"筛选";
   clearFilters.hidden=!filtered;
   emptyReset.hidden=!filtered||!none;
   // Compose the selected-state summary from locale-aware parts. A dictionary
@@ -1750,9 +1736,31 @@ document.addEventListener("keydown",e=>{
   else if(e.key.toLowerCase()==="t"){setTheme(document.documentElement.getAttribute("data-theme")==='dark'?'light':'dark');}
 });
 const totop=document.getElementById("totop");
-addEventListener("scroll",()=>{totop.classList.toggle("show",window.scrollY>600);},{passive:true});
-// Virtualized list anchor corrections can interrupt smooth scrolling mid-flight.
-totop.addEventListener("click",()=>{if(jobsEl._jobView)jobsEl._jobView.jump++;scrollTo({top:0,left:0,behavior:"instant"});});
+const phoneList=matchMedia("(max-width:720px)");
+const rolesToolbar=document.getElementById("roles");
+function syncBackToList(){
+  const toolbarTop=rolesToolbar.getBoundingClientRect().top;
+  totop.classList.toggle("show",phoneList.matches?toolbarTop < -rolesToolbar.offsetHeight:window.scrollY>600);
+}
+function labelBackToList(){
+  const label=phoneList.matches?"返回职位列表":"回到顶部";
+  const translated=window.translateUI?.(label)??label;
+  totop.setAttribute("aria-label",translated);
+  totop.title=translated;
+  syncBackToList();
+}
+addEventListener("scroll",syncBackToList,{passive:true});
+phoneList.addEventListener("change",labelBackToList);
+addEventListener("languagechangeui",labelBackToList);
+labelBackToList();
+// Cancel pending virtual-list anchor adjustments before changing position.
+totop.addEventListener("click",()=>{
+  if(jobsEl._jobView)jobsEl._jobView.jump++;
+  if(phoneList.matches){
+    rolesToolbar.focus({preventScroll:true});
+    rolesToolbar.scrollIntoView({block:"start",behavior:"instant"});
+  }else scrollTo({top:0,left:0,behavior:"instant"});
+});
 
 // A single delegated gesture handler keeps large lists inexpensive.
 (() => {

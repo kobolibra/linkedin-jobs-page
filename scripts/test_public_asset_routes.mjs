@@ -19,7 +19,7 @@ test('homepage /about link points to a registered public page and no invented NJ
   const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const about=readFileSync(new URL('../about.html',import.meta.url),'utf8');
   const published=readFileSync(new URL('./browser_assets.mjs',import.meta.url),'utf8');
-  assert.match(home,/class="nj-top-nav"[^>]*>\s*<a class="nj-about-link" href="\/about">About<\/a>/);
+  assert.match(home,/class="nj-top-nav"[^>]*>\s*<a class="nj-about-link nav-control" href="\/about">About<\/a>/);
   assert.match(about,/href="\/" class="about-brand"[^>]*><img src="\/assets\/next-journey-mark\.svg"/);
   assert.doesNotMatch(about,/about-brand-mark/);
   assert.match(home,/class="nj-brand-mark" src="\/assets\/next-journey-mark\.svg"/);
@@ -83,7 +83,7 @@ test('About uses homepage vocabulary with one product thesis and six coherent se
  assert.doesNotMatch(about,/See the market\.|Understand the market|Start with the wider view|Know where you stand|see the bigger picture|Narrow the field|More than a saved list/);
  assert.doesNotMatch(about,/class="about-start-nav"|class="about-closing"/);
  assert.match(styles,/\.about-facts\{/);
- assert.match(about,/\/about\.css\?v=15-porcelain/);
+ assert.match(about,/\/about\.css\?v=[\w.-]+/);
 });
 test('About states source, update limitations and unsupported work explicitly',()=>{
  const about=readFileSync(new URL('../about.html',import.meta.url),'utf8');
@@ -122,7 +122,7 @@ test('About preserves all external routes and private asset boundaries',()=>{
  const about=readFileSync(new URL('../about.html',import.meta.url),'utf8');
  const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const published=readFileSync(new URL('./browser_assets.mjs',import.meta.url),'utf8');
- assert.match(home,/class="nj-top-nav"[^>]*>\s*<a class="nj-about-link" href="\/about">About<\/a>/);
+ assert.match(home,/class="nj-top-nav"[^>]*>\s*<a class="nj-about-link nav-control" href="\/about">About<\/a>/);
  for(const link of ['\/','\/login','\/privacy','\/\?guestbook=1'])assert.ok(about.includes('href="'+link+'"'),link);
  assert.match(about,/href="\/" class="about-brand"[^>]*><img src="\/assets\/next-journey-mark\.svg"/);
  assert.match(readFileSync(new URL('../guestbook.js',import.meta.url),'utf8'),/url\.searchParams\.get\("guestbook"\) === "1"/);

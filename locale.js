@@ -476,6 +476,14 @@ Map source and licence|地图数据来源与许可
 No matching roles|未找到匹配的职位
 Try another search or clear filters.|试试调整筛选条件或清空搜索关键词。
 Back to top|回到顶部
+List controls|列表操作
+Back to job listings|返回职位列表
+A City-Level View of CN Roles|中国大陆城市招聘分布
+Citywalk:|城市漫步：
+Who Is Hiring and Where?|谁在招聘，在哪里招聘？
+Top 30 Institutions by Active Roles:|有效职位数前 30 家机构：
+Mapping Geographic Density Over Time|各地招聘密度与时间变化
+How Active Roles Are Distributed:|有效职位如何分布：
 View options|视图设置
 Continue with Google|使用 Google 登录
 Continue with GitHub|使用 GitHub 登录
@@ -815,8 +823,8 @@ pairs.push(...[
   "移动端"
  ],
  [
-  "Tap the filter button for date, institution and saved roles. Swipe left on a job card, away from its buttons, for quick actions. My Journey uses a landscape canvas on portrait screens.",
-  "点击筛选选择日期、机构和收藏。在职位卡片非按钮区域向左滑动可查看快捷操作。竖屏时求职图表使用横向画布。"
+  "Date, organization and saved-role filters are shown above the job list. Swipe left on a job card, away from its buttons, for quick actions. My Journey uses a landscape canvas on portrait screens.",
+  "职位列表上方可按日期、机构或收藏筛选。在职位卡片非按钮区域向左滑动可查看快捷操作。竖屏时求职图表使用横向画布。"
  ],
  [
   "/ DATA NOTES",
