@@ -830,20 +830,23 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   body:is(.jd-at-edge,.filters-at-edge) > :is(.gb-fab,#totop):not(:focus-visible){visibility:hidden;pointer-events:none}
 }
 
-/* Job desk: market pigments identify regions. Personal selections use warm gold in daylight. */
+/* Editorial desk palette: ink reads, gold selects, market pigments identify.
+   Keep data/chart colors and the application surface palette independent. */
 :root{
   --desk-choice:rgba(185,138,47,.10);--desk-choice-ink:#805b19;
-  --desk-jd-ink:#505050;--desk-jd-heading:#1b2b42;
-  --desk-pay:#ebebeb;--desk-pay-ink:#1b2b42;--desk-pay-history:#555555;
+  --desk-subject:#3f3f3f;--desk-meta:#595959;--desk-focus:#805c20;
+  --desk-jd-ink:#444444;--desk-jd-heading:#1b2b42;
+  --desk-pay:#f0ede6;--desk-pay-ink:#36342e;--desk-pay-history:#5c574d;
   --desk-status:rgba(0,0,0,.055);--desk-status-ink:#454545;
-  --desk-switch-off:#bebebe;--desk-switch-knob:#ffffff;--desk-switch-rim:rgba(59,54,39,.24);
+  --desk-switch-off:#76736c;--desk-switch-knob:#ffffff;--desk-switch-rim:rgba(59,54,39,.24);
 }
 [data-theme="dark"]{
-  --desk-choice:rgba(176,199,255,.16);--desk-choice-ink:#b0c7ff;
-  --desk-jd-ink:#afbabd;--desk-jd-heading:#f5f0e8;
-  --desk-pay:#213448;--desk-pay-ink:#dfe7ef;--desk-pay-history:#a9b8c6;
+  --desk-choice:rgba(225,185,113,.16);--desk-choice-ink:#ead09e;
+  --desk-subject:#d3d0c8;--desk-meta:#b7b5ae;--desk-focus:#ead09e;
+  --desk-jd-ink:#d2cfc7;--desk-jd-heading:#f5f0e8;
+  --desk-pay:#2a343d;--desk-pay-ink:#e6dfd1;--desk-pay-history:#bab3a8;
   --desk-status:rgba(169,184,198,.16);--desk-status-ink:#c3ced8;
-  --desk-switch-off:#3a4e61;--desk-switch-knob:#c9d3dc;--desk-switch-rim:rgba(0,0,0,.25);
+  --desk-switch-off:#75808c;--desk-switch-knob:#f3eee4;--desk-switch-rim:rgba(0,0,0,.25);
 }
 /* Job search. Results on the left, actions on the right. */
 #roles{
@@ -886,7 +889,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   .active-track::before{transition:transform .14s ease-out}
 }
 @media(hover:hover){
-  #roles .active-only-toggle:hover{color:var(--h-ink)}
+  #roles .active-only-toggle:not([aria-pressed="true"]):hover{color:var(--h-ink)}
 }
 .desk-quick{display:contents}
 #clearFilters{min-height:32px;white-space:nowrap}
@@ -909,7 +912,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   border:0;border-radius:5px;background:var(--h-control);color:var(--h-muted);font:500 11px/1 var(--mono)
 }
 #roles .search:focus-within .s-key,#roles #search:not(:placeholder-shown) + .s-key{display:none}
-#roles .search:focus-within .s-ic{color:var(--h-accent)}
+#roles .search:focus-within .s-ic{color:var(--desk-focus)}
 #roles .search input:not(:placeholder-shown){padding-right:10px}
 #roles select.ctrl{background-image:var(--caret);background-position:right 9px center;background-size:12px;background-repeat:no-repeat;font-weight:500}
 #roles .comp-group.filtering select.ctrl{background-image:none}
@@ -945,19 +948,20 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   color:var(--r-cn-ink);background-color:var(--cn-bg);border:0;box-shadow:none;font-weight:650
 }
 #roles .pill.active .star-ic{fill:currentColor}
-#roles :is(input,select,button):focus-visible{outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none}
+#roles :is(input,select,button):focus-visible{outline:2px solid var(--desk-focus);outline-offset:2px;box-shadow:none}
 #roles :is(.search input,.kw-form input):focus{
-  outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none
+  outline:2px solid var(--desk-focus);outline-offset:2px;box-shadow:none
 }
 /* Dec 16 title and date hierarchy. Supporting text stays neutral in daylight. */
 :root:not([data-theme="dark"]) #jobs .job.read:not(.expired) .job-title:not(:hover){color:#484848}
 #jobs .day-head{border-bottom-color:var(--day-rule);padding-bottom:10px}
-#jobs .day-date{font:600 19px/1.35 var(--h-serif);letter-spacing:-.018em;color:var(--day-ink)}
-#jobs .day-meta{font:500 12px/1.4 var(--sans);color:var(--h-muted);font-variant-numeric:tabular-nums}
+#jobs .day-date{font:600 19px/1.35 var(--h-serif);letter-spacing:-.018em;color:var(--h-ink)}
+#jobs .day-meta{font:500 12px/1.4 var(--sans);color:var(--desk-meta);font-variant-numeric:tabular-nums}
 
 #jobs .job .job-title{letter-spacing:-.012em}
-#jobs .job .job-title:focus-visible,#jobs .job .job-sub:focus-visible,#jobs .job summary:focus-visible{outline:2px solid var(--h-accent);outline-offset:3px}
-#jobs .job .job-sub-link{color:var(--h-body);font-weight:500}
+#jobs .job:not(.expired) .job-title:hover{color:var(--h-ink)}
+#jobs .job .job-title:focus-visible,#jobs .job .job-sub:focus-visible,#jobs .job summary:focus-visible{outline:2px solid var(--desk-focus);outline-offset:3px}
+#jobs .job .job-sub-link{color:var(--desk-subject);font-weight:500}
 #jobs .job .salary-ref{
   box-sizing:border-box;align-items:center;min-height:19px;padding:1px 6px;
   background:var(--desk-pay);color:var(--desk-pay-ink);font:500 11px/1.45 var(--sans);
@@ -972,7 +976,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #jobs .job .salary-ref del{color:var(--desk-pay-history);text-decoration-thickness:1px}
 #jobs .salary-current{font-weight:550}
 #jobs .job-company-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
-#jobs .job .closed-date{font:500 11.5px/18px var(--sans);font-variant-numeric:tabular-nums;color:var(--h-muted);white-space:nowrap;text-align:right}
+#jobs .job .closed-date{font:500 11.5px/18px var(--sans);font-variant-numeric:tabular-nums;color:var(--desk-meta);white-space:nowrap;text-align:right}
 #jobs .job-jd-row>.closed-date{display:none}
 @media(min-width:721px){
   /* Let the title rewrap when the salary column arrives. WebKit can
@@ -982,9 +986,9 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #jobs .job-meta-end .status-expired-company{display:flex;align-items:center;justify-content:flex-end}
 }
 #jobs .job .job-city{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-#jobs .job .age{color:var(--h-muted);font:500 11.5px var(--sans);font-variant-numeric:tabular-nums}
+#jobs .job .age{color:var(--desk-meta);font:500 11.5px var(--sans);font-variant-numeric:tabular-nums}
 #jobs .job .tag{background:color-mix(in srgb,var(--r-dot) 10%,var(--surface));border-radius:4px;font:650 10.5px/1.4 var(--sans);letter-spacing:.035em}
-#jobs .job .job-city{color:var(--h-muted);font:400 12px/18px var(--sans);letter-spacing:0}
+#jobs .job .job-city{color:var(--desk-meta);font:400 12px/18px var(--sans);letter-spacing:0}
 /* JD disclosure: one glyph, no label. A small triangle in the row's own
    market ink (as before 10:02) sits after the city; it turns a quarter on
    open. Drawn as a vector mask, so it stays crisp and centred while it
@@ -1018,13 +1022,13 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 @media(hover:hover){
   #jobs :is(.job-jd summary,.job-jd-toggle):hover{--jd-wash:color-mix(in srgb,var(--jd-ink) 13%,transparent)}
 }
-#jobs :is(.job-jd summary,.job-jd-toggle):focus-visible{outline:2px solid var(--h-accent);outline-offset:1px;border-radius:3px}
+#jobs :is(.job-jd summary,.job-jd-toggle):focus-visible{outline:2px solid var(--desk-focus);outline-offset:1px;border-radius:3px}
 @media(prefers-reduced-motion:no-preference){
   #jobs :is(.job-jd-toggle,.job-jd summary)::before{transition:transform .18s cubic-bezier(.2,.7,.2,1)}
 }
 /* Closed rows keep the triangle in the closed slate, like their text. */
 #jobs .job.expired :is(.job-jd summary,.job-jd-toggle){--jd-ink:var(--closed-ink)}
-#jobs .job-jd-analytics{position:relative;z-index:1;order:2;font:500 11.5px/18px var(--sans);letter-spacing:0;color:var(--h-accent)}
+#jobs .job-jd-analytics{position:relative;z-index:1;order:2;font:550 11.5px/18px var(--sans);letter-spacing:0;color:var(--desk-subject)}
 #jobs .job-jd-analytics:hover{text-decoration:underline;text-underline-offset:3px}
 #jobs .job-jd-status{display:none}
 #jobs .job-jd-text .job-jd-note{margin:0;color:var(--h-muted);font:400 12px/18px var(--sans)}
