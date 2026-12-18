@@ -161,7 +161,8 @@
 .nj-browse-roles:focus-visible{outline:2px solid var(--h-accent);outline-offset:4px;border-radius:2px}
 /* Only the toolbar is itself sticky. Leave the document's scroll padding
    intact for calendar jumps to individual days underneath it. */
-#roles{scroll-margin-top:-92px}
+#roles{scroll-margin-top:calc(12px - var(--site-anchor-offset,104px))}
+/* The landmark receives programmatic focus after a jump; only its controls draw a focus ring. */
 #roles:focus{outline:none}
 
 /* ---------- Metric band ----------
@@ -493,18 +494,22 @@
 }
 
 /* Keep mobile figure titles and their controls in separate, readable rows. */
-.heading-keep{white-space:nowrap}
+.heading-detail-desktop{display:block}
 @media(max-width:720px){
-  #top50Title .heading-detail,#cnCityMapTitle .heading-detail{display:block}
-  #top50Title,#cnCityMapTitle{text-wrap:pretty}
+  .analytics-card .ac-col h3{max-inline-size:100%;text-wrap:balance}
+  .analytics-card .ac-col h3 .heading-detail{display:block;margin-top:2px}
+  .analytics-card > .ac-col-market .mw-topline{display:flex;flex-flow:column nowrap;align-items:stretch;gap:8px}
+  .mw-topline .mw-tabs{align-self:flex-end}
+  #marketWidthTitle{flex:none;width:100%}
+  #marketWidthTitle .mw-title-phrase{display:block;margin-top:2px;white-space:normal}
   .top50-heading{flex-basis:100%;width:100%}
   .top50-controls{min-width:0;max-width:100%;box-sizing:border-box}
   .top50-controls .top50-tabs{min-width:0}
   .top50-controls .top50-tab{min-width:0;padding-inline:6px}
-  .cn-map-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-  .cn-map-heading{flex:1;min-width:0}
+  .cn-map-head{display:block;position:relative}
   .cn-map-head #cnCityMapTitle{max-width:none}
-  .cn-map-head .top50-toggle{flex:0 0 auto}
+  .cn-map-head #cnCityMapTitle .heading-detail{margin-top:8px}
+  .cn-map-head .top50-toggle{position:absolute;inset:0 0 auto auto;transform:translateY(-4px)}
 }
 
 /* Institution caption follows the same readable type scale as other metrics.
@@ -621,9 +626,9 @@
 /* Phones: every interactive control reaches a ≥40px touch area. */
 @media (max-width:720px) and (pointer:coarse){
   .seg,.city-filter,.mw-tab,.top50-tab,.mw-nav,.cn-map-rank-more,.nj-browse-roles,
-  .active-only-toggle,.cn-map-source,.job-jd summary,.job-jd-toggle{position:relative}
+  .cn-map-source,.job-jd summary,.job-jd-toggle{position:relative}
   .seg::after,.city-filter::after,.mw-tab::after,.top50-tab::after,.mw-nav::after,
-  .cn-map-rank-more::after,.nj-browse-roles::after,.active-only-toggle::after,.cn-map-source::after{
+  .cn-map-rank-more::after,.nj-browse-roles::after,.cn-map-source::after{
     content:"";position:absolute;left:0;right:0;top:50%;height:40px;transform:translateY(-50%);
   }
   .job-jd summary::after,.job-jd-toggle::after{content:"";position:absolute;inset:-13px -14px}
@@ -857,23 +862,28 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 .desk-context{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--h-muted);font:400 12px/1.5 var(--sans)}
 .desk-context::before{content:"";border-left:1px solid var(--h-rule);margin-right:14px}
 .desk-heading .count{display:inline-flex;align-items:center;width:auto;margin-left:auto;color:var(--h-body);font:500 12.5px/1.4 var(--sans)}
-#roles .active-only-toggle{gap:7px;min-height:32px;padding:0;margin:0}
-#roles .active-only-toggle .active-only-ring{display:none}
-#roles .active-only-toggle::before{
-  content:"";flex:none;width:26px;height:15px;border-radius:3px;
-  background:radial-gradient(circle at 7.5px center,var(--desk-switch-knob) 5px,var(--desk-switch-rim) 5.4px,transparent 6.2px),var(--desk-switch-off);
+#roles .active-only-toggle{
+  display:inline-flex;align-items:center;gap:6px;min-height:40px;
+  padding:0 8px;border:0;border-radius:var(--control-radius);
+  background:transparent;color:var(--h-body);font:inherit;white-space:nowrap;cursor:pointer
 }
-#roles .active-only-toggle[aria-pressed="true"]::before{
-  background:radial-gradient(circle at 18.5px center,var(--nj-on-action) 5px,transparent 5.7px),var(--nj-action);
+#roles .active-only-toggle svg{width:14px;height:14px}
+#roles .active-only-toggle[aria-pressed="true"]{
+  background:var(--desk-choice);color:var(--desk-choice-ink)
 }
-#roles .active-only-toggle:hover{color:var(--h-ink)}
+#roles .active-only-toggle .status-check{opacity:0}
+#roles .active-only-toggle[aria-pressed="true"] .status-check{opacity:1}
+@media(hover:hover){
+  #roles .active-only-toggle[aria-pressed="false"]:hover{background:var(--h-control);color:var(--h-ink)}
+}
+.desk-quick{display:contents}
 #clearFilters{min-height:32px;white-space:nowrap}
 #roles .blocked-bar.show{margin-top:0;padding-right:0}
 /* One surface and optical baseline for the entire set of filters. */
 [data-theme="dark"] #roles{
   --region-on-ink:var(--bg)
 }
-#roles :is(.search input,select.ctrl,.segmented,.pill,.kw-form input,:where(#moreFilters)){
+#roles :is(.search input,select.ctrl,.segmented,.pill,.kw-form input){
   box-sizing:border-box;height:var(--control-height);border:0;border-radius:var(--control-radius);
   background-color:var(--filter-face);color:var(--h-body);box-shadow:none;
   -webkit-backdrop-filter:none;backdrop-filter:none
@@ -898,16 +908,16 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   color:var(--h-body);font-weight:500;background-color:transparent;
   border:0;box-shadow:none;padding-left:10px
 }
-#roles .toolbar-inner>.pill{
+#roles .toolbar-inner .pill{
   justify-content:center;gap:5px;padding-inline:10px;font-weight:500;
   font-variant-numeric:tabular-nums;white-space:nowrap
 }
 #roles .pill svg{width:14px;height:14px;flex:none}
 @media(hover:hover){
   #roles :is(.seg:not(.active),.city-filter.is-default):hover{background-color:var(--h-control);color:var(--h-ink)}
-  #roles :is(.pill,select.ctrl,#moreFilters):hover{background-color:var(--h-control);color:var(--h-ink)}
+  #roles :is(.pill,select.ctrl):hover{background-color:var(--h-control);color:var(--h-ink)}
 }
-#roles .toolbar-inner :is(.pill.active,.pill[aria-pressed="true"],.pill[aria-expanded="true"],select.ctrl.on,#moreFilters[aria-expanded="true"]){
+#roles .toolbar-inner :is(.pill.active,.pill[aria-pressed="true"],.pill[aria-expanded="true"],select.ctrl.on){
   background-color:var(--desk-choice);color:var(--desk-choice-ink);font-weight:650;
   border:0;box-shadow:none;transition:none
 }
@@ -927,7 +937,6 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #roles :is(.search input,.kw-form input):focus{
   outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none
 }
-#moreFilters{display:none}
 #jobs .day-head{border-bottom-color:var(--day-rule);padding-bottom:10px}
 #jobs .day-date{font:600 19px/1.35 var(--h-serif);letter-spacing:-.018em;color:var(--day-ink)}
 #jobs .day-meta{font:500 12px/1.4 var(--sans);color:var(--h-muted);font-variant-numeric:tabular-nums}
@@ -1030,7 +1039,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 .empty-reset:not([hidden]){padding:10px 16px;margin-top:16px;font:600 13px var(--sans);background:var(--nj-action);color:var(--nj-on-action);border:0;border-radius:6px;cursor:pointer}
 @media(min-width:1140px){
   #roles .toolbar-inner{grid-template-columns:minmax(0,1fr) max-content 104px minmax(104px,145px) repeat(3,max-content);column-gap:8px}
-  #roles .toolbar-inner>.pill{padding-inline:9px}
+  #roles .toolbar-inner .pill{padding-inline:9px}
   #roles #age{width:100%;max-width:none;min-width:0}
   #roles .comp-group{max-width:none}
   #roles .city-filter.on{min-width:86px;width:86px;max-width:86px;flex-basis:86px}
@@ -1045,7 +1054,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #roles .pill{justify-content:center}
 }
 @media(max-width:720px){
-  #roles{padding:8px 0 10px;--control-height:42px}
+  #roles{position:relative;padding:8px 0 10px;--control-height:42px}
   .desk-heading{gap:0 10px;flex-wrap:wrap;margin:0 0 9px}
   .desk-heading h2{font-size:17px}
   .desk-heading .count{margin-left:auto;gap:5px}
@@ -1054,19 +1063,21 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #clearFilters{font-weight:500}
   #roles .active-only-toggle{min-height:36px}
   #roles .toolbar-inner{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-  #roles .search{grid-column:1/-1;grid-row:1;margin-right:85px}
+  #roles .search{grid-column:1/-1;grid-row:1;margin:0}
   #roles .search .s-key{display:none}
   #roles .search input{font-size:16px;padding-right:8px}
   #roles .search input::placeholder{font-size:13px}
-  #roles #moreFilters{display:flex;align-items:center;justify-content:center;gap:4px;grid-column:1/-1;grid-row:1;justify-self:end;width:78px;height:42px;padding:0;font:500 12px var(--sans);cursor:pointer;z-index:1}
   #roles .segmented{grid-column:1/-1}
   #roles .seg{padding:0;font-size:13px;min-width:0}
   #roles .city-filter{flex-grow:1.5}
   #roles #age,#roles .comp-group{grid-column:span 3}
-  #roles .toolbar-inner>.pill{grid-column:span 2;width:100%;justify-content:center;padding-inline:2px}
-  #roles #kwToggle{font-size:12px;gap:4px}
-  #roles #kwToggle span{white-space:normal;line-height:1.14;overflow-wrap:normal;text-align:center}
-  #roles .toolbar-inner:not(.show-filters)>:is(#age,.comp-group){display:none}
+  #roles .desk-quick{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:3px 5px}
+  #roles .desk-quick > .pill{
+    flex:0 0 auto;width:auto;height:42px;gap:5px;padding-inline:8px;
+    border-radius:var(--control-radius);font-size:12px
+  }
+  #roles .desk-quick > .pill:not(.active,[aria-pressed="true"],[aria-expanded="true"],:hover){background-color:transparent}
+  #roles #kwToggle span{white-space:nowrap}
   #roles:has(.kw-panel.open),#roles:has(.blocked-bar.open){max-height:70dvh;overflow-y:auto}
   #jobs .day-date{font-size:18px}
   /* On phones the city, current salary, JD, and date share one line.
@@ -1143,11 +1154,10 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   [data-theme="dark"] #roles .desk-actions :is(.gb-fab,#totop){color:var(--h-body);box-shadow:none}
 }
 @media(max-width:359px){
-  #roles #kwToggle svg{display:none}
   .desk-heading{column-gap:6px}
   .desk-total{font-size:11px;gap:3px}
   .desk-total b{font-size:12px}
-  #roles .active-only-toggle{gap:4px}
+  #roles .active-only-toggle{gap:4px;padding-inline:4px}
   .desk-heading .count{font-size:11px;gap:3px}
   .desk-heading h2{font-size:15px}
   #clearFilters{font-size:11px}
@@ -1195,10 +1205,10 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   .nj-market-row::after{height:3px}
 
 
-  #language,.chart-view,.top50-chart th button{
+  .chart-view,.top50-chart th button{
     color:var(--h-body);background:none;border:0;padding:6px;font:550 12px/1.4 var(--sans)
   }
-  #language:hover,.chart-view:hover{color:var(--nj-accent);box-shadow:inset 0 -2px}
+  .chart-view:hover{color:var(--nj-accent);box-shadow:inset 0 -2px}
   #busuanzi_value_site_pv{font-variant-numeric:tabular-nums}
   .nj-numbers-foot :is(.nj-updated,.nj-visits){gap:7px}
   .nj-updated .v{display:inline-flex;gap:5px}
@@ -1223,7 +1233,6 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   @media(max-width:720px){
     .nj-brand-row{flex-wrap:wrap;row-gap:4px}
 
-    #language{padding:4px}
     .mw-date-nav{flex-shrink:0}
   }
 }
@@ -1237,12 +1246,11 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   [data-theme=dark]{--interactive:#b0c7ff}
 }
 @layer components {
-  #language{white-space:nowrap;min-width:36px}
   .analytics-card,[data-theme=dark] .analytics-card{border-radius:0;box-shadow:none}
   @media(min-width:1140px){
     #roles .toolbar-inner{display:flex;flex-wrap:nowrap}
     #roles .search{flex:1;min-width:160px}
-    #roles .toolbar-inner>.pill{flex-shrink:0}
+    #roles .toolbar-inner .pill{flex-shrink:0}
     #roles #age{width:125px}
     #roles .comp-group{width:160px}
   }
@@ -1285,7 +1293,6 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 .kw-help{margin:0 0 8px;color:var(--h-muted);font:500 12px/1.45 var(--sans)}
 @media(max-width:1139px){
   #roles #kwToggle{white-space:normal}
-  #roles #kwToggle svg{display:none}
   #roles #kwToggle span{min-width:0;white-space:normal;line-height:1.15;text-align:center}
 }
 }

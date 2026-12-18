@@ -167,10 +167,10 @@ test('New Postings stacks each day by market in the same sand/sage/terracotta pa
   assert.ok(home.includes('--r-'+k+'-area:'+area));
   assert.ok(home.includes('--'+k+':var(--r-'+k+'-ink)'),'hover and badges use the same market ink');
  }
- assert.match(html,/How Active Roles Are Distributed: Mapping Geographic Density Over Time/);
+ assert.match(html,/How Active Roles Are Distributed: <span class="heading-detail">Mapping Geographic Density Over Time/);
  assert.match(html,/Active today, grouped by date first seen/);
- assert.match(html,/Top 30 Institutions by Active Roles: Who Is Hiring and Where\?/);
- assert.match(html,/Citywalk: A City-Level View of CN Roles/);
+ assert.match(html,/Top 30 Institutions by Active Roles: <span class="heading-detail">Who Is Hiring and Where\?/);
+ assert.match(html,/Citywalk: <span class="heading-detail">A City-Level View of CN Roles/);
  assert.doesNotMatch(css,/#dist \.region-series\.other/);
  assert.doesNotMatch(html,/class="region-chart-legend"/,'the regional chart now uses direct labels only');
  assert.doesNotMatch(home,/rhythm-avg|rhythm-avg-halo|rhythm-avg-label/,'retired average chart presentation is removed');
@@ -255,7 +255,7 @@ test('masthead and summary labels use natural case, while geography acronyms rem
   assert.ok(!html.includes(legacy),'unexpected all-caps label: '+legacy);
  }
  assert.match(html,/>CN<\/button>/);
- assert.match(html,/<h3 id="postingsTitle">New Postings:<br> A Rolling 30-Day Snapshot<\/h3>/,
+ assert.match(html,/<h3 id="postingsTitle">New Postings: <span class="heading-detail heading-detail-desktop">A Rolling 30-Day Snapshot<\/span><\/h3>/,
   'state the window in the title');
  // Cache generations are independent of editorial case; require a versioned asset without freezing its generation.
  assert.match(html,/next-journey-masthead\.css\?v=mode-rail-\d+"/);
@@ -276,10 +276,10 @@ test('the active-only switch exposes its state with the site action color',()=>{
  const css=readFileSync(new URL('../home.css',import.meta.url),'utf8');
  const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
  assert.match(html,/styles-list\.css\?v=[A-Za-z0-9._-]+"/);
- assert.match(html,/<button type="button" class="active-only-toggle" id="activeOnlyToggle" aria-pressed="false"[^>]*>仅看有效/);
+ assert.match(html,/<button type="button" class="active-only-toggle" id="activeOnlyToggle" aria-pressed="false"[^>]*>[\s\S]*?仅看有效<\/button>/);
  assert.match(app,/activeOnlyEl\.setAttribute\("aria-pressed",String\(activeOnly\)\)/);
- assert.match(css,/#roles \.active-only-toggle \.active-only-ring\{display:none\}/);
- assert.match(css,/#roles \.active-only-toggle\[aria-pressed="true"\]::before\{[^}]*at 18\.5px[^}]*--nj-action/);
+ assert.doesNotMatch(html,/active-only-ring/);
+ assert.match(css,/#roles \.active-only-toggle\[aria-pressed="true"\]\{[^}]*--desk-choice/);
  assert.match(css,/#roles :is\(input,select,button\):focus-visible\{outline:2px solid/);
 });
 

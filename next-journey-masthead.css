@@ -212,3 +212,15 @@
 @media print{#headerTools{display:none}}
 
 }
+
+/* Match the utility rail's text and icon ink without moving its optical rails. */
+#headerTools :is(.nj-about-link,#language,.theme-toggle,.account-trigger,.nj-mode-label){
+  color:var(--nj-secondary)
+}
+#headerTools :is(#language,.theme-toggle,.account-trigger){
+  min-height:40px;height:40px;border-radius:6px
+}
+#headerTools #language{width:100%;margin:0}
+#headerTools :is(#language,.theme-toggle,.account-trigger):hover{
+  color:var(--nj-ink);background:var(--surface-2);box-shadow:none
+}

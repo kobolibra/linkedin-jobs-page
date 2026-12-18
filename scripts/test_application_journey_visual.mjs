@@ -201,63 +201,37 @@ try {
       await context.close();
     }
   }
-  // Exercise the production active-only control and full CSS cascade in Chromium.
+  // Use the real markup and filter palette, not a standalone approximation of the button.
   const homeHtml=readFileSync(new URL('index.html',root),'utf8');
   const activeMarkup=homeHtml.match(/<button type="button" class="active-only-toggle"[^>]*>[\s\S]*?<\/button>/)?.[0];
   assert.ok(activeMarkup,'real active-only button is present');
-  const filterCss=[
-    readFileSync(new URL('styles.css',root),'utf8'),
-    readFileSync(new URL('styles-list.css',root),'utf8'),
-    readFileSync(new URL('styles-refinement.css',root),'utf8'),
-  ].join('\n');
+  const filterCss=['styles.css','styles-list.css','styles-refinement.css','home.css']
+    .map(file=>readFileSync(new URL(file,root),'utf8')).join('\n');
   for(const sample of [
-    {name:'desktop-light',width:480,height:180,mode:'light'},
-    {name:'desktop-dark',width:480,height:180,mode:'dark'},
+    {name:'desktop-light',width:900,height:180,mode:'light'},
+    {name:'desktop-dark',width:900,height:180,mode:'dark'},
     {name:'mobile-light',width:360,height:180,mode:'light',touch:true},
     {name:'mobile-dark',width:360,height:180,mode:'dark',touch:true},
   ]){
     const context=await browser.newContext({viewport:{width:sample.width,height:sample.height},hasTouch:!!sample.touch});
     try{
       const page=await context.newPage();
-      await page.setContent('<!doctype html><html data-theme="'+sample.mode+'"><head><style>'+filterCss+'</style></head><body style="padding:45px"><span class="count tnum">'+activeMarkup+' <b>24</b> 个职位</span></body></html>');
+      await page.setContent('<!doctype html><html data-theme="'+sample.mode+'"><head><style>'+filterCss+'</style></head><body style="padding:20px"><div id="roles"><div class="desk-heading"><span class="count">'+activeMarkup+'</span></div></div></body></html>');
       const button=page.locator('#activeOnlyToggle');
-      const before=await button.evaluate(el=>({
-        pressed:el.getAttribute('aria-pressed'),
-        ring:getComputedStyle(el.querySelector('.active-only-ring')).opacity,
-        color:getComputedStyle(el).color,
-        weight:getComputedStyle(el).fontWeight,
-      }));
-      assert.equal(before.pressed,'false');
-      assert.equal(before.ring,'0',sample.name+': unselected circle must be hidden');
-      await button.evaluate(el=>el.setAttribute('aria-pressed','true'));
-      await page.waitForTimeout(230);
-      const after=await button.evaluate(el=>{
-        const ring=el.querySelector('.active-only-ring');
-        const bb=el.getBoundingClientRect(),rr=ring.getBoundingClientRect();
-        return{
-          pressed:el.getAttribute('aria-pressed'),
-          color:getComputedStyle(el).color,
-          weight:getComputedStyle(el).fontWeight,
-          stroke:getComputedStyle(ring.querySelector('path')).stroke,
-          ringOpacity:getComputedStyle(ring).opacity,
-          background:getComputedStyle(el).backgroundColor,
-          extends:rr.left<bb.left && rr.right>bb.right && rr.top<bb.top && rr.bottom>bb.bottom,
-          withinViewport:rr.left>=0 && rr.right<=innerWidth,
-        };
+      const appearance=()=>button.evaluate(el=>{
+        const s=getComputedStyle(el), r=el.getBoundingClientRect();
+        return {background:s.backgroundColor,check:getComputedStyle(el.querySelector('.status-check')).opacity,border:s.borderWidth,height:r.height,width:r.width};
       });
-      const expected=sample.mode==='light'?'rgb(156, 42, 51)':'rgb(223, 139, 121)';
-      assert.equal(after.pressed,'true');
-      assert.equal(after.color,before.color,sample.name+': label retains its original color');
-      assert.equal(after.weight,before.weight,sample.name+': label retains its original weight');
-      assert.equal(after.stroke,expected,sample.name+': circle matches Mainland region');
-      assert.notEqual(after.stroke,after.color,sample.name+': circle does not recolor text');
-      await button.hover();
-      assert.equal(await button.evaluate(el=>getComputedStyle(el).color),before.color,sample.name+': hover retains original label color');
-      assert.equal(after.background,'rgba(0, 0, 0, 0)',sample.name+': transparent selected state');
-      assert.equal(after.ringOpacity,'1',sample.name+': ring must be visible');
-      assert.ok(after.extends&&after.withinViewport,sample.name+': circle must wrap label without clipping');
+      const before=await appearance();
+      assert.equal(before.check,'0');
+      assert.ok(before.height>=36);
+      await button.evaluate(el=>el.setAttribute('aria-pressed','true'));
+      const after=await appearance();
+      assert.equal(after.check,'1');
+      assert.equal(after.border,'0px');
+      assert.notEqual(after.background,before.background);
+      assert.equal(after.width,before.width,'changing the filter must not shift nearby controls');
       await page.screenshot({path:resolve(output,'active-only-'+sample.name+'.png')});
-      console.log('PASS active-only-'+sample.name+' '+JSON.stringify(after));
     }finally{await context.close();}
   }
 
