@@ -2,7 +2,7 @@
 @layer components {
 /* Next Journey · About. A restrained editorial guide, separate from the homepage. */
 .about-page{
-  --about-action-bg:#193d59;--about-action-hover:#315a75;--about-action-ink:#fff;
+  --about-action-bg:#24483d;--about-action-hover:#345a49;--about-action-ink:#fff;
   background:var(--bg);color:var(--ink);font-family:var(--sans)
 }
 [data-theme="dark"] .about-page{
@@ -110,9 +110,9 @@
 .about-guestbook-panel{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:23px 25px;border:1px solid var(--line);background:var(--surface);border-radius:4px}
 .about-guestbook-panel strong{font:400 23px var(--serif);color:var(--navy)}
 .about-guestbook-panel p{max-width:490px;margin-top:7px;font-size:12px;color:var(--ink-soft)}
-.about-guestbook-panel a{display:inline-flex;align-items:center;gap:18px;min-height:42px;white-space:nowrap;padding:8px 15px;background:#193d59;border-radius:3px;color:#fff;font-size:12px;font-weight:650}
+.about-guestbook-panel a{display:inline-flex;align-items:center;gap:18px;min-height:42px;white-space:nowrap;padding:8px 15px;background:#24483d;border-radius:3px;color:#fff;font-size:12px;font-weight:650}
 .about-guestbook-panel a span{font-size:18px;font-weight:400}
-.about-guestbook-panel a:hover{background:#315a75}
+.about-guestbook-panel a:hover{background:#345a49}
 .about-faq{border-top:1px solid var(--line)}
 .about-faq details{border-bottom:1px solid var(--line)}
 .about-faq summary{display:flex;justify-content:space-between;gap:18px;align-items:center;min-height:61px;padding:13px 0;list-style:none;cursor:pointer;font-size:13px;font-weight:650;line-height:1.6}
@@ -135,7 +135,7 @@
 
 
 /* Editorial refinement: comfortable reading, clear hierarchy, visible navigation. */
-.about-page { --ink-soft:#515e64; --ink-faint:#59676e; }
+.about-page { --ink-soft:#595b51; --ink-faint:#63645c; }
 [data-theme="dark"] .about-page { --ink-soft:#bbc6ca; --ink-faint:#a3b3bb; }
 .about-shell { max-width:1240px; }
 .about-eyebrow { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:30px; color:var(--gold-deep); font:600 11px/1.7 var(--mono); letter-spacing:.12em; }
@@ -272,8 +272,8 @@
 
 /* Use the same paper, ink and link colours as the job board. */
 :root:not([data-theme="dark"]) .about-page{
-  --bg:#f6f7f9;--surface:#fff;--ink:#1b2b42;--ink-soft:#52647c;
-  --navy:#203e73;--navy-2:#2e4f8a;--gold-deep:#79571b;--gold:#936b24;
+  --bg:#f7f6f2;--surface:#fff;--ink:#292a26;--ink-soft:#5c5e54;
+  --navy:#24483d;--navy-2:#305748;--gold-deep:#79571b;--gold:#936b24;
 }
 @media screen{
   [data-theme="dark"] .about-page{--gold-deep:#bad6eb;--gold:#bad6eb}

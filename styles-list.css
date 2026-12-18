@@ -396,8 +396,8 @@ body.compact .day-head { padding-bottom:6px; }
 }
 
 /* Deeper Porcelain blue for chronology, with a restrained matching rule. */
-.day-head { border-bottom-color:rgba(46,79,138,.58); }
-.day-date { color:#2E4F8A; }
+.day-head { border-bottom-color:rgba(129,116,88,.42); }
+.day-date { color:#305748; }
 [data-theme="dark"] .day-head { border-bottom-color:rgba(112,150,209,.52); }
 [data-theme="dark"] .day-date { color:#7096D1; }
 

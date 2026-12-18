@@ -31,24 +31,24 @@
 }
 @layer tokens {
 :root {
-  --bg:#f6f7f9;
+  --bg:#f7f6f2;
   --surface:#fbfcfb;
   --surface-2:#e8eae9;
-  --ink:#2b3031;
-  --ink-soft:#687071;
-  --ink-faint:#929999;
-  --line:#dadedd;
-  --line-strong:#c7ccca;
-  --navy:#16395a;
-  --navy-2:#1f4a72;
-  --navy-3:#2e6090;
+  --ink:#292a26;
+  --ink-soft:#63645c;
+  --ink-faint:#6b6b61;
+  --line:#dddbd1;
+  --line-strong:#cbc7bb;
+  --navy:#24483d;
+  --navy-2:#305748;
+  --navy-3:#446554;
   --accent:#b98a2f;
   --accent-soft:rgba(185,138,47,.10);
   --gold-hi:#d9ad55;
   --gold:#b98a2f;
   --gold-deep:#8a6520;
-  --chart:#16395a;
-  --chart-track:#dce0df;
+  --chart:#24483d;
+  --chart-track:#e4e1d7;
   --shadow:0 1px 2px rgba(42,48,48,.04),0 2px 10px rgba(42,48,48,.03);
   --shadow-strong:0 2px 6px rgba(42,48,48,.052),0 10px 28px rgba(42,48,48,.045);
   --hairline:inset 0 1px 0 rgba(255,255,255,.72);
@@ -204,8 +204,8 @@ button:focus:not(:focus-visible),input:focus:not(:focus-visible),select:focus:no
 
 
 
-.rhythm-axis-label { fill:#9ba2bb;font-family:var(--mono);font-size:7px;letter-spacing:.12em; }
-.rhythm-axis-label:last-child { fill:#6173bd; }
+.rhythm-axis-label { fill:#69685e;font-family:var(--mono);font-size:7px;letter-spacing:.12em; }
+.rhythm-axis-label:last-child { fill:#44483f; }
 
 
 
