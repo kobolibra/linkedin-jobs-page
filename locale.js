@@ -189,7 +189,7 @@ The posting gives conflicting contract durations. Check the source.|合同期限
 Job description excerpts|JD 原文摘录
 Job description excerpts · AI analysis unavailable|JD 原文摘录 · 未生成 AI 解读
 Analysis text is in Simplified Chinese; source excerpts are unchanged.|分析正文为简体中文，原文摘录保留来源语言。
-Enter a keyword from the job title, then press Enter.|输入职位标题关键词后回车，例如：实习 / 外包 / 猎头
+Job title keyword|职位标题关键词
 Exclude keywords in job titles|屏蔽标题关键词
 Clear all|全部清除
 Compact view|紧凑排列

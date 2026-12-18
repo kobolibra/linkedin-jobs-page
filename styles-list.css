@@ -269,8 +269,10 @@ body.compact .day-head { padding-bottom:6px; }
   .comp-group select.ctrl { flex:1;min-width:0;max-width:none;width:auto; }
   .pill { flex:1 1 calc(50% - 4px);justify-content:center; }
   .count { margin-left:0;width:100%;text-align:right; }
-  .kw-form { flex-direction:column; }
-  .kw-form button { width:100%; }
+  .kw-form { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px; }
+  .kw-form input { min-width:0;width:100%;font-size:16px; }
+  .kw-form input::placeholder { font-size:13px; }
+  .kw-form button { min-height:40px;padding-inline:11px;border-radius:var(--control-radius); }
   .day { margin-top:var(--s6); }
   .job { grid-template-columns:38px 1fr;gap:var(--s3);padding:12px 0; }
   .job::before { left:-6px; }
@@ -396,8 +398,8 @@ body.compact .day-head { padding-bottom:6px; }
 }
 
 /* Deeper Porcelain blue for chronology, with a restrained matching rule. */
-.day-head { border-bottom-color:rgba(46,79,138,.58); }
-.day-date { color:#2E4F8A; }
+.day-head { border-bottom-color:rgba(129,116,88,.42); }
+.day-date { color:#305748; }
 [data-theme="dark"] .day-head { border-bottom-color:rgba(112,150,209,.52); }
 [data-theme="dark"] .day-date { color:#7096D1; }
 

@@ -23,7 +23,7 @@ function setTheme(t){
   tbtn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
   storageSet('theme',t);
   // Browser chrome (mobile address bar, tab strip) matches the page ground.
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t==='dark'?'#132333':'#f6f7f9');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',t==='dark'?'#132333':'#f7f6f2');
 }
 setTheme(storageGet('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 tbtn.addEventListener('click',()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));
@@ -1736,19 +1736,19 @@ document.addEventListener("keydown",e=>{
   else if(e.key.toLowerCase()==="t"){setTheme(document.documentElement.getAttribute("data-theme")==='dark'?'light':'dark');}
 });
 const totop=document.getElementById("totop");
+// Keep the bottom utilities out of the way as the filters enter the viewport.
 const phoneList=matchMedia("(max-width:720px)");
-// Move one button so keyboard order follows the visible controls at each width.
-function positionActiveFilter(){
-  const target=phoneList.matches?kwToggle.parentElement:countEl;
-  if(activeOnlyEl.parentElement===target)return;
-  const focused=document.activeElement===activeOnlyEl;
-  target.append(activeOnlyEl);
-  if(focused)activeOnlyEl.focus({preventScroll:true});
+const rolesBar=document.getElementById("roles");
+function syncCornerSpace(){
+  const edge=window.innerHeight;
+  const box=phoneList.matches?rolesBar.getBoundingClientRect():null;
+  document.body.classList.toggle("filters-at-edge",!!box&&box.top<edge&&box.bottom>edge-76);
 }
-phoneList.addEventListener("change",positionActiveFilter);
-positionActiveFilter();
-
+phoneList.addEventListener("change",syncCornerSpace);
+addEventListener("resize",syncCornerSpace);
+if(window.ResizeObserver)new ResizeObserver(syncCornerSpace).observe(rolesBar);
 function syncBackToTop(){
+  syncCornerSpace();
   totop.classList.toggle("show",window.scrollY>600);
 }
 addEventListener("scroll",syncBackToTop,{passive:true});

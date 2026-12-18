@@ -18,7 +18,7 @@
   --cm-tint:color-mix(in srgb,var(--cm-data) 22%,var(--cm-land));
   --cm-bleed:24px;
 }
-[data-theme="dark"] .analytics-card > .ac-col-cn-map{--cm-land:#273b4b}
+[data-theme="dark"] .analytics-card > .ac-col-cn-map{--cm-land:#262b24}
 .cn-map-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .cn-map-head .top50-toggle{flex:0 0 auto}
 #cnCityMap[hidden]{display:none}

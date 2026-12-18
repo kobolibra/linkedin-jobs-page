@@ -124,6 +124,7 @@ async function desktop(browser,engine,theme){
    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.nj-brand-name')).color==='rgb(128, 92, 32)',null,{timeout:3000});
    await page.mouse.move(1,1);
   }
+  await page.screenshot({path:resolve(out,engine+'-masthead-'+theme+'.png'),animations:'disabled'});
   // Layout density: no metric overflows its cell and the page never scrolls sideways.
   const density=await page.evaluate(()=>({
    overflow:document.documentElement.scrollWidth-innerWidth,
@@ -148,8 +149,8 @@ async function desktop(browser,engine,theme){
   assert.match(editorial.top30Dek,/leading market or a mix of markets/);
   assert.equal(editorial.sparkMeanOverlayCount,0,'New Postings no longer renders a 7-day mean overlay');
   assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
-  assert.equal(editorial.stampInk,theme==='light'?'rgb(54, 72, 96)':editorial.marketTrendInk);
-  assert.equal(editorial.dateInk,theme==='light'?'rgb(46, 79, 138)':'rgb(166, 196, 240)');
+  assert.equal(editorial.stampInk,theme==='light'?'rgb(65, 67, 59)':editorial.marketTrendInk);
+  assert.equal(editorial.dateInk,theme==='light'?'rgb(48, 58, 48)':'rgb(166, 196, 240)');
   assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its blue line');
   assert.ok(density.stats.every(s=>!s.clipped),'no metric is clipped: '+JSON.stringify(density.stats));
   // Meter the headline ink, not just its box, so unused space does not hide behind a valid grid.
@@ -702,7 +703,7 @@ async function mobileDisclosure(browser,engine){
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
   assert.deepEqual(await body.evaluate(el=>{
    const c=getComputedStyle(el);return [c.backgroundColor,c.borderTopWidth,c.borderLeftWidth,c.padding,c.color,c.lineHeight];
-  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(98, 107, 108)','18px'],'original unframed prose on phones');
+  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(85, 87, 78)','18px'],'original unframed prose on phones');
 
   const historyCard=page.locator('.job[data-id="ln:4444304388"]');
   const pay=historyCard.locator('button.salary-ref-mobile');
@@ -870,6 +871,8 @@ async function boardShortcuts(browser,engine,width){
    assert.equal(await page.locator('#roles :is(.gb-fab,#totop)').count(),0);
    await page.evaluate(()=>scrollBy({top:700,behavior:'instant'}));
    await settle(page);
+   await page.screenshot({path:resolve(out,engine+'-listing-page.png'),animations:'disabled'});
+   await settle(page);
    assert.ok(Math.abs(await page.locator('#roles').evaluate(n=>n.getBoundingClientRect().top))<1);
    await page.locator('body > .gb-fab').tap();
    await page.locator('.gb-overlay.open').waitFor();
@@ -1033,6 +1036,8 @@ async function rolesPalette(browser,engine,theme){
   assert.deepEqual(await appearance('#densityToggle'),selection);
   await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),'phone has no page overflow');
+  await page.locator('#roles').evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}));
+  await settle(page);
   await page.locator('#roles').screenshot({path:resolve(out,'roles-palette-'+engine+'-390-'+theme+'.png'),animations:'disabled'});
   assert.deepEqual(errors,[]);
   evidence.push({engine,width:1280,theme,case:'roles-palette',timing});
@@ -1158,9 +1163,20 @@ async function localizedSavedAndExclusions(browser,engine){
    await page.evaluate(()=>document.fonts.ready);await settle(page);
    assert.equal((await kw.innerText()).trim(),'Keywords (16)');
    if(width<=720){
-    const positions=await page.locator('.desk-quick button').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));
-    assert.equal(positions.length,4);
-    assert.ok(Math.max(...positions)-Math.min(...positions)<1,engine+' '+width+' one quick filter row');
+    const layout=await page.evaluate(()=>{
+     const rect=s=>document.querySelector(s).getBoundingClientRect();
+     const row=rect('.desk-quick'),buttons=[...document.querySelectorAll('.desk-quick button')].map(b=>b.getBoundingClientRect());
+     const scope=rect('#activeOnlyToggle'),label=rect('.desk-total');
+     return {count:buttons.length,full:Math.abs(row.left-buttons[0].left)<1&&Math.abs(row.right-buttons.at(-1).right)<1,
+       aligned:buttons.every(b=>Math.abs(b.top-row.top)<1&&b.height>=40),
+       heading:scope.left>=label.right-1&&scope.right<=innerWidth&&scope.top<=label.top&&scope.bottom>=label.bottom};
+    });
+    assert.deepEqual(layout,{count:3,full:true,aligned:true,heading:true},engine+' '+width+' scope and quick filters');
+    await page.locator('#roles').evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}));
+    await settle(page);
+    assert.equal(await field.evaluate(el=>el.offsetHeight===40 && el.form.offsetHeight<=44),true,engine+' '+width+' compact keyword entry');
+    await page.locator('#roles').evaluate(el=>el.scrollTop=0);
+    if([320,390,430].includes(width))await page.locator('#roles').screenshot({path:resolve(out,engine+'-scope-'+width+'.png'),animations:'disabled'});
    }
    const clip=await kw.evaluate(button=>{
     const range=document.createRange();range.selectNodeContents(button.querySelector('.kw-label'));
