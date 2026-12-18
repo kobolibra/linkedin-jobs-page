@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-18T10:02:57.335181+00:00",
+    "checkedAt": "2026-12-18T16:02:56.748707+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-18T10:02:54.585804+00:00",
+    "checkedAt": "2026-12-18T16:02:53.872912+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15519,5 +15519,77 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFPp0cYS4kNDw/company-logo_100_100/company-logo_100_100/0/1678696201827/sdax_logo?e=2147483647&v=beta&t=uFuZ4smGYydsVSGm_hoHjFuYDMnim5qxnKolhH8-CTU",
     "companyUrl": "https://sg.linkedin.com/company/sdax",
     "sourceJobId": "4503911958"
+  },
+  "altallo asset management": {
+    "name": "Altallo Asset Management",
+    "checkedAt": "2026-12-18T16:02:37.508938+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "32c7af66e8af08baf62648cb.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHZSbPAJ3N0zg/company-logo_100_100/B56ZovzGPjI8AU-/0/1761738516406/altallo_asset_management_logo?e=2147483647&v=beta&t=xOCj1eLEZ_xdeOfAF9px2KboUsiYBXx4_f_61qqFPQE",
+    "companyUrl": "https://www.linkedin.com/company/altallo-asset-management",
+    "sourceJobId": "4502482800"
+  },
+  "checkout.com": {
+    "name": "Checkout.com",
+    "checkedAt": "2026-12-18T16:02:38.835547+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "ccdc4f4fbb330e1b4f3d32d8.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQE46oNy-pwnuw/company-logo_100_100/B4EZkZBgeXGYAQ-/0/1757061450052/checkout_logo?e=2147483647&v=beta&t=zedaq7F0RqSnD-cr4hJ9I2mwa5PxuP0J2V1pY3wKFjA",
+    "companyUrl": "https://uk.linkedin.com/company/checkout",
+    "sourceJobId": "4502525115"
+  },
+  "fiducial": {
+    "name": "Fiducial",
+    "checkedAt": "2026-12-18T16:02:41.914051+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "6ec7b7595ad0497d2d413c4d.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQFQX09RM-zylQ/company-logo_100_100/B4DaGbWI.UJEAI-/0/1793607635039/fiducial_logo?e=2147483647&v=beta&t=_1f8ztL6ik6s63P5FkAxON7Cfo-OBCMwvKt3ZsWXw-w",
+    "companyUrl": "https://fr.linkedin.com/company/fiducial",
+    "sourceJobId": "4502524313"
+  },
+  "focaltech systems co., ltd.": {
+    "name": "FocalTech Systems Co., Ltd.",
+    "checkedAt": "2026-12-18T16:02:44.866604+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "7bd7ed108c65190f725e1e07.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQEty9AajHzxCQ/company-logo_100_100/company-logo_100_100/0/1631321423206?e=2147483647&v=beta&t=zDg70AXkrp5P4FIAp5IP5lJrqgdadc8t_gfptcAEgT4",
+    "companyUrl": "https://cn.linkedin.com/company/focaltech-systems-co--ltd-",
+    "sourceJobId": "4502039937"
+  },
+  "green folk": {
+    "name": "Green Folk",
+    "checkedAt": "2026-12-18T16:02:47.871653+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "1ed8b4cacadb163d54926094.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQGti7w0OnDrGw/company-logo_100_100/B4EZ0kEgKvJEAQ-/0/1774426653960/green_folk_ltd_logo?e=2147483647&v=beta&t=HYleTKonlc4jVSJSSu1inLmlkluN54pOsB31SZ_Bvqk",
+    "companyUrl": "https://uk.linkedin.com/company/green-folk-ltd",
+    "sourceJobId": "4503992999"
+  },
+  "the international land and forest tenure facility": {
+    "name": "The International Land and Forest Tenure Facility",
+    "checkedAt": "2026-12-18T16:02:50.862744+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "32a99a87f34f544e15009455.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQErFUd4zZcaWg/company-logo_100_100/company-logo_100_100/0/1630653079926/thetenurefacility_logo?e=2147483647&v=beta&t=pOf6BS01vrAabDwUIc4LSiBMoviJojNwcOwVNcx9JTA",
+    "companyUrl": "https://se.linkedin.com/company/tenurefacility",
+    "sourceJobId": "4502949250"
   }
 }
