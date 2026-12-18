@@ -117,7 +117,7 @@
 /* Keep native scrolling on phones. The 12px desktop track occupies
    the right gutter on WebKit even when its thumb isn't being painted. */
 html { scrollbar-width:auto;scrollbar-color:auto; }
-@media (min-width:721px) {
+@media (hover:hover) and (pointer:fine) {
 /* The job list is extremely tall. Keep its position indicator visible instead
    of letting a thin, low-contrast thumb collapse into pale marks. */
 html { scrollbar-width:auto;scrollbar-color:var(--navy) color-mix(in srgb,var(--bg) 72%,transparent); }
