@@ -149,8 +149,13 @@ async function desktop(browser,engine,theme){
   assert.match(editorial.top30Dek,/leading market or a mix of markets/);
   assert.equal(editorial.sparkMeanOverlayCount,0,'New Postings no longer renders a 7-day mean overlay');
   assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
-  assert.equal(editorial.stampInk,theme==='light'?'rgb(65, 67, 59)':editorial.marketTrendInk);
-  assert.equal(editorial.dateInk,theme==='light'?'rgb(48, 58, 48)':'rgb(166, 196, 240)');
+  assert.equal(editorial.stampInk,theme==='light'?'rgb(69, 65, 61)':editorial.marketTrendInk);
+  assert.equal(editorial.dateInk,theme==='light'?'rgb(32, 32, 32)':'rgb(166, 196, 240)');
+  if(theme==='light'){
+   const colors=await page.locator('#jobs :is(.job-title,.job-sub-link,.job-city,.age,.closed-date,.co-count)').evaluateAll(nodes=>
+    [...new Set(nodes.slice(0,80).map(n=>getComputedStyle(n).color))]);
+   assert.ok(colors.length>=2&&colors.every(c=>{const [r,g,b]=c.match(/\d+/g).map(Number);return r===g&&g===b&&r<=96}), 'Neutral, distinct listing text tones: '+colors.join(' / '));
+  }
   assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its blue line');
   assert.ok(density.stats.every(s=>!s.clipped),'no metric is clipped: '+JSON.stringify(density.stats));
   // Meter the headline ink, not just its box, so unused space does not hide behind a valid grid.
@@ -703,7 +708,7 @@ async function mobileDisclosure(browser,engine){
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
   assert.deepEqual(await body.evaluate(el=>{
    const c=getComputedStyle(el);return [c.backgroundColor,c.borderTopWidth,c.borderLeftWidth,c.padding,c.color,c.lineHeight];
-  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(85, 87, 78)','18px'],'original unframed prose on phones');
+  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(51, 51, 51)','18px'],'original unframed prose on phones');
 
   const historyCard=page.locator('.job[data-id="ln:4444304388"]');
   const pay=historyCard.locator('button.salary-ref-mobile');
@@ -859,6 +864,45 @@ async function jdDisclosure(browser,engine){
  }finally{await context.close();}
 }
 
+// A contrasting strip behind the sticky rail exposes even one uncovered pixel.
+async function checkStickyEdges(page,engine,width){
+ const box=await page.locator('#roles').evaluate(el=>{
+  const {left,right,top,height}=el.getBoundingClientRect();
+  return {left,right,y:top,height,vw:innerWidth,vh:innerHeight};
+ });
+ assert.ok(Math.abs(box.y)<1);
+ const y=Math.round(box.height/2);
+ const probe=await page.evaluateHandle(y=>{
+  const band=document.createElement('div');
+  band.style.cssText='position:fixed;left:0;right:0;height:5px;background:magenta;z-index:1;pointer-events:none;top:'+y+'px';
+  document.body.append(band);
+  return band;
+ },y);
+ try{
+  // Sample an uncut viewport in image coordinates. A cropped WebKit
+  // capture can exclude the scrollbar and leave a transparent canvas tail.
+  const shot=await page.screenshot({path:resolve(out,engine+'-edge-probe-'+width+'.png')});
+  const pixels=await page.evaluate(async({data,box,y})=>{
+   const image=new Image();
+   image.src='data:image/png;base64,'+data;
+   await image.decode();
+   const canvas=document.createElement('canvas');
+   canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+   const ctx=canvas.getContext('2d');
+   ctx.drawImage(image,0,0);
+   const colors=[];
+   const row=Math.floor((y+2)*canvas.height/box.vh);
+   for(let i=.5;i<12;i++)for(const pos of [box.left-i,box.right+i]){
+    const col=Math.floor(pos*canvas.width/box.vw);
+    if(col<0||col>=canvas.width)throw Error('Gutter outside viewport '+JSON.stringify(box));
+    colors.push([...ctx.getImageData(col,row,1,1).data].join(','));
+   }
+   return [...new Set(colors)];
+  },{data:shot.toString('base64'),box,y});
+  assert.deepEqual(pixels,['247,246,242,255'],engine+' '+width+' sticky edges cover protruding rows');
+ }finally{await probe.evaluate(el=>el.remove());await probe.dispose()}
+}
+
 // Check real hit areas, the link between headline definitions and the rows,
 // and the folded layout on both sides of the toolbar breakpoint.
 async function boardShortcuts(browser,engine,width){
@@ -867,10 +911,15 @@ async function boardShortcuts(browser,engine,width){
   await waitScrollRest(page);
   const toolbarTop=await page.locator('#roles').evaluate(el=>el.getBoundingClientRect().top);
   assert.ok(toolbarTop>=0&&toolbarTop<=24,'direct #roles respects the rendered chart height, got '+toolbarTop);
+  await page.evaluate(()=>scrollBy({top:700,behavior:'instant'}));
+  await settle(page);
+  await checkStickyEdges(page,engine,width);
+  if(width>720){
+   await page.screenshot({path:resolve(out,engine+'-desktop-listing.png'),animations:'disabled'});
+   await page.evaluate(()=>scrollBy({top:-700,behavior:'instant'}));await settle(page);
+  }
   if(width<=720){
    assert.equal(await page.locator('#roles :is(.gb-fab,#totop)').count(),0);
-   await page.evaluate(()=>scrollBy({top:700,behavior:'instant'}));
-   await settle(page);
    await page.screenshot({path:resolve(out,engine+'-listing-page.png'),animations:'disabled'});
    await settle(page);
    assert.ok(Math.abs(await page.locator('#roles').evaluate(n=>n.getBoundingClientRect().top))<1);

@@ -32,22 +32,22 @@
 @layer tokens {
 :root {
   --bg:#f7f6f2;
-  --surface:#fbfcfb;
-  --surface-2:#e8eae9;
-  --ink:#292a26;
-  --ink-soft:#63645c;
+  --surface:#fdfcfb;
+  --surface-2:#eeeae6;
+  --ink:#2c2926;
+  --ink-soft:#67615b;
   --ink-faint:#6b6b61;
   --line:#dddbd1;
   --line-strong:#cbc7bb;
-  --navy:#24483d;
-  --navy-2:#305748;
-  --navy-3:#446554;
+  --navy:#302c29;
+  --navy-2:#694829;
+  --navy-3:#685746;
   --accent:#b98a2f;
   --accent-soft:rgba(185,138,47,.10);
   --gold-hi:#d9ad55;
   --gold:#b98a2f;
   --gold-deep:#8a6520;
-  --chart:#24483d;
+  --chart:#302c29;
   --chart-track:#e4e1d7;
   --shadow:0 1px 2px rgba(42,48,48,.04),0 2px 10px rgba(42,48,48,.03);
   --shadow-strong:0 2px 6px rgba(42,48,48,.052),0 10px 28px rgba(42,48,48,.045);
@@ -114,6 +114,10 @@
 
 
 * { box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent; }
+/* Keep native scrolling on phones. The 12px desktop track occupies
+   the right gutter on WebKit even when its thumb isn't being painted. */
+html { scrollbar-width:auto;scrollbar-color:auto; }
+@media (hover:hover) and (pointer:fine) {
 /* The job list is extremely tall. Keep its position indicator visible instead
    of letting a thin, low-contrast thumb collapse into pale marks. */
 html { scrollbar-width:auto;scrollbar-color:var(--navy) color-mix(in srgb,var(--bg) 72%,transparent); }
@@ -121,6 +125,7 @@ html::-webkit-scrollbar { width:12px;height:10px; }
 html::-webkit-scrollbar-track { background:color-mix(in srgb,var(--bg) 72%,transparent); }
 html::-webkit-scrollbar-thumb { background:var(--navy);border:2px solid transparent;border-radius:3px;background-clip:content-box; }
 html::-webkit-scrollbar-thumb:hover { background:var(--gold);background-clip:content-box; }
+}
 html { -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;--site-anchor-offset:104px;scroll-padding-top:var(--site-anchor-offset);text-rendering:optimizeLegibility; }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
 body { margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;accent-color:var(--accent);caret-color:var(--accent);transition:background .3s,color .3s; }
