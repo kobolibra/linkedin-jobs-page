@@ -150,7 +150,12 @@ async function desktop(browser,engine,theme){
   assert.equal(editorial.sparkMeanOverlayCount,0,'New Postings no longer renders a 7-day mean overlay');
   assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
   assert.equal(editorial.stampInk,theme==='light'?'rgb(69, 65, 61)':editorial.marketTrendInk);
-  assert.equal(editorial.dateInk,theme==='light'?'rgb(54, 49, 45)':'rgb(166, 196, 240)');
+  assert.equal(editorial.dateInk,theme==='light'?'rgb(32, 32, 32)':'rgb(166, 196, 240)');
+  if(theme==='light'){
+   const colors=await page.locator('#jobs :is(.job-title,.job-sub-link,.job-city,.age,.closed-date,.co-count)').evaluateAll(nodes=>
+    [...new Set(nodes.slice(0,80).map(n=>getComputedStyle(n).color))]);
+   assert.ok(colors.length>=2&&colors.every(c=>{const [r,g,b]=c.match(/\d+/g).map(Number);return r===g&&g===b&&r<=96}), 'Neutral, distinct listing text tones: '+colors.join(' / '));
+  }
   assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its blue line');
   assert.ok(density.stats.every(s=>!s.clipped),'no metric is clipped: '+JSON.stringify(density.stats));
   // Meter the headline ink, not just its box, so unused space does not hide behind a valid grid.
@@ -703,7 +708,7 @@ async function mobileDisclosure(browser,engine){
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
   assert.deepEqual(await body.evaluate(el=>{
    const c=getComputedStyle(el);return [c.backgroundColor,c.borderTopWidth,c.borderLeftWidth,c.padding,c.color,c.lineHeight];
-  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(89, 83, 77)','18px'],'original unframed prose on phones');
+  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(51, 51, 51)','18px'],'original unframed prose on phones');
 
   const historyCard=page.locator('.job[data-id="ln:4444304388"]');
   const pay=historyCard.locator('button.salary-ref-mobile');

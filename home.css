@@ -23,7 +23,7 @@
   --h-panel-shadow:none;
   --h-accent:#694829;
   --h-market-porcelain-data:#334eac;
-  --day-ink:#36312d;--day-rule:rgba(129,116,88,.42);
+  --day-ink:#202020;--day-rule:rgba(0,0,0,.21);
   --navy:#302c29;--navy-2:#694829;--surface-2:#eeece5;--line-strong:#cbc7bb;
   --h-control:rgba(42,40,31,.045);
   --h-control-active:#ffffff;
@@ -833,10 +833,10 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 /* Job desk: market pigments identify regions. Personal selections use warm gold in daylight. */
 :root{
   --desk-choice:rgba(185,138,47,.10);--desk-choice-ink:#805b19;
-  --desk-jd-ink:#59534d;--desk-jd-heading:#2c2926;
-  --desk-pay:#eeeae0;--desk-pay-ink:#403c30;--desk-pay-history:#655e50;
-  --desk-status:rgba(103,99,84,.12);--desk-status-ink:#59584e;
-  --desk-switch-off:#89887e;--desk-switch-knob:#ffffff;--desk-switch-rim:rgba(59,54,39,.24);
+  --desk-jd-ink:#333333;--desk-jd-heading:#181818;
+  --desk-pay:#ebebeb;--desk-pay-ink:#252525;--desk-pay-history:#555555;
+  --desk-status:rgba(0,0,0,.055);--desk-status-ink:#454545;
+  --desk-switch-off:#818181;--desk-switch-knob:#ffffff;--desk-switch-rim:rgba(59,54,39,.24);
 }
 [data-theme="dark"]{
   --desk-choice:rgba(176,199,255,.16);--desk-choice-ink:#b0c7ff;
@@ -949,6 +949,17 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #roles :is(.search input,.kw-form input):focus{
   outline:2px solid var(--h-accent);outline-offset:2px;box-shadow:none
 }
+/* Neutral ink throughout the listing. Region hues belong to badges and charts. */
+:root:not([data-theme="dark"]) :is(#roles,#jobs,.job-action-sheet,.job-history-heading,.job-history-item){
+  --ink:#171717;--h-ink:var(--ink);--h-body:#363636;
+  --ink-soft:#515151;--h-muted:#585858;--ink-faint:#606060;--h-faint:var(--ink-faint);
+  --line:rgba(0,0,0,.105);--h-rule:rgba(0,0,0,.16);--h-rule-soft:var(--line);
+  --h-accent:#333333;color:var(--ink)
+}
+:root:not([data-theme="dark"]) #jobs .job-title:hover{color:var(--ink)}
+:root:not([data-theme="dark"]) #jobs .job.read:not(.expired) .job-title:not(:hover){color:#414141}
+:root:not([data-theme="dark"]) #jobs .job :is(.job-jd summary,.job-jd-toggle){--jd-ink:var(--h-muted)}
+:root:not([data-theme="dark"]) #jobs .job .job-sub-link:hover{color:var(--ink)}
 #jobs .day-head{border-bottom-color:var(--day-rule);padding-bottom:10px}
 #jobs .day-date{font:600 19px/1.35 var(--h-serif);letter-spacing:-.018em;color:var(--day-ink)}
 #jobs .day-meta{font:500 12px/1.4 var(--sans);color:var(--h-muted);font-variant-numeric:tabular-nums}
@@ -1177,7 +1188,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
    mark on any row, so a closed listing drew the eye before live ones. A
    tinted label keeps the word and the wash; the slate moves onto the page's
    cool neutral axis instead of the older teal-grey. */
-:root{--closed-ink:#66645c;--closed-wash:rgba(106,99,76,.055)}
+:root{--closed-ink:#555555;--closed-wash:rgba(0,0,0,.038)}
 [data-theme="dark"]{--closed-ink:#95a3b3;--closed-wash:rgba(149,163,179,.04)}
 #jobs .job-state-closed,[data-theme="dark"] #jobs .job-state-closed{
   background:var(--desk-status);color:var(--desk-status-ink);border:0;font-weight:650
