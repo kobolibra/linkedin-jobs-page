@@ -20,9 +20,9 @@ test('homepage /about link points to a registered public page and no invented NJ
   const about=readFileSync(new URL('../about.html',import.meta.url),'utf8');
   const published=readFileSync(new URL('./browser_assets.mjs',import.meta.url),'utf8');
   assert.match(home,/class="nj-top-nav"[^>]*>\s*<a class="nj-about-link nav-control" href="\/about">About<\/a>/);
-  assert.match(about,/href="\/" class="about-brand"[^>]*><img src="\/assets\/next-journey-mark\.svg\?v=5"/);
+  assert.match(about,/href="\/" class="about-brand"[^>]*><img src="\/assets\/next-journey-mark\.svg\?v=6"/);
   assert.doesNotMatch(about,/about-brand-mark/);
-  assert.match(home,/class="nj-brand-mark" src="\/assets\/next-journey-mark\.svg\?v=5"/);
+  assert.match(home,/class="nj-brand-mark" src="\/assets\/next-journey-mark\.svg\?v=6"/);
   assert.match(about,/id="guestbook"/);
   assert.match(about,/href="\/\?guestbook=1"/);
   assert.match(readFileSync(new URL("../guestbook.js",import.meta.url),"utf8"),/url\.searchParams\.get\("guestbook"\) === "1"/);
@@ -124,7 +124,7 @@ test('About preserves all external routes and private asset boundaries',()=>{
  const published=readFileSync(new URL('./browser_assets.mjs',import.meta.url),'utf8');
  assert.match(home,/class="nj-top-nav"[^>]*>\s*<a class="nj-about-link nav-control" href="\/about">About<\/a>/);
  for(const link of ['\/','\/login','\/privacy','\/\?guestbook=1'])assert.ok(about.includes('href="'+link+'"'),link);
- assert.match(about,/href="\/" class="about-brand"[^>]*><img src="\/assets\/next-journey-mark\.svg\?v=5"/);
+ assert.match(about,/href="\/" class="about-brand"[^>]*><img src="\/assets\/next-journey-mark\.svg\?v=6"/);
  assert.match(readFileSync(new URL('../guestbook.js',import.meta.url),'utf8'),/url\.searchParams\.get\("guestbook"\) === "1"/);
  for(const asset of ['about.html','about.css','about.js'])assert.ok(published.includes("'\/"+asset+"'"));
  assert.doesNotMatch(about,/JEV|about-brand-mark/);

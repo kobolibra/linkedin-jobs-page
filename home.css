@@ -10,21 +10,21 @@
 
 /* ---------- Tokens ---------- */
 :root{
-  --bg:#f7f6f2;--surface:#ffffff;--ink:#292a26;--line:#e0ded6;
-  --h-ink:#20251f;--nj-ink:var(--h-ink);--nj-rule:#cfcbbf;--nj-accent:#805c20;
-  --nj-action:#24483d;--nj-on-action:#ffffff;
-  --h-body:#41433b;
-  --h-muted:#63645c;
+  --bg:#f7f6f2;--surface:#ffffff;--ink:#2c2926;--line:#e0ded6;
+  --h-ink:#211f1d;--nj-ink:var(--h-ink);--nj-rule:#cfcbbf;--nj-accent:#805c20;
+  --nj-action:#302c29;--nj-on-action:#ffffff;
+  --h-body:#45413d;
+  --h-muted:#67615b;
   --h-faint:#706f65;
   --h-rule:#d8d5ca;
   --h-rule-soft:#e6e3da;
   --h-panel:#ffffff;
   --h-panel-edge:rgba(42,40,31,.075);
   --h-panel-shadow:none;
-  --h-accent:#305748;
+  --h-accent:#694829;
   --h-market-porcelain-data:#334eac;
-  --day-ink:#303a30;--day-rule:rgba(129,116,88,.42);
-  --navy:#24483d;--navy-2:#305748;--surface-2:#eeece5;--line-strong:#cbc7bb;
+  --day-ink:#36312d;--day-rule:rgba(129,116,88,.42);
+  --navy:#302c29;--navy-2:#694829;--surface-2:#eeece5;--line-strong:#cbc7bb;
   --h-control:rgba(42,40,31,.045);
   --h-control-active:#ffffff;
   --h-control-shadow:0 1px 2px rgba(42,40,31,.12),0 0 0 .5px rgba(42,40,31,.06);
@@ -37,7 +37,7 @@
   --r-cn-dot:#b4463f; --r-hk-dot:#ad7a27; --r-sg-dot:#628a3c; --r-mix-dot:#827e70;
   --r-cn-area:#e1b3b0; --r-hk-area:#ddc6a6; --r-sg-area:#c1d3ad;
   --r-cn-edge:#b33a36; --r-hk-edge:#b27a22; --r-sg-edge:#6e8f3b;
-  --tip-bg:#232923; --tip-ink:#f7f6f0; --tip-muted:#c2c5b9; --tip-rule:rgba(255,255,255,.12);
+  --tip-bg:#292623; --tip-ink:#f7f6f0; --tip-muted:#c2c5b9; --tip-rule:rgba(255,255,255,.12);
 }
 [data-theme="dark"]{
   --bg:#132333;--surface:#1a2b3a;--ink:#f5f0e8;--line:rgba(245,240,232,.14);
@@ -65,7 +65,7 @@
   --r-cn-dot:#e48d84; --r-hk-dot:#ddb15c; --r-sg-dot:#9fc27a; --r-mix-dot:#9aaab3;
   --r-cn-area:#714344; --r-hk-area:#68533d; --r-sg-area:#455941;
   --r-cn-edge:#eea09a; --r-hk-edge:#e0b36b; --r-sg-edge:#add084;
-  --tip-bg:#f3efe7; --tip-ink:#232923; --tip-muted:#63645c; --tip-rule:rgba(42,40,31,.12);
+  --tip-bg:#f3efe7; --tip-ink:#292623; --tip-muted:#67615b; --tip-rule:rgba(42,40,31,.12);
 }
 }
 @layer components {
@@ -589,8 +589,8 @@
 :root{
   --ink-faint:#69685e;
   --h-faint:#68685e;
-  --h-muted:#626359;
-  --ink-soft:#65665d;
+  --h-muted:#655f59;
+  --ink-soft:#68635d;
 }
 [data-theme="dark"]{
   /* 3.85:1 → 5.50:1 on panels; 4.24:1 → 6.07:1 on the page. */
@@ -833,7 +833,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 /* Job desk: market pigments identify regions. Personal selections use warm gold in daylight. */
 :root{
   --desk-choice:rgba(185,138,47,.10);--desk-choice-ink:#805b19;
-  --desk-jd-ink:#55574e;--desk-jd-heading:#292a26;
+  --desk-jd-ink:#59534d;--desk-jd-heading:#2c2926;
   --desk-pay:#eeeae0;--desk-pay-ink:#403c30;--desk-pay-history:#655e50;
   --desk-status:rgba(103,99,84,.12);--desk-status-ink:#59584e;
   --desk-switch-off:#89887e;--desk-switch-knob:#ffffff;--desk-switch-rim:rgba(59,54,39,.24);
@@ -851,6 +851,10 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   --filter-face:var(--surface);
   --region-on-ink:#fff;
   padding:12px 0 14px;border-block:1px solid var(--h-rule-soft);
+  /* Cover the full hover rail (12px) and closed-row wash (10px) while
+     sticky. Paint only, so the grid, menus and scroll width stay intact. */
+  box-shadow:-16px 0 0 var(--bg),16px 0 0 var(--bg);
+  transition:background .3s,box-shadow .3s;
   background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 .desk-summary{display:contents}
@@ -1241,11 +1245,11 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 @layer utilities {
   :where(a[href],button:not(:disabled),select,summary,[role=button],input[type=checkbox],input[type=radio]){cursor:pointer}
-  :focus-visible:not(#employerMode){outline:2px solid var(--nj-accent);outline-offset:3px}
+  :focus-visible:not(#employerMode,#roles){outline:2px solid var(--nj-accent);outline-offset:3px}
   [hidden]{display:none}
 }
 @layer tokens {
-  :root{--data-width:1280px;--interactive:#394c40}
+  :root{--data-width:1280px;--interactive:#694829}
   [data-theme=dark]{--interactive:#b0c7ff}
 }
 @layer components {

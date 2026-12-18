@@ -188,7 +188,7 @@ test('Restored figure has no unrelated decorative overlays',()=>{
 });
 
 
-test('My Journey preserves regions and distinguishes forest-to-copper stages',()=>{
+test('My Journey preserves regions and distinguishes charcoal-to-copper stages',()=>{
  const css=readFileSync(new URL('../job-applications.css',import.meta.url),'utf8');
  const site=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  const refinement=readFileSync(new URL('../styles-refinement.css',import.meta.url),'utf8');
@@ -199,7 +199,7 @@ test('My Journey preserves regions and distinguishes forest-to-copper stages',()
  const blocks=[...sheet.matchAll(/(?:\[data-theme="dark"\]\s*)?\.application-journey\s*\{([^}]+)\}/g)].slice(0,2);
  assert.equal(blocks.length,2);
  const expected=[
-  {canvas:'#FFFEFB',source_cn:'#9C2A33',source_hk:'#8A6520',source_sg:'#536F32',source_other:'#357585',source_unknown:'#685B4E',source:'#24483D',applied:'#203D34',contact:'#30594A',first:'#515B38',second:'#6A5530',final:'#7B4C34',offer:'#536F32',no_response:'#8A6520',rejected:'#9C2A33',waiting:'#605F54'},
+  {canvas:'#FFFEFB',source_cn:'#9C2A33',source_hk:'#8A6520',source_sg:'#536F32',source_other:'#357585',source_unknown:'#685B4E',source:'#302C29',applied:'#332D2B',contact:'#55433F',first:'#694E42',second:'#6A5530',final:'#7B4C34',offer:'#536F32',no_response:'#8A6520',rejected:'#9C2A33',waiting:'#605F54'},
   {canvas:'#1A2B3A',source_cn:'#DF8B79',source_hk:'#E5BD68',source_sg:'#A9C195',source_other:'#93B4C4',source_unknown:'#AFC5E9',source:'#F5F0E8',applied:'#AFC5E9',contact:'#B5C8F2',first:'#AEC5EC',second:'#BBBEE0',final:'#D2BDD8',offer:'#A9C195',no_response:'#E5BD68',rejected:'#DF8B79',waiting:'#AFBABD'}
  ];
  const luma=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
@@ -222,7 +222,7 @@ test('My Journey preserves regions and distinguishes forest-to-copper stages',()
  assert.match(site,/--hk:#b07c22/);
  assert.match(site,/--sg:#6e8a46/);
  assert.match(site,/--other:#357585/);
- assert.match(site,/--navy:#24483d/);
+ assert.match(site,/--navy:#302c29/);
  // Homepage figures share one region system; dark-mode HK is amber, as in My Journey.
  const home=readFileSync(new URL('../home.css',import.meta.url),'utf8');
  assert.match(home,/--r-hk-ink:#e5bd68/);

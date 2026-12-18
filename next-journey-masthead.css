@@ -2,8 +2,8 @@
 @layer components {
 /* Next Journey editorial masthead. Scoped to the area above .stats only. */
 :root {
-  --nj-ink:#20251f; --nj-body:#41433b; --nj-secondary:#595c52;
-  --nj-muted:#63655b; --nj-rule:#d8d5ca;
+  --nj-ink:#211f1d; --nj-body:#45413d; --nj-secondary:#5c5650;
+  --nj-muted:#68615b; --nj-rule:#d8d5ca;
 }
 [data-theme="dark"] {
   --nj-ink:#f5f0e8; --nj-body:#d2dcdf; --nj-secondary:#bfced6;

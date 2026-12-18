@@ -358,34 +358,34 @@
  *   top30-layout.js: navy and muted teal stages
  *
  * Visual contract: color-coded source regions from the site, a cohesive
- * forest-to-copper process, editorial warm result accents. Wide bands
+ * charcoal-to-copper process, editorial warm result accents. Wide bands
  * remain quieter than bar nodes. Same identity in dark mode, adjusted
  * independently for accessibility. Scoped to My Journey only.
  */
 .application-journey {
  --ap-canvas:#FFFEFB;
- --ap-blue:#24483D;
- --ap-heading:#24483D;
- --ap-figure-secondary:#63645C;
+ --ap-blue:#302C29;
+ --ap-heading:#302C29;
+ --ap-figure-secondary:#67615B;
  --ap-paper-border:#DDDAD0;
  --ap-paper-quiet:#EFEEE7;
- --ap-flow-outline:#24483D;
- --ap-tone-source:#24483D;         --ap-flow-source:#B0BCAF;
+ --ap-flow-outline:#302C29;
+ --ap-tone-source:#302C29;         --ap-flow-source:#BFB6AE;
  --ap-tone-source_cn:#9C2A33;      --ap-flow-source_cn:#DFA9A9;
  --ap-tone-source_hk:#8A6520;      --ap-flow-source_hk:#E2CA8C;
  --ap-tone-source_sg:#536F32;      --ap-flow-source_sg:#B3C99B;
  --ap-tone-source_other:#357585;   --ap-flow-source_other:#8ABEC7;
  --ap-tone-source_unknown:#685B4E; --ap-flow-source_unknown:#C6BBAA;
- --ap-tone-applied:#203D34;        --ap-flow-applied:#91AC9D;
- --ap-tone-contact:#30594A;        --ap-flow-contact:#A5BEAB;
- --ap-tone-first:#515B38;          --ap-flow-first:#BBBE94;
+ --ap-tone-applied:#332D2B;        --ap-flow-applied:#A99D95;
+ --ap-tone-contact:#55433F;        --ap-flow-contact:#BCA99E;
+ --ap-tone-first:#694E42;          --ap-flow-first:#C9AF9A;
  --ap-tone-second:#6A5530;         --ap-flow-second:#D3BB8F;
  --ap-tone-final:#7B4C34;          --ap-flow-final:#D9AC91;
  --ap-tone-offer:#536F32;          --ap-flow-offer:#B1CA9B;
  --ap-tone-no_response:#8A6520;    --ap-flow-no_response:#DFC58F;
  --ap-tone-rejected:#9C2A33;       --ap-flow-rejected:#E5A4A0;
  --ap-tone-waiting:#605F54;        --ap-flow-waiting:#D3CFC2;
- color:#292A26;
+ color:#2C2926;
  background:var(--ap-canvas);
 }
 [data-theme="dark"] .application-journey {

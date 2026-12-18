@@ -2,7 +2,7 @@
 @layer tokens {
 :root {
   --control-radius:3px; --control-height:36px;
-  --analytics-heading:#24483d;
+  --analytics-heading:#302c29;
   --ui-divider:rgba(61,57,41,.10);
   --closed-ink:#66645c; --closed-wash:rgba(106,99,76,.055);
 }
@@ -373,7 +373,7 @@ body.compact .job .mono { width:28px; height:22px; border:0; border-radius:0; fo
 .job-sheet-options { display:grid;gap:8px; }
 .job-sheet-options button { min-height:50px;text-align:left;padding:12px 16px;border:1px solid #8b929b20;border-radius:13px;background:#ffffff88;color:inherit;font:500 14px/1.5 var(--sans,sans-serif);cursor:pointer; }
 .job-sheet-options button[data-action="favorite"][aria-pressed="true"] { color:var(--r-hk-ink);background:color-mix(in srgb,currentColor 8%,transparent); }
-.job-action-sheet button:focus-visible,.job-actions button:focus-visible { outline:2px solid #797b6f;outline-offset:2px; }
+.job-action-sheet button:focus-visible,.job-actions button:focus-visible { outline:2px solid #7d756c;outline-offset:2px; }
 
 [data-theme="dark"] .job-action-sheet { background:rgba(30,33,37,.96);color:#eceeed;border-color:#ffffff20; }
 [data-theme="dark"] .job-sheet-options button { background:#ffffff08; }
