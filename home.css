@@ -850,7 +850,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   --control-height:36px;--control-radius:9px;
   --filter-face:var(--surface);
   --region-on-ink:#fff;
-  padding:12px 0 14px;border-block:1px solid var(--h-rule-soft);
+  padding:12px 0 14px;border-block:1px solid var(--h-rule-soft);border-radius:0;
   /* Cover the full hover rail (12px) and closed-row wash (10px) while
      sticky. Paint only, so the grid, menus and scroll width stay intact. */
   box-shadow:-16px 0 0 var(--bg),16px 0 0 var(--bg);
@@ -958,7 +958,6 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 :root:not([data-theme="dark"]) #jobs .job-title:hover{color:var(--ink)}
 :root:not([data-theme="dark"]) #jobs .job.read:not(.expired) .job-title:not(:hover){color:#414141}
-:root:not([data-theme="dark"]) #jobs .job :is(.job-jd summary,.job-jd-toggle){--jd-ink:var(--h-muted)}
 :root:not([data-theme="dark"]) #jobs .job .job-sub-link:hover{color:var(--ink)}
 #jobs .day-head{border-bottom-color:var(--day-rule);padding-bottom:10px}
 #jobs .day-date{font:600 19px/1.35 var(--h-serif);letter-spacing:-.018em;color:var(--day-ink)}
