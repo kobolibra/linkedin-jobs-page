@@ -2688,30 +2688,29 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-18T04:08:46.453060+00:00",
+    "checkedAt": "2026-12-18T10:02:57.335181+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
         "jobId": "4461013126",
-        "reason": "rate_limited",
+        "reason": "http_error",
         "stage": "job"
-      }
-    ],
-    "httpRetries": [
+      },
       {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
-        "waitSeconds": 62.925245832819456,
-        "deferred": true
+        "jobId": "4461002131",
+        "reason": "http_error",
+        "stage": "job"
       }
     ]
   },
@@ -5399,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-18T04:02:29.288150+00:00",
+    "checkedAt": "2026-12-18T10:02:54.585804+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15496,5 +15495,29 @@
     "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
     "companyUrl": "https://www.linkedin.com/company/%E6%B7%B1%E5%9C%B3%E5%B8%82%E6%B5%B7%E6%A0%BC%E9%87%91%E8%B0%B7%E5%B7%A5%E4%B8%9A%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4502059128"
+  },
+  "genpact": {
+    "name": "Genpact",
+    "checkedAt": "2026-12-18T10:02:50.090698+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "742aa98d346e847e733a488f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQFIjOdiff8hjA/company-logo_100_100/company-logo_100_100/0/1736265728917/genpact_logo?e=2147483647&v=beta&t=Jm64InCy2eaPouk0Sx0XC-HIfv3mrdSUoF4zOkk7SKQ",
+    "companyUrl": "https://www.linkedin.com/company/genpact",
+    "sourceJobId": "4503952282"
+  },
+  "sdax": {
+    "name": "SDAX",
+    "checkedAt": "2026-12-18T10:02:51.411501+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "2e4e652e40081e5785547870.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFPp0cYS4kNDw/company-logo_100_100/company-logo_100_100/0/1678696201827/sdax_logo?e=2147483647&v=beta&t=uFuZ4smGYydsVSGm_hoHjFuYDMnim5qxnKolhH8-CTU",
+    "companyUrl": "https://sg.linkedin.com/company/sdax",
+    "sourceJobId": "4503911958"
   }
 }
