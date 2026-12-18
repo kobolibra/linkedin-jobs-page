@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-17T16:02:49.559719+00:00",
+    "checkedAt": "2026-12-18T04:02:23.501997+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-17T16:02:55.408388+00:00",
+    "checkedAt": "2026-12-18T04:02:29.288150+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15462,31 +15462,38 @@
   },
   "eka finance": {
     "name": "Eka Finance",
-    "checkedAt": "2026-12-17T22:02:08.907504+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-18T04:02:32.422205+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501679914",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501679914",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4501679914",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501679914",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4501679914",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 60.86552113692969,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "bdceb5d95c942eb013a98237.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQHPMhLBNf2tXA/company-logo_100_100/company-logo_100_100/0/1631353149524?e=2147483647&v=beta&t=pmqByZclez24iMehRbIOM3UjoQrrXemNAv8dqnMrL24",
+    "companyUrl": "https://uk.linkedin.com/company/eka-finance",
+    "sourceJobId": "4501679914"
+  },
+  "汇丰环球客户服务(广东)有限公司": {
+    "name": "汇丰环球客户服务(广东)有限公司",
+    "checkedAt": "2026-12-18T04:02:19.211587+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "96e20d6747190e43a81f2277.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQGmTWm0cH2Ehw/company-logo_100_100/company-logo_100_100/0/1617257789662?e=2147483647&v=beta&t=XwI1HlQ2EnEyuYDYWic2Ut4y7QTd_LoWoJxG88pF9jQ",
+    "companyUrl": "https://www.linkedin.com/company/%E6%B1%87%E4%B8%B0%E7%8E%AF%E7%90%83%E5%AE%A2%E6%88%B7%E6%9C%8D%E5%8A%A1-%E5%B9%BF%E4%B8%9C-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4502039921"
+  },
+  "深圳市海格金谷工业科技有限公司": {
+    "name": "深圳市海格金谷工业科技有限公司",
+    "checkedAt": "2026-12-18T04:02:20.545432+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/%E6%B7%B1%E5%9C%B3%E5%B8%82%E6%B5%B7%E6%A0%BC%E9%87%91%E8%B0%B7%E5%B7%A5%E4%B8%9A%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4502059128"
   }
 }
