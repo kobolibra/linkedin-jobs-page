@@ -5,55 +5,43 @@
     {
       "company": "SDAX",
       "category": "target",
-      "reason": "待查证",
+      "reason": "数字资产交易所（区块链/代币化证券）",
       "pushTime": "2026-12-18T10:01:43.814Z"
     },
     {
       "company": "Genpact",
       "category": "target",
-      "reason": "待查证",
+      "reason": "业务流程外包与专业服务",
       "pushTime": "2026-12-18T10:01:43.814Z"
     },
     {
       "company": "FocalTech Systems Co., Ltd.",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-18T16:01:40.092Z"
-    },
-    {
-      "company": "Green Folk",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "半导体（显示驱动与触控 IC）",
       "pushTime": "2026-12-18T16:01:40.092Z"
     },
     {
       "company": "Fiducial",
       "category": "target",
-      "reason": "待查证",
+      "reason": "企业专业服务（会计/税务/法律/安保）",
       "pushTime": "2026-12-18T16:01:40.092Z"
     },
     {
       "company": "The International Land and Forest Tenure Facility",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-18T16:01:40.092Z"
-    },
-    {
-      "company": "Altallo Asset Management",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "非营利（土地与森林权属/环保）",
       "pushTime": "2026-12-18T16:01:40.092Z"
     },
     {
       "company": "The Hong Kong Council of Social Service (HKCSS) 香港社會服務聯會 (社聯)",
       "category": "target",
-      "reason": "待查证",
+      "reason": "社会服务（非营利组织）",
       "pushTime": "2026-12-18T22:01:12.910Z"
     },
     {
       "company": "Exceltec Property Management Pte Ltd",
       "category": "target",
-      "reason": "待查证",
+      "reason": "物业管理与综合设施管理",
       "pushTime": "2026-12-19T04:01:50.175Z"
     }
   ],
@@ -273,10 +261,22 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-19T04:01:50.175Z"
+    },
+    {
+      "company": "Green Folk",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-18T16:01:40.092Z"
+    },
+    {
+      "company": "Altallo Asset Management",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-18T16:01:40.092Z"
     }
   ],
-  "total_target": 9,
-  "total_excluded": 36,
+  "total_target": 7,
+  "total_excluded": 38,
   "total_today_jobs": 168,
   "total_all_jobs": 16488
 }

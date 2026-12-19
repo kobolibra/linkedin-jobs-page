@@ -6,256 +6,17 @@
     "indexJobs": 16488,
     "websiteJobs": 6268,
     "trackedCompanies": 487,
-    "reviewQueue": 9,
+    "reviewQueue": 0,
     "deferredCompanies": 7,
     "deferredByStatus": {
       "inconclusive": 7
     },
-    "queueByStatus": {
-      "not_started": 9
-    },
-    "queueBySource": {
-      "unlisted": 9
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Altallo Asset Management",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-19",
-      "observedFirstOn": "2026-12-19",
-      "observedLastOn": "2026-12-19",
-      "observedJobIds": [
-        "4502482800"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502482800"
-      ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
-    },
-    {
-      "company": "Exceltec Property Management Pte Ltd",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-19",
-      "observedFirstOn": "2026-12-19",
-      "observedLastOn": "2026-12-19",
-      "observedJobIds": [
-        "4502578401"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502578401"
-      ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
-    },
-    {
-      "company": "Fiducial",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-19",
-      "observedFirstOn": "2026-12-19",
-      "observedLastOn": "2026-12-19",
-      "observedJobIds": [
-        "4502524313"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502524313"
-      ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
-    },
-    {
-      "company": "FocalTech Systems Co., Ltd.",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-19",
-      "observedFirstOn": "2026-12-19",
-      "observedLastOn": "2026-12-19",
-      "observedJobIds": [
-        "4502039937"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502039937"
-      ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
-    },
-    {
-      "company": "Genpact",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-19",
-      "observedFirstOn": "2026-12-18",
-      "observedLastOn": "2026-12-19",
-      "observedJobIds": [
-        "4503952282"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503952282"
-      ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
-    },
-    {
-      "company": "Green Folk",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-19",
-      "observedFirstOn": "2026-12-19",
-      "observedLastOn": "2026-12-19",
-      "observedJobIds": [
-        "4503992999"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503992999"
-      ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
-    },
-    {
-      "company": "SDAX",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-19",
-      "observedFirstOn": "2026-12-18",
-      "observedLastOn": "2026-12-18",
-      "observedJobIds": [
-        "4503911958"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503911958"
-      ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
-    },
-    {
-      "company": "The Hong Kong Council of Social Service (HKCSS) 香港社會服務聯會 (社聯)",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-19",
-      "observedFirstOn": "2026-12-19",
-      "observedLastOn": "2026-12-19",
-      "observedJobIds": [
-        "4502951652"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502951652"
-      ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
-    },
-    {
-      "company": "The International Land and Forest Tenure Facility",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-19",
-      "observedFirstOn": "2026-12-19",
-      "observedLastOn": "2026-12-19",
-      "observedJobIds": [
-        "4502949250"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502949250"
-      ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -1809,21 +1570,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Altallo Asset Management",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://altallo.sg/our-philosophy/",
+          "reviewedOn": "2026-12-19",
+          "note": "官网确认 Altallo 为总部设于新加坡与瑞士的另类资产管理公司，配置私募市场、商业地产与私募信贷，受新加坡监管，为自身业务招聘（Fund Accountant 岗位），属自营招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-19",
       "observedFirstOn": "2026-12-19",
       "observedLastOn": "2026-12-19",
       "observedJobIds": [
         "4502482800"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502482800"
+      ],
       "candidateJobIds": [
         "4502482800"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "queries": [
+        "WebSearch: \"Altallo Asset Management\" Singapore"
+      ],
+      "lastReviewedOn": "2026-12-19",
+      "investigationSummary": "新加坡/瑞士另类资产管理公司，MAS 监管，自营招聘，保护为 direct_employer。",
+      "identityStatus": "confirmed",
+      "industry": "另类资产管理（私募市场/商业地产/私募信贷）",
+      "industryEvidence": [
+        {
+          "url": "https://altallo.sg/our-philosophy/",
+          "note": "官网确认 Altallo 为总部设于新加坡与瑞士的另类资产管理公司，配置私募市场、商业地产与私募信贷，受新加坡监管，为自身业务招聘（Fund Accountant 岗位），属自营招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Altallo Asset Management",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://altallo.sg/our-philosophy/",
+          "reviewedOn": "2026-12-19",
+          "note": "官网确认 Altallo 为总部设于新加坡与瑞士的另类资产管理公司，配置私募市场、商业地产与私募信贷，受新加坡监管，为自身业务招聘（Fund Accountant 岗位），属自营招聘。"
+        }
+      }
     },
     {
       "company": "AlTi Tiedemann Global",
@@ -8252,20 +8046,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "物业管理与综合设施管理",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-19",
       "observedFirstOn": "2026-12-19",
       "observedLastOn": "2026-12-19",
       "observedJobIds": [
         "4502578401"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502578401"
+      ],
       "candidateJobIds": [
         "4502578401"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "queries": [
+        "WebSearch: \"Exceltec Property Management\" Singapore"
+      ],
+      "lastReviewedOn": "2026-12-19",
+      "identityStatus": "confirmed",
+      "industry": "物业管理与综合设施管理",
+      "industryEvidence": [
+        {
+          "url": "https://www.exceltec.com.sg/property-and-asset-management",
+          "note": "官网确认 Exceltec 为新加坡物业管理与综合设施管理公司，主营物业/分层地契管理、设施管理、清洁服务，非金融机构亦非招聘服务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "FastCo",
@@ -8612,20 +8420,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "企业专业服务（会计/税务/法律/安保）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-19",
       "observedFirstOn": "2026-12-19",
       "observedLastOn": "2026-12-19",
       "observedJobIds": [
         "4502524313"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502524313"
+      ],
       "candidateJobIds": [
         "4502524313"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "queries": [
+        "WebSearch: Fiducial France company accounting security services business"
+      ],
+      "lastReviewedOn": "2026-12-19",
+      "identityStatus": "confirmed",
+      "industry": "企业专业服务（会计/税务/法律/安保）",
+      "industryEvidence": [
+        {
+          "url": "https://agences.fiducial.fr/ile-de-france/seine-saint-denis",
+          "note": "Fiducial 官网确认其为法国多学科企业服务集团，主营会计、税务、法律、安保、信息技术等专业服务（面向中小企业），非金融机构亦非招聘服务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "FIEGE",
@@ -9242,20 +9064,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "半导体（显示驱动与触控 IC）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-19",
       "observedFirstOn": "2026-12-19",
       "observedLastOn": "2026-12-19",
       "observedJobIds": [
         "4502039937"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502039937"
+      ],
       "candidateJobIds": [
         "4502039937"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "queries": [
+        "WebSearch: FocalTech Systems touch controller IC semiconductor company"
+      ],
+      "lastReviewedOn": "2026-12-19",
+      "identityStatus": "confirmed",
+      "industry": "半导体（显示驱动与触控 IC）",
+      "industryEvidence": [
+        {
+          "url": "https://pitchbook.com/profiles/company/55366-03",
+          "note": "PitchBook 确认 FocalTech Systems 主营人机界面方案（显示驱动 IC、触控 IC、TFT LCD 驱动 IC）的研发、设计、制造与销售，属半导体行业，非目标行业。"
+        }
+      ]
     },
     {
       "company": "FormFactor Inc.",
@@ -9603,20 +9439,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "业务流程外包与专业服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-19",
       "observedFirstOn": "2026-12-18",
       "observedLastOn": "2026-12-19",
       "observedJobIds": [
         "4503952282"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503952282"
+      ],
       "candidateJobIds": [
         "4503952282"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "queries": [
+        "WebSearch: Genpact business process outsourcing professional services company"
+      ],
+      "lastReviewedOn": "2026-12-19",
+      "identityStatus": "confirmed",
+      "industry": "业务流程外包与专业服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.genpact.com/about-us",
+          "note": "官网确认 Genpact 为全球专业服务公司，主营数字化业务流程管理与外包服务，非金融机构亦非核心招聘服务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "Global ReachNetworks Co Ltd",
@@ -10017,21 +9867,59 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Green Folk",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/13612624",
+          "reviewedOn": "2026-12-19",
+          "note": "英国公司登记处确认 Green Folk Ltd 主营 SIC 78109「就业安置机构」（招聘中介）业务。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-19",
       "observedFirstOn": "2026-12-19",
       "observedLastOn": "2026-12-19",
       "observedJobIds": [
         "4503992999"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503992999"
+      ],
       "candidateJobIds": [
         "4503992999"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "queries": [
+        "WebSearch: \"Green Folk\" Hong Kong company",
+        "WebSearch: \"Green Folk\" recruitment agency HK customer service"
+      ],
+      "lastReviewedOn": "2026-12-19",
+      "investigationSummary": "Green Folk 为英国注册招聘机构（SIC 78109），核心为代客户招聘人才，保护为 recruitment_agency。",
+      "identityStatus": "confirmed",
+      "industry": "招聘服务（人才中介）",
+      "industryEvidence": [
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/13612624",
+          "note": "英国公司登记处确认 Green Folk Ltd 主营 SIC 78109「就业安置机构」（招聘中介）业务。"
+        },
+        {
+          "url": "https://greenfolkrecruitment.co.uk",
+          "note": "官网确认 Green Folk 为招聘公司（talent partner），为绿色科技与先进制造企业招聘专业人才，核心业务为代客户招聘。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "Green Folk",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/13612624",
+          "reviewedOn": "2026-12-19",
+          "note": "英国公司登记处确认 Green Folk Ltd 主营 SIC 78109「就业安置机构」（招聘中介）业务。"
+        }
+      }
     },
     {
       "company": "GreenPrice",
@@ -19675,20 +19563,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "数字资产交易所（区块链/代币化证券）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-19",
       "observedFirstOn": "2026-12-18",
       "observedLastOn": "2026-12-18",
       "observedJobIds": [
         "4503911958"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503911958"
+      ],
       "candidateJobIds": [
         "4503911958"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "queries": [
+        "WebSearch: SDAX Singapore Digital Asset Exchange"
+      ],
+      "lastReviewedOn": "2026-12-19",
+      "identityStatus": "confirmed",
+      "industry": "数字资产交易所（区块链/代币化证券）",
+      "industryEvidence": [
+        {
+          "url": "https://www.sdax.sg/",
+          "note": "官网确认 SDAX 为新加坡数字资产交易所，基于区块链的代币化证券交易平台（MAS 持牌），属数字资产/区块链行业，非目标行业。"
+        }
+      ]
     },
     {
       "company": "SEB",
@@ -21966,20 +21868,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "社会服务（非营利组织）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-19",
       "observedFirstOn": "2026-12-19",
       "observedLastOn": "2026-12-19",
       "observedJobIds": [
         "4502951652"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502951652"
+      ],
       "candidateJobIds": [
         "4502951652"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "queries": [
+        "WebSearch: Hong Kong Council of Social Service HKCSS federation non-profit"
+      ],
+      "lastReviewedOn": "2026-12-19",
+      "identityStatus": "confirmed",
+      "industry": "社会服务（非营利组织）",
+      "industryEvidence": [
+        {
+          "url": "https://www.hkcss.org.hk/",
+          "note": "官网确认香港社会服务联会为法定团体，代表超过 520 家社福机构会员，主营社会服务协作，属非营利社会服务行业，非目标行业。"
+        }
+      ]
     },
     {
       "company": "The Hong Kong Institute of Bankers",
@@ -22089,20 +22005,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "非营利（土地与森林权属/环保）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-19",
       "observedFirstOn": "2026-12-19",
       "observedLastOn": "2026-12-19",
       "observedJobIds": [
         "4502949250"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502949250"
+      ],
       "candidateJobIds": [
         "4502949250"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "queries": [
+        "WebSearch: International Land and Forest Tenure Facility organization"
+      ],
+      "lastReviewedOn": "2026-12-19",
+      "identityStatus": "confirmed",
+      "industry": "非营利（土地与森林权属/环保）",
+      "industryEvidence": [
+        {
+          "url": "https://thetenurefacility.org/who-we-are/",
+          "note": "官网确认 The International Land and Forest Tenure Facility 为注册于瑞典的国际基金会，专注原住民与地方社区土地与森林权属的资金支持，属非营利环保行业，非目标行业。"
+        }
+      ]
     },
     {
       "company": "The Premier Consultants ( Recruitment Company )",
@@ -25146,5 +25076,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-19T04:06:32.499752+00:00"
+  "generatedAt": "2026-12-19T04:09:37.090869+00:00"
 }
