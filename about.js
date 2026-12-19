@@ -13,7 +13,7 @@
     toggle?.setAttribute('aria-label', label);
     toggle?.setAttribute('title', label);
     toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#132333' : '#f6f7f9');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#132333' : '#f6f6f6');
   };
   apply(explicit ? saved : system?.matches ? 'dark' : 'light');
   system?.addEventListener('change', event => { if (!explicit) apply(event.matches ? 'dark' : 'light'); });
@@ -31,6 +31,7 @@
       try { localStorage.setItem('theme', theme); } catch {}
     });
     const links = [...document.querySelectorAll('.about-toc a')];
+    if (!links.length) return;
     const sections = links.map(link => document.getElementById(link.hash.slice(1)));
     let pending = false;
     const update = () => {

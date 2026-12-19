@@ -141,7 +141,7 @@
 .about-eyebrow { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:30px; color:var(--gold-deep); font:600 11px/1.7 var(--mono); letter-spacing:.12em; }
 .about-eyebrow span { color:var(--ink-soft); font-family:var(--sans); letter-spacing:.04em; }
 .about-hero { grid-template-columns:minmax(0,1.5fr) minmax(260px,.7fr); gap:clamp(32px,6vw,88px); padding:90px 0 78px; }
-.about-hero h1 { font-family:"Next Journey Serif","Source Serif 4",Georgia,serif; font-size:clamp(42px,4.9vw,64px); line-height:1.18; letter-spacing:-.052em; }
+.about-hero h1 { font-family:"Next Journey Serif","Source Serif 4",Georgia,serif; font-size:clamp(46px,5.8vw,76px); line-height:1.18; letter-spacing:-.052em; }
 .about-hero h1 em { font-style:normal; }
 .about-boundaries { font-size:15px; }
 .about-data-note { font-size:13px; }
@@ -232,7 +232,7 @@
   .about-brand { font-size:15px; }
   .about-current { display:none; }
   .about-home-link { font-size:12px; }
-  .about-hero h1 { font-size:clamp(32px,8.6vw,43px); }
+  .about-hero h1 { font-size:clamp(36px,10vw,48px); }
   .about-feature-list,.about-definition-list,.about-account-list { grid-template-columns:1fr; }
   .about-company-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .about-company-list span { overflow-wrap:anywhere; }
@@ -259,7 +259,7 @@
 .about-facts dl>div{display:grid;grid-template-columns:minmax(80px,.65fr) minmax(0,1.35fr);gap:12px;padding:15px 0;border-top:1px solid var(--line)}
 .about-facts dt{color:var(--ink-faint);font:600 11px/1.65 var(--mono);text-transform:uppercase;letter-spacing:.05em}
 .about-facts dd{margin:0;color:var(--navy);font-size:15px;font-weight:600;line-height:1.7}
-.about-facts>p:last-child{margin-top:19px;font-size:12px;color:var(--ink-soft);line-height:1.85}
+.about-facts>p:last-child{margin-top:19px;font-size:14px;color:var(--ink-soft);line-height:1.7}
 .about-hero{align-items:center}
 .about-hero h1{letter-spacing:-.045em}
 .about-purpose{margin-bottom:19px}
@@ -281,7 +281,17 @@
   }
   [data-theme="dark"] .about-page{--gold-deep:#bad6eb;--gold:#bad6eb}
 }
-.about-page .about-feature-list p{line-height:1.65;max-width:68ch}
+.about-page .about-feature-list p{line-height:1.7;max-width:68ch}
+.about-section :is(h2,h3){text-wrap:balance}
+.about-section :is(p,li),.about-purpose,.about-facts p{text-wrap:pretty}
+.about-page .about-section h3{letter-spacing:-.01em}
+.about-page .about-section-number{letter-spacing:.06em}
+.about-page .about-eyebrow{letter-spacing:.11em}
+.about-header-nav button,.about-header-nav a{cursor:pointer}
+.about-page .about-toc a[aria-current="location"]{border-left-color:var(--gold-deep)}
+@media(max-width:520px){
+  .about-page .about-header-nav .nav-control{min-height:40px;min-width:40px}
+}
 
 }
 

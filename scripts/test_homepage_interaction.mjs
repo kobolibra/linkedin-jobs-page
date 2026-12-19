@@ -1338,6 +1338,21 @@ async function localizedSupportPages(browser,engine){
    await page.locator('#language').click();
    assert.equal(await page.title(),title);
   }
+  // Check rendered visibility: a component display rule can override [hidden].
+  await page.route('**/auth/session',route=>route.fulfill({status:401,json:{}}));
+  await page.setViewportSize({width:320,height:720});
+  for(const path of ['/login.html','/privacy.html']){
+   await page.goto(base+path,{waitUntil:'domcontentloaded'});
+   if(path==='/login.html'){
+    await page.locator('#googleLogin[aria-disabled="false"]').waitFor();
+    for(const id of ['authExisting','continueBrowsing','authRetry'])
+     assert.equal(await page.locator('#'+id).isVisible(),false,id);
+   }
+   await page.locator('#aboutThemeToggle').click();
+   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+   assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(19, 35, 51)');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
   evidence.push({engine,width:960,case:'localized-support-pages',timing});
  }finally{await context.close();}
 }

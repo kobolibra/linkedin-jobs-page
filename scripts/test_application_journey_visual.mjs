@@ -34,6 +34,7 @@ const cases = [
   { name: 'mobile-portrait', width: 390, height: 844, mode: 'light', jobs: 40, touch: true },
   { name: 'mobile-landscape-dark', width: 844, height: 390, mode: 'dark', jobs: 40, touch: true },
   { name: 'dense-desktop', width: 1920, height: 1080, mode: 'light', jobs: 90 },
+  { name: 'empty-phone', width: 320, height: 640, mode: 'dark', jobs: 0, touch: true },
   { name: 'empty-account', width: 1280, height: 800, mode: 'light', jobs: 0 },
   ...Object.keys(palettes).flatMap(palette => ['light','dark'].map(mode => ({
     name:'study-'+palette+'-'+mode, palette, mode, width:1440, height:900, jobs:40,
@@ -170,6 +171,13 @@ try {
         assert.ok((check.phonePortrait ? check.graphUsage.height : check.graphUsage.width) > 0.55, sample.name + ': diagram should own the available long axis');
         assert.ok((check.phonePortrait ? check.graphUsage.width : check.graphUsage.height) > 0.35, sample.name + ': diagram should own the available short axis');
       } else {
+        if (sample.touch) {
+          assert.ok(check.phonePortrait);
+          const dialog = page.locator('.application-journey');
+          assert.equal(await dialog.evaluate(el => getComputedStyle(el).transform), 'none');
+          assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
+          assert.ok(await dialog.locator('.ap-empty').isVisible());
+        }
         assert.equal(check.nodes, 0);
         assert.equal(check.flows, 0);
       }
