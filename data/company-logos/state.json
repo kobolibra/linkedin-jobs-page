@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-19T10:02:58.357276+00:00",
+    "checkedAt": "2026-12-19T16:01:59.640597+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-19T10:02:55.528847+00:00",
+    "checkedAt": "2026-12-19T16:01:56.768354+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15639,5 +15639,17 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGtkahgLq-1Gg/company-logo_100_100/B56ZkC34LjIAAQ-/0/1756689827787/king__wood_mallesons_logo?e=2147483647&v=beta&t=I3kJapzU1S1ancfT7Gv3-L9iWwjpKqQIgrnJqh1y_Ec",
     "companyUrl": "https://cn.linkedin.com/company/king-&-wood-mallesons",
     "sourceJobId": "4503319600"
+  },
+  "泰康保险集团股份有限公司": {
+    "name": "泰康保险集团股份有限公司",
+    "checkedAt": "2026-12-19T16:01:55.413643+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "bcb1ca0f07e49c2fece1a69c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQE7iI7nVc3TMQ/company-logo_100_100/company-logo_100_100/0/1617258010954?e=2147483647&v=beta&t=3tTW8I_esMXV7n-IIfHWsa-xaG3Vt2OZyU1Xq66o_CU",
+    "companyUrl": "https://www.linkedin.com/company/%E6%B3%B0%E5%BA%B7%E4%BF%9D%E9%99%A9%E9%9B%86%E5%9B%A2%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4504342033"
   }
 }
