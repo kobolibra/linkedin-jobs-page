@@ -430,3 +430,30 @@
 [data-theme="dark"] .application-journey footer { color:var(--ap-figure-secondary); }
 
 }
+
+@layer components {
+  /* A phone only needs the landscape canvas when there is a flow to plot. */
+  @media (pointer:coarse) and (orientation:portrait) {
+    .application-journey[open]:has(.ap-empty){
+      inset:0;margin:auto;transform:none;
+      width:min(480px,calc(100dvw - 28px));height:fit-content;max-height:calc(100dvh - 40px);
+      padding:20px;gap:16px;overflow:auto
+    }
+    .application-journey:has(.ap-empty) .ap-journey-head{
+      grid-template-columns:minmax(0,1fr) 40px;gap:16px;padding-bottom:16px
+    }
+    .application-journey:has(.ap-empty) .ap-journey-head h2{font:400 24px/1.2 var(--h-serif,Georgia);letter-spacing:-.025em}
+    .application-journey:has(.ap-empty) .ap-journey-head .ap-kpis{
+      grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px
+    }
+    .application-journey:has(.ap-empty) .ap-journey-head .ap-close{grid-column:2;grid-row:1;border:0;width:44px;height:44px}
+    .application-journey:has(.ap-empty) .ap-kpis dt{font-size:11px;white-space:normal;overflow-wrap:anywhere}
+    @media(max-width:390px){
+      .application-journey:has(.ap-empty) .ap-journey-head .ap-kpis{grid-template-columns:repeat(2,1fr);gap:12px}
+    }
+    .application-journey:has(.ap-empty) .ap-chart{flex:none;margin:0}
+    .application-journey .ap-empty{min-height:160px;padding:18px 0}
+    .application-journey .ap-empty p{font-size:14px;line-height:1.6;text-wrap:balance}
+    .application-journey:has(.ap-empty) :is(footer,summary){font-size:12px;line-height:1.6}
+  }
+}

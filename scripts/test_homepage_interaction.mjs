@@ -15,9 +15,11 @@ const out=resolve(root,'artifacts/homepage-interaction');mkdirSync(out,{recursiv
 const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
 const evidence=[];
 
-async function open(browser,{width,theme='light',touch=false,reducedMotion='no-preference',jobIndex=index,fragment=''}){
+async function open(browser,{width,theme='light',touch=false,reducedMotion='no-preference',jobIndex=index,fragment='',persistTheme=false}){
  const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,colorScheme:theme,locale:'zh-CN',timezoneId:'Asia/Shanghai',hasTouch:touch,isMobile:touch&&width<=720,reducedMotion});
- await context.addInitScript(t=>{try{localStorage.setItem('theme',t);}catch{}},theme);
+ await context.addInitScript(({theme,persistTheme})=>{try{
+  if(!persistTheme||!localStorage.getItem('theme'))localStorage.setItem('theme',theme);
+ }catch{}},{theme,persistTheme});
  const page=await context.newPage(),errors=[];
  // A stateful local account fixture: write -> read -> acknowledge mirrors
  // the real sync contract, so late account events cannot erase seeded UI state.
@@ -1294,7 +1296,7 @@ async function localizedSavedAndExclusions(browser,engine){
 }
 
 async function localizedSupportPages(browser,engine){
- const {context,page,timing}=await open(browser,{width:960});
+ const {context,page,timing}=await open(browser,{width:960,persistTheme:true});
  try{
   await page.goto(base+'/about.html',{waitUntil:'domcontentloaded'});
   for(const width of [320,390,1280]){
@@ -1338,6 +1340,30 @@ async function localizedSupportPages(browser,engine){
    await page.locator('#language').click();
    assert.equal(await page.title(),title);
   }
+  // Check rendered visibility: a component display rule can override [hidden].
+  await page.route('**/auth/session',route=>route.fulfill({status:401,json:{}}));
+  await page.setViewportSize({width:320,height:720});
+  const checkSupportTheme=async(path,theme)=>{
+   const dark=theme==='dark';
+   assert.equal(await page.locator('html').getAttribute('data-theme'),theme,path+' theme');
+   assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),
+    dark?'rgb(19, 35, 51)':'rgb(246, 246, 246)',path+' background');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' overflow');
+   await page.screenshot({path:resolve(out,path.slice(1,-5)+'-'+engine+'-320-'+theme+'.png'),animations:'disabled'});
+  };
+  await page.goto(base+'/login.html',{waitUntil:'domcontentloaded'});
+  await page.locator('#googleLogin[aria-disabled="false"]').waitFor();
+  for(const id of ['authExisting','continueBrowsing','authRetry'])
+   assert.equal(await page.locator('#'+id).isVisible(),false,id);
+  await checkSupportTheme('/login.html','light');
+  await page.locator('#aboutThemeToggle').click();
+  await checkSupportTheme('/login.html','dark');
+  await page.goto(base+'/privacy.html',{waitUntil:'domcontentloaded'});
+  await checkSupportTheme('/privacy.html','dark');
+  await page.locator('#aboutThemeToggle').click();
+  await checkSupportTheme('/privacy.html','light');
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'light','privacy reload persists theme');
   evidence.push({engine,width:960,case:'localized-support-pages',timing});
  }finally{await context.close();}
 }

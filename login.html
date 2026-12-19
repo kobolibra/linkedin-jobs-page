@@ -4,7 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f6f6f6">
   <title>Sign in · Next Journey</title>
-  <link rel="stylesheet" href="/auth-login-design.css?v=access-4">
+  <script src="/about.js?v=6"></script>
+  <link rel="stylesheet" href="/auth-login-design.css?v=identity-1">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/next-journey-favicon-32.png?v=8" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/next-journey-favicon-48.png?v=8" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/next-journey-mark.svg?v=8" />
@@ -16,9 +17,13 @@
 <body class="auth-page" data-auth-page="login">
   <a class="auth-skip" href="#signIn">Skip to sign in</a>
   <header class="auth-header">
-    <a class="auth-brand" href="/" aria-label="Next Journey home"><span>Next Journey</span></a>
-    
-  <button type="button" id="language">EN</button></header>
+    <a class="auth-brand" href="/" aria-label="Next Journey home"><img src="/assets/next-journey-mark.svg?v=8" width="26" height="26" alt="">Next Journey</a>
+    <div class="auth-tools"><button type="button" id="language">EN</button>
+        <button id="aboutThemeToggle" type="button" class="about-theme-toggle nav-control" aria-label="Switch color theme">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor"></path></svg>
+        </button>
+    </div>
+  </header>
   <main class="auth-layout">
     
     <section class="auth-card" id="signIn" aria-labelledby="signInTitle" data-state="loading">
