@@ -54,3 +54,9 @@ test('job desk uses theme-specific selection, switch and salary contrast',()=>{
   assert.ok(ratio(rail,page)>=3&&ratio(thumb,rail)>=3,theme+' switch off-state boundaries');
  }
 });
+
+test('dark listing text keeps a readable hierarchy',()=>{
+ const dark=css.match(/\[data-theme="dark"\]\s*\{\s*--desk-choice:([^}]+)/)[1];
+ const levels=['--desk-meta','--desk-subject','--desk-jd-ink','--desk-jd-heading'].map(name=>L(token(dark,name)));
+ assert.ok(levels.every((l,i)=>!i||l>levels[i-1]),'date < company < prose < heading');
+});

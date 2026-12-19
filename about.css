@@ -276,6 +276,9 @@
   --navy:#19345b;--navy-2:#203e73;--gold-deep:#79571b;--gold:#936b24;
 }
 @media screen{
+  :root:not([data-theme="dark"]) .about-page :is(.about-facts>p:last-child,.about-section p:not(.about-section-number),.about-device li){
+    color:#414952
+  }
   [data-theme="dark"] .about-page{--gold-deep:#bad6eb;--gold:#bad6eb}
 }
 .about-page .about-feature-list p{line-height:1.65;max-width:68ch}
