@@ -1093,9 +1093,29 @@ async function rolesPalette(browser,engine,theme){
     :['rgb(234, 208, 158)','rgba(225, 185, 113, 0.16)'],'ordinary filter selection uses the same warm accent family');
   assert.notDeepEqual(selection,idle);
   assert.notDeepEqual(selection,all,'ordinary filters do not borrow market colors');
-  await page.locator('#densityToggle').click();
+  // Composite the translucent selection against the toolbar before checking its label.
+  const channels=color=>color.match(/[\d.]+/g).map(Number);
+  const [r,g,b,alpha]=channels(selection[1]);
+  const background=channels(surface);
+  const painted=[r,g,b].map((v,i)=>Math.round(v*alpha+background[i]*(1-alpha)));
+  assert.ok(ratio(selection[0],painted.join(','))>=4.5,'selected label on the warm wash');
+  const density=page.locator('#densityToggle');
+  const weight=()=>density.evaluate(el=>Number(getComputedStyle(el).fontWeight));
+  const restingWeight=await weight();
+  await density.click();
+  assert.equal(await density.getAttribute('aria-pressed'),'true');
+  assert.ok(await weight()>restingWeight,'pressed state also changes weight');
   assert.deepEqual(await appearance('#densityToggle'),selection);
-  await page.locator('#kwToggle').click();
+  await page.locator('#kwToggle').press('Enter');
+  assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'true');
+  await borderless('#kwInput');
+  const focus=await page.locator('#kwInput').evaluate(el=>{
+   const c=getComputedStyle(el);
+   return {visible:el.matches(':focus-visible'),style:c.outlineStyle,width:parseFloat(c.outlineWidth),
+    offset:parseFloat(c.outlineOffset),ink:c.outlineColor,face:c.backgroundColor};
+  });
+  assert.ok(focus.visible&&focus.style!=='none'&&focus.width>=2,'keyboard focus is visible');
+  assert.ok(focus.offset<=-focus.width&&ratio(focus.ink,focus.face)>=3,'focus fits inside the scrolling panel and contrasts with the input');
   assert.deepEqual(await appearance('#kwToggle'),selection);
   await page.locator('#kwInput').fill('example filter');
   await page.locator('#kwInput').press('Enter');

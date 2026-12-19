@@ -842,8 +842,8 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 [data-theme="dark"]{
   --desk-choice:rgba(225,185,113,.16);--desk-choice-ink:#ead09e;
-  --desk-subject:#d3d0c8;--desk-meta:#b7b5ae;--desk-focus:#ead09e;
-  --desk-jd-ink:#d2cfc7;--desk-jd-heading:#f5f0e8;
+  --desk-subject:#d3d0c8;--desk-meta:#bfbdb6;--desk-focus:#ead09e;
+  --desk-jd-ink:#e4e1d9;--desk-jd-heading:#f5f0e8;
   --desk-pay:#2a343d;--desk-pay-ink:#e6dfd1;--desk-pay-history:#bab3a8;
   --desk-status:rgba(169,184,198,.16);--desk-status-ink:#c3ced8;
   --desk-switch-off:#75808c;--desk-switch-knob:#f3eee4;--desk-switch-rim:rgba(0,0,0,.25);
@@ -929,8 +929,8 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 }
 #roles .pill svg{width:14px;height:14px;flex:none}
 @media(hover:hover){
-  #roles :is(.seg:not(.active),.city-filter.is-default):hover{background-color:var(--h-control);color:var(--h-ink)}
-  #roles :is(.pill,select.ctrl):hover{background-color:var(--h-control);color:var(--h-ink)}
+  #roles :is(.seg:not(.active),.city-filter.is-default):enabled:hover{background-color:var(--h-control);color:var(--h-ink)}
+  #roles :is(.pill,select.ctrl):enabled:hover{background-color:var(--h-control);color:var(--h-ink)}
 }
 #roles .toolbar-inner :is(.pill.active,.pill[aria-pressed="true"],.pill[aria-expanded="true"],select.ctrl.on){
   background-color:var(--desk-choice);color:var(--desk-choice-ink);font-weight:650;
@@ -947,6 +947,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #roles #regions .city-filter.on{
   color:var(--r-cn-ink);background-color:var(--cn-bg);border:0;box-shadow:none;font-weight:650
 }
+#roles :is(.pill,.seg,select,input):disabled{cursor:not-allowed;color:var(--h-muted)}
 #roles .pill.active .star-ic{fill:currentColor}
 #roles :is(input,select,button):focus-visible{outline:2px solid var(--desk-focus);outline-offset:2px;box-shadow:none}
 #roles :is(.search input,.kw-form input):focus{
@@ -1115,7 +1116,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #jobs .job-jd-row:not(:empty){margin-top:3px}
   #jobs .job .job-city{
     grid-column:1;grid-row:1;margin:0;max-width:none;min-width:0;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--h-muted)
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap
   }
   #jobs .salary-ref-desktop{display:none}
   #jobs .job .salary-ref-mobile{
@@ -1253,6 +1254,9 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 @layer utilities {
   :where(a[href],button:not(:disabled),select,summary,[role=button],input[type=checkbox],input[type=radio]){cursor:pointer}
   :focus-visible:not(#employerMode,#roles){outline:2px solid var(--nj-accent);outline-offset:3px}
+  /* Keep the focus ring inside the scrollable keyword panel. */
+  #roles .kw-form :focus-visible{outline-offset:-3px}
+  #roles .kw-form button:focus-visible{outline-color:currentColor}
   [hidden]{display:none}
 }
 @layer tokens {
