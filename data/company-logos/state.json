@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-19T16:01:59.640597+00:00",
+    "checkedAt": "2026-12-19T22:02:12.197926+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-19T16:01:56.768354+00:00",
+    "checkedAt": "2026-12-19T22:02:09.247681+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15651,5 +15651,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQE7iI7nVc3TMQ/company-logo_100_100/company-logo_100_100/0/1617258010954?e=2147483647&v=beta&t=3tTW8I_esMXV7n-IIfHWsa-xaG3Vt2OZyU1Xq66o_CU",
     "companyUrl": "https://www.linkedin.com/company/%E6%B3%B0%E5%BA%B7%E4%BF%9D%E9%99%A9%E9%9B%86%E5%9B%A2%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4504342033"
+  },
+  "abc pathways group": {
+    "name": "ABC Pathways Group",
+    "checkedAt": "2026-12-19T22:02:05.030264+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "6f64c3e1798329db4e264b3e.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQGKEujeArWJGw/company-logo_100_100/company-logo_100_100/0/1630660044768/abc_group_edu_logo?e=2147483647&v=beta&t=mDz4K0Q4rQZ2JzwpEHnUyM2OMha-Pxzt2hdSQfqTvnU",
+    "companyUrl": "https://hk.linkedin.com/company/abc-group-edu",
+    "sourceJobId": "4503341679"
+  },
+  "op investment management": {
+    "name": "OP Investment Management",
+    "checkedAt": "2026-12-19T22:02:06.423477+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "a10245878482b248a8955990.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQFAi4xPM_EvDg/company-logo_100_100/company-logo_100_100/0/1630583126602/op_investment_management_limited_logo?e=2147483647&v=beta&t=wCWBaOiGqMn7cA3LP3ImZPVc2Zp8HfbWQPWinIpWIHk",
+    "companyUrl": "https://hk.linkedin.com/company/op-investment-management",
+    "sourceJobId": "4503378339"
   }
 }
