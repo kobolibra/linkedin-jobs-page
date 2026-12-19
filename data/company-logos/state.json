@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-19T04:10:23.609411+00:00",
+    "checkedAt": "2026-12-19T10:02:58.357276+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-19T04:10:22.272328+00:00",
+    "checkedAt": "2026-12-19T10:02:55.528847+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15615,5 +15615,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQH1cA5S1gFQLQ/company-logo_100_100/company-logo_100_100/0/1687919940600/exceltec_property_management_pte_ltd_logo?e=2147483647&v=beta&t=PJAN3TL_UGPD7kfTFNiyGpodVVEOdJT0BJovc7O80IM",
     "companyUrl": "https://sg.linkedin.com/company/exceltec-property-management-pte-ltd",
     "sourceJobId": "4502578401"
+  },
+  "coforge": {
+    "name": "Coforge",
+    "checkedAt": "2026-12-19T10:02:51.118205+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "3833dae6e3b32d34bc9407aa.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQEV1E26aQtxFQ/company-logo_100_100/B4DaCWpBEVIoAI-/0/1789233730013/coforge_tech_logo?e=2147483647&v=beta&t=A88kbmzzpOzn4q_L66hP0grvWdI1zraN48pN1XtCBmc",
+    "companyUrl": "https://in.linkedin.com/company/coforge-tech",
+    "sourceJobId": "4504317383"
+  },
+  "king & wood mallesons": {
+    "name": "King & Wood Mallesons",
+    "checkedAt": "2026-12-19T10:02:52.589974+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "7eec7575a717cd4220300007.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGtkahgLq-1Gg/company-logo_100_100/B56ZkC34LjIAAQ-/0/1756689827787/king__wood_mallesons_logo?e=2147483647&v=beta&t=I3kJapzU1S1ancfT7Gv3-L9iWwjpKqQIgrnJqh1y_Ec",
+    "companyUrl": "https://cn.linkedin.com/company/king-&-wood-mallesons",
+    "sourceJobId": "4503319600"
   }
 }
