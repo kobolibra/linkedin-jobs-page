@@ -1,22 +1,261 @@
 {
   "version": 1,
-  "sourceCommit": "27c26553922cd9e9eb4a4967f6f43d8581443599",
+  "sourceCommit": "b7ac2923bd6010a0a3d7e3be79031b48e5501d9e",
   "summary": {
-    "canonicalJobs": 16405,
-    "indexJobs": 16405,
-    "websiteJobs": 6254,
-    "trackedCompanies": 478,
-    "reviewQueue": 0,
+    "canonicalJobs": 16488,
+    "indexJobs": 16488,
+    "websiteJobs": 6268,
+    "trackedCompanies": 487,
+    "reviewQueue": 9,
     "deferredCompanies": 7,
     "deferredByStatus": {
       "inconclusive": 7
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 9
+    },
+    "queueBySource": {
+      "unlisted": 9
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Altallo Asset Management",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502482800"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502482800"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
+      "company": "Exceltec Property Management Pte Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502578401"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502578401"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
+      "company": "Fiducial",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502524313"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502524313"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
+      "company": "FocalTech Systems Co., Ltd.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502039937"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502039937"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
+      "company": "Genpact",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4503952282"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503952282"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
+      "company": "Green Folk",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4503992999"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503992999"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
+      "company": "SDAX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4503911958"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503911958"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
+      "company": "The Hong Kong Council of Social Service (HKCSS) 香港社會服務聯會 (社聯)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502951652"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502951652"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
+      "company": "The International Land and Forest Tenure Facility",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502949250"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502949250"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1313,7 +1552,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -1559,6 +1798,32 @@
           "note": "Official exchange site identifies a member-driven private securities exchange regulated by MAS; MAS directory lists ALTAX PTE. LTD. as a Recognised Market Operator and capital markets licensee."
         }
       }
+    },
+    {
+      "company": "Altallo Asset Management",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502482800"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502482800"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
     },
     {
       "company": "AlTi Tiedemann Global",
@@ -5339,7 +5604,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -7977,6 +8242,32 @@
       ]
     },
     {
+      "company": "Exceltec Property Management Pte Ltd",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502578401"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502578401"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
       "company": "FastCo",
       "sourceStatuses": [
         "resolved_observation",
@@ -8309,6 +8600,32 @@
           "note": "富达香港（Fidelity Hong Kong）官网，主营资产管理及基金投资，自营金融业务并自行招聘。"
         }
       }
+    },
+    {
+      "company": "Fiducial",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502524313"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502524313"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
     },
     {
       "company": "FIEGE",
@@ -8915,6 +9232,32 @@
       }
     },
     {
+      "company": "FocalTech Systems Co., Ltd.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502039937"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502039937"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
       "company": "FormFactor Inc.",
       "sourceStatuses": [
         "resolved_observation",
@@ -9250,6 +9593,32 @@
       }
     },
     {
+      "company": "Genpact",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4503952282"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503952282"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
       "company": "Global ReachNetworks Co Ltd",
       "sourceStatuses": [
         "historical_pending",
@@ -9281,7 +9650,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -9637,6 +10006,32 @@
           "note": "Company profile confirms specialist recruitment for real estate and construction clients."
         }
       }
+    },
+    {
+      "company": "Green Folk",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4503992999"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503992999"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
     },
     {
       "company": "GreenPrice",
@@ -10513,7 +10908,7 @@
         "4500932288"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -19270,6 +19665,32 @@
       ]
     },
     {
+      "company": "SDAX",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-18",
+      "observedLastOn": "2026-12-18",
+      "observedJobIds": [
+        "4503911958"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503911958"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
       "company": "SEB",
       "sourceStatuses": [
         "unlisted"
@@ -21535,6 +21956,32 @@
       ]
     },
     {
+      "company": "The Hong Kong Council of Social Service (HKCSS) 香港社會服務聯會 (社聯)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502951652"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502951652"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
+    },
+    {
       "company": "The Hong Kong Institute of Bankers",
       "sourceStatuses": [
         "resolved_observation",
@@ -21630,6 +22077,32 @@
           "note": "校方官网确认香港理工大学是一所提供应用型教育、科研与知识转移的公立大学，主营高等教育，非金融或招聘服务公司。"
         }
       ]
+    },
+    {
+      "company": "The International Land and Forest Tenure Facility",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-19",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4502949250"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502949250"
+      ],
+      "observationAt": "2026-12-19T04:06:24.516821+00:00"
     },
     {
       "company": "The Premier Consultants ( Recruitment Company )",
@@ -22372,7 +22845,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -22409,7 +22882,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -22792,7 +23265,7 @@
         "4501781370"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-18T04:05:49.493695+00:00",
+      "observationAt": "2026-12-19T04:06:24.516821+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -24673,5 +25146,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-18T04:08:05.745695+00:00"
+  "generatedAt": "2026-12-19T04:06:32.499752+00:00"
 }
