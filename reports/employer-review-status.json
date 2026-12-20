@@ -6,180 +6,17 @@
     "indexJobs": 16516,
     "websiteJobs": 6209,
     "trackedCompanies": 493,
-    "reviewQueue": 6,
-    "deferredCompanies": 7,
+    "reviewQueue": 0,
+    "deferredCompanies": 8,
     "deferredByStatus": {
-      "inconclusive": 7
+      "inconclusive": 8
     },
-    "queueByStatus": {
-      "not_started": 6
-    },
-    "queueBySource": {
-      "unlisted": 6
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "狮桥汽车服务有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 2,
-      "websiteJobsForKey": 2,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-20",
-      "observedFirstOn": "2026-12-20",
-      "observedLastOn": "2026-12-20",
-      "observedJobIds": [
-        "4502800488",
-        "4502807390"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502800488",
-        "4502807390"
-      ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
-    },
-    {
-      "company": "ABC Pathways Group",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-20",
-      "observedFirstOn": "2026-12-20",
-      "observedLastOn": "2026-12-20",
-      "observedJobIds": [
-        "4503341679"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503341679"
-      ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
-    },
-    {
-      "company": "Coforge",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-20",
-      "observedFirstOn": "2026-12-19",
-      "observedLastOn": "2026-12-19",
-      "observedJobIds": [
-        "4504317383"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504317383"
-      ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
-    },
-    {
-      "company": "King & Wood Mallesons",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-20",
-      "observedFirstOn": "2026-12-19",
-      "observedLastOn": "2026-12-19",
-      "observedJobIds": [
-        "4503319600"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503319600"
-      ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
-    },
-    {
-      "company": "OP Investment Management",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-20",
-      "observedFirstOn": "2026-12-20",
-      "observedLastOn": "2026-12-20",
-      "observedJobIds": [
-        "4503378339"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503378339"
-      ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
-    },
-    {
-      "company": "派尔科技",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-20",
-      "observedFirstOn": "2026-12-20",
-      "observedLastOn": "2026-12-20",
-      "observedJobIds": [
-        "4502809385"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502809385"
-      ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -301,20 +138,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "教育培训",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-20",
       "observedFirstOn": "2026-12-20",
       "observedLastOn": "2026-12-20",
       "observedJobIds": [
         "4503341679"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503341679"
+      ],
       "candidateJobIds": [
         "4503341679"
       ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "queries": [
+        "ABC Pathways Group Hong Kong education school company"
+      ],
+      "lastReviewedOn": "2026-12-20",
+      "identityStatus": "confirmed",
+      "industry": "教育培训",
+      "industryEvidence": [
+        {
+          "url": "https://www.abcpathwaysgroup.com.hk/en/",
+          "note": "官网及香港品牌发展局资料确认其为香港英语教育培训机构，运营 ABC Pathways School 语言中心、国际幼儿园等，主营教育培训，非金融/招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Aboitiz Foods",
@@ -6305,20 +6156,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "信息技术服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-20",
       "observedFirstOn": "2026-12-19",
       "observedLastOn": "2026-12-19",
       "observedJobIds": [
         "4504317383"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504317383"
+      ],
       "candidateJobIds": [
         "4504317383"
       ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "queries": [
+        "Coforge company IT services Noida business"
+      ],
+      "lastReviewedOn": "2026-12-20",
+      "identityStatus": "confirmed",
+      "industry": "信息技术服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.coforge.com/",
+          "note": "官网及官方新闻确认 Coforge 为全球数字服务与 AI 工程服务公司（NSE: COFORGE，原 NIIT Technologies），主营 IT 服务与软件解决方案，非金融/招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Cognition",
@@ -13356,20 +13221,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "法律服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-20",
       "observedFirstOn": "2026-12-19",
       "observedLastOn": "2026-12-19",
       "observedJobIds": [
         "4503319600"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503319600"
+      ],
       "candidateJobIds": [
         "4503319600"
       ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "queries": [
+        "King & Wood Mallesons law firm company"
+      ],
+      "lastReviewedOn": "2026-12-20",
+      "identityStatus": "confirmed",
+      "industry": "法律服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.kwm.com/",
+          "note": "官网确认 King & Wood Mallesons（金杜律师事务所）为国际律师事务所，主营跨境投融资、外商投资等法律服务，非金融/招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Kingfisher HR Solutions Group",
@@ -16434,21 +16313,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "OP Investment Management",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.opim.com.hk/en",
+          "reviewedOn": "2026-12-20",
+          "note": "官网确认 OP Investment Management Ltd (OPIM) 为香港持牌资产管理公司（SFC 第4、9类牌照），隶属 Oriental Patron Financial Group，主营基金/资产管理，为自营业务招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-20",
       "observedFirstOn": "2026-12-20",
       "observedLastOn": "2026-12-20",
       "observedJobIds": [
         "4503378339"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503378339"
+      ],
       "candidateJobIds": [
         "4503378339"
       ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "queries": [
+        "OP Investment Management Hong Kong asset management fund company"
+      ],
+      "lastReviewedOn": "2026-12-20",
+      "identityStatus": "confirmed",
+      "industry": "资产管理",
+      "industryEvidence": [
+        {
+          "url": "https://www.opim.com.hk/en",
+          "note": "官网确认 OP Investment Management Ltd (OPIM) 为香港持牌资产管理公司（SFC 第4、9类牌照），隶属 Oriental Patron Financial Group，主营基金/资产管理，为自营业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "OP Investment Management",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.opim.com.hk/en",
+          "reviewedOn": "2026-12-20",
+          "note": "官网确认 OP Investment Management Ltd (OPIM) 为香港持牌资产管理公司（SFC 第4、9类牌照），隶属 Oriental Patron Financial Group，主营基金/资产管理，为自营业务招聘。"
+        }
+      }
     },
     {
       "company": "OpenEden",
@@ -25023,7 +24934,7 @@
       "indexNotCanonical": false,
       "existingRecord": null,
       "existingIndustry": null,
-      "investigationStatus": "not_started",
+      "investigationStatus": "inconclusive",
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-12-20",
       "observedFirstOn": "2026-12-20",
@@ -25031,11 +24942,23 @@
       "observedJobIds": [
         "4502809385"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502809385"
+      ],
       "candidateJobIds": [
         "4502809385"
       ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "queries": [
+        "派尔科技 公司 主营业务",
+        "派尔科技 医疗健康 投融资 公司",
+        "\"派尔科技\" 招聘 医疗 OR 投资 OR 金融",
+        "\"派尔科技\" linkedin 公司",
+        "派尔 医药 医疗 大健康 公司 招聘 投融资总监",
+        "北京派尔特医疗科技股份有限公司 主营业务 缝合线 医疗器械"
+      ],
+      "lastReviewedOn": "2026-12-20",
+      "remainingQuestion": "LinkedIn 公司名为「派尔科技」，发布职位「医疗健康投融资总监」（北京，35-55k）。该职位与「北京派尔特医疗科技股份有限公司」（简称派尔特医疗，主营微创外科吻合器/缝合器等医疗器械）的公开招聘职位高度一致，但公司名「派尔科技」与「派尔特医疗」不完全一致；同时「派尔科技」也是北京派尔惠德科技股份有限公司（航空安全设备）的简称，且存在多家同名软件/PCB/包装类「派尔科技」。无法唯一确认实际招聘发布主体与主营业务，故不判定 protect/delete。"
     },
     {
       "company": "浙商银行股份有限公司",
@@ -25188,10 +25111,18 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "狮桥汽车服务有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.shiqiao.com/",
+          "reviewedOn": "2026-12-20",
+          "note": "狮桥集团官网确认其为商用车领域金融服务商，主营商用车融资租赁与贷款促成业务，围绕车辆新购、置换、营运等环节提供金融方案，为自营业务招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-20",
       "observedFirstOn": "2026-12-20",
       "observedLastOn": "2026-12-20",
@@ -25199,12 +25130,38 @@
         "4502800488",
         "4502807390"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502800488",
+        "4502807390"
+      ],
       "candidateJobIds": [
         "4502800488",
         "4502807390"
       ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "queries": [
+        "狮桥汽车服务有限公司 狮桥资本 商用车融资租赁 主营业务",
+        "狮桥汽车服务有限公司 海外业务 融资租赁"
+      ],
+      "lastReviewedOn": "2026-12-20",
+      "identityStatus": "confirmed",
+      "industry": "商用车融资租赁（汽车金融）",
+      "industryEvidence": [
+        {
+          "url": "https://www.shiqiao.com/",
+          "note": "狮桥集团官网确认其为商用车领域金融服务商，主营商用车融资租赁与贷款促成业务，围绕车辆新购、置换、营运等环节提供金融方案，为自营业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "狮桥汽车服务有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.shiqiao.com/",
+          "reviewedOn": "2026-12-20",
+          "note": "狮桥集团官网确认其为商用车领域金融服务商，主营商用车融资租赁与贷款促成业务，围绕车辆新购、置换、营运等环节提供金融方案，为自营业务招聘。"
+        }
+      }
     },
     {
       "company": "第一三共",
@@ -25397,5 +25354,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-20T04:05:55.227175+00:00"
+  "generatedAt": "2026-12-20T04:10:52.551174+00:00"
 }

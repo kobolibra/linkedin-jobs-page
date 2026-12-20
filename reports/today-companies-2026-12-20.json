@@ -5,32 +5,20 @@
     {
       "company": "King & Wood Mallesons",
       "category": "target",
-      "reason": "待查证",
+      "reason": "法律服务",
       "pushTime": "2026-12-19T10:02:05.483Z"
     },
     {
       "company": "Coforge",
       "category": "target",
-      "reason": "待查证",
+      "reason": "信息技术服务",
       "pushTime": "2026-12-19T10:02:05.483Z"
-    },
-    {
-      "company": "OP Investment Management",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-19T22:01:19.408Z"
     },
     {
       "company": "ABC Pathways Group",
       "category": "target",
-      "reason": "待查证",
+      "reason": "教育培训",
       "pushTime": "2026-12-19T22:01:19.408Z"
-    },
-    {
-      "company": "狮桥汽车服务有限公司",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-20T04:01:29.880Z"
     },
     {
       "company": "派尔科技",
@@ -171,10 +159,22 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-20T04:01:29.880Z"
+    },
+    {
+      "company": "OP Investment Management",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-19T22:01:19.408Z"
+    },
+    {
+      "company": "狮桥汽车服务有限公司",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-20T04:01:29.880Z"
     }
   ],
-  "total_target": 6,
-  "total_excluded": 22,
+  "total_target": 4,
+  "total_excluded": 24,
   "total_today_jobs": 94,
   "total_all_jobs": 16516
 }
