@@ -1,22 +1,185 @@
 {
   "version": 1,
-  "sourceCommit": "b7ac2923bd6010a0a3d7e3be79031b48e5501d9e",
+  "sourceCommit": "f8092663d2b13f89c3529800d53231efe88d78e2",
   "summary": {
-    "canonicalJobs": 16488,
-    "indexJobs": 16488,
-    "websiteJobs": 6268,
-    "trackedCompanies": 487,
-    "reviewQueue": 0,
+    "canonicalJobs": 16516,
+    "indexJobs": 16516,
+    "websiteJobs": 6209,
+    "trackedCompanies": 493,
+    "reviewQueue": 6,
     "deferredCompanies": 7,
     "deferredByStatus": {
       "inconclusive": 7
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 6
+    },
+    "queueBySource": {
+      "unlisted": 6
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "狮桥汽车服务有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 2,
+      "websiteJobsForKey": 2,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-20",
+      "observedLastOn": "2026-12-20",
+      "observedJobIds": [
+        "4502800488",
+        "4502807390"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502800488",
+        "4502807390"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+    },
+    {
+      "company": "ABC Pathways Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-20",
+      "observedLastOn": "2026-12-20",
+      "observedJobIds": [
+        "4503341679"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503341679"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+    },
+    {
+      "company": "Coforge",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4504317383"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504317383"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+    },
+    {
+      "company": "King & Wood Mallesons",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4503319600"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503319600"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+    },
+    {
+      "company": "OP Investment Management",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-20",
+      "observedLastOn": "2026-12-20",
+      "observedJobIds": [
+        "4503378339"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503378339"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+    },
+    {
+      "company": "派尔科技",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-20",
+      "observedLastOn": "2026-12-20",
+      "observedJobIds": [
+        "4502809385"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502809385"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -126,6 +289,32 @@
           "note": "官网确认 2C2P 为 Antom 东南亚分支，区域性领先的全套支付平台，主营支付受理与增值服务，属自营金融科技业务。"
         }
       }
+    },
+    {
+      "company": "ABC Pathways Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-20",
+      "observedLastOn": "2026-12-20",
+      "observedJobIds": [
+        "4503341679"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503341679"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
     },
     {
       "company": "Aboitiz Foods",
@@ -1313,7 +1502,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -5398,7 +5587,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -6104,6 +6293,32 @@
           "note": "沪深交易所上市公司沪电股份机构调研披露显示，CoffeeCan Capital 作为机构投资者（与 Lazard Asset Management、Keywise Capital 等资管机构并列）参与 A 股调研，确认其为投资/资产管理机构；LinkedIn 职位「Operations Analyst」（香港）为其自营招聘。无加密/区块链业务证据。"
         }
       }
+    },
+    {
+      "company": "Coforge",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4504317383"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504317383"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
     },
     {
       "company": "Cognition",
@@ -9500,7 +9715,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -10796,7 +11011,7 @@
         "4500932288"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -13129,6 +13344,32 @@
           "note": "Official division forms part of Keppel's investment and asset-management platform, managing investment-grade real-estate assets; observed internal asset-operations role."
         }
       }
+    },
+    {
+      "company": "King & Wood Mallesons",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-19",
+      "observedLastOn": "2026-12-19",
+      "observedJobIds": [
+        "4503319600"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503319600"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
     },
     {
       "company": "Kingfisher HR Solutions Group",
@@ -16182,6 +16423,32 @@
           "note": "Same exact publisher advertises a mining and trading client's job, provides onyxrecruit email and EA licence."
         }
       }
+    },
+    {
+      "company": "OP Investment Management",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-20",
+      "observedLastOn": "2026-12-20",
+      "observedJobIds": [
+        "4503378339"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503378339"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
     },
     {
       "company": "OpenEden",
@@ -22775,7 +23042,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -22812,7 +23079,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -23195,7 +23462,7 @@
         "4501781370"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-19T04:06:24.516821+00:00",
+      "observationAt": "2026-12-20T04:05:45.212189+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -24745,6 +25012,32 @@
       }
     },
     {
+      "company": "派尔科技",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-20",
+      "observedLastOn": "2026-12-20",
+      "observedJobIds": [
+        "4502809385"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502809385"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
+    },
+    {
       "company": "浙商银行股份有限公司",
       "sourceStatuses": [
         "unlisted"
@@ -24884,6 +25177,34 @@
           "note": "企查查登记信息确认公司专业从事工业气体现场运营服务，主营大宗工业气体现场制气及稀有气体供应（氧气、氮气、氩气、氦气）及气体工厂托管运营，非目标行业。"
         }
       ]
+    },
+    {
+      "company": "狮桥汽车服务有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 2,
+      "websiteJobsForKey": 2,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-20",
+      "observedFirstOn": "2026-12-20",
+      "observedLastOn": "2026-12-20",
+      "observedJobIds": [
+        "4502800488",
+        "4502807390"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502800488",
+        "4502807390"
+      ],
+      "observationAt": "2026-12-20T04:05:45.212189+00:00"
     },
     {
       "company": "第一三共",
@@ -25076,5 +25397,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-19T04:09:37.090869+00:00"
+  "generatedAt": "2026-12-20T04:05:55.227175+00:00"
 }
