@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-20T10:02:19.713261+00:00",
+    "checkedAt": "2026-12-20T22:02:26.670198+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -2705,23 +2705,12 @@
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
         "jobId": "4461002131",
-        "reason": "rate_limited",
+        "reason": "http_error",
         "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.95646279279614,
-        "deferred": true
       }
     ]
   },
@@ -5409,30 +5398,21 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-20T16:02:15.093693+00:00",
+    "checkedAt": "2026-12-20T22:02:32.966880+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
         "attempt": 1,
         "jobId": "4467705418",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 60.851707781743116,
-        "deferred": true
+        "reason": "no_employer",
+        "stage": "job",
+        "observedName": "",
+        "companyUrl": ""
       }
     ]
   },
@@ -15731,5 +15711,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQH8sIq5Lgi8tg/company-logo_100_100/B4DaDS15gyKQAI-/0/1790243739932/bybiteu_logo?e=2147483647&v=beta&t=MX6r4xUBy-AapZBuVCf9OjF-ue92uqPtFDWx7GCNiNw",
     "companyUrl": "https://www.linkedin.com/company/bybiteu",
     "sourceJobId": "4503605618"
+  },
+  "dsc international school": {
+    "name": "DSC International School",
+    "checkedAt": "2026-12-20T22:02:22.387325+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "ed7a5da92f0597e4f92cc2aa.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQEw0aEjSTIReg/company-logo_100_100/B56ZsgORJdGgAQ-/0/1765772170326/dschk_logo?e=2147483647&v=beta&t=vxcFvchlB5GoLAyJrvySJPuHPsXpUy37yPX912eBfec",
+    "companyUrl": "https://hk.linkedin.com/school/dschk/",
+    "sourceJobId": "4503625303"
+  },
+  "prenetics": {
+    "name": "Prenetics",
+    "checkedAt": "2026-12-20T22:02:23.722742+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "a96c6640120d4f5abb0804c7.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFIiSYuRcqmmA/company-logo_100_100/B56ZswDzSXJsAQ-/0/1766037865996/prenetics_logo?e=2147483647&v=beta&t=bJ3nFRuN3obq0EhLxsMeCLtT5V-mgce6DucMqu6zYJ0",
+    "companyUrl": "https://hk.linkedin.com/company/prenetics",
+    "sourceJobId": "4495081327"
   }
 }
