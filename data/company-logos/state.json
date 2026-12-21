@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-21T04:11:02.769249+00:00",
+    "checkedAt": "2026-12-21T10:02:45.977172+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-21T04:11:08.485870+00:00",
+    "checkedAt": "2026-12-21T10:02:51.565592+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15759,5 +15759,65 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQENr0mmRrHh9g/company-logo_100_100/B56aCuF3XrG0AI-/0/1789627168720/_logo?e=2147483647&v=beta&t=-S47qrDy5h9_NiAl5nchlGw5H2oSPj9Rga6tith15T4",
     "companyUrl": "https://hk.linkedin.com/company/%E6%98%B1%E8%B1%90%E4%BF%9D%E9%9A%AA%E7%B6%93%E7%B4%80",
     "sourceJobId": "4503629620"
+  },
+  "beame": {
+    "name": "Beame",
+    "checkedAt": "2026-12-21T10:02:32.427547+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "a927b89c52407e1ca2fced56.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGZ01UhgauVKw/company-logo_100_100/company-logo_100_100/0/1705036656784/mybeame_logo?e=2147483647&v=beta&t=ty2Kt_xOiJRkzbkyTczoANd4aljCk_YRh3GrtCUcsdw",
+    "companyUrl": "https://hk.linkedin.com/company/mybeame",
+    "sourceJobId": "4504567742"
+  },
+  "company confidential": {
+    "name": "Company Confidential",
+    "checkedAt": "2026-12-21T10:02:34.033502+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "472c672d201569312d5b35ab.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQGl21Etexl5WA/company-logo_100_100/B4EZh7XimmGYAQ-/0/1754416426726/company_confidential_net_logo?e=2147483647&v=beta&t=JsytGyk2lFqgs0bDc1J9uT6MGN6f1kCfK9bnLgYQgMw",
+    "companyUrl": "https://uk.linkedin.com/company/company-confidential-net",
+    "sourceJobId": "4503654758"
+  },
+  "first page": {
+    "name": "First Page",
+    "checkedAt": "2026-12-21T10:02:36.966767+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "b81112862b91707adfd61dcb.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQEoFua5WOAZCg/company-logo_100_100/company-logo_100_100/0/1630668664049/firstpage_digital_logo?e=2147483647&v=beta&t=dqFXnmiEt0_B9y2nuNAZSV_aY_RuSmfxWj9uaqhnbiE",
+    "companyUrl": "https://au.linkedin.com/company/firstpage-digital",
+    "sourceJobId": "4504579306"
+  },
+  "korn ferry": {
+    "name": "Korn Ferry",
+    "checkedAt": "2026-12-21T10:02:39.973681+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "fddce4a7f6c56805d8033296.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHruq7Wq8U5Mw/company-logo_100_100/B56ZUpzb1UGoAQ-/0/1740163104457/kornferry_logo?e=2147483647&v=beta&t=iVB28wsSt2Vw3lbeh9HX4B0LHCGtiRL52iUcxCmZMTQ",
+    "companyUrl": "https://www.linkedin.com/company/kornferry",
+    "sourceJobId": "4503650415"
+  },
+  "oursky": {
+    "name": "Oursky",
+    "checkedAt": "2026-12-21T10:02:42.970874+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "6ff9f9093376f53c6b168188.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFqxKnTRIYbjA/company-logo_100_100/company-logo_100_100/0/1630672232199/oursky_limited_logo?e=2147483647&v=beta&t=y7iJtn8pW3JFfq4h7XCvR_FecV4X2MW63KNjX1BMhLg",
+    "companyUrl": "https://hk.linkedin.com/company/oursky-limited",
+    "sourceJobId": "4503660122"
   }
 }
