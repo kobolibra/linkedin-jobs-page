@@ -2,50 +2,6 @@
   "schemaVersion": "1.0",
   "runs": [
     {
-      "runId": "logos:49972306175:1",
-      "task": "logos",
-      "workflowStatus": "success",
-      "observedAt": "2026-12-17T04:01:57.865838+00:00",
-      "rateLimitWaits": {
-        "serverHints": 0,
-        "clientFallbacks": 0,
-        "deferredQueries": 0
-      },
-      "requests": 1,
-      "retries": 0,
-      "httpStatuses": {
-        "429": 1
-      },
-      "outcomes": {
-        "rate_limited": 1
-      },
-      "stages": {
-        "logos": 1
-      },
-      "detailEndpoints": {},
-      "queries": {},
-      "searchTransport": {},
-      "cooldowns": {
-        "linkedin.com": {
-          "cooldownUntil": 1797480179.75434,
-          "stopUntil": 1797480179.75434,
-          "reason": "HTTP 429"
-        }
-      },
-      "livenessTransport": {},
-      "logos": {
-        "candidates": 6,
-        "downloaded": 0,
-        "missing": 1,
-        "placeholders": 0,
-        "blocked": 1,
-        "reusedSources": 0,
-        "httpRetries": 0,
-        "stoppedReason": "RSS logo HTTP 429 deferred to the next publication; cooldown 62.0s",
-        "deferred": 5
-      }
-    },
-    {
       "runId": "logos:49973206419:1",
       "task": "logos",
       "workflowStatus": "success",
@@ -7908,6 +7864,271 @@
         "reusedSources": 0,
         "httpRetries": 0
       }
+    },
+    {
+      "runId": "jobs:50832560284:1",
+      "task": "jobs",
+      "workflowStatus": "success",
+      "observedAt": "2026-12-21T15:44:59.247180+00:00",
+      "rateLimitWaits": {
+        "serverHints": 0,
+        "clientFallbacks": 8,
+        "deferredQueries": 8
+      },
+      "requests": 356,
+      "retries": 8,
+      "httpStatuses": {
+        "200": 266,
+        "429": 8,
+        "404": 82
+      },
+      "outcomes": {
+        "response": 348,
+        "rate_limited": 8,
+        "query_deferred": 8,
+        "parsed": 37
+      },
+      "stages": {
+        "search": 167,
+        "details": 39,
+        "liveness": 150
+      },
+      "detailEndpoints": {
+        "guest": 37
+      },
+      "queries": {
+        "Bank of America::CN": "ok: 5 jobs",
+        "BBVA::CN": "ok: 6 jobs",
+        "BlackRock::CN": "partial@resumed-end: 1 jobs",
+        "BNP Paribas::CN": "ok: 1 jobs",
+        "Citi::CN": "ok: 78 jobs",
+        "DBS Bank::CN": "ok: 112 jobs",
+        "Deutsche Bank::CN": "ok: 10 jobs",
+        "Fidelity International::CN": "ok: 17 jobs",
+        "Goldman Sachs::CN": "partial@resumed-end: 8 jobs",
+        "HSBC::CN": "ok: 456 jobs",
+        "Invesco::CN": "ok: 1 jobs",
+        "JPMorgan Chase::CN": "ok: 36 jobs",
+        "Morgan Stanley::CN": "ok: 19 jobs",
+        "Natixis::CN": "ok: 5 jobs",
+        "Schroders::CN": "ok: 2 jobs",
+        "Societe Generale::CN": "ok: 6 jobs",
+        "Standard Chartered::CN": "partial@resumed-end: 294 jobs",
+        "State Street::CN": "ok: 48 jobs",
+        "UBS::CN": "ok: 27 jobs"
+      },
+      "searchTransport": {
+        "HSBC::CN": {
+          "requests": 48,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 48
+          },
+          "rateLimitedPages": []
+        },
+        "Standard Chartered::CN": {
+          "requests": 34,
+          "retries": 1,
+          "httpStatuses": {
+            "200": 33,
+            "429": 1
+          },
+          "rateLimitedPages": [
+            310
+          ]
+        },
+        "Citi::CN": {
+          "requests": 11,
+          "retries": 1,
+          "httpStatuses": {
+            "429": 1,
+            "200": 10
+          },
+          "rateLimitedPages": [
+            0
+          ]
+        },
+        "JPMorgan Chase::CN": {
+          "requests": 6,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 6
+          },
+          "rateLimitedPages": []
+        },
+        "BNP Paribas::CN": {
+          "requests": 3,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 3
+          },
+          "rateLimitedPages": []
+        },
+        "Societe Generale::CN": {
+          "requests": 3,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 3
+          },
+          "rateLimitedPages": []
+        },
+        "DBS Bank::CN": {
+          "requests": 14,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 14
+          },
+          "rateLimitedPages": []
+        },
+        "Deutsche Bank::CN": {
+          "requests": 3,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 3
+          },
+          "rateLimitedPages": []
+        },
+        "Goldman Sachs::CN": {
+          "requests": 4,
+          "retries": 1,
+          "httpStatuses": {
+            "200": 3,
+            "429": 1
+          },
+          "rateLimitedPages": [
+            10
+          ]
+        },
+        "BlackRock::CN": {
+          "requests": 4,
+          "retries": 1,
+          "httpStatuses": {
+            "200": 3,
+            "429": 1
+          },
+          "rateLimitedPages": [
+            10
+          ]
+        },
+        "Bank of America::CN": {
+          "requests": 3,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 3
+          },
+          "rateLimitedPages": []
+        },
+        "Fidelity International::CN": {
+          "requests": 4,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 4
+          },
+          "rateLimitedPages": []
+        },
+        "Morgan Stanley::CN": {
+          "requests": 4,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 4
+          },
+          "rateLimitedPages": []
+        },
+        "BBVA::CN": {
+          "requests": 3,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 3
+          },
+          "rateLimitedPages": []
+        },
+        "Natixis::CN": {
+          "requests": 4,
+          "retries": 1,
+          "httpStatuses": {
+            "429": 1,
+            "200": 3
+          },
+          "rateLimitedPages": [
+            0
+          ]
+        },
+        "UBS::CN": {
+          "requests": 6,
+          "retries": 1,
+          "httpStatuses": {
+            "429": 1,
+            "200": 5
+          },
+          "rateLimitedPages": [
+            0
+          ]
+        },
+        "Schroders::CN": {
+          "requests": 3,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 3
+          },
+          "rateLimitedPages": []
+        },
+        "Invesco::CN": {
+          "requests": 3,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 3
+          },
+          "rateLimitedPages": []
+        },
+        "State Street::CN": {
+          "requests": 7,
+          "retries": 0,
+          "httpStatuses": {
+            "200": 7
+          },
+          "rateLimitedPages": []
+        }
+      },
+      "cooldowns": {},
+      "livenessTransport": {
+        "view": {
+          "requests": 150,
+          "httpStatuses": {
+            "200": 68,
+            "404": 82
+          }
+        }
+      },
+      "details": {
+        "attempted": 37,
+        "candidates": 37,
+        "ok": 37,
+        "blocked": 0,
+        "failed": 0,
+        "gone": 0
+      },
+      "liveness": {
+        "postingDateSearchRequests": 0,
+        "postingDateNetworkDisabled": true,
+        "selected": 150,
+        "probed": 150,
+        "postingDateCacheHits": 7,
+        "elapsedSeconds": 451.062,
+        "open": 59,
+        "closed": 0,
+        "not_accepting": 9,
+        "gone": 82,
+        "unknown": 0,
+        "postingDates": 36,
+        "postingDateSkippedNoEvidence": 23,
+        "regions": {
+          "CN": 11,
+          "HK": 70,
+          "SG": 69
+        },
+        "circuitOpen": false,
+        "selectorGuardTripped": false
+      }
     }
   ],
   "queryFailureStreaks": {
@@ -7917,10 +8138,10 @@
     "BBVA::CN": 0,
     "BBVA::HK": 0,
     "BBVA::SG": 0,
-    "BlackRock::CN": 0,
+    "BlackRock::CN": 1,
     "BlackRock::HK": 0,
     "BlackRock::SG": 0,
-    "BNP Paribas::CN": 1,
+    "BNP Paribas::CN": 0,
     "BNP Paribas::HK": 0,
     "BNP Paribas::SG": 0,
     "Citi::CN": 0,
@@ -7935,7 +8156,7 @@
     "Fidelity International::CN": 0,
     "Fidelity International::HK": 0,
     "Fidelity International::SG": 0,
-    "Goldman Sachs::CN": 0,
+    "Goldman Sachs::CN": 1,
     "Goldman Sachs::HK": 0,
     "Goldman Sachs::SG": 0,
     "HSBC::CN": 0,
@@ -7956,10 +8177,10 @@
     "Schroders::CN": 0,
     "Schroders::HK": 0,
     "Schroders::SG": 0,
-    "Societe Generale::CN": 1,
+    "Societe Generale::CN": 0,
     "Societe Generale::HK": 0,
     "Societe Generale::SG": 0,
-    "Standard Chartered::CN": 0,
+    "Standard Chartered::CN": 1,
     "Standard Chartered::HK": 0,
     "Standard Chartered::SG": 0,
     "State Street::CN": 0,
