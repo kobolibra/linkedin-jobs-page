@@ -5,73 +5,61 @@
     {
       "company": "Bybit EU",
       "category": "target",
-      "reason": "crypto/blockchain (always included)",
+      "reason": "加密货币交易所",
       "pushTime": "2026-12-20T16:01:17.285Z"
     },
     {
       "company": "Prenetics",
       "category": "target",
-      "reason": "待查证",
+      "reason": "基因组学与医疗检测",
       "pushTime": "2026-12-20T22:01:37.819Z"
     },
     {
       "company": "DSC International School",
       "category": "target",
-      "reason": "待查证",
+      "reason": "国际教育（加拿大课程国际学校）",
       "pushTime": "2026-12-20T22:01:37.819Z"
     },
     {
       "company": "福瑞莱环保科技(深圳)股份有限公司",
       "category": "target",
-      "reason": "待查证",
+      "reason": "环保科技（水污染治理）",
       "pushTime": "2026-12-21T04:01:26.794Z"
     },
     {
       "company": "Construction Contract Services Limited",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-21T04:01:26.794Z"
-    },
-    {
-      "company": "YFG Prestige",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "建筑工程索赔与合同咨询",
       "pushTime": "2026-12-21T04:01:26.794Z"
     },
     {
       "company": "VelaOrbit Technology Group Limited",
       "category": "target",
-      "reason": "待查证",
+      "reason": "信息技术咨询",
       "pushTime": "2026-12-21T04:01:26.794Z"
     },
     {
       "company": "DFX Labs",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-21T04:01:26.794Z"
-    },
-    {
-      "company": "Coface",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "虚拟资产交易平台",
       "pushTime": "2026-12-21T04:01:26.794Z"
     },
     {
       "company": "Priority Consultants",
       "category": "target",
-      "reason": "待查证",
+      "reason": "公关与营销传播咨询",
       "pushTime": "2026-12-21T04:01:26.794Z"
     },
     {
       "company": "Wee Hur Holdings",
       "category": "target",
-      "reason": "待查证",
+      "reason": "建筑与房地产开发",
       "pushTime": "2026-12-21T04:01:26.794Z"
     },
     {
       "company": "北京天兵科技有限公司",
       "category": "target",
-      "reason": "待查证",
+      "reason": "商业航天（液体运载火箭）",
       "pushTime": "2026-12-21T04:01:26.794Z"
     }
   ],
@@ -225,10 +213,22 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-21T04:01:26.794Z"
+    },
+    {
+      "company": "YFG Prestige",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-21T04:01:26.794Z"
+    },
+    {
+      "company": "Coface",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-21T04:01:26.794Z"
     }
   ],
-  "total_target": 12,
-  "total_excluded": 25,
+  "total_target": 10,
+  "total_excluded": 27,
   "total_today_jobs": 63,
   "total_all_jobs": 16541
 }

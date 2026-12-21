@@ -6,334 +6,17 @@
     "indexJobs": 16541,
     "websiteJobs": 6169,
     "trackedCompanies": 505,
-    "reviewQueue": 12,
+    "reviewQueue": 0,
     "deferredCompanies": 8,
     "deferredByStatus": {
       "inconclusive": 8
     },
-    "queueByStatus": {
-      "not_started": 12
-    },
-    "queueBySource": {
-      "unlisted": 12
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Bybit EU",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4503605618"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503605618"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    },
-    {
-      "company": "Coface",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4504540789"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504540789"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    },
-    {
-      "company": "Construction Contract Services Limited",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4503627636"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503627636"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    },
-    {
-      "company": "DFX Labs",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4503630594"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503630594"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    },
-    {
-      "company": "DSC International School",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4503625303"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503625303"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    },
-    {
-      "company": "Prenetics",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4495081327"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4495081327"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    },
-    {
-      "company": "Priority Consultants",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4503625712"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503625712"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    },
-    {
-      "company": "VelaOrbit Technology Group Limited",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4503627669"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503627669"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    },
-    {
-      "company": "Wee Hur Holdings",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4503633347"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503633347"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    },
-    {
-      "company": "YFG Prestige",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4503629620"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503629620"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    },
-    {
-      "company": "北京天兵科技有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4502842597"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502842597"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    },
-    {
-      "company": "福瑞莱环保科技(深圳)股份有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-21",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4502804455"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4502804455"
-      ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -5128,20 +4811,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "加密货币交易所",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4503605618"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503605618"
+      ],
       "candidateJobIds": [
         "4503605618"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: Bybit cryptocurrency exchange official website about"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "identityStatus": "confirmed",
+      "industry": "加密货币交易所",
+      "industryEvidence": [
+        {
+          "url": "https://www.bybit.global/zh-TW/promo/global/aboutus/",
+          "note": "Bybit 官网确认其为 2018 年成立的加密货币交易所，主营加密资产现货/衍生品交易及 Web3 生态；Bybit EU 为其欧盟主体（获 MiCA CASP 授权）。"
+        }
+      ]
     },
     {
       "company": "Cana Consulting",
@@ -6438,21 +6135,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Coface",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.coface.com.hk/about-us",
+          "reviewedOn": "2026-12-21",
+          "note": "Coface 官网确认其为全球贸易信用保险公司，提供应收账款保险、保理及商业信息/信用风险管理服务，自营业务招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4504540789"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504540789"
+      ],
       "candidateJobIds": [
         "4504540789"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: Coface trade credit insurance official website about"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "identityStatus": "confirmed",
+      "industry": "信用保险",
+      "industryEvidence": [
+        {
+          "url": "https://www.coface.com.hk/about-us",
+          "note": "Coface 官网确认其为全球贸易信用保险公司，提供应收账款保险、保理及商业信息/信用风险管理服务，自营业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Coface",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.coface.com.hk/about-us",
+          "reviewedOn": "2026-12-21",
+          "note": "Coface 官网确认其为全球贸易信用保险公司，提供应收账款保险、保理及商业信息/信用风险管理服务，自营业务招聘。"
+        }
+      }
     },
     {
       "company": "CoffeeCan Capital Limited",
@@ -6911,20 +6640,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "建筑工程索赔与合同咨询",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4503627636"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503627636"
+      ],
       "candidateJobIds": [
         "4503627636"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: Construction Contract Services Limited Hong Kong claims consultant"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "identityStatus": "confirmed",
+      "industry": "建筑工程索赔与合同咨询",
+      "industryEvidence": [
+        {
+          "url": "https://www.constructioncsltd.com/services",
+          "note": "官网确认其为香港建筑工程合同索赔与争议解决咨询服务公司，提供索赔准备、工期分析、量价评估及争议解决服务，属建筑咨询行业。"
+        }
+      ]
     },
     {
       "company": "Control Union Sri Lanka",
@@ -7590,20 +7333,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "虚拟资产交易平台",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4503630594"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503630594"
+      ],
       "candidateJobIds": [
         "4503630594"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: DFX Labs Hong Kong company crypto compliance"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "identityStatus": "confirmed",
+      "industry": "虚拟资产交易平台",
+      "industryEvidence": [
+        {
+          "url": "https://www.dfx.hk/",
+          "note": "官网确认 DFX 为香港持牌虚拟资产交易平台；港交所公告确认 DFX Labs Company Limited（连连数字科技全资子公司）获香港证监会 VATP 牌照，主营虚拟资产交易。"
+        }
+      ]
     },
     {
       "company": "DH International Fund Management Ltd",
@@ -7732,20 +7489,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "国际教育（加拿大课程国际学校）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4503625303"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503625303"
+      ],
       "candidateJobIds": [
         "4503625303"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: DSC International School Hong Kong official website"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "identityStatus": "confirmed",
+      "industry": "国际教育（加拿大课程国际学校）",
+      "industryEvidence": [
+        {
+          "url": "https://www.dsc.edu.hk/",
+          "note": "官网确认其为香港首间加拿大课程国际学校（1986 年成立，周大福教育集团旗下），属基础教育行业。"
+        }
+      ]
     },
     {
       "company": "Easy Consult HR Solutions DOO",
@@ -18452,20 +18223,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "基因组学与医疗检测",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4495081327"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4495081327"
+      ],
       "candidateJobIds": [
         "4495081327"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: Prenetics genomics diagnostics company official website"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "identityStatus": "confirmed",
+      "industry": "基因组学与医疗检测",
+      "industryEvidence": [
+        {
+          "url": "https://www.prenetics.com/",
+          "note": "官网及 SEC 文件确认 Prenetics Global Limited（NASDAQ: PRE）为香港基因组学与诊断公司，主营癌症基因组检测等健康科学业务。"
+        }
+      ]
     },
     {
       "company": "Principles for Responsible Investment",
@@ -18536,20 +18321,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "公关与营销传播咨询",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4503625712"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503625712"
+      ],
       "candidateJobIds": [
         "4503625712"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: Priority Consultants Singapore B2B marketing communications PR"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "identityStatus": "confirmed",
+      "industry": "公关与营销传播咨询",
+      "industryEvidence": [
+        {
+          "url": "https://priorityconsultants.com/about-us/",
+          "note": "官网确认其为总部新加坡、1985 年成立的 B2B 公关与整合营销传播咨询公司，服务跨国企业拓展亚洲市场。"
+        }
+      ]
     },
     {
       "company": "Privee Associates",
@@ -23757,20 +23556,36 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "信息技术咨询",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4503627669"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503627669"
+      ],
       "candidateJobIds": [
         "4503627669"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: VelaOrbit Technology Group Limited Hong Kong company",
+        "WebSearch: VelaOrbit technology consultancy website fintech banks",
+        "WebSearch: \"VelaOrbit\" Technology Group consultancy"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "identityStatus": "confirmed",
+      "industry": "信息技术咨询",
+      "industryEvidence": [
+        {
+          "url": "https://www.foundit.hk/job/head-of-customer-service-global-velaorbit-technology-group-limited-malaysia-69948723",
+          "note": "招聘信息及企查查确认其为香港科技咨询公司（遠帆科技集團有限公司），为银行、保险及金融科技公司提供技术设计、构建与现代化咨询服务，属信息技术咨询行业。"
+        }
+      ]
     },
     {
       "company": "Vena Group",
@@ -24213,20 +24028,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "建筑与房地产开发",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4503633347"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503633347"
+      ],
       "candidateJobIds": [
         "4503633347"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: Wee Hur Holdings Singapore construction property group official website"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "identityStatus": "confirmed",
+      "industry": "建筑与房地产开发",
+      "industryEvidence": [
+        {
+          "url": "https://weehur.com.sg/home/our-journey/",
+          "note": "官网确认其为新加坡综合房地产与投资平台，业务涵盖建筑、地产开发、酒店运营、房地产基金管理，属建筑与地产行业。"
+        }
+      ]
     },
     {
       "company": "Wellesley Partners",
@@ -24643,21 +24472,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "YFG Prestige",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://yfgprestige.com/",
+          "reviewedOn": "2026-12-21",
+          "note": "官网确认 YFG Prestige 以保险经纪为主业（香港实体为持牌保险经纪 Yu Fung Broker Limited，牌照 FB1750），面向银行/券商/专业机构提供保险及信托、公司秘书服务，自营业务招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4503629620"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503629620"
+      ],
       "candidateJobIds": [
         "4503629620"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: YFG Prestige Hong Kong company secretarial"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "identityStatus": "confirmed",
+      "industry": "保险经纪",
+      "industryEvidence": [
+        {
+          "url": "https://yfgprestige.com/",
+          "note": "官网确认 YFG Prestige 以保险经纪为主业（香港实体为持牌保险经纪 Yu Fung Broker Limited，牌照 FB1750），面向银行/券商/专业机构提供保险及信托、公司秘书服务，自营业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "YFG Prestige",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://yfgprestige.com/",
+          "reviewedOn": "2026-12-21",
+          "note": "官网确认 YFG Prestige 以保险经纪为主业（香港实体为持牌保险经纪 Yu Fung Broker Limited，牌照 FB1750），面向银行/券商/专业机构提供保险及信托、公司秘书服务，自营业务招聘。"
+        }
+      }
     },
     {
       "company": "ZA",
@@ -25107,20 +24968,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "商业航天（液体运载火箭）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4502842597"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502842597"
+      ],
       "candidateJobIds": [
         "4502842597"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: 北京天兵科技有限公司 主营 火箭 航天"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "investigationSummary": "公司主体为商业航天企业天兵科技（Space Pioneer）；其 LinkedIn 页面出现的「高级信用风险模型专家」职位与火箭公司主业不符，疑为职位数据错挂，但不影响对「北京天兵科技有限公司」实际主体与行业的判断。",
+      "identityStatus": "confirmed",
+      "industry": "商业航天（液体运载火箭）",
+      "industryEvidence": [
+        {
+          "url": "https://www.spacepioneer.cc/about",
+          "note": "官网确认北京天兵科技有限公司（天兵科技/Space Pioneer）为 2019 年成立的商业航天企业，主营新一代液体火箭发动机及中大型液体运载火箭研制，属商业航天行业。"
+        }
+      ]
     },
     {
       "company": "北京奥维市场咨询股份有限公司",
@@ -25777,20 +25653,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "环保科技（水污染治理）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-21",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4502804455"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4502804455"
+      ],
       "candidateJobIds": [
         "4502804455"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "queries": [
+        "WebSearch: 福瑞莱环保科技(深圳)股份有限公司 主营业务"
+      ],
+      "lastReviewedOn": "2026-12-21",
+      "investigationSummary": "公司主体为深圳环保科技企业；其 LinkedIn 页面出现的「药品注册经理/专员（生物制品）」职位与环保主业不符，疑为职位数据错挂，但不影响公司实际行业判断。",
+      "identityStatus": "confirmed",
+      "industry": "环保科技（水污染治理）",
+      "industryEvidence": [
+        {
+          "url": "https://m.qcc.com/firm/e59e5e326a89f3015e8236446f97c050.html",
+          "note": "企查查确认其为深圳环保科技企业（2015 年成立），主营水安全与水污染治理综合解决方案、离网式污水处理装备研发与应用，属环保科技行业。"
+        }
+      ]
     },
     {
       "company": "第一三共",
@@ -25983,5 +25874,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-21T04:05:52.380124+00:00"
+  "generatedAt": "2026-12-21T04:10:11.645759+00:00"
 }
