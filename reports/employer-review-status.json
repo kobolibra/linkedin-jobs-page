@@ -1,22 +1,339 @@
 {
   "version": 1,
-  "sourceCommit": "f8092663d2b13f89c3529800d53231efe88d78e2",
+  "sourceCommit": "ba761b45620bb9a53da407637bce6f7ce50fb321",
   "summary": {
-    "canonicalJobs": 16516,
-    "indexJobs": 16516,
-    "websiteJobs": 6209,
-    "trackedCompanies": 493,
-    "reviewQueue": 0,
+    "canonicalJobs": 16541,
+    "indexJobs": 16541,
+    "websiteJobs": 6169,
+    "trackedCompanies": 505,
+    "reviewQueue": 12,
     "deferredCompanies": 8,
     "deferredByStatus": {
       "inconclusive": 8
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 12
+    },
+    "queueBySource": {
+      "unlisted": 12
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Bybit EU",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503605618"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503605618"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
+      "company": "Coface",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4504540789"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504540789"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
+      "company": "Construction Contract Services Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503627636"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503627636"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
+      "company": "DFX Labs",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503630594"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503630594"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
+      "company": "DSC International School",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503625303"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503625303"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
+      "company": "Prenetics",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4495081327"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495081327"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
+      "company": "Priority Consultants",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503625712"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503625712"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
+      "company": "VelaOrbit Technology Group Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503627669"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503627669"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
+      "company": "Wee Hur Holdings",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503633347"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503633347"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
+      "company": "YFG Prestige",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503629620"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503629620"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
+      "company": "北京天兵科技有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4502842597"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502842597"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
+      "company": "福瑞莱环保科技(深圳)股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4502804455"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502804455"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1353,7 +1670,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -4801,6 +5118,32 @@
       ]
     },
     {
+      "company": "Bybit EU",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503605618"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503605618"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
       "company": "Cana Consulting",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -5438,7 +5781,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -6086,6 +6429,32 @@
       }
     },
     {
+      "company": "Coface",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4504540789"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504540789"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
       "company": "CoffeeCan Capital Limited",
       "sourceStatuses": [
         "unlisted"
@@ -6530,6 +6899,32 @@
           "note": "Exact company page labels Human Resources Services and explicitly advertises recruitment for an automotive client. Direct evidence of third-party recruitment."
         }
       }
+    },
+    {
+      "company": "Construction Contract Services Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503627636"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503627636"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
     },
     {
       "company": "Control Union Sri Lanka",
@@ -7185,6 +7580,32 @@
       }
     },
     {
+      "company": "DFX Labs",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503630594"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503630594"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
       "company": "DH International Fund Management Ltd",
       "sourceStatuses": [
         "resolved_observation",
@@ -7299,6 +7720,32 @@
           "note": "Official website explicitly identifies FX swaps, NDF and money-market pricing and workflow software for trading banks, and a Singapore office."
         }
       }
+    },
+    {
+      "company": "DSC International School",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503625303"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503625303"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
     },
     {
       "company": "Easy Consult HR Solutions DOO",
@@ -9580,7 +10027,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -10876,7 +11323,7 @@
         "4500932288"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -17995,6 +18442,32 @@
       "lastReviewedOn": "2026-11-26"
     },
     {
+      "company": "Prenetics",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4495081327"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4495081327"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
       "company": "Principles for Responsible Investment",
       "sourceStatuses": [
         "unlisted"
@@ -18051,6 +18524,32 @@
           "note": "官网确认 PRI 为联合国支持、2006年设立的责任投资倡议组织，全球最大责任投资推动者，服务5000+签署机构、约121万亿美元资产，属投资/金融领域组织，招聘为其自身运营"
         }
       }
+    },
+    {
+      "company": "Priority Consultants",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503625712"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503625712"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
     },
     {
       "company": "Privee Associates",
@@ -22953,7 +23452,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -22990,7 +23489,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -23248,6 +23747,32 @@
       ]
     },
     {
+      "company": "VelaOrbit Technology Group Limited",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503627669"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503627669"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
       "company": "Vena Group",
       "sourceStatuses": [
         "resolved_observation",
@@ -23373,7 +23898,7 @@
         "4501781370"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -23676,6 +24201,32 @@
           "note": "Publisher profile identifies a specialist recruitment business placing talent with client employers."
         }
       }
+    },
+    {
+      "company": "Wee Hur Holdings",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503633347"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503633347"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
     },
     {
       "company": "Wellesley Partners",
@@ -24081,6 +24632,32 @@
           "note": "官网确认有为国际资产管理有限公司(Yau Wai International Asset Management)成立于 2019 年，持有香港证监会 1/4/9 号牌照，为多家族办公室，提供财富管理及资产管理服务"
         }
       }
+    },
+    {
+      "company": "YFG Prestige",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503629620"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503629620"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
     },
     {
       "company": "ZA",
@@ -24520,6 +25097,32 @@
       ]
     },
     {
+      "company": "北京天兵科技有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4502842597"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502842597"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
       "company": "北京奥维市场咨询股份有限公司",
       "sourceStatuses": [
         "historical_pending",
@@ -24925,11 +25528,13 @@
     {
       "company": "派尔科技",
       "sourceStatuses": [
-        "unlisted"
+        "historical_pending"
       ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "activeJobsForKey": 0,
+      "websiteJobsForKey": 0,
+      "historicalPendingDates": [
+        "2026-12-20"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -24945,10 +25550,8 @@
       "reviewedJobIds": [
         "4502809385"
       ],
-      "candidateJobIds": [
-        "4502809385"
-      ],
-      "observationAt": "2026-12-20T04:05:45.212189+00:00",
+      "candidateJobIds": [],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00",
       "queries": [
         "派尔科技 公司 主营业务",
         "派尔科技 医疗健康 投融资 公司",
@@ -25164,6 +25767,32 @@
       }
     },
     {
+      "company": "福瑞莱环保科技(深圳)股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-21",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4502804455"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4502804455"
+      ],
+      "observationAt": "2026-12-21T04:05:44.060056+00:00"
+    },
+    {
       "company": "第一三共",
       "sourceStatuses": [
         "resolved_observation",
@@ -25354,5 +25983,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-20T04:10:52.551174+00:00"
+  "generatedAt": "2026-12-21T04:05:52.380124+00:00"
 }
