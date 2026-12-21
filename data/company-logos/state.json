@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-21T10:02:45.977172+00:00",
+    "checkedAt": "2026-12-21T16:02:09.196095+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-21T10:02:51.565592+00:00",
+    "checkedAt": "2026-12-21T16:02:14.657216+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15819,5 +15819,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFqxKnTRIYbjA/company-logo_100_100/company-logo_100_100/0/1630672232199/oursky_limited_logo?e=2147483647&v=beta&t=y7iJtn8pW3JFfq4h7XCvR_FecV4X2MW63KNjX1BMhLg",
     "companyUrl": "https://hk.linkedin.com/company/oursky-limited",
     "sourceJobId": "4503660122"
+  },
+  "beyondsoft singapore": {
+    "name": "Beyondsoft Singapore",
+    "checkedAt": "2026-12-21T16:02:04.491354+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "6cb4c6462976248be88a537e.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQF1BwDSoasTiQ/company-logo_100_100/company-logo_100_100/0/1685681933162/beyondsoft_international_singapore_pte_ltd_logo?e=2147483647&v=beta&t=sBstWVtmj-S2asjHz4IXVoNA1DyYLTBA0VoPin_5boE",
+    "companyUrl": "https://sg.linkedin.com/company/beyondsoft-singapore",
+    "sourceJobId": "4503660815"
+  },
+  "genesys": {
+    "name": "Genesys",
+    "checkedAt": "2026-12-21T16:02:06.030647+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "76c6886911ed8b511e0f5a6f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQFsCw5GbbmrNg/company-logo_100_100/company-logo_100_100/0/1729083718933/genesys_logo?e=2147483647&v=beta&t=GWgtTq5z9uy_cJ7oXFhEsLIkIAuVF1djN2b8P697wu8",
+    "companyUrl": "https://www.linkedin.com/company/genesys",
+    "sourceJobId": "4503669652"
   }
 }
