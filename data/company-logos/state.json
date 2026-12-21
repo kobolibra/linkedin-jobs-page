@@ -15735,5 +15735,34 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFIiSYuRcqmmA/company-logo_100_100/B56ZswDzSXJsAQ-/0/1766037865996/prenetics_logo?e=2147483647&v=beta&t=bJ3nFRuN3obq0EhLxsMeCLtT5V-mgce6DucMqu6zYJ0",
     "companyUrl": "https://hk.linkedin.com/company/prenetics",
     "sourceJobId": "4495081327"
+  },
+  "coface": {
+    "name": "Coface",
+    "checkedAt": "2026-12-21T04:02:16.685444+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504540789",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504540789",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4504540789",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504540789",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504540789",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.69083667417745,
+        "deferred": true
+      }
+    ]
   }
 }
