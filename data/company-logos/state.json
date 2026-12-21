@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-20T22:02:26.670198+00:00",
+    "checkedAt": "2026-12-21T04:11:02.769249+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-20T22:02:32.966880+00:00",
+    "checkedAt": "2026-12-21T04:11:08.485870+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15738,31 +15738,26 @@
   },
   "coface": {
     "name": "Coface",
-    "checkedAt": "2026-12-21T04:02:16.685444+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-21T04:11:11.690019+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504540789",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504540789",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4504540789",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504540789",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504540789",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 62.69083667417745,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "fe8c3bd551a58b8580b0c1b0.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQGznlBi5QqWlQ/company-logo_100_100/company-logo_100_100/0/1643368229192/coface_logo?e=2147483647&v=beta&t=6u3fHON3hPQvzTVUcUX7p_ohuWgtkaR96HybMn40Vf4",
+    "companyUrl": "https://fr.linkedin.com/company/coface",
+    "sourceJobId": "4504540789"
+  },
+  "yfg prestige": {
+    "name": "YFG Prestige",
+    "checkedAt": "2026-12-21T04:11:01.362197+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "88967cc4c8f4917f88bfe093.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQENr0mmRrHh9g/company-logo_100_100/B56aCuF3XrG0AI-/0/1789627168720/_logo?e=2147483647&v=beta&t=-S47qrDy5h9_NiAl5nchlGw5H2oSPj9Rga6tith15T4",
+    "companyUrl": "https://hk.linkedin.com/company/%E6%98%B1%E8%B1%90%E4%BF%9D%E9%9A%AA%E7%B6%93%E7%B4%80",
+    "sourceJobId": "4503629620"
   }
 }
