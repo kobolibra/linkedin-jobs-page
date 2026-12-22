@@ -1,22 +1,235 @@
 {
   "version": 1,
-  "sourceCommit": "ba761b45620bb9a53da407637bce6f7ce50fb321",
+  "sourceCommit": "efc57ec708073600de22d33522e8f0b0c3aaebe9",
   "summary": {
-    "canonicalJobs": 16541,
-    "indexJobs": 16541,
-    "websiteJobs": 6169,
-    "trackedCompanies": 505,
-    "reviewQueue": 0,
+    "canonicalJobs": 16630,
+    "indexJobs": 16630,
+    "websiteJobs": 6164,
+    "trackedCompanies": 513,
+    "reviewQueue": 8,
     "deferredCompanies": 8,
     "deferredByStatus": {
       "inconclusive": 8
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 8
+    },
+    "queueBySource": {
+      "unlisted": 8
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Beame",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4504567742"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504567742"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    },
+    {
+      "company": "Beyondsoft Singapore",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-22",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4503660815"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503660815"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    },
+    {
+      "company": "Carmen Century Investment Limited (HKEX: 00612)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-22",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4504004373"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504004373"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    },
+    {
+      "company": "Company Confidential",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4503654758"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503654758"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    },
+    {
+      "company": "First Page",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4504579306"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504579306"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    },
+    {
+      "company": "Genesys",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-22",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4503669652"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503669652"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    },
+    {
+      "company": "Gold Standard",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-22",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4496776225"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496776225"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    },
+    {
+      "company": "Oursky",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503660122"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503660122"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1353,7 +1566,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -3971,6 +4184,32 @@
       "existingIndustry": null
     },
     {
+      "company": "Beame",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4504567742"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504567742"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    },
+    {
       "company": "Beijing Foreign Enterprise Management Consultants Co.,Ltd.",
       "sourceStatuses": [
         "resolved_observation",
@@ -4128,6 +4367,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "Beyondsoft Singapore",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-22",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4503660815"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503660815"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
     },
     {
       "company": "BGC Group",
@@ -5278,6 +5543,32 @@
       }
     },
     {
+      "company": "Carmen Century Investment Limited (HKEX: 00612)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-22",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4504004373"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504004373"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    },
+    {
       "company": "Carrefour City",
       "sourceStatuses": [
         "historical_pending",
@@ -5478,7 +5769,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -6422,6 +6713,32 @@
           "note": "官网确认 Commodity Supplies AG 成立于 1997 年，主营全球海运集装箱货物物流的采购与处理（货运代理/供应链物流），非金融、金融科技或招聘服务。"
         }
       ]
+    },
+    {
+      "company": "Company Confidential",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4503654758"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503654758"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
     },
     {
       "company": "Compass International Holdings",
@@ -9172,6 +9489,32 @@
       }
     },
     {
+      "company": "First Page",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4504579306"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504579306"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    },
+    {
       "company": "First Plus Asset Management",
       "sourceStatuses": [
         "resolved_observation",
@@ -9727,6 +10070,32 @@
       }
     },
     {
+      "company": "Genesys",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-22",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4503669652"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503669652"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+    },
+    {
       "company": "Genpact",
       "sourceStatuses": [
         "unlisted"
@@ -9798,7 +10167,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -10047,6 +10416,32 @@
           "note": "Official investment manager describes client investment strategies; observed Singapore relationship associate is consistent with this publisher."
         }
       }
+    },
+    {
+      "company": "Gold Standard",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-22",
+      "observedLastOn": "2026-12-22",
+      "observedJobIds": [
+        "4496776225"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4496776225"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
     },
     {
       "company": "GoNetZero™",
@@ -11094,7 +11489,7 @@
         "4500932288"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -16872,6 +17267,32 @@
           "note": "官网确认 OTC Markets Group 运营受监管证券市场（OTCQX/OTCQB/OTCID/Pink），其 OTC Link 另类交易系统提供关键市场基础设施，属金融市场运营机构，自营招聘 APAC 客户关系与业务发展岗位。"
         }
       }
+    },
+    {
+      "company": "Oursky",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-22",
+      "observedFirstOn": "2026-12-21",
+      "observedLastOn": "2026-12-21",
+      "observedJobIds": [
+        "4503660122"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503660122"
+      ],
+      "observationAt": "2026-12-22T04:05:56.109356+00:00"
     },
     {
       "company": "Outset Global",
@@ -23251,7 +23672,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -23288,7 +23709,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -23713,7 +24134,7 @@
         "4501781370"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -25427,7 +25848,7 @@
         "4502809385"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-21T04:05:44.060056+00:00",
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
       "queries": [
         "派尔科技 公司 主营业务",
         "派尔科技 医疗健康 投融资 公司",
@@ -25874,5 +26295,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-21T04:10:11.645759+00:00"
+  "generatedAt": "2026-12-22T04:06:03.884882+00:00"
 }
