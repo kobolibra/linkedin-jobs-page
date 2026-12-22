@@ -15917,5 +15917,34 @@
         "deferred": true
       }
     ]
+  },
+  "basel medical group": {
+    "name": "Basel Medical Group",
+    "checkedAt": "2026-12-22T22:02:24.638862+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504474140",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504474140",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4504474140",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504474140",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504474140",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.4453596135468,
+        "deferred": true
+      }
+    ]
   }
 }
