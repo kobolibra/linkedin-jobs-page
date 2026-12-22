@@ -2688,30 +2688,29 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-21T22:02:22.859834+00:00",
+    "checkedAt": "2026-12-22T04:02:35.261913+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
         "jobId": "4461013126",
-        "reason": "rate_limited",
+        "reason": "http_error",
         "stage": "job"
-      }
-    ],
-    "httpRetries": [
+      },
       {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461013126",
-        "status": 429,
-        "contentType": "text/html",
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
-        "waitSeconds": 60.26997027623944,
-        "deferred": true
+        "jobId": "4461002131",
+        "reason": "http_error",
+        "stage": "job"
       }
     ]
   },
@@ -5399,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-21T16:02:14.657216+00:00",
+    "checkedAt": "2026-12-22T04:02:32.338444+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15844,5 +15843,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQFsCw5GbbmrNg/company-logo_100_100/company-logo_100_100/0/1729083718933/genesys_logo?e=2147483647&v=beta&t=GWgtTq5z9uy_cJ7oXFhEsLIkIAuVF1djN2b8P697wu8",
     "companyUrl": "https://www.linkedin.com/company/genesys",
     "sourceJobId": "4503669652"
+  },
+  "carmen century investment limited (hkex: 00612)": {
+    "name": "Carmen Century Investment Limited (HKEX: 00612)",
+    "checkedAt": "2026-12-22T04:02:28.036604+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "09b3abcb6e4779b5cc753e47.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGGRv18gTQsSw/company-logo_100_100/B56aKYjuG6HoAM-/0/1797855830658?e=2147483647&v=beta&t=JGkDOTMmmQrJTAdSIJkYBNIJsZ5ire7F5v4ht5A0MpY",
+    "companyUrl": "https://hk.linkedin.com/company/carmen-century-investment-limited",
+    "sourceJobId": "4504004373"
+  },
+  "gold standard": {
+    "name": "Gold Standard",
+    "checkedAt": "2026-12-22T04:02:29.358926+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "0025207e8bc55fade5f1acb2.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQGF8EZ9BLarig/company-logo_100_100/company-logo_100_100/0/1631349947815?e=2147483647&v=beta&t=VJ-OyNQEARiY6e4yfqNeAqXUS5rhrLdyN-8pREShnS0",
+    "companyUrl": "https://ch.linkedin.com/company/gold-standard",
+    "sourceJobId": "4496776225"
   }
 }
