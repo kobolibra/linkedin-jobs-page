@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "classificationCommit": "b33edbb16db3cf109e82dd118f8070a95cded9a0",
+  "classificationCommit": "5f9d1a04292dba2f72785947b8a9cb3c94e29486",
   "inputs": {
     "data/n8n/rss-latest.json": "d0665c3402f74e10f207dfeac15245293da84e330f5733353175a2454813f1a5",
-    "reports/cumulative-target-companies.tsv": "b8f9132a107f67dc9bdf1d45f144663cc5eff8c5031547feb8faf0b024c53d9d",
-    "financial_blacklist.json": "73816d35feed1428039d0c57cdf731d56360eaa7985c7a6529b68313cdee774e",
+    "reports/cumulative-target-companies.tsv": "b850869f387d966dc3be03634f6741474922dc4a789b2c907940138a3eab14dc",
+    "financial_blacklist.json": "296a1ae2b81bc5fe4fa6482c5684dd51e32b86f192bd56076fc829f1720576a9",
     "scripts/jobspy/reconcile_full_snapshots.py": "5957145fe71036619172abddfbf44ce0cabac7fe7b6011290bdbceef161ffede",
     "scripts/jobspy/merge_n8n_incremental.py": "e4d28d9be9854f17f172bd6a96cf06b33778547e0933dd5db209af399d921fc4",
     "scripts/jobspy/cross_id_reposts.py": "59203eb37e9a5f1cfa7a2e3469b32ca449d2b7445346832a41046ea29ea5a5be",
