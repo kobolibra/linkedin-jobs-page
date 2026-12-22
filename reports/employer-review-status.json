@@ -6,230 +6,17 @@
     "indexJobs": 16630,
     "websiteJobs": 6164,
     "trackedCompanies": 513,
-    "reviewQueue": 8,
-    "deferredCompanies": 8,
+    "reviewQueue": 0,
+    "deferredCompanies": 9,
     "deferredByStatus": {
-      "inconclusive": 8
+      "inconclusive": 9
     },
-    "queueByStatus": {
-      "not_started": 8
-    },
-    "queueBySource": {
-      "unlisted": 8
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Beame",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-22",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-22",
-      "observedJobIds": [
-        "4504567742"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504567742"
-      ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
-    },
-    {
-      "company": "Beyondsoft Singapore",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-22",
-      "observedFirstOn": "2026-12-22",
-      "observedLastOn": "2026-12-22",
-      "observedJobIds": [
-        "4503660815"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503660815"
-      ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
-    },
-    {
-      "company": "Carmen Century Investment Limited (HKEX: 00612)",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-22",
-      "observedFirstOn": "2026-12-22",
-      "observedLastOn": "2026-12-22",
-      "observedJobIds": [
-        "4504004373"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504004373"
-      ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
-    },
-    {
-      "company": "Company Confidential",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-22",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-22",
-      "observedJobIds": [
-        "4503654758"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503654758"
-      ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
-    },
-    {
-      "company": "First Page",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-22",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-22",
-      "observedJobIds": [
-        "4504579306"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504579306"
-      ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
-    },
-    {
-      "company": "Genesys",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-22",
-      "observedFirstOn": "2026-12-22",
-      "observedLastOn": "2026-12-22",
-      "observedJobIds": [
-        "4503669652"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503669652"
-      ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
-    },
-    {
-      "company": "Gold Standard",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-22",
-      "observedFirstOn": "2026-12-22",
-      "observedLastOn": "2026-12-22",
-      "observedJobIds": [
-        "4496776225"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4496776225"
-      ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
-    },
-    {
-      "company": "Oursky",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-22",
-      "observedFirstOn": "2026-12-21",
-      "observedLastOn": "2026-12-21",
-      "observedJobIds": [
-        "4503660122"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503660122"
-      ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -4194,20 +3981,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "牙科医疗（隐形牙套/口腔健康）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-22",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-22",
       "observedJobIds": [
         "4504567742"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504567742"
+      ],
       "candidateJobIds": [
         "4504567742"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "queries": [
+        "WebSearch: Beame company crypto payments Hong Kong what does Beame do",
+        "WebSearch: mybeame Beame Medical Technology Hong Kong dental aligners company"
+      ],
+      "lastReviewedOn": "2026-12-22",
+      "identityStatus": "confirmed",
+      "industry": "牙科医疗（隐形牙套/口腔健康）",
+      "industryEvidence": [
+        {
+          "url": "https://mybeame.com/",
+          "note": "官网确认 Beame（Beame Medical Technology）为香港牙科医疗品牌，主营透明牙箍/隐形牙套、口腔及睡眠呼吸健康服务，属医疗健康行业，非金融、金融科技或招聘服务。LinkedIn 主页 handle 为 mybeame，与官网一致。"
+        }
+      ]
     },
     {
       "company": "Beijing Foreign Enterprise Management Consultants Co.,Ltd.",
@@ -4379,20 +4181,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "信息技术服务（IT咨询与外包）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-22",
       "observedFirstOn": "2026-12-22",
       "observedLastOn": "2026-12-22",
       "observedJobIds": [
         "4503660815"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503660815"
+      ],
       "candidateJobIds": [
         "4503660815"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "queries": [
+        "WebSearch: Beyondsoft Singapore IT services consulting company"
+      ],
+      "lastReviewedOn": "2026-12-22",
+      "identityStatus": "confirmed",
+      "industry": "信息技术服务（IT咨询与外包）",
+      "industryEvidence": [
+        {
+          "url": "https://www.beyondsoftapac.com/",
+          "note": "官网确认 Beyondsoft International (Singapore) Pte Ltd 为全球 IT 服务/咨询与外包公司，提供软件质量、测试、人员增补与 IT 外包等交付支持，属信息技术服务行业，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "BGC Group",
@@ -5552,21 +5368,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Carmen Century Investment Limited (HKEX: 00612)",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0828/2025082802678.pdf",
+          "reviewedOn": "2026-12-22",
+          "note": "港交所披露的未经审核中期业绩确认，Carmen Century Investment Limited（嘉文世纪投资有限公司，股份代号 00612）及其附属公司主要业务为投资上市及非上市证券，属投资控股/金融服务类公司，自营业务招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-22",
       "observedFirstOn": "2026-12-22",
       "observedLastOn": "2026-12-22",
       "observedJobIds": [
         "4504004373"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504004373"
+      ],
       "candidateJobIds": [
         "4504004373"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "queries": [
+        "WebSearch: Carmen Century Investment Limited HKEX 00612 company business"
+      ],
+      "lastReviewedOn": "2026-12-22",
+      "identityStatus": "confirmed",
+      "industry": "投资控股（证券投资）",
+      "industryEvidence": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0828/2025082802678.pdf",
+          "note": "港交所披露的未经审核中期业绩确认，Carmen Century Investment Limited（嘉文世纪投资有限公司，股份代号 00612）及其附属公司主要业务为投资上市及非上市证券，属投资控股/金融服务类公司，自营业务招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Carmen Century Investment Limited (HKEX: 00612)",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0828/2025082802678.pdf",
+          "reviewedOn": "2026-12-22",
+          "note": "港交所披露的未经审核中期业绩确认，Carmen Century Investment Limited（嘉文世纪投资有限公司，股份代号 00612）及其附属公司主要业务为投资上市及非上市证券，属投资控股/金融服务类公司，自营业务招聘。"
+        }
+      }
     },
     {
       "company": "Carrefour City",
@@ -6726,7 +6574,7 @@
       "indexNotCanonical": false,
       "existingRecord": null,
       "existingIndustry": null,
-      "investigationStatus": "not_started",
+      "investigationStatus": "inconclusive",
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-12-22",
       "observedFirstOn": "2026-12-21",
@@ -6734,11 +6582,18 @@
       "observedJobIds": [
         "4503654758"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503654758"
+      ],
       "candidateJobIds": [
         "4503654758"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "queries": [
+        "WebSearch: LinkedIn \"Company Confidential\" anonymous employer job posting meaning"
+      ],
+      "lastReviewedOn": "2026-12-22",
+      "remainingQuestion": "公司名为“Company Confidential”，属匿名/盲投雇主，招聘职位“Vice President, Technology and Operations”（新加坡）未披露真实雇主身份，无法确认实际招聘主体、主营业务与服务模式，故无法判定行业及 protect/delete。"
     },
     {
       "company": "Compass International Holdings",
@@ -9499,20 +9354,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "数字营销（SEO/数字营销代理）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-22",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-22",
       "observedJobIds": [
         "4504579306"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504579306"
+      ],
       "candidateJobIds": [
         "4504579306"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "queries": [
+        "WebSearch: First Page digital marketing agency Hong Kong SEO company"
+      ],
+      "lastReviewedOn": "2026-12-22",
+      "identityStatus": "confirmed",
+      "industry": "数字营销（SEO/数字营销代理）",
+      "industryEvidence": [
+        {
+          "url": "https://www.firstpage.hk/",
+          "note": "官网确认 First Page 为香港数字营销/SEO 代理机构，提供搜索引擎优化、内容营销、Google 广告等服务，属数字营销行业，非金融、金融科技或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "First Plus Asset Management",
@@ -10080,20 +9949,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "软件（云联络中心/客户体验）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-22",
       "observedFirstOn": "2026-12-22",
       "observedLastOn": "2026-12-22",
       "observedJobIds": [
         "4503669652"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503669652"
+      ],
       "candidateJobIds": [
         "4503669652"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "queries": [
+        "WebSearch: Genesys cloud contact center software company what does Genesys do"
+      ],
+      "lastReviewedOn": "2026-12-22",
+      "identityStatus": "confirmed",
+      "industry": "软件（云联络中心/客户体验）",
+      "industryEvidence": [
+        {
+          "url": "https://www.genesys.com/",
+          "note": "官网确认 Genesys 为企业级云联络中心与客户体验（CX）软件公司，主营 Genesys Cloud 平台，属软件行业，非金融或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Genpact",
@@ -10428,20 +10311,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "碳信用认证/可持续发展（非营利组织）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-22",
       "observedFirstOn": "2026-12-22",
       "observedLastOn": "2026-12-22",
       "observedJobIds": [
         "4496776225"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4496776225"
+      ],
       "candidateJobIds": [
         "4496776225"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "queries": [
+        "WebSearch: Gold Standard carbon offset registry nonprofit organization what does it do",
+        "WebSearch: Gold Standard Singapore office carbon market Asia Head of Market Development"
+      ],
+      "lastReviewedOn": "2026-12-22",
+      "identityStatus": "confirmed",
+      "industry": "碳信用认证/可持续发展（非营利组织）",
+      "industryEvidence": [
+        {
+          "url": "https://goldstandard.org/",
+          "note": "官网确认 Gold Standard（Gold Standard Foundation）为瑞士非营利组织，运营高完整性碳信用认证与可持续发展标准，属碳信用认证/可持续发展行业，非金融或招聘服务公司。新加坡职位为其碳市场开发相关岗位。"
+        }
+      ]
     },
     {
       "company": "GoNetZero™",
@@ -17279,20 +17177,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "软件/应用开发（IT咨询与外包）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-22",
       "observedFirstOn": "2026-12-21",
       "observedLastOn": "2026-12-21",
       "observedJobIds": [
         "4503660122"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503660122"
+      ],
       "candidateJobIds": [
         "4503660122"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00"
+      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "queries": [
+        "WebSearch: Oursky Hong Kong software development company app development"
+      ],
+      "lastReviewedOn": "2026-12-22",
+      "identityStatus": "confirmed",
+      "industry": "软件/应用开发（IT咨询与外包）",
+      "industryEvidence": [
+        {
+          "url": "https://www.oursky.com/",
+          "note": "官网确认 Oursky 为香港软件开发公司，为客户端到端开发网页、移动应用及原生软件，属软件开发/IT 咨询与外包行业，非金融、金融科技或招聘服务公司。"
+        }
+      ]
     },
     {
       "company": "Outset Global",
@@ -26295,5 +26207,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-22T04:06:03.884882+00:00"
+  "generatedAt": "2026-12-22T04:08:58.825211+00:00"
 }
