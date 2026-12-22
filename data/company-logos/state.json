@@ -15888,5 +15888,34 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHZc210Xd5Zjg/company-logo_100_100/B4EZfKb4UNG4AQ-/0/1751447996124/kering_logo?e=2147483647&v=beta&t=lQBtPWwJLlD-CkNL-RZgyee81mU1tPMCzQot2ShuixA",
     "companyUrl": "https://fr.linkedin.com/company/kering",
     "sourceJobId": "4504432796"
+  },
+  "acciona": {
+    "name": "ACCIONA",
+    "checkedAt": "2026-12-22T16:02:40.861685+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504423032",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504423032",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4504423032",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504423032",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504423032",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.206966578220054,
+        "deferred": true
+      }
+    ]
   }
 }
