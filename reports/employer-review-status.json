@@ -1,22 +1,271 @@
 {
   "version": 1,
-  "sourceCommit": "efc57ec708073600de22d33522e8f0b0c3aaebe9",
+  "sourceCommit": "ced0fd5a386318bd6dbb34915e10179b20845c6d",
   "summary": {
-    "canonicalJobs": 16630,
-    "indexJobs": 16630,
-    "websiteJobs": 6164,
-    "trackedCompanies": 513,
-    "reviewQueue": 0,
+    "canonicalJobs": 16707,
+    "indexJobs": 16707,
+    "websiteJobs": 6135,
+    "trackedCompanies": 522,
+    "reviewQueue": 9,
     "deferredCompanies": 9,
     "deferredByStatus": {
       "inconclusive": 9
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 9
+    },
+    "queueBySource": {
+      "unlisted": 9
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "百瑞信托",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 6,
+      "websiteJobsForKey": 6,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4503545999",
+        "4503556610",
+        "4503557574",
+        "4503558551",
+        "4503565190",
+        "4503565195"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503545999",
+        "4503556610",
+        "4503557574",
+        "4503558551",
+        "4503565190",
+        "4503565195"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
+      "company": "ACCIONA",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504423032"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504423032"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
+      "company": "Basel Medical Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504474140"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504474140"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
+      "company": "Export Development Canada | Exportation et développement Canada",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4505446999"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4505446999"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
+      "company": "Kering",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-22",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504432796"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504432796"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
+      "company": "Prominence Investment Management",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504457804"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504457804"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
+      "company": "WeWork Greater China",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504645024"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504645024"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
+      "company": "上海嘉宝安石置业有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4503568136"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503568136"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
+      "company": "福建海西金融租赁有限责任公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4503552796"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503552796"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -310,6 +559,32 @@
           "jobStatus": "expired"
         }
       ]
+    },
+    {
+      "company": "ACCIONA",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504423032"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504423032"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
     },
     {
       "company": "Aceleradora Ágil",
@@ -1353,7 +1628,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -3928,6 +4203,32 @@
       }
     },
     {
+      "company": "Basel Medical Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504474140"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504474140"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
       "company": "BEA Union Investment 東亞聯豐",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -5617,7 +5918,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -6565,11 +6866,14 @@
     {
       "company": "Company Confidential",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-22"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -6588,7 +6892,7 @@
       "candidateJobIds": [
         "4503654758"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Company Confidential\" anonymous employer job posting meaning"
       ],
@@ -8546,6 +8850,32 @@
       ]
     },
     {
+      "company": "Export Development Canada | Exportation et développement Canada",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4505446999"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4505446999"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
       "company": "FastCo",
       "sourceStatuses": [
         "resolved_observation",
@@ -10050,7 +10380,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -11387,7 +11717,7 @@
         "4500932288"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -13720,6 +14050,32 @@
           "note": "Official division forms part of Keppel's investment and asset-management platform, managing investment-grade real-estate assets; observed internal asset-operations role."
         }
       }
+    },
+    {
+      "company": "Kering",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-22",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504432796"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504432796"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
     },
     {
       "company": "King & Wood Mallesons",
@@ -18902,6 +19258,32 @@
       }
     },
     {
+      "company": "Prominence Investment Management",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504457804"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504457804"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
       "company": "Proof of Search",
       "sourceStatuses": [
         "resolved_observation",
@@ -23584,7 +23966,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -23621,7 +24003,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -24046,7 +24428,7 @@
         "4501781370"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -24447,6 +24829,32 @@
           "note": "Official firm describes executive search and leadership advisory across client sectors."
         }
       }
+    },
+    {
+      "company": "WeWork Greater China",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504645024"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504645024"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
     },
     {
       "company": "WilliamSELECT",
@@ -24974,6 +25382,32 @@
           "note": "Official Hong Kong firm describes wealth management and insurance-related services."
         }
       }
+    },
+    {
+      "company": "上海嘉宝安石置业有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4503568136"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503568136"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
     },
     {
       "company": "上海基煜基金销售有限公司",
@@ -25760,7 +26194,7 @@
         "4502809385"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-22T04:05:56.109356+00:00",
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
       "queries": [
         "派尔科技 公司 主营业务",
         "派尔科技 医疗健康 投融资 公司",
@@ -25974,6 +26408,68 @@
           "note": "狮桥集团官网确认其为商用车领域金融服务商，主营商用车融资租赁与贷款促成业务，围绕车辆新购、置换、营运等环节提供金融方案，为自营业务招聘。"
         }
       }
+    },
+    {
+      "company": "百瑞信托",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 6,
+      "websiteJobsForKey": 6,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4503545999",
+        "4503556610",
+        "4503557574",
+        "4503558551",
+        "4503565190",
+        "4503565195"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503545999",
+        "4503556610",
+        "4503557574",
+        "4503558551",
+        "4503565190",
+        "4503565195"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+    },
+    {
+      "company": "福建海西金融租赁有限责任公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-23",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4503552796"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503552796"
+      ],
+      "observationAt": "2026-12-23T04:06:00.867886+00:00"
     },
     {
       "company": "福瑞莱环保科技(深圳)股份有限公司",
@@ -26207,5 +26703,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-22T04:08:58.825211+00:00"
+  "generatedAt": "2026-12-23T04:06:10.022482+00:00"
 }
