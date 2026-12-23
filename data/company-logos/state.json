@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-23T16:02:40.555068+00:00",
+    "checkedAt": "2026-12-23T22:02:48.479246+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-23T16:02:45.473319+00:00",
+    "checkedAt": "2026-12-23T22:02:54.239092+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -16047,5 +16047,17 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHRaEIifYAS0w/company-logo_100_100/company-logo_100_100/0/1719256908825/comply365_logo?e=2147483647&v=beta&t=aGJMcUOelJFv5P-wBmdaqEPdwQZ-rhWQq1sS0rAHkAI",
     "companyUrl": "https://www.linkedin.com/company/comply365",
     "sourceJobId": "4503594982"
+  },
+  "xeneta": {
+    "name": "Xeneta",
+    "checkedAt": "2026-12-23T22:02:47.063831+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "93c09ae58ab03391eae49120.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQF1SbrOCJQukQ/company-logo_100_100/B4EaE_8pq3GoAM-/0/1792074226665/xeneta_as_logo?e=2147483647&v=beta&t=TQ7hBVXdHnSmsiI4i-1fGjmWo101axPSP3-TdgmviNs",
+    "companyUrl": "https://no.linkedin.com/company/xeneta-as",
+    "sourceJobId": "4503847442"
   }
 }
