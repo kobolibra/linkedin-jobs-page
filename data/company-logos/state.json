@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-23T10:02:19.745236+00:00",
+    "checkedAt": "2026-12-23T16:02:40.555068+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-23T10:02:25.576749+00:00",
+    "checkedAt": "2026-12-23T16:02:45.473319+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -16023,5 +16023,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQE2rrWYNjbqVw/company-logo_100_100/company-logo_100_100/0/1655803268416/verticalinstitute_logo?e=2147483647&v=beta&t=Idye4hWLK7ZVYGqenIXtxfsMVC6QdxoHDLgtr1Whtis",
     "companyUrl": "https://sg.linkedin.com/school/verticalinstitute/",
     "sourceJobId": "4504649955"
+  },
+  "batx.ai": {
+    "name": "batx.ai",
+    "checkedAt": "2026-12-23T16:02:35.174857+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "19a10c55c95af9b66662a0c5.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGsPRRcdh4cpg/company-logo_100_100/B56aKcvGR0KAAI-/0/1797925922272/batxai_logo?e=2147483647&v=beta&t=vinnJIb58-54VcCJVUps7p1lhoJ_Nlcy9F8havfAUTE",
+    "companyUrl": "https://hk.linkedin.com/company/batxai",
+    "sourceJobId": "4504672054"
+  },
+  "comply365": {
+    "name": "Comply365",
+    "checkedAt": "2026-12-23T16:02:36.479265+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "8ca74dc2da35fe7cfffaf345.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHRaEIifYAS0w/company-logo_100_100/company-logo_100_100/0/1719256908825/comply365_logo?e=2147483647&v=beta&t=aGJMcUOelJFv5P-wBmdaqEPdwQZ-rhWQq1sS0rAHkAI",
+    "companyUrl": "https://www.linkedin.com/company/comply365",
+    "sourceJobId": "4503594982"
   }
 }
