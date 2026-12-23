@@ -6,266 +6,17 @@
     "indexJobs": 16707,
     "websiteJobs": 6135,
     "trackedCompanies": 522,
-    "reviewQueue": 9,
+    "reviewQueue": 0,
     "deferredCompanies": 9,
     "deferredByStatus": {
       "inconclusive": 9
     },
-    "queueByStatus": {
-      "not_started": 9
-    },
-    "queueBySource": {
-      "unlisted": 9
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "百瑞信托",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 6,
-      "websiteJobsForKey": 6,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-23",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-23",
-      "observedJobIds": [
-        "4503545999",
-        "4503556610",
-        "4503557574",
-        "4503558551",
-        "4503565190",
-        "4503565195"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503545999",
-        "4503556610",
-        "4503557574",
-        "4503558551",
-        "4503565190",
-        "4503565195"
-      ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
-    },
-    {
-      "company": "ACCIONA",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-23",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-23",
-      "observedJobIds": [
-        "4504423032"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504423032"
-      ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
-    },
-    {
-      "company": "Basel Medical Group",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-23",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-23",
-      "observedJobIds": [
-        "4504474140"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504474140"
-      ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
-    },
-    {
-      "company": "Export Development Canada | Exportation et développement Canada",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-23",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-23",
-      "observedJobIds": [
-        "4505446999"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4505446999"
-      ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
-    },
-    {
-      "company": "Kering",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-23",
-      "observedFirstOn": "2026-12-22",
-      "observedLastOn": "2026-12-23",
-      "observedJobIds": [
-        "4504432796"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504432796"
-      ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
-    },
-    {
-      "company": "Prominence Investment Management",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-23",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-23",
-      "observedJobIds": [
-        "4504457804"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504457804"
-      ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
-    },
-    {
-      "company": "WeWork Greater China",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-23",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-23",
-      "observedJobIds": [
-        "4504645024"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504645024"
-      ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
-    },
-    {
-      "company": "上海嘉宝安石置业有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-23",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-23",
-      "observedJobIds": [
-        "4503568136"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503568136"
-      ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
-    },
-    {
-      "company": "福建海西金融租赁有限责任公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-23",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-23",
-      "observedJobIds": [
-        "4503552796"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503552796"
-      ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -571,20 +322,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "可再生能源与基础设施",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-23",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-23",
       "observedJobIds": [
         "4504423032"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504423032"
+      ],
       "candidateJobIds": [
         "4504423032"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "queries": [
+        "WebSearch: ACCIONA company main business infrastructure renewable energy"
+      ],
+      "lastReviewedOn": "2026-12-23",
+      "identityStatus": "confirmed",
+      "industry": "可再生能源与基础设施",
+      "industryEvidence": [
+        {
+          "url": "https://www.acciona.com/",
+          "note": "官网确认 ACCIONA 为全球可持续基础设施与可再生能源集团（风电、太阳能等开发运营），属非目标行业"
+        }
+      ]
     },
     {
       "company": "Aceleradora Ágil",
@@ -4213,20 +3978,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "医疗服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-23",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-23",
       "observedJobIds": [
         "4504474140"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504474140"
+      ],
       "candidateJobIds": [
         "4504474140"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "queries": [
+        "WebSearch: Basel Medical Group company main business"
+      ],
+      "lastReviewedOn": "2026-12-23",
+      "identityStatus": "confirmed",
+      "industry": "医疗服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2004489/000149315225008235/form424b4.htm",
+          "note": "SEC 招股文件确认 Basel Medical Group 为新加坡骨科/创伤/运动医学、神经外科、健康筛查等医疗服务供应商，属非目标行业"
+        }
+      ]
     },
     {
       "company": "BEA Union Investment 東亞聯豐",
@@ -8859,21 +8638,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Export Development Canada | Exportation et développement Canada",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://federal-organizations.canada.ca/profil.php?OrgID=EDC",
+          "reviewedOn": "2026-12-23",
+          "note": "加拿大政府机构档案确认 EDC 为加拿大官方出口信贷机构（Crown corporation），提供贸易融资与风险缓释等金融服务，自营招聘"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-23",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-23",
       "observedJobIds": [
         "4505446999"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4505446999"
+      ],
       "candidateJobIds": [
         "4505446999"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "queries": [
+        "WebSearch: Export Development Canada EDC export credit agency financial institution"
+      ],
+      "lastReviewedOn": "2026-12-23",
+      "identityStatus": "confirmed",
+      "industry": "出口信贷机构（金融机构）",
+      "industryEvidence": [
+        {
+          "url": "https://federal-organizations.canada.ca/profil.php?OrgID=EDC",
+          "note": "加拿大政府机构档案确认 EDC 为加拿大官方出口信贷机构（Crown corporation），提供贸易融资与风险缓释等金融服务，自营招聘"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Export Development Canada | Exportation et développement Canada",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://federal-organizations.canada.ca/profil.php?OrgID=EDC",
+          "reviewedOn": "2026-12-23",
+          "note": "加拿大政府机构档案确认 EDC 为加拿大官方出口信贷机构（Crown corporation），提供贸易融资与风险缓释等金融服务，自营招聘"
+        }
+      }
     },
     {
       "company": "FastCo",
@@ -14062,20 +13873,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "奢侈品",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-23",
       "observedFirstOn": "2026-12-22",
       "observedLastOn": "2026-12-23",
       "observedJobIds": [
         "4504432796"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504432796"
+      ],
       "candidateJobIds": [
         "4504432796"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "queries": [
+        "WebSearch: Kering group luxury goods company main business"
+      ],
+      "lastReviewedOn": "2026-12-23",
+      "identityStatus": "confirmed",
+      "industry": "奢侈品",
+      "industryEvidence": [
+        {
+          "url": "https://www.kering.com/",
+          "note": "官网确认 Kering 为全球奢侈品集团，旗下含 Gucci、Saint Laurent、Bottega Veneta 等品牌，属非目标行业"
+        }
+      ]
     },
     {
       "company": "King & Wood Mallesons",
@@ -19267,21 +19092,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Prominence Investment Management",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://en.prominenceim.com/",
+          "reviewedOn": "2026-12-23",
+          "note": "官网确认 Prominence Investment Management Limited 为投资/资产管理公司，设首席投资官与投研团队，提供全球股票宏观、特殊机会等投资策略，自营招聘"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-23",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-23",
       "observedJobIds": [
         "4504457804"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504457804"
+      ],
       "candidateJobIds": [
         "4504457804"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "queries": [
+        "WebSearch: Prominence Investment Management company asset management Hong Kong",
+        "WebFetch: https://en.prominenceim.com/"
+      ],
+      "lastReviewedOn": "2026-12-23",
+      "identityStatus": "confirmed",
+      "industry": "资产管理",
+      "industryEvidence": [
+        {
+          "url": "https://en.prominenceim.com/",
+          "note": "官网确认 Prominence Investment Management Limited 为投资/资产管理公司，设首席投资官与投研团队，提供全球股票宏观、特殊机会等投资策略，自营招聘"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Prominence Investment Management",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://en.prominenceim.com/",
+          "reviewedOn": "2026-12-23",
+          "note": "官网确认 Prominence Investment Management Limited 为投资/资产管理公司，设首席投资官与投研团队，提供全球股票宏观、特殊机会等投资策略，自营招聘"
+        }
+      }
     },
     {
       "company": "Proof of Search",
@@ -24841,20 +24699,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "灵活办公空间（共享办公）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-23",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-23",
       "observedJobIds": [
         "4504645024"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504645024"
+      ],
       "candidateJobIds": [
         "4504645024"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "queries": [
+        "WebSearch: WeWork Greater China company coworking space business"
+      ],
+      "lastReviewedOn": "2026-12-23",
+      "identityStatus": "confirmed",
+      "industry": "灵活办公空间（共享办公）",
+      "industryEvidence": [
+        {
+          "url": "https://www.wework.cn/en-US/what-is-wework/",
+          "note": "官网确认 WeWork 为大中华区灵活办公/共享办公空间运营商（12城市近70社区），属办公空间服务，非目标行业"
+        }
+      ]
     },
     {
       "company": "WilliamSELECT",
@@ -25394,20 +25266,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "房地产",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-23",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-23",
       "observedJobIds": [
         "4503568136"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503568136"
+      ],
       "candidateJobIds": [
         "4503568136"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "queries": [
+        "WebSearch: 上海嘉宝安石置业有限公司 主营业务 房地产"
+      ],
+      "lastReviewedOn": "2026-12-23",
+      "identityStatus": "confirmed",
+      "industry": "房地产",
+      "industryEvidence": [
+        {
+          "url": "https://paper.cnstock.com/html/2020-09/22/content_1373643.htm",
+          "note": "上海证券报公告确认其为商业地产开发、销售、租赁及物业管理公司（光大嘉宝子公司），属房地产行业"
+        }
+      ]
     },
     {
       "company": "上海基煜基金销售有限公司",
@@ -26419,10 +26305,18 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "百瑞信托",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.brxt.net/",
+          "reviewedOn": "2026-12-23",
+          "note": "官网确认百瑞信托为经中国银保监会批准设立的非银行金融机构（信托公司），销售集合资金信托计划等信托产品，自营招聘"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-23",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-23",
@@ -26434,7 +26328,14 @@
         "4503565190",
         "4503565195"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503545999",
+        "4503556610",
+        "4503557574",
+        "4503558551",
+        "4503565190",
+        "4503565195"
+      ],
       "candidateJobIds": [
         "4503545999",
         "4503556610",
@@ -26443,7 +26344,30 @@
         "4503565190",
         "4503565195"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "queries": [
+        "WebSearch: 百瑞信托 公司 主营业务 官网",
+        "WebFetch: https://www.brxt.net/"
+      ],
+      "lastReviewedOn": "2026-12-23",
+      "identityStatus": "confirmed",
+      "industry": "信托",
+      "industryEvidence": [
+        {
+          "url": "https://www.brxt.net/",
+          "note": "官网确认百瑞信托为经中国银保监会批准设立的非银行金融机构（信托公司），销售集合资金信托计划等信托产品，自营招聘"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "百瑞信托",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.brxt.net/",
+          "reviewedOn": "2026-12-23",
+          "note": "官网确认百瑞信托为经中国银保监会批准设立的非银行金融机构（信托公司），销售集合资金信托计划等信托产品，自营招聘"
+        }
+      }
     },
     {
       "company": "福建海西金融租赁有限责任公司",
@@ -26455,21 +26379,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "福建海西金融租赁有限责任公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.qixin.com/company/e479f9f2-460b-4bc5-90a4-eaf32fe141ea?tab=related",
+          "reviewedOn": "2026-12-23",
+          "note": "启信宝工商信息确认其为经中国银保监会批准、由厦门银行发起控股的金融租赁公司，持有福建省首张金融租赁牌照，属金融机构，自营招聘"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-23",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-23",
       "observedJobIds": [
         "4503552796"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503552796"
+      ],
       "candidateJobIds": [
         "4503552796"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00"
+      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "queries": [
+        "WebSearch: 福建海西金融租赁有限责任公司 主营业务 金融租赁"
+      ],
+      "lastReviewedOn": "2026-12-23",
+      "identityStatus": "confirmed",
+      "industry": "金融租赁",
+      "industryEvidence": [
+        {
+          "url": "https://www.qixin.com/company/e479f9f2-460b-4bc5-90a4-eaf32fe141ea?tab=related",
+          "note": "启信宝工商信息确认其为经中国银保监会批准、由厦门银行发起控股的金融租赁公司，持有福建省首张金融租赁牌照，属金融机构，自营招聘"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "福建海西金融租赁有限责任公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.qixin.com/company/e479f9f2-460b-4bc5-90a4-eaf32fe141ea?tab=related",
+          "reviewedOn": "2026-12-23",
+          "note": "启信宝工商信息确认其为经中国银保监会批准、由厦门银行发起控股的金融租赁公司，持有福建省首张金融租赁牌照，属金融机构，自营招聘"
+        }
+      }
     },
     {
       "company": "福瑞莱环保科技(深圳)股份有限公司",
@@ -26703,5 +26659,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-23T04:06:10.022482+00:00"
+  "generatedAt": "2026-12-23T04:08:50.396013+00:00"
 }
