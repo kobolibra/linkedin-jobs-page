@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-22T04:09:51.894211+00:00",
+    "checkedAt": "2026-12-23T04:02:20.736503+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,30 +5398,21 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-22T10:02:13.431013+00:00",
+    "checkedAt": "2026-12-23T04:02:26.731768+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
         "attempt": 1,
         "jobId": "4467705418",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 62.50134223586423,
-        "deferred": true
+        "reason": "no_employer",
+        "stage": "job",
+        "observedName": "",
+        "companyUrl": ""
       }
     ]
   },
@@ -15891,60 +15882,98 @@
   },
   "acciona": {
     "name": "ACCIONA",
-    "checkedAt": "2026-12-22T16:02:40.861685+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-23T04:02:29.828746+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504423032",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504423032",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4504423032",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504423032",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504423032",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 60.206966578220054,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "384bebdec95be3868b02f3fb.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQGoNGuxWnH3Qg/company-logo_100_100/company-logo_100_100/0/1730799749003/acciona_logo?e=2147483647&v=beta&t=YcRt3IGhvi43pUF4NyTCOOI-KO9Iw_Nold1zP3TxDL0",
+    "companyUrl": "https://es.linkedin.com/company/acciona",
+    "sourceJobId": "4504423032"
   },
   "basel medical group": {
     "name": "Basel Medical Group",
-    "checkedAt": "2026-12-22T22:02:24.638862+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-23T04:02:32.791081+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504474140",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504474140",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4504474140",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504474140",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504474140",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 60.4453596135468,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "2129d38094eb2e50dc895be6.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQGb0zomFUKAwQ/company-logo_100_100/company-logo_100_100/0/1732323999253?e=2147483647&v=beta&t=jTptiCJ38XN1WF6FlkaoxW2pdoXU7-12TH6hxvs59k4",
+    "companyUrl": "https://sg.linkedin.com/company/basel-medical-group",
+    "sourceJobId": "4504474140"
+  },
+  "export development canada | exportation et développement canada": {
+    "name": "Export Development Canada | Exportation et développement Canada",
+    "checkedAt": "2026-12-23T04:02:05.969383+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "86285b552aa39c28cda71664.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQG4Ae299B-LBA/company-logo_100_100/company-logo_100_100/0/1630633940828/export_development_canada_logo?e=2147483647&v=beta&t=u1yfJzDHoJU7Mo_7Zpwc__8KQY1gT3dsVVwMRw3Wajw",
+    "companyUrl": "https://ca.linkedin.com/company/export-development-canada",
+    "sourceJobId": "4505446999"
+  },
+  "prominence investment management": {
+    "name": "Prominence Investment Management",
+    "checkedAt": "2026-12-23T04:02:07.057403+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "9b1a4519f8ab80938c56c696.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHlxFnrG56xPA/company-logo_100_100/B56aKT9UfSKAAI-/0/1797778655390/prominence_investment_management_logo?e=2147483647&v=beta&t=eyuCZEB99-mr2aIJ0rEz1pbAxERBDizddw3njmCiVPk",
+    "companyUrl": "https://www.linkedin.com/company/prominence-investment-management",
+    "sourceJobId": "4504457804"
+  },
+  "wework greater china": {
+    "name": "WeWork Greater China",
+    "checkedAt": "2026-12-23T04:02:10.105806+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "ff7ebaf78788450c3c7691a0.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQE43ebs9zg5Gw/company-logo_100_100/company-logo_100_100/0/1701249550071?e=2147483647&v=beta&t=pPlomNbhdWu5hRm6_HQNSbGJfxepVwxmWKcD9cYsq18",
+    "companyUrl": "https://hk.linkedin.com/company/wework-greater-china",
+    "sourceJobId": "4504645024"
+  },
+  "上海嘉宝安石置业有限公司": {
+    "name": "上海嘉宝安石置业有限公司",
+    "checkedAt": "2026-12-23T04:02:13.616327+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/%E4%B8%8A%E6%B5%B7%E5%98%89%E5%AE%9D%E5%AE%89%E7%9F%B3%E7%BD%AE%E4%B8%9A%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4503568136"
+  },
+  "百瑞信托": {
+    "name": "百瑞信托",
+    "checkedAt": "2026-12-23T04:02:16.648768+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://cn.linkedin.com/company/%E7%99%BE%E7%91%9E%E4%BF%A1%E6%89%98",
+    "sourceJobId": "4503565190"
+  },
+  "福建海西金融租赁有限责任公司": {
+    "name": "福建海西金融租赁有限责任公司",
+    "checkedAt": "2026-12-23T04:02:17.752276+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/%E7%A6%8F%E5%BB%BA%E6%B5%B7%E8%A5%BF%E9%87%91%E8%9E%8D%E7%A7%9F%E8%B5%81%E6%9C%89%E9%99%90%E8%B4%A3%E4%BB%BB%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4503552796"
   }
 }
