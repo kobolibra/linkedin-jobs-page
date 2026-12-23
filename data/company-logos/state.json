@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-23T04:09:42.395344+00:00",
+    "checkedAt": "2026-12-23T10:02:19.745236+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-23T04:09:46.584154+00:00",
+    "checkedAt": "2026-12-23T10:02:25.576749+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -15975,5 +15975,53 @@
     "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
     "companyUrl": "https://www.linkedin.com/company/%E7%A6%8F%E5%BB%BA%E6%B5%B7%E8%A5%BF%E9%87%91%E8%9E%8D%E7%A7%9F%E8%B5%81%E6%9C%89%E9%99%90%E8%B4%A3%E4%BB%BB%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4503552796"
+  },
+  "coach": {
+    "name": "Coach",
+    "checkedAt": "2026-12-23T10:02:09.463676+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "d7431bf922346aab57da715f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQFElMalUv6_uw/company-logo_100_100/company-logo_100_100/0/1630591869017/coach_logo?e=2147483647&v=beta&t=xmBwR4R0TfAw-WPNdl3qLcBq8xyoV8vdMHro-gFfXkI",
+    "companyUrl": "https://www.linkedin.com/company/coach",
+    "sourceJobId": "4503575649"
+  },
+  "forestown": {
+    "name": "forestown",
+    "checkedAt": "2026-12-23T10:02:10.822027+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "1facedde4ffb164f7d7be9e9.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHf0-O18dY6kA/company-logo_100_100/company-logo_100_100/0/1686138943150/_logo?e=2147483647&v=beta&t=bCL3lK5kbeApbqvBEddRIJSatpeUOqGVuUSkPASkVR8",
+    "companyUrl": "https://www.linkedin.com/company/%E7%A6%8F%E7%9D%BF%E6%80%9D%E7%89%B9%E5%9B%BD%E9%99%85%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4504659383"
+  },
+  "hello health group": {
+    "name": "Hello Health Group",
+    "checkedAt": "2026-12-23T10:02:13.733606+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "c92d67b4290de783349d62d5.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQHCvmMinm1xCw/company-logo_100_100/B56Z5U5kh7IQAI-/0/1779540839014?e=2147483647&v=beta&t=0moOjaAASEbfG5SsTNiQDEr02-6OfU5JckLB0YzRphs",
+    "companyUrl": "https://sg.linkedin.com/company/hello-health-group",
+    "sourceJobId": "4504643815"
+  },
+  "vertical institute": {
+    "name": "Vertical Institute",
+    "checkedAt": "2026-12-23T10:02:16.738328+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "d269dabfd2eea52158845594.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQE2rrWYNjbqVw/company-logo_100_100/company-logo_100_100/0/1655803268416/verticalinstitute_logo?e=2147483647&v=beta&t=Idye4hWLK7ZVYGqenIXtxfsMVC6QdxoHDLgtr1Whtis",
+    "companyUrl": "https://sg.linkedin.com/school/verticalinstitute/",
+    "sourceJobId": "4504649955"
   }
 }
