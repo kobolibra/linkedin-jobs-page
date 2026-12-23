@@ -6,7 +6,7 @@
   "branch": "main",
   "startedAt": "2026-12-23T04:05:59.152052+00:00",
   "codeCommit": "ced0fd5a386318bd6dbb34915e10179b20845c6d",
-  "dataCommit": "fc1d4609f6ddc341cbb4a4c5c8505ea40e1c9c64",
+  "dataCommit": "edb38a7bc1aba54fc606f70a608626da213b6b7f",
   "checkout": "/workspace/next-journey-runs/run.aoyd_zvn/repo",
   "pythonExecutable": "/root/.pyenv/versions/3.14.8/bin/python3",
   "events": [
@@ -38,6 +38,22 @@
       "argumentsSha256": "960095562217394f4c2a539a3f893eb52e5c5194b9257d63e7275d8dbd98903a",
       "exitCode": 0,
       "finishedAt": "2026-12-23T04:06:17.061492+00:00"
+    },
+    {
+      "step": "apply-review",
+      "startedAt": "2026-12-23T04:08:41.408872+00:00",
+      "dataCommit": "fc1d4609f6ddc341cbb4a4c5c8505ea40e1c9c64",
+      "executable": "/root/.pyenv/versions/3.14.8/bin/python3",
+      "script": "/workspace/next-journey-runs/run.aoyd_zvn/repo/scripts/apply_company_review.py",
+      "argumentFlags": [
+        "--queue",
+        "--code-commit",
+        "--date",
+        "--results"
+      ],
+      "argumentsSha256": "efc5f9a677b4af7d907e9fcb1057c7f2efbbf0be7e168d0dd7acf3e2477d1bc1",
+      "exitCode": 0,
+      "finishedAt": "2026-12-23T04:08:57.360147+00:00"
     }
   ],
   "scripts": [
@@ -87,5 +103,7 @@
     }
   ],
   "preparedAt": "2026-12-23T04:06:19.305699+00:00",
-  "auditPublishedAt": "2026-12-23T04:06:19.444540+00:00"
+  "auditPublishedAt": "2026-12-23T04:09:08.194883+00:00",
+  "publicationState": "pending",
+  "finishedAt": "2026-12-23T04:09:08.153520+00:00"
 }
