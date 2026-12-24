@@ -40,10 +40,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  await page.evaluate(()=>AccountPreferences.toggleFavorite('ln:123456789'));await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));
  await one('.njw-saved-row').waitFor();await one('.njw-role-more summary').click();assert.equal(await one('.njw-role-more a').getAttribute('href'),jobs[0].link);await one('.njw-role-more button').click();await one('.njw-modal footer button').click();await one('.njw-stage').click();
  assert.equal(await page.locator('.ap-steps button').count(),6);assert.deepEqual(await page.locator('.ap-step-dot').allTextContents(),['1','2','3','4','5','6']);
+ assert.equal(await one('#ap-editor-title').textContent(),zh?'申请进展':'APPLICATION PROGRESS');
+ assert.equal(await one('.ap-steps [data-stage="first"] span:nth-child(2)').textContent(),zh?'一面':'1st Interview');
+ assert.equal(await one('.ap-outcomes [data-stage="no_response"]').textContent(),zh?'未回复':'No Response');
+ assert.equal(await one('.ap-role').textContent(),jobs[0].title);
  await one('.ap-steps [data-stage="applied"]').click();await one('.application-editor .ap-close').click();
  assert.match(await one('.njw-stage').textContent(),/Applied|已投递/);
- if(width<500){await tab('journey');assert.equal(await one('.njw-journey-totals dd').textContent(),'1');await one('.njw-body > .njw-primary').click();await one('dialog.application-journey[open] .ap-chart svg').waitFor();await one('.application-journey .ap-close').click();}
- else{await tab('journey');await one('dialog.application-journey[open] .ap-chart svg').waitFor();await one('.application-journey .ap-close').click();}
+ if(width<500){await tab('journey');assert.equal(await one('.njw-journey-totals dd').textContent(),'1');await one('.njw-body > .njw-primary').click();await one('dialog.application-journey[open] .ap-chart svg').waitFor();assert.equal(await one('#ap-journey-title').textContent(),zh?'申请历程':'Your application journey');assert.equal(await one('.ap-legend .ap-key-progress').textContent(),zh?'已投递':'Applied');assert.equal(await one('.ap-chart svg .ap-node[data-tone="applied"] .ap-node-label').textContent(),zh?'已投递':'Applied');await one('.application-journey .ap-close').click();}
+ else{await tab('journey');await one('dialog.application-journey[open] .ap-chart svg').waitFor();assert.equal(await one('#ap-journey-title').textContent(),zh?'申请历程':'Your application journey');assert.equal(await one('.ap-legend .ap-key-progress').textContent(),zh?'已投递':'Applied');assert.equal(await one('.ap-chart svg .ap-node[data-tone="applied"] .ap-node-label').textContent(),zh?'已投递':'Applied');await one('.application-journey .ap-close').click();}
  await tab('task');await one('.njw-body .njw-group button').click();await page.locator('.njw-editor input').nth(0).fill('Outside firm');await page.locator('.njw-editor input').nth(1).fill('Risk analyst');await one('.njw-editor button').click();
  assert.equal(await page.locator('.njw-body article').count(),1);
  let task=await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).find(r=>r.type==='task'));assert.equal(task.source,'outside');
