@@ -57,7 +57,7 @@ try{
    const total=isGuest?overview.total:totals[mode];
    await page.waitForFunction(({mode,total})=>document.documentElement.dataset.renderedEmployerMode===mode&&document.getElementById('stat-total')?.textContent.replace(/,/g,'')===String(total)&&typeof renderReady!=='undefined'&&renderReady,{mode,total},{timeout:30000});
    const expected=scoped(mode),expectedRows=isGuest?guest.jobs.filter(j=>mode==='full'||modeOf(j)===mode):expected;
-   const snapshot=await page.evaluate(()=>({rows:loadedJobs.length,direct:loadedJobs.filter(j=>j.employerType==='direct_employer').length,regions:Number(document.querySelector('#dist svg')?.dataset.finalTotal),bars:document.querySelectorAll('#spark .rhythm-bar').length,top:top50Rows.length,history:postingHistoryDaily,active:Number(document.getElementById('activeJobCount').textContent.replace(/,/g,''))}));
+   const snapshot=await page.evaluate(()=>({rows:loadedJobs.length,direct:loadedJobs.filter(j=>j.employerType==='direct_employer').length,regions:Number(document.querySelector('#dist svg')?.dataset.finalTotal),bars:document.querySelectorAll('#spark .rhythm-bar').length,top:top50Rows.length,topPainted:!!document.querySelector('#top50 svg,#top50 table'),cityPainted:!!document.querySelector('#cnCityMap svg'),marketView:document.getElementById('marketViews').dataset.marketView,span:document.querySelector('#marketWidthPeriods [aria-pressed=true]')?.dataset.span,breadthRegion:document.querySelector('#marketWidthRegions [aria-selected=true]')?.dataset.marketRegion,history:postingHistoryDaily,active:Number(document.getElementById('activeJobCount').textContent.replace(/,/g,''))}));
    assert.equal(snapshot.rows,expectedRows.length);
    assert.equal(snapshot.direct,expectedRows.filter(j=>j.employerType==='direct_employer').length);
    // The regional chart's calendar starts in 2026, but roles first recorded
@@ -66,7 +66,12 @@ try{
    const regional=expected.filter(j=>j.jobStatus!=='expired'&&['CN','HK','SG'].includes(j.location))
      .map(j=>dates.dayStart(dates.key(j.firstSeen))).filter(Number.isFinite).length;
    assert.equal(snapshot.regions,regional,'regional chart timeline population');
-   assert.equal(snapshot.top,isGuest?overview.total:totals[mode],'Top 30 input population');
+   if(isGuest){
+    assert.equal(snapshot.top,0,'anonymous viewers cannot build the signed-in Top 30 population');
+    assert.equal(snapshot.topPainted,false,'no hidden anonymous Top 30 chart or ledger');
+    assert.equal(snapshot.cityPainted,false,'no anonymous Citywalk map');
+    assert.deepEqual([snapshot.marketView,snapshot.span,snapshot.breadthRegion],['overview','1','all'],'each public mode keeps the static initial market view');
+   }else assert.equal(snapshot.top,totals[mode],'authenticated Top 30 input population');
    assert.equal(snapshot.bars,30);
    assert.deepEqual(snapshot.history,mode==='full'?index.postingHistoryDaily:index.postingHistoryDailyByMode[mode]);
    assert.equal(snapshot.active,total);
