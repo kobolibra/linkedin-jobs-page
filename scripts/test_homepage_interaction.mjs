@@ -940,14 +940,26 @@ async function checkStickyEdges(page,engine,width){
  const probe=await page.evaluateHandle(y=>{
   const band=document.createElement('div');
   band.style.cssText='position:fixed;left:0;right:0;height:5px;background:magenta;z-index:1;pointer-events:none;top:'+y+'px';
-  document.body.append(band);
-  return band;
+  // Mark two independently measured DOM points, away from the tested row.
+  // This proves the CSS-pixel → screenshot-pixel transform in browsers with
+  // a native leading scrollbar gutter instead of assuming an x=0 origin.
+  const group=document.createElement('div');
+  group.append(band);document.body.append(group);
+  for(const [i,color] of ['rgb(31,241,227)','rgb(229,53,243)'].entries()){
+   const marker=document.createElement('div');marker.dataset.stickyCalibration=String(i);
+   marker.style.cssText='position:fixed;width:9px;height:9px;z-index:2147483647;pointer-events:none;background:'+color+';'+(i?'right:64px;bottom:12px':'left:64px;top:12px');
+   group.append(marker);
+  }
+  return group;
  },y);
  try{
   // Sample an uncut viewport in image coordinates. A cropped WebKit
   // capture can exclude the scrollbar and leave a transparent canvas tail.
+  const markers=await probe.evaluate(el=>[...el.querySelectorAll('[data-sticky-calibration]')].map(m=>{
+   const r=m.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};
+  }));
   const shot=await page.screenshot({path:resolve(out,engine+'-edge-probe-'+width+'.png')});
-  const pixels=await page.evaluate(async({data,box,y})=>{
+  const reading=await page.evaluate(async({data,box,y,markers})=>{
    const image=new Image();
    image.src='data:image/png;base64,'+data;
    await image.decode();
@@ -955,16 +967,32 @@ async function checkStickyEdges(page,engine,width){
    canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
    const ctx=canvas.getContext('2d');
    ctx.drawImage(image,0,0);
+   const imagePixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+   const centers=[[31,241,227],[229,53,243]].map(([r,g,b])=>{
+    let n=0,totalX=0,totalY=0;
+    for(let j=0;j<imagePixels.length;j+=4){
+     if(imagePixels[j]===r&&imagePixels[j+1]===g&&imagePixels[j+2]===b&&imagePixels[j+3]===255){
+      const pixel=j/4;n++;totalX+=pixel%canvas.width+.5;totalY+=Math.floor(pixel/canvas.width)+.5;
+     }
+    }
+    if(n<16)throw Error('Calibration marker not painted: '+JSON.stringify({r,g,b,n}));
+    return {x:totalX/n,y:totalY/n,n};
+   });
+   const sx=(centers[1].x-centers[0].x)/(markers[1].x-markers[0].x);
+   const sy=(centers[1].y-centers[0].y)/(markers[1].y-markers[0].y);
+   const ox=centers[0].x-sx*markers[0].x,oy=centers[0].y-sy*markers[0].y;
+   if(Math.abs(sx-canvas.width/box.vw)>.04||Math.abs(sy-canvas.height/box.vh)>.04||Math.abs(ox)>32||Math.abs(oy)>32)
+    throw Error('Unexpected screenshot transform '+JSON.stringify({sx,sy,ox,oy,markers,centers}));
    const colors=[];
-   const row=Math.floor((y+2)*canvas.height/box.vh);
+   const row=Math.floor((y+2)*sy+oy);
    for(let i=.5;i<12;i++)for(const pos of [box.left-i,box.right+i]){
-    const col=Math.floor(pos*canvas.width/box.vw);
+    const col=Math.floor(pos*sx+ox);
     if(col<0||col>=canvas.width)throw Error('Gutter outside viewport '+JSON.stringify(box));
     colors.push([...ctx.getImageData(col,row,1,1).data].join(','));
    }
-   return [...new Set(colors)];
-  },{data:shot.toString('base64'),box,y});
-  const paper=await page.locator('#roles').evaluate(e=>getComputedStyle(e).backgroundColor.match(/\d+/g).slice(0,3).join(',')+',255');assert.deepEqual(pixels,[paper],engine+' '+width+' sticky edges cover protruding rows');
+   return {colors:[...new Set(colors)],sx,sy,ox,oy,markers,centers,box,row};
+  },{data:shot.toString('base64'),box,y,markers});
+  const paper=await page.locator('#roles').evaluate(e=>getComputedStyle(e).backgroundColor.match(/\d+/g).slice(0,3).join(',')+',255');console.log('STICKY_CALIBRATION',engine,width,JSON.stringify(reading));assert.deepEqual(reading.colors,[paper],engine+' '+width+' sticky edges cover protruding rows');
  }finally{await probe.evaluate(el=>el.remove());await probe.dispose()}
 }
 
