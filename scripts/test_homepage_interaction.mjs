@@ -1369,7 +1369,7 @@ async function localizedSupportPages(browser,engine){
 }
 
 const engines=(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',');
-for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>engines.includes(name))){
+for(const [engine,type] of Object.entries({webkit,chromium}).filter(([name])=>engines.includes(name))){
  const browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  try{
   if(!process.env.ROLES_READER_ONLY)for(const width of [390,1280])await boardShortcuts(browser,engine,width);

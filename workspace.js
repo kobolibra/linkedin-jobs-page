@@ -297,7 +297,7 @@
  }
  window.addEventListener('popstate',()=>{if(modal.open&&modal.onclose)modal.close()});
  document.addEventListener('click',event=>{
-   const target=event.target.closest?.('#jobs .job-jd summary,#jobs .job-jd-toggle');
+   const target=event.target.closest?.('#jobs .job-jd:not([open]) summary');
    if(!target||event.target.closest('.job-jd-analytics')||event.defaultPrevented||!matchMedia('(min-width: 721px)').matches)return;
    const card=target.closest('.job');if(!card||!card.querySelector('.job-title'))return;
    event.preventDefault();event.stopImmediatePropagation();read(card,target);
