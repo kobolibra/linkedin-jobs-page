@@ -118,6 +118,7 @@ html:has(.njw-modal[open]){overflow:hidden;scrollbar-gutter:stable;padding-right
 .njw-exclusions{margin:12px 0;border-top:1px solid var(--line)}
 .njw-exclusions .njw-chip{margin:5px 5px 0 0}
 .njw-exclusions .njw-rules input{margin-bottom:6px}
+.njw-rule-group{margin-block:8px}.njw-rule-group small{display:block}
 .njw-editor .njw-check input{display:inline;width:18px;min-width:18px;height:18px;margin:0;padding:0}
 .job-action-sheet [data-original]{display:block;font-weight:600;color:var(--h-accent);padding:12px}
 .job-action-sheet .job-history-list{max-height:40dvh;overflow:auto}

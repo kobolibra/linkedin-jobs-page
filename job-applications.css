@@ -11,6 +11,8 @@
 .ap-journey-mark{display:block;width:22px;height:22px;flex:none;color:inherit}.account-panel .account-journey{display:flex;align-items:center;gap:10px}.account-journey .ap-journey-mark{width:20px;height:20px;color:var(--ap-blue)}
 .application-editor,.application-journey{box-sizing:border-box;color:var(--ink,#203343);background:var(--surface,#fafaf8);border:1px solid var(--line-strong,#d5d9dc);box-shadow:0 16px 64px #10263824;font-family:var(--sans,system-ui);padding:0}
 .application-editor{position:fixed;inset:auto;margin:0;border-radius:3px;padding:18px 20px;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;z-index:1002;overscroll-behavior:contain}
+/* A saved-role action opens a modal on desktop too. Centre it independently of breakpoint. */
+.application-editor.is-modal{inset:0;margin:auto;max-width:420px}
 .application-editor:not([open]),.application-journey:not([open]){display:none}
 .ap-editor-head,.ap-journey-head{display:flex;align-items:flex-start;gap:16px}.ap-editor-head>div,.ap-journey-head>div{flex:1;min-width:0}
 .ap-eyebrow{margin:0 0 10px;color:var(--ink-soft);font:600 10px/1.4 var(--sans,system-ui);letter-spacing:.15em}.ap-role{margin:0;font:600 16px/1.45 var(--sans,system-ui);overflow-wrap:anywhere}.ap-company{margin:4px 0 0;color:var(--ink-soft);font:400 12px/1.5 var(--sans,system-ui)}

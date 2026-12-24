@@ -1,7 +1,9 @@
 // Exercise the shipped UI with local synthetic accounts. Never contacts an identity provider.
-const assert=require('node:assert/strict'),fs=require('node:fs'),{chromium}=require('playwright-core');
+const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require('playwright-core');
 (async()=>{
- const browser=await chromium.launch({...process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{},args:['--no-sandbox']});
+ const engine=process.env.PERSONAL_BROWSER||'chromium';
+ if(!['chromium','webkit'].includes(engine))throw Error('Unsupported browser '+engine);
+ const browser=await engines[engine].launch(engine==='chromium'?{...process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{},args:['--no-sandbox']}:{});
  try{
  for(const [width,zh,dark] of [[1440,false,false],[390,true,true],[320,false,false]]){
  const page=await browser.newPage({viewport:{width,height:860},hasTouch:width<500});

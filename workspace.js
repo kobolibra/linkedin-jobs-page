@@ -274,12 +274,16 @@
    const flag=el('input'),label=el('label','njw-check');flag.type='checkbox';flag.checked=draft.activeOnly;
    label.append(flag,t('Active roles only','仅看有效职位'));flag.onchange=()=>{draft.activeOnly=flag.checked;update()};form.append(label);
    const compact=el('input'),density=el('label','njw-check');compact.type='checkbox';compact.checked=document.body.classList.contains('compact');density.append(compact,t('Compact list on this device','本机使用紧凑排列'));form.append(density);
-   const excluded=el('details','njw-exclusions'),caption=el('summary','',t('Persistent exclusions','长期屏蔽设置')+' · '+(blocked.size+blockedKw.size));excluded.append(caption,small(t('Account-wide. Changes to exclusions apply immediately; resetting filters leaves them intact.','随账号同步。修改屏蔽立即生效；重置筛选不会清除屏蔽。')));
+   const exclusionSummary=()=>t('Persistent exclusions','长期屏蔽设置')+' · '+t('Title rules','标题规则')+' '+blockedKw.size+' · '+t('Firms','机构')+' '+blocked.size;
+   const excluded=el('details','njw-exclusions'),caption=el('summary','',exclusionSummary());excluded.append(caption,small(t('Account-wide. Changes to exclusions apply immediately; resetting filters leaves them intact.','随账号同步。修改屏蔽立即生效；重置筛选不会清除屏蔽。')));
    function rules(){
      excluded.querySelector('.njw-rules')?.remove();const body=el('div','njw-rules'),input=el('input');input.type='text';input.maxLength=40;input.placeholder=t('Title word or phrase','职位名称中的词或短语');input.ariaLabel=input.placeholder;
-     const sync=()=>{renderKw();renderBlocked();apply();caption.textContent=t('Persistent exclusions','长期屏蔽设置')+' · '+(blocked.size+blockedKw.size);rules();update()};
+     const sync=()=>{renderKw();renderBlocked();apply();caption.textContent=exclusionSummary();rules();update()};
      body.append(small(t('English: intern matches a whole word; intern* also matches internship. Chinese text matches within a phrase.','英文按整词匹配：intern 不会屏蔽 international；intern* 才按前缀匹配。中文按连续字词匹配。')),input,button(t('Add exclusion','添加屏蔽词'),()=>{const v=input.value.trim().toLowerCase();if(!v)return;blockedKw.add(v);saveBlockedKw();sync()}));
-     for(const [set,save] of [[blockedKw,saveBlockedKw],[blocked,saveBlocked]])for(const v of set)body.append(button(v+' ×',()=>{set.delete(v);save();sync()},'njw-chip'));
+     for(const [set,save,name] of [[blockedKw,saveBlockedKw,t('Title rules','标题规则')],[blocked,saveBlocked,t('Blocked firms','已屏蔽机构')]]){
+       const group=el('div','njw-rule-group');group.append(small(name+' · '+set.size));
+       for(const v of set)group.append(button(v+' ×',()=>{set.delete(v);save();sync()},'njw-chip'));body.append(group);
+     }
      excluded.append(body);
    }
    rules();form.append(excluded);content.append(form);
@@ -496,7 +500,7 @@
      if(section!==category){section=category;content.append(el('h3','njw-section-name',section));}
      const box=el('article'),due=r.date&&r.date<=today&&!r.done;
      box.append(el('strong',due?'njw-due':'',r.done?t('Completed','已完成'):r.date||t('No date','未定日期')),
-       el('h3','',r.title),small(r.firm+' · '+(JobApplications.stages.find(x=>x[0]===r.stage)?.[1]||'')),el('p','njw-note',r.note),
+       el('h3','',r.title),small(r.firm+' · '+stageText(r.stage)),el('p','njw-note',r.note),
        group(button(r.done?t('Reopen','重新打开'):t('Done','完成'),()=>{write({...r,done:!r.done});dashboard('task')}),
          button(t('Edit','编辑'),()=>editTask(r)),button(t('Remove','移除'),()=>removeRow(r,'task'))));
      content.append(box);
@@ -506,7 +510,7 @@
    content.append(el('h3','',t('From saved roles','从已收藏职位添加')));
    if(!suggested.length)content.append(small(t('Save a role or add an outside application above.','先收藏职位，或在上方添加站外申请。')));
    for(const j of suggested){
-     const stage=states.get(j.id)?.s||'saved',label=JobApplications.stages.find(x=>x[0]===stage)?.[1]||'';
+     const stage=states.get(j.id)?.s||'saved',label=stageText(stage);
      content.append(button('+  '+j.comp+' · '+j.displayTitle+' — '+label,()=>editTask({title:j.displayTitle,firm:j.comp,stage,source:'role',job:j.id}),'njw-result'));
    }
  }

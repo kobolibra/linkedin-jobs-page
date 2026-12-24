@@ -103,6 +103,15 @@ async function waitScrollRest(page){
   };requestAnimationFrame(tick);
  }));
 }
+// On small member screens language is an account setting; exercise its visible entry point.
+async function switchLanguage(page){
+ const header=page.locator('#language');
+ if(await header.isVisible()){await header.click();return;}
+ const trigger=page.locator('.account-trigger');
+ if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();
+ await page.locator('.njw-settings button').first().click();
+ if(await trigger.getAttribute('aria-expanded')==='true')await trigger.click();
+}
 const tip=page=>page.evaluate(()=>{const t=document.querySelector('.viz-tip');if(!t||t.hidden)return null;const r=t.getBoundingClientRect();return {text:t.innerText,left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
 const inViewport=(box,width)=>box&&box.left>=0&&box.right<=width&&box.top>=0&&box.bottom<=900;
 
@@ -703,7 +712,7 @@ async function mobileDisclosure(browser,engine){
   assert.ok(await action.isVisible());
   for(const lang of ['en','zh','en']){
    const control=page.locator('#language');
-   if((await page.locator('html').getAttribute('lang')).split('-')[0]!==lang)await control.tap();
+   if((await page.locator('html').getAttribute('lang')).split('-')[0]!==lang)await switchLanguage(page);
    for(const w of [320,390,430]){
     await measure(w);
     const alignment=await action.evaluate(el=>{
@@ -1025,12 +1034,12 @@ async function boardShortcuts(browser,engine,width){
   if(width===390){
    const languageControl=page.locator('#language');
    assert.equal(await languageControl.textContent(),'EN');
-   await languageControl.tap();
+   await switchLanguage(page);
    assert.equal(await languageControl.textContent(),'简中');
    assert.match(await page.locator('#postingsTitle').textContent(),/新增发布/);
    assert.match(await page.locator('#kwToggle').innerText(),/屏蔽词/);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   await languageControl.tap();
+   await switchLanguage(page);
    assert.equal(await languageControl.textContent(),'EN');
    assert.equal((await page.locator('#kwToggle').innerText()).trim(),'Keywords');
   }
@@ -1206,7 +1215,7 @@ async function bilingualMasthead(browser,engine){
   const english=await read();
   assert.doesNotMatch(english.chart+english.visits,/[\p{Script=Han}]/u);
   assert.ok(english.gap>=15,engine+' English tablet headline crosses into coverage: '+JSON.stringify(english));
-  await page.locator('#language').click();
+  await switchLanguage(page);
   for(const width of [1024,1200,1280]){
    await page.setViewportSize({width,height:900});
    await page.evaluate(()=>document.fonts.ready);await settle(page);
@@ -1254,14 +1263,14 @@ async function localizedSavedAndExclusions(browser,engine){
   await saveList.click();
   await page.waitForFunction(()=>document.getElementById('deskContext').textContent==='1 listing · Saved roles');
   assert.equal((await badge.textContent()).trim(),'1 active role');
-  await page.locator('#language').click();
+  await switchLanguage(page);
   assert.equal(await summary.textContent(),'共 1 条 · 已收藏职位');
   assert.match(await kw.textContent(),/屏蔽词/);
-  await page.locator('#language').click();
+  await switchLanguage(page);
   assert.equal(await summary.textContent(),'1 listing · Saved roles');
   await saveList.click();
   await kw.click();
-  assert.equal(await page.locator('.kw-help').innerText(),'Hide jobs whose titles contain any of these keywords.');
+  assert.match(await page.locator('.kw-help').innerText(),/whole words: intern does not hide international.*intern\*/);
   const field=page.locator('#kwInput');
   await field.fill('hideable');await field.press('Enter');
   await page.waitForFunction(()=>listRuntime.view.rows.length===1&&!document.querySelector('#jobs .job-title').textContent.includes('Hideable'));
@@ -1348,11 +1357,11 @@ async function localizedSupportPages(browser,engine){
     await page.waitForFunction(()=>document.getElementById('signInTitle').textContent==='Welcome back');
     assert.equal(await page.locator('#authExistingName').innerText(),'Regression');
    }
-   await page.locator('#language').click();
+   await switchLanguage(page);
    assert.match(await page.title(),/[\p{Script=Han}]/u,path+' localized browser title');
    assert.equal(await page.locator('#language').innerText(),'简中');
    if(path==='/login.html')assert.equal(await page.locator('#signInTitle').innerText(),'欢迎回来');
-   await page.locator('#language').click();
+   await switchLanguage(page);
    assert.equal(await page.title(),title);
   }
   // Check rendered visibility: a component display rule can override [hidden].
@@ -1384,7 +1393,7 @@ async function localizedSupportPages(browser,engine){
   await page.locator('.reader-contents summary').click();
   await page.locator('.about-toc a[href="#deletion"]').click();
   assert.equal(await page.locator('.reader-contents').evaluate(n=>n.open),false);
-  await page.locator('#language').click();
+  await switchLanguage(page);
   assert.equal(await page.locator('#deletion-heading').innerText(),'账号删除');
   assert.ok((await page.locator('#deletion').innerText()).includes('留言是公开的'));
   const privateReads=[],posts=[];
@@ -1423,7 +1432,8 @@ async function reviewedJourney(browser,engine,width){
  const {page,context,errors,timing}=await open(browser,{width,touch:width<=720});
  try{
    const hero=page.locator('.njw-find input');await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
-   await page.locator('#empty.show').waitFor();await page.locator('.njw-save-here').click();
+   await page.locator('#empty.show').waitFor();
+   const save=page.locator('.njw-save-here');await save.scrollIntoViewIfNeeded();await waitScrollRest(page);await save.click();
    await page.locator('.njw-modal[open]').waitFor();await page.locator('.njw-close').click();
    await page.locator('#empty button').filter({hasText:/Clear query only|仅清除搜索词/}).click();assert.equal(await page.locator('#search').inputValue(),'');
    if(width<=720){
@@ -1481,7 +1491,7 @@ async function marketReview(browser,engine,width,theme){
   assert.deepEqual(await volume(),[...baseline].sort((a,b)=>a-b));
   assert.equal(await page.locator('#top50 th[data-key=total]').getAttribute('aria-sort'),'ascending');
   await view.click();assert.equal(await page.locator('#top50 .bubble-svg').isVisible(),true);
-  await page.locator('#language').click();
+  await switchLanguage(page);
   assert.match(await page.locator('#top50 .chart-view').textContent(),/榜单/);
   assert.match(await page.locator('#marketWidthLedger summary').textContent(),/机构/);
   await page.locator('#cnCityMapToggle').click();
