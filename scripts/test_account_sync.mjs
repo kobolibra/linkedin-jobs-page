@@ -241,3 +241,81 @@ test('workspace follows the account across devices, never imports unrelated loca
  b.sync.set('workspace','[]');await b.sync.flush();await a.sync.flush();
  assert.deepEqual(JSON.parse(a.sync.get('workspace')),[]);
 });
+
+// Exact alert acknowledgement is independent of firstSeen chronology or
+// publication order and uses the existing opaque workspace sync protocol.
+const alertAPI=(await import('../workspace.js')).default;
+const mockedAlert=(patch={})=>({id:'alert-test',type:'search',filter:{q:'analyst',mode:'full'},since:1000,...patch});
+const alertRole=(id,at,status='active')=>({id,coData:{date:at},status});
+const unread=(r,rows,values,canonical=id=>id)=>alertAPI.unseen(r,rows,alertAPI.read(values,canonical),Number,canonical).map(j=>j.id);
+test('late records remain unread after marking only the previous snapshot seen',()=>{
+ const r=mockedAlert(),values=[JSON.stringify(r)],a=alertRole('A',3000),b=alertRole('B',2000),c=alertRole('C',4000),same=alertRole('D',3000);
+ assert.deepEqual(unread(r,[a],values),['A']);
+ const result=alertAPI.acknowledge(values,r,[a,a]);assert.equal(result.count,1);
+ assert.deepEqual(unread(r,[a,b,c,same],result.values),['B','C','D']);
+ assert.equal(alertAPI.acknowledge(result.values,r,[a]).count,0);
+ // Old timestamp receipts do not identify IDs: conservatively show once
+ // rather than silently skip possibly never-displayed matches.
+ const legacy={...r,seenThrough:3500};assert.deepEqual(unread(legacy,[a,b], [JSON.stringify(legacy)]),['A','B']);
+});
+test('alert scope matrix and expansion preserve exact receipts, with no automatic history by default',()=>{
+ const rows=[alertRole('na',2000),alertRole('ha',500),alertRole('nc',2000,'expired'),alertRole('hc',500,'expired')];
+ const r=mockedAlert(),base=[JSON.stringify(r)];
+ for(const [history,closed,expected] of [[false,false,['na']],[true,false,['na','ha']],[false,true,['na','nc']],[true,true,['na','ha','nc','hc']]]){
+  assert.deepEqual(unread({...r,includeHistory:history,includeClosed:closed},rows,base),expected);
+ }
+ const a=alertAPI.acknowledge(base,r,[rows[0]]).values,expanded={...r,includeHistory:true,includeClosed:true};
+ const next=alertAPI.replace(a,expanded);
+ assert.deepEqual(unread(expanded,rows,next),['ha','nc','hc']);
+ const narrowed=alertAPI.replace(next,r);
+ assert.deepEqual(unread(r,rows,narrowed),[]);
+ const disabled=alertAPI.replace(narrowed,{...r,since:0});
+ assert.equal(alertAPI.read(disabled).total,0);
+ assert.equal(alertAPI.acknowledge(disabled,r,[rows[1]]).error,'stale');
+ const restarted={...expanded,since:3000},fresh=alertAPI.replace(disabled,restarted);
+ assert.deepEqual(unread(restarted,rows,fresh),['na','ha','nc','hc']);
+ const removed=alertAPI.replace(alertAPI.acknowledge(fresh,restarted,rows).values,restarted,true);
+ assert.deepEqual(removed,[]);
+ // Current mode is part of the generation; an acknowledgement in Full
+ // cannot accidentally consume Direct-mode matches.
+ const direct={...r,filter:{...r.filter,mode:'direct'}};
+ assert.deepEqual(unread(direct,rows,a),['na']);
+ assert.equal(alertAPI.acknowledge(a,direct,[rows[0]]).error,'stale');
+});
+test('receipt chunks remain bounded, idempotent and canonical-deduplicated for a full-size historical snapshot',()=>{
+ const r=mockedAlert({includeHistory:true,includeClosed:true}),base=[JSON.stringify(r)];
+ const rows=Array.from({length:16776},(_,i)=>alertRole('ln:'+String(4000000000+i),2000));
+ const first=alertAPI.acknowledge(base,r,rows);assert.equal(first.count,rows.length);
+ assert.ok(first.values.length>1&&first.values.every(raw=>new TextEncoder().encode(raw).length<=500&&raw.length<=500));
+ assert.equal(alertAPI.read(first.values).seen.get(alertAPI.generation(r)).size,rows.length);
+ assert.equal(unread(r,rows,first.values).length,0);
+ assert.deepEqual(alertAPI.acknowledge(first.values,r,rows).values,first.values);
+ const replacement=id=>id===rows[0].id?'ln:9999999999':id;
+ assert.deepEqual(unread(r,[alertRole('ln:9999999999',3000)],first.values,replacement),[]);
+ const huge=Array.from({length:50000},(_,i)=>alertRole('ln:'+String(5000000000+i),2000));
+ assert.equal(alertAPI.acknowledge(first.values,r,huge).error,'capacity');
+ assert.equal(alertAPI.acknowledge(first.values,r,[alertRole('x'.repeat(1000),2000)]).error,'tooLong');
+ assert.equal(unread(r,[huge[0]],first.values).length,1,'capacity refusal never hides undisplayed roles');
+});
+test('two devices union immutable alert receipts without moving since, and account-private removal cleans receipts',async()=>{
+ const f=fixture(),a=f.client(),b=f.client(),other=f.client('beta'),r=mockedAlert({includeHistory:true,includeClosed:true}),get=c=>JSON.parse(c.sync.get('workspace'));
+ a.sync.set('workspace',JSON.stringify([JSON.stringify(r)]));assert.ok(await a.sync.flush());assert.ok(await b.sync.flush());
+ const roles=[alertRole('A',2000),alertRole('B',1500),alertRole('C',2500,'expired')];
+ const aa=alertAPI.acknowledge(get(a),r,[roles[0]]),bb=alertAPI.acknowledge(get(b),r,[roles[1]]);
+ a.sync.set('workspace',JSON.stringify(aa.values));b.sync.set('workspace',JSON.stringify(bb.values));
+ assert.ok(await a.sync.flush());assert.ok(await b.sync.flush());assert.ok(await a.sync.flush());assert.ok(await other.sync.flush());
+ assert.deepEqual(unread(r,roles,get(a)),['C']);assert.deepEqual(unread(r,roles,get(b)),['C']);
+ assert.deepEqual(get(other),[]);assert.equal(get(a).map(JSON.parse).find(x=>x.type==='search').since,r.since);
+ b.sync.set('workspace',JSON.stringify(alertAPI.replace(get(b),r,true)));assert.ok(await b.sync.flush());assert.ok(await a.sync.flush());
+ assert.deepEqual(get(a),[]);assert.equal(alertAPI.acknowledge(get(a),r,roles).error,'stale');
+});
+test('a full-size historical acknowledgement round-trips through the real batched account sync',async()=>{
+ const f=fixture(),a=f.client(),b=f.client(),r=mockedAlert({includeHistory:true,includeClosed:true}),get=c=>JSON.parse(c.sync.get('workspace'));
+ const rows=Array.from({length:16776},(_,i)=>alertRole('ln:'+String(4000000000+i),i+1,i%2?'expired':'active'));
+ const plan=alertAPI.acknowledge([JSON.stringify(r)],r,rows);
+ assert.equal(plan.count,rows.length);assert.ok(plan.values.length>100);
+ a.sync.set('workspace',JSON.stringify(plan.values));assert.ok(await a.sync.flush(),'large receipts must satisfy 500 chars per item and bounded HTTP request bodies');
+ assert.ok(await b.sync.flush());assert.deepEqual(unread(r,rows,get(b)),[]);
+ assert.deepEqual(unread(r,[alertRole('ln:9999999999',100)],get(b)),['ln:9999999999']);
+ b.sync.set('workspace',JSON.stringify(alertAPI.replace(get(b),r,true)));assert.ok(await b.sync.flush());assert.ok(await a.sync.flush());assert.deepEqual(get(a),[]);
+});

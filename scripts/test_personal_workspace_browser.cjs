@@ -13,7 +13,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    title:title+' analyst',link:'https://www.linkedin.com/jobs/view/'+(123456789+i),company:'BNY',location:'HK',city:'Hong Kong',
    hasJd:true,firstSeen:new Date(since+(i%2?-1:1)*3600000).toISOString(),jobStatus:i<2?'active':'expired',employerType:'direct_employer'
  }));
- let guest=false;
+ let guest=false,version='a'.repeat(64);
  await page.route('**/*',async route=>{
    const req=route.request(),url=new URL(req.url()),p=url.pathname.slice(1)||'index.html';
    if(url.hostname!=='localhost')return route.abort();
@@ -24,8 +24,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
      const ops=req.postDataJSON().operations;for(const op of ops)entries.set(op.id,{...op,revision:entries.size+1});
      return route.fulfill({json:{userId:'test',acknowledged:ops.map(o=>o.id)}});
    }
-   if(p==='jobs-index.json')return route.fulfill({json:{jobs,employerModeSchema:1,dataVersion:'a'.repeat(64),updatedAt:new Date(now).toISOString()}});
-   if(p==='jobs-version.json'||p.startsWith('api/'))return route.fulfill({json:{}});
+   if(p==='jobs-index.json')return route.fulfill({json:{jobs,employerModeSchema:1,dataVersion:version,updatedAt:new Date(now).toISOString()}});
+   if(p==='jobs-version.json')return route.fulfill({json:{dataVersion:version}});
+   if(p.startsWith('api/'))return route.fulfill({json:{}});
    if(p.startsWith('jd-parts/'))return route.fulfill({json:{details:{'ln:123456789':{descriptionText:'Analyst responsibilities'}}}});
    if(p==='login')return route.fulfill({contentType:'text/html',body:fs.readFileSync('login.html','utf8')});
    if(p==='index.html'&&guest)return route.fulfill({contentType:'text/html',body:fs.readFileSync(p,'utf8').replace('<html ','<html data-auth-state="guest" ').replace(/<script src="\/guest-resume[^<]*<\/script>/,'')});
@@ -65,10 +66,31 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  await options(false,true);assert.equal(await count(),2);
  await options(true,true);assert.equal(await count(),4);
  await page.locator(q+' .njw-group').first().locator('button').click();assert.equal(await count(),0);
- await close();await page.evaluate(()=>{let all=AccountPreferences.snapshot().workspace.map(JSON.parse);let r=all.find(r=>r.id==='scoped-test');delete r.seenThrough;r.filter.activeOnly=true;AccountPreferences.set('workspace',JSON.stringify(all.map(v=>JSON.stringify(v))));window.dispatchEvent(new Event('njw-open-my-jobs'));});await tab('search');assert.equal(await count(),2);
+ assert.equal(await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).find(r=>r.type==='search').since),since);
+ await options(false,false);assert.equal(await count(),0);
+ await options(true,true);assert.equal(await count(),0);
+ if(width===320){
+   // Real reload into a later publication: B's firstSeen is older than
+   // already-acknowledged A; C's is later. Both remain unread.
+   await close();assert.ok(await page.evaluate(()=>AccountPreferences.flush()));
+   for(const [i,title,offset] of [[4,'Late B',.5],[5,'Late C',2]])jobs.push({...jobs[0],title:title+' analyst',link:'https://www.linkedin.com/jobs/view/'+(123456789+i),firstSeen:new Date(since+offset*3600000).toISOString()});
+   version='b'.repeat(64);await page.reload();
+   await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&listRuntime?.meta.some(j=>j.displayTitle==='Late B analyst'));
+   await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));await tab('search');
+   assert.equal(await count(),2);
+   assert.deepEqual((await page.locator(q+' .njw-result').allTextContents()).map(x=>x.match(/Late [BC]/)?.[0]).sort(),['Late B','Late C']);
+   await page.locator(q+' .njw-group').first().locator('button').click();assert.equal(await count(),0);
+ }
+ await page.locator(q+' .njw-group').last().locator('button').nth(1).click();
+ await one('.njw-check input').setChecked(false);await one('.njw-modal footer .njw-primary').click();assert.equal(await count(),0);
+ assert.equal(await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).filter(r=>r.type==='alertSeen').length),0);
+ await page.locator(q+' .njw-group').last().locator('button').nth(1).click();
+ await one('.njw-check input').setChecked(true);await page.locator('.njw-alert-options input').nth(0).setChecked(true);await page.locator('.njw-alert-options input').nth(1).setChecked(true);
+ await one('.njw-modal footer .njw-primary').click();assert.equal(await count(),width===320?6:4);
+ await close();await page.evaluate(()=>{let all=AccountPreferences.snapshot().workspace.map(JSON.parse);let r=all.find(r=>r.id==='scoped-test');r.filter.activeOnly=true;AccountPreferences.set('workspace',JSON.stringify(all.map(v=>JSON.stringify(v))));window.dispatchEvent(new Event('njw-open-my-jobs'));});await tab('search');assert.equal(await count(),width===320?4:2);
  if(width===1440){
  async function replaceFilter(patch){
-   await close();await page.evaluate(patch=>{const rows=AccountPreferences.snapshot().workspace.map(JSON.parse);let r=rows.find(r=>r.id==='scoped-test');Object.assign(r.filter,patch);delete r.seenThrough;AccountPreferences.set('workspace',JSON.stringify(rows.map(v=>JSON.stringify(v))));window.dispatchEvent(new Event('njw-open-my-jobs'));},patch);await tab('search');
+   await close();await page.evaluate(patch=>{const rows=AccountPreferences.snapshot().workspace.map(JSON.parse);let r=rows.find(r=>r.id==='scoped-test');Object.assign(r.filter,patch);AccountPreferences.set('workspace',JSON.stringify(rows.map(v=>JSON.stringify(v))));window.dispatchEvent(new Event('njw-open-my-jobs'));},patch);await tab('search');
  }
  await replaceFilter({activeOnly:false,favoriteOnly:true});assert.equal(await count(),1);
  await replaceFilter({favoriteOnly:false,age:'31+'});assert.equal(await count(),0);
