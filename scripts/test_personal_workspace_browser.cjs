@@ -20,7 +20,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    if(p==='auth/session')return route.fulfill(guest?{status:401,json:{}}:{json:{enabled:true,user:{id:'test',name:'Demo'},csrf:'demo'}});
    if(p==='auth/providers')return route.fulfill({json:{enabled:true,providers:['google']}});
    // Simulate a successful provider redirect locally, without starting OAuth.
-   if(p==='auth/start/google'){guest=false;return route.fulfill({status:302,headers:{location:'/'}});}
+   if(p==='auth/start/google'){guest=false;return route.fulfill({contentType:'text/html',body:'<!doctype html><script>location.replace("/")</script>'});}
    if(p==='auth/preferences'){
      if(req.method()==='GET')return route.fulfill({json:{userId:'test',cursor:entries.size,entries:[...entries.values()]}});
      const ops=req.postDataJSON().operations;for(const op of ops)entries.set(op.id,{...op,revision:entries.size+1});
