@@ -491,10 +491,13 @@
       visit.type='button';visit.dataset.sourceLanguage='';visit.onclick=()=>goRoles();
       head.append(visit);
       const firmCount=number(s.companies.get(id)?.size||0),share=s.mapped?pct(count/s.mapped):'—';
-      const ratio=number(count)+' / '+number(s.mapped);
-      const meta=html('p','cn-map-summary-meta',english?ratio+' mapped roles ('+share+') · '+firmCount+' institutions':ratio+' 条已定位职位（'+share+'） · '+firmCount+' 家机构');
+      const firms=html('p','cn-map-summary-firms',english?firmCount+' institutions':firmCount+' 家机构');
+      const meta=html('div','cn-map-summary-meta'),track=html('div','cn-map-share-track');
+      track.setAttribute('aria-hidden','true');track.append(html('i',''));
+      const ratio=english?number(count)+' of '+number(s.mapped)+' mapped roles':'已定位的 '+number(s.mapped)+' 个职位中有 '+number(count)+' 个';
+      meta.append(track,html('span','cn-map-share-ratio',ratio),html('strong','cn-map-share-pct',share));
       meta.style?.setProperty?.('--mapped-share',s.mapped?100*count/s.mapped+'%':'0%');
-      meta.dataset.sourceLanguage='';
+      firms.dataset.sourceLanguage='';meta.dataset.sourceLanguage='';
       const extra=html('details','cn-map-extra');extra.append(html('summary','',english?'City details':'城市统计明细'));
       const facts=html('dl','cn-map-detail-facts');
       const fact=(k,v)=>{const d=html('div','');d.append(html('dt','',k),html('dd','',v));facts.append(d);};
@@ -502,7 +505,7 @@
       const partners=[...(s.partners.get(id)||new Map())].sort((a,b)=>b[1]-a[1]);
       fact(english?'Shared cities':'跨城共享',partners.length?partners.map(([other,n])=>shortName(other)+' '+number(n)).join(' · '):(english?'None':'无'));
       extra.append(facts);
-      detail.replaceChildren(head,meta);method.querySelector('.cn-map-extra')?.remove();method.append(extra);
+      detail.replaceChildren(head,firms,meta);method.querySelector('.cn-map-extra')?.remove();method.append(extra);
       employers.replaceChildren();
       const all=[...(s.companyCounts.get(id)||new Map())].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
       all.forEach(([name,n],i)=>{

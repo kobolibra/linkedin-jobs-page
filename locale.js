@@ -221,6 +221,13 @@ Reconnect to sync changes before signing out.|尚有更改未同步，请恢复�
 Sign-out failed. Check your connection and try again.|退出失败，请检查网络后重试
 Could not load your account or page. Check your connection and try again.|账号或页面加载失败，请检查网络后重试。
 Reload|重新加载
+Track hiring in mainland China, Hong Kong and Singapore. Check availability on the original listing.|跟踪中国内地、香港和新加坡的招聘动态。请以原帖为准核实职位是否仍然开放。
+Saved roles and searches, hidden firms, blocked keywords, read status, application history, in-site alerts, followed firms, outside applications and notes.|收藏的职位与搜索、屏蔽的机构和关键词、已读状态、申请历程、站内提醒、关注的机构、站外申请和备注。
+Device|本机
+Theme and display density.|主题和显示密度。
+Pending changes sync on reconnect. Avoid sensitive details in notes.|恢复连接后自动同步待提交的更改。请勿在备注中填写敏感信息。
+Local records import once into the first account used. Accounts stay separate.|本地记录只会导入首次使用的账号。各账号的数据独立保存。
+/ PUBLIC FEEDBACK|/ 公开反馈
 Reload messages|重新加载留言
 Account|账号
 Saved roles, hidden organizations, excluded keywords, read status and application history are stored in your site account and synced across devices signed into that account. Saved searches, in-site alerts, followed firms, external applications and notes also sync. Alerts are in-site only. Avoid sensitive details in notes.|收藏、屏蔽机构与关键词、已读状态、申请历史、已存搜索、站内提醒、关注机构、站外申请及备注随同一账号跨设备同步。提醒仅在站内显示，备注请勿填写敏感信息。

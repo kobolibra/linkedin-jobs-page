@@ -9,6 +9,8 @@ import {chromium,webkit} from 'playwright';
 import {accountGate} from '../account-auth.mjs';
 import {publicPreviewPayload,previewData} from './guest_preview.mjs';
 import {windows} from './breadth_windows.mjs';
+import dates from '../calendar-date.js';
+import market from '../market-width.js';
 import {buildPublicAssets} from './public_assets.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -17,15 +19,28 @@ const assets=resolve(root,'public-assets');buildPublicAssets(root);
 const out=resolve(root,'artifacts/guest-market');mkdirSync(out,{recursive:true});
 const index=JSON.parse(readFileSync(resolve(root,'jobs-index.json'),'utf8'));
 const preview=publicPreviewPayload(previewData(index),index),breadth=windows(index);
+const lastDay=dates.key(index.updatedAt);
+const dayCounts=Array(market.FIRMS.length).fill(0);
+for(const job of index.jobs){
+ const firm=market.firmIndex(job.company);
+ if(firm>=0&&['CN','HK','SG'].includes(job.location)&&dates.key(job.firstSeen)===lastDay)dayCounts[firm]++;
+}
+// Keep deterministic positive and zero controls separate from the unmodified
+// canonical payload. The published day never rolls back to find a tile.
+const breadthProfiles=Object.fromEntries([['empty',0],['populated',2]].map(([key,n])=>{
+ const counts=Array(market.FIRMS.length).fill(0);counts[0]=n;
+ const marketBreadthBuckets=n?[['CN',market.FIRMS[0],lastDay,n,index.updatedAt]]:[];
+ return [key,{counts,preview:{...preview,previewOverview:{...preview.previewOverview,marketBreadthBuckets}}}];
+}));
 const html=readFileSync(resolve(assets,'index.html'),'utf8').replace(/<link\b[^>]*\brel=["'](?:preconnect|dns-prefetch)["'][^>]*>/gi,'');
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff':'font/woff','.woff2':'font/woff2','.ico':'image/x-icon'};
 const forbidden=/^\/(?:jobs-index\.json|jobs-version\.json|jobs-details\.json|jobs\.json|jd-parts\/|account-sync\.js|auth\/preferences|account-auth\.mjs|worker\.js)/;
 const atlas='/assets/maps/cn-cities.json',results=[],searchTips=[];
 const json=body=>new Response(JSON.stringify(body),{headers:{'content-type':'application/json'}});
-const readAsset=async request=>{
+const readAsset=async(request,guestPreview=preview)=>{
  const path=new URL(request.url).pathname;
  if(path==='/index.html')return new Response(html,{headers:{'content-type':'text/html; charset=utf-8'}});
- if(path==='/preview-index.json')return json(preview);
+ if(path==='/preview-index.json')return json(guestPreview);
  if(path==='/breadth.json')return json(breadth);
  const file=resolve(assets,'.'+decodeURIComponent(path));
  if(file.startsWith(assets+'/')&&existsSync(file)&&statSync(file).isFile())return new Response(readFileSync(file),{headers:{'content-type':mime[extname(file)]||'application/octet-stream'}});
@@ -76,7 +91,8 @@ async function closeLogin(page,mode='button'){
   assert.equal(await rawIntent(page),null,'dismissal consumes return-market intent');
  }finally{await receipt.dispose()}
 }
-async function mockBrowser(browser,{engine,width,queryOnly=false}){
+async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=null}){
+ const gateEnv=breadthProfile?{...env,ASSETS:{fetch:req=>readAsset(req,breadthProfiles[breadthProfile].preview)}}:env;
  const touch=width<721,height=touch?844:960;
  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:'en-GB',timezoneId:'Asia/Shanghai',colorScheme:'light',reducedMotion:'reduce',hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
  await context.addInitScript(()=>{localStorage.setItem('nj-language','en');localStorage.setItem('theme','light');localStorage.setItem('next-journey-charts-folded','1')});
@@ -103,7 +119,7 @@ async function mockBrowser(browser,{engine,width,queryOnly=false}){
   }
   if(!member){
    const input=new Request(req.url(),{method:req.method(),headers:await req.allHeaders()});
-   const gate=await accountGate(input,env);
+   const gate=await accountGate(input,gateEnv);
    assert.ok(gate?.response,'anonymous gate must decide '+path);
    return send(route,gate.response);
   }
@@ -131,8 +147,8 @@ async function mockBrowser(browser,{engine,width,queryOnly=false}){
   assert.deepEqual(errors,[],'no uncaught browser error');
  };
  try{
-  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.NJWRoute&&!!window.MarketViews&&document.querySelector('#dist svg')&&document.querySelector('#spark svg')&&document.querySelector('#marketWidthDate')?.getAttribute('aria-label'),null,{timeout:30000});
+  await page.goto(base+'/',{waitUntil:'domcontentloaded',timeout:60000});
+  await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.NJWRoute&&!!window.MarketViews&&document.querySelector('#dist svg')&&document.querySelector('#spark svg')&&document.querySelector('#marketWidthDate')?.getAttribute('aria-label'),null,{timeout:30000}).catch(async error=>{console.error('GUEST_MARKET_BOOT_FAILURE',JSON.stringify({errors,guestRequests,unapprovedExternal,state:await page.evaluate(()=>({title:document.title,url:location.href,state:document.documentElement.dataset.authState,route:!!window.NJWRoute,views:!!window.MarketViews,ready:typeof renderReady==='undefined'?null:renderReady,dist:!!document.querySelector('#dist svg'),spark:!!document.querySelector('#spark svg'),date:document.querySelector('#marketWidthDate')?.getAttribute('aria-label'),loading:document.readyState,resourceCount:performance.getEntriesByType('resource').length,heading:document.querySelector('h1')?.textContent}))}));throw error;});
   await page.evaluate(()=>document.fonts.ready);await settle(page);
   if(queryOnly){
    const physical=async target=>{await target.scrollIntoViewIfNeeded();await idleScroll(page);if(touch)await target.tap();else await target.click();};
@@ -203,7 +219,7 @@ async function mockBrowser(browser,{engine,width,queryOnly=false}){
    const result={engine,width,guestExampleVisible:true,guestHeaderRemoved:true,imePasteGated:true,cancelClears:true,returnedQuery:'intern*',memberExamples:true,privateRequests:0};searchTips.push(result);console.log('GUEST_SEARCH_TIPS_PASS',JSON.stringify(result));
    return;
   }
-  const initial=await snapshot(page);console.log('GUEST_MARKET_PHASE',engine,width,'static',initial.date);await page.screenshot({path:resolve(out,engine+'-'+width+'-guest-market.png'),fullPage:true,animations:'disabled'});
+  const initial=await snapshot(page);console.log('GUEST_MARKET_PHASE',engine,width,'static',initial.date);
   assert.equal(initial.guest,'guest');
   assert.ok(await page.locator('#marketCharts').isVisible(),'guest overview ignores stale chart-fold preference');
   assert.ok(await page.locator('#guestChartAccess').isVisible());
@@ -211,7 +227,14 @@ async function mockBrowser(browser,{engine,width,queryOnly=false}){
   assert.equal(initial.span,'1');assert.equal(initial.region,'all');
   assert.equal(initial.date,await page.evaluate(stamp=>JobDates.key(stamp),index.updatedAt),'latest observed day opens even when partial');
   assert.equal(initial.selectedStrip,'29');assert.ok(Number(initial.dist)>0&&initial.spark.length===30);
-  assert.ok(initial.tiles.length,'canonical latest-day fixture must expose a real firm tile');
+  const expected=breadthProfile?breadthProfiles[breadthProfile].counts:dayCounts;
+  const expectedTiles=expected.map((count,id)=>[id,count]).filter(([,count])=>count>0);
+  assert.deepEqual(initial.tiles.map(([id,count])=>[Number(id),Number(String(count).replaceAll(',',''))]).sort((a,b)=>a[0]-b[0]),
+   expectedTiles,'all and only positive firms have tiles with their exact counts');
+  assert.equal(Number(initial.count.replaceAll(',','')),expected.reduce((a,b)=>a+b,0));
+  assert.equal(Number(initial.firms),expectedTiles.length);
+  assert.equal(await page.locator('#marketWidthMap').getAttribute('data-empty'),String(!expectedTiles.length));
+  const marketTarget=expectedTiles.length?'#marketWidthMap .mw-tile':'#marketWidthMap';
   assert.equal(initial.topVisible,false);assert.equal(initial.cityVisible,false);assert.equal(initial.notesVisible,false);
   assert.equal(initial.ledger,false);assert.equal(initial.detail,false);assert.equal(initial.tooltip,false);
   const assertStatic=async label=>assert.deepEqual(await snapshot(page),initial,label+' cannot change the static guest chart');
@@ -240,12 +263,19 @@ async function mockBrowser(browser,{engine,width,queryOnly=false}){
    } else await target.click();
   };
   // Focus and hover must not inspect or mutate data before the user clicks.
-  for(const selector of ['#marketWidthMap .mw-tile','[data-locked-plot=dist]','[data-locked-plot=spark]']){
+  for(const selector of [marketTarget,'[data-locked-plot=dist]','[data-locked-plot=spark]']){
    const target=page.locator(selector).first();
    await target.evaluate(n=>{n.scrollIntoView({block:'center',behavior:'instant'});n.focus?.()});await settle(page);
    assert.equal(await modal(page).count(),0,'mere focus never starts sign-in');
    await assertStatic(selector+' focus');
    if(!touch){await click(selector,{mode:'hover'});await settle(page);assert.equal(await modal(page).count(),0,'mere hover never starts sign-in');await assertStatic(selector+' hover');}
+  }
+  if(breadthProfile){
+   await click(marketTarget);await modal(page).waitFor({state:'visible'});
+   assert.equal(JSON.parse(await rawIntent(page))?.view,'overview');
+   await assertStatic('alternate tile state before dismissal');await closeLogin(page);
+   await assertStatic('alternate tile state after dismissal');noGuestData();
+   console.log('GUEST_BREADTH_CONTROL_PASS',engine,width,breadthProfile,lastDay,expectedTiles.length);return;
   }
   // The transparent native plot targets are keyboard-accessible on guest;
   // the plotted SVG itself remains present and must not expose a reading.
@@ -259,10 +289,11 @@ async function mockBrowser(browser,{engine,width,queryOnly=false}){
   const strip=page.locator('#marketWidthStrip');await strip.evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}));await idleScroll(page);
   const r=await strip.boundingBox();assert.ok(r&&r.width>60);
   {await page.mouse.move(r.x+r.width*.85,r.y+r.height/2);await page.mouse.down();await page.mouse.move(r.x+r.width*.2,r.y+r.height/2,{steps:8});await settle(page);await assertStatic('date-strip drag');await page.mouse.up();await settle(page);if(await rawIntent(page)!==null||await modal(page).count())await closeLogin(page);}
+  await page.screenshot({path:resolve(out,engine+'-'+width+'-guest-market.png'),fullPage:true,animations:'disabled',timeout:60000});
   const actions=[
    ['Sign-in charts','#guestChartAccess'],['Top 30','#marketViews [data-market-view=top]'],['Citywalk','#marketViews [data-market-view=city]'],['Data notes','#marketViews [data-market-view=notes]'],
    ['market region','#marketWidthRegions [data-market-region=HK]'],['7D','#marketWidthPeriods [data-span="7"]'],['30D','#marketWidthPeriods [data-span="30"]'],
-   ['previous date','#marketWidthPrev'],...(touch?[['method','.mw-method']]:[['ledger','#marketWidthLedger summary']]),['firm tile','#marketWidthMap .mw-tile'],
+   ['previous date','#marketWidthPrev'],...(touch?[['method','.mw-method']]:[['ledger','#marketWidthLedger summary']]),[expectedTiles.length?'firm tile':'empty firm board',marketTarget],
    ['date strip','.mw-strip-day[data-day="5"]'],['cumulative chart','[data-locked-plot=dist]'],['new postings','[data-locked-plot=spark]']
   ];
   if(touch)assert.equal(await page.locator('#marketWidthLedger summary').isVisible(),false,'mobile uses Method for collapsed ledger');
@@ -349,14 +380,17 @@ async function mockBrowser(browser,{engine,width,queryOnly=false}){
   noGuestData();assert.ok(guestRequests.includes('/api/public-preview'));assert.ok(guestRequests.includes('/about')&&guestRequests.includes('/privacy'));
   const detail={engine,width,guestPreview:publicSample.payload.jobs.length,protectedStatus:denied,guestNoPrivate:true,guestNoAtlas:true,guestGateActions:actions.map(x=>x[0]),memberReturn:'top',memberAtlas:true};
   results.push(detail);console.log(JSON.stringify(detail));
-  await page.screenshot({path:resolve(out,engine+'-'+width+'-member-market.png'),animations:'disabled'});
+  await page.screenshot({path:resolve(out,engine+'-'+width+'-member-market.png'),animations:'disabled',timeout:60000});
  }finally{await context.close();}
 }
 assert.equal(preview.jobs.length,12,'fixture uses the shipped fixed public sample');
 for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',').includes(name))){
  const browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  try{for(const width of (process.env.GUEST_MARKET_WIDTHS||'390,1440').split(',').map(Number)){
-  if(!process.env.GUEST_TIPS_ONLY)await mockBrowser(browser,{engine,width});
+  if(!process.env.GUEST_TIPS_ONLY){
+   await mockBrowser(browser,{engine,width});
+   for(const breadthProfile of ['empty','populated'])await mockBrowser(browser,{engine,width,breadthProfile});
+  }
   await mockBrowser(browser,{engine,width,queryOnly:true});
  }}
  finally{await browser.close();}

@@ -32,7 +32,7 @@ test('history presentation keeps one real status and its recorded closure date w
   job(3,{jobStatus:'expired',expiredAt:'2026-10-24T09:00:00Z',expiredReason:'linkedin_not_accepting'})
  ];
  const group=[...build(rows,helpers).values()][0];
- const fakeNode=()=>({children:[],dataset:{},append(node){this.children.push(node)}});
+ const fakeNode=()=>({children:[],dataset:{},attributes:new Map(),setAttribute(name,value){this.attributes.set(name,String(value))},getAttribute(name){return this.attributes.get(name)??null},append(node){this.children.push(node)}});
  context.window.JobDates={key:value=>String(value||'').slice(0,10),fullDay:value=>String(value||'').slice(0,10)};
  context.AbortController=AbortController;
  context.document={documentElement:{lang:'en'},createElement:fakeNode};
@@ -41,6 +41,9 @@ test('history presentation keeps one real status and its recorded closure date w
   context.document.documentElement.lang=lang;
   const nodes=ui.historyList(group.owner).children;
   assert.deepEqual(nodes.map(n=>n.dataset.historyId),Array.from(group.entries,helpers.id));
+  assert.deepEqual(nodes.map(n=>n.getAttribute('aria-current')),['true',null,null]);
+  const middleId=helpers.id(group.entries[1]);
+  assert.deepEqual(ui.historyList(middleId).children.map(n=>n.getAttribute('aria-current')),[null,'true',null],'current marks the opened record, not newest or active status');
   const [latest,active,old]=nodes.map(n=>n.innerHTML);
   const status=lang==='en'?'Closed':'已关闭',valid=lang==='en'?'Active':'有效';
   assert.equal((latest.match(new RegExp(status,'g'))||[]).length,1,'most recent listing may be closed, shown only once');
