@@ -197,6 +197,8 @@
    toolbar.classList.add('njw-guest-toolbar');$('.desk-heading').append(gate);$('.desk-heading h2').after(guestCount);$('.desk-quick').after(guestFilters);
    const peekTips=button('',()=>tips(query),'njw-help');$('.search').append(peekTips);
    const columnHead=el('div','njw-guest-columns');columnHead.setAttribute('aria-hidden','true');toolbar.after(columnHead);
+   const previewActions=el('div','njw-actions njw-guest-result-actions'),previewControls=el('div','njw-result-controls'),previewReset=$('#clearFilters');
+   previewReset.classList.add('njw-query-reset');previewControls.append(previewReset);previewActions.append(previewControls);toolbar.after(previewActions);
    function translate(){columnHead.replaceChildren(...[t('Role & institution','职位与机构'),t('Market','市场'),t('Salary','薪资'),t('First seen','首次收录'),t('Actions','操作')].map(x=>el('span','',x)));$('#jobsHeading').textContent=t('Jobs','职位');gate.textContent=t('Sign in for all →','登录查看全部 →');guestFilters.textContent=t('Filters','筛选');peekTips.ariaLabel=peekTips.title=t('Search tips and examples','搜索语法与示例');guestCount.textContent=(listRuntime?.view.rows?.length??0)+' '+t('preview roles','个预览职位');}
    function previewFilters(){show(t('Preview filters','预览筛选'));modal.dataset.scene='filters';const form=el('form','njw-editor');content.append(form);const entries=[];
      for(const [sel,name] of [['#city',t('City','城市')],['#company',t('Institution','机构')],['#age',t('Days since first seen','距首次收录天数')]]){
@@ -394,7 +396,7 @@
    const d=document.createElementNS(svg.namespaceURI,'path');d.setAttribute('d',path);svg.append(d);b.prepend(svg);
  }
  const saveHere=button('',()=>register(state()),'njw-save-here');saveHere.hidden=true;
- $('.desk-heading').append(saveHere);
+ // Result actions belong together on the row below the filter controls.
  const clearQuery=button('',()=>{searchEl.value='';apply();searchEl.focus()},'empty-reset');
  const companyLine=el('div','njw-company-line');$('#roles').append(companyLine);
  const filterButton=button('',filterSheet,'njw-filter-entry');$('.desk-quick').after(filterButton);
@@ -463,7 +465,8 @@
    const rows=listRuntime?.view.rows.length??0;total.textContent=t(' · '+rows.toLocaleString()+' total',' · 共 '+rows.toLocaleString()+' 条');total.hidden=!refined&&!narrowNav.matches;filterButton.textContent=t('Filters','筛选')+(parts.length?' · '+parts.filter(x=>x[0]!=='q').length:'');if(filterButton.textContent.endsWith(' · 0'))filterButton.textContent=t('Filters','筛选');
    if(document.activeElement!==query){query.value=s.q;searchHero();}
    actions.replaceChildren();saveHere.hidden=true;
-   if(s.q){const caption=el('span','njw-sort-caption',t('Sorted by posting or repost date','按收录或重发日期排列'));actions.append(caption);}
+   const meta=el('div','njw-result-meta'),controls=el('div','njw-result-controls');
+   if(s.q){const caption=el('span','njw-sort-caption',t('Sorted by posting or repost date','按收录或重发日期排列'));meta.append(caption);}
    for(const [k,label] of parts){
      if(k==='q')continue;
      const chip=button(label+'  ×',()=>{
@@ -471,15 +474,16 @@
        if(k==='region')next.city='all';
        restore(next);
      },'njw-chip');
-     chip.ariaLabel=t('Remove ','移除')+label;actions.append(chip);
+     chip.ariaLabel=t('Remove ','移除')+label;meta.append(chip);
    }
-   if(s.q){const reset=button(t('Reset  ×','重置  ×'),()=>restore(defaults()),'njw-query-reset');actions.append(reset);}
+   if(s.q){const reset=button(t('Reset  ×','重置  ×'),()=>restore(defaults()),'njw-query-reset');controls.append(reset);}
    const invalid=issue(s.q);
    searchEl.setAttribute('aria-invalid',String(!!invalid));
    if(invalid){
      const hint=button(invalid+'  '+t('See examples','查看示例'),()=>tips(searchEl),'njw-link');
-     hint.setAttribute('aria-live','polite');actions.append(hint);
-   }else if(parts.length){saveHere.hidden=false;saveHere.textContent=t('Save search  ＋','保存搜索  ＋');}
+     hint.setAttribute('aria-live','polite');meta.append(hint);
+   }else if(parts.length){saveHere.hidden=false;saveHere.textContent=t('Save search  ＋','保存搜索  ＋');controls.append(saveHere);}
+   if(meta.childElementCount)actions.append(meta);if(controls.childElementCount)actions.append(controls);
    clearQuery.hidden=!s.q||!!invalid||!emptyEl.classList.contains('show');
    if(!clearQuery.hidden&&(s.city!=='all'||/(^|\s)city:/.test(s.q))){const help=emptyEl.querySelector('.big')?.nextElementSibling;if(help)help.textContent=t('Try removing the city or searching for a shorter title.','试试去掉城市条件，或改用更短的职位名称。');}
    firmBar.replaceChildren();companyLine.replaceChildren();

@@ -15,6 +15,9 @@ on:
       - 'scripts/test_calendar_browser.mjs'
       - 'scripts/assert_region_projections.mjs'
       - 'scripts/test_homepage_interaction.mjs'
+      - 'scripts/test_guest_market_browser.mjs'
+      - 'scripts/test_citywalk_regions_browser.mjs'
+      - 'scripts/public_assets.mjs'
       - 'scripts/test_employer_mode_browser.mjs'
       - '.github/workflows/homepage-startup.yml'
   push:
@@ -25,9 +28,18 @@ on:
       - 'home.css'
       - 'market-width.js'
       - 'scripts/test_homepage_interaction.mjs'
+      - 'scripts/test_guest_market_browser.mjs'
+      - 'scripts/test_citywalk_regions_browser.mjs'
+      - 'scripts/public_assets.mjs'
       - 'calendar-date.js'
       - 'account.js'
       - 'auth-guest.js'
+      - 'auth-login.js'
+      - 'workspace.css'
+      - 'ui-refinement.js'
+      - 'cn-city-map.js'
+      - 'cn-city-map.css'
+      - 'market-width.css'
       - 'list-view.js'
       - 'index.html'
       - 'next-journey-masthead.css'
@@ -119,5 +131,28 @@ jobs:
         with:
           name: calendar-staircase-browser-evidence
           path: artifacts/calendar-axes
+          if-no-files-found: ignore
+          retention-days: 7
+
+  market_access:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Chromium and WebKit test engines
+        run: bash scripts/install_browser_tests.sh chromium webkit
+      - name: Verify guest market is static and the authenticated chart return works
+        run: node scripts/test_guest_market_browser.mjs
+      - name: Verify the packaged Citywalk regional plots and labels in both engines
+        run: node scripts/test_citywalk_regions_browser.mjs
+      - name: Retain regional chart browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: citywalk-regions-browser-evidence
+          path: artifacts/citywalk-regions
           if-no-files-found: ignore
           retention-days: 7

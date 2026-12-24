@@ -477,6 +477,7 @@ function updateTop50Slider(mode){
 }
 if(top50Tabs){top50Tabs.dataset.active=top50Mode;updateTop50Slider(top50Mode);}
 function setTop50Mode(mode){
+  if(window.AuthGuest){AuthGuest.openCharts('top');return;}
   top50Mode=mode;
   if(top50Tabs){top50Tabs.dataset.active=mode;updateTop50Slider(mode);}
   top50Tabs?.querySelectorAll(".top50-tab").forEach(b=>{const active=b.dataset.topRegion===mode;b.classList.toggle("active",active);b.setAttribute("aria-selected",active?"true":"false");});
@@ -494,6 +495,7 @@ top50Tabs?.addEventListener("keydown",e=>{
 });
 const top50Host=document.getElementById("top50");
 function drillTop50Company(company){
+  if(window.AuthGuest){AuthGuest.openCharts('top');return;}
   const name=String(company||"").trim();
   if(!name||![...companyEl.options].some(option=>option.value===name))return;
   companyEl.value=name;
@@ -597,6 +599,7 @@ window.VizTip=(()=>{
     }
   };
   function show(html,x,y,target=null){
+    if(window.AuthGuest)return;
     const t=ensure();t.innerHTML=html;t.hidden=false;anchor=target;
     if(anchor){const a=anchor.getBoundingClientRect();place(a.right,a.top);}else place(x,y);
   }
@@ -712,6 +715,7 @@ window.addEventListener('citywalkready',()=>{
   for(const r of listRuntime.meta)if(r.region==='CN')r.mapCities=window.CNCityMap.idsFor(r);
 });
 window.addEventListener('citywalkdrill',({detail})=>{
+  if(window.AuthGuest){AuthGuest.openCharts('city');return;}
   if(!renderReady||!/^\d{6}$/.test(detail?.id||'')||!window.CNCityMap?.idsFor)return;
   const value='map:'+detail.id;
   resetSearch('CN',true);
@@ -1477,8 +1481,8 @@ async function renderJobScope(raw,mode){
     },{signal:sparkEvents.signal});    requestAnimationFrame(()=>sparkEl.classList.add('is-ready'));
     // Both daily charts count original roles. A repost never resets the start of a role.
     window.MarketWidth?.render(window.AuthGuest?.marketBreadthRows||data,days);
-    top50Rows=chartData;
-    renderTop50(top50Rows,top50Mode);
+    if(window.AuthGuest){AuthGuest.coverPlot('dist');AuthGuest.coverPlot('spark');}
+    if(!window.AuthGuest){top50Rows=chartData;renderTop50(top50Rows,top50Mode);}
     // Only the legacy non-windowed fallback yields between batches.
     // The normal virtualized path commits the scope in this event turn.
     // Yield between small batches so input is processed while older records load.

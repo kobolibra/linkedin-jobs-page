@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {PUBLIC_FILES, buildPublicAssets, isPublicAsset, verifyPublicAssets} from './public_assets.mjs';
+import {PUBLIC_FILES, assertCssBoundary, buildPublicAssets, isPublicAsset, verifyPublicAssets} from './public_assets.mjs';
 import {buildJdShards, jdShard} from './build_jd_shards.mjs';
 
 const logo = 'assets/company-logos/' + 'a'.repeat(24) + '.svg';
@@ -78,4 +78,16 @@ test('only Cloudflare publishes the protected asset bundle and the Worker interc
   assert.equal(config.assets.run_worker_first,true);assert.equal(config.preview_urls,false);
   assert.ok(workflow.indexOf('public_assets.mjs --check')<workflow.indexOf('Deploy to Cloudflare Worker'));
   const build=readFileSync(new URL('scripts/build_jd_shards.mjs',root),'utf8');assert.match(build,/buildPublicAssets\(\)/);
+});
+
+test('production bundling rejects a stylesheet that would swallow subsequent layers',t=>{
+ const root=withFixture(t);
+ write(root,'index.html','<link rel="stylesheet" href="market-width.css?v=1" /><link rel="stylesheet" href="home.css?v=1" /><img src="'+logo+'">');
+ write(root,'market-width.css','@layer components{@media(max-width:720px){.map{height:240px}}');
+ write(root,'home.css','@layer components{.cn-map-city-label{font-size:calc(var(--chart-label) * var(--u,1))}}');
+ assert.throws(()=>buildPublicAssets(root),/Unbalanced CSS in market-width.css/);
+ assert.doesNotThrow(()=>assertCssBoundary('.map{content:"}"; /* { */ background:url("x{")}', 'legal.css'));
+ assert.throws(()=>assertCssBoundary('.map{content:"unterminated}', 'bad.css'),/Unbalanced CSS/);
+ write(root,'market-width.css','@layer components{@media(max-width:720px){.map{height:240px}}}');
+ assert.doesNotThrow(()=>buildPublicAssets(root));
 });

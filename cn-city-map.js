@@ -205,7 +205,7 @@
       t.append(node('tspan',{class:'cn-map-city-name'},text),node('tspan',{class:'cn-map-city-count',dx:'.32em'},number(count)));
       return t;
     };
-    const hits=(a,b)=>a.x<b.x+b.w+2&&a.x+a.w+2>b.x&&a.y<b.y+b.h+2&&a.y+a.h+2>b.y;
+    const hits=(a,b,gap)=>a.x<b.x+b.w+gap&&a.x+a.w+gap>b.x&&a.y<b.y+b.h+gap&&a.y+a.h+gap>b.y;
     const reach=(c,box)=>Math.hypot(c.x-Math.max(box.x,Math.min(c.x,box.x+box.w)),c.y-Math.max(box.y,Math.min(c.y,box.y+box.h)))-c.r;
     const crosses=(x1,y1,x2,y2,box)=>{for(let t=.1;t<1;t+=.1){const x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;if(x>box.x&&x<box.x+box.w&&y>box.y&&y<box.y+box.h)return true;}return false;};
     // Directions: right, left, the four corners, above, below.
@@ -217,13 +217,28 @@
       const {u,k}=view,em=11*k,pad=5*u,leaders=[];
       const textWidth=c=>([...shortName(c.id)].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?11.4:6.4),0)+.32*11+number(c.count).length*6.6)*k;
       view.spotFor=(c,steps)=>{
+        // In the close-ups the actual translated label and numeric tspan
+        // can be wider than a glyph-count estimate (especially English).
+        // Measure it in SVG user units, with the same font and --u as ink.
+        let measured=null;
+        if(!view.covered){
+          const probe=labelNode(shortName(c.id),c.count,{x:0,y:0,class:'cn-map-city-label'});
+          view.marks.append(probe);
+          const b=probe.getBBox();
+          measured={x:b.x,y:b.y,w:b.width,h:b.height,advance:probe.getComputedTextLength()};
+          probe.remove();
+        }
         const w=textWidth(c),h=12*k;
         for(const extra of steps)for(const [dx,dy] of dirs){
           const d=c.r+pad+extra,ax=c.x+dx*d,ay=c.y+dy*d;
           const anchor=dx>.3?'start':dx<-.3?'end':'middle';
           const ly=ay+(dy>.3?.9*em:dy<-.3?-.12*em:.36*em);
-          const box={x:anchor==='start'?ax-1:anchor==='end'?ax+1-w:ax-w/2,y:ly-11*k,w,h};
-          if(box.x<bounds[0]||box.x+box.w>bounds[0]+bounds[2]||box.y<bounds[1]||box.y+box.h>bounds[1]+bounds[3]||boxes.some(b=>hits(box,b)))continue;
+          const margin=2*u;
+          const box=measured
+            ?{x:ax+measured.x-(anchor==='start'?0:anchor==='end'?measured.advance:measured.advance/2)-margin,
+              y:ly+measured.y-margin,w:measured.w+2*margin,h:measured.h+2*margin}
+            :{x:anchor==='start'?ax-1:anchor==='end'?ax+1-w:ax-w/2,y:ly-11*k,w,h};
+          if(box.x<bounds[0]||box.x+box.w>bounds[0]+bounds[2]||box.y<bounds[1]||box.y+box.h>bounds[1]+bounds[3]||boxes.some(b=>hits(box,b,measured?0:2)))continue;
           if(extra===0){if(circles.some(o=>o!==c&&reach(o,box)<Math.max(pad,reach(c,box)+pad)))continue;}
           else{if(circles.some(o=>reach(o,box)<pad))continue;if(boxes.some(b=>crosses(c.x+dx*c.r,c.y+dy*c.r,ax,ay,b)))continue;}
           return {x:ax,y:ly,anchor,box,lead:extra?[c.x+dx*(c.r+1.5*u),c.y+dy*(c.r+1.5*u),ax-dx*2*u,ay-dy*2*u]:null};
@@ -283,14 +298,14 @@
       fig.append(cap,z.svg);zoomRow.append(fig);
     }
     const drawZoom=(z,uMain)=>{
-      const box=z.svg.getBoundingClientRect(),W=box.width,H=box.height;if(!W||!H)return;
+      const W=z.svg.clientWidth,H=z.svg.clientHeight;if(!W||!H)return;
       const xs=z.cities.map(c=>c.city.point[0]),ys=z.cities.map(c=>c.city.point[1]);
       const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
       const rMax=Math.max(...z.cities.map(c=>radiusPx(c.count,uMain)));
       // Room for the largest circle and a name on every side; at most 7×, so a
       // two-city cluster keeps its surroundings instead of two lonely circles.
       const padX=rMax+44,padY=rMax+16;
-      const zoom=Math.min(7,(W-2*padX)/Math.max(1,x1-x0),(H-2*padY)/Math.max(1,y1-y0));
+      const zoom=Math.min(7,Math.max(1,W-2*padX)/Math.max(1,x1-x0),Math.max(1,H-2*padY)/Math.max(1,y1-y0));
       const vw=W/zoom,vh=H/zoom,cx=(x0+x1)/2,cy=(y0+y1)/2,vb=[cx-vw/2,cy-vh/2,vw,vh];
       z.svg.setAttribute('viewBox',vb.map(v=>v.toFixed(2)).join(' '));
       // Magnification against the national map as drawn, so scales are never implied equal.
@@ -304,18 +319,26 @@
         const b=cityBoxes.get(city.id);if(!city.path||b.x1<vb[0]||b.x0>vb[0]+vw||b.y1<vb[1]||b.y0>vb[1]+vh)continue;
         const count=s.counts.get(city.id)||0;
         const p=node('path',{d:city.path,class:'cn-map-prefecture'+(count?' has-roles':''),'fill-rule':'evenodd'});
-        if(count){p.dataset.cityId=city.id;z.shapes.set(city.id,p);}
+        if(count&&z.cities.some(c=>c.id===city.id)){
+          p.dataset.cityId=city.id;
+          p.setAttribute('tabindex','0');p.setAttribute('role','button');
+          p.setAttribute('aria-label',shortName(city.id)+'，'+number(count)+' 个职位');
+          z.shapes.set(city.id,p);
+        }else p.classList.remove('has-roles');
         z.land.append(p);
       }
       const circles=z.cities.map(c=>({...c,x:c.city.point[0],y:c.city.point[1],r:radiusPx(c.count,uMain)*u}));
       drawCircles(z.view,circles);
       nameCircles(z.view,circles,{bounds:vb,boxes:[],limit:circles.length,extras:[0,6*u,12*u,20*u]});
     };
-    const placeLabels=()=>{
+    let lastGeometry='';
+    const placeLabels=(force=false)=>{
       const width=svg.getBoundingClientRect().width;if(!width)return;
       const root=getComputedStyle(document.documentElement);
       const u=VB[2]/width,k=u*parseFloat(root.getPropertyValue('--chart-label')||'11.5')/11;
-      if(Math.abs(u-(Number(svg.dataset.u)||0))<.005&&mainView.bubbles.childNodes.length)return;
+      const geometry=[width,k,...zooms.flatMap(z=>[z.svg.clientWidth,z.svg.clientHeight])].join('/');
+      if(!force&&geometry===lastGeometry&&mainView.bubbles.childNodes.length)return;
+      lastGeometry=geometry;
       const entering=!mainView.bubbles.childNodes.length;
       svg.style.setProperty('--u',u.toFixed(4));svg.dataset.u=u.toFixed(4);mainView.u=u;mainView.k=k;
       stage.classList.toggle('is-entering',entering);
@@ -358,9 +381,15 @@
       for(const z of zooms)drawZoom(z,u);
       markSelected(selected);
     };
-    requestAnimationFrame(placeLabels);
+    requestAnimationFrame(()=>placeLabels());
     panel._labelObserver?.disconnect();
-    if(typeof ResizeObserver==='function'){panel._labelObserver=new ResizeObserver(()=>requestAnimationFrame(placeLabels));panel._labelObserver.observe(svg);}
+    if(typeof ResizeObserver==='function'){
+      panel._labelObserver=new ResizeObserver(()=>requestAnimationFrame(()=>placeLabels()));
+      panel._labelObserver.observe(svg);
+      for(const z of zooms)panel._labelObserver.observe(z.svg);
+    }
+    // Typeface loading changes label metrics without changing panel dimensions.
+    document.fonts?.ready.then(()=>{if(svg.isConnected)placeLabels(true);});
     stage.append(svg);layout.append(stage);
     /* City detail and ranking, in the last quarter column. Every city with a
        located role is ranked by the roles that name it. A role listed for a
@@ -484,7 +513,7 @@
       // A finger on the map: the browser may retarget a touch to a smaller
       // circle nearby. The point under the finger decides, and the retargeted
       // click is ignored.
-      if(e.pointerType==='touch'&&stage.contains(el)){
+      if(e.pointerType==='touch'&&(stage.contains(el)||zoomRow.contains(el))){
         if(e.type==='pointerover')return;
         if(e.type==='pointerdown')el=document.elementFromPoint(e.clientX,e.clientY)||el;
         if(e.type==='click')return;
@@ -492,8 +521,11 @@
       const target=el.closest?.('[data-city-id]');if(!target)return;
       select(target.dataset.cityId,{reveal:!target.closest('.cn-map-ranking')});
     };
-    for(const event of ['pointerover','pointerdown','focusin','click'])layout.addEventListener(event,inspect);
-    svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(e);}});
+    for(const event of ['pointerover','pointerdown','focusin','click']){
+      layout.addEventListener(event,inspect);
+      zoomRow.addEventListener(event,inspect);
+    }
+    for(const view of views)view.el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(e);}});
     // The ranking is one list: arrow keys, Home and End move between cities.
     rank.addEventListener('keydown',e=>{
       const buttons=[...rank.querySelectorAll('.cn-map-rank')].filter(b=>b.offsetParent!==null),at=buttons.indexOf(document.activeElement);
@@ -504,6 +536,7 @@
     if(s.ranked.length)select(s.counts.has(previousCity)?previousCity:s.ranked[0][0]);else{detail.replaceChildren(html('h4','','暂无可定位职位'),html('p','cn-map-detail-count','有明确城市的有效CN职位会显示在这里。'));}
   }
   async function load() {
+    if(window.AuthGuest)return false;
     if(ready||pending)return pending;
     panel.replaceChildren(html('p','cn-map-state','正在加载城市地图…'));
     pending=(async()=>{
@@ -518,7 +551,7 @@
     })();return pending;
   }
   api.ensureFilter=async id=>{
-    if(!/^\d{6}$/.test(id))return false;
+    if(window.AuthGuest||!/^\d{6}$/.test(id))return false;
     await load();
     const city=atlasCache?.cities.find(c=>c.id===id),menu=document.getElementById('city');
     if(!ready||!city||!menu)return false;
@@ -528,7 +561,7 @@
   };
   window.addEventListener('languagechangeui',()=>{if(ready&&atlasCache)render(atlasCache,window.AuthGuest?.chartRows||window.__jobsScopedRows||[]);});
   window.addEventListener('employermodescoped',()=>{if(ready&&atlasCache)render(atlasCache,window.AuthGuest?.chartRows||window.__jobsScopedRows||[]);});
-  api.show=()=>{toggle.setAttribute('aria-expanded','true');toggle.textContent='Collapse';panel.hidden=false;return load();};
+  api.show=()=>{if(window.AuthGuest){window.AuthGuest.openCharts?.('city');return false;}toggle.setAttribute('aria-expanded','true');toggle.textContent='Collapse';panel.hidden=false;return load();};
   toggle.addEventListener('click',()=>{if(panel.hidden)api.show();else{toggle.setAttribute('aria-expanded','false');toggle.textContent='Expand';panel.hidden=true;}});
   if(document.getElementById('marketViews')?.dataset.marketView==='city')api.show();
 })();

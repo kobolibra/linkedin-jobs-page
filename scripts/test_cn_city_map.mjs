@@ -54,7 +54,8 @@ test('map is appended after Top 30, starts collapsed, reuses the index and lazy-
  assert.match(html,/id="cnCityMapToggle"[^>]+aria-expanded="false"/);assert.match(html,/id="cnCityMap" hidden/);
  const script=readFileSync(new URL('../cn-city-map.js',import.meta.url),'utf8');
  assert.match(script,/window\.__jobsDataPromise/);assert.doesNotMatch(script,/fetch\(['"]jobs-index/);
- assert.match(script,/api\.show=\(\)=>\{[^}]*panel\.hidden=false;return load\(\)/);assert.match(script,/AbortController/);
+ assert.match(script,/api\.show=\(\)=>\{if\(window\.AuthGuest\)\{[^}]*return false;\}[^}]*panel\.hidden=false;return load\(\)/);assert.match(script,/AbortController/);
+ assert.match(script,/async function load\(\) \{\s+if\(window\.AuthGuest\)return false;/);
  const pub=readFileSync(new URL('./public_assets.mjs',import.meta.url),'utf8');
  for(const file of ['cn-city-map.js','cn-city-map.css','assets/maps/cn-cities.json','assets/maps/NOTICE.txt'])assert.ok(pub.includes("'"+file+"'"));
 });
