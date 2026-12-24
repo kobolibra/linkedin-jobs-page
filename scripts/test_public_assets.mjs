@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {PUBLIC_FILES, assertCssBoundary, buildPublicAssets, isPublicAsset, verifyPublicAssets} from './public_assets.mjs';
@@ -90,4 +90,12 @@ test('production bundling rejects a stylesheet that would swallow subsequent lay
  assert.throws(()=>assertCssBoundary('.map{content:"unterminated}', 'bad.css'),/Unbalanced CSS/);
  write(root,'market-width.css','@layer components{@media(max-width:720px){.map{height:240px}}}');
  assert.doesNotThrow(()=>buildPublicAssets(root));
+});
+
+test('pack-only builds fresh private JD shards from the current canonical payload, not tracked partitions',t=>{
+  const root=withFixture(t),out=join(root,'public-assets'),source=join(root,'jobs-details.json'),id='ln:12345';
+  const doc=JSON.parse(readFileSync(source));doc.details[id].descriptionHtml='<p>Canonical revision</p>';doc.details['ln:20001']={descriptionText:'Newly published role'};
+  writeFileSync(source,JSON.stringify(doc));const stale=join(root,'jd-parts',jdShard(id)+'.json');const old=JSON.parse(readFileSync(stale));old.details['ln:stale']={descriptionText:'Dropped role'};writeFileSync(stale,JSON.stringify(old));
+  const build=()=>{buildPublicAssets(root);const rows={};for(const f of readdirSync(join(out,'jd-parts'))){for(const [k,v] of Object.entries(JSON.parse(readFileSync(join(out,'jd-parts',f))).details)){assert.equal(f,jdShard(k)+'.json');assert.ok(!(k in rows));rows[k]=v;}}return rows;};
+  const rows=build();assert.deepEqual(Object.keys(rows).sort(),Object.keys(doc.details).sort());assert.equal(rows[id].descriptionHtml,'<p>Canonical revision</p>');assert.deepEqual(rows['ln:20001'],doc.details['ln:20001']);assert.deepEqual(build(),rows);assert.equal(existsSync(join(out,'jobs-details.json')),false);
 });

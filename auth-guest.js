@@ -14,7 +14,7 @@
   const intro=loginDialog.querySelector('#authIntro');
   if(!intro||loginDialog.querySelector('#continueBrowsing:not([hidden])'))return;
   const zh=document.documentElement.lang.startsWith('zh'),n=typeof listRuntime==='undefined'?0:listRuntime?.meta?.length;
-  const preview=n?(zh?'当前预览共 '+n+' 个职位。':'You’re previewing '+n+' roles. '):'';
+  const jobsCopy=zh?(n?'搜索 '+n+' 个预览职位以外的岗位，收藏职位并跟踪申请。':'搜索全部职位、收藏职位并跟踪申请。')+'登录后返回职位列表。':(n?'Search beyond the '+n+'-role preview, save jobs and track applications. ':'Search all roles, save jobs and track applications. ')+'Return to Jobs after sign-in.';
   const destinations={
    'my-jobs':['Open My Jobs and keep saved roles and follow-ups in sync.','进入我的求职，同步收藏和跟进记录。'],
    'chart-view':['Return to the selected market view.','返回所选市场图表。'],
@@ -26,7 +26,7 @@
   let fromHero=false;
   try{fromHero=!!sessionStorage.getItem('nj-hero-query');}catch{}
   const copy=destinations[kind];
-  intro.textContent=copy?copy[zh?1:0]:fromHero||kind==='search'||document.body.dataset.njwRoute==='roles'?preview+(zh?'登录后返回职位列表，搜索全部职位。':'Sign in to return to Jobs and search the full list.'):(zh?'登录后返回市场概览，查看完整职位数据。':'Sign in for full access and return to the market.');
+  intro.textContent=copy?copy[zh?1:0]:fromHero||kind==='search'||document.body.dataset.njwRoute==='roles'?jobsCopy:(zh?'登录后返回市场概览，查看完整职位数据。':'Sign in for full access and return to the market.');
  }
  async function open(kind,card){if(kind!=='chart-view')try{sessionStorage.removeItem(viewKey)}catch{}if(kind==='chart-scope'||kind==='chart-view'){remember();try{sessionStorage.removeItem(intentKey)}catch{}}else rememberIntent(kind,card);if(!('HTMLDialogElement' in window)){location.assign(loginUrl);return;}try{if(!loginLoading)loginLoading=prepareLogin();await loginLoading;describeReturn(kind);if(!loginDialog.open){loginDialog.showModal();loginDialog.querySelector('#signInTitle')?.focus({preventScroll:true});window.getSelection?.()?.removeAllRanges();}}catch{loginLoading=null;location.assign(loginUrl);}}
  async function prepareLogin(){

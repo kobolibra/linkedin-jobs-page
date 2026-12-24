@@ -27,15 +27,22 @@ for(const job of index.jobs){
 }
 // Keep deterministic positive and zero controls separate from the unmodified
 // canonical payload. The published day never rolls back to find a tile.
+const fixedStamp='2026-12-24T16:01:00Z',fixedDay='2026-12-25';
+const priorStamp='2026-12-24T14:00:00Z',priorDay='2026-12-24';
 const breadthProfiles=Object.fromEntries([['empty',0],['populated',2]].map(([key,n])=>{
  const counts=Array(market.FIRMS.length).fill(0);counts[0]=n;
- const marketBreadthBuckets=n?[['CN',market.FIRMS[0],lastDay,n,index.updatedAt]]:[];
- return [key,{counts,preview:{...preview,previewOverview:{...preview.previewOverview,marketBreadthBuckets}}}];
+ const firm=market.FIRMS[0],bucket=(day,q,ts)=>['CN',firm,day,q,ts];
+ // Both independent controls have 31 real additions yesterday; even when
+ // today has none it must remain selected, never backfill to yesterday.
+ const marketBreadthBuckets=[bucket(priorDay,31,priorStamp),...(n?[bucket(fixedDay,n,fixedStamp)]:[])];
+ const chartBuckets=marketBreadthBuckets.map(([region,company,,count,ts])=>[region,company,ts,'Beijing','Beijing',count,ts,ts]);
+ const overview={total:31+n,companies:1,updated:fixedStamp,weekly:{current:31+n,prior:0,end:fixedStamp},chartBuckets,marketBreadthBuckets,postingHistoryDaily:null};
+ return [key,{counts,preview:{...preview,previewOverview:overview,previewOverviewByMode:{direct:overview}}}];
 }));
 const html=readFileSync(resolve(assets,'index.html'),'utf8').replace(/<link\b[^>]*\brel=["'](?:preconnect|dns-prefetch)["'][^>]*>/gi,'');
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff':'font/woff','.woff2':'font/woff2','.ico':'image/x-icon'};
 const forbidden=/^\/(?:jobs-index\.json|jobs-version\.json|jobs-details\.json|jobs\.json|jd-parts\/|account-sync\.js|auth\/preferences|account-auth\.mjs|worker\.js)/;
-const atlas='/assets/maps/cn-cities.json',results=[],searchTips=[];
+const atlas='/assets/maps/cn-cities.json',results=[],searchTips=[],breadthControls=[];
 const json=body=>new Response(JSON.stringify(body),{headers:{'content-type':'application/json'}});
 const readAsset=async(request,guestPreview=preview)=>{
  const path=new URL(request.url).pathname;
@@ -225,7 +232,7 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
   assert.ok(await page.locator('#guestChartAccess').isVisible());
   assert.equal(initial.view,'overview');assert.equal(initial.chartView,'overview');assert.deepEqual(initial.tabs,['overview']);
   assert.equal(initial.span,'1');assert.equal(initial.region,'all');
-  assert.equal(initial.date,await page.evaluate(stamp=>JobDates.key(stamp),index.updatedAt),'latest observed day opens even when partial');
+  assert.equal(initial.date,breadthProfile?fixedDay:lastDay,'latest observed day opens even when partial');
   assert.equal(initial.selectedStrip,'29');assert.ok(Number(initial.dist)>0&&initial.spark.length===30);
   const expected=breadthProfile?breadthProfiles[breadthProfile].counts:dayCounts;
   const expectedTiles=expected.map((count,id)=>[id,count]).filter(([,count])=>count>0);
@@ -275,7 +282,8 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
    assert.equal(JSON.parse(await rawIntent(page))?.view,'overview');
    await assertStatic('alternate tile state before dismissal');await closeLogin(page);
    await assertStatic('alternate tile state after dismissal');noGuestData();
-   console.log('GUEST_BREADTH_CONTROL_PASS',engine,width,breadthProfile,lastDay,expectedTiles.length);return;
+   const control={engine,width,profile:breadthProfile,previousDate:priorDay,previousCount:31,date:initial.date,count:Number(initial.count),firms:expectedTiles.length,loginOpened:true,dismissalPreserved:true};
+   breadthControls.push(control);console.log('GUEST_BREADTH_CONTROL_PASS',JSON.stringify(control));return;
   }
   // The transparent native plot targets are keyboard-accessible on guest;
   // the plotted SVG itself remains present and must not expose a reading.
@@ -396,5 +404,6 @@ for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>(p
  finally{await browser.close();}
 }
 writeFileSync(resolve(out,'results.json'),JSON.stringify(results,null,2));
+writeFileSync(resolve(out,'breadth-controls.json'),JSON.stringify(breadthControls,null,2));
 writeFileSync(resolve(out,'search-tips-results.json'),JSON.stringify(searchTips,null,2));
 console.log('Guest market browser passed: '+results.length+' market cases and '+searchTips.length+' search-tip cases.');

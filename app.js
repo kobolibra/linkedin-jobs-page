@@ -1866,10 +1866,13 @@ totop.addEventListener("click",()=>{
     const history=sheet.querySelector('[data-action=history]'),entries=scopeHistoryUi?.entries(selected.dataset.id)||[];
     history.hidden=!entries.length;draw(history,'history',label('Role history','同岗历史'),entries.length+label(' listings',' 条记录'));
     window.JobApplications?.sheet(sheet,selected,favorite);
-    const application=sheet.querySelector('[data-action=application]');if(application)draw(application,'application',application.textContent);
+    const application=sheet.querySelector('[data-action=application]');if(application){
+      if(application.nextElementSibling!==block)block.before(application);
+      draw(application,'application',application.textContent);
+    }
   };
-  const open=card=>{
-    if(window.AuthGuest)return;selected=card;returnFocus=document.activeElement;confirmBlock=false;
+  const open=(card,opener)=>{
+    if(window.AuthGuest)return;selected=card;returnFocus=opener||card.querySelector('.job-more-mobile')||document.activeElement;confirmBlock=false;
     if(!sheet){
       sheet=document.createElement('dialog');sheet.className='job-action-sheet';
       sheet.setAttribute('aria-labelledby','job-action-heading');
@@ -1944,8 +1947,8 @@ totop.addEventListener("click",()=>{
   jobsEl.addEventListener('click',event=>{
     if(performance.now()<suppressUntil&&event.target.closest('.job')===swipedCard&&event.isTrusted){event.preventDefault();event.stopImmediatePropagation();}
   },true);
-  jobsEl.addEventListener('click',event=>{const more=event.target.closest('.job-more-mobile');if(more&&mobile()){event.preventDefault();open(more.closest('.job'))}});
+  jobsEl.addEventListener('click',event=>{const more=event.target.closest('.job-more-mobile');if(more&&mobile()){event.preventDefault();open(more.closest('.job'),more)}});
   // Keyboard shortcut for compact layouts.
-  jobsEl.addEventListener('keydown',event=>{if(mobile()&&event.shiftKey&&event.key==='F10'){const card=event.target.closest('.job');if(card){event.preventDefault();open(card);}}});
+  jobsEl.addEventListener('keydown',event=>{if(mobile()&&event.shiftKey&&event.key==='F10'){const card=event.target.closest('.job');if(card){event.preventDefault();open(card,event.target);}}});
   window.addEventListener('resize',()=>{if(!mobile()&&sheet?.open)sheet.close();},{passive:true});
 })();

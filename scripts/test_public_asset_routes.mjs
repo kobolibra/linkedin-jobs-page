@@ -56,7 +56,14 @@ test('About uses homepage vocabulary with one product thesis and six coherent se
  assert.doesNotMatch(about,/[\u4e00-\u9fff]/);
  assert.match(home,/Where finance<br><em>is hiring<\/em>/);
  assert.match(about,/From opportunity<br><em>to outcome/);
- assert.match(about,/Explore finance hiring across three markets, save roles and track your applications/);
+ // The reviewed single deck names every covered market and leaves availability
+ // verification with the source listing. Keep both languages and access limits.
+ const locale=readFileSync(new URL('../locale.js',import.meta.url),'utf8');
+ const deck='Track hiring in mainland China, Hong Kong and Singapore. Check availability on the original listing.';
+ assert.equal(about.match(/<p class="reader-deck">([^<]+)<\/p>/)?.[1],deck);
+ assert.ok(locale.includes(deck+'|跟踪中国内地、香港和新加坡的招聘动态。请以原帖为准核实职位是否仍然开放。'));
+ assert.match(about,/<span>Before sign-in<\/span><p>[^<]*up to 12 latest active listings[^<]*same public sample[^<]*Sign in with Google to search the full list/);
+ assert.ok(locale.includes('查看市场概览和最多 12 条最新有效职位。各模式对同一公开样本进行筛选。使用 Google 登录后可搜索全部职位并管理申请。'));
  assert.equal((about.match(/<span>We don't /g)||[]).length,3,'three clear first-person product limitations');
  assert.doesNotMatch(about,/It does not /);
  assert.match(about,/No\. We don't submit applications/);

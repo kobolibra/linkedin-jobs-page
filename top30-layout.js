@@ -606,11 +606,14 @@
       table.hidden=!isTable;stage.hidden=isTable;mobileSort.hidden=!isTable;
       for(const b of viewControls){const on=(b.dataset.rankView==='table')===isTable;b.setAttribute('aria-pressed',String(on));b.classList.toggle('chart-view',!on);}
       document.getElementById('top50Legend').hidden=isTable;
-      const deck=document.getElementById('top50ScopeDek');if(deck)deck.textContent=mode==='all'?t('Ranked by active roles across all three markets.','按三地有效职位数排名。'):t('Ranked by active roles in '+({CN:'Mainland China',HK:'Hong Kong',SG:'Singapore'}[mode])+'.','按'+({CN:'中国大陆',HK:'香港',SG:'新加坡'}[mode])+'有效职位数排名。');
+      const deck=document.getElementById('top50ScopeDek');
       if(deck){
         deck.dataset.sourceLanguage='';
-        if(!isTable)deck.textContent+=t(' The dashed line marks equal mean and median age.','虚线表示平均与中位天数相等。');
-        else if(phone)deck.textContent+=t(' Tap a name for listing ages and jobs.','轻触机构名查看在架天数与职位。');
+        // The legend already defines bubble area; explain only the interaction
+        // available in this view. Original rank does not change when re-sorted.
+        deck.textContent=!isTable?t('The dashed line marks equal mean and median listing age.','虚线表示平均与中位在架天数相等。')
+          :phone?t('Tap a name for listing ages and jobs.','轻触机构名查看在架天数与职位。')
+          :t('Select an institution to view its jobs. Sort by any column.','选择机构可查看其职位。点选任一列标题可排序。');
       }
       host.classList.toggle('tabular',isTable);
     };
