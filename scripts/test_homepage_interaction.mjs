@@ -831,43 +831,43 @@ async function jdDisclosure(browser,engine){
   }}}}));
   const card=page.locator('.job[data-id="'+id+'"]');
   const toggle=card.locator('summary');
-  const body=card.locator('.job-jd-text');
-  const analytics=card.locator('.job-jd-analytics');
+  const dialog=page.locator('dialog.njw-reader[open]');
+  const body=dialog.locator('.job-jd-text[data-loaded="true"]');
+  const analytics=dialog.locator('.njw-analyze');
   const positions=()=>card.evaluate(el=>{
    const row=el.getBoundingClientRect();
-   const rect=selector=>el.querySelector(selector).getBoundingClientRect();
-   return {
-    metadata:['.job-sub','.job-city','summary','.job-meta-end'].map(selector=>{
-     const box=rect(selector);return {left:box.left-row.left,top:box.top-row.top,bottom:box.bottom-row.top};
-    }),
-    detailsTop:rect('.job-jd-text').top-row.top,
-    analyticsMiddle:rect('.job-jd-analytics').top+rect('.job-jd-analytics').height/2-row.top
-   };
+   return ['.job-sub','.job-city','summary','.job-meta-end'].map(selector=>{
+    const box=el.querySelector(selector).getBoundingClientRect();
+    return {left:box.left-row.left,top:box.top-row.top,bottom:box.bottom-row.top};
+   });
   });
   await toggle.scrollIntoViewIfNeeded();
+  await settle(page);
   const collapsed=await positions();
+  assert.equal(await toggle.getAttribute('aria-controls'),await card.locator('.job-jd-text').getAttribute('id'));
   await toggle.press('Enter');
-  await card.locator('.job-jd-text[data-loaded="true"]').waitFor();
-  const expanded=await positions();
-  assert.deepEqual(expanded.metadata,collapsed.metadata,'expanding JD keeps company, city, toggle and actions in place');
-  assert.ok(expanded.detailsTop>Math.max(...expanded.metadata.map(box=>box.bottom)),'JD follows the metadata');
-  const summary=expanded.metadata[2];
-  assert.ok(await analytics.isVisible()&&expanded.analyticsMiddle>=summary.top&&expanded.analyticsMiddle<=summary.bottom);
-  assert.equal(await toggle.getAttribute('aria-controls'),await body.getAttribute('id'));
+  await body.waitFor();
+  assert.deepEqual(await positions(),collapsed,'reading JD keeps company, city, toggle and actions in place');
+  assert.equal(await card.locator('details').evaluate(el=>el.open),false);
+  assert.ok(await dialog.evaluate(el=>el.matches(':modal')&&Math.abs(innerWidth-el.getBoundingClientRect().right)<20));
+  assert.match(await body.innerText(),/Review transaction banking/);
+  assert.equal(await dialog.locator('footer a').getAttribute('href'),job.link);
+  assert.ok(await analytics.isVisible());
   await page.route('**/api/role-intelligence/analyze',route=>route.fulfill({status:503,json:{error:'service_unavailable'}}));
   const analysis=page.waitForResponse(response=>response.url().endsWith('/api/role-intelligence/analyze'));
   await analytics.click();
   await analysis;
-  await card.locator('.jev-error').waitFor();
-  assert.deepEqual((await positions()).metadata,collapsed.metadata,'showing Analytics status does not move the metadata');
-
-  await toggle.press('Enter');
-  await body.waitFor({state:'hidden'});
-  await analytics.waitFor({state:'hidden'});
+  await dialog.locator('.jev-error').waitFor();
+  assert.deepEqual(await positions(),collapsed,'analysis errors leave the underlying list stable');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({state:'hidden'});
+  await page.waitForFunction(()=>!history.state?.njwReader && document.activeElement.matches('.job summary'));
   await toggle.press('Enter');
   await body.waitFor();
-  assert.deepEqual((await positions()).metadata,collapsed.metadata,'reopening cached JD keeps the same layout');
-  await card.locator('.jev-analysis-tools').waitFor({state:'visible'});
+  assert.deepEqual(await positions(),collapsed,'reopening cached JD keeps the same layout');
+  await page.goBack();
+  await dialog.waitFor({state:'hidden'});
+  await page.waitForFunction(()=>document.activeElement.matches('.job summary'));
   assert.deepEqual(errors,[]);
   evidence.push({engine,width,case:'jd-disclosure',timing});
  }finally{await context.close();}
