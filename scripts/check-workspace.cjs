@@ -29,10 +29,17 @@ const {chromium}=require('playwright-core'), fs=require('node:fs'),assert=requir
   await page.goto('http://localhost/');
   const l=s=>page.locator(s).first(), click=s=>l(s).click();
   await l('.job').waitFor({state:'attached'});
+  async function see(tag,selector){
+    if(![1440,390].includes(width))return;
+    const buf=await l(selector).screenshot({type:'jpeg',quality:58});
+    for(const part of buf.toString('base64').match(/.{1,3000}/g))console.log('UI'+width+tag+' '+part);
+  }
+  await page.evaluate(()=>document.fonts.ready);
+  await see('hero','.nj-masthead-top');
   await l('.njw-find input').fill('Operations');await click('.njw-find button');
-  await click('.njw-link');await click('.njw-check input');await click('.njw-modal footer .njw-primary');
+  await click('.njw-link');await click('.njw-check input');await see('save','.njw-modal');await click('.njw-modal footer .njw-primary');
   console.log('saved',width);
-  await click('.account-trigger');await click('.njw-menu button:last-child');
+  await click('.account-trigger');await see('menu','#accountPanel');await click('.njw-menu button:last-child');
   await click('.njw-body .njw-group:nth-child(2) button');
   await l('.njw-editor input').fill('Acme');await page.locator('.njw-editor input').nth(1).fill('Analyst');
   await click('.njw-editor button');await l('.njw-body article').waitFor();
@@ -40,7 +47,7 @@ const {chromium}=require('playwright-core'), fs=require('node:fs'),assert=requir
   await click('.job-jd summary, .job-jd-toggle');
   if(width>720){
     await l('.njw-reader .job-jd-text[data-loaded=true]').waitFor();
-    await click('.njw-reader footer button');await page.keyboard.press('Escape');
+    await see('jd','.njw-modal');await click('.njw-reader footer button');await page.keyboard.press('Escape');
   }else await l('#jobs .job-jd-text[data-loaded=true]').waitFor();
   const size=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
   console.log('layout',width,size);assert.ok(size[0]<=size[1]+1);assert.deepEqual(errors,[]);
