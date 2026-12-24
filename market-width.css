@@ -507,3 +507,41 @@
   #marketCharts .mw-map-layout{height:245px}
  }
 }
+@layer components{
+ #marketCharts #dist{max-width:480px;margin-top:11px}
+ #marketCharts .top-rank-stage.with-side .bubble-svg{width:84%;max-width:760px}
+ #marketCharts .top50-legend{margin-top:16px;margin-bottom:4px}
+ #marketCharts #top50{margin-top:13px}
+ #marketCharts .rank-mobile-sort-label{display:none}
+ #marketCharts #cnCityMap .cn-map-view-tabs{width:100%}
+ #marketCharts .cn-map-method .cn-map-extra{margin:8px 0 0}
+ #marketCharts .cn-map-summary-meta{margin-top:7px}
+ #marketCharts #marketWidthRegions{margin-left:0}
+ @media(max-width:720px){
+  #marketCharts #dist{max-width:none;margin-top:18px}
+  #marketCharts #marketWidthLedger:not([open]){display:none}
+  #marketCharts .mw-method{top:auto;bottom:auto;right:0;transform:none;margin-top:0}
+  #marketCharts .ac-col-market{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  #marketCharts .ac-col-market>*{grid-column:1/-1}
+  #marketCharts .mw-topline{grid-column:1/-1;display:grid;grid-template-columns:1fr auto}
+  #marketCharts .mw-topline h3{grid-column:1/-1}
+  #marketCharts .mw-topline .mw-tabs{grid-column:1}
+  #marketCharts .mw-method{grid-column:2;grid-row:1;position:relative;align-self:end;margin-bottom:10px}
+  #marketCharts .top50-short-dek{margin-bottom:13px}
+  #marketCharts .rank-ledger th[data-key=total] button{display:none}
+  #marketCharts .rank-mobile-sort-label{display:block;white-space:nowrap;font:550 12px var(--sans);color:var(--h-muted)}
+  #marketCharts .cn-map-inset-label{font-size:calc(8px * var(--u,1));letter-spacing:0}
+ }
+}
+@layer components {
+ #marketCharts .mw-tile{padding:0;overflow:hidden}
+ #marketCharts .mw-tile-face{position:absolute;inset:var(--mw-tile-inset,var(--mw-seam));width:auto;height:auto;min-width:0;min-height:0}
+ #marketCharts .mw-tile[data-tiny=true] .mw-tile-face{padding:0}
+ @media(max-width:720px){
+  #marketCharts .ac-col-market{display:block}
+  #marketCharts .mw-topline{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 44px;column-gap:10px;row-gap:0}
+  #marketCharts .mw-topline h3{grid-column:1/-1;grid-row:1}
+  #marketCharts #marketWidthRegions{grid-column:1;grid-row:2}
+  #marketCharts .mw-method{grid-column:2;grid-row:2;position:static;align-self:center;margin:0;min-height:44px;padding:0}
+ }
+}

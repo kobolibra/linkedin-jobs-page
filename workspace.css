@@ -729,3 +729,26 @@ body:has(.njw-company-line) #coPanel .njw-firm-deep{display:block;width:100%;min
 #roles .search:has(.njw-clear-input:not([hidden])) input{padding-right:71px}#roles .search input::-webkit-search-cancel-button{display:none}
 html:not([data-auth-state=guest]) #empty.show{padding-top:113px}
 @media(max-width:760px){html:not([data-auth-state=guest]) #empty.show{padding-top:64px}}
+@media(min-width:761px){html:has(.njw-modal.njw-reader[open]){scrollbar-gutter:stable both-edges;padding-right:0}}
+
+
+/* Final source-image calibration for the personal destination. */
+#my-jobs .njw-page-actions .njw-text{display:flex;align-items:center;gap:6px}
+#my-jobs :is(.njw-page-actions,.njw-bell,.njw-empty-icon) svg,.njw-personal-sheet .njw-setting-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#my-jobs .njw-bell{display:flex;align-items:center;gap:8px}
+#my-jobs .njw-empty-icon svg{width:30px;height:30px}
+.njw-personal-sheet .njw-setting-row{padding:10px 0;min-height:49px}
+@media(min-width:721px){
+ #my-jobs[data-tab=saved] .njw-page-body{padding-top:24px}
+ #my-jobs .njw-saved-header{padding-bottom:10px}
+ #my-jobs .njw-saved-row{padding-block:14px}
+ #my-jobs .njw-page-body.njw-narrow h2{font-size:32px;margin-bottom:25px}
+ #my-jobs .njw-page-body.njw-narrow .njw-search-card{margin-top:24px}
+ #my-jobs .njw-divider-heading{margin-bottom:6px}
+}
+@media(max-width:720px){
+ #my-jobs .njw-search-card{padding:18px 16px;margin-bottom:20px}
+ #my-jobs .njw-divider-heading{margin-top:25px}
+ .njw-personal-sheet header{padding-right:9px}
+ .njw-personal-sheet footer .njw-primary,.njw-personal-sheet .njw-form-actions .njw-primary{min-width:47%}
+}

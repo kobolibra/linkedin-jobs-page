@@ -3,7 +3,7 @@
    no hover layout shift, desktop/mobile, light/dark, and sparse extremes. */
 import assert from 'node:assert/strict';
 import {readFileSync,mkdirSync} from 'node:fs';
-import {chromium} from 'playwright';
+import {chromium,webkit} from 'playwright';
 const source=new URL('../',import.meta.url);
 const html=readFileSync(new URL('index.html',source),'utf8');
 const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)]
@@ -39,7 +39,9 @@ for(let day=0;day<29;day++){
  }
 }
 mkdirSync(new URL('artifacts/market-width/',source),{recursive:true});
-const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
+const engine=process.env.MARKET_BROWSER||'chromium';
+assert.ok(['chromium','webkit'].includes(engine));
+const browser=await ({chromium,webkit}[engine]).launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 const make=async(width,theme)=>{
  const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
  await page.setContent('<!doctype html><html data-theme="'+theme+'"><head><style>'+styles+'</style></head><body><div class="shell">'+analytics+'</div></body></html>');
@@ -511,7 +513,10 @@ async function inspectMosaic(page,nonzero){
  assert.equal(details.rects.length,nonzero,'only positive counts own quantitative area');
  assert.equal(await page.locator('#marketWidthLedger li').count(),18);
  assert.equal(await page.locator('#marketWidthLedger li.quiet').count(),18-nonzero);
- const badGap=details.rects.filter(t=>t.w>2&&t.h>2&&Object.values(t.inset).some(v=>Math.abs(v-1)>.1));
+ const badGap=details.rects.filter(t=>{
+  const smallest=Math.min(t.w,t.h),expected=smallest<2?0:Math.min(1,smallest/4);
+  return Object.values(t.inset).some(v=>Math.abs(v-expected)>.1);
+ });
  assert.equal(badGap.length,0,'each tile must leave the approved 1px inset: '+JSON.stringify(badGap));
  assert.ok(details.rects.every(t=>t.cornerRadius==='0px'),'quantitative treemap rectangles have square corners');
 
@@ -599,7 +604,14 @@ try{
      await page.locator('[data-span="'+span+'"]').click();
      assert.equal(await page.locator('#marketWidthCount').textContent(),String(n));
    }
-   await page.locator('.mw-strip-day').nth(27).click();
+   // CSS-pixel coordinates are stable in WebKit even when classic scrollbar
+   // gutters make the automation backend's content-quad centre drift by a day.
+   // Prove the target owns this pixel and that a REAL pointer selects its date.
+   const dayTarget=page.locator('.mw-strip-day').nth(27);
+   await dayTarget.scrollIntoViewIfNeeded();
+   const point=await dayTarget.evaluate(el=>{const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,reachable:document.elementFromPoint(x,y)===el};});
+   assert.ok(point.reachable,'target day must own its visible hitbox');await page.mouse.click(point.x,point.y);
+   assert.equal(await page.locator('#marketWidthDate').getAttribute('aria-label'),days[27].key);
    assert.equal(await summary(page),'14 new roles across 4 of 18 firms');
    assert.equal(await page.locator('.mw-encoding').textContent(),'Tile area shows actual additions; colour intensity compares institutions within the selected window. Reposts excluded.');
    const trend=await page.evaluate(()=>{

@@ -565,11 +565,11 @@
     const labels=[t('#','#'),t('Institution','机构'),t('Type','类型'),t('Active roles','有效职位'),t('Mean days','平均天数'),t('Median days','中位天数')];
     const sort=host._rankSort||{key:'total',dir:-1};
     const kind=k=>zh?({Direct:'直招',Agency:'中介',Intermediary:'中介',Platform:'平台',Other:'其他'}[k]||k):k;
-    const mobileSort=make('select','rank-mobile-sort');mobileSort.setAttribute('aria-label',t('Rank table order','榜单排序'));
+    const mobileSort=make('select','rank-mobile-sort'),sortLabel=make('span','rank-mobile-sort-label');mobileSort.setAttribute('aria-label',t('Rank table order','榜单排序'));
     const setSort=(key,dir)=>{sort.key=key;sort.dir=dir;host._rankSort=sort;fill();};
     for(const [i,key] of keys.entries()){
       const th=document.createElement('th'),b=make('button','',labels[i]);th.scope='col';th.dataset.key=key;b.type='button';th.append(b);thead.append(th);
-      b.onclick=()=>setSort(key,key===sort.key?-sort.dir:(key==='total'?-1:1));if(key==='total')th.append(mobileSort);
+      b.onclick=()=>setSort(key,key===sort.key?-sort.dir:(key==='total'?-1:1));if(key==='total')th.append(sortLabel,mobileSort);
       for(const d of [1,-1])mobileSort.add(new Option(labels[i]+' '+(d===1?'↑':'↓'),key+':'+d));
     }
     mobileSort.onchange=()=>{const [k,d]=mobileSort.value.split(':');setSort(k,+d);};
@@ -577,7 +577,7 @@
       const k=sort.key,d=sort.dir;
       const sorted=records.slice().sort((a,b)=>d*(typeof a[k]==='string'?a[k].localeCompare(b[k]):a[k]-b[k])||a.rank-b.rank);
       for(const h of thead.cells)if(h.dataset.key===k)h.setAttribute('aria-sort',d===1?'ascending':'descending');else h.removeAttribute('aria-sort');
-      mobileSort.value=k+':'+d;body.replaceChildren();
+      mobileSort.value=k+':'+d;sortLabel.textContent=labels[keys.indexOf(k)]+(d===1?' ↑':' ↓');body.replaceChildren();
       for(const r of sorted){
         const tr=body.insertRow();for(const key of keys){
           const td=tr.insertCell();td.dataset.key=key;

@@ -111,3 +111,8 @@ body.auth-page{
 .auth-modal.auth-page .auth-footer>a{color:var(--action)}
 .auth-modal::backdrop{background:#26394d61;backdrop-filter:blur(2px)}
 @media(max-width:720px){.auth-modal.auth-page{inset:auto 0 0;margin:0;width:100%;max-width:none;border-radius:16px 16px 0 0;padding:30px 20px max(6px,env(safe-area-inset-bottom))}.auth-modal.auth-page:before{content:"";position:absolute;top:10px;left:calc(50% - 21px);width:42px;height:4px;border-radius:4px;background:var(--rule)}.auth-modal.auth-page .auth-card h2{font-size:25px}}
+
+.auth-modal.auth-page #signInTitle:focus-visible{outline:none}
+.auth-modal.auth-page .auth-footer>a{padding:0}
+.auth-modal.auth-page .auth-note{margin-bottom:0}
+@media(max-width:720px){.auth-modal.auth-page .auth-footer{padding-top:12px;padding-bottom:14px}}

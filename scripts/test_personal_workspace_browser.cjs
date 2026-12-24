@@ -35,28 +35,29 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  });
  await page.addInitScript(({zh,dark})=>{if(zh)localStorage.setItem('nj-language','zh');if(dark)localStorage.setItem('theme','dark');},{zh,dark});
  await page.goto('http://localhost');await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.JobApplications?.workspaceSummary);
- const one=s=>page.locator(s).first(),tab=k=>one('.njw-sections [data-key="'+k+'"]').click(),close=()=>one('.njw-close').click();
+ const one=s=>page.locator(s).first(),tab=k=>one('.njw-sections [data-key="'+k+'"]').click(),close=async()=>{if(await page.locator('.njw-modal[open]').count())await one('.njw-modal[open] .njw-close').click();else await page.evaluate(()=>window.dispatchEvent(new CustomEvent('njw-route',{detail:{route:'roles'}})))};
  await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));
- assert.equal(await one('.njw-sections [aria-current]').getAttribute('data-key'),'saved');await close();
+ assert.equal(await one('.njw-sections [aria-current]').getAttribute('data-key'),'saved');assert.equal(await page.evaluate(()=>document.body.dataset.njwRoute),'my-jobs');assert.equal(await page.locator('.njw-modal[open]').count(),0);await close();
  await page.evaluate(()=>AccountPreferences.toggleFavorite('ln:123456789'));await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));
- await one('.njw-saved-row').waitFor();await one('.njw-role-more summary').click();assert.equal(await one('.njw-role-more a').getAttribute('href'),jobs[0].link);await one('.njw-role-more button').click();await one('.njw-modal footer button').click();await one('.njw-stage').click();
+ await one('.njw-saved-row').waitFor();await one('.njw-role-more summary').click();assert.equal(await one('.njw-role-more a').getAttribute('href'),jobs[0].link);await one('.njw-role-more button').click();await one('.njw-form-actions .njw-text').click();await one('.njw-stage').click();
  assert.equal(await page.locator('.ap-steps button').count(),6);assert.deepEqual(await page.locator('.ap-step-dot').allTextContents(),['1','2','3','4','5','6']);
- assert.equal(await one('#ap-editor-title').textContent(),zh?'申请进展':'APPLICATION PROGRESS');
+ assert.equal(await one('#ap-editor-title').textContent(),zh?'申请阶段':'Application stage');
  assert.equal(await one('.ap-steps [data-stage="first"] span:nth-child(2)').textContent(),zh?'一面':'1st Interview');
  assert.equal(await one('.ap-outcomes [data-stage="no_response"]').textContent(),zh?'未回复':'No Response');
  assert.equal(await one('.ap-role').textContent(),jobs[0].title);
  await one('.ap-steps [data-stage="applied"]').click();await one('.application-editor .ap-close').click();
  assert.match(await one('.njw-stage').textContent(),/Applied|已投递/);
- if(width<500){await tab('journey');assert.equal(await one('.njw-journey-totals dd').textContent(),'1');await one('.njw-body > .njw-primary').click();await one('dialog.application-journey[open] .ap-chart svg').waitFor();assert.equal(await one('#ap-journey-title').textContent(),zh?'申请历程':'Your application journey');assert.equal(await one('.ap-legend .ap-key-progress').textContent(),zh?'已投递':'Applied');assert.equal(await one('.ap-chart svg .ap-node[data-tone="applied"] .ap-node-label').textContent(),zh?'已投递':'Applied');await one('.application-journey .ap-close').click();}
- else{await tab('journey');await one('dialog.application-journey[open] .ap-chart svg').waitFor();assert.equal(await one('#ap-journey-title').textContent(),zh?'申请历程':'Your application journey');assert.equal(await one('.ap-legend .ap-key-progress').textContent(),zh?'已投递':'Applied');assert.equal(await one('.ap-chart svg .ap-node[data-tone="applied"] .ap-node-label').textContent(),zh?'已投递':'Applied');await one('.application-journey .ap-close').click();}
- await tab('task');await one('.njw-body .njw-group button').click();await page.locator('.njw-editor input').nth(0).fill('Outside firm');await page.locator('.njw-editor input').nth(1).fill('Risk analyst');await one('.njw-editor button').click();
- assert.equal(await page.locator('.njw-body article').count(),1);
+ await tab('journey');assert.equal(await one('.njw-journey-totals dd').textContent(),'1');
+ if(width<500){assert.equal(await page.locator('.njw-stage-bars>div').count(),7);await one('#my-jobs .njw-page-actions .njw-text').click();await one('dialog.application-journey[open] .ap-chart svg').waitFor();assert.equal(await one('#ap-journey-title').textContent(),zh?'申请历程':'Your application journey');assert.equal(await one('.ap-legend .ap-key-progress').textContent(),zh?'已投递':'Applied');assert.equal(await one('.ap-chart svg .ap-node[data-tone="applied"] .ap-node-label').textContent(),zh?'已投递':'Applied');await one('.application-journey .ap-close').click();}
+ else{await one('#my-jobs .njw-inline-flow svg').waitFor();assert.equal(await one('#my-jobs .njw-inline-flow .ap-node[data-tone="applied"] .ap-node-label').textContent(),zh?'已投递':'Applied');assert.equal(await page.locator('dialog.application-journey[open]').count(),0);}
+ await tab('task');await one('#my-jobs .njw-page-toolbar .njw-primary').click();await page.locator('.njw-editor input').nth(0).fill('Outside firm');await page.locator('.njw-editor input').nth(1).fill('Risk analyst');await one('.njw-editor .njw-primary').click();
+ assert.equal(await page.locator('#my-jobs .njw-page-body article').count(),1);
  let task=await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).find(r=>r.type==='task'));assert.equal(task.source,'outside');
  await close();
  const filter={q:'analyst',region:'all',city:'all',age:'all',company:'all',activeOnly:false,favoriteOnly:false,mode:'full'};
  await page.evaluate(({filter,since})=>{const old=AccountPreferences.snapshot().workspace;AccountPreferences.set('workspace',JSON.stringify([...old,JSON.stringify({id:'scoped-test',type:'search',filter,since})]));window.dispatchEvent(new Event('njw-open-my-jobs'));},{filter,since});
  await tab('search');
- const q='.njw-body article';const count=()=>page.locator(q+' .njw-result').count();
+ const q='#my-jobs .njw-page-body article';const count=()=>page.locator(q+' .njw-result').count();
  assert.equal(await count(),1);
  async function options(h,c){
    await page.locator(q+' .njw-group').last().locator('button').nth(1).click();
@@ -95,28 +96,28 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  await replaceFilter({activeOnly:false,favoriteOnly:true});assert.equal(await count(),1);
  await replaceFilter({favoriteOnly:false,age:'31+'});assert.equal(await count(),0);
  await replaceFilter({age:'all',mode:'direct'});assert.equal(await count(),0);
- await one('.njw-body article .njw-group .njw-primary').click();await page.waitForFunction(()=>EmployerMode.current()==='direct'&&renderReady&&document.querySelectorAll('.njw-body article .njw-result').length===4);
+ await one('#my-jobs .njw-page-body article .njw-group .njw-primary').click();await page.waitForFunction(()=>EmployerMode.current()==='direct'&&renderReady&&document.querySelectorAll('#my-jobs .njw-page-body article .njw-result').length===4);
  await close();const card=page.locator('#jobs .job[data-id="ln:123456789"]');
  await card.locator('.job-jd summary').click();await one('.njw-reader').waitFor();const before=await one('.njw-reader h2').textContent();
  await page.getByRole('button',{name:'Follow up',exact:true}).click();await one('.njw-editor').waitFor();
  assert.equal(await page.locator('.njw-editor input').nth(1).inputValue(),jobs[0].title);await page.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(await one('.njw-reader h2').textContent(),before);
- await page.getByRole('button',{name:'Follow up',exact:true}).click();await one('.njw-editor button').click();let linked=await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).find(r=>r.job));assert.equal(linked.job,'ln:123456789');assert.equal(linked.source,'role');
+ await page.getByRole('button',{name:'Follow up',exact:true}).click();await one('.njw-editor .njw-primary').click();let linked=await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).find(r=>r.job));assert.equal(linked.job,'ln:123456789');assert.equal(linked.source,'role');
  }
- const box=await one('.njw-modal').boundingBox();assert.ok(box.width<=width+1);
+ const box=await one('#my-jobs').boundingBox();assert.ok(box.width<=width+1);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await close();
- await page.locator('.account-trigger').click();assert.equal(await page.locator('#accountPanel .njw-menu>button').count(),1);
- if(width<500){assert.equal(await page.locator('#themeToggle').isVisible(),false);await one('.njw-settings button:nth-child(2)').click();}
+ if(width<500){await one('.njw-site-menu summary').click();await one('.njw-site-menu button:first-of-type').click();}else await page.locator('.account-trigger').click();assert.equal(await page.locator('.njw-settings-sheet .njw-setting-row').count(),5);
+ if(width<500){assert.equal(await page.locator('#themeToggle').isVisible(),false);await one('.njw-settings-sheet .njw-setting-row:nth-of-type(2)').click();}await one('.njw-settings-sheet .njw-close').click();
  if(width===390){
-   guest=true;await page.goto('http://localhost');await page.waitForFunction(()=>!!window.AuthGuest?.openMyJobs);
-   await page.evaluate(()=>AuthGuest.openMyJobs());await one('.auth-modal[open]').waitFor();assert.match(await one('#authIntro').textContent(),/跨设备|across devices/);
+   guest=true;await page.goto('http://localhost/?guest=1');await page.waitForFunction(()=>!!window.AuthGuest?.openMyJobs);
+   await page.evaluate(()=>AuthGuest.openMyJobs());await one('.auth-modal[open]').waitFor();assert.match(await one('#authIntro').textContent(),/同步|in sync/);
    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.auth-modal').open);assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-saved')),null);
    await page.evaluate(()=>AuthGuest.openMyJobs());await one('.auth-modal[open]').waitFor();
-   guest=false;await page.goto('http://localhost');await one('.njw-sections [data-key="saved"][aria-current]').waitFor();assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-saved')),null);
-   guest=true;await page.goto('http://localhost');await page.waitForFunction(()=>!!window.AuthGuest?.openChartScope);
+   guest=false;await page.goto('http://localhost/?member=1');await one('.njw-sections [data-key="saved"][aria-current]').waitFor();assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-saved')),null);
+   guest=true;await page.goto('http://localhost/?guest=1');await page.waitForFunction(()=>!!window.AuthGuest?.openChartScope);
    await page.evaluate(()=>AuthGuest.openChartScope({company:'BNY',region:'HK'}));await one('.auth-modal[open]').waitFor();
    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.auth-modal').open);assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-scope')),null);
    await page.evaluate(()=>AuthGuest.openChartScope({company:'BNY',region:'HK'}));await one('.auth-modal[open]').waitFor();
-   guest=false;await page.goto('http://localhost');await page.waitForFunction(()=>typeof activeRegion!=='undefined'&&activeRegion==='HK'&&document.querySelector('#company').value==='BNY'&&activeOnly);
+   guest=false;await page.goto('http://localhost/?member=1');await page.waitForFunction(()=>typeof activeRegion!=='undefined'&&activeRegion==='HK'&&document.querySelector('#company').value==='BNY'&&activeOnly);
    assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-scope')),null);
  }
  assert.deepEqual(errors,[]);console.log('Personal workspace passed',width,zh?'ZH':'EN',dark?'dark':'light');

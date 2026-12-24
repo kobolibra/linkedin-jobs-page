@@ -471,7 +471,7 @@
       const partners=[...(s.partners.get(id)||new Map())].sort((a,b)=>b[1]-a[1]);
       fact(english?'Shared cities':'跨城共享',partners.length?partners.map(([other,n])=>shortName(other)+' '+number(n)).join(' · '):(english?'None':'无'));
       extra.append(facts);
-      detail.replaceChildren(head,meta,extra);
+      detail.replaceChildren(head,meta);method.querySelector('.cn-map-extra')?.remove();method.append(extra);
       employers.replaceChildren();
       const all=[...(s.companyCounts.get(id)||new Map())].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
       all.forEach(([name,n],i)=>{
@@ -485,13 +485,14 @@
       // circle nearby. The point under the finger decides, and the retargeted
       // click is ignored.
       if(e.pointerType==='touch'&&stage.contains(el)){
+        if(e.type==='pointerover')return;
+        if(e.type==='pointerdown')el=document.elementFromPoint(e.clientX,e.clientY)||el;
         if(e.type==='click')return;
-        el=document.elementFromPoint(e.clientX,e.clientY)||el;
       }
       const target=el.closest?.('[data-city-id]');if(!target)return;
       select(target.dataset.cityId,{reveal:!target.closest('.cn-map-ranking')});
     };
-    for(const event of ['pointerover','focusin','click'])layout.addEventListener(event,inspect);
+    for(const event of ['pointerover','pointerdown','focusin','click'])layout.addEventListener(event,inspect);
     svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(e);}});
     // The ranking is one list: arrow keys, Home and End move between cities.
     rank.addEventListener('keydown',e=>{
@@ -527,8 +528,8 @@
   };
   window.addEventListener('languagechangeui',()=>{if(ready&&atlasCache)render(atlasCache,window.AuthGuest?.chartRows||window.__jobsScopedRows||[]);});
   window.addEventListener('employermodescoped',()=>{if(ready&&atlasCache)render(atlasCache,window.AuthGuest?.chartRows||window.__jobsScopedRows||[]);});
-  toggle.addEventListener('click',()=>{
-    const expanded=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(expanded));toggle.textContent=expanded?'Collapse':'Expand';panel.hidden=!expanded;if(expanded)load();
-  });
+  api.show=()=>{toggle.setAttribute('aria-expanded','true');toggle.textContent='Collapse';panel.hidden=false;return load();};
+  toggle.addEventListener('click',()=>{if(panel.hidden)api.show();else{toggle.setAttribute('aria-expanded','false');toggle.textContent='Expand';panel.hidden=true;}});
+  if(document.getElementById('marketViews')?.dataset.marketView==='city')api.show();
 })();
 

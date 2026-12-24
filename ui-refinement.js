@@ -30,7 +30,7 @@
    }
    if(view==='city'){
      const map=document.getElementById('cnCityMap'),button=document.getElementById('cnCityMapToggle');
-     if(map.hidden)button.click(); // the Citywalk owns its asynchronous atlas loader
+     if(map.hidden){if(window.CNCityMap?.show)window.CNCityMap.show();else button.click();} // Citywalk owns its atlas loader
    }
    if(scroll)requestAnimationFrame(scrollToScene);
  }

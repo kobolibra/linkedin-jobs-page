@@ -54,7 +54,7 @@ test('map is appended after Top 30, starts collapsed, reuses the index and lazy-
  assert.match(html,/id="cnCityMapToggle"[^>]+aria-expanded="false"/);assert.match(html,/id="cnCityMap" hidden/);
  const script=readFileSync(new URL('../cn-city-map.js',import.meta.url),'utf8');
  assert.match(script,/window\.__jobsDataPromise/);assert.doesNotMatch(script,/fetch\(['"]jobs-index/);
- assert.match(script,/if\(expanded\)load\(\)/);assert.match(script,/AbortController/);
+ assert.match(script,/api\.show=\(\)=>\{[^}]*panel\.hidden=false;return load\(\)/);assert.match(script,/AbortController/);
  const pub=readFileSync(new URL('./public_assets.mjs',import.meta.url),'utf8');
  for(const file of ['cn-city-map.js','cn-city-map.css','assets/maps/cn-cities.json','assets/maps/NOTICE.txt'])assert.ok(pub.includes("'"+file+"'"));
 });
@@ -100,12 +100,16 @@ test('ranking composition: every city splits into exclusive and shared roles tha
  assert.equal(s.companyCounts.get('440100').get('HSBC'),2);
 });
 
-test('Citywalk discloses unlocated roles and keeps a constant detail structure',()=>{
+test('Citywalk discloses unlocated roles, keeps exact selected summary, and exposes both full rankings',()=>{
  const script=readFileSync(new URL('../cn-city-map.js',import.meta.url),'utf8');
  assert.match(script,/只标注到省份或“中国”，未计入地图与排名/);
- assert.match(script,/for\(let k=0;k<3;k\+\+\)/,'three institution slots for every city');
- assert.match(script,/fact\('仅此城市',number\(own\)\)/,'the exclusive-role fact is always present');
- assert.match(script,/cn-map-rank-shared/);assert.match(script,/cn-map-rank-more/);
+ assert.match(script,/pct\(count\/s\.mapped\)/,'selected city share uses the mapped denominator');
+ assert.match(script,/cn-map-summary-meta/);
+ assert.match(script,/fact\(english\?'This city only':'仅此城市',number\(own\)\)/,'exclusive role count remains available');
+ assert.match(script,/switchRanking\('cities'\)/);assert.match(script,/switchRanking\('employers'\)/);
+ assert.match(script,/s\.companyCounts\.get\(id\)/,'complete employer ranking follows the selected city');
+ assert.match(script,/if\(zooms\.length\)panel\.append\(zoomRow\)/,'the three large regional charts follow the main map/search composition');
+ assert.match(script,/cn-map-rank-more/);
 });
 
 test('Citywalk draws China as province shapes derived from the city boundaries',()=>{

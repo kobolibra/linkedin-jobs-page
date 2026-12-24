@@ -311,10 +311,17 @@ async function desktop(browser,engine,theme){
   // Segments always add up to the printed daily count.
   assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#spark .rhythm-point')].every(g=>[...g.querySelectorAll('.rhythm-seg')].reduce((n,s)=>n+Number(s.dataset.count),0)===Number(g.dataset.total))));
 
-  // WebKit can truncate fractional pointer coordinates. Use whole screen
-  // pixels from the painted SVG, not a guessed fraction of a 1px day.
+  // The actual WebKit desktop event can be offset by the leading native
+  // scrollbar gutter (e.g. DOM x106 delivered as x94). Calibrate real
+  // pointer input once, then hit the intended integer SVG coordinates.
   const capture=page.locator('#dist .region-hover-capture');
-  await capture.scrollIntoViewIfNeeded();await settle(page);
+  await capture.scrollIntoViewIfNeeded();await waitScrollRest(page);await page.mouse.move(0,0);await settle(page);
+  await page.evaluate(()=>{window.__regionPointerProbe=null;document.addEventListener('pointermove',e=>{window.__regionPointerProbe=[e.clientX,e.clientY]},{once:true,capture:true});});
+  await page.mouse.move(300,100);
+  await page.waitForFunction(()=>Array.isArray(window.__regionPointerProbe));
+  const [probeX,probeY]=await page.evaluate(()=>window.__regionPointerProbe);
+  const dx=300-probeX,dy=100-probeY;
+  assert.ok(Math.abs(dx)<=24&&Math.abs(dy)<=24,'browser pointer offset within scrollbar gutter: '+JSON.stringify({dx,dy}));
   const targets=await capture.evaluate(rect=>{
    const svg=rect.ownerSVGElement,ctm=svg.getScreenCTM(),c=rect.getBoundingClientRect();
    const screenX=x=>new DOMPoint(x,0).matrixTransform(ctm).x;
@@ -330,7 +337,8 @@ async function desktop(browser,engine,theme){
    ];
   });
   for(const target of targets){
-   await page.mouse.move(target.x,target.y);await settle(page);
+   await page.mouse.move(target.x+dx,target.y+dy);await settle(page);
+   await page.waitForFunction(()=>{const t=document.querySelector('.viz-tip:not([hidden])');return t?.querySelector('.viz-tip-title')?.innerText.startsWith('Currently active roles first recorded by ');},null,{timeout:3000});
    const reading=await page.evaluate(()=>{
     const guide=document.querySelector('#dist .region-crosshair');
     const tip=document.querySelector('.viz-tip:not([hidden])');
@@ -353,7 +361,11 @@ async function desktop(browser,engine,theme){
   for(const selector of ['#periods','#inactive','#periodStatus'])assert.equal(await page.locator(selector).count(),0);
   assert.match(await page.locator('#marketWidthDate').getAttribute('aria-label'),/^\d{4}-\d{2}-\d{2}$/);
   await page.locator('.ac-col-market').screenshot({path:resolve(out,`market-breadth-static-${engine}-1280-${theme}.png`),animations:'disabled'});
-  await page.locator('.mw-strip-day').nth(5).click();
+  const stripDay=page.locator('.mw-strip-day').nth(5);
+  await stripDay.scrollIntoViewIfNeeded();await waitScrollRest(page);
+  const hitDay=await stripDay.evaluate(n=>{const r=n.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,hit:document.elementFromPoint(x,y)?.closest('.mw-strip-day')===n}});
+  assert.ok(hitDay.hit,'intended narrow date-strip day is physically clickable');
+  await page.mouse.click(hitDay.x+dx,hitDay.y+dy);
   assert.equal(await selectedDay(),5,'manual strip accesses older dates');
   await page.locator('#marketWidthNext').click();
   assert.equal(await selectedDay(),6,'date arrows remain usable');

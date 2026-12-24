@@ -419,7 +419,7 @@ Most active|活跃职位最多
 Full table  →|完整榜单  →
 A role can appear in more than one city. City shares use mapped roles.|跨城职位可计入多座城市。城市占比以已定位职位为分母。
 More about the data ↗|更多数据说明 ↗
-Tile area shows actual additions; darker tiles show larger shares in the current window. Reposts excluded.|方块面积表示实际新增量；颜色越深代表当前周期内占比越大。不含重发。
+Tile area shows actual additions; colour intensity compares institutions within the selected window. Reposts excluded.|方块面积表示实际新增量；颜色深浅用于比较所选周期内的各机构。不含重发。
 Market breadth|招聘广度
 New roles at 18 tracked institutions · Reposts excluded|跟踪 18 家机构的新增职位 · 不含重复发布
 new roles across|个新增职位，覆盖
