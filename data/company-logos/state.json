@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-24T04:13:50.976076+00:00",
+    "checkedAt": "2026-12-24T16:02:08.460518+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-24T04:13:55.103905+00:00",
+    "checkedAt": "2026-12-24T16:02:14.329893+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -16086,31 +16086,74 @@
   },
   "changxin memory technologies, inc.": {
     "name": "ChangXin Memory Technologies, Inc.",
-    "checkedAt": "2026-12-24T10:02:21.877798+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-24T16:02:17.428180+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504984428",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504984428",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4504984428",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504984428",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504984428",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 60.93448813651307,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "ad30169c0cae45d2fb5cac07.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQFAJJRkDVjw_A/company-logo_100_100/company-logo_100_100/0/1676899911229/_logo?e=2147483647&v=beta&t=fWC_zgACixA0nsXPIPAK67VO78RpUSEXZptjIrpzBzg",
+    "companyUrl": "https://cn.linkedin.com/company/%E9%95%BF%E9%91%AB%E5%AD%98%E5%82%A8",
+    "sourceJobId": "4504984428"
+  },
+  "cohere": {
+    "name": "Cohere",
+    "checkedAt": "2026-12-24T16:01:55.212901+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "68855971cb49bc041a95858f.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQFzalLAtaow6A/company-logo_100_100/B4DZ7wZ3joH0AM-/0/1782149773884/cohere_ai_logo?e=2147483647&v=beta&t=5ixHw7MnmrduJqO5H1dm4xWmQUqqTtMupbk1vBJ5CPY",
+    "companyUrl": "https://ca.linkedin.com/company/cohere-ai",
+    "sourceJobId": "4504902820"
+  },
+  "panthera growth partners": {
+    "name": "Panthera Growth Partners",
+    "checkedAt": "2026-12-24T16:01:56.473525+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "af6a86698f623b66622ecd46.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4D0BAQEmqr8KzMte_w/company-logo_100_100/company-logo_100_100/0/1631081222112?e=2147483647&v=beta&t=Plsdir8ddgnf8ZlOBF2GrGLCQMAvTK1refAdKNcBu9Q",
+    "companyUrl": "https://sg.linkedin.com/company/panthera-growth-partners",
+    "sourceJobId": "4504953860"
+  },
+  "umicore": {
+    "name": "Umicore",
+    "checkedAt": "2026-12-24T16:01:59.425341+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "aca4f4231e0f60362e2d9334.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQETuWycFUYObw/company-logo_100_100/B4EZfAzOVyGwAk-/0/1751286343421/umicore_logo?e=2147483647&v=beta&t=XuBlD3lcetFYfx1gvl8nGDlm2g820Ak2FLgllfkW_vM",
+    "companyUrl": "https://be.linkedin.com/company/umicore",
+    "sourceJobId": "4503893987"
+  },
+  "yubit": {
+    "name": "YUBIT",
+    "checkedAt": "2026-12-24T16:02:02.437466+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "bca49872b961ebbf3651e620.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFMYi9oj1am4Q/company-logo_100_100/B56ZpHua3MIsAQ-/0/1762139943168/yubit_logo?e=2147483647&v=beta&t=FDP-umIhtq4Jkrx4gm1c-nztxWefq6FPPs5crv5rs7w",
+    "companyUrl": "https://www.linkedin.com/company/yubit",
+    "sourceJobId": "4506135469"
+  },
+  "深圳市九立供应链股份有限公司": {
+    "name": "深圳市九立供应链股份有限公司",
+    "checkedAt": "2026-12-24T16:02:05.427109+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/%E6%B7%B1%E5%9C%B3%E5%B8%82%E4%B9%9D%E7%AB%8B%E4%BE%9B%E5%BA%94%E9%93%BE%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4504981378"
   }
 }
