@@ -30,10 +30,31 @@
       apply(theme);
       try { localStorage.setItem('theme', theme); } catch {}
     });
+    const menu = document.querySelector('.reader-site-menu');
+    const tools = document.querySelector('.reader-header-tools');
+    const controls = document.querySelector('.about-header-nav');
+    if (menu && tools && controls) {
+      const compactHeader = window.matchMedia('(max-width:760px)');
+      const mount = () => {
+        if (compactHeader.matches) menu.querySelector('.reader-menu-links').append(controls);
+        else { tools.insertBefore(controls, menu); menu.open = false; }
+      };
+      mount(); compactHeader.addEventListener('change', mount);
+      menu.addEventListener('keydown', e => {if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}});
+      document.addEventListener('click',event=>{if(menu.open&&!menu.contains(event.target))menu.open=false;});
+    }
+    // Carry a mode selected without local storage through ordinary links.
+    document.addEventListener('click',event=>{
+      const link=event.target.closest('a[href^="/"]');
+      const mode=new URL(location.href).searchParams.get('employerMode');
+      if(link && mode && ['full','agency','direct'].includes(mode)){
+        const url=new URL(link.href);url.searchParams.set('employerMode',mode);link.href=url.href;
+      }
+    });
     const contents = document.querySelector('.reader-contents');
     if (contents) {
       const compact = window.matchMedia('(max-width:760px)');
-      const adapt = () => { contents.open = !compact.matches; };
+      const adapt = () => { contents.open = !compact.matches; contents.querySelector('summary').tabIndex = compact.matches ? 0 : -1; };
       adapt(); compact.addEventListener('change', adapt);
       contents.addEventListener('click', event => {
         const link = event.target.closest('a[href^="#"]');

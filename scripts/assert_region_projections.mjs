@@ -175,6 +175,7 @@ export async function assertRegionLegend(page){
   const svg=document.querySelector('#dist .region-time-svg');
   const title=document.getElementById('distTitle');
   const plot=document.getElementById('dist');
+  const caption=title.nextElementSibling;
   const labels=[...plot.querySelectorAll('.region-end-label')].map(n=>({
    region:n.dataset.region,
    name:n.querySelector('.region-end-name')?.textContent?.trim(),
@@ -184,14 +185,14 @@ export async function assertRegionLegend(page){
   }));
   const rect=n=>{const r=n.getBoundingClientRect();return {top:r.top,bottom:r.bottom};};
   return {obsolete:document.querySelectorAll('.region-chart-legend').length,
-   titleBeforePlot:title.nextElementSibling===plot,
-   title:rect(title),plot:rect(plot),labels,
+   titleBeforePlot:caption?.matches('.figure-note')&&caption.nextElementSibling===plot,
+   title:rect(title),caption:rect(caption),plot:rect(plot),labels,
    nonzero:['HK','SG','CN'].filter(k=>Number(svg.getAttribute('data-region-'+k.toLowerCase()))>0),
    scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
  });
  assert.equal(state.obsolete,0,'no redundant legend should appear above Fig. 01');
- assert.equal(state.titleBeforePlot,true,'the plotted data follows the title directly');
- assert.ok(state.plot.top>=state.title.bottom-1,'the plot should not obscure its title');
+ assert.equal(state.titleBeforePlot,true,'figure order is title, visible explanatory caption, then plotted data');
+ assert.ok(state.caption.bottom>state.caption.top&&state.caption.top>=state.title.bottom-1&&state.plot.top>=state.caption.bottom-1,'caption and chart must be visible in order without overlapping the title');
  assert.deepEqual(state.labels.map(x=>x.region),state.nonzero,
   'direct annotations retain every observed region');
  for(const label of state.labels){

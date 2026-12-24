@@ -153,15 +153,15 @@
       if(title)el.title=title;
     }
     metric('coCount',en?'Active roles':'有效职位');
-    metric('coFresh',en?'Posted · past 7 days':'近 7 天发布',
+    metric('coFresh',en?'Posted or reposted':'发布或重发',
       en?'Roles posted or reposted in the past 7 days, including those since marked closed.':'近 7 天发布或重发的职位，包含其后标记关闭的职位。');
-    metric('coMed',en?'Median listing age':'在招天数中位数',
+    metric('coMed',en?'Median age':'在招天数中位数',
       en?'Median days since active roles were first recorded. Reposts do not reset the clock.':'有效职位距首次记录的天数中位数，重发不重置。');
-    metric('coMean',en?'Average listing age':'平均在招天数',
+    metric('coMean',en?'Mean age':'平均在招天数',
       en?'Average days since active roles were first recorded. Reposts do not reset the clock.':'有效职位距首次记录的平均天数，重发不重置。');
     const median=en?'Median':'中位数',average=en?'Average':'平均数';
     // Preserve the nested hints, legend swatches and live sample size.
-    find('#coHistSec .co-h').firstChild.textContent=en?'Days since first recorded':'距首次记录的天数';
+    find('#coHistSec .co-h').firstChild.textContent=en?'Active roles by age':'有效职位在招时长';
     find('#coHistSec .co-hint').textContent=en?'Select to filter':'点击筛选';
     find('#coAxisSec .co-h').firstChild.textContent=en?'Listing age distribution':'在招天数分布';
     find('.co-sw-med').nextSibling.textContent=median;
@@ -200,7 +200,7 @@
       const title=en?`${label}: ${n} ${roles(n)} in total, including closed roles`:`${label} 全部记录 ${n} 个（含已关闭）`;
       return `<span class="co-chip" data-region="${k}" title="${title}"><i></i>${label} ${n}</span>`;
     }).join('');
-    $('coStatus').innerHTML=`<span class="co-status-active">${en?'Active':'有效'} <b>${s.active}</b></span><span class="co-status-expired">${en?'Closed':'已关闭'} <b>${s.expired}</b></span>`;
+    $('coStatus').innerHTML=`<span class="co-status-active">${en?'Active':'有效'} <b>${s.active}</b></span><span class="co-status-expired"><span>${en?'Closed':'已关闭'}</span><b>${s.expired.toLocaleString(en?'en-US':'zh-CN')}</b></span>`;
     const {confirmed,snapshot,other}=s.reasons;
     $('coStatus').title=en?`Closed or removed on LinkedIn: ${confirmed}; missing from a full company snapshot: ${snapshot}; other or unknown: ${other}`:`关闭依据：LinkedIn 关闭/移除 ${confirmed}；完整抓取中消失 ${snapshot}；其他或未记录 ${other}`;
     $('coCount').textContent=s.active;
@@ -209,7 +209,8 @@
     $('coMed').innerHTML=ageValue(s.open.median);
     $('coMean').innerHTML=ageValue(s.open.mean);
     $('coHistSec').hidden=!s.open.n;
-    const max=Math.max(1,...s.open.buckets.map(b=>b.count));
+    // All age bars share the actual active/dated population denominator.
+    const max=Math.max(1,s.open.n);
     $('coHist').innerHTML=s.open.buckets.map(b=>{
       const selected=ageSel===b.v;
       const label=en?b.en:b.label;
@@ -263,7 +264,14 @@
   // sticky offset can put the company heading and close button underneath it.
   const toolbar=$('roles');
   if(toolbar&&window.ResizeObserver){
-    new ResizeObserver(()=>panel.style.setProperty('--co-toolbar',toolbar.offsetHeight+'px')).observe(toolbar);
+    let frame=0,previousHeight=-1;
+    new ResizeObserver(()=>{
+      if(frame)return;
+      frame=requestAnimationFrame(()=>{
+        frame=0;const height=toolbar.offsetHeight;
+        if(height!==previousHeight){previousHeight=height;panel.style.setProperty('--co-toolbar',height+'px');}
+      });
+    }).observe(toolbar);
   }
   localizeLabels();
   window.addEventListener('languagechangeui',()=>{

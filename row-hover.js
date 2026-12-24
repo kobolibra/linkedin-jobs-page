@@ -15,7 +15,7 @@
   function paint(instant){
     frame=0;
     if(!fine.matches||!current?.isConnected||current.classList.contains('hidden'))return hide();
-    if(current.querySelector?.('details.job-jd[open],.job-jd-toggle[aria-expanded="true"]')){
+    if(current.querySelector?.('details.job-jd[open],.job-jd-toggle[aria-expanded="true"],.job-history-panel:not([hidden])')){
       rail?.classList.remove('is-visible');
       return;
     }

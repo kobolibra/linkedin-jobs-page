@@ -14,51 +14,53 @@
   <link rel="canonical" href="https://linkedin.claudecowork.workers.dev/about">
   <title>About · Next Journey</title>
   <link rel="preload" href="/assets/fonts/next-journey-serif-regular.woff2?v=1" as="font" type="font/woff2" crossorigin>
-  <script src="/about.js?v=reader-2"></script>
+  <script src="/about.js?v=faithful-3"></script>
   <link rel="stylesheet" href="/styles.css?v=classic-1">
-  <link rel="stylesheet" href="/about.css?v=reader-2">
+  <link rel="stylesheet" href="/about.css?v=faithful-3">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/next-journey-favicon-32.png?v=8">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/next-journey-mark.svg?v=8">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/next-journey-apple-touch-icon.png?v=8">
-<script defer src="/locale.js?v=reader-2"></script></head>
+<script defer src="/employer-mode.js?v=faithful-3"></script>
+<script defer src="/locale.js?v=faithful-3"></script></head>
 <body class="about-page">
   <a class="about-skip" href="#main">Skip to content</a>
+  <header class="about-header">
+    <div class="reader-header-inner"><a href="/" class="about-brand" aria-label="Next Journey home"><img src="/assets/next-journey-mark.svg?v=8" width="28" height="28" alt=""><span>Next Journey</span></a><nav class="reader-destinations" aria-label="Main navigation"><a href="/#market"><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M9 20V4M14 20v-8M19 20V7"/></svg><span>Market</span></a><a href="/#roles"><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg><span>Jobs</span></a><a href="/#my-jobs"><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M3 21v-1a9 9 0 0 1 18 0v1"/></svg><span>My Jobs</span></a></nav>
+      <div class="reader-header-tools">
+        <a class="reader-about-link" href="/about">About</a><div class="reader-mode"><select id="employerMode" aria-label="Recruitment mode"><option value="full">All employers</option><option value="direct">Direct employers</option><option value="agency">Agencies</option></select><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+        <nav class="about-header-nav" aria-label="Page navigation">
+          <button type="button" id="language" class="nav-control" aria-label="Switch to Simplified Chinese">EN</button>
+          <button id="aboutThemeToggle" type="button" class="about-theme-toggle nav-control" aria-label="Switch color theme"><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.8 8.8 0 0 1 8.8 4 8.8 8.8 0 1 0 20 15.2Z"/></svg></button>
+          <a class="reader-sign-in" href="/login">Sign in <span aria-hidden="true">↗</span></a>
+        </nav>
+        <details class="reader-site-menu"><summary aria-label="More navigation"><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></summary><div class="reader-menu-links"><a href="/about">About</a><a href="/privacy">Privacy policy</a><a href="/?guestbook=1">Public feedback</a></div></details>
+      </div>
+    </div>
+  </header>
   <div class="about-shell">
-    <header class="about-header">
-      <a href="/" class="about-brand" aria-label="Next Journey home"><img src="/assets/next-journey-mark.svg?v=8" width="28" height="28" alt=""><span>Next Journey</span></a>
-      <nav class="reader-destinations" aria-label="Main navigation"><a href="/#market">Market</a><a href="/#roles">Jobs</a><a href="/#my-jobs">My Jobs</a></nav>
-      <nav class="about-header-nav" aria-label="Page navigation">
-        <span class="about-current" aria-current="page">About</span>
-        <button type="button" id="language" class="nav-control" aria-label="Switch to Simplified Chinese">EN</button>
-        <button id="aboutThemeToggle" type="button" class="about-theme-toggle nav-control" aria-label="Switch color theme">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor"></path></svg>
-        </button>
-      </nav>
-    </header>
 
     <main id="main" tabindex="-1" class="reader-layout">
-      <aside class="reader-side" aria-label="Guide contents"><details class="reader-contents" open><summary>In this guide</summary><nav class="about-toc" aria-label="Jump to section">
-            <a href="#coverage"><span>00</span>What the data covers</a>
-            <a href="#market"><span>01</span>The Landscape in Numbers</a>
-            <a href="#search"><span>02</span>Find &amp; review roles</a>
-            <a href="#save"><span>03</span>My Journey</a>
-            <a href="#account"><span>04</span>Access &amp; sync</a>
-            <a href="#faq"><span>05</span>Data notes</a>
-            <a href="#guestbook"><span>06</span>Guestbook</a>
+      <a class="reader-back" href="/#roles"><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Back to jobs</a>
+      <aside class="reader-side" aria-label="Guide contents"><details class="reader-contents" open><summary>In this guide <span class="reader-chev" aria-hidden="true"></span></summary><nav class="about-toc" aria-label="Jump to section">
+            <a href="#market">Market overview<span class="reader-chev" aria-hidden="true"></span></a>
+            <a href="#search">Find &amp; review roles<span class="reader-chev" aria-hidden="true"></span></a>
+            <a href="#save">My Journey<span class="reader-chev" aria-hidden="true"></span></a>
+            <a href="#account">Access &amp; sync<span class="reader-chev" aria-hidden="true"></span></a>
+            <a href="#faq">Data notes<span class="reader-chev" aria-hidden="true"></span></a>
+            <a href="#guestbook">Guestbook<span class="reader-chev" aria-hidden="true"></span></a>
           </nav></details></aside>
       <div class="reader-article">
         <section class="reader-hero" aria-labelledby="about-title">
           <p class="about-eyebrow">ABOUT NEXT JOURNEY</p>
           <h1 id="about-title">From opportunity<br><em>to outcome.</em></h1>
           <p class="reader-deck">Explore finance hiring across three markets, save roles and track your applications.</p>
-          <a class="about-primary-link" href="/#roles">View jobs <span aria-hidden="true">↗</span></a>
+          <a class="about-primary-link" href="/#roles">View jobs <span aria-hidden="true">→</span></a>
         </section>
         <section class="reader-intro" id="coverage" aria-labelledby="coverage-title">
           <h2 id="coverage-title">What the data covers</h2>
-          <p>We follow 18 selected institutions and supplement their LinkedIn listings with roles found through keyword searches. Coverage is selective, not a complete picture of finance hiring.</p>
-          <p>Listings cover mainland China, Hong Kong and Singapore. They come from LinkedIn, not employers’ career sites.</p>
+          <p>We track 18 selected institutions and supplement their LinkedIn listings with keyword searches. Coverage is selective. Listings come from LinkedIn, not employers’ career sites.</p>
           <details class="about-coverage-details">
-            <summary>View tracked firms <span aria-hidden="true">＋</span></summary>
+            <summary>View tracked firms <span class="reader-chev" aria-hidden="true"></span></summary>
             <div class="about-company-list">
               <span>HSBC</span><span>Standard Chartered</span><span>Citi</span><span>JPMorgan Chase</span>
               <span>BNP Paribas</span><span>Société Générale</span><span>DBS Bank</span><span>Deutsche Bank</span>
@@ -68,7 +70,7 @@
             </div>
           </details>
           <h2>Before you apply</h2>
-          <p>Check the original posting for availability. Details and status checks run separately; a role may appear late or close between checks.</p>
+          <p>Check the original posting for availability.</p>
           <p class="about-boundaries"><span>We don't monitor new openings in real time.</span><span>We don't match roles to your résumé.</span><span>We don't tailor your CV or cover letter to individual job descriptions.</span></p>
         </section>
                   <section class="about-section" id="market" aria-labelledby="market-title">

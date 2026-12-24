@@ -32,7 +32,7 @@ const browser=await ({chromium,webkit}[engine]).launch({headless:true,proxy:{ser
 try{
  for(const [width,theme,isGuest] of [[1440,'light',false],[1280,'dark',false],[768,'light',true],[721,'dark',false],[720,'light',true],[430,'light',false],[421,'dark',true],[420,'light',false],[393,'dark',false],[390,'dark',false],[390,'light',true],[375,'dark',true],[370,'light',false],[369,'dark',true],[360,'dark',false],[320,'light',false],[320,'dark',true]]){
   // Block service workers so they cannot intercept or escape the fixture.
-  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',hasTouch:width<=720,isMobile:width<=720,serviceWorkers:'block'});
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',hasTouch:width<=760,isMobile:width<=760,serviceWorkers:'block'});
   await context.addInitScript(({theme})=>{if(!localStorage.getItem('theme'))localStorage.setItem('theme',theme);},{theme});
   await context.route('**/*',async route=>{
    const url=new URL(route.request().url());
@@ -114,79 +114,46 @@ try{
    assert.equal(stability.border,'0px');assert.equal(stability.shadow,'none');assert.ok(stability.accountRight<=width,'account must not leave viewport');
    for(let i=0;i<stability.boxes.length;i++)for(let j=0;j<4;j++)assert.ok(Math.abs(stability.boxes[i][j]-initialHeader[i][j])<=1,'header geometry changed: '+JSON.stringify(stability));
    const geometry=await page.evaluate(()=>{
-    const nodes=[document.querySelector('.nj-brand'),document.querySelector('.nj-about-link'),document.getElementById('employerMode'),document.getElementById('themeToggle'),document.getElementById('headerAccount')];
-    const rects=nodes.map(n=>n.getBoundingClientRect()),row=document.querySelector('.nj-brand-row').getBoundingClientRect();
-    const middle=r=>(r.top+r.bottom)/2;
-    const language=document.getElementById('language').getBoundingClientRect();
-    const visibleRects=[...rects.slice(0,3),language,rects[3],rects[4]].filter(r=>r.width&&r.height);
-    const settingsInHeader=language.width>0&&rects[3].width>0;
-    const settingsBothMatch=!!language.width===!!rects[3].width;
-    const mode=nodes[2],style=getComputedStyle(mode),sample=document.createElement('span');
-    sample.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;';
-    sample.style.font=style.font;sample.style.letterSpacing=style.letterSpacing;sample.textContent=mode.selectedOptions[0].textContent;document.body.append(sample);
-    const labelWidth=sample.getBoundingClientRect().width;sample.remove();
-    const label=mode.parentElement.querySelector('.nj-mode-label');
-    const labelRange=document.createRange();labelRange.selectNodeContents(label);
-    const labelInk=labelRange.getBoundingClientRect();
-    const chevron=mode.parentElement.querySelector('.nj-mode-chevron'),chevronBox=chevron.getBoundingClientRect();
-    const pathBox=chevron.querySelector('path').getBBox(),scale=chevronBox.width/chevron.viewBox.baseVal.width;
-    const chevronGap=chevronBox.left+(pathBox.x-.7)*scale-labelInk.right;
-    const labelMatches=label.textContent===mode.selectedOptions[0].textContent;
-    const compactChevron=chevronGap>=3&&chevronGap<=7&&Math.abs(middle(chevronBox)-middle(mode.getBoundingClientRect()))<=1;
-    const pickerCoversFace=mode.getBoundingClientRect().left<=labelInk.left&&mode.getBoundingClientRect().right>=chevronBox.right&&style.opacity==='0';
-    const aboutText=document.createRange();aboutText.selectNodeContents(nodes[1]);
-    const aboutInk=aboutText.getBoundingClientRect();
-    const aboutGap=labelInk.left-aboutInk.right;
-    const divider=document.querySelector('.nj-account-divider');
-    const dividerBox=divider.getBoundingClientRect(),dividerCenter=(dividerBox.left+dividerBox.right)/2;
-    const themeIcon=nodes[3].querySelector('svg'),accountIcon=nodes[4].querySelector('.account-person-icon');
-    const iconInk=svg=>{const r=svg.getBoundingClientRect(),b=svg.getBBox(),v=svg.viewBox.baseVal,k=r.width/v.width;return {left:r.left+(b.x-v.x-.75)*k,right:r.left+(b.x+b.width-v.x+.75)*k,center:(r.left+r.right)/2};};
-    const themeInk=settingsInHeader?iconInk(themeIcon):null,accountInk=accountIcon?iconInk(accountIcon):null;
-    const chevronRight=chevronBox.left+(pathBox.x+pathBox.width+.7)*scale;
-    const modeThemeGap=settingsInHeader?language.left-chevronRight:null;
-    const modeAccountGap=!settingsInHeader&&accountInk?accountInk.left-chevronRight:null;
-    const faceCenterDelta=Math.abs((labelInk.left+chevronBox.right)/2-(rects[2].left+rects[2].right)/2);
-    const hit=(r)=>document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2)===mode;
-    const brandAboutGap=aboutInk.left-rects[0].right;
-    const sign=nodes[4].querySelector('.auth-guest-sign');
-    let guestThemeGap=null;
-    if(sign){const r=document.createRange();r.selectNodeContents(sign.firstChild);guestThemeGap=r.getBoundingClientRect().left-themeInk.right;}
-    const centerDelta=accountInk&&themeInk?Math.abs((dividerCenter-themeInk.center)-(accountInk.center-dividerCenter)):0;
-    const inkDelta=accountInk&&themeInk?Math.abs((dividerBox.left-themeInk.right)-(accountInk.left-dividerBox.right)):0;
-    // WebKit can report innerWidth including a scrollbar at 721px while
-    // applying the compact CSS media query. Test the actual layout breakpoint.
-    const desktop=!matchMedia('(max-width:720px)').matches,aboutMin=desktop?30:14;
-    const dividerVisible=dividerBox.width>0&&getComputedStyle(divider).visibility==='visible';
-    const oldDivider=nodes[4].querySelector('.account-control');
-    const name=nodes[0].querySelector('.nj-brand-name');
-    const actualAccount=nodes[4].firstElementChild?.getBoundingClientRect();
-    return {ordered:visibleRects.every((r,i)=>i===0||r.left>=visibleRects[i-1].right-1),
-     aligned:visibleRects.every(r=>Math.abs(middle(r)-middle(row))<=1),
-     within:visibleRects.every(r=>r.left>=row.left-1&&r.right<=row.right+1),
-     settingsBothMatch,settingsInHeader,
-     accountAtRight:!!actualAccount&&rects[4].right-actualAccount.right<=1&&row.right-rects[4].right<=1,
-     accountFits:!!actualAccount&&actualAccount.left>=rects[4].left-1&&actualAccount.right<=rects[4].right+1,
-     labelFits:labelWidth<=mode.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),
-     labelMatches,compactChevron,pickerCoversFace,chevronGap,modeThemeGap,faceCenterDelta,brandAboutGap,
-     pickerHitTargets:hit(labelInk)&&hit(chevronBox),
-     modeThemeBreathingRoom:settingsInHeader?modeThemeGap>=1&&language.right<=rects[3].left+1&&language.width>=36&&Math.abs(middle(language)-middle(rects[2]))<=1:modeAccountGap!==null&&modeAccountGap>=12&&modeAccountGap<=45&&!!accountIcon&&accountIcon.closest('button').getBoundingClientRect().width>=40,
-     modeAccountGap,
-     balancedModeFace:faceCenterDelta<=1,
-     brandAboutBreathingRoom:brandAboutGap>=(desktop?23:7),
-     guestThemeGap,guestThemeBreathingRoom:guestThemeGap===null||(guestThemeGap>=7&&guestThemeGap<=(desktop?32:24)),
-     brandFits:nodes[0].scrollWidth<=nodes[0].clientWidth+1,
-     nameVisible:getComputedStyle(name).display!=='none',
-     nameExpected:!matchMedia('(max-width:387px)').matches,
-     layout:desktop?'desktop':'compact',
-     aboutBreathingRoom:aboutGap>=aboutMin&&aboutGap<=(desktop?52:34),
-     dividerSymmetry:!(accountIcon&&themeInk)||(centerDelta<=1&&inkDelta<=1.5),
-     dividerCorrect:dividerVisible===!!(accountIcon&&settingsInHeader)&&(!oldDivider||getComputedStyle(oldDivider,'::before').display==='none'),
-     rects:rects.map(r=>[r.left,r.top,r.width,r.height]),labelWidth,aboutGap,centerDelta,inkDelta,
-     leftInkGap:themeInk?dividerBox.left-themeInk.right:null,rightInkGap:accountInk&&themeInk?accountInk.left-dividerBox.right:null};
+    // Reference: logo + wordmark / three destinations / utilities on desktop;
+    // logo + wordmark / mode / menu on phones, with the three destinations below.
+    const compact=matchMedia('(max-width:760px)').matches;
+    const q=(selector)=>document.querySelector(selector),r=e=>e.getBoundingClientRect();
+    const visible=e=>!!(e&&r(e).width&&r(e).height&&getComputedStyle(e).visibility!=='hidden');
+    const hit=(e,box=r(e))=>e.contains(document.elementFromPoint(box.left+box.width/2,box.top+box.height/2));
+    const centered=(a,b)=>Math.abs((a.y+a.height/2)-(b.y+b.height/2))<=1.5;
+    const row=q('.nj-brand-row'),brand=q('.nj-brand'),name=q('.nj-brand-name'),mark=q('.nj-brand-mark');
+    const mode=q('#employerMode'),label=q('.nj-mode-label'),chevron=q('.nj-mode-chevron');
+    const about=q('.nj-about-link'),language=q('#language'),theme=q('#themeToggle');
+    const account=q('#headerAccount .account-trigger,#headerAccount .auth-guest-sign'),menu=q('.njw-site-menu summary');
+    const nav=q('.njw-destinations'),tabs=[...nav.children],boxes=tabs.map(r),n=r(nav);
+    const nameRange=document.createRange();nameRange.selectNodeContents(name);
+    const nameInk=nameRange.getBoundingClientRect();
+    const range=document.createRange();range.selectNodeContents(label);const ink=range.getBoundingClientRect();
+    const c=r(chevron),path=chevron.querySelector('path').getBBox(),scale=c.width/chevron.viewBox.baseVal.width;
+    const chevronGap=c.left+(path.x-.7)*scale-ink.right,face=r(mode);
+    const rails=compact?[brand,mode,menu]:[brand,nav,about,mode,language,theme,account];
+    const boxesOK=rails.every((e,i)=>visible(e)&&r(e).left>=r(row).left-1&&r(e).right<=r(row).right+1&&centered(r(e),r(row))&&(i===0||r(e).left>=r(rails[i-1]).right-1));
+    return {compact,boxesOK,railRects:rails.map(e=>e?[e.className,r(e).x,r(e).y,r(e).width,r(e).height]:null),
+     brand:visible(name)&&visible(mark)&&name.textContent==='Next Journey'&&nameInk.width>50&&nameInk.left>=r(mark).right&&nameInk.right<=r(brand).right+1&&hit(brand),
+     settings:compact?[about,language,theme,account].every(e=>!visible(e))&&visible(menu)&&hit(menu):[about,language,theme,account].every(e=>visible(e)&&hit(e)),
+     destinations:tabs.map(t=>t.textContent.trim()),
+     navLayout:tabs.length===3&&tabs.every(e=>visible(e)&&hit(e))&&boxes.every((b,i)=>i===0||b.left>=boxes[i-1].right-1)&&
+       (compact?getComputedStyle(nav).position==='fixed'&&Math.abs(n.bottom-innerHeight)<=1&&Math.abs(n.width-document.documentElement.clientWidth)<=1&&boxes.every(b=>b.height>=44&&Math.abs(b.width-boxes[0].width)<=1)&&tabs.every(e=>visible(e.querySelector('svg'))):
+         row.contains(nav)&&centered(n,r(row))&&tabs.every(e=>!visible(e.querySelector('svg')))),
+     selected:tabs.filter(e=>e.hasAttribute('aria-current')).map(e=>e.textContent),
+     labelMatches:label.textContent===mode.selectedOptions[0].textContent,
+     labelFits:ink.left>=face.left&&ink.right<=c.left&&c.right<=face.right,
+     compactChevron:chevronGap>=3&&chevronGap<=7&&centered(c,face),chevronGap,
+     centeredFace:Math.abs((ink.left+c.right)/2-(face.left+face.right)/2)<=1,
+     nativeHit:hit(mode,ink)&&hit(mode,c)&&getComputedStyle(mode).opacity==='0',
+     widths:[document.documentElement.scrollWidth,document.documentElement.clientWidth,innerWidth,visualViewport?.width],
+     withinViewport:document.documentElement.scrollWidth<=innerWidth+1};
    });
-   const expectedGeometry={ordered:true,aligned:true,within:true,settingsBothMatch:true,settingsInHeader:isGuest||geometry.layout==='desktop',accountAtRight:true,accountFits:true,labelFits:true,labelMatches:true,compactChevron:true,pickerCoversFace:true,pickerHitTargets:true,modeThemeBreathingRoom:true,balancedModeFace:true,brandAboutBreathingRoom:true,guestThemeBreathingRoom:true,brandFits:true,nameVisible:geometry.nameExpected,aboutBreathingRoom:true,dividerSymmetry:true,dividerCorrect:true};
-   for(const [key,value] of Object.entries(expectedGeometry))assert.equal(geometry[key],value,engine+' '+width+' '+theme+' '+mode+' '+key+' '+JSON.stringify(geometry));
-   console.log('MASTHEAD_GEOMETRY '+JSON.stringify({engine,width,theme,isGuest,mode,layout:geometry.layout,chevronGap:geometry.chevronGap,aboutGap:geometry.aboutGap,modeThemeGap:geometry.modeThemeGap,modeAccountGap:geometry.modeAccountGap,faceCenterDelta:geometry.faceCenterDelta,brandAboutGap:geometry.brandAboutGap,guestThemeGap:geometry.guestThemeGap,centerDelta:geometry.centerDelta,inkDelta:geometry.inkDelta,leftInkGap:geometry.leftInkGap,rightInkGap:geometry.rightInkGap}));
+   for(const key of ['boxesOK','brand','settings','navLayout','labelMatches','labelFits','compactChevron','centeredFace','nativeHit','withinViewport'])
+    assert.ok(geometry[key],engine+' '+width+' '+theme+' '+mode+' '+key+' '+JSON.stringify(geometry));
+   assert.deepEqual(geometry.destinations,['Market','Jobs','My Jobs']);
+   assert.deepEqual(geometry.selected,['Market'],'exactly one active destination');
+   console.log('MASTHEAD_GEOMETRY '+JSON.stringify({engine,width,theme,isGuest,mode,...geometry}));
    // Capture before clicking any other element; the select is still focused.
    await page.locator('.nj-brand-row').screenshot({path:resolve(output,engine+'-'+width+'-'+theme+(isGuest?'-guest':'')+'-'+mode+'.png')});
    await assertBorderless('focused after screenshot '+mode,true);
@@ -203,19 +170,35 @@ try{
     await page.evaluate(async()=>{window.scrollTo({top:0,left:0,behavior:'instant'});await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
    }
   }
-  // Settings on small member screens are reached via the actual account menu.
-  // Check the visible entry points, not a programmatic click on hidden controls.
-  if(!isGuest&&await page.evaluate(()=>matchMedia('(max-width:720px)').matches)){
-   await page.locator('.njw-settings').waitFor({state:'attached'});
-   assert.equal(await page.locator('#language').isVisible(),false);
-   assert.equal(await page.locator('#themeToggle').isVisible(),false);
-   const account=page.locator('.account-trigger'),settings=page.locator('.njw-settings button');
-   const choose=async i=>{if(await account.getAttribute('aria-expanded')!=='true')await account.click();await settings.nth(i).click();if(await account.getAttribute('aria-expanded')==='true')await account.click();};
-   const initialLang=await page.locator('html').getAttribute('lang');
-   await choose(0);await page.waitForFunction(lang=>document.documentElement.lang!==lang,initialLang);
-   await choose(0);await page.waitForFunction(lang=>document.documentElement.lang===lang,initialLang);
-   await choose(1);await page.waitForFunction(t=>document.documentElement.dataset.theme!==t,theme);
-   await choose(1);await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+  // Use the visible disclosure and menu commands; hidden desktop controls
+  // are not substitutes for a reachable mobile entry point, guest or member.
+  if(await page.evaluate(()=>matchMedia('(max-width:760px)').matches)){
+   const menu=page.locator('.njw-site-menu'),summary=menu.locator('summary');
+   async function openMenu(){await summary.click();assert.equal(await menu.evaluate(e=>e.open),true);}
+   await openMenu();
+   for(const label of ['About','Public feedback',isGuest?'Sign in':'Account & settings','简体中文','Switch theme'])
+    assert.ok(await menu.getByText(label,{exact:true}).isVisible(),label);
+   const locale=await page.locator('html').getAttribute('lang');
+   await menu.getByRole('button',{name:'简体中文',exact:true}).click();
+   await page.waitForFunction(l=>document.documentElement.lang!==l,locale);
+   await openMenu();await menu.getByRole('button',{name:'English',exact:true}).click();
+   await page.waitForFunction(l=>document.documentElement.lang===l,locale);
+   for(const target of [theme==='dark'?'light':'dark',theme]){
+    await openMenu();await menu.getByRole('button',{name:'Switch theme',exact:true}).click();
+    await page.waitForFunction(t=>document.documentElement.dataset.theme===t,target);
+   }
+   if(!isGuest){
+    await openMenu();await menu.getByRole('button',{name:'Account & settings',exact:true}).click();
+    const panel=page.locator('dialog.njw-settings-sheet[open]');assert.ok(await panel.isVisible(),'member settings dialog opens from actual phone menu');
+    const prefsLang=panel.getByRole('button',{name:/Language/}),prefsTheme=panel.getByRole('button',{name:/Theme/});
+    assert.ok(await prefsLang.isVisible()&&await prefsTheme.isVisible(),'both controls are reachable inside the member sheet');
+    await prefsLang.click();await page.waitForFunction(l=>document.documentElement.lang!==l,locale);
+    await panel.getByRole('button',{name:/语言/}).click();await page.waitForFunction(l=>document.documentElement.lang===l,locale);
+    await prefsTheme.click();await page.waitForFunction(t=>document.documentElement.dataset.theme!==t,theme);
+    await prefsTheme.click();await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+    const bounds=await panel.boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+1&&bounds.y>=0&&bounds.y<900,'account panel stays on screen');
+    await page.keyboard.press('Escape');
+   }
    assert.equal(navigations,0,'settings should not navigate');
   }
   // Three consecutive changes in one task exercise the same document and latest scope.
