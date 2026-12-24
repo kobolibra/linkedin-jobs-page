@@ -17,6 +17,7 @@ on:
       - 'scripts/test_homepage_interaction.mjs'
       - 'scripts/test_guest_market_browser.mjs'
       - 'scripts/test_saved_filters_browser.cjs'
+      - 'scripts/test_saved_remove_confirm_browser.cjs'
       - 'scripts/test_guest_action_resume_browser.cjs'
       - 'scripts/test_citywalk_regions_browser.mjs'
       - 'scripts/public_assets.mjs'
@@ -32,6 +33,7 @@ on:
       - 'scripts/test_homepage_interaction.mjs'
       - 'scripts/test_guest_market_browser.mjs'
       - 'scripts/test_saved_filters_browser.cjs'
+      - 'scripts/test_saved_remove_confirm_browser.cjs'
       - 'scripts/test_guest_action_resume_browser.cjs'
       - 'scripts/test_citywalk_regions_browser.mjs'
       - 'scripts/public_assets.mjs'
@@ -181,6 +183,18 @@ jobs:
         run: |
           PERSONAL_BROWSER=chromium node scripts/test_saved_filters_browser.cjs
           PERSONAL_BROWSER=webkit node scripts/test_saved_filters_browser.cjs
+      - name: Verify every saved-role removal surface requires an explicit confirmation
+        run: |
+          PERSONAL_BROWSER=chromium node scripts/test_saved_remove_confirm_browser.cjs
+          PERSONAL_BROWSER=webkit node scripts/test_saved_remove_confirm_browser.cjs
+      - name: Retain saved-role confirmation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: saved-role-removal-browser-evidence
+          path: artifacts/saved-removal
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Verify a local provider callback returns to the requested Jobs action
         run: |
           PERSONAL_BROWSER=chromium ACTION_EVIDENCE=artifacts/guest-action-resume node scripts/test_guest_action_resume_browser.cjs

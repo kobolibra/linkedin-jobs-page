@@ -2,21 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-const source=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8').split('// A single delegated gesture handler keeps large lists inexpensive.')[1];
+const app=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8');
+const source=app.split('// A single delegated gesture handler keeps large lists inexpensive.')[1];
+const helper=app.slice(app.indexOf('function requestListFavorite('),app.indexOf('jobsEl.addEventListener("click",e=>{',app.indexOf('function requestListFavorite(')));
 function setup(){
-  const events={}, fields={},favs=new Set(),blocked=new Set();let modal=null,selection='',mobile=true;
+  const events={}, fields={},favs=new Set(),blocked=new Set();let modal=null,selection='',mobile=true,pendingRemoval=null;
   const node=()=>({textContent:'',children:[],setAttribute(k,v){this[k]=v;},append(...n){this.children.push(...n);},replaceChildren(...n){this.children=n;this.textContent=n.map(x=>x.textContent||'').join('');}});
-  const card={isConnected:true,style:{setProperty(k,v){this[k]=v;},removeProperty(k){delete this[k];}},classList:{values:new Set(),add(v){this.values.add(v);},remove(v){this.values.delete(v);}},dataset:{id:'job1',comp:'Bank'},querySelector(s){if(s==='.job-title')return {textContent:'Analyst'};return {click(){const set=s==='.star'?favs:blocked,key=s==='.star'?'job1':'Bank';set.has(key)?set.delete(key):set.add(key);}};}};
+  const card={isConnected:true,style:{setProperty(k,v){this[k]=v;},removeProperty(k){delete this[k];}},classList:{values:new Set(),add(v){this.values.add(v);},remove(v){this.values.delete(v);},toggle(v,on){if(on)this.values.add(v);else this.values.delete(v);}},dataset:{id:'job1',comp:'Bank'},closest(){return null},querySelectorAll(){return []},querySelector(s){if(s==='.job-title')return {textContent:'Analyst'};return {click(){const set=s==='.star'?favs:blocked,key=s==='.star'?'job1':'Bank';set.has(key)?set.delete(key):set.add(key);}};}};
   const target={closest(s){return s==='.job'?card:null;}};
-  const context={scopeHistoryUi:null,requestAnimationFrame:fn=>{fn();return 1;},cancelAnimationFrame(){},jobsEl:{addEventListener(k,fn){events[k]=fn;}},favs,blocked,performance:{now:()=>100},document:{documentElement:{lang:'zh-CN'},activeElement:null,body:{appendChild(){}},createElementNS(){return node();},createElement(tag){if(tag!=='dialog')return node();modal={open:false,events:{},setAttribute(){},querySelector(s){if(s==='.job-history-list')return null;return fields[s]??=node();},addEventListener(k,fn){this.events[k]=fn;},showModal(){this.open=true;},close(){this.open=false;this.events.close?.();}};return modal;}},window:{setTimeout:fn=>fn(),matchMedia:()=>({matches:mobile}),getSelection:()=>({toString:()=>selection}),addEventListener(){}}};
-  vm.runInNewContext(source,context);
+  const context={scopeHistoryUi:null,roleIsSaved:id=>favs.has(id),confirmSavedRoleRemoval:(id,title,origin,remove)=>{pendingRemoval=remove;},saveFavs(){},favOnly:false,requestAnimationFrame:fn=>{fn();return 1;},cancelAnimationFrame(){},jobsEl:{addEventListener(k,fn){events[k]=fn;}},favs,blocked,performance:{now:()=>100},document:{documentElement:{lang:'zh-CN'},activeElement:null,body:{appendChild(){}},createElementNS(){return node();},createElement(tag){if(tag!=='dialog')return node();modal={open:false,events:{},setAttribute(){},querySelector(s){if(s==='.job-history-list')return null;return fields[s]??=node();},addEventListener(k,fn){this.events[k]=fn;},showModal(){this.open=true;},close(){this.open=false;this.events.close?.();}};return modal;}},window:{setTimeout:fn=>fn(),matchMedia:()=>({matches:mobile}),getSelection:()=>({toString:()=>selection}),addEventListener(){}}};
+  vm.runInNewContext(helper+'\n'+source,context);
   const send=(kind,overrides={})=>events[kind]({target,pointerId:1,pointerType:'touch',isPrimary:true,clientX:200,clientY:50,timeStamp:100,...overrides});
-  return {send,card,blocked,get modal(){return modal;},fields,setMobile:v=>mobile=v,setSelection:v=>selection=v};
+  return {send,card,blocked,favs,resolveRemoval:accepted=>{const remove=pendingRemoval;pendingRemoval=null;if(accepted)remove?.();},get modal(){return modal;},fields,setMobile:v=>mobile=v,setSelection:v=>selection=v};
 }
 test('left swipe opens actions, updates the save action and closes after blocking',()=>{
  const h=setup();h.send('pointerdown');h.send('pointerup',{clientX:100,timeStamp:300});assert.equal(h.modal.open,true);
  const click=action=>h.modal.events.click({target:{closest:s=>s==='[data-action]'?{dataset:{action}}:null}});
- click('favorite');assert.equal(h.fields['[data-action="favorite"]'].children.find(n=>n.className==='job-sheet-label').textContent,'取消收藏');click('favorite');assert.equal(h.fields['[data-action="favorite"]'].children.find(n=>n.className==='job-sheet-label').textContent,'收藏此职位');
+ click('favorite');assert.equal(h.fields['[data-action="favorite"]'].children.find(n=>n.className==='job-sheet-label').textContent,'取消收藏');
+ click('favorite');assert.equal(h.favs.has('job1'),true,'removal waits for an affirmative response');h.resolveRemoval(false);
+ assert.equal(h.fields['[data-action="favorite"]'].children.find(n=>n.className==='job-sheet-label').textContent,'取消收藏');
+ click('favorite');h.resolveRemoval(true);assert.equal(h.fields['[data-action="favorite"]'].children.find(n=>n.className==='job-sheet-label').textContent,'收藏此职位');
  click('block');assert.equal(h.modal.open,true);assert.equal(h.blocked.size,0);click('block');assert.equal(h.modal.open,false);assert.deepEqual([...h.blocked],['Bank']);
  click('block');assert.deepEqual([...h.blocked],['Bank'],'a closed sheet cannot act on a stale row');
 });
