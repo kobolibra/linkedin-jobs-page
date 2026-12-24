@@ -46,7 +46,7 @@ const {chromium}=require('playwright-core'), fs=require('node:fs'),assert=requir
     await click('.njw-firm button:first-child');
     assert.equal(await l('#age').inputValue(),'0-6');
   }
-  await click('#clearFilters');
+  await click('.njw-actions .njw-query-reset');
   await click('.njw-destinations button');await click('.njw-sections [data-key=task]');
   await click('.njw-body .njw-group button');
   await l('.njw-editor input').fill('Acme');await page.locator('.njw-editor input').nth(1).fill('Analyst');

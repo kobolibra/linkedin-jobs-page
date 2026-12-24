@@ -358,7 +358,7 @@ body[data-njw-route=roles] #roles{scroll-margin-top:var(--njw-global-header-heig
  #headerTools .njw-site-menu summary:before{width:6px;height:6px;background:none;border:0;border-bottom:1px solid;border-right:1px solid;transform:translateY(-2px) rotate(45deg)}
 }
 body[data-njw-route=roles] .shell:has(#empty.show)>.footer{display:none}
-#roles.njw-refined .desk-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#roles.njw-refined .desk-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#roles.njw-refined .desk-heading #clearFilters{display:none}
 #roles.njw-refined .desk-heading h2{font:400 clamp(26px,2.9vw,42px)/1.2 var(--h-serif);letter-spacing:-.04em}
 .njw-actions:has(.njw-sort-caption){display:flex;justify-content:space-between;align-items:center;border-block:1px solid var(--h-rule-soft);padding:7px 0;background:var(--bg)}
 .njw-sort-caption{font:400 13px/1.5 var(--sans);color:var(--h-muted)}.njw-actions .njw-query-reset{background:none;border:0;color:var(--h-accent);padding:2px;font-size:12px}
@@ -517,6 +517,13 @@ html[data-theme=dark] body[data-njw-route=my-jobs]{--my-page-ground:#122334}
 .njw-personal-sheet .njw-summary .njw-kicker,.njw-personal-sheet .njw-kicker{font-size:10px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--my-dialog-muted);margin:0 0 8px}
 .njw-personal-sheet .njw-summary h3{font-size:17px;color:var(--my-dialog-ink);margin:4px 0}
 .njw-personal-sheet .njw-summary .njw-muted{margin:0}
+/* Role removal uses the same personal confirmation sheet, without replacing
+   an open JD reader or mobile action sheet. Cancel is the safe default. */
+@media(min-width:721px){.njw-modal.njw-role-unsave{width:min(420px,calc(100vw - 32px))}}
+.njw-role-unsave #njw-role-unsave-name{display:block;font:650 15px/1.45 var(--sans);overflow-wrap:anywhere;color:var(--my-dialog-ink)}
+.njw-role-unsave #njw-role-unsave-note{margin:12px 0 8px}
+.njw-role-unsave footer button{min-height:44px;cursor:pointer}
+
 .njw-personal-sheet .njw-check{margin:8px 0 14px;padding:4px 0;background:none;font-size:13px}
 .njw-personal-sheet .njw-alert-options{border-color:var(--my-dialog-line)}
 .njw-personal-sheet .njw-alert-options[hidden]{display:none}
@@ -858,8 +865,8 @@ html[data-auth-state=guest] #roles.njw-guest-toolbar #regions .seg:is(.active,[a
  html[data-auth-state=guest] #roles.njw-guest-toolbar #regions .seg:not(.active):not([aria-selected=true]):enabled:hover{background-color:var(--h-control);color:var(--h-ink)}
 }
 
-/* Filter summaries and Save search sit below the toolbar. Guest Reset stays
-   here; authenticated Reset is the original heading control. */
+/* A single result-action rail directly below the controls. Reset and Save
+   never split apart, even when the caption or several filter chips wrap. */
 .njw-actions:not(:empty){display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;padding:6px 0;background:var(--bg)}
 .njw-actions .njw-result-meta{display:flex;align-items:center;flex:1 1 0;flex-wrap:wrap;gap:6px;min-width:0}
 .njw-actions .njw-result-meta .njw-link{margin:0;text-align:left;white-space:normal}
@@ -995,16 +1002,8 @@ html[data-auth-state=guest] #marketCharts .auth-chart-plot-lock:focus-visible{ou
 .njw-modal.njw-reader{--h-ink:#142641;--h-accent:#203e73}
 html[data-theme=dark] .njw-modal.njw-reader{--h-ink:#f3efe7;--h-accent:#bad6eb}
 
-/* Restore the original authenticated scope/reset header while retaining the
-   reviewed mobile search toolbar and Save search entry below it. */
+/* Keep the original member scope control visible during keyword search.
+   Reset and Save remain together in the existing action rail below. */
 #roles.njw-member-toolbar .desk-heading #count{display:inline-flex;flex:none;margin-inline-start:auto}
-#roles.njw-member-toolbar .desk-heading #clearFilters:not([hidden]){display:inline-flex}
+#roles.njw-member-toolbar .desk-heading #clearFilters{display:none}
 .njw-actions .njw-result-meta .njw-chip[data-filter-key=q]{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-@media(max-width:760px){
- #roles.njw-member-toolbar .desk-heading{display:grid;grid-template-columns:max-content max-content minmax(0,1fr) max-content;grid-template-rows:minmax(40px,auto);gap:0 5px;align-items:center}
- #roles.njw-member-toolbar .desk-heading h2{grid-area:1/1;margin-right:0}
- #roles.njw-member-toolbar .desk-heading .desk-total{grid-area:1/2;white-space:nowrap}
- #roles.njw-member-toolbar .desk-heading .njw-result-total{grid-area:1/3;min-width:0;white-space:normal;line-height:1.2}
- #roles.njw-member-toolbar .desk-heading #count{grid-area:1/4;margin:0;justify-self:end}
- #roles.njw-member-toolbar .desk-heading #clearFilters{grid-area:2/3/3/5;justify-self:end;min-height:30px;padding:0}
-}

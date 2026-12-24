@@ -405,7 +405,7 @@
    const d=document.createElementNS(svg.namespaceURI,'path');d.setAttribute('d',path);svg.append(d);b.prepend(svg);
  }
  const saveHere=button('',()=>register(state()),'njw-save-here');saveHere.hidden=true;
- // Keep Save search and removable filter summaries below the toolbar; Reset uses the original heading control.
+ // Result actions stay together below the toolbar; keep every active filter removable.
  const clearQuery=button('',()=>{searchEl.value='';apply();searchEl.focus()},'empty-reset');
  const companyLine=el('div','njw-company-line');$('#roles').append(companyLine);
  const filterButton=button('',filterSheet,'njw-filter-entry');$('.desk-quick').after(filterButton);
@@ -485,6 +485,7 @@
      chip.dataset.filterKey=k;if(k==='q')chip.dataset.sourceLanguage='';
      chip.ariaLabel=t('Remove ','移除')+label;meta.append(chip);
    }
+   if(parts.length){const reset=button(t('Reset  ×','重置  ×'),()=>restore(defaults()),'njw-query-reset');controls.append(reset);}
    const invalid=issue(s.q);
    searchEl.setAttribute('aria-invalid',String(!!invalid));
    if(invalid){
@@ -691,7 +692,7 @@
          info.append(jd);
        }
        info.append(stage);
-       const ops=el('div','njw-saved-actions'),mark=button('',()=>{prefs.toggleFavorite(j.id);draw()},'njw-star');mark.append(bookmark());mark.ariaLabel=t('Remove from saved roles','取消收藏')+' · '+j.displayTitle;mark.setAttribute('aria-pressed','true');
+       const ops=el('div','njw-saved-actions'),mark=button('',()=>{if(roleIsSaved(j.id))confirmSavedRoleRemoval(j.id,j.displayTitle,mark,()=>{prefs.toggleFavorite(j.id);draw()},()=>results.querySelector('.njw-saved-row .njw-star')||filterButton)},'njw-star');mark.append(bookmark());mark.ariaLabel=t('Remove from saved roles','取消收藏')+' · '+j.displayTitle;mark.setAttribute('aria-pressed','true');
        const follow=button(t('Follow up','跟进'),()=>{
          const old=records().find(r=>r.type==='task'&&!r.done&&(r.job===j.id||(!r.job&&!r.source&&r.firm===j.comp&&r.title===j.displayTitle)));
          editTask({...old,firm:j.comp,title:j.displayTitle,source:'role',job:j.id,stage:old?.stage||states.get(j.id)?.s||'saved'},()=>dashboard('saved'));
@@ -885,7 +886,7 @@
    content.append(el('div','njw-meta',[card.dataset.comp,city,date].filter(Boolean).join('  ·  ')));
    const holder=el('div','njw-copy'),body=el('div','job-jd-text');
    holder.append(body);reader.append(holder);content.append(reader);
-   const save=button('',()=>{prefs.toggleFavorite(id);syncStar()});
+   const save=button('',()=>{const toggle=()=>{prefs.toggleFavorite(id);syncStar()};if(roleIsSaved(id))confirmSavedRoleRemoval(id,title.textContent,save,toggle,()=>save);else toggle()});
    function syncStar(){
      const on=prefs.snapshot().favs.includes(id);
      save.textContent=on?t('★ Saved','★ 已收藏'):t('☆ Save','☆ 收藏');
