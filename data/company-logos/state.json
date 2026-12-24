@@ -16083,5 +16083,34 @@
     "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
     "companyUrl": "https://www.linkedin.com/company/%E5%9F%83%E7%89%B9%E5%8D%9A%E6%9C%97%E5%92%A8%E8%AF%A2-%E4%B8%8A%E6%B5%B7-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4503863787"
+  },
+  "changxin memory technologies, inc.": {
+    "name": "ChangXin Memory Technologies, Inc.",
+    "checkedAt": "2026-12-24T10:02:21.877798+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504984428",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504984428",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4504984428",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504984428",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4504984428",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 60.93448813651307,
+        "deferred": true
+      }
+    ]
   }
 }
