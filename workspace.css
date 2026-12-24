@@ -60,3 +60,18 @@ html:has(.njw-modal[open]){overflow:hidden;scrollbar-gutter:stable}
  .njw-modal h2{font-size:22px}.njw-modal button,.njw-actions button,.njw-firm button{min-height:40px}
  .njw-actions{padding:6px 0 10px}
 }
+.njw-reader .njw-body{flex:1;padding:25px clamp(26px,2.65vw,46px)}
+.njw-reader header,.njw-reader footer{padding-inline:clamp(26px,2.65vw,46px)}
+.njw-reader footer{gap:6px}
+.njw-reader footer button:first-child{margin-right:auto}
+.njw-reader .njw-meta{font-size:12px;letter-spacing:.015em;margin-bottom:22px}
+.njw-reader .njw-copy{max-width:68ch}
+.njw-editor select{display:block;width:100%;border:1px solid var(--nj-rule);background:var(--surface);color:var(--ink);font:400 15px/1.5 var(--sans,system-ui);padding:10px;margin-top:6px;border-radius:5px;appearance:auto}
+#accountPanel .njw-menu button{display:flex;align-items:center;gap:10px;padding-inline:5px}
+.njw-menu button svg{width:18px;height:18px;flex:none;color:var(--h-accent)}
+.njw-menu button:not(.account-journey) svg{stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.njw-menu .account-caption{padding-inline:5px;color:var(--h-muted)}
+.njw-modal .njw-toast:not(:empty){position:static;transform:none;max-width:100%;border-radius:0}
+.njw-modal summary{cursor:pointer;color:var(--h-accent);padding-block:10px}
+.njw-find:has(input:focus-visible){box-shadow:0 1px var(--h-accent)}
+.njw-find:before{content:'';flex:none;width:16px;height:16px;background:var(--h-muted);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") center/contain no-repeat;margin-right:10px}
