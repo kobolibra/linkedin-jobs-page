@@ -1,22 +1,261 @@
 {
   "version": 1,
-  "sourceCommit": "ced0fd5a386318bd6dbb34915e10179b20845c6d",
+  "sourceCommit": "eba6156963069684b8aafde726e19e1b5ba1d35a",
   "summary": {
-    "canonicalJobs": 16707,
-    "indexJobs": 16707,
-    "websiteJobs": 6135,
-    "trackedCompanies": 522,
-    "reviewQueue": 0,
+    "canonicalJobs": 16784,
+    "indexJobs": 16784,
+    "websiteJobs": 6089,
+    "trackedCompanies": 531,
+    "reviewQueue": 9,
     "deferredCompanies": 9,
     "deferredByStatus": {
       "inconclusive": 9
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 9
+    },
+    "queueBySource": {
+      "unlisted": 9
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "batx.ai",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504672054"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504672054"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
+      "company": "Coach",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4503575649"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503575649"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
+      "company": "Comply365",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4503594982"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503594982"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
+      "company": "forestown",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504659383"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504659383"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
+      "company": "Hello Health Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504643815"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504643815"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
+      "company": "Hexaware Technologies",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504948736"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504948736"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
+      "company": "Vertical Institute",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504649955"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504649955"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
+      "company": "Xeneta",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4503847442"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503847442"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
+      "company": "埃特博朗咨询(上海)有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4503863787"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503863787"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1393,7 +1632,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -4008,6 +4247,32 @@
       ]
     },
     {
+      "company": "batx.ai",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504672054"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504672054"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
       "company": "BEA Union Investment 東亞聯豐",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -5697,7 +5962,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -6345,6 +6610,32 @@
       }
     },
     {
+      "company": "Coach",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4503575649"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503575649"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
       "company": "Coface",
       "sourceStatuses": [
         "unlisted"
@@ -6671,7 +6962,7 @@
       "candidateJobIds": [
         "4503654758"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Company Confidential\" anonymous employer job posting meaning"
       ],
@@ -6758,6 +7049,32 @@
           "note": "官网确认其为根据《竞争条例》(第619章)成立的独立法定机构，负责竞争事务执法，属政府/法定机构，非金融或招聘服务。"
         }
       ]
+    },
+    {
+      "company": "Comply365",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4503594982"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503594982"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
     },
     {
       "company": "Computershare Entity Solutions",
@@ -9745,6 +10062,32 @@
       ]
     },
     {
+      "company": "forestown",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504659383"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504659383"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
       "company": "FormFactor Inc.",
       "sourceStatuses": [
         "resolved_observation",
@@ -10191,7 +10534,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -11228,6 +11571,32 @@
       }
     },
     {
+      "company": "Hello Health Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-23",
+      "observedJobIds": [
+        "4504643815"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504643815"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
       "company": "Henderson Scott",
       "sourceStatuses": [
         "resolved_observation",
@@ -11502,6 +11871,32 @@
       }
     },
     {
+      "company": "Hexaware Technologies",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504948736"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504948736"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
       "company": "HeyRemoteX",
       "sourceStatuses": [
         "historical_pending",
@@ -11528,7 +11923,7 @@
         "4500932288"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -23824,7 +24219,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -23861,7 +24256,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -24260,6 +24655,32 @@
       }
     },
     {
+      "company": "Vertical Institute",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-23",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504649955"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504649955"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
       "company": "Vexis Global",
       "sourceStatuses": [
         "historical_pending",
@@ -24286,7 +24707,7 @@
         "4501781370"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -25012,6 +25433,32 @@
           "pushTime": "2026-07-16T10:05:42.698Z"
         }
       ]
+    },
+    {
+      "company": "Xeneta",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4503847442"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503847442"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
     },
     {
       "company": "Yau Wai International Asset Management Company Limited",
@@ -25745,6 +26192,32 @@
       ]
     },
     {
+      "company": "埃特博朗咨询(上海)有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-24",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4503863787"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503863787"
+      ],
+      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+    },
+    {
       "company": "天臣投资公司",
       "sourceStatuses": [
         "unlisted"
@@ -26080,7 +26553,7 @@
         "4502809385"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-23T04:06:00.867886+00:00",
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
       "queries": [
         "派尔科技 公司 主营业务",
         "派尔科技 医疗健康 投融资 公司",
@@ -26659,5 +27132,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-23T04:08:50.396013+00:00"
+  "generatedAt": "2026-12-24T04:05:56.421317+00:00"
 }
