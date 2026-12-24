@@ -30,6 +30,34 @@
       apply(theme);
       try { localStorage.setItem('theme', theme); } catch {}
     });
+    const contents = document.querySelector('.reader-contents');
+    if (contents) {
+      const compact = window.matchMedia('(max-width:760px)');
+      const adapt = () => { contents.open = !compact.matches; };
+      adapt(); compact.addEventListener('change', adapt);
+      contents.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || !compact.matches) return;
+        const target = document.getElementById(link.hash.slice(1));
+        if (!target) return;
+        contents.open = false;
+        target.setAttribute('tabindex','-1'); target.focus({preventScroll:true});
+      });
+    }
+    // Reuse the homepage's last observed count; opening a guide must not
+    // register a second homepage visit, or load a third-party tracking script.
+    const visits = document.querySelector('.reader-visits');
+    if (visits) {
+      const paintVisits = () => {
+        let record;
+        try {record = JSON.parse(localStorage.getItem('next-journey:busuanzi:last-success'));} catch {}
+        const valid = Number.isSafeInteger(record?.value) && record.value >= 0 &&
+          Number.isFinite(record.at) && record.at > 0 && record.at <= Date.now();
+        visits.hidden = !valid;
+        if(valid) visits.querySelector('strong').textContent = record.value.toLocaleString(document.documentElement.lang);
+      };
+      paintVisits(); window.addEventListener('storage',paintVisits); window.addEventListener('languagechangeui',paintVisits);
+    }
     const links = [...document.querySelectorAll('.about-toc a')];
     if (!links.length) return;
     const sections = links.map(link => document.getElementById(link.hash.slice(1)));

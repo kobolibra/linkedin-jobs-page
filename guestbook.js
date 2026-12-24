@@ -1,4 +1,4 @@
-/* 留言板 Guestbook + 左侧滚动定位条 —— 浮动按钮 + 弹窗；点赞/多层回复开放，置顶/删除需管理员密码 */
+/* Public feedback dialog. Its ordinary link remains useful before JS loads. */
 (function () {
   function storeGet(key,session=false){try{return (session?sessionStorage:localStorage).getItem(key);}catch{return null;}}
   function storeSet(key,value,session=false){try{(session?sessionStorage:localStorage).setItem(key,value);}catch{}}
@@ -18,22 +18,11 @@
   const css = `@layer components {
   @keyframes gbFadeUp { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none;} }
   @keyframes gbPop { 0%{transform:scale(1)} 40%{transform:scale(1.4)} 100%{transform:scale(1)} }
-  .gb-fab {
-    position:fixed;z-index:120;display:grid;place-items:center;padding:0;border:0;
-    border-radius:var(--radius);background:var(--nj-action);color:var(--nj-on-action);cursor:pointer;
-  }
-  .gb-fab:hover { transform:none;background:var(--h-accent); }
-  .gb-fab:focus-visible,.gb-modal button:focus-visible { outline:2px solid var(--h-accent);outline-offset:3px; }
-  .gb-fab svg { width:15px; height:15px; }
-  .gb-unread { display:none; position:absolute; top:-5px; right:-5px; min-width:18px; height:18px; padding:0 5px; align-items:center; justify-content:center; border:2px solid var(--surface); border-radius:999px; background:#d94f63; color:#fff; font-family:var(--mono); font-size:10px; line-height:1; font-weight:700; font-variant-numeric:tabular-nums; box-shadow:0 3px 10px rgba(0,0,0,.22); }
-  .gb-unread.show { display:inline-flex; }
-  @media (min-width:721px){
-    .gb-fab { left:var(--corner-action-inset,20px); bottom:var(--corner-action-inset,20px); height:var(--corner-action-size,36px); width:var(--corner-action-size,36px); }
-  }
-  @media (max-width:720px){
-    .gb-fab { left:max(16px,env(safe-area-inset-left)); bottom:max(16px,env(safe-area-inset-bottom)); width:40px; height:40px; }
-    .gb-fab svg { width:17px; height:17px; }
-  }
+  [data-open-guestbook][data-unread]::after{content:attr(data-unread);font:650 .7rem var(--mono);color:var(--nj-accent);margin-inline-start:.4rem}
+  .gb-modal button:focus-visible{outline:2px solid var(--nj-accent);outline-offset:3px}
+  .gb-notice{padding:12px 14px;margin:0 0 16px;background:var(--surface-2);border-inline-start:3px solid var(--nj-accent);color:var(--h-body);font:400 13px/1.55 var(--sans)}
+  .gb-notice strong,.gb-label{display:block;color:var(--h-ink);font:650 13px/1.5 var(--sans);margin-bottom:4px}
+  .gb-label{margin:10px 0 5px}
   .gb-overlay { position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(8,16,28,.46); backdrop-filter:blur(4px); opacity:0; pointer-events:none; transition:opacity .25s; }
   .gb-overlay.open { opacity:1; pointer-events:auto; }
   .gb-modal { position:relative; width:100%; max-width:480px; max-height:min(680px,84vh); max-height:min(680px,84dvh); display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 16px 64px rgba(0,0,0,.24); transform:translateY(6px); transition:transform .18s ease-out; overflow:hidden; }
@@ -96,7 +85,9 @@
   .gb-toast { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); background:var(--navy); color:var(--surface); font-size:12.5px; padding:8px 16px; border-radius:8px; box-shadow:var(--shadow-strong,0 10px 28px rgba(0,0,0,.2)); opacity:0; transition:opacity .25s; pointer-events:none; z-index:5; width:max-content; max-width:calc(100% - 24px); overflow-wrap:anywhere; }
   .gb-toast.show { opacity:1; }
   @media (max-width:480px){
-    .gb-overlay { padding:12px; }
+    .gb-overlay { padding:0; align-items:flex-end; }
+    .gb-modal {max-width:none;max-height:92dvh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+    .gb-modal::before{content:"";display:block;flex:none;margin:8px auto 0;width:36px;height:3px;background:var(--line-strong);border-radius:2px}
     .gb-head { padding:16px; }
     .gb-body { padding:14px 16px 16px; scrollbar-gutter:auto; }
     .gb-form { margin-bottom:12px; }
@@ -116,32 +107,22 @@
   style.textContent = css;
   document.head.appendChild(style);
 
-  const BUBBLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
   const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20.3l-1.45-1.32C5.4 14.24 2 11.15 2 7.4 2 4.9 3.98 3 6.5 3c1.74 0 3.41.81 4.5 2.09C12.09 3.81 13.76 3 15.5 3 18.02 3 20 4.9 20 7.4c0 3.75-3.4 6.84-8.55 11.58L12 20.3z"/></svg>';
-
-  // ===== 浮动按钮 =====
-  const fab = document.createElement("button");
-  fab.className = "gb-fab";
-  fab.type = "button";
-  fab.setAttribute("aria-label", "留言");
-  fab.title = "留言";
-  fab.setAttribute("aria-haspopup", "dialog");
-  fab.innerHTML = BUBBLE + "<b class=\"gb-unread\" id=\"gbUnread\" aria-label=\"新留言\"></b>";
-  document.body.appendChild(fab);
 
   // ===== 弹窗 =====
   const overlay = document.createElement("div");
   overlay.className = "gb-overlay";
   overlay.inert = true;
   overlay.innerHTML =
-    '<div class="gb-modal" role="dialog" aria-modal="true" aria-label="留言板">' +
-      '<div class="gb-head"><div><h2 id="gbTitle">留言板</h2><span class="gb-sub">留言公开，请勿填写个人信息。</span></div>' +
+    '<div class="gb-modal" role="dialog" aria-modal="true" aria-labelledby="gbTitle" aria-describedby="gbNotice">' +
+      '<div class="gb-head"><div><h2 id="gbTitle">留言板</h2></div>' +
         '<button class="gb-close" id="gbClose" type="button" aria-label="关闭">&times;</button></div>' +
       '<div class="gb-body">' +
+        '<div class="gb-notice" id="gbNotice"><strong>Public discussion</strong><span>Everyone can read these messages. Leave out contact details and other personal information.</span></div>' +
         '<form class="gb-form" id="gbForm">' +
-          '<input class="gb-name" id="gbName" type="text" aria-label="留言昵称" placeholder="昵称（可空）" maxlength="40" autocomplete="off" />' +
-          '<textarea class="gb-text" id="gbText" aria-label="留言内容" placeholder="写点什么…（最多 500 字）" maxlength="500"></textarea>' +
-          '<div class="gb-actions"><span class="gb-count" id="gbCount">0 / 500</span><button type="submit" class="gb-submit" id="gbSubmit">发布留言</button></div>' +
+          '<label for="gbName" class="gb-label">Name · optional</label><input class="gb-name" id="gbName" type="text" aria-label="留言昵称" placeholder="昵称（可空）" maxlength="40" autocomplete="off" />' +
+          '<label for="gbText" class="gb-label">Message</label><textarea class="gb-text" id="gbText" aria-label="留言内容" placeholder="写点什么…（最多 500 字）" maxlength="500"></textarea>' +
+          '<div class="gb-actions"><span class="gb-count" id="gbCount">0 / 500</span><button type="submit" class="gb-submit" id="gbSubmit">Post publicly</button></div>' +
         '</form>' +
         '<div class="gb-list" id="gbList" role="log" aria-live="polite"><div class="gb-state">留言加载中…</div></div>' +
       '</div>' +
@@ -159,7 +140,7 @@
   const submitEl = overlay.querySelector("#gbSubmit");
   const actionsEl = formEl.querySelector(".gb-actions");
   const toastEl = overlay.querySelector("#gbToast");
-  const unreadEl = fab.querySelector("#gbUnread");
+  let opener = null;
 
   // ===== 状态 =====
   let messages = [];
@@ -229,16 +210,18 @@
     return Math.max(0, ...messageTimes(list));
   }
   function updateUnread() {
-    if (!ownerAlertsEnabled) {
-      unreadEl.textContent = "";
-      unreadEl.classList.remove("show");
-      fab.setAttribute("aria-label", "留言");
-      return;
+    const count = ownerAlertsEnabled && hasSeenBaseline && !overlay.classList.contains("open")
+      ? messageTimes(messages).filter(time => time > seenAt).length : 0;
+    for (const trigger of document.querySelectorAll('[data-open-guestbook]')) {
+      trigger.setAttribute('aria-haspopup','dialog');
+      if (count) {
+        trigger.dataset.unread = count > 99 ? '99+' : String(count);
+        trigger.setAttribute("aria-label", "留言，有 " + count + " 条新留言");
+      } else {
+        delete trigger.dataset.unread;
+        trigger.removeAttribute('aria-label');
+      }
     }
-    const unread = hasSeenBaseline ? messageTimes(messages).filter(time => time > seenAt).length : 0;
-    unreadEl.textContent = unread > 99 ? "99+" : String(unread);
-    unreadEl.classList.toggle("show", unread > 0 && !overlay.classList.contains("open"));
-    fab.setAttribute("aria-label", unread > 0 ? "留言，有 " + unread + " 条新留言" : "留言");
   }
   function markSeen() {
     const latest = latestMessageTime(messages);
@@ -252,7 +235,7 @@
     return '<form class="gb-rform" data-id="' + esc(id) + '">' +
       '<input class="gb-rname" type="text" aria-label="回复昵称" placeholder="昵称（可空）" maxlength="40" autocomplete="off" />' +
       '<textarea class="gb-rtext" aria-label="回复内容" placeholder="回复…（最多 500 字）" maxlength="500"></textarea>' +
-      '<div class="gb-ractions"><button type="button" class="gb-rcancel">取消</button><button type="submit" class="gb-rsubmit">回复</button></div>' +
+      '<div class="gb-ractions"><button type="button" class="gb-rcancel">取消</button><button type="submit" class="gb-rsubmit">Reply publicly</button></div>' +
       '</form>';
   }
   function replyNodeHTML(r) {
@@ -363,8 +346,22 @@
     load({ markSeen: true });
     closeEl.focus({ preventScroll:true });
   }
-  function closeModal() { overlay.inert = true; overlay.classList.remove("open"); document.body.style.overflow = previousOverflow; document.documentElement.style.scrollbarGutter = previousGutter; fab.focus({ preventScroll:true }); }
-  fab.addEventListener("click", openModal);
+  function closeModal() {
+    overlay.inert = true; overlay.classList.remove("open");
+    document.body.style.overflow = previousOverflow;
+    document.documentElement.style.scrollbarGutter = previousGutter;
+    const link = opener?.isConnected ? opener : document.querySelector('[data-open-guestbook]');
+    const focusTarget = link?.getClientRects().length ? link : link?.closest('details')?.querySelector('summary');
+    (focusTarget || document.querySelector('.nj-brand, .nj-about-link'))?.focus({preventScroll:true});
+    opener = null;
+  }
+  document.addEventListener('click', event => {
+    const target = event.target.closest?.('[data-open-guestbook]');
+    if (!target || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); opener = target;
+    const menu = target.closest('details'); if (menu) menu.open = false;
+    openModal();
+  });
   // Explicit About-page deep link: open the existing guestbook after navigation.
   // Remove the query flag so refresh does not reopen the dialog unexpectedly.
   try {
@@ -380,7 +377,7 @@
   overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
   let jobsSettled = !window.__jobsDataPromise;
   function refreshUnread() {
-    if (jobsSettled && !document.hidden && !overlay.classList.contains("open")) load({ render: false });
+    if (ownerAlertsEnabled && jobsSettled && !document.hidden && !overlay.classList.contains("open")) load({ render: false });
   }
   if (window.__jobsDataPromise) {
     const ready = () => { jobsSettled = true; setTimeout(refreshUnread, 1800); };
@@ -417,7 +414,7 @@
         err.className = "gb-err"; err.textContent = "发布失败，后台可能还没连通～";
         actionsEl.insertBefore(err, countEl);
       })
-      .finally(() => { submitEl.disabled = false; submitEl.textContent = "发布留言"; });
+      .finally(() => { submitEl.disabled = false; submitEl.textContent = "Post publicly"; });
   });
 
   window.addEventListener("online", () => { if (overlay.classList.contains("open")) load({ markSeen: true }); });
@@ -450,7 +447,7 @@
         if (m) { if (!Array.isArray(m.replies)) m.replies = []; m.replies.push(res.reply); }
         replyOpen = null; render();
       })
-      .catch(() => { sub.disabled = false; sub.textContent = "回复"; toast("回复失败，后台可能没连通～"); });
+      .catch(() => { sub.disabled = false; sub.textContent = "Reply publicly"; toast("回复失败，后台可能没连通～"); });
   });
 
   function doLike(id, btn) {

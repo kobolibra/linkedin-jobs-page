@@ -56,26 +56,19 @@ test('About uses homepage vocabulary with one product thesis and six coherent se
  assert.doesNotMatch(about,/[\u4e00-\u9fff]/);
  assert.match(home,/Where finance<br>is hiring/);
  assert.match(about,/From opportunity<br><em>to outcome/);
- assert.match(about,/We offer a data-driven view of finance hiring/);
- assert.match(about,/a clear way to manage your applications/);
- assert.match(about,/We offer a data-driven view of finance hiring and a clear way to manage your applications/);
- assert.match(about,/make informed choices/);
- assert.match(about,/Compare recorded roles across regions, institutions and time/);
- assert.match(about,/Save opportunities worth pursuing, record each stage yourself/);
- assert.match(about,/follow your progress in My Journey's Sankey visualization/);
- assert.equal((about.match(/class="about-purpose"/g)||[]).length,1,'product positioning belongs in one place');
+ assert.match(about,/Explore finance hiring across three markets, save roles and track your applications/);
  assert.equal((about.match(/<span>We don't /g)||[]).length,3,'three clear first-person product limitations');
  assert.doesNotMatch(about,/It does not /);
  assert.match(about,/No\. We don't submit applications/);
- assert.match(about,/follow your progress in My Journey's Sankey visualization/);
+
  assert.doesNotMatch(about,/Keep a record of the work|What you do next|Search, filter, investigate|One place to manage your journey|visualize the journey through My Journey/);
  assert.match(home,/The Landscape in Numbers/);
  assert.match(about,/The Landscape in Numbers/);
  assert.match(about,/Company Insight/);
  assert.match(about,/Role history/);
  assert.match(about,/My Journey/);
- assert.equal((about.match(/class="about-hero"/g)||[]).length,1);
- assert.equal((about.match(/class="about-purpose"/g)||[]).length,1);
+ assert.equal((about.match(/class="reader-hero"/g)||[]).length,1);
+ assert.equal((about.match(/class="reader-deck"/g)||[]).length,1);
  assert.equal((about.match(/class="about-section" id="/g)||[]).length,6);
  assert.equal((about.match(/<details><summary>/g)||[]).length,4);
  const ids=['market','search','save','account','faq','guestbook'];
@@ -87,15 +80,13 @@ test('About uses homepage vocabulary with one product thesis and six coherent se
 });
 test('About states source, update limitations and unsupported work explicitly',()=>{
  const about=readFileSync(new URL('../about.html',import.meta.url),'utf8');
- const hero=about.match(/<section class="about-hero"[\s\S]*?<\/section>/)?.[0]||'';
- assert.match(hero,/LinkedIn/);
- assert.match(hero,/Every 6 hours/);
- assert.match(hero,/Listings come from LinkedIn, not employers’ career sites/);
- assert.match(hero,/some roles may be missed, appear late or close between checks/);
- assert.match(hero,/We don't monitor new openings in real time/);
- assert.match(hero,/We don't match roles to your résumé/);
- assert.match(hero,/We don't tailor your CV or cover letter to individual job descriptions/);
- assert.equal((about.match(/Every 6 hours/g)||[]).length,1,'only one refresh-frequency disclosure');
+ assert.match(about,/They come from LinkedIn, not employers’ career sites/);
+ assert.match(about,/Details and status checks run separately/);
+ assert.match(about,/We don't monitor new openings in real time/);
+ assert.match(about,/We don't match roles to your résumé/);
+ assert.match(about,/We don't tailor your CV or cover letter to individual job descriptions/);
+ assert.doesNotMatch(about,/We check feeds|Every 6 hours/i);
+ assert.match(about,/Site visits · last recorded/);
 });
 test('About accurately describes posting-day analytics, historical dates and manually tracked Sankey',()=>{
  const about=readFileSync(new URL('../about.html',import.meta.url),'utf8');
@@ -153,4 +144,19 @@ test('NJ tab and installed icons use the same version and fallback artwork',()=>
     assert.equal(png.readUInt32BE(20),size);
     if(size>16)assert.deepEqual(png,read('assets/next-journey-favicon-'+size+'.png'));
   }
+});
+
+test('both public guides share navigation and Privacy has four readable chapters and a public deletion warning',()=>{
+ const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
+ for(const name of ['privacy.html','about.html']){
+  const h=read(name);
+  for(const target of ['/#market','/#roles','/#my-jobs'])assert.ok(h.includes('href="'+target+'"'));
+  assert.match(h,/class="reader-contents" open/);assert.match(h,/class="reader-article"/);
+ }
+ const privacy=read('privacy.html');
+ for(const id of ['sign-in','sync','analysis','deletion']){
+  assert.ok(privacy.includes('href="#'+id+'"'));assert.ok(privacy.includes('id="'+id+'"'));
+ }
+ assert.match(privacy,/Messages are public/);assert.match(privacy,/Do not post your email address/);
+ assert.match(privacy,/href="\/\?guestbook=1"/);
 });

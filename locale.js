@@ -945,6 +945,18 @@ pairs.push(...[
   "返回职位"
  ]
 ]);
+// Public guides and guestbook use the same live translation pass as the board.
+pairs.push(
+ ['Market','市场'],['Jobs','职位'],['My Jobs','我的求职'],['Main navigation','主导航'],['In this guide','本页目录'],['ABOUT NEXT JOURNEY','关于 NEXT JOURNEY'],
+ ['What the data covers','数据覆盖范围'],['Before you apply','申请之前'],
+ ['Explore finance hiring across three markets, save roles and track your applications.','了解三地金融招聘动态，收藏职位并跟踪申请进度。'],
+ ['Listings cover mainland China, Hong Kong and Singapore. They come from LinkedIn, not employers’ career sites.','职位覆盖中国大陆、香港及新加坡。信息来自 LinkedIn，而非雇主招聘官网。'],
+ ['Check the original posting for availability. Details and status checks run separately; a role may appear late or close between checks.','申请前请查看原帖确认职位仍开放。职位详情与状态分别核验，收录可能滞后，职位也可能在两次检查之间关闭。'],
+ ['Site visits · last recorded','最近记录的访问总数'],['Sign-in','登录'],['Saved data & sync','已保存的数据与同步'],
+ ['Account deletion','账号删除'],['Open public feedback','打开公开留言板'],['Public feedback','公开反馈'],
+ ['Public discussion','公开讨论'],['Everyone can read these messages. Leave out contact details and other personal information.','所有人都可以阅读留言。请勿填写联系方式或其他个人信息。'],
+ ['Name · optional','名字（选填）'],['Message','留言内容'],['Post publicly','公开发布'],['Reply publicly','公开回复']
+);
 const en=new Map(pairs.map(([a,b])=>[b,a])),zh=new Map(pairs);
 // Mixed-language labels in previously cached analyses are taxonomy, not quotations.
 for(const [raw,label] of [['客户覆盖支持 / Assistant RM','Client Coverage Support / Assistant RM'],['Asset Management（推断）','Asset Management (inferred)']]){

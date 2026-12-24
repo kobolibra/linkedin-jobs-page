@@ -145,6 +145,7 @@ test('the numbers are a four-column ledger; provenance is a footnote, the folio 
   for (const part of ['class="nj-source">Source <span aria-hidden="true">/</span> LinkedIn</span>', 'id="stat-updated"', 'Last Updated', 'Visits', 'id="busuanzi_value_site_pv"']) {
     assert.ok(foot.includes(part), 'footnote carries ' + part);
   }
+  assert.match(foot, /class="nj-visits" hidden aria-hidden="true"/, 'count homepage visits without displaying them in the masthead');
   const folio = index.slice(index.indexOf('<div class="nj-masthead-folio">'), index.indexOf('</div>', index.indexOf('<div class="nj-masthead-folio">')));
   assert.ok(folio.indexOf('nj-data-intro') >= 0 && folio.indexOf('nj-data-intro') < folio.indexOf('nj-browse-roles'), 'the ledger title leads the folio');
   assert.doesNotMatch(folio, /nj-source/);

@@ -272,6 +272,7 @@
 .mw-ledger{border-top:1px solid var(--h-rule-soft);font:500 11px/1.5 var(--sans);color:var(--h-body)}
 .mw-ledger summary{padding:8px 0;cursor:pointer;min-height:32px;list-style:none}
 .mw-ledger summary::after{content:'+';font:15px var(--mono)}.mw-ledger[open] summary::after{content:'−'}
+.mw-window-note{margin:0;color:var(--h-muted);font:400 11px/1.5 var(--sans)}
 .mw-ledger ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;list-style:none;margin:0 0 12px;padding:0}
 .mw-ledger li{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
 .mw-ledger li b{font-variant-numeric:tabular-nums}.mw-ledger .quiet{color:var(--h-muted)}

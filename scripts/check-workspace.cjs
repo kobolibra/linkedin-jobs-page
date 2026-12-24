@@ -1,7 +1,7 @@
 // Local-only browser fixtures. No sign-in, external requests, or account writes.
 const {chromium}=require('playwright-core'), fs=require('node:fs'),assert=require('node:assert/strict');
 (async()=>{
- const b=await chromium.launch({channel:'chrome'});
+ const b=await chromium.launch({...(process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{})});
  try{
  for(const width of [1440,390,820,320]){
   const page=await b.newPage({viewport:{width,height:900}});
@@ -29,17 +29,17 @@ const {chromium}=require('playwright-core'), fs=require('node:fs'),assert=requir
   await page.goto('http://localhost/');
   const l=s=>page.locator(s).first(), click=s=>l(s).click();
   await l('.job').waitFor({state:'attached'});
-  if(width>760){await l('.njw-find input').fill('Operations');await click('.njw-find button:last-child')}else{assert.ok(!await l('.njw-find').isVisible());await l('#search').fill('Operations')}
-  await page.waitForFunction(()=>document.querySelector('#search').value==='Operations'&&document.querySelector('.njw-link'));
+  assert.ok(await l('.njw-find').isVisible());await l('.njw-find input').fill('Operations');await click('.njw-find button:last-child');
+  await page.waitForFunction(()=>document.querySelector('#search').value==='Operations'&&!document.querySelector('.njw-save-here').hidden);
   await l('#search').fill('Operation');await l('#empty.show').waitFor();
   await l('#search').fill('(operations OR analyst) NOT intern city:"Hong Kong"');
   await l('.job').waitFor({state:'attached'});
   await page.waitForFunction(()=>document.querySelector('.njw-chip')?.textContent.includes('NOT intern'));
-  await click('.njw-link');await click('.njw-check input');await click('.njw-modal footer .njw-primary');
+  await click('.njw-save-here');await click('.njw-check input');await click('.njw-modal footer .njw-primary');
   console.log('saved',width);
-  await click('.account-trigger');await click('.njw-menu button:nth-of-type(2)');
+  await click('.njw-destinations button');await click('.njw-sections [data-key=search]');
   assert.equal(await page.locator('.njw-body article').count(),1);
-  await click('.njw-body article .njw-group button');
+  await click('.njw-body article .njw-group .njw-primary');
   await page.selectOption('#company',{label:await page.locator('#company option').last().textContent()});
   if(width>720){
     await click('.njw-firm button:last-child');
@@ -47,8 +47,8 @@ const {chromium}=require('playwright-core'), fs=require('node:fs'),assert=requir
     assert.equal(await l('#age').inputValue(),'0-6');
   }
   await click('#clearFilters');
-  await click('.account-trigger');await click('.njw-menu button:nth-of-type(3)');
-  await click('.njw-body .njw-group:nth-child(2) button');
+  await click('.njw-destinations button');await click('.njw-sections [data-key=task]');
+  await click('.njw-body .njw-group button');
   await l('.njw-editor input').fill('Acme');await page.locator('.njw-editor input').nth(1).fill('Analyst');
   await click('.njw-editor button');await l('.njw-body article').waitFor();
   await click('.njw-close');

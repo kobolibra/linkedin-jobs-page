@@ -250,7 +250,7 @@ const fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n);
 const prettyDate=key=>dates.shortDay(key);
 /* A date is considered ended once the latest index update is beyond its
    local midnight. This is NOT proof every collector finished successfully.
-   The default is the latest ended day, regardless of daily posting volume. */
+   This observation marker never changes the selected date: the newest bucket opens first. */
 const dayEnd=key=>dates.dayEnd(key);
 function latestUpdate(rows){
  let latest=0;
@@ -339,6 +339,7 @@ function render(rows,days){
  const history=periodSeries(rows,days),series={keys:history.keys.slice(29),counts:Object.fromEntries(REGIONS.map(r=>[r,history.counts[r].slice(29)]))},last=series.keys.length-1;
  const strip=el('marketWidthStrip');
  const updatedAt=latestUpdate(rows);
+ const earliest=(rows||[]).reduce((first,r)=>{const k=dates.key(r?.firstSeen);return k&&(!first||k<first)?k:first},'');
  let day=initialDay(series,updatedAt);
  let span=1,region='all',selectedFirm=null,lastSize='';
  const motion=matchMedia('(prefers-reduced-motion: reduce)'),DISSOLVE_MS=200;
@@ -416,6 +417,15 @@ function render(rows,days){
   date.textContent=zh()?series.keys[day].slice(5).replace('-','/') : prettyDate(series.keys[day]);date.title=(span>1?dates.addDays(series.keys[day],1-span)+' – ':'')+series.keys[day];date.setAttribute('aria-label',series.keys[day]);
   date.dataset.partial=String(!isComplete(series.keys[day],updatedAt));
   el('marketWidthPeriods')?.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.span===span)));
+  const note=el('marketWidthWindowNote');
+  if(note){
+   note.hidden=span===1;const start=dates.addDays(series.keys[day],1-span);
+   if(!note.hidden){
+    const range=start+' – '+series.keys[day];
+    note.textContent=zh()?range+'（含首尾，UTC+8）。方块按期内新增合计；折线按日。':range+' inclusive (UTC+8). Tiles show window totals; the line shows daily additions.';
+    if(!earliest||earliest>start)note.append(zh()?' 较早日期的记录覆盖情况未确认。':' Earlier coverage is unconfirmed.');
+   }
+  }
   if(strip)drawStrip();
   prev.disabled=day===0;next.disabled=day===last;
   tabs.querySelectorAll('[data-market-region]').forEach(tab=>{

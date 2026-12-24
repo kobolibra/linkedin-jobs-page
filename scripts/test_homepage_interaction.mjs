@@ -941,7 +941,8 @@ async function boardShortcuts(browser,engine,width){
    await page.screenshot({path:resolve(out,engine+'-listing-page.png'),animations:'disabled'});
    await settle(page);
    assert.ok(Math.abs(await page.locator('#roles').evaluate(n=>n.getBoundingClientRect().top))<1);
-   await page.locator('body > .gb-fab').tap();
+   await page.locator('.njw-site-menu summary').tap();
+   await page.locator('[data-open-guestbook]').tap();
    await page.locator('.gb-overlay.open').waitFor();
    await page.locator('.gb-close').tap();
    await page.locator('.gb-overlay.open').waitFor({state:'hidden'});
@@ -1330,7 +1331,7 @@ async function localizedSupportPages(browser,engine){
     });
     assert.ok(metrics.ratio>=4.5,JSON.stringify(metrics));
     assert.ok(metrics.overflow<=1&&metrics.menu.every(([h,overflow])=>h>=40&&overflow<=1),JSON.stringify(metrics));
-    await page.locator('.about-hero').screenshot({path:resolve(out,'about-'+engine+'-'+width+'-'+dark+'.png'),animations:'disabled'});
+    await page.locator('.reader-hero').screenshot({path:resolve(out,'about-'+engine+'-'+width+'-'+dark+'.png'),animations:'disabled'});
    }
   }
   await page.locator('#aboutThemeToggle').click();
@@ -1360,8 +1361,8 @@ async function localizedSupportPages(browser,engine){
   const checkSupportTheme=async(path,theme)=>{
    const dark=theme==='dark';
    assert.equal(await page.locator('html').getAttribute('data-theme'),theme,path+' theme');
-   assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),
-    dark?'rgb(19, 35, 51)':'rgb(246, 246, 246)',path+' background');
+   const canvas=dark?'rgb(19, 35, 51)':'rgb(246, 246, 246)';
+   await page.waitForFunction(color=>getComputedStyle(document.body).backgroundColor===color,canvas,{timeout:2000});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' overflow');
    await page.screenshot({path:resolve(out,path.slice(1,-5)+'-'+engine+'-320-'+theme+'.png'),animations:'disabled'});
   };
@@ -1378,6 +1379,42 @@ async function localizedSupportPages(browser,engine){
   await checkSupportTheme('/privacy.html','light');
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('html').getAttribute('data-theme'),'light','privacy reload persists theme');
+  // Follow the guest-accessible support path, intercepting every external
+  // request. Posting/liking live messages has no place in an acceptance test.
+  await page.locator('.reader-contents summary').click();
+  await page.locator('.about-toc a[href="#deletion"]').click();
+  assert.equal(await page.locator('.reader-contents').evaluate(n=>n.open),false);
+  await page.locator('#language').click();
+  assert.equal(await page.locator('#deletion-heading').innerText(),'账号删除');
+  assert.ok((await page.locator('#deletion').innerText()).includes('留言是公开的'));
+  const privateReads=[],posts=[];
+  await page.route(base+'/',route=>route.fulfill({contentType:'text/html',body:html.replace('<html ', '<html data-auth-state="guest" ')}));
+  await page.route(base+'/?guestbook=1',route=>route.fulfill({contentType:'text/html',body:html.replace('<html ', '<html data-auth-state="guest" ')}));
+  await page.route('**/api/public-preview',route=>route.fulfill({json:{preview:true,jobs:[],previewOverview:{chartBuckets:[]}}}));
+  await page.route(/\/(?:jobs-index\.json|auth\/preferences|jd-parts\/[^/]+)(?:\?|$)/,route=>{
+   privateReads.push(new URL(route.request().url()).pathname);return route.fulfill({status:401,json:{}});
+  });
+  const message={id:'local-feedback',name:'',text:'Local fixture',likes:0,time:'2026-12-01T12:00:00Z',replies:[]};
+  await page.route('**/__fixture_feedback**',route=>{
+   if(route.request().method()==='GET')return route.fulfill({json:[message]});
+   posts.push({path:new URL(route.request().url()).pathname,data:route.request().postDataJSON()});
+   return route.fulfill({json:{...message,id:'local-post'}});
+  });
+  await page.locator('.reader-text-link').click();
+  await page.locator('.gb-overlay.open').waitFor();
+  assert.ok(!(new URL(page.url())).searchParams.has('guestbook'));
+  assert.equal(await page.locator('#gbSubmit').innerText(),'公开发布');
+  assert.equal(await page.locator('.gb-modal [data-act="del"],.gb-modal [data-act="pin"]').count(),0);
+  await page.locator('.gb-modal [data-act="reply"]').first().click();
+  assert.equal(await page.locator('.gb-rsubmit').innerText(),'公开回复');
+  await page.locator('.gb-rcancel').click();
+  await page.locator('#gbText').fill('Fixture only');
+  await page.locator('#gbSubmit').click();
+  await page.waitForFunction(()=>document.querySelector('#gbText').value==='');
+  assert.deepEqual(posts,[{path:'/__fixture_feedback/',data:{name:'',text:'Fixture only'}}]);
+  assert.deepEqual(privateReads,[],'opening public feedback does not request private data');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.gb-overlay').evaluate(n=>n.inert),true);
   evidence.push({engine,width:960,case:'localized-support-pages',timing});
  }finally{await context.close();}
 }
@@ -1463,6 +1500,7 @@ const engines=(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',');
 for(const [engine,type] of Object.entries({webkit,chromium}).filter(([name])=>engines.includes(name))){
  const browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  try{
+  if(process.env.SUPPORT_PAGES_ONLY){await localizedSupportPages(browser,engine);continue;}
   if(!process.env.ROLES_READER_ONLY)for(const width of [390,1280])await reviewedJourney(browser,engine,width);
   if(process.env.REVIEWED_FLOW_ONLY)continue;
   if(!process.env.ROLES_READER_ONLY)for(const [w,t] of [[390,'dark'],[1280,'light']])await marketReview(browser,engine,w,t);
