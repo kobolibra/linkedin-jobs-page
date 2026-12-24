@@ -197,6 +197,8 @@
    toolbar.classList.add('njw-guest-toolbar');$('.desk-heading').append(gate);$('.desk-heading h2').after(guestCount);$('.desk-quick').after(guestFilters);
    const peekTips=button('',()=>tips(query),'njw-help');$('.search').append(peekTips);
    const columnHead=el('div','njw-guest-columns');columnHead.setAttribute('aria-hidden','true');toolbar.after(columnHead);
+   const previewActions=el('div','njw-actions njw-guest-result-actions'),previewControls=el('div','njw-result-controls'),previewReset=$('#clearFilters');
+   previewReset.classList.add('njw-query-reset');previewControls.append(previewReset);previewActions.append(previewControls);toolbar.after(previewActions);
    function translate(){columnHead.replaceChildren(...[t('Role & institution','职位与机构'),t('Market','市场'),t('Salary','薪资'),t('First seen','首次收录'),t('Actions','操作')].map(x=>el('span','',x)));$('#jobsHeading').textContent=t('Jobs','职位');gate.textContent=t('Sign in for all →','登录查看全部 →');guestFilters.textContent=t('Filters','筛选');peekTips.ariaLabel=peekTips.title=t('Search tips and examples','搜索语法与示例');guestCount.textContent=(listRuntime?.view.rows?.length??0)+' '+t('preview roles','个预览职位');}
    function previewFilters(){show(t('Preview filters','预览筛选'));modal.dataset.scene='filters';const form=el('form','njw-editor');content.append(form);const entries=[];
      for(const [sel,name] of [['#city',t('City','城市')],['#company',t('Institution','机构')],['#age',t('Days since first seen','距首次收录天数')]]){

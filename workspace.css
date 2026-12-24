@@ -840,3 +840,7 @@ html[data-auth-state=guest] #roles.njw-guest-toolbar #regions .seg:is(.active,[a
 html[data-auth-state=guest] #marketCharts :is(#dist,#spark){position:relative}
 html[data-auth-state=guest] #marketCharts .auth-chart-plot-lock{position:absolute;inset:0;width:100%;height:100%;z-index:3;appearance:none;background:transparent;border:0;padding:0;cursor:pointer;touch-action:pan-y pinch-zoom}
 html[data-auth-state=guest] #marketCharts .auth-chart-plot-lock:focus-visible{outline:2px solid var(--h-accent);outline-offset:-2px}
+
+/* Anonymous filtering uses the very same reset location, but never exposes
+   the signed-in Save search action. A default preview consumes no extra row. */
+.njw-guest-result-actions:has(#clearFilters[hidden]){display:none}

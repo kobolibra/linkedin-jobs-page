@@ -236,6 +236,14 @@ async function mockBrowser(browser,{engine,width}){
   // Jobs retains the real public preview and public guides remain readable.
   await page.locator('.njw-destinations a[href="#roles"]').click();
   await page.waitForFunction(()=>document.body.dataset.njwRoute==='roles');
+  const resetRow=page.locator('.njw-guest-result-actions');
+  assert.equal(await resetRow.isVisible(),false,'default guest preview reserves no result-action row');
+  await click('#regions .seg[data-region=CN]');await resetRow.locator('#clearFilters:not([hidden])').waitFor();
+  assert.equal(await page.locator('#roles #clearFilters').count(),0);assert.equal(await resetRow.locator('.njw-save-here').count(),0);
+  const resetGeometry=await resetRow.evaluate(n=>({top:n.getBoundingClientRect().top,toolbarBottom:document.getElementById('roles').getBoundingClientRect().bottom}));
+  assert.ok(resetGeometry.top>=resetGeometry.toolbarBottom-1,'guest Reset sits directly under the existing toolbar');
+  await click('.njw-guest-result-actions #clearFilters');await resetRow.waitFor({state:'hidden'});
+
   assert.equal(await page.evaluate(()=>loadedJobs.length),12);
   assert.ok(await page.locator('#jobs .job:visible').count()>0);
   assert.ok(await page.locator('#jobs .job').count()<=12);
