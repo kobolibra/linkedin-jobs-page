@@ -19,6 +19,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    if(url.hostname!=='localhost')return route.abort();
    if(p==='auth/session')return route.fulfill(guest?{status:401,json:{}}:{json:{enabled:true,user:{id:'test',name:'Demo'},csrf:'demo'}});
    if(p==='auth/providers')return route.fulfill({json:{enabled:true,providers:['google']}});
+   // Simulate a successful provider redirect locally, without starting OAuth.
+   if(p==='auth/start/google'){guest=false;return route.fulfill({status:302,headers:{location:'/'}});}
    if(p==='auth/preferences'){
      if(req.method()==='GET')return route.fulfill({json:{userId:'test',cursor:entries.size,entries:[...entries.values()]}});
      const ops=req.postDataJSON().operations;for(const op of ops)entries.set(op.id,{...op,revision:entries.size+1});
@@ -119,6 +121,38 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    await page.evaluate(()=>AuthGuest.openChartScope({company:'BNY',region:'HK'}));await one('.auth-modal[open]').waitFor();
    guest=false;await page.goto('http://localhost/?member=1');await page.waitForFunction(()=>typeof activeRegion!=='undefined'&&activeRegion==='HK'&&document.querySelector('#company').value==='BNY'&&activeOnly);
    assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-scope')),null);
+
+   const intentKeys=['finance-preview-intent','nj-hero-query','njw-return-saved','njw-return-scope'];
+   async function scopeForStandalone(){
+     guest=true;await page.goto('http://localhost/?guest=1');await page.waitForFunction(()=>!!window.AuthGuest?.openChartScope);
+     await page.evaluate(()=>AuthGuest.openChartScope({company:'BNY',region:'HK'}));await one('.auth-modal[open]').waitFor();
+     assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('njw-return-scope')).company),'BNY');
+   }
+   async function noIntents(){assert.deepEqual(await page.evaluate(keys=>keys.map(k=>sessionStorage.getItem(k)),intentKeys),[null,null,null,null]);}
+   async function unrelatedSignIn(){
+     await page.goto('http://localhost/login?next=%2F');
+     await page.waitForFunction(()=>document.querySelector('#googleLogin').getAttribute('aria-disabled')==='false');
+     await Promise.all([page.waitForURL('http://localhost/'),one('#googleLogin').click()]);
+     await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&window.JobApplications?.workspaceSummary);
+     assert.deepEqual(await page.evaluate(()=>[activeRegion,document.querySelector('#company').value,activeCity]),['all','all','all']);
+     assert.notEqual(await page.evaluate(()=>document.body.dataset.njwRoute),'my-jobs');
+     await noIntents();
+   }
+   // Callback cancellation clears the previously requested market drill.
+   await scopeForStandalone();await page.goto('http://localhost/login?error=cancelled');
+   await page.waitForFunction(()=>document.getElementById('signIn').dataset.state==='error');await noIntents();await unrelatedSignIn();
+   // Standalone fallback Back leaves no latent market drill for later sign-in.
+   await scopeForStandalone();await page.goto('http://localhost/login?next=%2F');
+   assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('njw-return-scope')).region),'HK');
+   await Promise.all([page.waitForURL('http://localhost/'),one('.auth-footer a[href="/"]').click()]);
+   await noIntents();await unrelatedSignIn();
+   // The same standalone provider flow keeps a live intent on success.
+   await scopeForStandalone();await page.goto('http://localhost/login?next=%2F');
+   await page.waitForFunction(()=>document.querySelector('#googleLogin').getAttribute('aria-disabled')==='false');
+   assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('njw-return-scope')).region),'HK');
+   await Promise.all([page.waitForURL('http://localhost/'),one('#googleLogin').click()]);
+   await page.waitForFunction(()=>typeof activeRegion!=='undefined'&&activeRegion==='HK'&&document.querySelector('#company').value==='BNY'&&activeOnly);
+   await noIntents();
  }
  assert.deepEqual(errors,[]);console.log('Personal workspace passed',width,zh?'ZH':'EN',dark?'dark':'light');
  await page.close();

@@ -91,6 +91,17 @@ async function open(browser,{width,theme='light',touch=false,reducedMotion='no-p
 }
 // Let scroll events from scrollIntoView fire before pointer input.
 const settle=page=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+// HTMLDialogElement.close() changes .open immediately, but dispatches close
+// as a queued task. Verify the event (and its application listeners) before
+// reading restored focus, ARIA or DOM, or opening another native sheet.
+async function dismissNative(page,dialog,action){
+ const state=await dialog.evaluateHandle(node=>{
+  if(!node.open||node.tagName!=='DIALOG')throw Error('An open native dialog is required');
+  const receipt={node,fired:false};node.addEventListener('close',()=>{receipt.fired=true;},{once:true});return receipt;
+ });
+ try{await action();await page.waitForFunction(r=>r.fired&&!r.node.open,state,{timeout:5000});}finally{await state.dispose();}
+}
+
 // WebKit can keep the CSS smooth-scroll animation running after a hash click.
 // Do not dispatch a click against a moving target and call it a product bug.
 async function waitScrollRest(page){
@@ -858,7 +869,7 @@ async function mobileDisclosure(browser,engine){
   await save.tap();
   await page.waitForFunction(()=>document.querySelector('.job-action-sheet [data-action=favorite] .job-sheet-label')?.textContent==='Remove saved role');
   await save.tap();
-  await sheet.locator('.job-sheet-close').tap();
+  await dismissNative(page,sheet,()=>sheet.locator('.job-sheet-close').tap());
   await sheet.waitFor({state:'hidden'});
   // Cross the mobile breakpoint repeatedly. Check for async page errors
   // after resize callbacks and their scheduled chart work have settled.
@@ -1055,7 +1066,7 @@ async function boardShortcuts(browser,engine,width){
   assert.equal(await page.locator('#activeOnlyToggle').getAttribute('aria-pressed'),'true');
   assert.ok(await page.evaluate(()=>activeRegion==='CN'&&listRuntime.view.rows.every(i=>listRuntime.meta[i].region==='CN'&&listRuntime.meta[i].status!=='expired')));
   if(width<=720){
-   await page.locator('.njw-filter-entry').click();const sheet=page.locator('.njw-modal[data-scene=filters]');assert.equal(await sheet.locator('select').count(),3);assert.ok(await sheet.locator('.njw-switch-label input').first().isChecked());await sheet.locator('.njw-exclusion').first().click();await page.keyboard.press('Escape');await page.locator('.njw-modal[open]').waitFor({state:'hidden'});
+   await page.locator('.njw-filter-entry').click();const sheet=page.locator('.njw-modal[data-scene=filters]');assert.equal(await sheet.locator('select').count(),3);assert.ok(await sheet.locator('.njw-switch-label input').first().isChecked());await sheet.locator('.njw-exclusion').first().click();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.keyboard.press('Escape'));await page.locator('.njw-modal[open]').waitFor({state:'hidden'});
   }
   await page.locator('#search').fill('unmatched-zzzz-156094');
   await page.waitForFunction(()=>listRuntime.view.rows.length===0&&!document.getElementById('emptyReset').hidden);
@@ -1204,7 +1215,7 @@ async function rolesPalette(browser,engine,theme){
   await entry.waitFor();await page.waitForFunction(()=>document.activeElement?.matches('.njw-rule-form input'));
   const focus=await entry.evaluate(el=>{const c=getComputedStyle(el);return {visible:el.matches(':focus-visible'),style:c.outlineStyle,width:parseFloat(c.outlineWidth),ink:c.outlineColor,face:c.backgroundColor};});
   assert.ok(focus.visible&&focus.style!=='none'&&focus.width>=2&&ratio(focus.ink,focus.face)>=3,'real exclusion field has a contrasting keyboard focus indicator');
-  await entry.fill('example filter');await entry.press('Enter');await page.locator('.njw-close').click();
+  await entry.fill('example filter');await entry.press('Enter');await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
   await page.waitForFunction(()=>document.getElementById('kwToggle').getAttribute('aria-expanded')==='false');assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'false');
   assert.deepEqual(await appearance('#kwToggle'),selection,'applied keywords show as active even after collapse');
   await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
@@ -1215,7 +1226,7 @@ async function rolesPalette(browser,engine,theme){
   assert.equal(await filter.locator('select').count(),3);assert.equal(await filter.locator('select').nth(2).inputValue(),'0-6');
   assert.equal(await filter.locator('.njw-density [aria-pressed=true]').innerText(),'Compact');assert.match(await filter.locator('.njw-exclusion').first().innerText(),/1/);
   for(const control of await filter.locator('select,.njw-exclusion').all()){const box=await control.boundingBox();assert.ok(box.width>70&&box.height>=42&&box.x>=0&&box.x+box.width<=390,'sheet controls retain full labels and hit targets');}
-  await filter.locator('footer .njw-primary').click();assert.equal(await page.locator('#densityToggle').getAttribute('aria-pressed'),'true');
+  await dismissNative(page,filter,()=>filter.locator('footer .njw-primary').click());assert.equal(await page.locator('#densityToggle').getAttribute('aria-pressed'),'true');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),'phone has no page overflow');
   await page.locator('#roles').evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}));
   await settle(page);
@@ -1339,7 +1350,7 @@ async function localizedSavedAndExclusions(browser,engine){
   }
   await page.evaluate(()=>window.AccountPreferences.flush());
   await page.waitForFunction(()=>window.AccountPreferences.snapshot().blockedKw.length===16&&document.getElementById('kwToggle').textContent.includes('Keywords (16)'));
-  await page.locator('.njw-close').click();
+  await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
   for(const width of [320,360,375,390,430,440,720,721,1024,1140,1280]){
    await page.setViewportSize({width,height:900});
    await page.evaluate(()=>document.fonts.ready);await settle(page);
@@ -1348,7 +1359,7 @@ async function localizedSavedAndExclusions(browser,engine){
     assert.equal(await kw.isVisible(),false);await page.locator('.njw-filter-entry').click();const sheet=page.locator('.njw-modal[open]');assert.match(await sheet.locator('.njw-exclusion').first().innerText(),/16/);
     await sheet.locator('.njw-exclusion').first().click();assert.equal(await sheet.locator('.njw-rule-list .njw-chip').count(),16);
     assert.equal(await field.evaluate(el=>el.offsetHeight>=44&&el.getBoundingClientRect().right<=innerWidth),true,engine+' '+width+' comfortable keyword entry');
-    if([320,390,430].includes(width))await sheet.screenshot({path:resolve(out,engine+'-scope-'+width+'.png'),animations:'disabled'});await sheet.locator('.njw-close').click();continue;
+    if([320,390,430].includes(width))await sheet.screenshot({path:resolve(out,engine+'-scope-'+width+'.png'),animations:'disabled'});await dismissNative(page,sheet,()=>sheet.locator('.njw-close').click());continue;
    }
    const clip=await kw.evaluate(button=>{
     const range=document.createRange();range.selectNodeContents(button.querySelector('.kw-label'));
@@ -1486,17 +1497,21 @@ async function reviewedJourney(browser,engine,width){
    const hero=page.locator('.njw-find input');await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
    await page.locator('#empty.show').waitFor();
    const save=page.locator('.njw-save-here');await save.scrollIntoViewIfNeeded();await waitScrollRest(page);await save.click();
-   await page.locator('.njw-modal[open]').waitFor();await page.locator('.njw-close').click();
+   await page.locator('.njw-modal[open]').waitFor();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
    await page.locator('#empty button').filter({hasText:/Clear search|清除搜索词/}).click();assert.equal(await page.locator('#search').inputValue(),'');
    if(width<=720){
      await page.locator('.njw-filter-entry').click();const company=page.locator('.njw-editor select').nth(1);
-     const firm=await company.locator('option').last().getAttribute('value');await company.selectOption(firm);await page.locator('.njw-close').click();
+     const firm=await company.locator('option').last().getAttribute('value');await company.selectOption(firm);await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
      assert.equal(await page.locator('#company').inputValue(),'all');
-     await page.locator('.njw-filter-entry').click();await company.selectOption(firm);await page.locator('.njw-modal footer .njw-primary').click();
+     await page.locator('.njw-filter-entry').click();await company.selectOption(firm);await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-modal footer .njw-primary').click());
      assert.equal(await page.locator('#company').inputValue(),firm);
-     await page.locator('.njw-company-line button').first().click();
-     await page.locator('.njw-modal[open] #coPanel').waitFor();await page.locator('.njw-close').click();assert.equal(await page.locator('.content-row #coPanel').count(),1);
-     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-original]').waitFor();await page.locator('.job-sheet-close').click();
+     const insight=page.locator('.njw-company-line .njw-firm-insight');await insight.click();
+     const detailDialog=page.locator('.njw-modal[open]');await detailDialog.locator('#coPanel').waitFor();
+     await dismissNative(page,detailDialog,()=>page.locator('.njw-close').click());
+     assert.equal(await page.locator('.content-row #coPanel').count(),1);
+     assert.equal(await page.locator('.njw-modal #coPanel').count(),0);
+     assert.ok(await insight.isVisible());assert.equal(await insight.evaluate(n=>document.activeElement===n),true,'dismissed insight panel restores focus to the visible trigger');
+     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-original]').waitFor();await dismissNative(page,page.locator('.job-action-sheet[open]'),()=>page.locator('.job-sheet-close').click());
    }
    await page.locator('.njw-destinations a[href="#market"]').click();await waitScrollRest(page);
    assert.ok(await page.locator('.njw-destinations').isVisible());
