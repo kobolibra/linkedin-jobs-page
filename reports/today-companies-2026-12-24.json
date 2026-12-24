@@ -5,55 +5,49 @@
     {
       "company": "Coach",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-23T10:01:22.374Z"
-    },
-    {
-      "company": "forestown",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "奢侈时尚配饰零售",
       "pushTime": "2026-12-23T10:01:22.374Z"
     },
     {
       "company": "Hello Health Group",
       "category": "target",
-      "reason": "待查证",
+      "reason": "数字健康媒体",
       "pushTime": "2026-12-23T10:01:22.374Z"
     },
     {
       "company": "Vertical Institute",
       "category": "target",
-      "reason": "待查证",
+      "reason": "教育培训",
       "pushTime": "2026-12-23T10:01:22.374Z"
     },
     {
       "company": "Comply365",
       "category": "target",
-      "reason": "待查证",
+      "reason": "航空合规内容管理软件",
       "pushTime": "2026-12-23T16:01:46.758Z"
     },
     {
       "company": "batx.ai",
       "category": "target",
-      "reason": "待查证",
+      "reason": "加密货币/数字资产交易平台",
       "pushTime": "2026-12-23T16:01:46.758Z"
     },
     {
       "company": "Xeneta",
       "category": "target",
-      "reason": "待查证",
+      "reason": "货运市场数据服务",
       "pushTime": "2026-12-23T22:02:00.311Z"
     },
     {
       "company": "埃特博朗咨询(上海)有限公司",
       "category": "target",
-      "reason": "待查证",
+      "reason": "工程技术咨询",
       "pushTime": "2026-12-24T04:02:09.012Z"
     },
     {
       "company": "Hexaware Technologies",
       "category": "target",
-      "reason": "待查证",
+      "reason": "信息技术服务",
       "pushTime": "2026-12-24T04:02:09.012Z"
     }
   ],
@@ -267,10 +261,16 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-24T04:02:09.012Z"
+    },
+    {
+      "company": "forestown",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-23T10:01:22.374Z"
     }
   ],
-  "total_target": 9,
-  "total_excluded": 35,
+  "total_target": 8,
+  "total_excluded": 36,
   "total_today_jobs": 137,
   "total_all_jobs": 16784
 }

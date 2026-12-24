@@ -6,256 +6,17 @@
     "indexJobs": 16784,
     "websiteJobs": 6089,
     "trackedCompanies": 531,
-    "reviewQueue": 9,
+    "reviewQueue": 0,
     "deferredCompanies": 9,
     "deferredByStatus": {
       "inconclusive": 9
     },
-    "queueByStatus": {
-      "not_started": 9
-    },
-    "queueBySource": {
-      "unlisted": 9
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "batx.ai",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-24",
-      "observedFirstOn": "2026-12-24",
-      "observedLastOn": "2026-12-24",
-      "observedJobIds": [
-        "4504672054"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504672054"
-      ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
-    },
-    {
-      "company": "Coach",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-24",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-23",
-      "observedJobIds": [
-        "4503575649"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503575649"
-      ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
-    },
-    {
-      "company": "Comply365",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-24",
-      "observedFirstOn": "2026-12-24",
-      "observedLastOn": "2026-12-24",
-      "observedJobIds": [
-        "4503594982"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503594982"
-      ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
-    },
-    {
-      "company": "forestown",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-24",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-24",
-      "observedJobIds": [
-        "4504659383"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504659383"
-      ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
-    },
-    {
-      "company": "Hello Health Group",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-24",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-23",
-      "observedJobIds": [
-        "4504643815"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504643815"
-      ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
-    },
-    {
-      "company": "Hexaware Technologies",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-24",
-      "observedFirstOn": "2026-12-24",
-      "observedLastOn": "2026-12-24",
-      "observedJobIds": [
-        "4504948736"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504948736"
-      ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
-    },
-    {
-      "company": "Vertical Institute",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-24",
-      "observedFirstOn": "2026-12-23",
-      "observedLastOn": "2026-12-24",
-      "observedJobIds": [
-        "4504649955"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504649955"
-      ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
-    },
-    {
-      "company": "Xeneta",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-24",
-      "observedFirstOn": "2026-12-24",
-      "observedLastOn": "2026-12-24",
-      "observedJobIds": [
-        "4503847442"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503847442"
-      ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
-    },
-    {
-      "company": "埃特博朗咨询(上海)有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-24",
-      "observedFirstOn": "2026-12-24",
-      "observedLastOn": "2026-12-24",
-      "observedJobIds": [
-        "4503863787"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503863787"
-      ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -4257,20 +4018,38 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "加密货币/数字资产交易平台",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-24",
       "observedFirstOn": "2026-12-24",
       "observedLastOn": "2026-12-24",
       "observedJobIds": [
         "4504672054"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504672054"
+      ],
       "candidateJobIds": [
         "4504672054"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "queries": [
+        "WebSearch: batx.ai company Hong Kong crypto exchange institutional",
+        "WebSearch: \"batx.ai\" OR \"batxai\" company",
+        "WebSearch: batx.ai Hong Kong digital asset trading platform company",
+        "WebFetch: https://batx.ai/ (登录式交易平台，前端 trading-day 含 crypto/china/hk/us/kr/tw/jp 市场)"
+      ],
+      "lastReviewedOn": "2026-12-24",
+      "investigationSummary": "batx.ai 为需邀请码注册的多市场数字资产/加密货币交易平台，非持牌金融机构，属加密货币类目标公司。",
+      "identityStatus": "confirmed",
+      "industry": "加密货币/数字资产交易平台",
+      "industryEvidence": [
+        {
+          "url": "https://batx.ai/",
+          "note": "官网为登录式多市场交易平台（工作台/行情/K线/投资组合/股票列表），前端资源 trading-day 明示支持 crypto 及 china/hk/us/kr/tw/jp 等市场；注册需手机号+验证码及邀请码，且不在香港证监会持牌虚拟资产交易平台名单内，实为面向机构的数字资产/加密货币交易平台，属加密货币类目标公司。"
+        }
+      ]
     },
     {
       "company": "BEA Union Investment 東亞聯豐",
@@ -6620,20 +6399,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "奢侈时尚配饰零售",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-24",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-23",
       "observedJobIds": [
         "4503575649"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503575649"
+      ],
       "candidateJobIds": [
         "4503575649"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "queries": [
+        "WebSearch: Coach brand Tapestry luxury fashion accessories company"
+      ],
+      "lastReviewedOn": "2026-12-24",
+      "investigationSummary": "Coach 为 Tapestry 旗下奢侈时尚配饰品牌，非金融、非招聘服务。",
+      "identityStatus": "confirmed",
+      "industry": "奢侈时尚配饰零售",
+      "industryEvidence": [
+        {
+          "url": "https://investors.tapestry.com/node/23351/html",
+          "note": "Tapestry, Inc. SEC 备案确认 Coach 为 1941 年创立于纽约的全球配饰与生活方式时尚品牌，主营奢侈手袋、配饰零售，非金融也非招聘服务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "Coface",
@@ -7061,20 +6855,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "航空合规内容管理软件",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-24",
       "observedFirstOn": "2026-12-24",
       "observedLastOn": "2026-12-24",
       "observedJobIds": [
         "4503594982"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503594982"
+      ],
       "candidateJobIds": [
         "4503594982"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "queries": [
+        "WebSearch: Comply365 company aviation compliance content management software"
+      ],
+      "lastReviewedOn": "2026-12-24",
+      "investigationSummary": "Comply365 为航空合规内容管理软件公司，非金融、非招聘服务。",
+      "identityStatus": "confirmed",
+      "industry": "航空合规内容管理软件",
+      "industryEvidence": [
+        {
+          "url": "https://comply365.com/",
+          "note": "官网确认 Comply365 提供面向航空/铁路等受监管行业的内容管理与文档分发平台（航空合规软件），非金融也非招聘服务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "Computershare Entity Solutions",
@@ -10071,21 +9880,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "forestown",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://m.qcc.com/firm/20c1bb5c128abaa28786be87bb8cb410.html",
+          "reviewedOn": "2026-12-24",
+          "note": "企查查登记确认 FORESTOWN（北京福睿思特国际人力资源有限公司）主营国际中高端猎头与人力资源管理咨询服务，在全球范围内提供本地化、个性化的全方位猎聘服务，核心业务为代客户寻访/招聘人才，属招聘/猎头机构。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-24",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-24",
       "observedJobIds": [
         "4504659383"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504659383"
+      ],
       "candidateJobIds": [
         "4504659383"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "queries": [
+        "WebSearch: forestown 福睿思特国际人力资源有限公司 香港 人力资源 招聘"
+      ],
+      "lastReviewedOn": "2026-12-24",
+      "investigationSummary": "forestown 即 FORESTOWN（福睿思特国际人力资源有限公司），主营中高端猎头与人力资源咨询，属招聘/猎头机构。",
+      "identityStatus": "confirmed",
+      "industry": "猎头/人力资源服务",
+      "industryEvidence": [
+        {
+          "url": "https://m.qcc.com/firm/20c1bb5c128abaa28786be87bb8cb410.html",
+          "note": "企查查登记确认 FORESTOWN（北京福睿思特国际人力资源有限公司）主营国际中高端猎头与人力资源管理咨询服务，在全球范围内提供本地化、个性化的全方位猎聘服务，核心业务为代客户寻访/招聘人才，属招聘/猎头机构。"
+        }
+      ],
+      "employerType": "recruitment_agency",
+      "protectedRecord": {
+        "company": "forestown",
+        "employerType": "recruitment_agency",
+        "evidence": {
+          "url": "https://m.qcc.com/firm/20c1bb5c128abaa28786be87bb8cb410.html",
+          "reviewedOn": "2026-12-24",
+          "note": "企查查登记确认 FORESTOWN（北京福睿思特国际人力资源有限公司）主营国际中高端猎头与人力资源管理咨询服务，在全球范围内提供本地化、个性化的全方位猎聘服务，核心业务为代客户寻访/招聘人才，属招聘/猎头机构。"
+        }
+      }
     },
     {
       "company": "FormFactor Inc.",
@@ -11581,20 +11423,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "数字健康媒体",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-24",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-23",
       "observedJobIds": [
         "4504643815"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504643815"
+      ],
       "candidateJobIds": [
         "4504643815"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "queries": [
+        "WebSearch: Hello Health Group company Southeast Asia health media"
+      ],
+      "lastReviewedOn": "2026-12-24",
+      "investigationSummary": "Hello Health Group 为数字健康媒体/生态公司，非金融、非招聘服务。",
+      "identityStatus": "confirmed",
+      "industry": "数字健康媒体",
+      "industryEvidence": [
+        {
+          "url": "https://hellohealthgroup.com/about-us/",
+          "note": "官网确认 Hello Health Group 是新兴亚洲领先的数字健康知识与服务生态平台（数字健康媒体），非金融也非招聘服务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "Henderson Scott",
@@ -11881,20 +11738,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "信息技术服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-24",
       "observedFirstOn": "2026-12-24",
       "observedLastOn": "2026-12-24",
       "observedJobIds": [
         "4504948736"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504948736"
+      ],
       "candidateJobIds": [
         "4504948736"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "queries": [
+        "WebSearch: Hexaware Technologies IT services company business"
+      ],
+      "lastReviewedOn": "2026-12-24",
+      "investigationSummary": "Hexaware Technologies 为全球 IT 服务与咨询公司，非金融、非招聘服务。",
+      "identityStatus": "confirmed",
+      "industry": "信息技术服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.hexaware.com/",
+          "note": "官网确认 Hexaware 是全球化数字与技术服务公司（IT 服务与咨询，AI 优先），非金融也非招聘服务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "HeyRemoteX",
@@ -24665,20 +24537,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "教育培训",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-24",
       "observedFirstOn": "2026-12-23",
       "observedLastOn": "2026-12-24",
       "observedJobIds": [
         "4504649955"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504649955"
+      ],
       "candidateJobIds": [
         "4504649955"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "queries": [
+        "WebSearch: Vertical Institute Singapore education bootcamp data analytics"
+      ],
+      "lastReviewedOn": "2026-12-24",
+      "investigationSummary": "Vertical Institute 为新加坡教育培训机构，非金融、非招聘服务。",
+      "identityStatus": "confirmed",
+      "industry": "教育培训",
+      "industryEvidence": [
+        {
+          "url": "https://verticalinstitute.com/data-analytics/",
+          "note": "官网确认 Vertical Institute 是新加坡数据/科技技能培训机构（数据分析、数据科学等 WSQ 认证课程），非金融也非招聘服务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "Vexis Global",
@@ -25445,20 +25332,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "货运市场数据服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-24",
       "observedFirstOn": "2026-12-24",
       "observedLastOn": "2026-12-24",
       "observedJobIds": [
         "4503847442"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503847442"
+      ],
       "candidateJobIds": [
         "4503847442"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "queries": [
+        "WebSearch: Xeneta company ocean freight rate benchmarking market intelligence"
+      ],
+      "lastReviewedOn": "2026-12-24",
+      "investigationSummary": "Xeneta 为货运费率市场情报平台，非金融、非招聘服务。",
+      "identityStatus": "confirmed",
+      "industry": "货运市场数据服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.xeneta.com/",
+          "note": "官网确认 Xeneta 是海运与空运费率市场情报/费率分析平台（货运数据科技），非金融也非招聘服务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "Yau Wai International Asset Management Company Limited",
@@ -26202,20 +26104,35 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "工程技术咨询",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-24",
       "observedFirstOn": "2026-12-24",
       "observedLastOn": "2026-12-24",
       "observedJobIds": [
         "4503863787"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503863787"
+      ],
       "candidateJobIds": [
         "4503863787"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00"
+      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "queries": [
+        "WebSearch: 埃特博朗咨询(上海)有限公司 主营业务 Etteplan"
+      ],
+      "lastReviewedOn": "2026-12-24",
+      "investigationSummary": "埃特博朗咨询(上海)有限公司为 Etteplan（芬兰技术咨询）在华实体，主营工程技术咨询，非金融、非招聘服务。",
+      "identityStatus": "confirmed",
+      "industry": "工程技术咨询",
+      "industryEvidence": [
+        {
+          "url": "https://www.etteplan.com/cn/",
+          "note": "Etteplan 官网确认其为技术服务公司（工程设计、技术沟通、软件与嵌入式服务）；启信宝登记显示埃特博朗咨询(上海)有限公司经营范围为机电产品制造方面的技术咨询，属工程技术咨询，非金融也非招聘服务，属非目标行业。"
+        }
+      ]
     },
     {
       "company": "天臣投资公司",
@@ -27132,5 +27049,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-24T04:05:56.421317+00:00"
+  "generatedAt": "2026-12-24T04:12:55.801589+00:00"
 }
