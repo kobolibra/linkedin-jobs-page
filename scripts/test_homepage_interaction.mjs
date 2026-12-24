@@ -2,6 +2,7 @@
    keyboard, touch, date navigation, drill-down, mobile density and overflow,
    tooltip bounds and load timing. Auth endpoints are local fixtures only. */
 import {windows} from './breadth_windows.mjs';
+import {buildPublicAssets} from './public_assets.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,mkdirSync,writeFileSync} from 'node:fs';
 import {resolve,extname} from 'node:path';
@@ -9,8 +10,12 @@ import {chromium,webkit} from 'playwright';
 const root=resolve(new URL('..',import.meta.url).pathname);
 const base='http://127.0.0.1:47652';
 const index=JSON.parse(readFileSync(resolve(root,'jobs-index.json'),'utf8'));
+// Verify the same concatenated stylesheet and allowlisted asset tree that
+// Cloudflare deploys. Separate raw files can conceal an unclosed CSS layer.
+const assets=process.env.INTERACTION_RAW==='1'?root:resolve(root,'public-assets');
+if(assets!==root)buildPublicAssets(root,assets);
 // Do not open speculative browser connections before the fixture route is active.
-const html=readFileSync(resolve(root,'index.html'),'utf8').replace(/<link\b[^>]*\brel=["'](?:preconnect|dns-prefetch)["'][^>]*>/gi,'');
+const html=readFileSync(resolve(assets,'index.html'),'utf8').replace(/<link\b[^>]*\brel=["'](?:preconnect|dns-prefetch)["'][^>]*>/gi,'');
 const out=resolve(root,'artifacts/homepage-interaction');mkdirSync(out,{recursive:true});
 const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
 const evidence=[];
@@ -67,8 +72,8 @@ async function open(browser,{width,theme='light',touch=false,reducedMotion='no-p
   if(path==='/jobs-index.json')return json(jobIndex);
   if(path==='/jobs-version.json')return json({dataVersion:jobIndex.dataVersion});
   if(path==='/')return route.fulfill({contentType:'text/html',body:html.replace('<html lang="en">','<html lang="en" data-auth-state="authenticated">')});
-  const file=resolve(root,'.'+decodeURIComponent(path));
-  if(file.startsWith(root+'/')&&existsSync(file)){
+  const file=resolve(assets,'.'+decodeURIComponent(path));
+  if(file.startsWith(assets+'/')&&existsSync(file)){
    const fixtureUrls={
     '/guestbook.js':['https://guestbook-api.claudecowork.workers.dev',base+'/__fixture_feedback'],
     '/visitor-count.js':['https://busuanzi.ibruce.info/busuanzi',base+'/__fixture_visits']
@@ -1496,9 +1501,18 @@ async function reviewedJourney(browser,engine,width){
  try{
    const hero=page.locator('.njw-find input');await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
    await page.locator('#empty.show').waitFor();
-   const save=page.locator('.njw-save-here');await save.scrollIntoViewIfNeeded();await waitScrollRest(page);await save.click();
+   const rail=page.locator('.njw-actions'),save=rail.locator('.njw-save-here'),reset=rail.locator('.njw-query-reset');
+   await save.waitFor();const pair=await rail.locator('.njw-result-controls button').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {name:n.className,x:r.x,y:r.y,width:r.width,height:r.height}}));
+   assert.equal(pair.length,2);assert.match(pair[0].name,/njw-query-reset/);assert.match(pair[1].name,/njw-save-here/);
+   assert.ok(Math.abs(pair[0].y-pair[1].y)<1&&pair[0].x+pair[0].width<=pair[1].x,'Reset and Save search share the same ordered action row');
+   assert.equal(await page.locator('#roles .njw-save-here').count(),0);
+   await save.scrollIntoViewIfNeeded();await waitScrollRest(page);await save.click();
    await page.locator('.njw-modal[open]').waitFor();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
    await page.locator('#empty button').filter({hasText:/Clear search|清除搜索词/}).click();assert.equal(await page.locator('#search').inputValue(),'');
+   await rail.waitFor({state:'hidden'});assert.equal(await rail.isVisible(),false,'no empty action row when there is nothing to reset or save');
+   await page.locator('#search').fill('title:"');await page.waitForFunction(()=>document.getElementById('search').getAttribute('aria-invalid')==='true');
+   assert.ok(await reset.isVisible());assert.equal(await save.isVisible(),false,'invalid search can reset but cannot be saved');
+   await reset.click();await page.waitForFunction(()=>document.getElementById('search').value==='');await rail.waitFor({state:'hidden'});assert.equal(await rail.isVisible(),false);
    if(width<=720){
      await page.locator('.njw-filter-entry').click();const company=page.locator('.njw-editor select').nth(1);
      const firm=await company.locator('option').last().getAttribute('value');await company.selectOption(firm);await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());

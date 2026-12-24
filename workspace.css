@@ -176,7 +176,7 @@ html:has(.njw-modal[open]){overflow:hidden;scrollbar-gutter:stable;padding-right
 
 /* Approved editorial composition: three destinations share one persistent
    header. Role list data, controls and reader keep their original owners. */
-:root{--njw-global-header-height:76px;--bg:#fafaf8;--h-ink:#132944;--h-accent:#334eac;--nj-action:#334eac;--nj-accent:var(--h-accent);--h-rule:#d2d5d8;--h-rule-soft:#e1e3e4;--nj-rule:#c9ced2}
+:root{--njw-primary-fill:#334eac;--njw-primary-ink:#fff;--njw-global-header-height:76px;--bg:#fafaf8;--h-ink:#132944;--h-accent:#334eac;--nj-action:#334eac;--nj-accent:var(--h-accent);--h-rule:#d2d5d8;--h-rule-soft:#e1e3e4;--nj-rule:#c9ced2}
 :root[data-theme=dark]{--bg:#122334;--h-ink:#edf1f6;--h-accent:#bad6eb;--nj-action:#bad6eb;--nj-accent:var(--h-accent);--h-rule:#435567;--h-rule-soft:#344858;--nj-rule:#526574}
 body{background:var(--bg)}
 .shell{max-width:1360px;margin-inline:auto;padding-inline:40px}
@@ -214,7 +214,7 @@ body[data-njw-route=roles] #roles{scroll-margin-top:var(--njw-global-header-heig
 #market .njw-find{width:100%;max-width:600px;min-height:52px;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 16px;margin:18px 0 0;border:1px solid var(--nj-rule);border-radius:8px;box-shadow:0 1px 2px #172b4310;background:var(--surface);box-sizing:border-box}
 #market .njw-find:focus-within{outline:2px solid var(--h-accent);outline-offset:2px}
 #market .njw-find input{padding:5px 2px;font:400 16px/1.5 var(--sans);border:0}
-#market .njw-find button:last-child{min-height:40px;display:grid;place-items:center;padding:9px 18px;background:var(--nj-action);color:var(--nj-on-action);border:0;border-radius:5px;font:600 14px/1.2 var(--sans);text-decoration:none}
+#market .njw-find button:last-child{min-height:40px;display:grid;place-items:center;padding:9px 18px;background:var(--njw-primary-fill);color:var(--njw-primary-ink);border:0;border-radius:5px;font:600 14px/1.2 var(--sans);text-decoration:none}
 .njw-find .njw-help,#roles .search .njw-help{width:34px;min-width:34px;height:36px;color:var(--h-muted);display:grid;place-items:center}
 .njw-help:before{content:"";width:17px;height:17px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M3 5c3-1.4 6-1.2 9 1 3-2.2 6-2.4 9-1v13c-3-1.5-6-1.3-9 1-3-2.3-6-2.5-9-1zM12 6v13'/%3E%3C/svg%3E") center/contain no-repeat}
 #market .nj-market-panel{display:block;border:0;background:none;margin:0;padding:0}
@@ -345,7 +345,6 @@ body[data-njw-route=roles] #roles{scroll-margin-top:var(--njw-global-header-heig
 #roles.njw-guest-toolbar .desk-total{font:450 12px/1.4 var(--sans);color:var(--h-muted);border-left:1px solid var(--nj-rule);padding-left:9px}
 #roles.njw-guest-toolbar .desk-total:after{content:" · all markets"}
 :lang(zh) #roles.njw-guest-toolbar .desk-total:after{content:" · 全部市场"}
-#roles.njw-guest-toolbar .toolbar-inner .search{border:1px solid var(--nj-rule);background:var(--surface);border-radius:6px}
 @media(max-width:760px){#roles.njw-guest-toolbar .desk-total{display:none}#roles.njw-guest-toolbar .desk-quick{display:none}}
 @media(min-width:761px){
  html{scrollbar-gutter:stable both-edges}
@@ -696,7 +695,7 @@ body:has(.njw-company-line) #coPanel .njw-firm-deep{display:block;width:100%;min
 .njw-exclusion>span:first-child:before{content:"⊘";margin-right:10px;color:var(--h-muted)}
 .njw-exclusion:nth-child(2)>span:first-child:before{content:"▦"}
 .njw-filter-entry:before{content:"";display:inline-block;vertical-align:-1px;width:15px;height:13px;margin-right:6px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M1 5h18M1 11h18M6 2v6m7 0v6'/%3E%3C/svg%3E") center/contain no-repeat}
-[data-theme=dark] #market .njw-find button:last-child{background:#334eac;color:#fff}
+[data-theme=dark] #market .njw-find button:last-child{background:var(--njw-primary-fill);color:var(--njw-primary-ink)}
 @media(max-width:850px) and (min-width:761px){.shell{padding-inline:16px}.nj-global .njw-destinations{gap:13px;margin-left:17px}.nj-global .nj-brand{font-size:17px}}
 @media(max-width:760px){
  .nj-global .nj-brand-row{gap:3px}#headerTools,#headerTools:has(.account-control){gap:2px}#headerTools .nj-employer-mode{width:104px}#headerTools .njw-site-menu summary{min-width:40px}
@@ -787,3 +786,57 @@ html:not([data-auth-state=guest]) #empty.show{padding-top:113px}
  #my-jobs[data-tab=task] .njw-page-empty{min-height:312px}
  #my-jobs[data-tab=task] .njw-divider-heading{margin-top:16px;margin-bottom:1px}
 }
+
+/* The anonymous Market is an honest static preview. Chart activation uses
+   the existing account dialog; normal scrolling and keyboard focus remain. */
+#marketCharts .auth-chart-access{display:flex;align-items:center;gap:7px;margin:0 0 20px;padding:8px 11px;border:1px solid var(--h-rule);border-radius:5px;background:var(--surface);color:var(--h-accent);font:600 12px/1.4 var(--sans);cursor:pointer}
+@media(max-width:720px){#marketCharts .auth-chart-access{margin-bottom:14px}}
+html[data-auth-state=guest] #marketCharts :is(#dist,#spark,#marketWidthMap,#marketWidthStrip){cursor:pointer}
+html[data-auth-state=guest] #spark .rhythm-svg:hover .rhythm-point:not(.is-hover) .rhythm-seg,html[data-auth-state=guest] #spark .rhythm-point:focus-visible .rhythm-seg{opacity:1}
+html[data-auth-state=guest] #spark .rhythm-point.is-partial .rhythm-seg{opacity:.42}
+html[data-auth-state=guest] #marketCharts .mw-tile .mw-tile-face{filter:none}
+html[data-auth-state=guest] #marketCharts .mw-strip-day:hover{background:transparent}
+
+/* Guest access and hero share one action token in both themes. The original
+   listing and reader controls retain their separate approved palettes. */
+html[data-auth-state=guest] .auth-guest-access{min-height:46px;padding:10px 18px;border:1px solid var(--njw-primary-fill);border-radius:5px;background:var(--njw-primary-fill);color:var(--njw-primary-ink);font:600 14px/1.4 var(--sans);box-shadow:none;letter-spacing:normal}
+html[data-auth-state=guest] .auth-guest-access:hover{opacity:1;filter:brightness(.94);box-shadow:none}
+html[data-auth-state=guest] :is(.auth-guest-access,.auth-chart-access):focus-visible{outline:2px solid var(--h-accent);outline-offset:3px}
+
+/* Jobs remains the original neutral, borderless control family. The boxed
+   home search is separate. The phone keeps its approved filter sheet and
+   a unified touch target without a second frame around the input. */
+html[data-auth-state=guest] #roles.njw-guest-toolbar .toolbar-inner .search{padding:0;border:0;border-radius:var(--control-radius);background:transparent;box-shadow:none}
+@media(max-width:760px){
+ html[data-auth-state=guest] #roles.njw-guest-toolbar{--control-height:44px}
+ html[data-auth-state=guest] #roles.njw-guest-toolbar .toolbar-inner .search{min-height:var(--control-height)}
+ html[data-auth-state=guest] #roles.njw-guest-toolbar .toolbar-inner .njw-filter-entry{min-height:var(--control-height);height:var(--control-height);padding-inline:10px;border:0;border-radius:var(--control-radius);background:var(--filter-face);color:var(--h-body)}
+ html[data-auth-state=guest] #roles.njw-guest-toolbar #regions{background-color:var(--filter-face)}
+}
+
+/* Restore the actual #07 regional control palette for anonymous Jobs.
+   These are list semantics, not the Market chart interaction accent. */
+html[data-auth-state=guest] #roles.njw-guest-toolbar{--h-ink:#142641;--guest-region-focus:#805c20}
+html[data-auth-state=guest] #roles.njw-guest-toolbar #regions{--region-on-ink:#fff}
+html[data-auth-state=guest][data-theme=dark] #roles.njw-guest-toolbar{--h-ink:#f3efe7;--guest-region-focus:#a4c5d6}
+html[data-auth-state=guest][data-theme=dark] #roles.njw-guest-toolbar #regions{--region-on-ink:#132333}
+html[data-auth-state=guest] #roles.njw-guest-toolbar #regions .seg:focus-visible{outline-color:var(--guest-region-focus)}
+html[data-auth-state=guest] #roles.njw-guest-toolbar #regions .seg{border-radius:6px}
+html[data-auth-state=guest] #roles.njw-guest-toolbar #regions .seg:not(.active):not([aria-selected=true]){background:transparent;color:var(--h-body);font-weight:500;box-shadow:none}
+html[data-auth-state=guest] #roles.njw-guest-toolbar #regions .seg:is(.active,[aria-selected=true]){background:var(--region-on);color:var(--region-on-ink);font-weight:650;border:0;box-shadow:none;transition:none}
+@media(hover:hover){
+ html[data-auth-state=guest] #roles.njw-guest-toolbar #regions .seg:not(.active):not([aria-selected=true]):enabled:hover{background-color:var(--h-control);color:var(--h-ink)}
+}
+
+/* A single result-action rail directly below the controls. Reset and Save
+   never split apart, even when the caption or several filter chips wrap. */
+.njw-actions:not(:empty){display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;padding:6px 0;background:var(--bg)}
+.njw-actions .njw-result-meta{display:flex;align-items:center;flex:1 1 0;flex-wrap:wrap;gap:6px;min-width:0}
+.njw-actions .njw-result-meta .njw-link{margin:0;text-align:left;white-space:normal}
+.njw-actions .njw-result-controls{display:inline-flex;align-items:center;justify-content:flex-end;flex:none;gap:9px;margin-inline-start:auto;white-space:nowrap}
+.njw-actions .njw-result-controls :is(.njw-query-reset,.njw-save-here){display:inline-flex;align-items:center;min-height:36px;margin:0;padding:4px 2px;border:0;background:transparent;color:var(--h-accent);font:600 12px/1.4 var(--sans);white-space:nowrap;text-decoration:none}
+@media(max-width:760px){.njw-actions .njw-result-controls{gap:8px}.njw-actions .njw-result-controls :is(.njw-query-reset,.njw-save-here){min-height:44px}.njw-actions .njw-result-meta .njw-sort-caption{font-size:11px}}
+
+html[data-auth-state=guest] #marketCharts :is(#dist,#spark){position:relative}
+html[data-auth-state=guest] #marketCharts .auth-chart-plot-lock{position:absolute;inset:0;width:100%;height:100%;z-index:3;appearance:none;background:transparent;border:0;padding:0;cursor:pointer;touch-action:pan-y pinch-zoom}
+html[data-auth-state=guest] #marketCharts .auth-chart-plot-lock:focus-visible{outline:2px solid var(--h-accent);outline-offset:-2px}

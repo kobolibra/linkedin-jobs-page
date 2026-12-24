@@ -386,10 +386,11 @@ function render(rows,days){
  // Authentication/data refreshes must not retain stale timers or handlers.
  rootEl._mwPlaybackCleanup?.();
  const events=new AbortController();
- const listen=(node,type,handler)=>node?.addEventListener(type,handler,{signal:events.signal});
+ const guest=()=>!!root.AuthGuest||document.documentElement.dataset.authState==='guest';
+ const listen=(node,type,handler)=>node?.addEventListener(type,e=>{if(guest()&&!['languagechangeui','resize','toggle'].includes(type))return;handler(e);},{signal:events.signal});
  const method=document.querySelector('.mw-method');
  listen(method,'click',()=>{const ledger=el('marketWidthLedger');if(ledger){ledger.open=!ledger.open;if(ledger.open)ledger.scrollIntoView({block:'nearest',behavior:'instant'});}});
- listen(el('marketWidthLedger'),'toggle',()=>method?.setAttribute('aria-expanded',String(el('marketWidthLedger').open)));
+ listen(el('marketWidthLedger'),'toggle',()=>{const ledger=el('marketWidthLedger');if(guest()&&ledger.open){ledger.open=false;return;}method?.setAttribute('aria-expanded',String(ledger.open));});
  const history=periodSeries(rows,days),series={keys:history.keys.slice(29),counts:Object.fromEntries(REGIONS.map(r=>[r,history.counts[r].slice(29)]))},last=series.keys.length-1;
  const strip=el('marketWidthStrip');
  const updatedAt=latestUpdate(rows);
@@ -454,7 +455,7 @@ function render(rows,days){
    button.dataset.layout=type.tier;button.dataset.zero=String(zero);
    button.setAttribute('aria-label',label(tile.i));
    button.setAttribute('aria-pressed',String(selectedFirm===tile.i));
-   button.title=label(tile.i);
+   if(!guest())button.title=label(tile.i);else{button.removeAttribute('title');button.setAttribute('aria-describedby','guestChartAccess');}
    button.style.left=(tile.x/width*100).toFixed(5)+'%';
    button.style.top=(tile.y/height*100).toFixed(5)+'%';
    button.style.width=(tile.w/width*100).toFixed(5)+'%';
@@ -552,7 +553,7 @@ function render(rows,days){
   [...strip.querySelectorAll('.mw-strip-day')].forEach((button,i)=>{
    const n=totals[i],complete=isComplete(series.keys[i],updatedAt);
    button.className='mw-strip-day'+(i===day?' is-selected':'')+(n?'':' is-empty')+(complete?'':' is-partial');
-   button.title=prettyDate(series.keys[i])+' · '+fmt(n)+' new '+(n===1?'role':'roles');
+   if(!guest())button.title=prettyDate(series.keys[i])+' · '+fmt(n)+' new '+(n===1?'role':'roles');else button.removeAttribute('title');
   });
   const width=Math.max(1,Math.round(strip.getBoundingClientRect().width||board.getBoundingClientRect().width||600));
   const geometry=trendGeometry(totals,width);

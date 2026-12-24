@@ -2,25 +2,81 @@
 (()=>{
  let payload,chartRows,marketBreadthRows,loginDialog,loginLoading;
  const loginUrl='/login?next=%2F';
- const intentKey='finance-preview-intent',stateKey='finance-preview-state';
+ const intentKey='finance-preview-intent',stateKey='finance-preview-state',viewKey='njw-return-market-view';
+ const chartViews=['overview','top','city','notes'];
  function remember(){try{sessionStorage.setItem(stateKey,JSON.stringify({scroll:scrollY,region:document.querySelector('#regions .seg.active')?.dataset.region||'all',at:Date.now()}));}catch{}}
  function rememberIntent(kind='browse',card){remember();try{sessionStorage.setItem(intentKey,JSON.stringify({action:kind,id:card?.dataset.id||'',title:card?.querySelector('.job-title')?.textContent||'',region:card?.dataset.region||document.querySelector('#regions .seg.active')?.dataset.region||'ALL',at:Date.now()}));}catch{}}
- async function open(kind,card){if(kind==='chart-scope'){remember();try{sessionStorage.removeItem(intentKey)}catch{}}else rememberIntent(kind,card);if(!('HTMLDialogElement' in window)){location.assign(loginUrl);return;}try{if(!loginLoading)loginLoading=prepareLogin();await loginLoading;if(!loginDialog.open){loginDialog.showModal();loginDialog.querySelector('#signInTitle')?.focus({preventScroll:true});window.getSelection?.()?.removeAllRanges();}}catch{loginLoading=null;location.assign(loginUrl);}}
+ async function open(kind,card){if(kind!=='chart-view')try{sessionStorage.removeItem(viewKey)}catch{}if(kind==='chart-scope'||kind==='chart-view'){remember();try{sessionStorage.removeItem(intentKey)}catch{}}else rememberIntent(kind,card);if(!('HTMLDialogElement' in window)){location.assign(loginUrl);return;}try{if(!loginLoading)loginLoading=prepareLogin();await loginLoading;if(!loginDialog.open){loginDialog.showModal();loginDialog.querySelector('#signInTitle')?.focus({preventScroll:true});window.getSelection?.()?.removeAllRanges();}}catch{loginLoading=null;location.assign(loginUrl);}}
  async function prepareLogin(){
   const styleReady=new Promise((resolve,reject)=>{const link=document.createElement('link');link.rel='stylesheet';link.href='/auth-login-design.css?v=review-fidelity-3';link.onload=resolve;link.onerror=reject;document.head.append(link);});
   const [response]=await Promise.all([fetch(loginUrl,{credentials:'same-origin',cache:'no-store'}),styleReady]);if(!response.ok)throw Error('login unavailable');
   const page=new DOMParser().parseFromString(await response.text(),'text/html');page.querySelector('.auth-tools')?.remove();const dialog=document.createElement('dialog');dialog.className='auth-page auth-modal';dialog.setAttribute('aria-labelledby','signInTitle');page.querySelector('#signInTitle')?.setAttribute('tabindex','-1');
   for(const selector of ['.auth-header','.auth-layout','.auth-footer']){const node=page.querySelector(selector);if(!node)throw Error('login unavailable');dialog.append(document.importNode(node,true));}
-  function forget(){try{for(const k of [intentKey,'nj-hero-query','njw-return-saved','njw-return-scope'])sessionStorage.removeItem(k);}catch{}}
+  function forget(){try{for(const k of [intentKey,'nj-hero-query','njw-return-saved','njw-return-scope',viewKey])sessionStorage.removeItem(k);}catch{}}
   function dismiss(){forget();dialog.close();}
   const close=document.createElement('button');close.type='button';close.className='auth-modal-close';close.setAttribute('aria-label','Close sign-in');close.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg>';close.onclick=dismiss;dialog.append(close);dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();});dialog.addEventListener('cancel',forget);dialog.addEventListener('close',()=>{if(!dialog.open)forget();});const back=dialog.querySelector('.auth-footer a[href="/"]');if(back)back.onclick=event=>{event.preventDefault();dismiss();};document.body.append(dialog);loginDialog=dialog;
-  const script=document.createElement('script');script.src='/auth-login.js?v=review-fidelity-4';await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;document.body.append(script);});
+  const script=document.createElement('script');script.src='/auth-login.js?v=guest-market-1';await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;document.body.append(script);});
  }
  function entry(event){if(event&&(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey))return;event?.preventDefault();open('browse');}
  function count(){if(!chartRows)return null;const region=document.querySelector('#regions .seg.active')?.dataset.region||'all',company=document.getElementById('company')?.value||'all',city=document.getElementById('city')?.value||'all',age=document.getElementById('age')?.value||'all';return chartRows.filter(j=>(region==='all'||j.location===region)&&(company==='all'||canonicalCompany(j.company)===company)&&(city==='all'||(city==='OTHER'?j.location==='OTHER':cityOf(j)===city))&&ageMatch(age,ageDays(j.firstSeen))).length;}
+ function openCharts(view='overview'){
+  if(!chartViews.includes(view))view='overview';
+  try{for(const k of [intentKey,'nj-hero-query','njw-return-saved','njw-return-scope'])sessionStorage.removeItem(k);sessionStorage.setItem(viewKey,JSON.stringify({view,at:Date.now()}));}catch{}
+  open('chart-view');
+ }
+ // Native buttons supply a real touch/keyboard activation surface over the
+ // two static SVG plots. Mobile WebKit does not consistently dispatch click
+ // for noninteractive SVG shapes, even with cursor:pointer.
+ function coverPlot(id){
+  const plot=document.getElementById(id);if(!plot||plot.querySelector('.auth-chart-plot-lock'))return;
+  const gate=document.createElement('button');gate.type='button';gate.className='auth-chart-plot-lock';gate.dataset.lockedPlot=id;gate.setAttribute('aria-describedby','guestChartAccess');
+  const update=()=>gate.setAttribute('aria-label',document.documentElement.lang.startsWith('zh')?(id==='dist'?'登录后探索招聘地理分布':'登录后探索每日新增职位'):(id==='dist'?'Sign in to explore geographic density':'Sign in to explore daily postings'));
+  update();plot.append(gate);return gate;
+ }
+ function installChartGate(){
+  const nav=document.getElementById('marketViews'),charts=document.getElementById('marketCharts');if(!nav||!charts)return;
+  const note=document.createElement('button');note.type='button';note.id='guestChartAccess';note.className='auth-chart-access';
+  note.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg><span></span>';
+  const translate=()=>{const zh=document.documentElement.lang.startsWith('zh');note.querySelector('span').textContent=zh?'登录后探索图表':'Sign in to explore charts';for(const b of charts.querySelectorAll('[data-locked-plot]'))b.setAttribute('aria-label',zh?(b.dataset.lockedPlot==='dist'?'登录后探索招聘地理分布':'登录后探索每日新增职位'):(b.dataset.lockedPlot==='dist'?'Sign in to explore geographic density':'Sign in to explore daily postings'));};translate();addEventListener('languagechangeui',translate);charts.prepend(note);
+  for(const tab of nav.querySelectorAll('[role=tab]:not([data-market-view=overview])'))tab.setAttribute('aria-describedby',note.id);
+  for(const control of charts.querySelectorAll('button,summary'))if(control!==note)control.setAttribute('aria-describedby',note.id);
+  // Keep native scrolling and normal Tab navigation. Capture genuine and
+  // programmatic UI events before any chart-specific listeners; passive
+  // inspection never reveals a reading, while deliberate activation signs in.
+  function targetFor(e){
+   const target=e.target?.closest?.('#marketViews button,#marketCharts :is(button,summary,a,#dist,#spark,#marketWidthMap,#marketWidthStrip,#top50,#cnCityMap),#top50Toggle,#cnCityMapToggle');return target||null;
+  }
+  function requested(e,target){
+   const tab=e.target?.closest?.('#marketViews [data-market-view]');
+   if(tab){
+    const at=chartViews.indexOf(tab.dataset.marketView);
+    const to=e.key==='ArrowRight'?(at+1)%chartViews.length:e.key==='ArrowLeft'?(at+chartViews.length-1)%chartViews.length:e.key==='Home'?0:e.key==='End'?chartViews.length-1:at;
+    return chartViews[to]||'overview';
+   }
+   if(target.id==='top50Toggle')return 'top';
+   if(target.id==='cnCityMapToggle')return 'city';
+   return e.target?.closest?.('[data-market-panel]')?.dataset.marketPanel||'overview';
+  }
+  function capture(e){
+   const target=targetFor(e);if(!target)return;
+   const atOverview=target.matches('#marketViews [data-market-view=overview]');
+   if(e.type==='keydown'){
+    if(e.key==='Tab'||!['Enter',' ','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','Escape'].includes(e.key))return;
+    if(atOverview&&['Enter',' ','Home'].includes(e.key))return;
+    e.preventDefault();e.stopImmediatePropagation();if(e.key!=='Escape'&&!e.repeat)openCharts(requested(e,target));return;
+   }
+   if(e.type==='click'||e.type==='auxclick'){
+    if(atOverview)return;
+    e.preventDefault();e.stopImmediatePropagation();openCharts(requested(e,target));return;
+   }
+   e.stopImmediatePropagation();
+  }
+  for(const type of ['click','auxclick','keydown','pointerdown','pointerup','pointermove','pointerover','pointerout','pointerenter','pointerleave','mouseover','mouseout','mousemove','focusin','focusout','touchstart','touchmove','touchend','dragstart'])document.addEventListener(type,capture,true);
+ }
  // Only the toolbar shows the aggregate market count. A date heading
  // belongs to the visible sample, grouped by pushTime just like a signed-in list.
  function install(){
+  installChartGate();
   addEventListener('pagehide',remember);
   const shell=document.querySelector('.shell'),slot=document.getElementById('headerAccount');
   const sign=document.createElement('a');sign.href=loginUrl;sign.className='auth-guest-sign';sign.innerHTML='Sign in <span class="auth-sign-arrow" aria-hidden="true">↗</span>';sign.onclick=entry;
@@ -31,7 +87,7 @@
   document.addEventListener('keydown',e=>{if(e.target.id==='search'&&(e.key.length===1||e.key==='Enter')){e.preventDefault();e.stopImmediatePropagation();open('search');}},true);
   document.addEventListener('click',e=>{const target=e.target.closest('.star,.ban,.job-title,.job-jd-toggle,.job-jd summary,.job-jd-analytics,.job-sub-link,#favToggle,#kwToggle,#search');if(!target)return;e.preventDefault();e.stopImmediatePropagation();const kind=target.matches('.star,#favToggle')?'save':target.matches('.ban,#kwToggle')?'block':target.matches('.job-sub-link,#search')?'search':'details';open(kind,target.closest('.job'));},true);
  }
- window.AuthGuest={install,count,openChartScope(candidate){
+ window.AuthGuest={install,count,openCharts,coverPlot,openChartScope(candidate){
    const city=/^\d{6}$/.test(candidate.city||'')?candidate.city:'',company=typeof candidate.company==='string'?candidate.company.trim().slice(0,160):'';
    if(!city&&!company)return;
    const region=city?'CN':['HK','SG','CN'].includes(candidate.region)?candidate.region:'all';

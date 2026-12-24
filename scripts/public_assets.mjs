@@ -90,6 +90,27 @@ export function verifyPublicAssets(directory = 'public-assets') {
   return {files: published.length};
 }
 
+// Browsers recover an open CSS block at the end of an individual stylesheet.
+// Concatenation removes that recovery boundary: an unclosed @layer can silently
+// nest every following sheet and change the production cascade. Reject such
+// inputs before publishing. Ignore braces in strings, escaped tokens, comments,
+// and check matching delimiters in functions and selectors too.
+export function assertCssBoundary(css,name) {
+  const stack=[];let quote='',comment=false;
+  const open=new Set(['{','(','[']),close={'}':'{',')':'(',']':'['};
+  for(let i=0;i<css.length;i++){
+    const ch=css[i],next=css[i+1];
+    if(comment){if(ch==='*'&&next==='/'){comment=false;i++;}continue;}
+    if(ch==='\\'){i++;continue;}
+    if(quote){if(ch===quote)quote='';continue;}
+    if(ch==='/'&&next==='*'){comment=true;i++;continue;}
+    if(ch==='"'||ch==="'"){quote=ch;continue;}
+    if(open.has(ch))stack.push(ch);
+    else if(close[ch]&&stack.pop()!==close[ch])throw Error('Unbalanced CSS in '+name);
+  }
+  if(quote||comment||stack.length)throw Error('Unbalanced CSS in '+name);
+}
+
 export function buildPublicAssets(source = '.', destination = 'public-assets') {
   const root = resolve(source), output = resolve(root, destination);
   // Never erase the checkout, its parent, or a caller's unrelated directory.
@@ -118,7 +139,8 @@ export function buildPublicAssets(source = '.', destination = 'public-assets') {
   const sources=[];
   const html=readFileSync(page,'utf8').replace(/<link rel="stylesheet" href="\/?([\w-]+\.css)[^"]*" \/>/g,(_,name)=>{
     if(!roots.has(name))throw Error('Unlisted stylesheet '+name);
-    sources.push(readFileSync(resolve(output,name),'utf8'));
+    const css=readFileSync(resolve(output,name),'utf8');
+    assertCssBoundary(css,name);sources.push(css);
     return sources.length===1?'<link rel="stylesheet" href="/porcelain.css?v=1" />':'';
   });
   if(!sources.length)throw Error('Empty homepage stylesheet');

@@ -2,7 +2,7 @@
 (()=>{
  const card=document.getElementById('signIn'),message=document.getElementById('authMessage'),retry=document.getElementById('authRetry'),google=document.getElementById('googleLogin'),label=google.querySelector('.auth-provider-label'),existing=document.getElementById('authExisting'),resume=document.getElementById('continueBrowsing');
  const params=new URLSearchParams(location.search);
- function forgetIntent(){try{for(const k of ['finance-preview-intent','nj-hero-query','njw-return-saved','njw-return-scope'])sessionStorage.removeItem(k);}catch{}}
+ function forgetIntent(){try{for(const k of ['finance-preview-intent','nj-hero-query','njw-return-saved','njw-return-scope','njw-return-market-view'])sessionStorage.removeItem(k);}catch{}}
  if(params.has('error'))forgetIntent();
  if(!card.closest('dialog'))for(const back of document.querySelectorAll('.auth-footer a[href="/"],.auth-header .auth-brand[href="/"]'))back.addEventListener('click',forgetIntent);
  const safeNext=value=>typeof value==='string'&&value.startsWith('/')&&!value.startsWith('//')&&!/[\\\u0000-\u001f\u007f]/.test(value)&&!/^\/(?:auth(?:\/|$)|login)/i.test(value)?value.slice(0,1000):'/';

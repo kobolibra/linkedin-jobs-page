@@ -11,10 +11,10 @@ const root=path.resolve(rootArg),fixture=path.resolve(fixtureArg),out=path.resol
 const types={'.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.webp':'image/webp','.png':'image/png'};
 async function main(){
  fs.mkdirSync(out,{recursive:true});
- const {publicPreviewPayload,previewData}=await import(pathToFileURL(path.join(root,'scripts/guest_preview.mjs')));
+ const {windows}=await import(pathToFileURL(path.join(root,'scripts/breadth_windows.mjs')));
  const index=JSON.parse(fs.readFileSync(fixture,'utf8')),fixed=Date.parse(index.updatedAt);
  assert.ok(Number.isFinite(fixed),'original snapshot timestamp required');
- const guest=publicPreviewPayload(previewData(index,{},fixed),index,fixed),base='http://127.0.0.1:47678';
+ const base='http://127.0.0.1:47678';
  const proxy=createServer((_req,res)=>{res.writeHead(403);res.end()});proxy.on('connect',(_req,socket)=>socket.destroy());
  await new Promise(r=>proxy.listen(0,'127.0.0.1',r));
  const engines=(process.env.MARKET_REVIEW_ENGINES||'chromium').split(',');
@@ -30,14 +30,16 @@ async function main(){
     if(u.origin!==base)return route.abort();
     const json=(x,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(x)});
     if(method!=='GET')return json({error:'fixture prohibits writes'},403);
-    if(u.pathname==='/auth/session')return json({error:'unauthorized'},401);
-    if(u.pathname==='/api/public-preview')return json(guest);
-    if(/^\/jobs-(?:index|version)\.json$/.test(u.pathname))return json({error:'unauthorized'},401);
+    if(u.pathname==='/auth/session')return json({enabled:true,user:{id:'review-member',name:'Demo account'},csrf:'local-fixture'});
+    if(u.pathname==='/auth/preferences')return json({userId:'review-member',entries:[],cursor:0,more:false});
+    if(u.pathname==='/jobs-index.json')return json(index);
+    if(u.pathname==='/jobs-version.json')return json({dataVersion:index.dataVersion});
+    if(u.pathname==='/breadth.json')return json(windows(index));
     if(u.pathname==='/auth/providers')return json({enabled:true,providers:['google']});
     const file=path.resolve(root,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));
     if(!file.startsWith(root+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile())return route.fulfill({status:404,body:''});
     let body=fs.readFileSync(file);
-    if(u.pathname==='/')body=Buffer.from(body.toString().replace('<html ','<html data-auth-state="guest" ').replace(/<link\b[^>]*\brel=["'](?:preconnect|dns-prefetch)["'][^>]*>/gi,'').replace('</head>','<link rel="stylesheet" href="/auth-guest.css?v=2"></head>'));
+    if(u.pathname==='/')body=Buffer.from(body.toString().replace('<html ','<html data-auth-state="authenticated" ').replace(/<link\b[^>]*\brel=["'](?:preconnect|dns-prefetch)["'][^>]*>/gi,''));
     return route.fulfill({status:200,contentType:types[path.extname(file)]||'application/octet-stream',body});
    });
    await ctx.addInitScript(fixed=>{

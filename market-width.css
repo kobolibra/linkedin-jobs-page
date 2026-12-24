@@ -417,8 +417,8 @@
  #marketCharts .cn-map-rank[aria-pressed=true]{background:transparent;color:var(--h-ink)}
  #marketCharts .cn-map-rank[aria-pressed=true] .cn-map-rank-name{font-weight:550}
  #marketCharts .cn-map-rank-more{min-height:44px}
- #marketCharts .cn-map-zooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0 0;overflow:visible}
- #marketCharts .cn-map-zoom-svg{height:260px;background:transparent}
+ #marketCharts .cn-map-zooms{display:grid;grid-template-columns:var(--zoom-cols,repeat(3,minmax(0,1fr)));gap:18px;margin:24px 0 0;overflow:visible}
+ #marketCharts .cn-map-zoom-svg{height:260px}
  #marketCharts .cn-map-method{margin:22px 0 0;color:var(--h-muted);font:400 12px/1.5 var(--sans)}
  #marketCharts .cn-map-method summary{cursor:pointer}
  #marketCharts .cn-map-method .cn-map-ledger{margin:10px 0 0}
@@ -554,4 +554,4 @@
   #marketCharts #top50Title .heading-detail,#marketCharts #cnCityMapTitle .heading-detail{display:inline;margin-left:2px;font-size:12px}
  }
 }
-@layer components{@media(max-width:720px){#marketCharts #cnCityMapTitle::before{content:none}#marketCharts :is(#top50Title,#cnCityMapTitle) .heading-detail{vertical-align:baseline}}
+@layer components{@media(max-width:720px){#marketCharts #cnCityMapTitle::before{content:none}#marketCharts :is(#top50Title,#cnCityMapTitle) .heading-detail{vertical-align:baseline}}}

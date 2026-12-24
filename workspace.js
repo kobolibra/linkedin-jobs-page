@@ -394,7 +394,7 @@
    const d=document.createElementNS(svg.namespaceURI,'path');d.setAttribute('d',path);svg.append(d);b.prepend(svg);
  }
  const saveHere=button('',()=>register(state()),'njw-save-here');saveHere.hidden=true;
- $('.desk-heading').append(saveHere);
+ // Result actions belong together on the row below the filter controls.
  const clearQuery=button('',()=>{searchEl.value='';apply();searchEl.focus()},'empty-reset');
  const companyLine=el('div','njw-company-line');$('#roles').append(companyLine);
  const filterButton=button('',filterSheet,'njw-filter-entry');$('.desk-quick').after(filterButton);
@@ -463,7 +463,8 @@
    const rows=listRuntime?.view.rows.length??0;total.textContent=t(' · '+rows.toLocaleString()+' total',' · 共 '+rows.toLocaleString()+' 条');total.hidden=!refined&&!narrowNav.matches;filterButton.textContent=t('Filters','筛选')+(parts.length?' · '+parts.filter(x=>x[0]!=='q').length:'');if(filterButton.textContent.endsWith(' · 0'))filterButton.textContent=t('Filters','筛选');
    if(document.activeElement!==query){query.value=s.q;searchHero();}
    actions.replaceChildren();saveHere.hidden=true;
-   if(s.q){const caption=el('span','njw-sort-caption',t('Sorted by posting or repost date','按收录或重发日期排列'));actions.append(caption);}
+   const meta=el('div','njw-result-meta'),controls=el('div','njw-result-controls');
+   if(s.q){const caption=el('span','njw-sort-caption',t('Sorted by posting or repost date','按收录或重发日期排列'));meta.append(caption);}
    for(const [k,label] of parts){
      if(k==='q')continue;
      const chip=button(label+'  ×',()=>{
@@ -471,15 +472,16 @@
        if(k==='region')next.city='all';
        restore(next);
      },'njw-chip');
-     chip.ariaLabel=t('Remove ','移除')+label;actions.append(chip);
+     chip.ariaLabel=t('Remove ','移除')+label;meta.append(chip);
    }
-   if(s.q){const reset=button(t('Reset  ×','重置  ×'),()=>restore(defaults()),'njw-query-reset');actions.append(reset);}
+   if(s.q){const reset=button(t('Reset  ×','重置  ×'),()=>restore(defaults()),'njw-query-reset');controls.append(reset);}
    const invalid=issue(s.q);
    searchEl.setAttribute('aria-invalid',String(!!invalid));
    if(invalid){
      const hint=button(invalid+'  '+t('See examples','查看示例'),()=>tips(searchEl),'njw-link');
-     hint.setAttribute('aria-live','polite');actions.append(hint);
-   }else if(parts.length){saveHere.hidden=false;saveHere.textContent=t('Save search  ＋','保存搜索  ＋');}
+     hint.setAttribute('aria-live','polite');meta.append(hint);
+   }else if(parts.length){saveHere.hidden=false;saveHere.textContent=t('Save search  ＋','保存搜索  ＋');controls.append(saveHere);}
+   if(meta.childElementCount)actions.append(meta);if(controls.childElementCount)actions.append(controls);
    clearQuery.hidden=!s.q||!!invalid||!emptyEl.classList.contains('show');
    if(!clearQuery.hidden&&(s.city!=='all'||/(^|\s)city:/.test(s.q))){const help=emptyEl.querySelector('.big')?.nextElementSibling;if(help)help.textContent=t('Try removing the city or searching for a shorter title.','试试去掉城市条件，或改用更短的职位名称。');}
    firmBar.replaceChildren();companyLine.replaceChildren();

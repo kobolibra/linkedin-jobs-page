@@ -702,6 +702,7 @@
 
   g.addEventListener('languagechangeui',()=>{if(lastRender)render(lastRender.rows,lastRender.mode,{quiet:true});});
   const safeRender = (rows, mode) => {
+    if(g.AuthGuest||document.documentElement.dataset.authState==='guest')return;
     try { render(rows, mode); } catch (err) { console.warn('[top30-layout] render failed', err); }
   };
   try { renderTop50 = safeRender; } catch (e) {}

@@ -6,6 +6,7 @@
  if(!nav||!charts||!card||!toggle)return;
  const tabs=[...nav.querySelectorAll('[role=tab]')],panels=[...card.querySelectorAll('[data-market-panel]')];
  const key='next-journey-charts-folded';
+ const guest=()=>!!window.AuthGuest||document.documentElement.dataset.authState==='guest';
  const zh=()=>document.documentElement.lang.startsWith('zh');
  const refreshLabel=()=>{toggle.querySelector('span').textContent=charts.hidden?(zh()?'显示图表':'Show charts'):(zh()?'隐藏图表':'Hide charts')};
  function expanded(open){charts.hidden=!open;toggle.setAttribute('aria-expanded',String(open));refreshLabel();if(!open)window.VizTip?.hide();}
@@ -17,6 +18,7 @@
  }
  function show(view,{scroll=true}={}){
    if(!tabs.some(t=>t.dataset.marketView===view))return;
+   if(guest()){if(view!=='overview')window.AuthGuest?.openCharts(view);return false;}
    nav.dataset.marketView=card.dataset.marketView=view;
    for(const tab of tabs){const on=tab.dataset.marketView===view;tab.setAttribute('aria-selected',String(on));tab.tabIndex=on?0:-1;}
    for(const panel of panels)panel.hidden=panel.dataset.marketPanel!==view;
@@ -44,8 +46,18 @@
  // visible accordion buttons. Their jobs are now owned by the market tabs.
  const oldTop=document.getElementById('top50Toggle');
  if(oldTop){oldTop.hidden=true;oldTop.addEventListener('click',()=>show('top'));}
- toggle.onclick=()=>{expanded(charts.hidden);try{localStorage.setItem(key,charts.hidden?'1':'0')}catch{}};
+ toggle.onclick=()=>{if(guest()){window.AuthGuest?.openCharts('overview');return;}expanded(charts.hidden);try{localStorage.setItem(key,charts.hidden?'1':'0')}catch{}};
  window.MarketViews={show};
  window.addEventListener('languagechangeui',refreshLabel);
+ if(guest()){expanded(true);return;}
  try{expanded(localStorage.getItem(key)!=='1')}catch{expanded(true)}
+ // A named destination is safe to restore once the account has authenticated.
+ // Never replay a captured mouse position or an old filter automatically.
+ const restore=()=>{
+  let intent;try{intent=JSON.parse(sessionStorage.getItem('njw-return-market-view')||'null');sessionStorage.removeItem('njw-return-market-view');}catch{return;}
+  if(intent&&Date.now()>=intent.at&&Date.now()-intent.at<1800000&&['overview','top','city','notes'].includes(intent.view)){
+   window.dispatchEvent(new CustomEvent('njw-route',{detail:{route:'market'}}));show(intent.view,{scroll:intent.view!=='overview'});
+  }
+ };
+ Promise.resolve(window.__appScriptsReady).then(restore).catch(()=>{});
 })();
