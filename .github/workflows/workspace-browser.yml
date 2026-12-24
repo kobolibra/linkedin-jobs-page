@@ -17,3 +17,4 @@ jobs:
           node-version: 22
       - run: bash scripts/install_browser_tests.sh chromium webkit
       - run: node scripts/test_homepage_interaction.mjs
+      - run: node scripts/check-workspace.cjs

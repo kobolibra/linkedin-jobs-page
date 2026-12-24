@@ -32,7 +32,7 @@
  function notify(msg){(modal.open?modal:document.body).append(toast);toast.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>toast.textContent='',3600);}
  const form=el('form','njw-find'),query=el('input'),submit=el('button');
  form.setAttribute('role','search');form.dataset.sourceLanguage='';query.type='search';query.maxLength=100;
- form.append(query,submit);$('.nj-hero-left').append(form);
+ form.append(query,submit);$('.nj-masthead-folio').prepend(form);
  function searchHero(){
    query.placeholder=t('Role, firm or city','职位、机构或城市');query.ariaLabel=query.placeholder;
    submit.textContent=prefs?t('Search →','搜索 →'):t('Sign in to search →','登录搜索 →');

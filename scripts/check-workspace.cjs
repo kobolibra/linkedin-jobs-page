@@ -29,7 +29,7 @@ const {chromium}=require('playwright-core'), fs=require('node:fs'),assert=requir
   await page.goto('http://localhost/');
   const l=s=>page.locator(s).first(), click=s=>l(s).click();
   await l('.job').waitFor({state:'attached'});
-  await l('.njw-find input').fill('Operations');await click('.njw-find button');
+  if(width>760){await l('.njw-find input').fill('Operations');await click('.njw-find button')}else{assert.ok(!await l('.njw-find').isVisible());await l('#search').fill('Operations')}
   await click('.njw-link');await click('.njw-check input');await click('.njw-modal footer .njw-primary');
   console.log('saved',width);
   await click('.account-trigger');await click('.njw-menu button:nth-of-type(2)');
