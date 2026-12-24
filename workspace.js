@@ -19,9 +19,15 @@
    modal.classList.toggle('njw-reader',reader);
    const close=button('×',()=>modal.close(),'njw-close');close.ariaLabel=t('Close','关闭');
    heading.textContent=title;head.replaceChildren(heading,close);content.replaceChildren();foot.replaceChildren();
-   if(!modal.open)modal.showModal();
+   if(!modal.open){
+     const width=document.documentElement.clientWidth;
+     modal.showModal();
+     const shift=document.documentElement.clientWidth-width;
+     if(shift>0)document.documentElement.style.setProperty("--njw-scrollbar",shift+"px");
+   }
    content.scrollTop=0;close.focus({preventScroll:true});
  }
+ modal.addEventListener("close",()=>document.documentElement.style.removeProperty("--njw-scrollbar"));
  modal.addEventListener('click',e=>{
    if(e.target!==modal)return;
    const r=modal.getBoundingClientRect();

@@ -741,6 +741,7 @@ async function mobileDisclosure(browser,engine){
   await measure(width);
   await card.screenshot({path:resolve(out,'jd-open-'+engine+'.png'),animations:'disabled'});
   await page.setViewportSize({width:768,height:600});
+  await settle(page);
   await card.locator('details[open] summary').waitFor();
   assertTriangle(await metadataType(),'desktop');
   assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'12px');
@@ -750,6 +751,7 @@ async function mobileDisclosure(browser,engine){
   });
   assert.ok(wrapped.height>32&&wrapped.gap>=5,'company follows both lines of the tablet title: '+JSON.stringify(wrapped));
   await page.setViewportSize({width:844,height:390});
+  await settle(page);
   await card.locator('details[open] summary').waitFor();
   await card.locator('.job-jd-analytics').waitFor();
   const closedRow=page.locator('.job.expired').first();

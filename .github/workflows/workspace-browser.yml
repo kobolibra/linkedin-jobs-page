@@ -16,9 +16,5 @@ jobs:
         with:
           node-version: 22
       - run: bash scripts/install_browser_tests.sh chromium webkit
+      - run: node scripts/test_homepage_interaction.mjs
       - run: node scripts/check-workspace.cjs
-      - run: |
-          sed -i '/await card.locator(.*details\[open\] summary.*waitFor/i\  await settle(page);console.log(engine,await card.evaluate(c=>[innerWidth,matchMedia("(max-width:720px)").matches,c.querySelector("details.job-jd")?.open,c.querySelector(".job-jd-toggle")?.ariaExpanded]));' scripts/test_homepage_interaction.mjs
-          node scripts/test_homepage_interaction.mjs
-        env:
-          INTERACTION_BROWSERS: webkit,chromium
