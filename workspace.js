@@ -1,6 +1,72 @@
 /* Next Journey: reuse the main list engine, account outbox and JD renderer. */
 (()=>{
  'use strict';
+ // Account-private, immutable acknowledgement batches. Receipt keys are search
+ // ID + activation timestamp + employer mode, not a wall-clock cutoff.
+ // This keeps a later-delivered role unread even if its firstSeen predates A.
+ // Bound the live storage below the browser's account cache/outbox budget.
+ const alerts=(()=>{
+   const ITEM_BYTES=450,ALERT_BYTES=600000,ACCOUNT_BYTES=800000;
+   const bytes=text=>new TextEncoder().encode(text).length;
+   const parse=raw=>{try{return JSON.parse(raw)}catch{return null}};
+   const roleKey=(id,canonical)=>typeof id==='string'&&id?canonical(id):'';
+   const modeOf=r=>r.filter?.mode||r.mode;
+   const generation=r=>r&&Number.isSafeInteger(r.since)&&r.since>0&&typeof(r.rid||r.id)==='string'&&['full','direct','agency'].includes(modeOf(r))?JSON.stringify([r.rid||r.id,r.since,modeOf(r)]):null;
+   const receipt=r=>r?.type==='alertSeen'&&r.v===1&&typeof r.rid==='string'&&generation(r)&&Array.isArray(r.ids)&&r.ids.length>0&&r.ids.every(x=>typeof x==='string'&&x.length>0);
+   function read(values,canonical=id=>id){
+     const seen=new Map(),sizes=new Map();let total=0;
+     for(const raw of values){
+       const r=parse(raw);if(!receipt(r))continue;
+       const key=generation(r),size=bytes(raw);
+       if(!seen.has(key))seen.set(key,new Set());
+       const set=seen.get(key);
+       for(const id of r.ids){const stable=roleKey(id,canonical);if(stable)set.add(stable)}
+       sizes.set(key,(sizes.get(key)||0)+size);total+=size;
+     }
+     return {seen,sizes,total};
+   }
+   function unseen(r,rows,state,timestamp,canonical=id=>id){
+     const key=generation(r);if(!key)return [];
+     const seen=state.seen.get(key),dedupe=new Set(),cutoff=r.includeHistory?0:r.since;
+     return rows.filter(j=>{
+       const id=roleKey(j.id,canonical);
+       if(!id||dedupe.has(id)||seen?.has(id)||(!r.includeClosed&&j.status!=='active')||!(timestamp(j.coData.date)>cutoff))return false;
+       dedupe.add(id);return true;
+     });
+   }
+   function acknowledge(values,r,displayed,canonical=id=>id){
+     const key=generation(r);
+     if(!key||!values.some(raw=>{const item=parse(raw);return ['search','firm'].includes(item?.type)&&generation(item)===key}))return {error:'stale'};
+     const state=read(values,canonical),seen=state.seen.get(key)||new Set();
+     const ids=[...new Set(displayed.map(j=>roleKey(j.id,canonical)))].filter(id=>!seen.has(id)).sort();
+     const chunks=[];let batch=[];
+     function encode(ids){return JSON.stringify({v:1,type:'alertSeen',rid:r.id,since:r.since,mode:r.filter.mode,ids})}
+     for(const id of ids){
+       if(!id||/[\u0000-\u001f\u007f]/.test(id)||bytes(encode([id]))>ITEM_BYTES)return {error:'tooLong'};
+       const next=[...batch,id];
+       if(bytes(encode(next))>ITEM_BYTES){chunks.push(encode(batch));batch=[id]}else batch=next;
+     }
+     if(batch.length)chunks.push(encode(batch));
+     const added=chunks.reduce((n,raw)=>n+bytes(raw),0);
+     if((state.sizes.get(key)||0)+added>ALERT_BYTES||state.total+added>ACCOUNT_BYTES)return {error:'capacity'};
+     return {values:[...values,...chunks],count:ids.length};
+   }
+   function replace(values,item,remove=false){
+     const alert=['search','firm'].includes(item.type),key=generation(item);
+     const next=values.filter(raw=>{
+       const old=parse(raw);
+       if(old?.id===item.id)return false;
+       // Remove old generations on disable/delete/re-enable. Retain receipts
+       // for the same activation when the user opts into a wider scope.
+       if(alert&&receipt(old)&&old.rid===item.id&&(remove||generation(old)!==key))return false;
+       return true;
+     });
+     if(!remove)next.push(JSON.stringify(item));
+     return next;
+   }
+   return {read,unseen,acknowledge,replace,generation};
+ })();
+ if(typeof module==='object'&&module.exports){module.exports=alerts;return;}
  const $=s=>document.querySelector(s),prefs=window.AccountPreferences;
  const t=(en,zh)=>document.documentElement.lang.startsWith('zh')?zh:en;
  function el(tag,cls='',text=''){
@@ -162,7 +228,8 @@
    return parts;
  }
  const description=s=>[modeName(s.mode),...tokens(s).map(x=>x[1])].join(' · ');
- const records=()=>JSON.parse(prefs.get('workspace')||'[]').flatMap(raw=>{
+ const workspaceValues=()=>JSON.parse(prefs.get('workspace')||'[]'),canonicalRole=id=>prefs.jobKey(id);
+ const records=(values=workspaceValues())=>values.flatMap(raw=>{
    try{const r=JSON.parse(raw);if(!r||typeof r.id!=='string'||!['search','firm','task'].includes(r.type))return [];
      if(r.type!=='task'&&(!r.filter||typeof r.filter.q!=='string'||typeof r.filter.company!=='string'))return [];
      if(r.type==='task'&&(typeof r.title!=='string'||typeof r.firm!=='string'||typeof r.date!=='string'))return [];
@@ -172,8 +239,7 @@
  function write(item,remove=false){
    const encoded=JSON.stringify(item);
    if(encoded.length>500&&!remove){notify(t('Shorten the text to save.','请缩短输入内容后保存'));return false;}
-   const values=JSON.parse(prefs.get('workspace')||'[]').filter(raw=>{try{return JSON.parse(raw)?.id!==item.id}catch{return true}});
-   if(!remove)values.push(encoded);
+   const values=alerts.replace(workspaceValues(),item,remove);
    prefs.set('workspace',JSON.stringify(values));refresh();return true;
  }
  const cityLoads=new Map();
@@ -195,16 +261,17 @@
    const result=JobListQuery.query(listRuntime.meta,{...s,q:s.q.toLowerCase(),favorites:preferences?.favs||[...favs],keywords:preferences?.blockedKw||[...blockedKw],blocked:preferences?.blocked||[...blocked]});
    return result.indices.map(i=>listRuntime.meta[i]);
  }
- // A receipt is a first-seen watermark, distinct from the activation date.
- // Old records have only since and retain their original new/active semantics.
- function newRoles(r){
-   if(!Number.isFinite(r.since)||r.since<=0||!r.filter)return [];
-   const cutoff=Math.max(r.includeHistory?0:r.since,Number(r.seenThrough)||0);
-   const ids=new Set();
-   return matches(r.filter).filter(j=>{
-     if(ids.has(j.id)||(!r.includeClosed&&j.status!=='active')||!(JobDates.timestamp(j.coData.date)>cutoff))return false;
-     ids.add(j.id);return true;
-   });
+ function newRoles(r,receipts){
+   if(!Number.isSafeInteger(r.since)||r.since<=0||!r.filter)return [];
+   return alerts.unseen(r,matches(r.filter),receipts,JobDates.timestamp,canonicalRole);
+ }
+ function markSeen(r,list,tab){
+   const result=alerts.acknowledge(workspaceValues(),r,list,canonicalRole);
+   if(result.error){
+     notify(result.error==='capacity'?t('Seen-history storage is full. Remove or disable an unused alert; no matches were marked.','已阅记录达到容量上限。移除或停用不再使用的提醒后重试；此次未标记任何匹配。'):result.error==='tooLong'?t('A role identifier is too long to store safely. No matches were marked.','部分职位标识过长，无法安全同步；此次未标记任何匹配。'):t('Alert settings changed. Reopen the alert to review its matches.','提醒设置已变更，请重新打开后查看匹配。'));
+     return;
+   }
+   prefs.set('workspace',JSON.stringify(result.values));refresh();dashboard(tab);
  }
  function register(filter,type='search'){
    const same=records().find(r=>r.type===type&&JSON.stringify(r.filter)===JSON.stringify(filter));
@@ -234,7 +301,9 @@
      delete next.includeHistory;delete next.includeClosed;
      if(enabled.checked&&historical.checked)next.includeHistory=true;
      if(enabled.checked&&closed.checked)next.includeClosed=true;
-     if(!enabled.checked||(next.includeHistory&&!r.includeHistory)||(next.includeClosed&&!r.includeClosed))delete next.seenThrough;
+     // Legacy wall-clock receipts cannot identify what was actually displayed.
+     // New receipts use exact IDs; scope expansion does not reset them.
+     delete next.seenThrough;
      if(write(next)){if(fresh)modal.close();else dashboard('search');notify(t('Saved in My Jobs','已保存至我的求职'));}
    },'njw-primary'));
  }
@@ -332,8 +401,8 @@
  }
  function refresh(){
    if(!renderReady)return;
-   const data=records();for(const record of data)if(record.filter?.mode===currentMode())warmCity(record.filter);
-   const unseen=new Set(data.filter(r=>cityReady(r.filter)).flatMap(newRoles).map(j=>j.id)),due=data.filter(r=>r.type==='task'&&r.date&&r.date<=JobDates.key(Date.now())&&!r.done).length;
+   const values=workspaceValues(),receipts=alerts.read(values,canonicalRole),data=records(values);for(const record of data)if(record.filter?.mode===currentMode())warmCity(record.filter);
+   const unseen=new Set(data.filter(r=>cityReady(r.filter)).flatMap(r=>newRoles(r,receipts)).map(j=>canonicalRole(j.id))),due=data.filter(r=>r.type==='task'&&r.date&&r.date<=JobDates.key(Date.now())&&!r.done).length;
    home.textContent=t('My Jobs','我的求职');
    icon(home,'M6 4h12v16l-6-4-6 4Z');
    language.textContent=t('Language · English','语言 · 简体中文');theme.textContent=t('Switch theme','切换主题');
@@ -425,12 +494,12 @@
      for(const [key] of JobApplications.stages){const g=el('div');g.append(el('dt','',stageText(key)),el('dd','',String(data.counts[key])));dl.append(g);}content.append(br);
      return;
    }
-   const data=records().filter(r=>(tab==='task')===(r.type==='task'));
+   const values=workspaceValues(),receipts=alerts.read(values,canonicalRole),data=records(values).filter(r=>(tab==='task')===(r.type==='task'));
    if(tab==='task'){taskList(data);return;}
    content.append(small(t('In-site alerts · ','站内提醒 · ')+modeName(currentMode())));
    if(!data.length)content.append(el('h3','',t('No saved searches yet','尚未保存搜索')),small(t('Choose filters, then save a search or follow a firm.','先选择筛选条件，再保存搜索或关注机构。')));
    for(const r of data){
-     const box=el('article'),same=r.filter.mode===currentMode(),list=newRoles(r);
+     const box=el('article'),same=r.filter.mode===currentMode(),list=newRoles(r,receipts);
      box.append(small(r.type==='firm'?t('Following','关注机构'):t('Saved search','已保存搜索')),el('h3','',description(r.filter)));
      if(!same)box.append(small(t('Saved in a different employer mode.','这项收藏来自其他招聘模式。')));
      else if(!renderReady||!cityReady(r.filter)){
@@ -446,7 +515,8 @@
          function append(){more.remove();for(const j of list.slice(start,start+6))box.insertBefore(button(j.displayTitle+' · '+j.comp+' · '+(j.status==='active'?t('Active','有效'):t('Closed','已失效')),()=>restore({...r.filter,q:JSON.stringify(j.displayTitle),company:j.comp}),'njw-result'),controls.parentElement===box?controls:null);
            start+=6;if(start<list.length)box.insertBefore(more,controls.parentElement===box?controls:null);}
          const controls=group();append();
-         if(list.length)controls.append(button(t('Mark all seen','全部标为已查看'),()=>{write({...r,seenThrough:Date.now()});dashboard(tab)}));box.append(controls);
+         if(r.seenThrough&&!receipts.seen.has(alerts.generation(r)))box.append(small(t('Some previously seen matches may reappear once as we correct alert history.','为纠正提醒记录，之前部分已阅匹配可能重新出现一次。')));
+         if(list.length)controls.append(button(t('Mark all ','全部标记 ')+list.length+t(' matches seen',' 条匹配为已查看'),()=>markSeen(r,list,tab)));box.append(controls);
        }
      }
      const controls=group();
