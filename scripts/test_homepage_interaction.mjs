@@ -184,7 +184,7 @@ async function desktop(browser,engine,theme){
    const inkRight=Math.max(...Array.from(headline.getClientRects(),r=>r.right));
    return {width:stats.width,left:stats.left,cells:[...document.querySelectorAll('.stats .stat')].map(n=>n.getBoundingClientRect().left),
     inkRight,panel:box('.nj-market-panel').left,market:box('.analytics-card > .ac-col-market').left,
-    rowText:document.querySelector('.nj-market-row .nj-market-index').getBoundingClientRect().left,browse:box('.nj-browse-roles').left,
+    searchStart:box('.njw-find').left,searchEnd:box('.njw-find').right,
     top:[baseline(document.querySelector('.nj-eyebrow')),baseline(document.querySelector('.nj-market-heading'))],
     foot:[baseline(document.querySelector('.nj-title'),true),baseline(document.querySelector('.nj-market-statement'),true)]};
   });
@@ -192,7 +192,7 @@ async function desktop(browser,engine,theme){
   grid.cells.forEach((x,i)=>assert.ok(Math.abs(x-(grid.left+grid.width*i/4))<=1,'ledger column '+i+' on the quarter line: '+JSON.stringify(grid)));
   assert.ok(grid.panel-grid.inkRight>=18&&grid.panel-grid.inkRight<=190,'headline and market coverage have a balanced gap: '+JSON.stringify(grid));
   assert.ok(Math.abs(grid.market-grid.cells[2])<=1,'figure divider continues the middle ledger rule: '+JSON.stringify(grid));
-  assert.ok(Math.abs(grid.browse-grid.rowText)<=1,'Browse all roles sits in the coverage column: '+JSON.stringify(grid));
+  assert.ok(Math.abs(grid.searchStart-grid.left)<=1&&grid.searchEnd<grid.panel,'Search shares the headline column: '+JSON.stringify(grid));
   assert.ok(Math.abs(grid.top[0]-grid.top[1])<=2,'kicker and coverage heading share a baseline: '+JSON.stringify(grid.top));
   assert.ok(Math.abs(grid.foot[0]-grid.foot[1])<=1.5,'headline and statement end on one baseline: '+JSON.stringify(grid.foot));
   assert.equal(density.top30Open,false,'Top 30 starts folded so the job list stays close to the fold');
@@ -202,7 +202,9 @@ async function desktop(browser,engine,theme){
 
   // The editorial masthead is also a direct route to the job-search tools.
   assert.equal(await page.locator('.nj-browse-roles').getAttribute('href'),'#roles');
-  await page.locator('.nj-browse-roles').click();
+  assert.ok(!await page.locator('.nj-browse-roles').isVisible());
+  assert.equal(await page.locator('.stat-link:visible').count(),0);
+  await page.locator('.njw-find button:last-child').click();
   assert.equal(await page.evaluate(()=>location.hash),'#roles','Browse all roles targets the full search toolbar without filtering');
   assert.equal(await page.locator('#regions .seg[data-region="all"]').getAttribute('aria-selected'),'true');
   await waitScrollRest(page);
@@ -741,6 +743,7 @@ async function mobileDisclosure(browser,engine){
   await measure(width);
   await card.screenshot({path:resolve(out,'jd-open-'+engine+'.png'),animations:'disabled'});
   await page.setViewportSize({width:768,height:600});
+  await settle(page);
   await card.locator('details[open] summary').waitFor();
   assertTriangle(await metadataType(),'desktop');
   assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'12px');
@@ -750,6 +753,7 @@ async function mobileDisclosure(browser,engine){
   });
   assert.ok(wrapped.height>32&&wrapped.gap>=5,'company follows both lines of the tablet title: '+JSON.stringify(wrapped));
   await page.setViewportSize({width:844,height:390});
+  await settle(page);
   await card.locator('details[open] summary').waitFor();
   await card.locator('.job-jd-analytics').waitFor();
   const closedRow=page.locator('.job.expired').first();
@@ -831,43 +835,43 @@ async function jdDisclosure(browser,engine){
   }}}}));
   const card=page.locator('.job[data-id="'+id+'"]');
   const toggle=card.locator('summary');
-  const body=card.locator('.job-jd-text');
-  const analytics=card.locator('.job-jd-analytics');
+  const dialog=page.locator('dialog.njw-reader[open]');
+  const body=dialog.locator('.job-jd-text[data-loaded="true"]');
+  const analytics=dialog.locator('.njw-analyze');
   const positions=()=>card.evaluate(el=>{
    const row=el.getBoundingClientRect();
-   const rect=selector=>el.querySelector(selector).getBoundingClientRect();
-   return {
-    metadata:['.job-sub','.job-city','summary','.job-meta-end'].map(selector=>{
-     const box=rect(selector);return {left:box.left-row.left,top:box.top-row.top,bottom:box.bottom-row.top};
-    }),
-    detailsTop:rect('.job-jd-text').top-row.top,
-    analyticsMiddle:rect('.job-jd-analytics').top+rect('.job-jd-analytics').height/2-row.top
-   };
+   return ['.job-sub','.job-city','summary','.job-meta-end'].map(selector=>{
+    const box=el.querySelector(selector).getBoundingClientRect();
+    return {left:box.left-row.left,top:box.top-row.top,bottom:box.bottom-row.top};
+   });
   });
   await toggle.scrollIntoViewIfNeeded();
+  await settle(page);
   const collapsed=await positions();
+  assert.equal(await toggle.getAttribute('aria-controls'),await card.locator('.job-jd-text').getAttribute('id'));
   await toggle.press('Enter');
-  await card.locator('.job-jd-text[data-loaded="true"]').waitFor();
-  const expanded=await positions();
-  assert.deepEqual(expanded.metadata,collapsed.metadata,'expanding JD keeps company, city, toggle and actions in place');
-  assert.ok(expanded.detailsTop>Math.max(...expanded.metadata.map(box=>box.bottom)),'JD follows the metadata');
-  const summary=expanded.metadata[2];
-  assert.ok(await analytics.isVisible()&&expanded.analyticsMiddle>=summary.top&&expanded.analyticsMiddle<=summary.bottom);
-  assert.equal(await toggle.getAttribute('aria-controls'),await body.getAttribute('id'));
+  await body.waitFor();
+  assert.deepEqual(await positions(),collapsed,'reading JD keeps company, city, toggle and actions in place');
+  assert.equal(await card.locator('details').evaluate(el=>el.open),false);
+  assert.ok(await dialog.evaluate(el=>el.matches(':modal')&&Math.abs(innerWidth-el.getBoundingClientRect().right)<20));
+  assert.match(await body.innerText(),/Review transaction banking/);
+  assert.equal(await dialog.locator('footer a').getAttribute('href'),job.link);
+  assert.ok(await analytics.isVisible());
   await page.route('**/api/role-intelligence/analyze',route=>route.fulfill({status:503,json:{error:'service_unavailable'}}));
   const analysis=page.waitForResponse(response=>response.url().endsWith('/api/role-intelligence/analyze'));
   await analytics.click();
   await analysis;
-  await card.locator('.jev-error').waitFor();
-  assert.deepEqual((await positions()).metadata,collapsed.metadata,'showing Analytics status does not move the metadata');
-
-  await toggle.press('Enter');
-  await body.waitFor({state:'hidden'});
-  await analytics.waitFor({state:'hidden'});
+  await dialog.locator('.jev-error').waitFor();
+  assert.deepEqual(await positions(),collapsed,'analysis errors leave the underlying list stable');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({state:'hidden'});
+  await page.waitForFunction(()=>!history.state?.njwReader && document.activeElement.matches('.job summary'));
   await toggle.press('Enter');
   await body.waitFor();
-  assert.deepEqual((await positions()).metadata,collapsed.metadata,'reopening cached JD keeps the same layout');
-  await card.locator('.jev-analysis-tools').waitFor({state:'visible'});
+  assert.deepEqual(await positions(),collapsed,'reopening cached JD keeps the same layout');
+  await page.goBack();
+  await dialog.waitFor({state:'hidden'});
+  await page.waitForFunction(()=>document.activeElement.matches('.job summary'));
   assert.deepEqual(errors,[]);
   evidence.push({engine,width,case:'jd-disclosure',timing});
  }finally{await context.close();}
@@ -942,7 +946,12 @@ async function boardShortcuts(browser,engine,width){
   const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
   await toggle.click();
   assert.equal(await charts.isVisible(),false);
-  await page.locator('[data-preset="week"]').click();
+  if(width<=720)await page.locator('[data-preset="week"]').click();
+  else{
+   await page.locator('.njw-find button:last-child').click();
+   await waitScrollRest(page);
+   await page.selectOption('#age','0-6');
+  }
   await waitScrollRest(page);
   assert.equal(await page.locator('#age').inputValue(),'0-6');
   const week=await page.evaluate(()=>({
@@ -1369,7 +1378,7 @@ async function localizedSupportPages(browser,engine){
 }
 
 const engines=(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',');
-for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>engines.includes(name))){
+for(const [engine,type] of Object.entries({webkit,chromium}).filter(([name])=>engines.includes(name))){
  const browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  try{
   if(!process.env.ROLES_READER_ONLY)for(const width of [390,1280])await boardShortcuts(browser,engine,width);
