@@ -31,3 +31,12 @@ test('invalid syntax is visible and never broadens a search',()=>{
 test('personal filters and scope are applied to every alternative',()=>{
  assert.deepEqual(find('intern OR risk',{activeOnly:true,blocked:['Citi'],favoriteOnly:true,favorites:[4,7]}),[7]);
 });
+test('pasted title separators do not turn the following word into an exclusion',()=>{
+ for(const title of ['CFO - Financial Reporting Manager - VP','Asset Management - AI Product Manager']){
+  const row={title};
+  assert.equal(JobListQuery.compile(title).matches(row),true);
+  assert.equal(JobListQuery.compile(title+' -manager').matches(row),false);
+ }
+ assert.deepEqual(find('Summer Intern – Credit Risk'),[0]);
+ assert.deepEqual(find('intern -credit'),[7]);
+});

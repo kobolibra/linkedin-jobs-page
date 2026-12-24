@@ -33,6 +33,9 @@
       if(++n>128)fail('length');
       while(s[i]===' ')i++;
       if(i>=s.length)return current={kind:'end'};
+      // A spaced dash in a pasted role (e.g. Analyst - Risk) separates
+      // terms. Exclusion requires an attached operand, e.g. -intern.
+      if(i>0&&s[i]==='-'&&s[i+1]===' ')i+=2;
       const c=s[i];
       if('()-'.includes(c)){i++;return current={kind:c==='-'?'not':c};}
       const scope=/^(title|firm|company|city):/.exec(s.slice(i));
