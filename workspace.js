@@ -49,6 +49,7 @@
    restore({...defaults(),q:query.value.trim()});
  };
  if(!prefs)return;
+ form.addEventListener('keydown',e=>e.stopPropagation());
  const defaults=()=>({q:'',region:'all',city:'all',age:'all',company:'all',activeOnly:false,favoriteOnly:false,mode:currentMode()});
  const state=()=>({q:searchEl.value.trim(),region:activeRegion,city:activeCity,age:ageEl.value,company:companyEl.value,activeOnly,favoriteOnly:favOnly,mode:currentMode()});
  function restore(s){
@@ -237,11 +238,13 @@
  function read(card,origin){
    const title=card.querySelector('.job-title'),id=card.dataset.id;
    show(title.textContent.trim(),true);
-   Object.assign(modal.dataset,{id,comp:card.dataset.comp,region:card.dataset.region});
-   heading.className='job-title-text';
+   const reader=el('div','njw-document');
+   const contextTitle=el('span','job-title-text',title.textContent);contextTitle.hidden=true;reader.append(contextTitle);
+   Object.assign(reader.dataset,{id,comp:card.dataset.comp,region:card.dataset.region});
+   heading.dataset.sourceLanguage='';
    content.append(el('div','njw-meta',[card.dataset.comp,card.querySelector('.job-city')?.textContent,card.dataset.region].filter(Boolean).join('  ·  ')));
    const holder=el('div','njw-copy'),body=el('div','job-jd-text');
-   holder.append(body);content.append(holder);
+   holder.append(body);reader.append(holder);content.append(reader);
    const save=button('',()=>{prefs.toggleFavorite(id);syncStar()});
    function syncStar(){
      const on=prefs.snapshot().favs.includes(id);
@@ -252,16 +255,16 @@
    const link=el('a','njw-primary',t('Original post ↗','查看原帖 ↗'));
    link.href=title.href;link.target='_blank';link.rel='noopener noreferrer';
    link.onclick=()=>{reads.add(id);saveReads()};
-   const analyze=button(t('Analyze','职位解读'),()=>{runRoleAnalysis(modal);content.scrollTop=0},'njw-analyze');
+   const analyze=button(t('Analyze','职位解读'),()=>{runRoleAnalysis(reader);content.scrollTop=0},'njw-analyze');
    foot.append(save,analyze,link);
-   hydrateJd(modal).then(()=>{
+   hydrateJd(reader).then(()=>{
      if(body.isConnected&&!body.dataset.loaded)holder.append(button(t('Retry','重试'),()=>read(card,origin)));
    });
    if(!history.state?.njwReader)history.pushState({njwReader:true},'',location.href);
    modal.onclose=()=>{
      modal.onclose=null;
      if(history.state?.njwReader)history.back();
-     heading.className='';
+     delete heading.dataset.sourceLanguage;
      (origin.isConnected?origin:$('#roles')).focus({preventScroll:true});
    };
  }
