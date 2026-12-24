@@ -86,6 +86,7 @@ on:
       - 'job-applications.css'
       - 'scripts/test_job_applications.mjs'
       - 'scripts/test_application_journey_visual.mjs'
+      - 'scripts/test_sankey_readability_browser.mjs'
       - 'scripts/journey_palette_trials.mjs'
       - 'scripts/verify_application_assets.py'
       - 'scripts/test_verify_application_assets.py'
@@ -174,8 +175,9 @@ jobs:
           python -m unittest discover -s scripts -p test_verify_application_assets.py
       - name: Check My Journey in headless Chromium across light, dark and mobile
         run: |
-          bash scripts/install_browser_tests.sh chromium
+          bash scripts/install_browser_tests.sh chromium webkit
           node scripts/test_application_journey_visual.mjs
+          node scripts/test_sankey_readability_browser.mjs
           node scripts/test_market_width_browser.mjs
           node scripts/test_employer_mode_browser.mjs
       - name: Upload My Journey visual evidence
@@ -183,7 +185,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: journey-sankey-browser-visuals
-          path: artifacts/journey-visual
+          path: |
+            artifacts/journey-visual
+            artifacts/sankey-readability
           if-no-files-found: ignore
       - name: Upload Market Width matrix visual evidence
         if: always()

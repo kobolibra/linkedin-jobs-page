@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../list-view.js',import.meta.url),'utf8').split('/* Exact-title role histories')[1];
-const context={window:{}};vm.runInNewContext('/* Exact-title role histories'+source,context);const {build,button}=context.window.JobRoleHistory;
+const context={window:{}};vm.runInNewContext('/* Exact-title role histories'+source,context);const {build,lookup,button}=context.window.JobRoleHistory;
 const job=(n,fields={})=>({title:'Senior Analyst',company:'Example Bank',location:'HK',firstSeen:`2026-10-${String(n).padStart(2,'0')}T08:00:00Z`,link:`https://www.linkedin.com/jobs/view/1234500${n}/`,...fields});
 const helpers={company:j=>j.company,region:j=>j.location,city:j=>j.city,id:j=>j.link.match(/\d+(?=\/)/)?.[0]||''};
 const keys=map=>[...map.keys()];
@@ -23,3 +23,46 @@ test('same-ID duplicates cannot create a history or inflate one',()=>{const row=
 test('same timestamp has one stable owner regardless of input order',()=>{const rows=[job(1),job(2),job(3)].map(j=>({...j,firstSeen:'2026-10-27'}));assert.deepEqual(keys(build(rows,helpers)),keys(build([...rows].reverse(),helpers)));assert.deepEqual(keys(build(rows,helpers)),[helpers.id(rows[2])]);});
 test('missing identity/company and unknown regions are not guessed into groups',()=>{for(const fields of [{link:''},{company:''},{location:'OTHER'},{title:''}])assert.equal(build([job(1,fields),job(2,fields)],helpers).size,0);});
 test('UI identifiers are escaped, and histories are separate from native JD disclosure',()=>{const g={owner:'a"<',entries:[{},{}]};assert.ok(!button(g).includes('id="a"<'));assert.ok(!button(g).includes('job-jd'));assert.match(button(g),/aria-expanded="false"/);assert.match(button(g),/aria-controls=/);});
+
+test('history presentation keeps one real status and its recorded closure date without a latest badge',()=>{
+ const title='Senior Analyst';
+ const rows=[
+  job(1,{jobStatus:'expired',expiredAt:'invalid',expiredReason:'missing_from_full_company_snapshot'}),
+  job(2,{jobStatus:'active',expiredAt:'2026-10-20',expiredReason:'linkedin_closed'}),
+  job(3,{jobStatus:'expired',expiredAt:'2026-10-24T09:00:00Z',expiredReason:'linkedin_not_accepting'})
+ ];
+ const group=[...build(rows,helpers).values()][0];
+ const fakeNode=()=>({children:[],dataset:{},append(node){this.children.push(node)}});
+ context.window.JobDates={key:value=>String(value||'').slice(0,10),fullDay:value=>String(value||'').slice(0,10)};
+ context.AbortController=AbortController;
+ context.document={documentElement:{lang:'en'},createElement:fakeNode};
+ const ui=context.window.JobRoleHistory.bind({addEventListener(){}},{get:()=>group,id:helpers.id,link:value=>value});
+ for(const lang of ['en','zh-CN']){
+  context.document.documentElement.lang=lang;
+  const nodes=ui.historyList(group.owner).children;
+  assert.deepEqual(nodes.map(n=>n.dataset.historyId),Array.from(group.entries,helpers.id));
+  const [latest,active,old]=nodes.map(n=>n.innerHTML);
+  const status=lang==='en'?'Closed':'已关闭',valid=lang==='en'?'Active':'有效';
+  assert.equal((latest.match(new RegExp(status,'g'))||[]).length,1,'most recent listing may be closed, shown only once');
+  assert.match(latest,/class="job-history-closed-date" datetime="2026-10-24T09:00:00Z"/);
+  assert.match(latest,/<time class="job-history-date" datetime="2026-10-03T08:00:00Z"/);
+  assert.ok(latest.includes(group.entries[0].link));
+  if(lang==='zh-CN'){assert.ok(latest.includes('2026年10月3日'));assert.ok(latest.includes('2026年10月24日'));}
+  assert.ok(active.includes('>'+valid+'<'));assert.ok(!active.includes('job-history-closed-date'),'active status is not overridden by stale closure metadata');
+  assert.equal((old.match(new RegExp(status,'g'))||[]).length,1);assert.ok(!old.includes('job-history-closed-date'),'invalid closure date is not fabricated');
+  assert.ok(nodes.every(n=>n.innerHTML.includes(title)&&!n.innerHTML.includes('job-history-latest')&&!n.innerHTML.includes('Latest record')));
+ }
+ ui.dispose();
+});
+
+test('a filtered-out closed owner cannot hide the same deduplicated history from an older active sibling',()=>{
+ const older=job(1,{jobStatus:'active'}),newest=job(2,{jobStatus:'expired',expiredAt:'2026-10-03'});
+ const groups=build([older,newest,{...newest}],helpers);
+ const a=lookup(groups,helpers.id(older)),b=lookup(groups,helpers.id(newest));
+ assert.ok(a);assert.equal(a,b);assert.equal(groups.size,1);assert.equal(a.owner,helpers.id(newest));assert.equal(a.entries.length,2);
+ assert.deepEqual(Array.from(a.entries,helpers.id),[helpers.id(newest),helpers.id(older)]);
+ const activeTrigger=button(a,helpers.id(older)),closedTrigger=button(b,helpers.id(newest));
+ assert.match(activeTrigger,new RegExp('aria-controls="job-role-history-'+helpers.id(older)+'"'));
+ assert.match(closedTrigger,new RegExp('aria-controls="job-role-history-'+helpers.id(newest)+'"'));
+ assert.notEqual(activeTrigger,closedTrigger);assert.equal(lookup(groups,'unknown'),undefined);
+});

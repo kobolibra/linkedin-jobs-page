@@ -100,16 +100,29 @@
  }
  // A poster composition: regional sources, a central saved-role hub, rising stages.
  function layout(data,{compact=false}={}){
-  const mass=compact?118:Math.min(316,152+data.total*6),unit=mass/data.total,nodeWidth=compact?12:16,columnWidth=compact?144:172,sourceX=compact?124:155,sourceGap=compact?48:74;
+  const mass=compact?Math.min(210,128+data.total*3):Math.min(316,152+data.total*6),unit=mass/data.total,nodeWidth=compact?12:16,sourceX=compact?124:155,sourceGap=compact?48:74;
+  const maxColumn=Math.max(...data.nodes.map(n=>n.column));
+  // Spread a short, actually recorded path across its canvas; don't reserve
+  // blank columns for stages the user has never recorded.
+  const minWidth=compact?800:1080,tail=compact?180:250;
+  const columnWidth=Math.max(compact?144:172,(minWidth-sourceX-tail)/Math.max(1,maxColumn));
   const sources=data.nodes.filter(n=>n.type==='region');
   const centre=(compact?72:98)+(mass+Math.max(0,sources.length-1)*sourceGap)/2;
   const order={stage:0,offer:1,waiting:2,no_response:3,rejected:4};
   const nodes=data.nodes.map(n=>({...n,x:sourceX+n.column*columnWidth,h:n.value*unit}));
-  const maxColumn=Math.max(...nodes.map(n=>n.column));
   for(let column=0;column<=maxColumn;column++){
    const group=nodes.filter(n=>n.column===column);
    if(column===0&&sources.length){let y=compact?72:98;for(const n of group.sort((a,b)=>regionOrder.indexOf(a.context)-regionOrder.indexOf(b.context))){n.y=y;y+=n.h+sourceGap;}continue;}
    const main=group.filter(n=>n.type==='stage'||n.type==='offer');
+   // A sole terminal receiving its predecessor's entire mass is a
+   // straight continuation, not a drop into an invented secondary branch.
+   if(!main.length&&group.length===1){
+    const terminal=group[0],incoming=data.links.filter(l=>l.target===terminal.id);
+    if(incoming.length===1){
+     const source=nodes.find(n=>n.id===incoming[0].source);
+     if(source&&Number.isFinite(source.y)&&incoming[0].value===source.value&&incoming[0].value===terminal.value){terminal.y=source.y;continue;}
+    }
+   }
    for(const n of main)n.y=Math.max(compact?108:150,centre-Math.max(0,column-1)*(compact?11:33)-n.h/2);
    const previous=nodes.filter(n=>n.column===column-1&&(n.type==='stage'||n.type==='offer'));
    let y=Math.max(centre+(compact?53:68),...main.map(n=>n.y+n.h+(compact?42:66)),...previous.map(n=>n.y+n.h+(compact?45:64)));
@@ -122,7 +135,7 @@
    offset=0;
    for(const link of links.filter(l=>l.target===node.id).sort((a,b)=>byId.get(a.source).y-byId.get(b.source).y||byId.get(a.source).column-byId.get(b.source).column)){link.ty=node.y+offset;offset+=link.value*unit;}
   }
-  return {nodes,links,byId,unit,nodeWidth,width:Math.max(compact?800:1080,sourceX+maxColumn*columnWidth+(compact?180:250)),height:Math.max(...nodes.map(n=>n.y+n.h))+(compact?64:76)};
+  return {nodes,links,byId,unit,nodeWidth,width:Math.max(minWidth,sourceX+maxColumn*columnWidth+tail),height:Math.max(...nodes.map(n=>n.y+n.h))+(compact?64:76)};
  }
 
  function svg(data,{compact=false,chinese=false}={}){
@@ -156,9 +169,37 @@
    const valueX=side?n.x+nodeWidth+12:n.x,valueY=side?n.y+32:n.y-19;
    return '<g class="ap-node ap-node-'+n.type+(n.id==='offer'?' ap-node-offer':'')+(n.id==='saved'?' ap-node-hub':'')+'" data-tone="'+tone(n)+'" style="color:'+color(n)+'"><rect x="'+n.x+'" y="'+n.y+'" width="'+nodeWidth+'" height="'+n.h+'" rx="2" fill="'+color(n)+'"/>'+title+'<text x="'+valueX+'" y="'+valueY+'" class="ap-node-value'+(side?' ap-terminal-value':'')+'"><tspan>'+n.value+'</tspan><tspan class="ap-node-share" dx="11">'+percent+'%</tspan></text></g>';
   }).join('');
-  return '<svg class="'+(compact?'ap-compact-svg':'ap-full-svg')+'" preserveAspectRatio="xMidYMid meet" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+(chinese?'申请历程：'+data.total+' 个收藏职位':'Application journey for '+data.total+' saved jobs')+'"><title>'+tr('Your application journey')+'</title><desc>'+tr('Regions feed the saved-role total. Widths represent job counts; percentages use saved roles. Only recorded stages are included.')+'</desc>'+paths+bars+'</svg>';
+  const readingWidth=Math.ceil(width*(compact?.88:.78));
+  return '<svg class="'+(compact?'ap-compact-svg':'ap-full-svg')+'" style="--ap-reading-width:'+readingWidth+'px" preserveAspectRatio="xMidYMid meet" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+(chinese?'申请历程：'+data.total+' 个收藏职位':'Application journey for '+data.total+' saved jobs')+'"><title>'+tr('Your application journey')+'</title><desc>'+tr('Regions feed the saved-role total. Widths represent job counts; percentages use saved roles. Only recorded stages are included.')+'</desc>'+paths+bars+'</svg>';
  }
- const api={stages,valid,index,transition,graph,layout,svg,jobKey,regionOf,regionIndex,employerIndex,validFavoriteType,favoriteTypeIndex,captureFavoriteTypes,favoriteScope,button:()=>'',sheet:()=>{},open:()=>{}};globalThis.JobApplications=api;
+ // The SVG needs a reading-size floor rather than being squeezed into
+ // a fixed height. This cue is present only when the actual chart can pan.
+ function observeFlow(chart,{chinese=false}={}){
+  chart._apPanObserver?.disconnect();
+  let cue=chart.previousElementSibling;
+  if(!cue?.classList.contains('ap-flow-pan')){
+   cue=document.createElement('p');cue.className='ap-flow-pan';cue.hidden=true;
+   chart.before(cue);
+  }
+  chart.tabIndex=0;chart.setAttribute('role','region');
+  chart.setAttribute('aria-label',chinese?'申请流图':'Application flow chart');
+  const update=()=>{
+   if(!chart.isConnected){chart._apPanObserver?.disconnect();return;}
+   const horizontal=chart.scrollWidth>chart.clientWidth+2,vertical=chart.scrollHeight>chart.clientHeight+2;
+   cue.hidden=!(horizontal||vertical);
+   const touch=matchMedia('(pointer:coarse)').matches;
+   cue.textContent=horizontal&&!vertical
+    ?(chinese?'左右滑动查看全部阶段':touch?'Swipe sideways to see every stage':'Scroll horizontally to see every stage')
+    :(chinese?'滑动查看完整流图':touch?'Swipe to explore the full flow':'Scroll to explore the full flow');
+  };
+  if(typeof ResizeObserver==='function'){
+   chart._apPanObserver=new ResizeObserver(update);
+   chart._apPanObserver.observe(chart);
+   const drawing=chart.querySelector('svg');if(drawing)chart._apPanObserver.observe(drawing);
+  }
+  requestAnimationFrame(update);
+ }
+ const api={stages,valid,index,transition,graph,layout,svg,observeFlow,jobKey,regionOf,regionIndex,employerIndex,validFavoriteType,favoriteTypeIndex,captureFavoriteTypes,favoriteScope,button:()=>'',sheet:()=>{},open:()=>{}};globalThis.JobApplications=api;
  if(typeof document==='undefined'||!globalThis.AccountPreferences)return;
  const isChinese=()=>document.documentElement.lang.startsWith('zh'),l=text=>translate(text,isChinese()),stageLabel=stage=>l(labels[stage]),both=(en,zh)=>isChinese()?zh:en;
  const staticText=(root,selector,text)=>{root.querySelector(selector).textContent=l(text);};
@@ -228,6 +269,7 @@
   for(const [selector,text] of [['progress','Applied'],['contact','Recruiter Contact'],['interviews','Interviews'],['waiting','In progress / Not applied'],['offer','Offer'],['no-response','No Response'],['rejected','Rejected']])staticText(journey,'.ap-key-'+selector,text);
   journey.querySelector('.ap-kpis').innerHTML=[['Saved',data.total],['Applications',data.applied],['Interviewing',data.interviewing],['Offers',data.counts.offer]].map(([label,value])=>'<div><dt>'+l(label)+'</dt><dd>'+value+'</dd></div>').join('');
   const chart=journey.querySelector('.ap-chart');chart.innerHTML=data.total?svg(data,{compact,chinese:isChinese()}):'<div class="ap-empty"><h3>'+ l(mode!=='full'&&!classificationReady?(classificationSettled?'Recruitment types unavailable':'Loading recruitment types…'):mode!=='full'&&favorites.size?'No saved roles in this mode':data.allTotal?'No saved roles in this region':'No saved roles yet') +'</h3><p>'+l(mode!=='full'&&!classificationReady?'Employer information is not available for all saved roles yet.':mode!=='full'&&favorites.size?'Switch to Full mode to see all your saved roles.':data.allTotal?'Choose another region to see your application progress.':'Save a role and record your progress to see it here.')+'</p></div>';
+  if(data.total)observeFlow(chart,{chinese:isChinese()});else{chart._apPanObserver?.disconnect();chart.previousElementSibling?.classList.contains('ap-flow-pan')&&(chart.previousElementSibling.hidden=true);}
   journey.querySelector('footer').textContent=l('Private to your account · ')+(mode==='direct'?l('Direct mode · '):mode==='agency'?l('Agency mode · '):'')+l('Widths show role counts; percentages use saved roles in this view.')+(mode!=='full'&&missing.length?both(' '+missing.length+' saved '+(missing.length===1?'role has':'roles have')+' no recorded recruitment type; included in Full only.',' '+missing.length+' 个收藏未记录招聘类型，仅计入全部模式。'):'');
   journey.querySelector('.ap-legend').hidden=!data.total;
   journey.querySelector('.ap-stage-summary').innerHTML=stages.map(([s,label])=>'<div><dt>'+l(label)+'</dt><dd>'+data.counts[s]+'</dd></div>').join('');

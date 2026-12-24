@@ -12,6 +12,8 @@ const types={'.js':'application/javascript','.mjs':'application/javascript','.cs
 async function main(){
  fs.mkdirSync(out,{recursive:true});
  const {windows}=await import(pathToFileURL(path.join(root,'scripts/breadth_windows.mjs')));
+ const {buildPublicAssets}=await import(pathToFileURL(path.join(root,'scripts/public_assets.mjs')));
+ const assets=path.resolve(process.env.REVIEW_ASSET_ROOT||path.join(root,'public-assets'));if(!process.env.REVIEW_ASSET_ROOT)buildPublicAssets(root);
  const index=JSON.parse(fs.readFileSync(fixture,'utf8')),fixed=Date.parse(index.updatedAt);
  assert.ok(Number.isFinite(fixed),'original snapshot timestamp required');
  const base='http://127.0.0.1:47678';
@@ -36,8 +38,8 @@ async function main(){
     if(u.pathname==='/jobs-version.json')return json({dataVersion:index.dataVersion});
     if(u.pathname==='/breadth.json')return json(windows(index));
     if(u.pathname==='/auth/providers')return json({enabled:true,providers:['google']});
-    const file=path.resolve(root,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));
-    if(!file.startsWith(root+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile())return route.fulfill({status:404,body:''});
+    const file=path.resolve(assets,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));
+    if(!file.startsWith(assets+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile())return route.fulfill({status:404,body:''});
     let body=fs.readFileSync(file);
     if(u.pathname==='/')body=Buffer.from(body.toString().replace('<html ','<html data-auth-state="authenticated" ').replace(/<link\b[^>]*\brel=["'](?:preconnect|dns-prefetch)["'][^>]*>/gi,''));
     return route.fulfill({status:200,contentType:types[path.extname(file)]||'application/octet-stream',body});

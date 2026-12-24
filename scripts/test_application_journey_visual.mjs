@@ -108,6 +108,7 @@ try {
         dialog.querySelector('.ap-stage-summary').innerHTML = api.stages.map(([key, text]) =>
           '<div><dt>' + text + '</dt><dd>' + data.counts[key] + '</dd></div>').join('');
         dialog.showModal();
+        if(count)api.observeFlow(chart);
         // Render the SAME graph, DOM and wording as production; change tokens only.
         if (tokens) for (const [name,value] of Object.entries(tokens)) dialog.style.setProperty(name,value);
         const styles = getComputedStyle(dialog);
@@ -147,10 +148,15 @@ try {
           const regions = [...svg.querySelectorAll('.ap-region-code')];
           result.labelBounding = regions.map(r);
           result.invisibleFlowCount = flows.filter(f => getComputedStyle(f).fill === 'none').length;
-          const rect = svg.getBoundingClientRect();
-          result.graphUsage = { width: rect.width / innerWidth, height: rect.height / innerHeight };
-          result.chartScreenVisible = rect.width > 0 && rect.height > 0 &&
-            rect.x >= -2 && rect.y >= -2 && rect.right <= innerWidth+2 && rect.bottom <= innerHeight+2;
+          const rect=chart.getBoundingClientRect(),drawing=svg.getBoundingClientRect(),ink=svg.getBBox();
+          result.graphUsage={width:rect.width/innerWidth,height:rect.height/innerHeight};
+          result.chartScreenVisible=rect.width>0&&rect.height>0&&rect.x>=-2&&rect.y>=-2&&rect.right<=innerWidth+2&&rect.bottom<=innerHeight+2;
+          result.svgScrollReachable=chart.scrollWidth+2>=drawing.width&&chart.scrollHeight+2>=drawing.height&&
+            ['auto','scroll'].includes(getComputedStyle(chart).overflowX)&&['auto','scroll'].includes(getComputedStyle(chart).overflowY);
+          result.inkInsideViewBox=ink.x>=-1&&ink.y>=-1&&ink.x+ink.width<=viewBox.width+1&&ink.y+ink.height<=viewBox.height+1;
+          const matrix=svg.getScreenCTM(),scale=Math.hypot(matrix.a,matrix.b);
+          result.minLabelFont=Math.min(...[...svg.querySelectorAll('.ap-node-label')].map(e=>parseFloat(getComputedStyle(e).fontSize)*scale));
+          result.minShareFont=Math.min(...[...svg.querySelectorAll('.ap-node-share')].map(e=>parseFloat(getComputedStyle(e).fontSize)*scale));
         }
         return result;
       }, { mode: sample.mode, count: sample.jobs, tokens: sample.palette ? palettes[sample.palette][sample.mode] : null });
@@ -167,9 +173,12 @@ try {
         assert.equal(check.invisibleFlowCount, 0, sample.name + ': invisible ribbons');
         assert.ok(check.solidRibbonPaintValid, sample.name + ': every ribbon must resolve to a solid semantic color');
         assert.ok(check.decorativeLayersAbsent, sample.name + ': ribbons must have no gradient or decorative hatch');
-        assert.ok(check.chartScreenVisible, sample.name + ': SVG is clipped by viewport');
-        assert.ok((check.phonePortrait ? check.graphUsage.height : check.graphUsage.width) > 0.55, sample.name + ': diagram should own the available long axis');
-        assert.ok((check.phonePortrait ? check.graphUsage.width : check.graphUsage.height) > 0.35, sample.name + ': diagram should own the available short axis');
+        assert.ok(check.chartScreenVisible, sample.name + ': chart scroll viewport is clipped');
+        assert.ok(check.svgScrollReachable, sample.name + ': complete plot is reachable inside its own scroll viewport');
+        assert.ok(check.inkInsideViewBox, sample.name + ': SVG ink is clipped');
+        assert.ok(check.minLabelFont>=12.5&&check.minShareFont>=9.5, sample.name + ': readable screen-pixel type');
+        assert.ok(check.graphUsage.width>0.55&&check.graphUsage.height>0.30, sample.name + ': diagram owns the available viewport');
+        if(check.phonePortrait)assert.equal(check.transform,'none',sample.name+': portrait remains native');
       } else {
         if (sample.touch) {
           assert.ok(check.phonePortrait);

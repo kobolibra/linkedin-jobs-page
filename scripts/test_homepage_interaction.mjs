@@ -1075,7 +1075,7 @@ async function boardShortcuts(browser,engine,width){
   }
   await page.locator('#search').fill('unmatched-zzzz-156094');
   await page.waitForFunction(()=>listRuntime.view.rows.length===0&&!document.getElementById('emptyReset').hidden);
-  await page.locator('.njw-query-reset').click();
+  await page.locator('#roles .desk-heading #clearFilters').click();
   await page.waitForFunction(()=>!activeOnly&&activeRegion==='all'&&listRuntime.view.rows.length===listRuntime.meta.length);
   await waitScrollRest(page);
   await page.reload();
@@ -1501,15 +1501,24 @@ async function reviewedJourney(browser,engine,width){
  try{
    const hero=page.locator('.njw-find input');await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
    await page.locator('#empty.show').waitFor();
-   const rail=page.locator('.njw-actions'),save=rail.locator('.njw-save-here'),reset=rail.locator('.njw-query-reset');
-   await save.waitFor();const pair=await rail.locator('.njw-result-controls button').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {name:n.className,x:r.x,y:r.y,width:r.width,height:r.height}}));
-   assert.equal(pair.length,2);assert.match(pair[0].name,/njw-query-reset/);assert.match(pair[1].name,/njw-save-here/);
-   assert.ok(Math.abs(pair[0].y-pair[1].y)<1&&pair[0].x+pair[0].width<=pair[1].x,'Reset and Save search share the same ordered action row');
+   const rail=page.locator('.njw-actions'),save=rail.locator('.njw-save-here'),reset=page.locator('#roles .desk-heading #clearFilters'),scope=page.locator('#roles .desk-heading #activeOnlyToggle');
+   await save.waitFor();await reset.waitFor();await scope.waitFor();
+   assert.equal(await rail.locator('.njw-result-controls button').count(),1);
+   assert.equal(await rail.locator('.njw-query-reset').count(),0);
+   const placement=await page.evaluate(()=>{const r=document.querySelector('#clearFilters').getBoundingClientRect(),s=document.querySelector('#activeOnlyToggle').getBoundingClientRect(),t=document.querySelector('#roles').getBoundingClientRect(),b=document.querySelector('.njw-save-here').getBoundingClientRect();return {resetInside:r.bottom<=t.bottom+1,scopeInside:s.bottom<=t.bottom+1,saveBelow:b.top>=t.bottom-1,resetRight:r.right>=s.right-2};});
+   assert.ok(placement.resetInside&&placement.scopeInside&&placement.saveBelow&&placement.resetRight,'original heading Reset/Active only, Save below');
    assert.equal(await page.locator('#roles .njw-save-here').count(),0);
+   assert.match(await rail.locator('.njw-chip[data-filter-key=q]').textContent(),/zzzz-unmatched-phrase/);
    await save.scrollIntoViewIfNeeded();await waitScrollRest(page);await save.click();
    await page.locator('.njw-modal[open]').waitFor();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
    await page.locator('#empty button').filter({hasText:/Clear search|清除搜索词/}).click();assert.equal(await page.locator('#search').inputValue(),'');
    await rail.waitFor({state:'hidden'});assert.equal(await rail.isVisible(),false,'no empty action row when there is nothing to reset or save');
+   await page.locator('#regions .seg[data-region=CN]').click();await scope.click();
+   await page.locator('#search').fill('title:analyst');const queryChip=rail.locator('.njw-chip[data-filter-key=q]');await queryChip.waitFor({state:'visible'});
+   assert.equal(await scope.isVisible(),true);assert.match(await queryChip.textContent(),/title:analyst/);
+   await queryChip.click();await page.waitForFunction(()=>document.getElementById('search').value===''&&activeRegion==='CN'&&activeOnly);
+   assert.match(await rail.locator('.njw-chip[data-filter-key=region]').textContent(),/CN/);await reset.click();
+   await page.waitForFunction(()=>activeRegion==='all'&&!activeOnly&&!document.getElementById('search').value);
    await page.locator('#search').fill('title:"');await page.waitForFunction(()=>document.getElementById('search').getAttribute('aria-invalid')==='true');
    assert.ok(await reset.isVisible());assert.equal(await save.isVisible(),false,'invalid search can reset but cannot be saved');
    await reset.click();await page.waitForFunction(()=>document.getElementById('search').value==='');await rail.waitFor({state:'hidden'});assert.equal(await rail.isVisible(),false);

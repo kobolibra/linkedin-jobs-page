@@ -1,0 +1,149 @@
+// Real packaged member UI: isolated synthetic role/account data, never an actual account or provider.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),engines=require('playwright-core');
+const root=path.resolve(process.env.SAVED_FILTER_ASSET_ROOT||'public-assets'),output=path.resolve(process.env.SAVED_FILTER_OUTPUT||'artifacts/saved-filters'),baseline=process.env.SAVED_FILTER_BASELINE==='1';
+const engine=process.env.PERSONAL_BROWSER||'chromium',version='f'.repeat(64),now=Date.now();
+if(!['chromium','webkit'].includes(engine))throw Error('Unsupported browser');
+const roles=[
+ ['Investment Banking Analyst','HSBC','CN','Shanghai','direct_employer','active',true],
+ ['Compliance Associate','Michael Page','CN','Beijing','recruitment_agency','expired',true],
+ ['Risk Analyst','Citi','HK','Hong Kong','direct_employer','active',true],
+ ['Operations Associate','Hays','HK','Kowloon','recruitment_agency','expired',false],
+ ['Portfolio Analyst','DBS Bank','SG','Singapore','direct_employer','active',true],
+ ['Relationship Manager','Randstad','SG','','recruitment_agency','expired',false],
+ ['Senior Analyst','Nomura','OTHER','Tokyo','direct_employer','active',false],
+ ['Unsaved Analyst','BNY','HK','Hong Kong','direct_employer','active',true],
+ ['Hidden Analyst','BlackRock','CN','Shanghai','direct_employer','active',false]
+].map(([title,company,location,city,employerType,jobStatus,hasJd],i)=>({title,company,location,city,locationRaw:city,employerType,jobStatus,hasJd,link:'https://www.linkedin.com/jobs/view/'+(910000001+i),firstSeen:new Date(now-i*3600000).toISOString(),postingLastDate:new Date(now-i*3600000).toISOString(),pushTime:new Date(now-i*3600000).toISOString(),...(jobStatus==='expired'?{expiredAt:new Date(now).toISOString()}:{})}));
+// Exercise Jobs' exact locationRaw fallback as well as truly missing data.
+roles[3].city='';roles[3].locationRaw='Kowloon, Hong Kong';delete roles[5].expiredAt;
+const roleID=i=>'ln:'+(910000001+i),favorites=[0,1,2,3,4,5,6,8].map(roleID),jdText=i=>'Fixture description for '+roles[i].title+'. Original supplied responsibilities include analysis, reporting, and stakeholder communication.';
+const shard=id=>{let n=0;for(const c of id)n=(n*31+c.charCodeAt(0))>>>0;return (n%256).toString(16).padStart(2,'0')};
+const jdShards={};roles.forEach((r,i)=>{if(r.hasJd){const id=roleID(i),k=shard(id);(jdShards[k]??={})[id]={descriptionText:jdText(i)}}});
+const catalog=JSON.parse(fs.readFileSync(path.join(root,'company-logos.json'),'utf8'));
+const types={'.js':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.woff':'font/woff','.png':'image/png','.webp':'image/webp'};
+fs.mkdirSync(output,{recursive:true});
+async function run(){
+ const browser=await engines[engine].launch(engine==='chromium'?{...process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{},args:['--no-sandbox']}:{});
+ try{
+ const sizes=process.env.SAVED_FILTER_MATRIX==='full'?[1440,768,390,320].flatMap(w=>[false,true].flatMap(zh=>[false,true].map(dark=>[w,zh,dark]))):[[1440,false,false],[1440,true,true],[768,false,true],[390,false,false],[390,true,true],[320,false,false],[320,true,true]];
+ for(const [width,zh,dark] of sizes){
+   const page=await browser.newPage({viewport:{width,height:width>720?960:844},hasTouch:width<=720});
+   const entries=new Map(),errors=[],jdRequests=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(10000);
+   await page.route('**/*',async route=>{
+     const req=route.request(),url=new URL(req.url()),p=url.pathname.slice(1)||'index.html';
+     if(url.hostname!=='localhost')return route.abort();
+     if(p==='auth/session')return route.fulfill({json:{enabled:true,user:{id:'saved-filter-test',name:'Demo'},csrf:'demo'}});
+     if(p==='auth/providers')return route.fulfill({json:{enabled:true,providers:['google']}});
+     if(p==='auth/preferences'){
+       if(req.method()==='GET')return route.fulfill({json:{userId:'saved-filter-test',cursor:entries.size,entries:[...entries.values()]}});
+       const ops=req.postDataJSON().operations;for(const op of ops)entries.set(op.id,{...op,revision:entries.size+1});return route.fulfill({json:{userId:'saved-filter-test',acknowledged:ops.map(o=>o.id)}});
+     }
+     if(p==='jobs-index.json')return route.fulfill({json:{jobs:roles,employerModeSchema:1,dataVersion:version,updatedAt:new Date(now).toISOString(),companyLogos:catalog}});
+     if(p==='jobs-version.json')return route.fulfill({json:{dataVersion:version}});
+     if(p.startsWith('jd-parts/')){jdRequests.push(p);return route.fulfill({json:{details:jdShards[p.replace(/^jd-parts\/|\.json$/g,'')]||{}}});}
+     if(p.startsWith('api/'))return route.fulfill({json:{}});
+     const local=path.resolve(root,p);if(local.startsWith(root+'/')&&fs.existsSync(local)&&fs.statSync(local).isFile())return route.fulfill({contentType:types[path.extname(local)]||'application/octet-stream',body:fs.readFileSync(local)});
+     return route.fulfill({status:404});
+   });
+   await page.addInitScript(({zh,dark})=>{localStorage.setItem('nj-language',zh?'zh':'en');localStorage.setItem('theme',dark?'dark':'light')},{zh,dark});
+   await page.goto('http://localhost/#my-jobs');await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.AccountPreferences&&!!window.JobApplications?.workspaceSummary);
+   await page.evaluate(ids=>{for(const id of ids)AccountPreferences.toggleFavorite(id);AccountPreferences.set('blocked',JSON.stringify(['BlackRock']));window.dispatchEvent(new Event('njw-open-my-jobs'));},favorites);
+   const one=s=>page.locator(s).first(),rows=()=>page.locator('.njw-saved-row'),row=i=>page.locator('.njw-saved-row[data-id="'+roleID(i)+'"]');
+   const shot=async name=>{await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:path.join(output,[engine,width,zh?'zh':'en',dark?'dark':'light',name].join('-')+'.png'),animations:'disabled'});};
+   const count=async n=>{await page.waitForFunction(({n})=>document.querySelectorAll('#my-jobs .njw-saved-row').length===n,{n});assert.equal(await rows().count(),n)};
+   await count(7);assert.equal(await row(8).count(),0);assert.equal(await row(7).count(),0);
+   await shot('00-default');
+   if(baseline){
+     await one('.njw-page-actions button').click();await one('.njw-saved-tools select').waitFor();await shot('01-filters');await page.close();continue;
+   }
+   for(const title of await page.locator('.njw-saved-row .njw-title-out').all()){
+     const line=await title.evaluate(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let last,t;while(t=w.nextNode()){if(t.textContent.trim())last=t;}const range=document.createRange();range.selectNodeContents(last);const rects=range.getClientRects(),end=rects[rects.length-1],box=e.getBoundingClientRect();return {bottom:box.bottom-end.bottom,height:parseFloat(getComputedStyle(e).lineHeight),arrow:getComputedStyle(e,'::after').content};});
+     assert.ok(line.arrow.includes('↗')&&line.bottom<line.height*.65,'external-link arrow may not occupy an orphan line: '+JSON.stringify(line));
+   }
+   async function marketColor(k,selector){
+     if(k==='OTHER')return;
+     const actual=await page.evaluate(({k,selector})=>{
+       const jobs=getComputedStyle(document.querySelector('#roles .seg[data-region="'+k+'"]')),saved=getComputedStyle(document.querySelector(selector));
+       const probe=document.createElement('span');probe.style.backgroundColor=jobs.getPropertyValue('--region-on');probe.style.color=jobs.getPropertyValue('--region-on-ink');document.body.append(probe);
+       const expected=getComputedStyle(probe),a=[saved.backgroundColor,saved.color],e=[expected.backgroundColor,expected.color];probe.remove();return {a,e};
+     },{k,selector});assert.deepEqual(actual.a,actual.e,'Saved market selection must match Jobs region palette for '+k);
+   }
+   const pick=async k=>{const selector='.njw-saved-market-pick[data-market="'+k+'"]';await one(selector).click();assert.equal(await one(selector).getAttribute('aria-pressed'),'true');await marketColor(k,selector)};
+   const railCounts=async expected=>{for(const [k,n] of Object.entries(expected))assert.equal(await one('.njw-saved-market-pick[data-market="'+k+'"] .njw-market-pick-count').textContent(),String(n));};
+   const filters=async()=>{await one('.njw-saved-tool[aria-haspopup="dialog"]').click();await one('.njw-saved-filter-sheet[open]').waitFor()};
+   const select=async (group,key)=>{const selector='.njw-saved-filter-sheet [data-'+group+'="'+key+'"]';await one(selector+' input').check();if(group==='market')await marketColor(key,selector);};
+   const applyFilter=async()=>{await one('.njw-saved-filter-sheet footer .njw-primary').click();await page.waitForFunction(()=>!document.querySelector('.njw-saved-filter-sheet')?.open)};
+   const bounds=async()=>{assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);const close=await page.locator('.njw-saved-filter-sheet[open] footer .njw-primary').count()?await one('.njw-saved-filter-sheet[open] footer .njw-primary').boundingBox():null;if(close){assert.ok(close.x>=-1&&close.x+close.width<=width+1);assert.ok(close.y+close.height<=await page.evaluate(()=>innerHeight)+1);}};
+   await railCounts({all:7,CN:2,HK:2,SG:2,OTHER:1});await marketColor('all','.njw-saved-market-pick[data-market="all"]');await bounds();assert.equal(jdRequests.length,0);
+   assert.equal(await page.locator('.njw-saved-row .job-state-closed').count(),3);
+   for(const i of [1,3,5]){assert.equal(await row(i).locator('.job-state-closed').count(),1);assert.equal(await row(i).locator('.njw-saved-close-date').count(),i===5?0:1);}
+   for(const i of [0,2,4,6])assert.equal(await row(i).locator('.job-state-closed,.njw-saved-close-date').count(),0);
+   assert.equal(await row(1).locator('.njw-saved-close-date').getAttribute('datetime'),await page.evaluate(value=>JobDates.key(value),roles[1].expiredAt));
+   for(const stage of await page.locator('.njw-saved-row .njw-stage').all()){
+     const css=await stage.evaluate(e=>({display:getComputedStyle(e).display,wrap:getComputedStyle(e).whiteSpace,chevron:getComputedStyle(e,'::after').display,align:getComputedStyle(e).alignItems}));assert.deepEqual(css,{display:'inline-flex',wrap:'nowrap',chevron:'block',align:'center'});
+   }
+   assert.equal(await row(0).locator('.njw-saved-city').textContent(),'Shanghai');assert.equal(await row(2).locator('.njw-saved-city').textContent(),'Hong Kong');assert.equal(await row(4).locator('.njw-saved-city').textContent(),'Singapore');assert.equal(await row(3).locator('.njw-saved-city').textContent(),'Kowloon');assert.equal(await row(5).locator('.njw-saved-city').count(),0);assert.equal(await row(5).locator('.njw-saved-jd-toggle').count(),0);
+   await filters();await bounds();await shot('01-filters');await select('market','HK');await select('status','expired');assert.match(await one('.njw-saved-filter-sheet footer .njw-primary').textContent(),/1/);await count(7);
+   // Dismissing a draft leaves applied results unchanged.
+   await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.njw-saved-filter-sheet')?.open);await count(7);
+   await pick('HK');await count(2);await filters();await select('status','expired');await applyFilter();await count(1);assert.equal(await row(3).count(),1);await railCounts({all:3,CN:1,HK:1,SG:1,OTHER:0});await shot('02-filtered');
+   // Query and status/market are intersections, and empty results offer recovery.
+   await one('.njw-saved-tool[aria-controls="njw-saved-search-tools"]').click();await one('.njw-saved-search-field input').fill('Risk');await count(0);await shot('03-empty');
+   await one('#njw-saved-results .njw-page-empty button').click();await count(7);await railCounts({all:7,CN:2,HK:2,SG:2,OTHER:1});
+   if(await one('.njw-saved-search-field input').isVisible())await one('.njw-saved-tool[aria-controls="njw-saved-search-tools"]').click();
+   // Real source ID, lazy shard fetch, same existing reader on desktop and inline content on mobile.
+   for(const [i,market] of [[0,'CN'],[1,'CN'],[2,'HK'],[4,'SG']]){
+     await pick(market);await count(2);const jd=row(i).locator('.njw-saved-jd-toggle');const before=await page.evaluate(()=>scrollY);
+     await jd.click();
+     if(width>720){
+       await one('.njw-reader[open] .job-jd-text[data-loaded="true"]').waitFor();
+       assert.equal(await one('.njw-reader .njw-document').getAttribute('data-id'),roleID(i));assert.match(await one('.njw-reader .job-jd-text').textContent(),new RegExp(roles[i].title));
+       if(i===0)await shot('04-jd');
+       if(i===2)await page.keyboard.press('Escape');else if(i===4)await page.goBack();else await one('.njw-reader .njw-close').click();await page.waitForFunction(()=>!document.querySelector('.njw-reader')?.open);
+       await page.waitForFunction(id=>document.activeElement?.closest('.njw-saved-row')?.dataset.id===id,roleID(i));
+       assert.ok(Math.abs(await page.evaluate(()=>scrollY)-before)<3);assert.equal(await page.evaluate(()=>document.body.dataset.njwRoute),'my-jobs');
+     }else{
+       await row(i).locator('.job-jd-text[data-loaded="true"]').waitFor();assert.match(await row(i).locator('.job-jd-text').textContent(),new RegExp(roles[i].title));
+       assert.equal(await jd.getAttribute('aria-expanded'),'true');assert.equal(await row(i).locator('.njw-saved-jd-content').isVisible(),true);
+       if(i===0)await shot('04-jd');await jd.click();assert.equal(await jd.getAttribute('aria-expanded'),'false');assert.equal(await row(i).locator('.njw-saved-jd-content').isVisible(),false);
+     }
+     assert.equal(await one('.njw-saved-market-pick[data-market="'+market+'"]').getAttribute('aria-pressed'),'true');await count(2);
+     assert.ok(jdRequests.includes('jd-parts/'+shard(roleID(i))+'.json'));
+   }
+   const fetched=jdRequests.length;assert.equal(await row(5).locator('.njw-saved-jd-toggle').count(),0);assert.equal(jdRequests.length,fetched);
+   await pick('all');await count(7);
+   await page.selectOption('#employerMode','direct');await page.waitForFunction(()=>document.documentElement.dataset.renderedEmployerMode==='direct'&&renderReady);await count(4);await railCounts({all:4,CN:1,HK:1,SG:1,OTHER:1});
+   await page.selectOption('#employerMode','agency');await page.waitForFunction(()=>document.documentElement.dataset.renderedEmployerMode==='agency'&&renderReady);await count(3);await railCounts({all:3,CN:1,HK:1,SG:1});
+   await page.selectOption('#employerMode','full');await page.waitForFunction(()=>document.documentElement.dataset.renderedEmployerMode==='full'&&renderReady);await count(7);
+   // Reset on sheet is a draft until applied; native radio accessibility works with keyboard.
+   await filters();await select('market','SG');await select('status','active');await one('.njw-saved-filter-sheet footer .njw-text').click();assert.equal(await one('.njw-saved-filter-sheet [data-market="all"] input').isChecked(),true);assert.equal(await one('.njw-saved-filter-sheet [data-status="all"] input').isChecked(),true);await applyFilter();await count(7);
+   assert.deepEqual((await page.evaluate(()=>AccountPreferences.snapshot().favs)).sort(),favorites.slice().sort());assert.deepEqual(errors,[]);
+   console.log('Saved filter packed UI passed',engine,width,zh?'ZH':'EN',dark?'dark':'light');
+   await page.close();
+ }
+ if(!baseline){
+   // Fresh guest (separate browser context). Only the public packed preview is
+   // served; requests for account preferences, directory or JD shards fail.
+   const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true}),privateRequests=[],errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.route('**/*',async route=>{
+     const url=new URL(route.request().url()),p=url.pathname.slice(1)||'index.html';if(url.hostname!=='localhost')return route.abort();
+     if(p==='auth/session')return route.fulfill({status:401,json:{}});
+     if(p==='auth/providers')return route.fulfill({json:{enabled:true,providers:['google']}});
+     if(['auth/preferences','jobs-index.json','jobs-version.json'].includes(p)||p.startsWith('jd-parts/')){privateRequests.push(p);return route.fulfill({status:401,json:{}});}
+     if(p==='api/public-preview')return route.fulfill({contentType:'application/json',body:fs.readFileSync(path.join(root,'preview-index.json'))});
+     const file=p==='login'?'login.html':p,target=path.resolve(root,file);
+     if(target.startsWith(root+'/')&&fs.existsSync(target)&&fs.statSync(target).isFile()){
+       let body=fs.readFileSync(target);
+       if(file==='index.html')body=Buffer.from(body.toString().replace('<html ','<html data-auth-state="guest" ').replace('</head>','<link rel="stylesheet" href="/auth-guest.css?v=2"></head>').replace(/<script src="\/guest-resume\.js\?v=[^"]*" defer><\/script>\n?/,''));
+       return route.fulfill({contentType:types[path.extname(target)]||'application/octet-stream',body});
+     }
+     return route.fulfill(p.startsWith('api/')?{json:{}}:{status:404});
+   });
+   await page.goto('http://localhost/');await page.waitForFunction(()=>!!window.AuthGuest?.openMyJobs&&typeof renderReady!=='undefined'&&renderReady);
+   await page.evaluate(()=>AuthGuest.openMyJobs());await page.locator('.auth-modal[open]').waitFor();
+   assert.equal(await page.locator('#my-jobs').count(),0);assert.equal(await page.locator('.njw-saved-jd-toggle').count(),0);assert.deepEqual(privateRequests,[]);assert.deepEqual(errors,[]);
+   console.log('Saved filter guest boundary passed',engine);await page.close();
+ }
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1});

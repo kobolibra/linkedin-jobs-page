@@ -24,6 +24,8 @@ const chosen=exactRoles.map(([title,company])=>jobs.filter(j=>j.title===title&&j
 assert.equal(chosen.filter(Boolean).length,6,'review saved-role source is missing');
 const keys=[],manifest=[];
 (async()=>{
+ const assets=baseline?root:path.resolve(process.env.REVIEW_ASSET_ROOT||path.join(root,'public-assets'));
+ if(!baseline&&!process.env.REVIEW_ASSET_ROOT){const {buildPublicAssets}=await import(pathToFileURL(path.join(root,'scripts/public_assets.mjs')));buildPublicAssets(root);}
  const shardRoot=fs.mkdtempSync(path.join(os.tmpdir(),'personal-review-jd-'));
  const {buildJdShards}=await import(pathToFileURL(path.join(snapshot,'scripts/build_jd_shards.mjs')));
  buildJdShards(path.join(snapshot,'jobs-details.json'),path.join(shardRoot,'jd-parts'));
@@ -52,9 +54,9 @@ const keys=[],manifest=[];
         const file=path.join(shardRoot,key);if(fs.existsSync(file))return route.fulfill({path:file});return route.fulfill({status:404});
       }
       if(key==='login')return route.fulfill({path:path.join(root,'login.html')});
-      if(key==='index.html'&&guest){const html=fs.readFileSync(path.join(root,key),'utf8').replace('<html ','<html data-auth-state="guest" ').replace(/<script src="\/guest-resume[^<]*<\/script>/,'');return route.fulfill({contentType:'text/html',body:html});}
+      if(key==='index.html'&&guest){const html=fs.readFileSync(path.join(assets,key),'utf8').replace('<html ','<html data-auth-state="guest" ').replace(/<script src="\/guest-resume[^<]*<\/script>/,'').replace('</head>','<link rel="stylesheet" href="/auth-guest.css?v=2"></head>');return route.fulfill({contentType:'text/html',body:html});}
       if(key.startsWith('api/'))return send([]);
-      let file=path.join(root,key);if(!fs.existsSync(file)&&key.startsWith('assets/'))file=path.join(snapshot,key);if(fs.existsSync(file)&&fs.statSync(file).isFile())return route.fulfill({path:file});return route.fulfill({status:404});
+      let file=path.join(assets,key);if(!fs.existsSync(file)&&key.startsWith('assets/'))file=path.join(snapshot,key);if(fs.existsSync(file)&&fs.statSync(file).isFile())return route.fulfill({path:file});return route.fulfill({status:404});
     });
     await page.addInitScript(({language,theme})=>{localStorage.setItem('nj-language',language==='zh'?'zh':'en');localStorage.setItem('theme',theme)},{language,theme});
     await page.goto('http://localhost/'+(guest?'#roles':''));

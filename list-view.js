@@ -105,6 +105,10 @@
  const stamp=job=>Date.parse(job.pushTime||job.firstSeen||'')||0;
  const first=job=>Date.parse(job.firstSeen||'')||0;
  const panelId=id=>'job-role-history-'+encodeURIComponent(id);
+ // Keep one canonical group keyed by its newest record. Resolve every actual
+ // listing to that same group so filters cannot hide the only history entry.
+ const listingGroups=new WeakMap();
+ const lookup=(groups,id)=>listingGroups.get(groups)?.get(id)||groups.get(id);
  function build(rows,{company,region,city,id}){
   const groups=new Map();
   for(const job of rows){
@@ -121,33 +125,49 @@
    if(!group){group={company:name,region:area,city:area==='CN'?(place===null?'':String(city(job)).trim()):'',entries:new Map()};groups.set(key,group);}
    const old=group.entries.get(identity);if(!old||stamp(job)>stamp(old))group.entries.set(identity,job);
   }
-  const latest=new Map();
+  const latest=new Map(),byListing=new Map();
   for(const group of groups.values()){
    if(group.entries.size<2)continue;
    group.entries=[...group.entries.values()].sort((a,b)=>stamp(b)-stamp(a)||first(b)-first(a)||id(b).localeCompare(id(a),'en',{numeric:true}));
    group.owner=id(group.entries[0]);latest.set(group.owner,group);
+   for(const entry of group.entries)byListing.set(id(entry),group);
   }
-  return latest;
+  listingGroups.set(latest,byListing);return latest;
  }
- function button(group){if(!group)return '';return '<button type="button" class="job-history-toggle" aria-expanded="false" aria-controls="'+escape(panelId(group.owner))+'" aria-label="Show '+group.entries.length+' listings with this exact title" title="View all '+group.entries.length+' listings"><span class="co-separator" aria-hidden="true"></span><span class="co-separator" aria-hidden="true"></span><span class="co-separator" aria-hidden="true"></span></button>';}
+ function button(group,listingId=group?.owner){if(!group||!listingId)return '';return '<button type="button" class="job-history-toggle" aria-expanded="false" aria-controls="'+escape(panelId(listingId))+'" aria-label="Show '+group.entries.length+' listings with this exact title" title="View all '+group.entries.length+' listings"><span class="co-separator" aria-hidden="true"></span><span class="co-separator" aria-hidden="true"></span><span class="co-separator" aria-hidden="true"></span></button>';}
  function bind(host,{get,id,link,onVisit}){
   const desktop=()=>matchMedia('(min-width:721px)').matches,opened=new Set(),events=new AbortController();
-  const date=value=>window.JobDates.fullDay(value);
+  const zh=()=>document.documentElement.lang.startsWith('zh');
+  const closureLabel=()=>zh()?'关闭日期':'Closure date';
+  const date=value=>{
+   const key=window.JobDates.key(value);
+   if(zh()&&key){const [y,m,d]=key.split('-');return y+'年'+Number(m)+'月'+Number(d)+'日';}
+   return window.JobDates.fullDay(value);
+  };
+  // Keep the calendar's UTC+8 date key and render the local display order,
+  // not a word-by-word translation of the English month/day/year string.
+  window.addEventListener?.('languagechangeui',()=>{
+   for(const time of document.querySelectorAll('.job-history-list :is(.job-history-date,.job-history-closed-date)[datetime]')){
+    const label=date(time.getAttribute('datetime'));time.textContent=label;
+    if(time.classList.contains('job-history-closed-date')){time.title=closureLabel();time.setAttribute('aria-label',closureLabel()+': '+label);}
+   }
+  },{signal:events.signal});
   function historyList(group){
    const ol=document.createElement('ol');ol.className='job-history-list';
    for(const job of group.entries){
-    const closed=job.jobStatus==='expired',identity=id(job),href=link(job.link),zh=document.documentElement.lang.startsWith('zh');
+    const closed=job.jobStatus==='expired',identity=id(job),href=link(job.link),chinese=zh();
     const li=document.createElement('li');li.className='job-history-item'+(closed?' is-closed':'');li.dataset.historyId=identity;
-    const latest=identity===group.owner?'<span class="job-history-latest">'+(zh?'最新记录':'Latest record')+'</span>':'';
-    const closedDate=closed&&job.expiredAt&&Number.isFinite(Date.parse(job.expiredAt))?'<span class="job-history-closed-date"><span>'+(zh?'关闭日期':'Closed on')+'</span> <time>'+escape(date(job.expiredAt))+'</time></span>':'';
-    li.innerHTML='<time class="job-history-date">'+escape(date(job.pushTime||job.firstSeen))+'</time><div class="job-history-item-heading"><span class="job-history-role">'+escape(job.title)+'</span>'+latest+closedDate+'</div><div class="job-history-item-meta"><span class="job-history-state'+(closed?' is-closed':'')+'">'+(closed?(zh?'已关闭':'Closed'):(zh?'有效':'Active'))+'</span><a class="job-history-link" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+(zh?'原帖 ↗':'Original post ↗')+'</a></div>';
+    const posted=job.pushTime||job.firstSeen,closedLabel=closureLabel();
+    const postedAttr=Number.isFinite(Date.parse(posted))?' datetime="'+escape(posted)+'"':'';
+    const closedDate=closed&&job.expiredAt&&Number.isFinite(Date.parse(job.expiredAt))?'<time class="job-history-closed-date" datetime="'+escape(job.expiredAt)+'" data-source-language="1" title="'+closedLabel+'" aria-label="'+closedLabel+': '+escape(date(job.expiredAt))+'">'+escape(date(job.expiredAt))+'</time>':'';
+    li.innerHTML='<time class="job-history-date"'+postedAttr+' data-source-language="1">'+escape(date(posted))+'</time><span class="job-history-role">'+escape(job.title)+'</span><div class="job-history-status"><span class="job-history-state'+(closed?' is-closed':'')+'">'+(closed?(chinese?'已关闭':'Closed'):(chinese?'有效':'Active'))+'</span>'+closedDate+'</div><a class="job-history-link" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+(chinese?'原帖 ↗':'Original post ↗')+'</a>';
     ol.append(li);
    }
    return ol;
   }
   function populate(card,group){
    let panel=card.querySelector('.job-history-panel');if(panel)return panel;
-   panel=document.createElement('section');panel.className='job-history-panel';panel.id=panelId(group.owner);panel.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','Listings with the same title');
+   panel=document.createElement('section');panel.className='job-history-panel';panel.id=panelId(card.dataset.id);panel.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','Listings with the same title');
    const context=group.company+' · '+group.region+(group.city?' · '+group.city:'');
    panel.innerHTML='<header class="job-history-heading"><div><h3>Role history</h3><p>'+escape(context)+'</p></div><span>'+group.entries.length+' listings</span></header>';
    panel.append(historyList(group));
@@ -168,5 +188,5 @@
   host.addEventListener('keydown',event=>{if(event.key!=='Escape')return;const target=event.target.closest?.('.job-history-panel,.job-history-toggle');if(!target)return;const card=target.closest('.job');if(card?.querySelector('.job-history-toggle')?.getAttribute('aria-expanded')!=='true')return;event.preventDefault();event.stopImmediatePropagation();set(card,false,{focus:true});},{capture:true,signal:events.signal});
   return {entries:key=>get(key)?.entries||[],historyList:key=>{const group=get(key);return group?historyList(group):null},dispose(){events.abort();opened.clear();},restore(){if(!opened.size||!desktop())return;for(const trigger of host.querySelectorAll('.job-history-toggle')){const card=trigger.closest('.job');if(opened.has(card.dataset.id)&&trigger.getAttribute('aria-expanded')!=='true')set(card,true);}}};
  }
- window.JobRoleHistory={build,button,bind};
+ window.JobRoleHistory={build,lookup,button,bind};
 })();

@@ -16,6 +16,8 @@ on:
       - 'scripts/assert_region_projections.mjs'
       - 'scripts/test_homepage_interaction.mjs'
       - 'scripts/test_guest_market_browser.mjs'
+      - 'scripts/test_saved_filters_browser.cjs'
+      - 'scripts/test_guest_action_resume_browser.cjs'
       - 'scripts/test_citywalk_regions_browser.mjs'
       - 'scripts/public_assets.mjs'
       - 'scripts/test_employer_mode_browser.mjs'
@@ -29,6 +31,8 @@ on:
       - 'market-width.js'
       - 'scripts/test_homepage_interaction.mjs'
       - 'scripts/test_guest_market_browser.mjs'
+      - 'scripts/test_saved_filters_browser.cjs'
+      - 'scripts/test_guest_action_resume_browser.cjs'
       - 'scripts/test_citywalk_regions_browser.mjs'
       - 'scripts/public_assets.mjs'
       - 'calendar-date.js'
@@ -36,6 +40,10 @@ on:
       - 'auth-guest.js'
       - 'auth-login.js'
       - 'workspace.css'
+      - 'workspace.js'
+      - 'job-applications.js'
+      - 'job-applications.css'
+      - 'list-view.js'
       - 'ui-refinement.js'
       - 'cn-city-map.js'
       - 'cn-city-map.css'
@@ -154,5 +162,42 @@ jobs:
         with:
           name: citywalk-regions-browser-evidence
           path: artifacts/citywalk-regions
+          if-no-files-found: ignore
+          retention-days: 7
+
+  saved_views:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Chromium and WebKit test engines
+        run: bash scripts/install_browser_tests.sh chromium webkit
+      - name: Build the deployed browser assets
+        run: node scripts/public_assets.mjs
+      - name: Validate real saved-role city, markets, status, and JD reader reachability
+        run: |
+          PERSONAL_BROWSER=chromium node scripts/test_saved_filters_browser.cjs
+          PERSONAL_BROWSER=webkit node scripts/test_saved_filters_browser.cjs
+      - name: Verify a local provider callback returns to the requested Jobs action
+        run: |
+          PERSONAL_BROWSER=chromium ACTION_EVIDENCE=artifacts/guest-action-resume node scripts/test_guest_action_resume_browser.cjs
+          PERSONAL_BROWSER=webkit ACTION_EVIDENCE=artifacts/guest-action-resume node scripts/test_guest_action_resume_browser.cjs
+      - name: Retain guest action return evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guest-action-return-browser-evidence
+          path: artifacts/guest-action-resume
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Retain synthetic saved-role browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: saved-filters-browser-evidence
+          path: artifacts/saved-filters
           if-no-files-found: ignore
           retention-days: 7
