@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-23T22:02:48.479246+00:00",
+    "checkedAt": "2026-12-24T04:02:58.376972+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-23T22:02:54.239092+00:00",
+    "checkedAt": "2026-12-24T04:03:04.715113+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -16059,5 +16059,29 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQF1SbrOCJQukQ/company-logo_100_100/B4EaE_8pq3GoAM-/0/1792074226665/xeneta_as_logo?e=2147483647&v=beta&t=TQ7hBVXdHnSmsiI4i-1fGjmWo101axPSP3-TdgmviNs",
     "companyUrl": "https://no.linkedin.com/company/xeneta-as",
     "sourceJobId": "4503847442"
+  },
+  "hexaware technologies": {
+    "name": "Hexaware Technologies",
+    "checkedAt": "2026-12-24T04:02:54.015905+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "d46826a5cbae0c2ea2481e80.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQGVuPcKyowdig/company-logo_100_100/company-logo_100_100/0/1719899292683/hexaware_technologies_logo?e=2147483647&v=beta&t=C6onTWOZpH03O6DPnJt357U_5aFd1AaeyWLdFrgcCqo",
+    "companyUrl": "https://www.linkedin.com/company/hexaware-technologies",
+    "sourceJobId": "4504948736"
+  },
+  "埃特博朗咨询(上海)有限公司": {
+    "name": "埃特博朗咨询(上海)有限公司",
+    "checkedAt": "2026-12-24T04:02:55.417497+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/%E5%9F%83%E7%89%B9%E5%8D%9A%E6%9C%97%E5%92%A8%E8%AF%A2-%E4%B8%8A%E6%B5%B7-%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4503863787"
   }
 }
