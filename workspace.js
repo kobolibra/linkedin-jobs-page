@@ -613,7 +613,10 @@
    const title=el('div','njw-page-toolbar'),h=el('h2','',t('Application journey','申请历程')),actions=el('div','njw-page-actions');
    const phone=matchMedia('(max-width:720px)').matches;
    const chosen=journeyView||(phone?'totals':'flow');
-   title.append(h,actions);pageContent.append(title,small(t('Share of ','占 ')+data.total+' '+t('saved roles · Stages you recorded','条收藏职位 · 仅记录的阶段')));
+   const subtitle=small(t('Share of ','占 ')+data.total+' '+t('saved roles · Stages you recorded','条收藏职位 · 仅记录的阶段'));
+   if(phone){title.append(h,actions);pageContent.append(title,subtitle);}else{
+     const copy=el('div','njw-journey-heading');copy.append(h,subtitle);title.append(copy,actions);pageContent.append(title);
+   }
    if(phone){
      h.textContent=t('Stage totals','阶段累计');
      actions.append(button(t('Full flow  ↗','完整流图 ↗'),()=>JobApplications.openFlow(),'njw-text'));
@@ -634,7 +637,9 @@
    const regions=el('div','njw-saved-markets');
    regions.append(el('p','njw-kicker',t('Saved by market','按市场收藏')));
    for(const [code,n] of Object.entries(data.regionCounts))if(n){const pill=el('span','njw-market-total',code==='UNKNOWN'?t('Unknown','未知'):code);pill.dataset.region=code;pill.append(el('strong','',String(n)));regions.append(pill);}
-   pageContent.append(regions,currentStageDetails(data));
+   if(chosen==='flow'&&!phone){
+     const legend=el('div','njw-flow-footer');legend.append(currentStageDetails(data),small(t('Line width shows role count.','线条宽度代表职位数。')));pageContent.append(legend);
+   }else pageContent.append(regions,currentStageDetails(data));
  }
  function dashboard(tab='saved'){
    if(!renderReady)return;
@@ -727,9 +732,9 @@
    body.append(editor);
  }
  function taskList(data){
-   const title=el('div','njw-page-toolbar');title.append(el('h2','',t('Follow-ups','待跟进')),button(t('Outside application  +','站外申请 +'),()=>editTask(),'njw-primary'));pageContent.append(title);
-   pageContent.append(small(t('Personal reminders across all modes. Separate from your application stages.','跨招聘模式的个人待办，独立于申请阶段统计。')));
-   if(!data.length){const empty=el('div','njw-page-empty');const calendar=el('span','njw-empty-icon');icon(calendar,'M3 5h18v16H3z M8 2v6 M16 2v6 M3 10h18 M8 14h2 M14 14h2 M8 17h2');empty.append(calendar,el('h3','',t('Nothing planned yet','尚未安排跟进')),small(t('Choose a saved role or add an application you found elsewhere.','选择一条收藏职位，或添加站外申请。')),button(t('Browse jobs  →','浏览职位 →'),navigateRoles));pageContent.append(empty);}
+   const title=el('div','njw-page-toolbar'),outside=button(t('Outside application','站外申请'),()=>editTask(),'njw-primary njw-followup-cta');icon(outside,'M12 4v16 M4 12h16');outside.append(outside.firstChild);title.append(el('h2','',t('Follow-ups','待跟进')),outside);pageContent.append(title);
+   pageContent.append(small(t('Reminders across all employer modes. Your application stages are tracked separately.','跨所有招聘模式的跟进提醒，申请阶段单独记录。')));
+   if(!data.length){const empty=el('div','njw-page-empty');const calendar=el('span','njw-empty-icon'),browse=button(t('Browse jobs','浏览职位'),navigateRoles,'njw-followup-cta');icon(calendar,'M3 5h18v16H3z M8 2v6 M16 2v6 M3 10h18 M8 14h2 M14 14h2 M8 17h2');icon(browse,'M3 12h17m-7-7 7 7-7 7');browse.append(browse.firstChild);empty.append(calendar,el('h3','',t('Nothing planned yet','尚未安排跟进')),small(t('Choose a saved role or add an application you found elsewhere.','选择一条收藏职位，或添加站外申请。')),browse);pageContent.append(empty);}
    const today=JobDates.key(Date.now());
    let section='';
    for(const r of data.sort((a,b)=>Number(a.done)-Number(b.done)||(a.date||'z').localeCompare(b.date||'z'))){
@@ -745,7 +750,7 @@
    const lists=prefs.snapshot(),savedIds=new Set(lists.favs),states=JobApplications.index(lists.applications);
    const suggested=(listRuntime?.meta||[]).filter(j=>savedIds.has(j.id)&&!data.some(r=>!r.done&&(r.job===j.id||(!r.job&&!r.source&&r.firm===j.comp&&r.title===j.displayTitle))));
    const saved=el('div','njw-page-toolbar njw-divider-heading');saved.append(el('h3','',t('From saved roles','从收藏职位添加')),button(t('View saved  →','查看收藏 →'),()=>dashboard('saved'),'njw-text'));pageContent.append(saved);
-   if(!suggested.length)pageContent.append(small(t('Save a role or add an outside application above.','先收藏职位，或在上方添加站外申请。')));
+   if(!suggested.length)pageContent.append(small(data.length?t('No other saved roles to add.','没有其他可添加跟进的收藏职位。'):t('Saved roles will appear here.','收藏职位将显示在这里。')));
    for(const j of suggested.slice(0,8)){
      const stage=states.get(j.id)?.s||'saved',label=stageText(stage);
      pageContent.append(button('+  '+j.comp+' · '+j.displayTitle+' — '+label,()=>editTask({title:j.displayTitle,firm:j.comp,stage,source:'role',job:j.id}),'njw-result'));

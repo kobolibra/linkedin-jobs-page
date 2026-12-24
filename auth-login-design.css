@@ -116,3 +116,6 @@ body.auth-page{
 .auth-modal.auth-page .auth-footer>a{padding:0}
 .auth-modal.auth-page .auth-note{margin-bottom:0}
 @media(max-width:720px){.auth-modal.auth-page .auth-footer{padding-top:12px;padding-bottom:14px}}
+
+.auth-modal.auth-page .auth-footer>a:first-child:after{content:" ←";margin-left:4px}
+.auth-modal.auth-page .auth-footer>a:last-child:after{content:" ↗";margin-left:5px}

@@ -1079,7 +1079,7 @@ function apply(node){
   let cache=keys.get(node);if(!cache)keys.set(node,cache={});
   if(text&&el.closest("textarea"))continue;
   const src=cache[name]?.value===value?cache[name].src:value;
-  const result=translate(src);
+  const result=text&&el.matches('#company option[value="all"]')?(chinese?'全部机构':'All organizations'):translate(src);
   cache[name]={src,value:result};
   if(result!==value){if(text)node.data=result;else el.setAttribute(name,result)}
  }

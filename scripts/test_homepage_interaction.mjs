@@ -997,9 +997,11 @@ async function boardShortcuts(browser,engine,width){
    await page.waitForFunction(()=>scrollY<2);
   }
   await page.locator('.njw-destinations a[href="#market"]').click();
-  const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
-  await toggle.click();
-  assert.equal(await charts.isVisible(),false);
+  const overview=page.locator('#marketViews button[data-market-view=overview]'),notes=page.locator('#marketViews button[data-market-view=notes]');
+  await notes.click();
+  assert.equal(await notes.getAttribute('aria-selected'),'true');
+  assert.equal(await page.locator('#marketWidthMap').isVisible(),false);
+  await overview.click();assert.equal(await page.locator('#marketWidthMap').isVisible(),true);
   if(width<=720)await page.locator('[data-preset="week"]').click();
   else{
    await page.locator('.njw-find button:last-child').click();
@@ -1037,8 +1039,8 @@ async function boardShortcuts(browser,engine,width){
   await page.evaluate(()=>document.fonts.ready);
   await waitScrollRest(page);
   await page.locator('.njw-destinations a[href="#market"]').click();
-  assert.equal(await charts.isVisible(),false);
-  await toggle.click();
+  await overview.click();assert.equal(await overview.getAttribute('aria-selected'),'true');
+  assert.equal(await notes.getAttribute('aria-selected'),'false');
   await page.waitForSelector('#marketWidthMap[data-empty]');
   // The fragment and fold/expand sequences above exercise real scrolling.
   // Reopening shifts #roles again; end any residual Safari scroll animation
@@ -1175,7 +1177,7 @@ async function rolesPalette(browser,engine,theme){
   const focus=await entry.evaluate(el=>{const c=getComputedStyle(el);return {visible:el.matches(':focus-visible'),style:c.outlineStyle,width:parseFloat(c.outlineWidth),ink:c.outlineColor,face:c.backgroundColor};});
   assert.ok(focus.visible&&focus.style!=='none'&&focus.width>=2&&ratio(focus.ink,focus.face)>=3,'real exclusion field has a contrasting keyboard focus indicator');
   await entry.fill('example filter');await entry.press('Enter');await page.locator('.njw-close').click();
-  assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'false');
+  await page.waitForFunction(()=>document.getElementById('kwToggle').getAttribute('aria-expanded')==='false');assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'false');
   assert.deepEqual(await appearance('#kwToggle'),selection,'applied keywords show as active even after collapse');
   await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
   await page.locator('#roles').screenshot({path:resolve(out,'roles-palette-'+engine+'-'+theme+'.png'),animations:'disabled'});

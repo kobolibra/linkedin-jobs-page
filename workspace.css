@@ -755,3 +755,35 @@ html:not([data-auth-state=guest]) #empty.show{padding-top:113px}
 /* Approved exceptions: retain the original list controls and reader palettes. */
 #roles,.njw-reader{--nj-action:#19345b;--nj-on-action:#fff}
 [data-theme=dark] :is(#roles,.njw-reader){--nj-action:#e8e2d6;--nj-on-action:#132333}
+
+/* Match the reviewed spacing and explanatory footer without mixing application
+   stages and independently synced reminders. */
+#my-jobs .njw-journey-heading{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#my-jobs .njw-journey-heading .njw-muted{margin:0}
+#my-jobs .njw-flow-footer{display:flex;justify-content:space-between;align-items:start;gap:18px;padding-top:14px}
+#my-jobs .njw-flow-footer>.njw-muted{margin:8px 0 0;text-align:right}
+#my-jobs .njw-flow-footer .njw-stage-detail summary{list-style:none}
+#my-jobs .njw-flow-footer .njw-stage-detail summary::-webkit-details-marker{display:none}
+#my-jobs .njw-flow-footer .njw-stage-detail summary:after{content:"⌄";margin-left:10px}
+#my-jobs .njw-flow-footer .njw-stage-detail[open] summary:after{content:"⌃"}
+#my-jobs .njw-followup-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+#my-jobs .njw-followup-cta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#my-jobs .njw-page-empty .njw-followup-cta svg{color:var(--my-blue);width:23px;height:23px}
+#my-jobs[data-tab=task] .njw-divider-heading h3{font-size:14px;font-weight:650}
+.njw-personal-sheet .njw-setting-row:last-child{border-bottom:0}
+.njw-personal-sheet .njw-editor :is(input,select){min-height:46px;box-sizing:border-box}
+.njw-personal-sheet .njw-editor label{margin-bottom:19px}
+.njw-personal-sheet .njw-body:has(>.njw-editor)>.njw-kicker{margin-bottom:17px}
+.njw-personal-sheet .njw-form-actions .njw-primary{min-height:46px}
+@media(min-width:721px){
+ #my-jobs .njw-inline-flow .ap-chart svg{max-height:max(240px,calc(100dvh - 365px))}
+ .njw-personal-sheet:has(.njw-editor) header{padding-top:29px;padding-bottom:19px}
+ .njw-personal-sheet .njw-body:has(>.njw-editor){padding-bottom:16px}
+ .njw-personal-sheet .njw-form-actions{padding-block:18px}
+}
+@media(max-width:720px){
+ .njw-personal-sheet .njw-editor :is(input,select){min-height:44px}
+ .njw-personal-sheet .njw-editor label{margin-bottom:17px}
+ #my-jobs[data-tab=task] .njw-page-empty{min-height:312px}
+ #my-jobs[data-tab=task] .njw-divider-heading{margin-top:16px;margin-bottom:1px}
+}

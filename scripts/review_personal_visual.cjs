@@ -90,7 +90,9 @@ const keys=[],manifest=[];
    // is the actual Jobs destination, not the alert management screen.
    f=await setup();({page,one,tab,show,route,close,shot}=f);await route('roles');
    await one('#search').fill('risk analyst');
-   await page.getByRole('button',{name:language==='zh'?/保存搜索/:/Save search/}).first().click();await one('.njw-check input').waitFor();assert.equal(await one('.njw-check input').isChecked(),false);await shot('save');await close();
+   await page.getByRole('button',{name:language==='zh'?/保存搜索/:/Save search/}).first().click();await one('.njw-check input').waitFor();assert.equal(await one('.njw-check input').isChecked(),false);await shot('save');
+   await one('.njw-check input').setChecked(true);await page.locator('.njw-alert-options input').nth(0).setChecked(true);await page.locator('.njw-alert-options input').nth(1).setChecked(true);
+   await page.screenshot({path:path.join(out,'a'+device+'save-scope.png')});await close();
    // #24 is desktop-only. Real role data, reader, and prefilled linked form.
    if(device==='d'){
      await route('roles');await one('#search').fill('title:"Product Owner, Digital Banking" firm:"Standard Chartered"');
@@ -115,7 +117,7 @@ const keys=[],manifest=[];
    if(!baseline&&device==='m')assert.deepEqual(await page.locator('#my-jobs .njw-stage-bars dd').allTextContents(),['20','15','10','7','4','2','1']);
    await shot('journey');await page.close();
    // #26: settings over Market; original authenticated account name Demo.
-   f=await setup();({page,one,tab,show,route,close,shot}=f);await route('market');
+   f=await setup();({page,one,tab,show,route,close,shot}=f);await page.evaluate(()=>AccountPreferences.flush());await route('market');
    if(!baseline&&device==='m'){await one('.njw-site-menu summary').click();await one('.njw-site-menu button:first-of-type').click();}
    else await one('.account-trigger').click();
    await shot('account');await page.close();
@@ -123,6 +125,6 @@ const keys=[],manifest=[];
    f=await setup(true);({page,one,tab,show,route,close,shot}=f);await page.evaluate(()=>AuthGuest.openMyJobs());await one('.auth-modal[open]').waitFor();await one('#googleLogin[aria-disabled="false"]').waitFor();await shot('sign');
    assert.ok(!f.requests.some(x=>x==='jobs-index.json'||x==='account-sync.js'||x.startsWith('jd-parts/')),'guest requested protected data');await page.close();
   }
-  assert.equal(keys.length,19);fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2));console.log('All '+keys.length+' original image keys rendered.');
+  assert.equal(keys.length,19);fs.writeFileSync(path.join(out,'personal-manifest.json'),JSON.stringify(manifest,null,2));console.log('All '+keys.length+' original image keys rendered.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1});

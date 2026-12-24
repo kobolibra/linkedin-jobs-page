@@ -554,3 +554,4 @@
   #marketCharts #top50Title .heading-detail,#marketCharts #cnCityMapTitle .heading-detail{display:inline;margin-left:2px;font-size:12px}
  }
 }
+@layer components{@media(max-width:720px){#marketCharts #cnCityMapTitle::before{content:none}#marketCharts :is(#top50Title,#cnCityMapTitle) .heading-detail{vertical-align:baseline}}
