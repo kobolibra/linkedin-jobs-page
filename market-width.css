@@ -555,3 +555,11 @@
  }
 }
 @layer components{@media(max-width:720px){#marketCharts #cnCityMapTitle::before{content:none}#marketCharts :is(#top50Title,#cnCityMapTitle) .heading-detail{vertical-align:baseline}}}
+
+/* Preserve the full reviewed heading text, but never let a small subtitle
+   strand its first few words/characters at the end of a mobile headline. */
+@layer components{
+ @media(max-width:720px){
+  #marketCharts :is(#top50Title,#cnCityMapTitle) .heading-detail{display:block;margin:4px 0 0}
+ }
+}

@@ -13,7 +13,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    title:title+' analyst',link:'https://www.linkedin.com/jobs/view/'+(123456789+i),company:'BNY',location:'HK',city:'Hong Kong',
    hasJd:true,firstSeen:new Date(since+(i%2?-1:1)*3600000).toISOString(),jobStatus:i<2?'active':'expired',employerType:'direct_employer'
  }));
- let guest=false,version='a'.repeat(64);
+ let guest=false,version='a'.repeat(64),guestPreferenceReads=0;
  await page.route('**/*',async route=>{
    const req=route.request(),url=new URL(req.url()),p=url.pathname.slice(1)||'index.html';
    if(url.hostname!=='localhost')return route.abort();
@@ -22,6 +22,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    // Simulate a successful provider redirect locally, without starting OAuth.
    if(p==='auth/start/google'){guest=false;return route.fulfill({contentType:'text/html',body:'<!doctype html><script>location.replace("/")</script>'});}
    if(p==='auth/preferences'){
+     if(guest){guestPreferenceReads++;return route.fulfill({status:401,json:{error:'unauthorized'}});}
      if(req.method()==='GET')return route.fulfill({json:{userId:'test',cursor:entries.size,entries:[...entries.values()]}});
      const ops=req.postDataJSON().operations;for(const op of ops)entries.set(op.id,{...op,revision:entries.size+1});
      return route.fulfill({json:{userId:'test',acknowledged:ops.map(o=>o.id)}});
@@ -110,12 +111,20 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  if(width<500){await one('.njw-site-menu summary').click();await one('.njw-site-menu button:first-of-type').click();}else await page.locator('.account-trigger').click();assert.equal(await page.locator('.njw-settings-sheet .njw-setting-row').count(),5);
  if(width<500){assert.equal(await page.locator('#themeToggle').isVisible(),false);await one('.njw-settings-sheet .njw-setting-row:nth-of-type(2)').click();}await one('.njw-settings-sheet .njw-close').click();
  if(width===390){
-   guest=true;await page.goto('http://localhost/?guest=1');await page.waitForFunction(()=>!!window.AuthGuest?.openMyJobs);
+   // The local fixture swaps the authenticated server session without the
+   // real logout UI. Quiesce the old account just as that UI does, instead
+   // of cancelling its in-flight preference request across navigation.
+   async function becomeGuest(){
+     const drained=await page.evaluate(async()=>{const p=window.AccountPreferences;if(!p)return true;const synced=await p.flush();if(!synced||p.pending().length)return false;p.stop();return true;});
+     assert.equal(drained,true,'the old fixture account finishes its sync before being signed out');
+     guest=true;await page.goto('http://localhost/?guest=1');
+   }
+   await becomeGuest();await page.waitForFunction(()=>!!window.AuthGuest?.openMyJobs);
    await page.evaluate(()=>AuthGuest.openMyJobs());await one('.auth-modal[open]').waitFor();assert.match(await one('#authIntro').textContent(),/同步|in sync/);
    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.auth-modal').open);assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-saved')),null);
    await page.evaluate(()=>AuthGuest.openMyJobs());await one('.auth-modal[open]').waitFor();
    guest=false;await page.goto('http://localhost/?member=1');await one('.njw-sections [data-key="saved"][aria-current]').waitFor();assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-saved')),null);
-   guest=true;await page.goto('http://localhost/?guest=1');await page.waitForFunction(()=>!!window.AuthGuest?.openChartScope);
+   await becomeGuest();await page.waitForFunction(()=>!!window.AuthGuest?.openChartScope);
    await page.evaluate(()=>AuthGuest.openChartScope({company:'BNY',region:'HK'}));await one('.auth-modal[open]').waitFor();
    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.auth-modal').open);assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-scope')),null);
    await page.evaluate(()=>AuthGuest.openChartScope({company:'BNY',region:'HK'}));await one('.auth-modal[open]').waitFor();
@@ -124,7 +133,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
 
    const intentKeys=['finance-preview-intent','nj-hero-query','njw-return-saved','njw-return-scope'];
    async function scopeForStandalone(){
-     guest=true;await page.goto('http://localhost/?guest=1');await page.waitForFunction(()=>!!window.AuthGuest?.openChartScope);
+     await becomeGuest();await page.waitForFunction(()=>!!window.AuthGuest?.openChartScope);
      await page.evaluate(()=>AuthGuest.openChartScope({company:'BNY',region:'HK'}));await one('.auth-modal[open]').waitFor();
      assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('njw-return-scope')).company),'BNY');
    }
@@ -154,6 +163,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    await page.waitForFunction(()=>typeof activeRegion!=='undefined'&&activeRegion==='HK'&&document.querySelector('#company').value==='BNY'&&activeOnly);
    await noIntents();
  }
+ assert.equal(guestPreferenceReads,0,'anonymous fixture never requests account preferences');
  assert.deepEqual(errors,[]);console.log('Personal workspace passed',width,zh?'ZH':'EN',dark?'dark':'light');
  await page.close();
  }

@@ -28,7 +28,7 @@ function section(cards,key='2026-10-11',continuation=false) {
   return s;
 }
 function harness(sections=[]) {
-  const c={Set,Map,window:{},CustomEvent:class{},document:{getElementById(){return element();},dispatchEvent(){}},
+  const c={Set,Map,window:{},roleIsSaved:id=>c.favs.has(id),confirmSavedRoleRemoval:(id,title,origin,remove)=>{c.pendingRemoval=remove;},CustomEvent:class{},document:{getElementById(){return element();},dispatchEvent(){}},
     jobsEl:element(),emptyEl:element(),searchEl:element(''),companyEl:element(),ageEl:element(),cityEl:element(),
     favEl:element(),compClear:element(),regionsEl:{querySelectorAll:()=>[]},activeCountEl:element(),activeOnlyEl:element(),
     blocked:new Set(),blockedKw:new Set(),favs:new Set(),daySections:sections,filteredCards:new Set(),
@@ -40,7 +40,7 @@ function harness(sections=[]) {
   vm.createContext(c);vm.runInContext(fs.readFileSync(new URL('../list-query.js',import.meta.url),'utf8'),c);
   const controls=app.slice(app.indexOf('favEl.addEventListener("click"'),app.indexOf('const setRegion='));
   const filtering=app.slice(app.indexOf('function countLoadedActiveJobs(){'),app.indexOf('document.addEventListener("keydown"',app.indexOf('function refreshFavoriteFilterView(){')));
-  const clicks=app.slice(app.indexOf('jobsEl.addEventListener("click",e=>{'),app.indexOf('jobsEl.addEventListener("keydown",e=>',app.indexOf('jobsEl.addEventListener("click",e=>{')));
+  const clicks=app.slice(app.indexOf('function requestListFavorite('),app.indexOf('jobsEl.addEventListener("keydown",e=>',app.indexOf('jobsEl.addEventListener("click",e=>{')));
   vm.runInContext(controls+'\n'+filtering+'\n'+clicks,c);
   return c;
 }
@@ -113,6 +113,9 @@ test('each star click synchronizes both device buttons and the favorite index',(
   for(const b of buttons){assert.equal(b.classList.contains('on'),true);assert.equal(b['aria-pressed'],'true');}
   c.favEl.events.click();assert.equal(c.activeCountEl.textContent,1);
   c.jobsEl.events.click(event);
+  assert.equal(c.favs.has('saved'),true,'pending removal preserves the favorite index');assert.equal(s._favoriteCards.has(a),true);assert.equal(c.activeCountEl.textContent,1);
+  assert.equal(typeof c.pendingRemoval,'function');c.pendingRemoval=null; // cancel
+  c.jobsEl.events.click(event);const accept=c.pendingRemoval;c.pendingRemoval=null;accept();
   assert.equal(c.favs.has('saved'),false);assert.equal(s._favoriteCards.size,0);assert.equal(c.activeCountEl.textContent,0);
   for(const b of buttons){assert.equal(b.classList.contains('on'),false);assert.equal(b['aria-pressed'],'false');}
 });

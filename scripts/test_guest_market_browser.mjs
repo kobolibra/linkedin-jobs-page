@@ -20,7 +20,7 @@ const preview=publicPreviewPayload(previewData(index),index),breadth=windows(ind
 const html=readFileSync(resolve(assets,'index.html'),'utf8').replace(/<link\b[^>]*\brel=["'](?:preconnect|dns-prefetch)["'][^>]*>/gi,'');
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff':'font/woff','.woff2':'font/woff2','.ico':'image/x-icon'};
 const forbidden=/^\/(?:jobs-index\.json|jobs-version\.json|jobs-details\.json|jobs\.json|jd-parts\/|account-sync\.js|auth\/preferences|account-auth\.mjs|worker\.js)/;
-const atlas='/assets/maps/cn-cities.json',results=[];
+const atlas='/assets/maps/cn-cities.json',results=[],searchTips=[];
 const json=body=>new Response(JSON.stringify(body),{headers:{'content-type':'application/json'}});
 const readAsset=async request=>{
  const path=new URL(request.url).pathname;
@@ -76,7 +76,7 @@ async function closeLogin(page,mode='button'){
   assert.equal(await rawIntent(page),null,'dismissal consumes return-market intent');
  }finally{await receipt.dispose()}
 }
-async function mockBrowser(browser,{engine,width}){
+async function mockBrowser(browser,{engine,width,queryOnly=false}){
  const touch=width<721,height=touch?844:960;
  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:'en-GB',timezoneId:'Asia/Shanghai',colorScheme:'light',reducedMotion:'reduce',hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
  await context.addInitScript(()=>{localStorage.setItem('nj-language','en');localStorage.setItem('theme','light');localStorage.setItem('next-journey-charts-folded','1')});
@@ -134,6 +134,75 @@ async function mockBrowser(browser,{engine,width}){
   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.NJWRoute&&!!window.MarketViews&&document.querySelector('#dist svg')&&document.querySelector('#spark svg')&&document.querySelector('#marketWidthDate')?.getAttribute('aria-label'),null,{timeout:30000});
   await page.evaluate(()=>document.fonts.ready);await settle(page);
+  if(queryOnly){
+   const physical=async target=>{await target.scrollIntoViewIfNeeded();await idleScroll(page);if(touch)await target.tap();else await target.click();};
+   const choose=async(help,example)=>{
+    await physical(page.locator(help).first());const tips=page.locator('dialog.njw-modal[open]');await tips.waitFor();
+    assert.equal(await tips.locator('.njw-example').count(),6);
+    await physical(tips.getByRole('button',{name:example,exact:true}));
+    await tips.waitFor({state:'hidden'});
+   };
+   const guestRows=async()=>page.locator('#jobs .job').evaluateAll(rows=>rows.map(r=>r.dataset.id));
+   const intent=()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem('nj-hero-query')||'null'));
+   // The original Market hero help still inserts into its visible editable
+   // field, and submits the identical named intent only upon form activation.
+   await choose('.njw-find .njw-help','risk analyst');
+   assert.equal(await page.locator('.njw-find input').inputValue(),'risk analyst');
+   assert.equal(await modal(page).count(),0);
+   await physical(page.locator('.njw-find button:last-child'));await modal(page).waitFor();
+   assert.equal((await intent())?.q,'risk analyst');await closeLogin(page);
+   assert.equal(await intent(),null);
+   await physical(page.locator('.njw-destinations a[href="#roles"]'));
+   await page.waitForFunction(()=>document.body.dataset.njwRoute==='roles');
+   const before=await guestRows();assert.equal(before.length,12);
+   // Guest preview is a short list, not a member table; avoid the old
+   // misleading Role & institution / Market / Salary / First seen / Actions row.
+   assert.equal(await page.locator('.njw-guest-columns').count(),0);
+   await page.screenshot({path:resolve(out,engine+'-'+width+'-guest-jobs-no-column-header.png'),animations:'disabled'});
+   // Real text insertion (IME/paste-style, without keydown) must gate too.
+   await page.locator('#search').focus();await page.keyboard.insertText('credit risk');
+   await modal(page).waitFor();
+   assert.equal(await page.locator('#search').inputValue(),'credit risk');assert.equal((await intent())?.q,'credit risk');
+   assert.deepEqual(await guestRows(),before);assert.equal(await page.evaluate(()=>listRuntime.view.rows.length),12);
+   await closeLogin(page);assert.equal(await page.locator('#search').inputValue(),'');assert.equal(await intent(),null);
+   // The paste event may carry the complete query rather than InputEvent.data.
+   await page.locator('#search').evaluate(node=>{const clipboard=new DataTransfer();clipboard.setData('text/plain','fixed income');node.dispatchEvent(new ClipboardEvent('paste',{clipboardData:clipboard,bubbles:true,cancelable:true}));});
+   await modal(page).waitFor();assert.equal((await intent())?.q,'fixed income');assert.equal(await page.locator('#search').inputValue(),'fixed income');
+   assert.deepEqual(await guestRows(),before);await closeLogin(page);
+   assert.equal(await page.locator('#search').inputValue(),'');assert.equal(await intent(),null);noGuestData();
+   // Jobs help used to populate the hidden Market field and did nothing.
+   // The current user-visible query opens sign-in without filtering the
+   // fixed sample or making any private request.
+   await choose('#roles .search .njw-help','risk analyst');await modal(page).waitFor();
+   assert.equal(await page.locator('#search').inputValue(),'risk analyst');
+   assert.equal((await intent())?.q,'risk analyst');
+   assert.deepEqual(await guestRows(),before);assert.equal(await page.evaluate(()=>listRuntime.view.rows.length),12);
+   noGuestData();
+   await closeLogin(page,touch?'button':'escape');
+   assert.equal(await intent(),null);assert.equal(await page.locator('#search').inputValue(),'');
+   assert.deepEqual(await guestRows(),before);
+   // A later selection starts a fresh intent; click the actual provider
+   // entry and locally intercept the callback, retaining the same tab.
+   await choose('#roles .search .njw-help','intern*');const dialog=modal(page);await dialog.waitFor();
+   assert.equal(await page.locator('#search').inputValue(),'intern*');assert.equal((await intent())?.q,'intern*');
+   assert.deepEqual(await guestRows(),before);noGuestData();
+   await dialog.locator('#googleLogin[aria-disabled=false]').waitFor({state:'visible'});
+   await dialog.locator('#googleLogin').click();
+   await page.waitForFunction(()=>document.documentElement.dataset.authState==='authenticated'&&typeof renderReady!=='undefined'&&renderReady&&document.body.dataset.njwRoute==='roles'&&document.querySelector('#search')?.value==='intern*'&&listRuntime?.view?.rows?.length<loadedJobs?.length,null,{timeout:30000});
+   assert.deepEqual(signIns,['/auth/start/google','/auth/callback/google']);assert.equal(await intent(),null);
+   assert.ok(memberRequests.includes('/jobs-index.json'));
+   // Signed-in help retains normal live search; no auth modal and each
+   // visible row is drawn from the current matching list, not public sample.
+   await choose('#roles .search .njw-help','risk analyst');
+   await page.waitForFunction(()=>document.querySelector('#search')?.value==='risk analyst'&&listRuntime.view.rows.length<loadedJobs.length);
+   assert.equal(await modal(page).count(),0);
+   await physical(page.locator('.njw-destinations a[href="#market"]'));
+   await choose('.njw-find .njw-help','intern');
+   assert.equal(await page.locator('.njw-find input').inputValue(),'intern');
+   assert.equal(await modal(page).count(),0);noGuestData();
+   const result={engine,width,guestExampleVisible:true,guestHeaderRemoved:true,imePasteGated:true,cancelClears:true,returnedQuery:'intern*',memberExamples:true,privateRequests:0};searchTips.push(result);console.log('GUEST_SEARCH_TIPS_PASS',JSON.stringify(result));
+   return;
+  }
   const initial=await snapshot(page);console.log('GUEST_MARKET_PHASE',engine,width,'static',initial.date);await page.screenshot({path:resolve(out,engine+'-'+width+'-guest-market.png'),fullPage:true,animations:'disabled'});
   assert.equal(initial.guest,'guest');
   assert.ok(await page.locator('#marketCharts').isVisible(),'guest overview ignores stale chart-fold preference');
@@ -286,8 +355,12 @@ async function mockBrowser(browser,{engine,width}){
 assert.equal(preview.jobs.length,12,'fixture uses the shipped fixed public sample');
 for(const [engine,type] of Object.entries({chromium,webkit}).filter(([name])=>(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',').includes(name))){
  const browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
- try{for(const width of (process.env.GUEST_MARKET_WIDTHS||'390,1440').split(',').map(Number))await mockBrowser(browser,{engine,width});}
+ try{for(const width of (process.env.GUEST_MARKET_WIDTHS||'390,1440').split(',').map(Number)){
+  if(!process.env.GUEST_TIPS_ONLY)await mockBrowser(browser,{engine,width});
+  await mockBrowser(browser,{engine,width,queryOnly:true});
+ }}
  finally{await browser.close();}
 }
 writeFileSync(resolve(out,'results.json'),JSON.stringify(results,null,2));
-console.log('Guest market browser passed: '+results.length+' cases.');
+writeFileSync(resolve(out,'search-tips-results.json'),JSON.stringify(searchTips,null,2));
+console.log('Guest market browser passed: '+results.length+' market cases and '+searchTips.length+' search-tip cases.');

@@ -874,6 +874,10 @@ async function mobileDisclosure(browser,engine){
   await save.tap();
   await page.waitForFunction(()=>document.querySelector('.job-action-sheet [data-action=favorite] .job-sheet-label')?.textContent==='Remove saved role');
   await save.tap();
+  const confirmation=page.locator('.njw-role-unsave[open]');
+  await confirmation.waitFor();assert.equal(await save.getAttribute('aria-pressed'),'true');
+  await dismissNative(page,confirmation,()=>confirmation.locator('footer .njw-primary').tap());
+  await page.waitForFunction(()=>document.querySelector('.job-action-sheet [data-action=favorite] .job-sheet-label')?.textContent==='Save role');
   await dismissNative(page,sheet,()=>sheet.locator('.job-sheet-close').tap());
   await sheet.waitFor({state:'hidden'});
   // Cross the mobile breakpoint repeatedly. Check for async page errors
@@ -1062,7 +1066,7 @@ async function boardShortcuts(browser,engine,width){
   }));
   assert.equal(week.total,week.headline);
   assert.ok(week.firstSeen&&week.label.includes(week.total.toLocaleString('zh-CN')));
-  await page.locator('#clearFilters').click();
+  await page.locator('.njw-actions .njw-query-reset').click();
   await waitScrollRest(page);
   assert.equal(await page.locator('#age').inputValue(),'all');
   await page.locator('.njw-destinations a[href="#market"]').click();
@@ -1501,15 +1505,28 @@ async function reviewedJourney(browser,engine,width){
  try{
    const hero=page.locator('.njw-find input');await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
    await page.locator('#empty.show').waitFor();
-   const rail=page.locator('.njw-actions'),save=rail.locator('.njw-save-here'),reset=rail.locator('.njw-query-reset');
-   await save.waitFor();const pair=await rail.locator('.njw-result-controls button').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {name:n.className,x:r.x,y:r.y,width:r.width,height:r.height}}));
+   const rail=page.locator('.njw-actions'),save=rail.locator('.njw-save-here'),reset=rail.locator('.njw-query-reset'),scope=page.locator('#roles .desk-heading #activeOnlyToggle');
+   await save.waitFor();await reset.waitFor();await scope.waitFor();
+   const pair=await rail.locator('.njw-result-controls button').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {name:n.className,x:r.x,y:r.y,width:r.width,height:r.height}}));
    assert.equal(pair.length,2);assert.match(pair[0].name,/njw-query-reset/);assert.match(pair[1].name,/njw-save-here/);
-   assert.ok(Math.abs(pair[0].y-pair[1].y)<1&&pair[0].x+pair[0].width<=pair[1].x,'Reset and Save search share the same ordered action row');
+   assert.ok(Math.abs(pair[0].y-pair[1].y)<1&&pair[0].x+pair[0].width<=pair[1].x,'Reset and Save search stay together below the toolbar');
+   assert.equal(await page.locator('#roles .desk-heading #clearFilters').isVisible(),false,'no duplicate Reset in heading while searching');
+   assert.equal(await scope.isVisible(),true,'Active-only remains available in the heading while searching');
    assert.equal(await page.locator('#roles .njw-save-here').count(),0);
+   assert.match(await rail.locator('.njw-chip[data-filter-key=q]').textContent(),/zzzz-unmatched-phrase/);
    await save.scrollIntoViewIfNeeded();await waitScrollRest(page);await save.click();
    await page.locator('.njw-modal[open]').waitFor();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
    await page.locator('#empty button').filter({hasText:/Clear search|清除搜索词/}).click();assert.equal(await page.locator('#search').inputValue(),'');
    await rail.waitFor({state:'hidden'});assert.equal(await rail.isVisible(),false,'no empty action row when there is nothing to reset or save');
+   await page.locator('#regions .seg[data-region=CN]').click();await scope.click();
+   await page.locator('#search').fill('title:analyst');const queryChip=rail.locator('.njw-chip[data-filter-key=q]');await queryChip.waitFor({state:'visible'});
+   assert.equal(await scope.isVisible(),true);assert.match(await queryChip.textContent(),/title:analyst/);
+   await queryChip.click();await page.waitForFunction(()=>document.getElementById('search').value===''&&activeRegion==='CN'&&activeOnly);
+   assert.match(await rail.locator('.njw-chip[data-filter-key=region]').textContent(),/CN/);
+   await reset.waitFor();await save.waitFor();assert.equal(await page.locator('#roles .desk-heading #clearFilters').isVisible(),false);
+   const remainingPair=await rail.locator('.njw-result-controls button').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return [r.left,r.right,r.top]}));
+   assert.equal(remainingPair.length,2);assert.ok(Math.abs(remainingPair[0][2]-remainingPair[1][2])<1&&remainingPair[0][1]<=remainingPair[1][0],'Reset stays beside Save when keyword is removed but other filters remain');await reset.click();
+   await page.waitForFunction(()=>activeRegion==='all'&&!activeOnly&&!document.getElementById('search').value);
    await page.locator('#search').fill('title:"');await page.waitForFunction(()=>document.getElementById('search').getAttribute('aria-invalid')==='true');
    assert.ok(await reset.isVisible());assert.equal(await save.isVisible(),false,'invalid search can reset but cannot be saved');
    await reset.click();await page.waitForFunction(()=>document.getElementById('search').value==='');await rail.waitFor({state:'hidden'});assert.equal(await rail.isVisible(),false);

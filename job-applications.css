@@ -477,3 +477,44 @@
 .application-editor.is-modal .ap-stage-note{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:10px}
 .application-editor.is-modal .ap-current-label{color:var(--ink-soft);font-size:12px;font-weight:550}
 .application-editor.is-modal .ap-steps button{color:var(--ink);font-size:13px}
+
+@layer components {
+ /* Keep the full flow at a readable physical scale. Large/dense charts use
+    the chart's own scroll viewport, never compress the whole SVG to fit
+    a short window or create horizontal document overflow. */
+ .application-journey .ap-flow-pan{flex:none;margin:5px 0 3px;color:var(--ap-figure-secondary);font:500 11px/1.4 var(--sans,system-ui)}
+ .application-journey .ap-flow-pan[hidden]{display:none}
+ dialog.application-journey[open]:has(.ap-chart>svg) .ap-chart{
+   display:flex;flex-direction:column;align-items:flex-start;justify-content:safe center;
+   overflow:auto;overscroll-behavior:contain;min-height:0;touch-action:pan-x pan-y;
+ }
+ dialog.application-journey[open] .ap-chart>svg{
+   flex:none;width:100%;min-width:var(--ap-reading-width,0px);height:auto;max-width:none;max-height:none;
+ }
+ .application-journey .ap-chart:focus-visible{outline:2px solid var(--h-accent, currentColor);outline-offset:-2px}
+ @media(pointer:coarse) {
+   .application-journey .ap-flow-pan{font-size:11px;margin:2px 0}
+ }
+ /* The approved mobile stage totals remain the first view. When users open
+    the full flow, keep their real orientation, readable labels and native
+    horizontal gestures. Physical landscape naturally gains the wider space. */
+ @media(pointer:coarse) and (orientation:portrait) {
+  dialog.application-journey[open]:has(.ap-chart>svg){
+   inset:0;margin:auto;transform:none;
+   width:calc(100dvw - 12px);height:calc(100dvh - 12px);
+   padding:14px 14px 12px;gap:7px;
+  }
+  dialog.application-journey:has(.ap-chart>svg) .ap-journey-head{
+   grid-template-columns:minmax(0,1fr) 44px;gap:12px;padding-bottom:14px;
+  }
+  dialog.application-journey:has(.ap-chart>svg) .ap-journey-head h2{font-size:23px;line-height:1.16}
+  dialog.application-journey:has(.ap-chart>svg) .ap-kpis{
+   grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  }
+  dialog.application-journey:has(.ap-chart>svg) .ap-kpis dt{font-size:10px;white-space:normal;overflow-wrap:anywhere}
+  dialog.application-journey:has(.ap-chart>svg) .ap-kpis dd{font-size:22px}
+  dialog.application-journey:has(.ap-chart>svg) .ap-close{grid-column:2;grid-row:1}
+  dialog.application-journey:has(.ap-chart>svg) .ap-legend{font-size:10px;gap:7px 14px;padding:8px 0 6px}
+  dialog.application-journey:has(.ap-chart>svg) :is(footer,.ap-accessible-data){font-size:10px;line-height:1.45}
+ }
+}

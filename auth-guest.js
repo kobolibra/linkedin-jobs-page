@@ -5,14 +5,25 @@
  const intentKey='finance-preview-intent',stateKey='finance-preview-state',viewKey='njw-return-market-view';
  const chartViews=['overview','top','city','notes'];
  function remember(){try{sessionStorage.setItem(stateKey,JSON.stringify({scroll:scrollY,region:document.querySelector('#regions .seg.active')?.dataset.region||'all',at:Date.now()}));}catch{}}
- function rememberIntent(kind='browse',card){remember();try{sessionStorage.setItem(intentKey,JSON.stringify({action:kind,id:card?.dataset.id||'',title:card?.querySelector('.job-title')?.textContent||'',region:card?.dataset.region||document.querySelector('#regions .seg.active')?.dataset.region||'ALL',at:Date.now()}));}catch{}}
+ function rememberIntent(kind='browse',card){remember();try{
+  const route=document.body?.dataset?.njwRoute==='roles'?'roles':'market',region=document.querySelector('#regions .seg.active')?.dataset.region||'all';
+  const filters=route==='roles'?{region,city:document.getElementById('city')?.value||'all',company:document.getElementById('company')?.value||'all',age:document.getElementById('age')?.value||'all',activeOnly:document.getElementById('activeOnlyToggle')?.getAttribute?.('aria-pressed')==='true'}:undefined;
+  sessionStorage.setItem(intentKey,JSON.stringify({action:kind,id:card?.dataset.id||'',title:card?.querySelector('.job-title')?.textContent||'',region:card?.dataset.region||region,route,filters,at:Date.now()}));
+ }catch{}}
  async function open(kind,card){if(kind!=='chart-view')try{sessionStorage.removeItem(viewKey)}catch{}if(kind==='chart-scope'||kind==='chart-view'){remember();try{sessionStorage.removeItem(intentKey)}catch{}}else rememberIntent(kind,card);if(!('HTMLDialogElement' in window)){location.assign(loginUrl);return;}try{if(!loginLoading)loginLoading=prepareLogin();await loginLoading;if(!loginDialog.open){loginDialog.showModal();loginDialog.querySelector('#signInTitle')?.focus({preventScroll:true});window.getSelection?.()?.removeAllRanges();}}catch{loginLoading=null;location.assign(loginUrl);}}
  async function prepareLogin(){
   const styleReady=new Promise((resolve,reject)=>{const link=document.createElement('link');link.rel='stylesheet';link.href='/auth-login-design.css?v=review-fidelity-3';link.onload=resolve;link.onerror=reject;document.head.append(link);});
   const [response]=await Promise.all([fetch(loginUrl,{credentials:'same-origin',cache:'no-store'}),styleReady]);if(!response.ok)throw Error('login unavailable');
   const page=new DOMParser().parseFromString(await response.text(),'text/html');page.querySelector('.auth-tools')?.remove();const dialog=document.createElement('dialog');dialog.className='auth-page auth-modal';dialog.setAttribute('aria-labelledby','signInTitle');page.querySelector('#signInTitle')?.setAttribute('tabindex','-1');
   for(const selector of ['.auth-header','.auth-layout','.auth-footer']){const node=page.querySelector(selector);if(!node)throw Error('login unavailable');dialog.append(document.importNode(node,true));}
-  function forget(){try{for(const k of [intentKey,'nj-hero-query','njw-return-saved','njw-return-scope',viewKey])sessionStorage.removeItem(k);}catch{}}
+  function forget(){try{
+   // A chosen Jobs search example is visible behind the login dialog but
+   // never applied to the guest sample. Clear this transient value on cancel.
+   const pending=JSON.parse(sessionStorage.getItem('nj-hero-query')||'null'),field=document.getElementById('search');
+   if(pending?.q&&field?.value===pending.q)field.value='';
+  }catch{}try{
+   for(const k of [intentKey,'nj-hero-query','njw-return-saved','njw-return-scope',viewKey])sessionStorage.removeItem(k);
+  }catch{}}
   function dismiss(){forget();dialog.close();}
   const close=document.createElement('button');close.type='button';close.className='auth-modal-close';close.setAttribute('aria-label','Close sign-in');close.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg>';close.onclick=dismiss;dialog.append(close);dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();});dialog.addEventListener('cancel',forget);dialog.addEventListener('close',()=>{if(!dialog.open)forget();});const back=dialog.querySelector('.auth-footer a[href="/"]');if(back)back.onclick=event=>{event.preventDefault();dismiss();};document.body.append(dialog);loginDialog=dialog;
   const script=document.createElement('script');script.src='/auth-login.js?v=guest-market-1';await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;document.body.append(script);});
@@ -85,6 +96,23 @@
 
   const gate=document.createElement('section');gate.className='auth-guest-gate';gate.setAttribute('aria-label','Full collection');gate.innerHTML='<div class="preview-skeleton" aria-hidden="true"></div><strong>Explore the full job directory</strong><a class="auth-guest-access" href="'+loginUrl+'"><span>Sign in to access all roles</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>';gate.querySelector('a').onclick=entry;document.querySelector('.content-row')?.after(gate);
   document.addEventListener('keydown',e=>{if(e.target.id==='search'&&(e.key.length===1||e.key==='Enter')){e.preventDefault();e.stopImmediatePropagation();open('search');}},true);
+  // Text insertion through an IME, paste, or an accessibility input method
+  // need not emit keydown. Intercept it before the app's input listener can
+  // filter the anonymous sample, and keep the exact intended query for login.
+  function gateSearchInput(e){
+   if(e.target.id!=='search')return;
+   e.preventDefault();e.stopImmediatePropagation();
+   const field=e.target;
+   try{
+    const pending=JSON.parse(sessionStorage.getItem('nj-hero-query')||'null');
+    const inserted=e.type==='paste'?e.clipboardData?.getData('text/plain'):e.type==='beforeinput'?(e.data??e.dataTransfer?.getData('text/plain')):field.value;
+    const q=(pending?.q||inserted||'').trim().slice(0,180);
+    field.value=q;
+    if(q)sessionStorage.setItem('nj-hero-query',JSON.stringify({q,at:Date.now()}));
+   }catch{field.value='';}
+   open('search');
+  }
+  for(const type of ['paste','beforeinput','input'])document.addEventListener(type,gateSearchInput,true);
   document.addEventListener('click',e=>{const target=e.target.closest('.star,.ban,.job-title,.job-jd-toggle,.job-jd summary,.job-jd-analytics,.job-sub-link,#favToggle,#kwToggle,#search');if(!target)return;e.preventDefault();e.stopImmediatePropagation();const kind=target.matches('.star,#favToggle')?'save':target.matches('.ban,#kwToggle')?'block':target.matches('.job-sub-link,#search')?'search':'details';open(kind,target.closest('.job'));},true);
  }
  window.AuthGuest={install,count,openCharts,coverPlot,openChartScope(candidate){
