@@ -1,5 +1,5 @@
 /* Server-only per-item synchronization. Tombstones prevent deleted items returning. */
-const KINDS=new Set(['favs','blocked','blockedKw','reads','applications','favoriteTypes']);
+const KINDS=new Set(['favs','blocked','blockedKw','reads','applications','favoriteTypes','workspace']);
 // Immutable, account-private stage events fit the existing per-item sync protocol.
 export function validApplicationItem(item){
  try{const e=JSON.parse(item),stages=['applied','contact','first','second','final','offer'];

@@ -1,0 +1,16 @@
+name: Workspace browser checks
+on:
+  push:
+    branches: [review/nj-workspace-dec24]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - run: NODE_PATH="$RUNNER_TEMP/qa/node_modules" node scripts/check-workspace.cjs

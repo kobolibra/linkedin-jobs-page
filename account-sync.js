@@ -1,6 +1,6 @@
 /* Account-scoped cache + durable per-operation outbox; never upload entire lists. */
 (()=>{
- const kinds=['favs','blocked','blockedKw','reads','applications','favoriteTypes'],parse=(s,fallback)=>{try{return JSON.parse(s)||fallback;}catch{return fallback;}};
+ const kinds=['favs','blocked','blockedKw','reads','applications','favoriteTypes','workspace'],parse=(s,fallback)=>{try{return JSON.parse(s)||fallback;}catch{return fallback;}};
  const keyOf=(kind,item)=>JSON.stringify([kind,item]);
  function storedJobKey(item){
   const text=item.trim();
@@ -19,7 +19,7 @@
   constructor({user,api,status,expired}){
    this.user=user;this.api=api;this.status=status;this.expired=expired;this.prefix='lj-account-v2:'+user.id+':';this.rows=new Map();this.jobReplacements=new Map();this.cursor=0;this.memory=new Map();this.last='';this.stopped=false;this.busy=null;
    this.readCache();
-   try{const owner=localStorage.getItem('lj-legacy-owner');if(!owner){const legacy={};for(const kind of kinds)legacy[kind]=parse(localStorage.getItem(kind),[]);localStorage.setItem(this.prefix+'legacy',JSON.stringify(legacy));localStorage.setItem('lj-legacy-owner',user.id);}}catch{this.status('浏览器存储不可用，当前更改请保持页面打开直至同步');}
+   try{const owner=localStorage.getItem('lj-legacy-owner');if(!owner){const legacy={};for(const kind of kinds)if(kind!=="workspace")legacy[kind]=parse(localStorage.getItem(kind),[]);localStorage.setItem(this.prefix+'legacy',JSON.stringify(legacy));localStorage.setItem('lj-legacy-owner',user.id);}}catch{this.status('浏览器存储不可用，当前更改请保持页面打开直至同步');}
    addEventListener('storage',e=>{if(e.key?.startsWith(this.prefix)){this.readCache();this.emit();this.schedule();}});
    addEventListener('online',()=>this.schedule(0));addEventListener('focus',()=>this.schedule(0));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')this.schedule(0);});
    this.interval=setInterval(()=>{if(document.visibilityState==='visible')this.schedule(0);},60000);
@@ -97,6 +97,7 @@
    const knownFavorites=new Set();
    for(const row of [...this.rows.values(),...operations])if(row.kind==='favs')knownFavorites.add(this.jobKey(row.item));
    for(const kind of kinds){
+    if(kind==='workspace')continue;
     if(kind==='favs'&&!importFavorites)continue;
     for(let item of legacy[kind]||[]){
      if(typeof item!=='string')continue;

@@ -10,7 +10,7 @@ export const PUBLIC_FILES = [
   'site.webmanifest', 'favicon.ico', 'apple-touch-icon.png', 'index.html', '_headers', 'jobs-index.json', 'jobs-version.json', 'company-logos.json',
   'cn-city-map.js', 'cn-city-map.css', 'market-width.js', 'market-width.css', 'assets/maps/cn-cities.json', 'assets/maps/NOTICE.txt',
   'calendar-date.js', 'employer-mode.js', 'job-store.js', 'list-query.js', 'list-view.js', 'job-applications.js', 'job-applications.css',
-  'app.js', 'company-insight.js', 'company-logos.js', 'editorial-mapping.js',
+  'workspace.js', 'workspace.css', 'app.js', 'company-insight.js', 'company-logos.js', 'editorial-mapping.js',
   'guestbook.js', 'row-fixes.js', 'row-hover.js', 'salary-display.js', 'top30-layout.js',
   'ui-refinement.js', 'visitor-count.js', 'layout-fixes.css', 'styles-company.css',
   'styles-list.css', 'styles-refinement.css', 'styles.css', 'next-journey-masthead.css', 'home.css',
