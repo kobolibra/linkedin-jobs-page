@@ -10,7 +10,25 @@
   const filters=route==='roles'?{region,city:document.getElementById('city')?.value||'all',company:document.getElementById('company')?.value||'all',age:document.getElementById('age')?.value||'all',activeOnly:document.getElementById('activeOnlyToggle')?.getAttribute?.('aria-pressed')==='true'}:undefined;
   sessionStorage.setItem(intentKey,JSON.stringify({action:kind,id:card?.dataset.id||'',title:card?.querySelector('.job-title')?.textContent||'',region:card?.dataset.region||region,route,filters,at:Date.now()}));
  }catch{}}
- async function open(kind,card){if(kind!=='chart-view')try{sessionStorage.removeItem(viewKey)}catch{}if(kind==='chart-scope'||kind==='chart-view'){remember();try{sessionStorage.removeItem(intentKey)}catch{}}else rememberIntent(kind,card);if(!('HTMLDialogElement' in window)){location.assign(loginUrl);return;}try{if(!loginLoading)loginLoading=prepareLogin();await loginLoading;if(!loginDialog.open){loginDialog.showModal();loginDialog.querySelector('#signInTitle')?.focus({preventScroll:true});window.getSelection?.()?.removeAllRanges();}}catch{loginLoading=null;location.assign(loginUrl);}}
+ function describeReturn(kind){
+  const intro=loginDialog.querySelector('#authIntro');
+  if(!intro||loginDialog.querySelector('#continueBrowsing:not([hidden])'))return;
+  const zh=document.documentElement.lang.startsWith('zh'),n=typeof listRuntime==='undefined'?0:listRuntime?.meta?.length;
+  const preview=n?(zh?'当前预览共 '+n+' 个职位。':'You’re previewing '+n+' roles. '):'';
+  const destinations={
+   'my-jobs':['Open My Jobs and keep saved roles and follow-ups in sync.','进入我的求职，同步收藏和跟进记录。'],
+   'chart-view':['Return to the selected market view.','返回所选市场图表。'],
+   'chart-scope':['See all jobs in the selected market scope.','查看所选范围内的全部职位。'],
+   details:['Return to this role in Jobs.','返回职位列表中的这条职位。'],
+   save:['Return to Jobs and access your saved roles.','返回职位列表，使用收藏功能。'],
+   block:['Return to Jobs to manage exclusions.','返回职位列表，管理屏蔽规则。']
+  };
+  let fromHero=false;
+  try{fromHero=!!sessionStorage.getItem('nj-hero-query');}catch{}
+  const copy=destinations[kind];
+  intro.textContent=copy?copy[zh?1:0]:fromHero||kind==='search'||document.body.dataset.njwRoute==='roles'?preview+(zh?'登录后返回职位列表，搜索全部职位。':'Sign in to return to Jobs and search the full list.'):(zh?'登录后返回市场概览，查看完整职位数据。':'Sign in for full access and return to the market.');
+ }
+ async function open(kind,card){if(kind!=='chart-view')try{sessionStorage.removeItem(viewKey)}catch{}if(kind==='chart-scope'||kind==='chart-view'){remember();try{sessionStorage.removeItem(intentKey)}catch{}}else rememberIntent(kind,card);if(!('HTMLDialogElement' in window)){location.assign(loginUrl);return;}try{if(!loginLoading)loginLoading=prepareLogin();await loginLoading;describeReturn(kind);if(!loginDialog.open){loginDialog.showModal();loginDialog.querySelector('#signInTitle')?.focus({preventScroll:true});window.getSelection?.()?.removeAllRanges();}}catch{loginLoading=null;location.assign(loginUrl);}}
  async function prepareLogin(){
   const styleReady=new Promise((resolve,reject)=>{const link=document.createElement('link');link.rel='stylesheet';link.href='/auth-login-design.css?v=review-fidelity-3';link.onload=resolve;link.onerror=reject;document.head.append(link);});
   const [response]=await Promise.all([fetch(loginUrl,{credentials:'same-origin',cache:'no-store'}),styleReady]);if(!response.ok)throw Error('login unavailable');

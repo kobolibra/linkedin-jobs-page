@@ -63,13 +63,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  const q='#my-jobs .njw-page-body article';const count=()=>page.locator(q+' .njw-result').count();
  assert.equal(await count(),1);
  async function options(h,c){
-   await page.locator(q+' .njw-group').last().locator('button').nth(1).click();
+   await page.locator(q+' .njw-card-actions').first().locator('button').nth(1).click();
    const checks=page.locator('.njw-alert-options input');await checks.nth(0).setChecked(h);await checks.nth(1).setChecked(c);await one('.njw-modal footer .njw-primary').click();
  }
  await options(true,false);assert.equal(await count(),2);
  await options(false,true);assert.equal(await count(),2);
  await options(true,true);assert.equal(await count(),4);
- await page.locator(q+' .njw-group').first().locator('button').click();assert.equal(await count(),0);
+ await page.locator(q+' .njw-group:not(.njw-card-actions)').first().locator('button').click();assert.equal(await count(),0);
  assert.equal(await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).find(r=>r.type==='search').since),since);
  await options(false,false);assert.equal(await count(),0);
  await options(true,true);assert.equal(await count(),0);
@@ -83,15 +83,20 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));await tab('search');
    assert.equal(await count(),2);
    assert.deepEqual((await page.locator(q+' .njw-result').allTextContents()).map(x=>x.match(/Late [BC]/)?.[0]).sort(),['Late B','Late C']);
-   await page.locator(q+' .njw-group').first().locator('button').click();assert.equal(await count(),0);
+   await page.locator(q+' .njw-group:not(.njw-card-actions)').first().locator('button').click();assert.equal(await count(),0);
  }
- await page.locator(q+' .njw-group').last().locator('button').nth(1).click();
+ await page.locator(q+' .njw-card-actions').first().locator('button').nth(1).click();
  await one('.njw-check input').setChecked(false);await one('.njw-modal footer .njw-primary').click();assert.equal(await count(),0);
  assert.equal(await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).filter(r=>r.type==='alertSeen').length),0);
- await page.locator(q+' .njw-group').last().locator('button').nth(1).click();
+ await page.locator(q+' .njw-card-actions').first().locator('button').nth(1).click();
  await one('.njw-check input').setChecked(true);await page.locator('.njw-alert-options input').nth(0).setChecked(true);await page.locator('.njw-alert-options input').nth(1).setChecked(true);
  await one('.njw-modal footer .njw-primary').click();assert.equal(await count(),width===320?6:4);
  await close();await page.evaluate(()=>{let all=AccountPreferences.snapshot().workspace.map(JSON.parse);let r=all.find(r=>r.id==='scoped-test');r.filter.activeOnly=true;AccountPreferences.set('workspace',JSON.stringify(all.map(v=>JSON.stringify(v))));window.dispatchEvent(new Event('njw-open-my-jobs'));});await tab('search');assert.equal(await count(),width===320?4:2);
+ assert.match(await one('.njw-scope-markets').textContent(),/CN \d+.*HK \d+.*SG \d+/);
+ await page.locator(q+' .njw-card-actions').first().locator('button').nth(1).click();
+ const closed=page.locator('.njw-alert-options input').nth(1);
+ assert.equal(await closed.isDisabled(),true);assert.equal(await closed.isChecked(),false);
+ await one('.njw-modal .njw-close').click();
  if(width===1440){
  async function replaceFilter(patch){
    await close();await page.evaluate(patch=>{const rows=AccountPreferences.snapshot().workspace.map(JSON.parse);let r=rows.find(r=>r.id==='scoped-test');Object.assign(r.filter,patch);AccountPreferences.set('workspace',JSON.stringify(rows.map(v=>JSON.stringify(v))));window.dispatchEvent(new Event('njw-open-my-jobs'));},patch);await tab('search');

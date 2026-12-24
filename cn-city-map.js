@@ -491,7 +491,9 @@
       visit.type='button';visit.dataset.sourceLanguage='';visit.onclick=()=>goRoles();
       head.append(visit);
       const firmCount=number(s.companies.get(id)?.size||0),share=s.mapped?pct(count/s.mapped):'—';
-      const meta=html('p','cn-map-summary-meta',english?firmCount+' institutions  ·  '+share+' of mapped roles':firmCount+' 家机构  ·  占已定位职位 '+share);
+      const ratio=number(count)+' / '+number(s.mapped);
+      const meta=html('p','cn-map-summary-meta',english?ratio+' mapped roles ('+share+') · '+firmCount+' institutions':ratio+' 条已定位职位（'+share+'） · '+firmCount+' 家机构');
+      meta.style?.setProperty?.('--mapped-share',s.mapped?100*count/s.mapped+'%':'0%');
       meta.dataset.sourceLanguage='';
       const extra=html('details','cn-map-extra');extra.append(html('summary','',english?'City details':'城市统计明细'));
       const facts=html('dl','cn-map-detail-facts');

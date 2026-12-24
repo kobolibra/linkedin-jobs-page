@@ -733,18 +733,12 @@ async function mobileDisclosure(browser,engine){
    return Math.max(...rows.map(r=>r.delta??0));
   };
   const offsets=[];
-  for(const w of [320,360,390,430,480,481,720])offsets.push(await measure(w));
+  for(const w of [320,360,390,430,480,481,720,740,760])offsets.push(await measure(w));
   await measure(width);
-  const angle=()=>toggle.evaluate(el=>getComputedStyle(el,'::before').transform);
-  const closed=await angle();
-  await toggle.tap();
-  const body=card.locator('.job-jd-text[data-loaded="true"]');
-  await body.waitFor();
-  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-  assert.notEqual(await angle(),closed,'chevron rotates with the disclosure');
-  await measure(width);
-  assert.ok(await body.evaluate(el=>el.getBoundingClientRect().width>=el.parentElement.clientWidth-2),'body spans the metadata grid');
-  assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'12px');
+  const reader=page.locator('.njw-reader[open]');
+  const body=reader.locator('.job-jd-text[data-loaded="true"]');
+  const action=reader.locator('.njw-analyze');
+  assert.equal(await reader.count(),0);
   // The JD control is a single triangle in the row's market ink: no text
   // label, and a different ink from the muted city beside it.
   const metadataType=()=>card.evaluate(el=>{
@@ -760,34 +754,30 @@ async function mobileDisclosure(browser,engine){
    assert.match(type.glyph,/svg/,where+' JD control draws its triangle glyph');
   };
   assertTriangle(await metadataType(),'mobile');
-  const action=card.locator('.job-jd-analytics');
-  assert.equal(await action.count(),1);
-  assert.ok(await action.isVisible());
   for(const lang of ['en','zh','en']){
-   const control=page.locator('#language');
    if((await page.locator('html').getAttribute('lang')).split('-')[0]!==lang)await switchLanguage(page);
-   for(const w of [320,390,430]){
+   await toggle.tap();await body.waitFor();
+   assert.match(new URL(page.url()).hash,/^#roles\/read\/ln%3A4444304387$/);
+   assert.equal(await action.count(),1);
+   assert.equal(await card.locator('.job-jd-text').isVisible(),false);
+   assert.match(await action.textContent(),lang==='en'?/^Analyze$/:/[\p{Script=Han}]/u);
+   for(const w of [320,390,430,740]){
     await measure(w);
-    const alignment=await action.evaluate(el=>{
-     const row=el.closest('.job'),range=document.createRange();
-     range.selectNodeContents(el);
-     const text=range.getBoundingClientRect(),button=el.getBoundingClientRect();
-     const description=row.querySelector('.job-jd-text').getBoundingClientRect();
-     const metadata=row.querySelector('.job-jd-toggle').getBoundingClientRect();
-     return {leftDelta:text.left-description.left, metadataGap:button.top-metadata.bottom,
-      proseGap:description.top-button.bottom,height:button.height,text:el.textContent.trim()};
-    });
-    assert.ok(Math.abs(alignment.leftDelta)<=1&&alignment.metadataGap>=0&&alignment.proseGap>=0&&alignment.height>=38,
-     engine+' '+w+' '+lang+' keeps Analyze aligned with and above the JD: '+JSON.stringify(alignment));
-    assert.match(alignment.text,lang==='en'?/^Analyze$/:/[\p{Script=Han}]/u);
+    const frame=await reader.boundingBox();
+    assert.ok(frame.x===0&&frame.y===0&&frame.width===w&&frame.height===900);
+    const boxes=await reader.locator('footer > *').evaluateAll(items=>items.map(el=>{
+      const r=el.getBoundingClientRect();return [r.x,r.right,r.y,r.height,el.scrollWidth-el.clientWidth];
+    }));
+    assert.equal(boxes.length,4);
+    boxes.forEach(([x,right,y,h,overflow],i)=>assert.ok(x>=0&&right<=w&&h>=44&&overflow<=1&&y===boxes[0][2]&&(!i||x>=boxes[i-1][1]),JSON.stringify(boxes)));
+    assert.ok(await body.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=15&&el.scrollWidth<=el.clientWidth+1));
    }
+   await measure(width);
+   await reader.screenshot({path:resolve(out,'jd-open-'+engine+'-'+lang+'.png'),animations:'disabled'});
+   await reader.locator('.njw-close').tap();await reader.waitFor({state:'hidden'});
+   await page.waitForFunction(()=>!history.state?.njwReader);
   }
-  await measure(width);
   assert.equal(await card.locator('.salary-ref-mobile').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
-  assert.deepEqual(await body.evaluate(el=>{
-   const c=getComputedStyle(el);return [c.backgroundColor,c.borderTopWidth,c.borderLeftWidth,c.padding,c.color,c.lineHeight];
-  }),['rgba(0, 0, 0, 0)','0px','0px','0px','rgb(68, 68, 68)','18px'],'original unframed prose on phones');
-
   const historyCard=page.locator('.job[data-id="ln:4444304388"]');
   const pay=historyCard.locator('button.salary-ref-mobile');
   const payPanel=historyCard.locator('.salary-history-panel');
@@ -808,12 +798,13 @@ async function mobileDisclosure(browser,engine){
   await measure(320);
   await page.evaluate(()=>document.body.classList.remove('compact'));
   await measure(width);
-  await card.screenshot({path:resolve(out,'jd-open-'+engine+'.png'),animations:'disabled'});
+  await toggle.tap();await body.waitFor();
   await page.setViewportSize({width:768,height:600});
   await settle(page);
-  await card.locator('details[open] summary').waitFor();
+  await card.locator('details summary').waitFor();
+  assert.ok((await reader.boundingBox()).width<768);
   assertTriangle(await metadataType(),'desktop');
-  assert.equal(await body.evaluate(el=>getComputedStyle(el).fontSize),'12px');
+  await reader.locator('.njw-close').click();await reader.waitFor({state:'hidden'});
   const wrapped=await page.locator('.job[data-id="ln:4444304390"]').evaluate(row=>{
    const title=row.querySelector('.job-title').getBoundingClientRect();
    return {height:title.height,gap:row.querySelector('.job-sub').getBoundingClientRect().top-title.bottom};
@@ -821,8 +812,7 @@ async function mobileDisclosure(browser,engine){
   assert.ok(wrapped.height>32&&wrapped.gap>=5,'company follows both lines of the tablet title: '+JSON.stringify(wrapped));
   await page.setViewportSize({width:844,height:390});
   await settle(page);
-  await card.locator('details[open] summary').waitFor();
-  await card.locator('.job-jd-analytics').waitFor();
+  await card.locator('details summary').waitFor();
   const closedRow=page.locator('.job.expired').first();
   await closedRow.hover();
   const dateCheck=await closedRow.evaluate(el=>{
@@ -835,7 +825,7 @@ async function mobileDisclosure(browser,engine){
   assert.ok(dateCheck,'hover actions leave the closing date readable and right-aligned');
   await page.setViewportSize({width,height:844});
   await toggle.waitFor();
-  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+  await toggle.tap();await body.waitFor();
   assert.match(await body.innerText(),/Institutional client services/);
   await page.route('**/api/role-intelligence/analyze',route=>route.fulfill({json:{analysis:{
    taxonomyVersion:'ri-8.2.0',model:'gemini-3.5-flash-lite',claims:[
@@ -849,16 +839,16 @@ async function mobileDisclosure(browser,engine){
   const request=page.waitForRequest(r=>r.url().endsWith('/api/role-intelligence/analyze'));
   await action.tap();
   assert.deepEqual((await request).postDataJSON(),{jobId:await card.getAttribute('data-id')});
-  const brief=card.locator('.ri');
+  const brief=reader.locator('.ri');
   await brief.waitFor();
   for(const label of ['Role overview','Business line','Core function','Key responsibilities','Team management','Career value','Role risks'])assert.ok((await brief.innerText()).includes(label),label);
   assert.ok(await brief.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
-  await card.locator('.ri-value summary').tap();
-  await card.locator('.ri-value blockquote').waitFor();
-  assert.match(await card.locator('.ri-value blockquote').innerText(),/custody settlement/);
+  await reader.locator('.ri-value summary').tap();
+  await reader.locator('.ri-value blockquote').waitFor();
+  assert.match(await reader.locator('.ri-value blockquote').innerText(),/custody settlement/);
   await checkRoleAnalysisGrid(page,brief,engine,width);
-  assert.ok(await card.evaluate(c=>c.querySelector('.ri').getBoundingClientRect().bottom<=c.querySelector('.job-jd-text').getBoundingClientRect().top));
-  await toggle.tap();
+  assert.ok(await reader.evaluate(c=>c.querySelector('.ri').getBoundingClientRect().bottom<=c.querySelector('.job-jd-text').getBoundingClientRect().top));
+  await reader.locator('.njw-close').tap();
   await action.waitFor({state:'hidden'});
   await body.waitFor({state:'hidden'});
   // Exercise the restored mobile sheet without the provider. Keyboard opening
@@ -1343,7 +1333,7 @@ async function localizedSavedAndExclusions(browser,engine){
   assert.equal(await summary.textContent(),'1 listing · Saved roles');
   await saveList.click();
   await kw.click();
-  assert.match(await page.locator('.njw-modal[data-scene=rules] .njw-body').innerText(),/whole words: intern does not hide international.*intern\*/);
+  assert.match(await page.locator('.njw-modal[data-scene=rules] .njw-body').innerText(),/whole English words.*Hides Intern only.*Keeps Internship and International.*intern\*.*Hides Intern, Internship and International/s);
   const field=page.locator('.njw-rule-form input');
   await field.fill('hideable');await field.press('Enter');
   await page.waitForFunction(()=>listRuntime.view.rows.length===1&&!document.querySelector('#jobs .job-title').textContent.includes('Hideable'));
@@ -1399,14 +1389,17 @@ async function localizedSupportPages(browser,engine){
    for(const dark of [false,true]){
     if((await page.locator('html').getAttribute('data-theme')==='dark')!==dark)
      await toolButton('#aboutThemeToggle');
-    assert.equal(await page.locator('.about-primary-link').getAttribute('href'),'/#roles');
+    assert.equal(await page.locator('.about-primary-link').count(),0);
+    assert.equal(await page.locator('.about-boundaries span').count(),3);
     assert.equal(await page.locator('.reader-back').getAttribute('href'),'/#roles');
     const metrics=await page.evaluate(()=>{
      const rgb=s=>s.match(/[0-9.]+/g).slice(0,3).map(Number);
      const lum=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
        .reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
-     const c=getComputedStyle(document.querySelector('.about-primary-link'));
-     const pair=[lum(rgb(c.color)),lum(rgb(c.backgroundColor))].sort((a,b)=>b-a);
+     const c=getComputedStyle(document.querySelector('.reader-back'));
+     const swatch=document.createElement('div');swatch.style.background='var(--reader-bg,var(--bg))';document.body.append(swatch);
+     const background=getComputedStyle(swatch).backgroundColor;swatch.remove();
+     const pair=[lum(rgb(c.color)),lum(rgb(background))].sort((a,b)=>b-a);
      return {ratio:(pair[0]+.05)/(pair[1]+.05),overflow:document.documentElement.scrollWidth-innerWidth,
       menu:[...document.querySelectorAll('.about-header-nav .nav-control')].map(n=>[n.getBoundingClientRect().height,n.scrollWidth-n.clientWidth])};
     });
@@ -1508,6 +1501,8 @@ async function reviewedJourney(browser,engine,width){
    const rail=page.locator('.njw-actions'),save=rail.locator('.njw-save-here'),reset=rail.locator('.njw-query-reset'),scope=page.locator('#roles .desk-heading #activeOnlyToggle');
    await save.waitFor();await reset.waitFor();await scope.waitFor();
    const pair=await rail.locator('.njw-result-controls button').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {name:n.className,x:r.x,y:r.y,width:r.width,height:r.height}}));
+   const chip=await rail.locator('[data-filter-key=q]').boundingBox();
+   assert.ok(Math.abs(chip.y+chip.height/2-pair[0].y-pair[0].height/2)<1&&chip.x+chip.width<=pair[0].x);
    assert.equal(pair.length,2);assert.match(pair[0].name,/njw-query-reset/);assert.match(pair[1].name,/njw-save-here/);
    assert.ok(Math.abs(pair[0].y-pair[1].y)<1&&pair[0].x+pair[0].width<=pair[1].x,'Reset and Save search stay together below the toolbar');
    assert.equal(await page.locator('#roles .desk-heading #clearFilters').isVisible(),false,'no duplicate Reset in heading while searching');

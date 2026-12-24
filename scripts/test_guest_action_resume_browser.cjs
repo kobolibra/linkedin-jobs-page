@@ -68,8 +68,7 @@ const today=new Date().toISOString(),fixtureJobs=[
       await page.waitForFunction(()=>activeRegion==='HK'&&document.querySelector('#company').value==='BNY'&&document.querySelector('#age').value==='0-6');
       if(action==='search')await page.waitForFunction(()=>document.activeElement===document.querySelector('#search'));
       if(action==='details'){
-       if(width>720)await page.locator('.njw-reader[open] .job-jd-text[data-loaded="true"]').waitFor();
-       else{await card.locator('.job-jd-toggle[aria-expanded="true"]').waitFor();await card.locator('.job-jd-text[data-loaded="true"]').waitFor();}
+       await page.locator('.njw-reader[open] .job-jd-text[data-loaded="true"]').waitFor();
       }
       if(action==='save')await page.waitForFunction(id=>AccountPreferences.snapshot().favs.includes(id),id);
       if(action==='block')await page.waitForFunction(()=>document.activeElement?.matches('.ban,.job-more-mobile,.job-title'));

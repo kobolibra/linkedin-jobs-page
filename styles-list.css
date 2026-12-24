@@ -84,7 +84,7 @@ select.ctrl.on { border-color:var(--gold);background-color:var(--accent-soft);co
 .day-date { font-family:var(--serif);font-optical-sizing:auto;font-size:19px;font-weight:700;color:var(--navy);letter-spacing:-.025em; }
 .day-meta { font-size:11px;color:var(--ink-faint);font-family:var(--mono);font-variant-numeric:tabular-nums;margin-left:auto; }
 /* Match the job card’s right content edge: region tag above and closed-date label below. */
-@media (min-width:721px) { .day-head { padding-inline-end:var(--s2); } }
+@media (min-width:761px) { .day-head { padding-inline-end:var(--s2); } }
 .day-new { font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);border:1px solid var(--gold);border-radius:3px;padding:2px 7px;font-weight:700; }
 [data-theme="dark"] .day-new { color:var(--gold); }
 
@@ -257,7 +257,7 @@ body.compact .day-head { padding-bottom:6px; }
 }
 
 /* ---------- Mobile（报头与统计区的移动端规则统一在 styles.css）---------- */
-@media (max-width:720px) {
+@media (max-width:760px) {
   .toolbar { padding:var(--s2) 0; }
   .search { flex:1 1 100%;min-width:0; }
   .search .s-key { display:none; }
@@ -408,17 +408,17 @@ body.compact .day-head { padding-bottom:6px; }
 .day[data-day-continuation="1"][data-filter-head="true"] { margin-top:var(--s7); }
 body.compact .day[data-day-continuation="1"] { margin-top:0; }
 body.compact .day[data-day-continuation="1"][data-filter-head="true"] { margin-top:var(--s5); }
-@media (max-width:720px) {
+@media (max-width:760px) {
   .day[data-day-continuation="1"] { margin-top:0; }
   .day[data-day-continuation="1"][data-filter-head="true"] { margin-top:var(--s6); }
   body.compact .day[data-day-continuation="1"][data-filter-head="true"] { margin-top:var(--s5); }
 }
 
 /* Final post-Top-30 rhythm: the list stylesheet loads after styles.css, so keep the toolbar gap here. */
-@media (min-width:721px){
+@media (min-width:761px){
   .toolbar{margin-top:0 ;}
 }
-@media (max-width:720px){
+@media (max-width:760px){
   .toolbar{margin-top:8px ;}
 }
 
@@ -439,7 +439,7 @@ body.compact .day[data-day-continuation="1"][data-filter-head="true"] { margin-t
   font-size:10px; letter-spacing:.01em; white-space:nowrap;
 }
 .status-expired-company { position:absolute;inset-inline-end:8px;top:41px;margin:0;z-index:2; }
-@media (max-width:720px) {
+@media (max-width:760px) {
   .status-expired { height:17px; padding:0 5px; font-size:9px; }
   .status-expired-company { display:none; }
   .job.expired .job-title { text-decoration-thickness:1px; }

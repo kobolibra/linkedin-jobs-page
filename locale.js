@@ -221,6 +221,15 @@ Reconnect to sync changes before signing out.|尚有更改未同步，请恢复�
 Sign-out failed. Check your connection and try again.|退出失败，请检查网络后重试
 Could not load your account or page. Check your connection and try again.|账号或页面加载失败，请检查网络后重试。
 Reload|重新加载
+Reload messages|重新加载留言
+Account|账号
+Saved roles, hidden organizations, excluded keywords, read status and application history are stored in your site account and synced across devices signed into that account. Saved searches, in-site alerts, followed firms, external applications and notes also sync. Alerts are in-site only. Avoid sensitive details in notes.|收藏、屏蔽机构与关键词、已读状态、申请历史、已存搜索、站内提醒、关注机构、站外申请及备注随同一账号跨设备同步。提醒仅在站内显示，备注请勿填写敏感信息。
+This device|本机
+Theme and display density stay on this device.|主题与显示密度只保存在本机。
+Offline|离线
+Your browser automatically syncs pending changes when it reconnects.|恢复连接后，浏览器自动同步待提交的更改。
+First sync|首次同步
+Existing local records are imported once into the first account that uses sync. Accounts stay separate.|原有本地记录只导入首个使用同步的账号一次，各账号数据相互独立。
 No exclusions yet. Add a title word or phrase.|暂无屏蔽词。可添加职位名称中的词或短语。
 Remove keyword|移除屏蔽词
 Unblock|取消屏蔽

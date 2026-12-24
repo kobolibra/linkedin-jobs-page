@@ -1546,7 +1546,7 @@ async function renderJobScope(raw,mode){
     orderedGroups.forEach(([key,g])=>{for(let i=0;i<g.items.length;i+=120)renderGroups.push([key,{label:g.label,items:g.items.slice(i,i+120),continuation:i>0}]);});
     let roleHistoryIndex=null;
     const roleHistoryGroup=job=>{
-      if(document.documentElement.dataset.authState==='guest'||!window.JobRoleHistory||!matchMedia('(min-width:721px)').matches)return null;
+      if(document.documentElement.dataset.authState==='guest'||!window.JobRoleHistory||!matchMedia('(min-width:761px)').matches)return null;
       roleHistoryIndex??=JobRoleHistory.build(data,{company:j=>canonicalCompany(j.company),region:j=>norm(j.location),city:cityOf,id:j=>jobId(j.link)});
       return JobRoleHistory.lookup(roleHistoryIndex,jobId(job.link));
     };
@@ -1817,7 +1817,7 @@ document.addEventListener("keydown",e=>{
 });
 const totop=document.getElementById("totop");
 // Keep the bottom utilities out of the way as the filters enter the viewport.
-const phoneList=matchMedia("(max-width:720px)");
+const phoneList=matchMedia("(max-width:760px)");
 const rolesBar=document.getElementById("roles");
 let cornerFrame=0;
 function syncCornerSpace(){
@@ -1845,7 +1845,7 @@ totop.addEventListener("click",()=>{
 // A single delegated gesture handler keeps large lists inexpensive.
 (() => {
   let gesture=null, suppressUntil=0, swipedCard=null, sheet=null, selected=null, returnFocus=null,confirmBlock=false;
-  const mobile=()=>window.matchMedia('(max-width:720px)').matches;
+  const mobile=()=>window.matchMedia('(max-width:760px)').matches;
   const refresh=()=>{
     if(!selected||!sheet)return;
     const favorite=favs.has(selected.dataset.id), hidden=blocked.has(selected.dataset.comp);

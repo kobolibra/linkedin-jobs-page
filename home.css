@@ -980,7 +980,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #jobs .job-company-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #jobs .job .closed-date{font:500 11.5px/18px var(--sans);font-variant-numeric:tabular-nums;color:var(--desk-meta);white-space:nowrap;text-align:right}
 #jobs .job-jd-row>.closed-date{display:none}
-@media(min-width:721px){
+@media(min-width:761px){
   /* Let the title rewrap when the salary column arrives. WebKit can
      otherwise keep a single-line track beneath a two-line title. */
   #jobs .job{grid-template-rows:max-content auto}
@@ -1065,7 +1065,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #roles .search{width:100%;min-width:0}
   #roles .city-filter.on{min-width:86px;width:86px;max-width:86px;flex-basis:86px}
 }
-@media(min-width:721px) and (max-width:1139px){
+@media(min-width:761px) and (max-width:1139px){
   #roles .toolbar-inner{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
   #roles .search,#roles .segmented{grid-column:span 3}
   #roles .seg{flex:1}
@@ -1074,7 +1074,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   #roles .comp-group select{width:100%;max-width:none}
   #roles .pill{justify-content:center}
 }
-@media(max-width:720px){
+@media(max-width:760px){
   #roles{position:sticky;top:0;padding:7px 0;--control-height:40px}
   /* The listing scope remains beside the count. Reset belongs to the summary. */
   #roles .desk-heading{
@@ -1195,10 +1195,10 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 /* Phones: the city select shares the segments' box. Its negative margin
    reached for a taller touch area without the matching height, so its label
    sat 3px above CN / HK / SG. Grow it symmetrically to the strip's height. */
-@media (max-width:720px){
+@media (max-width:760px){
   #roles #regions .city-filter{font-size:13px}
 }
-@media (max-width:720px) and (pointer:coarse){
+@media (max-width:760px) and (pointer:coarse){
   #roles #regions .city-filter{align-self:stretch;height:auto;min-height:42px;margin:-4px 0}
 }
 /* Phones: let the closed-row tint breathe past the logo and the date.

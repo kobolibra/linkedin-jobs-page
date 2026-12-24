@@ -236,9 +236,10 @@
   for(const button of group.children)button.children[1].textContent=stageLabel(button.dataset.stage);
   for(const button of editor.querySelectorAll('[data-stage]')){const current=button.dataset.stage===state.s;button.setAttribute('aria-pressed',String(current));button.classList.toggle('is-recorded',state.p.includes(button.dataset.stage));}
   const last=state.p.at(-1);editor.querySelector('.ap-stage-note').textContent=terminal(state.s)?stageLabel(state.s)+(last?both(' after '+labels[last],' · '+stageLabel(last)+'之后'):both(' before a recorded application',' · 尚未记录投递')):state.s==='saved'?l('Saved · Not yet applied'):stageLabel(state.s)+(state.t?' · '+window.JobDates.fullDay(state.t):'');
+  if(state.t&&(terminal(state.s)||state.s==='saved'))editor.querySelector('.ap-stage-note').append(' · '+window.JobDates.fullDay(state.t));
   const currentLabel=document.createElement('span');currentLabel.className='ap-current-label';currentLabel.textContent=both('Current','当前');editor.querySelector('.ap-stage-note').append(currentLabel);
   editor.querySelector('.ap-reset').disabled=state.s==='saved';
-  editor.querySelector('.ap-reset-note').textContent=document.documentElement.lang.startsWith('zh')?'重置会清除当前历程路径，保留阶段历史。':'Reset clears this role’s current journey path. Its stage history is kept.';
+  editor.querySelector('.ap-reset-note').textContent=document.documentElement.lang.startsWith('zh')?'重置回「已收藏」，清除当前路径，保留阶段历史。':'Reset returns this role to Saved and clears its current path. Stage history is kept.';
   const entries=(preferences.snapshot().applications||[]).map(s=>{try{return JSON.parse(s);}catch{return null;}}).filter(e=>valid(e)&&e.j===selected.dataset.id).sort((a,b)=>b.t-a.t||b.id.localeCompare(a.id));
   const history=editor.querySelector('.ap-history-list');history.replaceChildren();for(const entry of entries){const li=document.createElement('li'),label=document.createElement('span'),time=document.createElement('time');label.textContent=stageLabel(entry.s);time.dateTime=new Date(entry.t).toISOString();time.textContent=window.JobDates.formatStamp(entry.t);li.append(label,time);history.append(li);}editor.querySelector('.ap-history').hidden=!entries.length;
  }

@@ -1,7 +1,7 @@
 /* Align closed-date badges only while their rows are near the viewport.
    Measuring offscreen rows defeats content-visibility and blocks list input. */
 (() => {
-  const desktop = window.matchMedia('(min-width:721px)');
+  const desktop = window.matchMedia('(min-width:761px)');
   const visible = new Set();
   const observed = new WeakSet();
   let queued = false;
