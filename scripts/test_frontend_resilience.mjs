@@ -249,7 +249,7 @@ test('New Postings stacks each day by market in the same sand/sage/terracotta pa
 test('masthead and summary labels use natural case, while geography acronyms remain intact',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const css=readFileSync(new URL('../next-journey-masthead.css',import.meta.url),'utf8');
- for(const label of ['The Hiring Landscape','Market Coverage','The Landscape in Numbers','Active Roles','Institutions','Last Updated','Visits']){
+ for(const label of ['The Hiring Landscape','By market','The Landscape in Numbers','Active Roles','Institutions','Last Updated','Visits']){
   assert.ok(html.includes(label),'missing case-correct label: '+label);
  }
  assert.match(html,/class="nj-source">Source <span aria-hidden="true">\/<\/span> LinkedIn<\/span>/);

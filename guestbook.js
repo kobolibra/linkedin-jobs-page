@@ -96,12 +96,60 @@
     .gb-close { width:36px; height:36px; }
     .gb-replies { margin-left:4px; padding-left:8px; }
   }
+  /* Scene 30, original approved form geometry: 510 × 542 desktop;
+     mobile full-width sheet, naturally scrollable for real message lists. */
+  .gb-overlay{
+    --gb-paper:#fff;--gb-ink:#132944;--gb-muted:#516176;
+    --gb-line:#c7cdd2;--gb-accent:#334eac;--gb-tint:#e9eef9;
+    --gb-on-accent:#fff; background:rgba(29,43,64,.32);backdrop-filter:blur(3px)
+  }
+  [data-theme="dark"] .gb-overlay{
+    --gb-paper:#1a2b3a;--gb-ink:#f0f4f8;--gb-muted:#afbdce;
+    --gb-line:#516579;--gb-accent:#bad6eb;--gb-tint:#263b53;--gb-on-accent:#132333
+  }
+  .gb-modal{max-width:510px;border:0;background:var(--gb-paper);color:var(--gb-ink);box-shadow:none;border-radius:12px}
+  .gb-head{padding:25px 30px 17px;border:0;align-items:center}
+  .gb-head h2:focus{outline:none}
+  .gb-head h2{font:400 29px/1.25 var(--h-serif,var(--serif));color:var(--gb-ink);letter-spacing:-.035em}
+  .gb-modal .gb-close{height:36px;width:36px;color:var(--gb-ink);margin-right:-8px;border-radius:6px;font-size:25px;font-weight:300}
+  .gb-modal button:focus-visible{outline-color:var(--gb-accent)}
+  .gb-body{padding:0 30px 28px;scrollbar-gutter:auto}
+  .gb-notice{background:var(--gb-tint);border:0;border-radius:6px;margin:0 0 21px;padding:18px 17px;color:var(--gb-muted);font:400 13px/1.55 var(--sans)}
+  .gb-notice strong{color:var(--gb-ink);font:650 14px/1.4 var(--sans);margin-bottom:6px}
+  .gb-label{margin:0 0 7px;color:var(--gb-ink);font:600 13px/1.35 var(--sans)}
+  .gb-name,.gb-text{border-color:var(--gb-line);background:var(--gb-paper);border-radius:5px;color:var(--gb-ink);font:400 13px/1.5 var(--sans);padding:11px 12px}
+  .gb-name{height:44px;margin-bottom:20px}
+  .gb-text{min-height:74px;height:74px;resize:vertical;padding-top:25px}
+  .gb-modal :is(.gb-name,.gb-text)::placeholder{color:var(--gb-muted)}
+  .gb-modal :is(.gb-name,.gb-text):focus-visible{outline-color:var(--gb-accent)}
+  .gb-actions{margin-top:20px}
+  .gb-count{font:400 13px/1.5 var(--sans);color:var(--gb-muted)}
+  .gb-modal .gb-submit{min-height:44px;padding:0 17px;background:var(--gb-accent);color:var(--gb-on-accent);font-weight:550}
+  .gb-form{margin-bottom:20px}
+  .gb-list{border-top:1px solid var(--gb-line);padding-top:7px}
+  .gb-state{text-align:left;padding:14px 0 0;color:var(--gb-muted);font-size:13px}
+  @media(max-width:480px){
+    .gb-overlay{padding:0}
+    .gb-modal{max-width:none;border-radius:20px 20px 0 0;max-height:94dvh}
+    .gb-modal::before{width:42px;height:4px;margin:12px auto 0;background:var(--gb-line)}
+    .gb-head{padding:14px 20px 16px}
+    .gb-head h2{font-size:26px}
+    .gb-body{padding:0 20px 26px}
+    .gb-notice{padding:17.5px 17px;margin:0 0 17px}
+    .gb-name,.gb-text{font-size:16px}
+    .gb-name{margin-bottom:17px}
+    .gb-actions{margin-top:17px}
+    .gb-modal .gb-submit{min-height:46px}
+    .gb-form{margin-bottom:17px}
+    .gb-state{padding:10px 0 0}
+  }
   @media (prefers-reduced-motion:reduce){
     .gb-overlay,.gb-modal,.gb-toast { transition:none; }
     .gb-like.pop svg { animation:none; }
   }
   [data-theme="dark"] .gb-toast { background:var(--gold); color:var(--navy); }
   }
+  @layer utilities { .gb-modal #gbTitle[tabindex="-1"]:focus-visible { outline:none; } }
   `;
   const style = document.createElement("style");
   style.textContent = css;
@@ -115,13 +163,13 @@
   overlay.inert = true;
   overlay.innerHTML =
     '<div class="gb-modal" role="dialog" aria-modal="true" aria-labelledby="gbTitle" aria-describedby="gbNotice">' +
-      '<div class="gb-head"><div><h2 id="gbTitle">留言板</h2></div>' +
+      '<div class="gb-head"><div><h2 id="gbTitle" tabindex="-1">留言板</h2></div>' +
         '<button class="gb-close" id="gbClose" type="button" aria-label="关闭">&times;</button></div>' +
       '<div class="gb-body">' +
         '<div class="gb-notice" id="gbNotice"><strong>Public discussion</strong><span>Everyone can read these messages. Leave out contact details and other personal information.</span></div>' +
         '<form class="gb-form" id="gbForm">' +
-          '<label for="gbName" class="gb-label">Name · optional</label><input class="gb-name" id="gbName" type="text" aria-label="留言昵称" placeholder="昵称（可空）" maxlength="40" autocomplete="off" />' +
-          '<label for="gbText" class="gb-label">Message</label><textarea class="gb-text" id="gbText" aria-label="留言内容" placeholder="写点什么…（最多 500 字）" maxlength="500"></textarea>' +
+          '<label for="gbName" class="gb-label">Name · optional</label><input class="gb-name" id="gbName" type="text" aria-label="留言昵称" placeholder="Anonymous" maxlength="40" autocomplete="off" />' +
+          '<label for="gbText" class="gb-label">Message</label><textarea class="gb-text" id="gbText" aria-label="留言内容" placeholder="Write your feedback" maxlength="500"></textarea>' +
           '<div class="gb-actions"><span class="gb-count" id="gbCount">0 / 500</span><button type="submit" class="gb-submit" id="gbSubmit">Post publicly</button></div>' +
         '</form>' +
         '<div class="gb-list" id="gbList" role="log" aria-live="polite"><div class="gb-state">留言加载中…</div></div>' +
@@ -337,14 +385,14 @@
     if (overlay.classList.contains("open")) return;
     previousOverflow = document.body.style.overflow;
     previousGutter = document.documentElement.style.scrollbarGutter;
-    document.documentElement.style.scrollbarGutter = "stable";
+    document.documentElement.style.scrollbarGutter = "auto";
     overlay.inert = false;
     overlay.classList.add("open");
     document.body.style.overflow = "hidden";
     if (loaded) { if (renderedMessages !== JSON.stringify(messages) && !replyOpen) render({ preserveFocus:true }); markSeen(); }
     else listEl.innerHTML = '<div class="gb-state">留言加载中…</div>';
     load({ markSeen: true });
-    closeEl.focus({ preventScroll:true });
+    titleEl.focus({ preventScroll:true });
   }
   function closeModal() {
     overlay.inert = true; overlay.classList.remove("open");
@@ -389,7 +437,7 @@
     const focusable = Array.from(overlay.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), a[href]')).filter(el => el.getClientRects().length);
     if (!focusable.length) return;
     const first = focusable[0], last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === titleEl)) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && overlay.classList.contains("open")) closeModal(); });

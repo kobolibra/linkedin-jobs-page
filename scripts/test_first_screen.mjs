@@ -9,6 +9,7 @@ import {brotliDecompressSync} from 'node:zlib';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const index = read('index.html'), about = read('about.html'), styles = read('styles.css'), home = read('home.css');
+const workspace=read('workspace.css'), wiring=read('workspace.js');
 const app = read('app.js'), headers = read('_headers'), build = read('scripts/build_brand_serif.py');
 
 const faces = [...styles.matchAll(/@font-face\{([^}]*)\}/g)].map(m => m[1])
@@ -137,7 +138,7 @@ test('the reader\'s theme is applied before first paint and the browser chrome f
   assert.match(headers, /\/assets\/fonts\/next-journey-serif-\*\n\s+Cache-Control: public, max-age=31536000, immutable/);
 });
 
-test('the numbers are a four-column ledger; provenance is a footnote, the folio titles the ledger', () => {
+test('one active total above market rows, three secondary metrics, and a source timestamp not a fourth column', () => {
   const stats = index.slice(index.indexOf('<div class="stats'), index.indexOf('<p class="nj-numbers-foot'));
   assert.deepEqual([...stats.matchAll(/<div class="stat ([^"]+)">/g)].map(m => m[1].split(' ').pop()), ['stat-postings', 'stat-orgs', 'stat-week', 'stat-age']);
   assert.doesNotMatch(index, /stat-meta-group|stat-status|class="stat-meta"/, 'freshness and visits no longer sit in a fifth, different column');
@@ -150,6 +151,10 @@ test('the numbers are a four-column ledger; provenance is a footnote, the folio 
   assert.ok(folio.indexOf('nj-data-intro') >= 0 && folio.indexOf('nj-data-intro') < folio.indexOf('nj-browse-roles'), 'the ledger title leads the folio');
   assert.doesNotMatch(folio, /nj-source/);
   const band = home.slice(home.indexOf('/* ---------- Metric band'), home.indexOf('/* ---------- Figure frame'));
+  assert.match(workspace, /#market>\.stats\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(workspace, /#market \.stats>\.stat\.stat-postings\{display:none\}/);
+  assert.match(index, /id="nj-coverage-total"/);
+  assert.ok(wiring.includes("$('.nj-market-panel').append($('.nj-numbers-foot'))"),'provenance belongs to coverage, not the ledger');
   assert.match(band, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\);/);
   // The ledger stays in the quiet fine-line system the owner chose ("Make metric divider quiet").
   assert.doesNotMatch(band, /border-top:1px solid var\(--h-ink\)/);
@@ -160,27 +165,26 @@ test('the numbers are a four-column ledger; provenance is a footnote, the folio 
   assert.match(app, /\(change>0\?'\+':'\\u2212'\)/);
 });
 
-test('the hero and folio use compact coverage columns independently of the ledger', () => {
-  const grid = home.slice(home.indexOf('/* ---------- First-screen grid'), home.indexOf('/* ---------- Metric band'));
-  assert.match(grid, /--nj-measure:min\(1280px,calc\(100vw - 80px\)\);/);
-  assert.match(grid, /--nj-title-fs:clamp\(48px,calc\(25\.6px \+ \.0673 \* var\(--nj-measure\)\),98px\);/);
-  assert.match(grid, /@media \(min-width:1000px\)\{\s*\.nj-hero-grid,\.nj-hero-grid\[class\],\.nj-masthead-folio\{grid-template-columns:minmax\(0,56fr\) minmax\(240px,44fr\)\}/);
-  // The panel's foot padding puts the statement's last baseline on the headline's.
-  assert.match(grid, /padding-bottom:calc\(var\(--nj-hero-foot\) \+ var\(--nj-title-fs\) \* \.1395 - var\(--nj-statement-fs\) \* var\(--nj-statement-foot\)\)/);
-  for (const [lh, foot] of [...grid.matchAll(/--nj-statement-lh:([\d.]+);--nj-statement-foot:([\d.]+)/g)].map(m => [+m[1], +m[2]])) {
-    assert.ok(Math.abs((lh + 0.335 - 1.036) / 2 - foot) < 1e-4, `baseline offset ${foot} matches line-height ${lh}`);
-  }
+test('the hero keeps the approved owner copy and puts search, not a second all-jobs footer, under it', () => {
+  const hero=index.slice(index.indexOf('<div class="nj-hero-left">'),index.indexOf('<aside class="nj-market-panel"'));
+  assert.match(hero, /The Hiring Landscape/);
+  assert.match(hero, /Where finance<br><em>is hiring<\/em>/);
+  assert.ok(hero.includes('<span>Watch the market.</span><span>Glean signal from the noise.</span><span>Find your next move.</span>'));
+  assert.match(wiring,/['"]\.nj-hero-left['"]\)\.append\(form\)/);
+  assert.match(workspace, /\.nj-masthead-top>\.nj-masthead-folio\{display:none\}/);
+  // 1,360px including two 40px gutters yields the agreed 1,280px data measure.
+  assert.match(workspace, /\.shell\{max-width:1360px;[^}]*padding-inline:40px/);
+  assert.match(workspace, /#market \.nj-hero-grid\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,\.92fr\)/);
 });
 
-test('phones keep all three shortcuts and the data, with the tagline omitted', () => {
-  const list = index.match(/<div class="nj-market-list">([\s\S]*?)<\/div>/)?.[1] || '';
-  assert.deepEqual([...list.matchAll(/class="nj-market-row" data-region="(\w+)"/g)].map(m => m[1]), ['CN', 'HK', 'SG']);
-  const panel = index.slice(index.indexOf('<aside class="nj-market-panel"'), index.indexOf('</aside>'));
-  assert.ok(panel.indexOf('nj-market-list') < panel.indexOf('nj-market-statement'), 'DOM order is unchanged; CSS moves the statement');
-  assert.ok(panel.includes('<span>Watch the market.</span><span>Glean signal from the noise.</span><span>Find your next move.</span>'));
-  const phone = home.slice(home.indexOf('First screen · phones'));
-  assert.match(phone, /@media \(max-width:760px\)\{/);
-  assert.match(phone, /\.nj-market-panel \.nj-market-statement\{order:-1;/);
-  assert.match(phone, /\.nj-market-list\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
-  assert.match(index, /<a class="nj-browse-roles" href="#roles">Browse all roles <span aria-hidden="true">↓<\/span><\/a>/);
+test('phone keeps the headline and tagline, search, three vertical coverage rows, and the three-metric ledger', () => {
+  const list=index.match(/<div class="nj-market-list"[^>]*>([\s\S]*?)<\/div>/)?.[1]||'';
+  assert.deepEqual([...list.matchAll(/class="nj-market-row" data-region="(\w+)"/g)].map(m=>m[1]),['CN','HK','SG']);
+  assert.equal([...list.matchAll(/class="nj-share-track"/g)].length,3);
+  assert.match(index, /class="nj-by-market" aria-expanded="true" aria-controls="coverageRegions"/);
+  const phone=workspace.slice(workspace.indexOf('@media(max-width:760px){',workspace.indexOf('/* Approved editorial composition')));
+  assert.match(phone, /#market \.nj-hero-grid\{display:block/);
+  assert.match(phone, /#market \.nj-market-panel\{margin-top:/);
+  assert.match(phone, /#market \.nj-market-list \.nj-market-row\{grid-template-columns:/);
+  assert.match(phone, /\.njw-destinations\{display:grid;grid-template-columns:repeat\(3,1fr\)/);
 });

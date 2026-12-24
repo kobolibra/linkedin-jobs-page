@@ -40,12 +40,12 @@ test('About sourcing and firm list match collector configuration',()=>{
  assert.ok(companyConfig,'tracked company configuration exists');
  assert.equal([...companyConfig[1].matchAll(/^    "[^"]+": \{/gm)].length,19);
  assert.equal((roster.match(/<span>/g)||[]).length,18);
- assert.match(about,/follow 18 selected institutions/);
+ assert.match(about,/track 18 selected institutions/);
  assert.match(roster,/<span>Schroders<\/span>/);
  assert.match(roster,/<span>Invesco<\/span>/);
  assert.match(source,/"Schroders": \{"canonical": "schroders", "company_id": "5494"/);
  assert.match(source,/"Invesco": \{"canonical": "invesco", "company_id": "3582438"/);
- assert.match(about,/roles found through keyword searches/);
+ assert.match(about,/supplement their LinkedIn listings with keyword searches/);
  assert.match(about,/Coverage is selective/);
 });
 test('About uses homepage vocabulary with one product thesis and six coherent sections',()=>{
@@ -54,7 +54,7 @@ test('About uses homepage vocabulary with one product thesis and six coherent se
  const styles=readFileSync(new URL('../about.css',import.meta.url),'utf8');
  assert.match(about,/<html lang="en">/);
  assert.doesNotMatch(about,/[\u4e00-\u9fff]/);
- assert.match(home,/Where finance<br>is hiring/);
+ assert.match(home,/Where finance<br><em>is hiring<\/em>/);
  assert.match(about,/From opportunity<br><em>to outcome/);
  assert.match(about,/Explore finance hiring across three markets, save roles and track your applications/);
  assert.equal((about.match(/<span>We don't /g)||[]).length,3,'three clear first-person product limitations');
@@ -80,8 +80,8 @@ test('About uses homepage vocabulary with one product thesis and six coherent se
 });
 test('About states source, update limitations and unsupported work explicitly',()=>{
  const about=readFileSync(new URL('../about.html',import.meta.url),'utf8');
- assert.match(about,/They come from LinkedIn, not employers’ career sites/);
- assert.match(about,/Details and status checks run separately/);
+ assert.match(about,/Listings come from LinkedIn, not employers’ career sites/);
+ assert.match(about,/Check the original posting for availability/);
  assert.match(about,/We don't monitor new openings in real time/);
  assert.match(about,/We don't match roles to your résumé/);
  assert.match(about,/We don't tailor your CV or cover letter to individual job descriptions/);

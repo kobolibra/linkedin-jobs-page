@@ -5,7 +5,7 @@ import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {chromium,webkit} from 'playwright';
 const root=new URL('../',import.meta.url),read=name=>readFileSync(new URL(name,root),'utf8');
 const html=read('index.html'),app=read('app.js');
-const analytics=html.match(/<div class="analytics reveal"[\s\S]*?(?=<\/header>)/)?.[0];assert.ok(analytics);
+const analytics=html.match(/<div[^>]*\bid="marketCharts"[\s\S]*?(?=<\/header>)/)?.[0];assert.ok(analytics);
 const styles=['styles.css','styles-list.css','layout-fixes.css','styles-company.css','styles-refinement.css','cn-city-map.css','market-width.css','next-journey-masthead.css','home.css'].map(read).join('\n');
 const start=app.indexOf('    const rc={CN:0,HK:0,SG:0,OTHER:0};'),tag="    requestAnimationFrame(()=>sparkEl.classList.add('is-ready'));",end=app.indexOf(tag,start)+tag.length;
 assert.ok(start>=0&&end>start);const draw=app.slice(start,end);

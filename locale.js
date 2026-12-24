@@ -394,6 +394,7 @@ with active listings|目前有在招职位
 New in 7 Days|近七日新增
 including closed listings|含已关闭职位
 vs the prior 7 days|较此前七日
+Avg. age (days)|平均天数
 Average Listing Age|平均在招天数
 days since first seen|自首次收录起计
 Source|数据来源
@@ -404,6 +405,21 @@ Show charts|显示图表
 Active roles by market|各市场有效职位
 Active today, grouped by date first seen.|当前有效职位，按首次收录日期分组。
 New postings · 30 days|近三十日发布职位
+Overview|总览
+Top 30|前30家
+Citywalk|城市漫步
+Data notes|数据说明
+Market views|市场视图
+Method|统计口径
+Daily additions · Last 30 days|每日新增 · 最近30天
+Last 30 days · Excludes reposts|最近30天 · 不含重发
+Excludes reposts|不含重发
+Institution view|机构视图
+Most active|活跃职位最多
+Full table  →|完整榜单  →
+A role can appear in more than one city. City shares use mapped roles.|跨城职位可计入多座城市。城市占比以已定位职位为分母。
+More about the data ↗|更多数据说明 ↗
+Tile area shows actual additions; colour intensity compares institutions within the selected window. Reposts excluded.|方块面积表示实际新增量；颜色深浅用于比较所选周期内的各机构。不含重发。
 Market breadth|招聘广度
 New roles at 18 tracked institutions · Reposts excluded|跟踪 18 家机构的新增职位 · 不含重复发布
 new roles across|个新增职位，覆盖
@@ -948,6 +964,14 @@ pairs.push(...[
   "返回职位"
  ]
 ]);
+// Reviewed public documentation and feedback labels.
+pairs.push(
+ ['Account & privacy','账号与隐私'],['ACCOUNT SETTINGS','账号设置'],
+ ['Market overview','市场概览'],['All employers','全部机构'],['Direct employers','直招机构'],['Agencies','招聘中介'],
+ ['We track 18 selected institutions and supplement their LinkedIn listings with keyword searches. Coverage is selective. Listings come from LinkedIn, not employers’ career sites.','我们追踪 18 家重点机构，并通过关键词搜索补充其 LinkedIn 职位。覆盖范围有限。职位来自 LinkedIn，而非雇主招聘官网。'],
+ ['Check the original posting for availability.','请查看原帖确认职位是否仍可申请。'],
+ ['Anonymous','匿名'],['Write your feedback','填写反馈']
+);
 // Public guides and guestbook use the same live translation pass as the board.
 pairs.push(
  ['Market','市场'],['Jobs','职位'],['My Jobs','我的求职'],['Main navigation','主导航'],['In this guide','本页目录'],['ABOUT NEXT JOURNEY','关于 NEXT JOURNEY'],
@@ -1055,7 +1079,7 @@ function apply(node){
   let cache=keys.get(node);if(!cache)keys.set(node,cache={});
   if(text&&el.closest("textarea"))continue;
   const src=cache[name]?.value===value?cache[name].src:value;
-  const result=translate(src);
+  const result=text&&el.matches('#company option[value="all"]')?(chinese?'全部机构':'All organizations'):translate(src);
   cache[name]={src,value:result};
   if(result!==value){if(text)node.data=result;else el.setAttribute(name,result)}
  }

@@ -66,7 +66,7 @@ async function open(browser,{width,theme='light',touch=false,reducedMotion='no-p
   if(path==='/breadth.json')return json(windows(jobIndex));
   if(path==='/jobs-index.json')return json(jobIndex);
   if(path==='/jobs-version.json')return json({dataVersion:jobIndex.dataVersion});
-  if(path==='/')return route.fulfill({contentType:'text/html',body:html.replace('<html lang="zh-CN">','<html lang="zh-CN" data-auth-state="authenticated">')});
+  if(path==='/')return route.fulfill({contentType:'text/html',body:html.replace('<html lang="en">','<html lang="en" data-auth-state="authenticated">')});
   const file=resolve(root,'.'+decodeURIComponent(path));
   if(file.startsWith(root+'/')&&existsSync(file)){
    const fixtureUrls={
@@ -91,6 +91,17 @@ async function open(browser,{width,theme='light',touch=false,reducedMotion='no-p
 }
 // Let scroll events from scrollIntoView fire before pointer input.
 const settle=page=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+// HTMLDialogElement.close() changes .open immediately, but dispatches close
+// as a queued task. Verify the event (and its application listeners) before
+// reading restored focus, ARIA or DOM, or opening another native sheet.
+async function dismissNative(page,dialog,action){
+ const state=await dialog.evaluateHandle(node=>{
+  if(!node.open||node.tagName!=='DIALOG')throw Error('An open native dialog is required');
+  const receipt={node,fired:false};node.addEventListener('close',()=>{receipt.fired=true;},{once:true});return receipt;
+ });
+ try{await action();await page.waitForFunction(r=>r.fired&&!r.node.open,state,{timeout:5000});}finally{await state.dispose();}
+}
+
 // WebKit can keep the CSS smooth-scroll animation running after a hash click.
 // Do not dispatch a click against a moving target and call it a product bug.
 async function waitScrollRest(page){
@@ -107,12 +118,9 @@ async function waitScrollRest(page){
 async function switchLanguage(page){
  const header=page.locator('#language');
  if(await header.isVisible()){await header.click();return;}
- const trigger=page.locator('.account-trigger');
- if(await trigger.getAttribute('aria-expanded')!=='true'){await trigger.scrollIntoViewIfNeeded();await waitScrollRest(page);await trigger.click();}
- const language=page.locator('.njw-settings button').first(),prior=await page.locator('html').getAttribute('lang');
- await language.scrollIntoViewIfNeeded();await waitScrollRest(page);await language.click();
+ const toggle=page.locator('.njw-site-menu summary'),prior=await page.locator('html').getAttribute('lang');
+ await toggle.click();await page.locator('.njw-site-menu button').nth(1).click();
  await page.waitForFunction(was=>document.documentElement.lang!==was,prior);
- if(await trigger.getAttribute('aria-expanded')==='true')await trigger.click();
 }
 const tip=page=>page.evaluate(()=>{const t=document.querySelector('.viz-tip');if(!t||t.hidden)return null;const r=t.getBoundingClientRect();return {text:t.innerText,left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
 const inViewport=(box,width)=>box&&box.left>=0&&box.right<=width&&box.top>=0&&box.bottom<=900;
@@ -127,6 +135,26 @@ async function checkPostingsTitle(page){
  assert.ok(title.rows>=1&&title.rows<=3&&!title.overflow,'the baseline title wraps cleanly');
 }
 
+// Exercise the visible reviewed market scenes rather than hidden legacy accordions.
+async function selectMarketScene(page,scene){
+ const market=page.locator('.njw-destinations a[href="#market"]');
+ if(!await page.locator('#marketViews').isVisible()){await market.click();await waitScrollRest(page);}
+ const tab=page.locator('#marketViews [role=tab][data-market-view="'+scene+'"]');
+ await tab.scrollIntoViewIfNeeded();await waitScrollRest(page);await tab.click();
+ await page.waitForFunction(key=>document.getElementById('marketViews').dataset.marketView===key,scene);
+ assert.equal(await tab.getAttribute('aria-selected'),'true');
+ assert.equal(await page.locator('#marketViews [role=tab][aria-selected=true]').count(),1);
+ await page.locator('#marketCharts').waitFor({state:'visible'});
+ const panels=await page.locator('#marketCharts [data-market-panel]').evaluateAll(nodes=>nodes.map(n=>({key:n.dataset.marketPanel,hidden:n.hidden,visible:n.getClientRects().length>0})));
+ assert.ok(panels.every(n=>n.key===scene?!n.hidden&&n.visible:n.hidden&&!n.visible),JSON.stringify(panels));
+ await waitScrollRest(page);
+}
+async function selectRankView(page,view){
+ const button=page.locator('.rank-view-options [data-rank-view="'+view+'"]');
+ await button.scrollIntoViewIfNeeded();await waitScrollRest(page);await button.click();
+ assert.equal(await button.getAttribute('aria-pressed'),'true');
+ await page.locator(view==='table'?'#top50 table':'#top50 .bubble-svg').waitFor({state:'visible'});
+}
 async function desktop(browser,engine,theme){
  const width=1280,{context,page,errors,timing}=await open(browser,{width,theme});
  try{
@@ -134,7 +162,7 @@ async function desktop(browser,engine,theme){
   if(theme==='light'){
    const brand=page.locator('.nj-brand');
    await brand.hover();
-   await page.waitForFunction(()=>getComputedStyle(document.querySelector('.nj-brand-name')).color==='rgb(128, 92, 32)',null,{timeout:3000});
+   await page.waitForFunction(()=>getComputedStyle(document.querySelector('.nj-brand-name')).color==='rgb(51, 78, 172)',null,{timeout:3000});
    await page.mouse.move(1,1);
   }
   await page.screenshot({path:resolve(out,engine+'-masthead-'+theme+'.png'),animations:'disabled'});
@@ -142,7 +170,7 @@ async function desktop(browser,engine,theme){
   const density=await page.evaluate(()=>({
    overflow:document.documentElement.scrollWidth-innerWidth,
    stats:[...document.querySelectorAll('.stats .stat')].map(n=>({cls:n.className,clipped:n.scrollWidth>n.clientWidth+1})),
-   top30Open:!document.getElementById('top50').hidden,
+   top30Open:document.getElementById('top50').getClientRects().length>0,
    ageText:document.getElementById('stat-age').textContent
   }));
   assert.ok(density.overflow<=1,'no horizontal overflow at '+width);
@@ -193,19 +221,22 @@ async function desktop(browser,engine,theme){
    const stats=box('.stats'),headline=document.createRange();
    headline.selectNodeContents(document.querySelector('.nj-title'));
    const inkRight=Math.max(...Array.from(headline.getClientRects(),r=>r.right));
-   return {width:stats.width,left:stats.left,cells:[...document.querySelectorAll('.stats .stat')].map(n=>n.getBoundingClientRect().left),
+   return {width:stats.width,left:stats.left,cells:[...document.querySelectorAll('.stats .stat')].filter(n=>n.getClientRects().length).map(n=>n.getBoundingClientRect().left),
     inkRight,panel:box('.nj-market-panel').left,market:box('.analytics-card > .ac-col-market').left,
     searchStart:box('.njw-find').left,searchEnd:box('.njw-find').right,
     top:[baseline(document.querySelector('.nj-eyebrow')),baseline(document.querySelector('.nj-market-heading'))],
-    foot:[baseline(document.querySelector('.nj-title'),true),baseline(document.querySelector('.nj-market-statement'),true)]};
+    foot:[baseline(document.querySelector('.nj-title'),true),baseline(document.querySelector('.nj-market-statement'),true)],
+    active:document.getElementById('nj-coverage-total')?.textContent,activeCanonical:document.getElementById('stat-total')?.textContent,header:box('.nj-global').toJSON()};
   });
-  assert.equal(grid.cells.length,4,'the ledger has four metric columns');
-  grid.cells.forEach((x,i)=>assert.ok(Math.abs(x-(grid.left+grid.width*i/4))<=1,'ledger column '+i+' on the quarter line: '+JSON.stringify(grid)));
-  assert.ok(grid.panel-grid.inkRight>=18&&grid.panel-grid.inkRight<=190,'headline and market coverage have a balanced gap: '+JSON.stringify(grid));
-  assert.ok(Math.abs(grid.market-grid.cells[2])<=1,'figure divider continues the middle ledger rule: '+JSON.stringify(grid));
+  assert.equal(grid.cells.length,3,'reviewed ledger has three columns; active total appears in the coverage panel');
+  assert.equal(grid.active,grid.activeCanonical,'active total matches canonical metric');
+  grid.cells.forEach((x,i)=>assert.ok(Math.abs(x-(grid.left+grid.width*i/3))<=1,'ledger column '+i+' on the third line: '+JSON.stringify(grid)));
+  // Approved 1440px scene leaves about 22% of the 1280px masthead between headline ink and coverage; preserve that balance at narrower desktop widths.
+  assert.ok((grid.panel-grid.inkRight)/grid.header.width>=.13&&(grid.panel-grid.inkRight)/grid.header.width<=.29,'reviewed headline/coverage separation: '+JSON.stringify(grid));
+  assert.ok(grid.market>grid.left+grid.width*.42&&grid.market<grid.left+grid.width*.62,'reviewed Overview has two substantial chart columns: '+JSON.stringify(grid));
   assert.ok(Math.abs(grid.searchStart-grid.left)<=1&&grid.searchEnd<grid.panel,'Search shares the headline column: '+JSON.stringify(grid));
-  assert.ok(Math.abs(grid.top[0]-grid.top[1])<=2,'kicker and coverage heading share a baseline: '+JSON.stringify(grid.top));
-  assert.ok(Math.abs(grid.foot[0]-grid.foot[1])<=1.5,'headline and statement end on one baseline: '+JSON.stringify(grid.foot));
+  assert.ok(grid.header.height>=70&&grid.header.height<=80,'approved desktop navigation has a full header row');
+  assert.ok(grid.foot[1]>=grid.foot[0],'three required statements remain below headline');
   assert.equal(density.top30Open,false,'Top 30 starts folded so the job list stays close to the fold');
   const toolbarTop=await page.evaluate(()=>Math.round(document.querySelector('.toolbar').getBoundingClientRect().top+scrollY));
   assert.ok(toolbarTop<1700,'job-list controls stay within two screens on desktop: '+toolbarTop);
@@ -214,7 +245,7 @@ async function desktop(browser,engine,theme){
   // The editorial masthead is also a direct route to the job-search tools.
   assert.equal(await page.locator('.nj-browse-roles').getAttribute('href'),'#roles');
   assert.ok(!await page.locator('.nj-browse-roles').isVisible());
-  assert.equal(await page.locator('.stat-link:visible').count(),0);
+  assert.equal(await page.locator('.nj-market-row:visible').count(),3,'three market drilldowns visible');
   await page.locator('.njw-find button:last-child').click();
   assert.equal(await page.evaluate(()=>location.hash),'#roles','Browse all roles targets the full search toolbar without filtering');
   assert.equal(await page.locator('#regions .seg[data-region="all"]').getAttribute('aria-selected'),'true');
@@ -222,6 +253,7 @@ async function desktop(browser,engine,theme){
 
   // Hero coverage rows filter the list by market. Wait for the return
   // scroll as well: the CSS animation must finish before pointerdown/up.
+  await selectMarketScene(page,'overview');
   const hkRow=page.locator('.nj-market-row[data-region="HK"]');
   await hkRow.scrollIntoViewIfNeeded();
   await waitScrollRest(page);
@@ -241,6 +273,7 @@ async function desktop(browser,engine,theme){
   assert.ok(await page.evaluate(()=>listRuntime.view.rows.every(i=>listRuntime.meta[i].region==='HK')),'hero row applies the HK filter');
   await page.locator('#regions .seg[data-region="all"]').click();
 
+  await selectMarketScene(page,'overview');
   // Daily flow: one tab stop, arrow keys move by day, the tooltip follows focus.
   const spark=page.locator('#spark');await spark.scrollIntoViewIfNeeded();
   // Keyboard acceptance must not have an unrelated stationary mouse pointer
@@ -289,10 +322,17 @@ async function desktop(browser,engine,theme){
   // Segments always add up to the printed daily count.
   assert.ok(await page.evaluate(()=>[...document.querySelectorAll('#spark .rhythm-point')].every(g=>[...g.querySelectorAll('.rhythm-seg')].reduce((n,s)=>n+Number(s.dataset.count),0)===Number(g.dataset.total))));
 
-  // WebKit can truncate fractional pointer coordinates. Use whole screen
-  // pixels from the painted SVG, not a guessed fraction of a 1px day.
+  // The actual WebKit desktop event can be offset by the leading native
+  // scrollbar gutter (e.g. DOM x106 delivered as x94). Calibrate real
+  // pointer input once, then hit the intended integer SVG coordinates.
   const capture=page.locator('#dist .region-hover-capture');
-  await capture.scrollIntoViewIfNeeded();await settle(page);
+  await capture.scrollIntoViewIfNeeded();await waitScrollRest(page);await page.mouse.move(0,0);await settle(page);
+  await page.evaluate(()=>{window.__regionPointerProbe=null;document.addEventListener('pointermove',e=>{window.__regionPointerProbe=[e.clientX,e.clientY]},{once:true,capture:true});});
+  await page.mouse.move(300,100);
+  await page.waitForFunction(()=>Array.isArray(window.__regionPointerProbe));
+  const [probeX,probeY]=await page.evaluate(()=>window.__regionPointerProbe);
+  const dx=300-probeX,dy=100-probeY;
+  assert.ok(Math.abs(dx)<=24&&Math.abs(dy)<=24,'browser pointer offset within scrollbar gutter: '+JSON.stringify({dx,dy}));
   const targets=await capture.evaluate(rect=>{
    const svg=rect.ownerSVGElement,ctm=svg.getScreenCTM(),c=rect.getBoundingClientRect();
    const screenX=x=>new DOMPoint(x,0).matrixTransform(ctm).x;
@@ -308,7 +348,8 @@ async function desktop(browser,engine,theme){
    ];
   });
   for(const target of targets){
-   await page.mouse.move(target.x,target.y);await settle(page);
+   await page.mouse.move(target.x+dx,target.y+dy);await settle(page);
+   await page.waitForFunction(()=>{const t=document.querySelector('.viz-tip:not([hidden])');return t?.querySelector('.viz-tip-title')?.innerText.startsWith('Currently active roles first recorded by ');},null,{timeout:3000});
    const reading=await page.evaluate(()=>{
     const guide=document.querySelector('#dist .region-crosshair');
     const tip=document.querySelector('.viz-tip:not([hidden])');
@@ -327,32 +368,34 @@ async function desktop(browser,engine,theme){
   assert.equal(await page.locator('.mw-strip-day').count(),30);
   await page.locator('.ac-col-market').scrollIntoViewIfNeeded();
   const initial=await selectedDay();
-  assert.ok(initial>=0);
+  assert.equal(initial,29,'latest available calendar day opens even if incomplete');
   for(const selector of ['#periods','#inactive','#periodStatus'])assert.equal(await page.locator(selector).count(),0);
   assert.match(await page.locator('#marketWidthDate').getAttribute('aria-label'),/^\d{4}-\d{2}-\d{2}$/);
   await page.locator('.ac-col-market').screenshot({path:resolve(out,`market-breadth-static-${engine}-1280-${theme}.png`),animations:'disabled'});
-  await page.locator('.mw-strip-day').nth(5).click();
+  const stripDay=page.locator('.mw-strip-day').nth(5);
+  await stripDay.scrollIntoViewIfNeeded();await waitScrollRest(page);
+  const hitDay=await stripDay.evaluate(n=>{const r=n.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,hit:document.elementFromPoint(x,y)?.closest('.mw-strip-day')===n}});
+  assert.ok(hitDay.hit,'intended narrow date-strip day is physically clickable');
+  await page.mouse.click(hitDay.x+dx,hitDay.y+dy);
   assert.equal(await selectedDay(),5,'manual strip accesses older dates');
   await page.locator('#marketWidthNext').click();
   assert.equal(await selectedDay(),6,'date arrows remain usable');
   assert.equal(await page.locator('#marketWidthMap').evaluate(el=>el.classList.contains('is-playing')),false,'inspection holds the loop');
   await page.waitForTimeout(1600);
   assert.equal(await selectedDay(),6,'date remains stationary after manual inspection');
-  // Top 30: opening it is remembered across visits.
-  await page.locator('#top50Toggle').click();
-  assert.equal(await page.locator('#top50').isHidden(),false);
-  await page.reload({waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&document.querySelector('#top50 .bubble-row'),null,{timeout:30000});
-  assert.equal(await page.locator('#top50').isHidden(),false,'an opened Top 30 stays open on the next visit');
-  assert.equal(await page.locator('#top50Toggle').getAttribute('aria-expanded'),'true');
+  // Separate reviewed scene opens the chart; Overview retains the chosen day.
+  await selectMarketScene(page,'top');
+  await page.locator('#top50 .bubble-svg').waitFor({state:'visible'});
+  await selectMarketScene(page,'overview');assert.equal(await selectedDay(),6,'manual day preserved after scene switch');
+  await selectMarketScene(page,'top');
   await page.evaluate(()=>document.fonts.ready);await settle(page);
   const labels=await page.locator('#top50 .bubble-company').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
   assert.ok(labels.length>=8&&labels.length<=30,'desktop retains readable labels without a cap of eight');
   labels.forEach((a,i)=>labels.slice(i+1).forEach(b=>assert.ok(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top,'persistent labels must not overlap')));
-  await page.locator('#top50 .chart-view').click();
+  await selectRankView(page,'table');
   assert.equal(await page.locator('#top50 table').isVisible(),true);
   assert.equal(await page.locator('#top50 tbody tr').count(),30);
-  await page.locator('#top50 .chart-view').click();
+  await selectRankView(page,'chart');
   // Keyboard focus shows exact numbers; Enter drills into the institution.
   // Keep the previous table toggle click from hovering over a moving SVG.
   await page.mouse.move(0,0);
@@ -368,6 +411,7 @@ async function desktop(browser,engine,theme){
   await waitScrollRest(page);
   // CN tab: bubble position/size reflect CN roles, but composition and
   // dominant-market color must reflect the institution across all markets.
+  await selectMarketScene(page,'top');
   const cnTab=page.locator('#top50Tabs [data-top-region="CN"]');
   await cnTab.scrollIntoViewIfNeeded();
   await waitScrollRest(page);
@@ -402,23 +446,24 @@ async function phone(browser,engine,theme){
  const width=390,{context,page,errors,timing}=await open(browser,{width,theme,touch:true});
  try{
   await checkPostingsTitle(page);
-  for(const w of [320,390,430,720]){
-   await page.setViewportSize({width:w,height:900});
-   const titles=await page.evaluate(()=>[...document.querySelectorAll('.analytics h3')].map(n=>{
-    const detail=n.querySelector('.heading-detail,.mw-title-phrase'),r=n.getBoundingClientRect();
-    const clone=n.cloneNode(true);
-    clone.style.cssText='position:absolute;visibility:hidden;width:max-content;max-inline-size:none;white-space:nowrap';
-    clone.querySelector('.heading-detail,.mw-title-phrase').style.display='inline';
-    n.after(clone);
-    const required=clone.getBoundingClientRect().width;
-    clone.remove();
-    const extra=n.id==='cnCityMapTitle'?90:0;
-    return {id:n.id,fits:n.scrollWidth<=n.clientWidth+1,required,available:r.width-extra,
-      lineBreak:detail.getBoundingClientRect().top>r.top+5};
-   }));
-   assert.equal(titles.length,5);
-   assert.ok(titles.every(x=>x.fits&&(Math.abs(x.required-x.available)<2||x.lineBreak===(x.required>x.available))),w+' '+JSON.stringify(titles));
+  // Check all original chart titles in their actual painted scenes.
+  const titlesByScene={
+   overview:{distTitle:'How Active Roles Are Distributed: Mapping Geographic Density Over Time',postingsTitle:'New Postings: A Rolling 30-Day Snapshot',marketWidthTitle:'Market Breadth: 18 institutions we watch closely'},
+   top:{top50Title:'Top 30 Institutions by Active Roles: Who Is Hiring and Where?'},
+   city:{cnCityMapTitle:'Citywalk: A City-Level View of CN Roles'}
+  };
+  for(const scene of Object.keys(titlesByScene)){
+   await selectMarketScene(page,scene);
+   for(const w of [320,390,430,720]){
+    await page.setViewportSize({width:w,height:900});await settle(page);
+    for(const [id,canonical] of Object.entries(titlesByScene[scene])){
+     const h=page.locator('#'+id);assert.equal((await h.innerText()).replace(/\s+/g,' ').trim(),canonical);
+     const dims=await h.evaluate(n=>({width:n.clientWidth,scroll:n.scrollWidth,height:n.getBoundingClientRect().height}));
+     assert.ok(dims.height>0&&dims.scroll<=dims.width+1,JSON.stringify({id,w,dims}));
+    }
+   }
   }
+  await selectMarketScene(page,'overview');
   await page.setViewportSize({width,height:900});
   const badgeAlignment=await page.evaluate(()=>{
    const originalCompact=document.body.classList.contains('compact');
@@ -451,7 +496,7 @@ async function phone(browser,engine,theme){
   }
   const state=await page.evaluate(()=>({
    overflow:document.documentElement.scrollWidth-innerWidth,
-   top30Open:!document.getElementById('top50').hidden,
+   top30Open:document.getElementById('top50').getClientRects().length>0,
    stats:[...document.querySelectorAll('.stats .stat')].map(n=>n.scrollWidth>n.clientWidth+1),
    copySizes:[...document.querySelectorAll('.fig-dek,.stat-note,.mw-summary,.nj-market-row')].map(n=>({class:n.className,size:parseFloat(getComputedStyle(n).fontSize)}))
   }));
@@ -480,19 +525,19 @@ async function phone(browser,engine,theme){
   await page.locator('.ac-col-market').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('#marketWidthMap.is-playing').count(),0);
   const day=await page.evaluate(()=>[...document.querySelectorAll('.mw-strip-day')].findIndex(b=>b.classList.contains('is-selected')));
-  assert.ok(day>=23&&day<=29,'initial date is recent');
+  assert.equal(day,29,'latest day is selected by default');
   if(engine==='webkit'&&theme==='dark')await page.locator('.ac-col-market').screenshot({path:resolve(out,'market-breadth-static-webkit-390-dark.png'),animations:'disabled'});
   await page.locator('.mw-strip-day').nth(5).tap();
   assert.equal(await page.evaluate(()=>[...document.querySelectorAll('.mw-strip-day')].findIndex(b=>b.classList.contains('is-selected'))),5);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1));
 
   // Touch: the first tap on a bubble reads it, the second opens its roles.
-  await page.locator('#top50Toggle').tap();
+  await selectMarketScene(page,'top');
   assert.equal(await page.locator('#top50 table').isVisible(),true,'mobile opens the ranked ledger');
   const first=page.locator('.rank-mobile-name').first();await first.tap();
   assert.equal(await first.getAttribute('aria-expanded'),'true');
   assert.ok(await page.locator('.rank-mobile-facts:not([hidden])').first().isVisible());
-  await page.locator('#top50 .chart-view').tap();
+  await selectRankView(page,'chart');
   // Production bubbles can overlap as the company mix changes. A forced tap
   // on the DOM's FIRST circle can physically land on a later-painted circle,
   // falsely diagnosing a two-tap bug. Pick a genuinely visible circle whose
@@ -537,10 +582,11 @@ async function phone(browser,engine,theme){
   await bubble.locator('.bubble-point').tap();
   await page.waitForFunction(name=>document.getElementById('company').value===name,company,{timeout:5000});
   // Daily flow on touch: a tap reads the column and the reading stays after lift.
-  await page.locator('#spark').scrollIntoViewIfNeeded();
-  await page.locator('#spark .rhythm-point[data-day="20"] .rhythm-bar-hit').tap({force:true});
+  await selectMarketScene(page,'overview');
+  const dayBar=page.locator('#spark .rhythm-point[data-day="20"] .rhythm-bar-hit');
+  await dayBar.scrollIntoViewIfNeeded();await waitScrollRest(page);await dayBar.tap();
   assert.ok((await tip(page))?.text.includes('Total'),'tap on a day shows its breakdown');
-  await page.locator('.mw-encoding').tap();
+  await page.locator('#postingsTitle').tap();
   assert.equal(await tip(page),null,'tapping elsewhere dismisses the reading');
   await page.screenshot({path:resolve(out,`${engine}-${width}-${theme}-touch.png`)});
   assert.equal(errors.length,0,errors.join('\n'));
@@ -642,7 +688,7 @@ async function mobileDisclosure(browser,engine){
  }));
  jobs.push({...jobs[1],title:'Senior Relationship Manager, Institutional Sales and Client Service, Greater China',city:'Changzhou-Wuxi-Suzhou Metropolitan Area',link:'https://www.linkedin.com/jobs/view/4444304390',salaryHistory:[]},
   {...jobs[1],city:'',link:'https://www.linkedin.com/jobs/view/4444304391',hasJd:false,salaryHistory:[]});
- const {context,page,errors,timing}=await open(browser,{width,touch:true,reducedMotion:'reduce',jobIndex:{...index,jobs}});
+ const {context,page,errors,timing}=await open(browser,{fragment:'#roles',width,touch:true,reducedMotion:'reduce',jobIndex:{...index,jobs}});
  try{
   await page.route('**/jd-parts/*.json',route=>route.fulfill({json:{details:{
    'ln:4444304387':{descriptionHtml:'<p>Institutional client services. Coordinate custody settlement for clients.</p>'}
@@ -816,13 +862,14 @@ async function mobileDisclosure(browser,engine){
   const sheet=page.locator('.job-action-sheet[open]');
   const save=sheet.locator('[data-action=favorite]');
   await save.waitFor();
-  assert.equal(await sheet.evaluate(e=>getComputedStyle(e).borderRadius),'24px');
-  assert.equal(await save.evaluate(e=>getComputedStyle(e).borderRadius),'13px');
-  assert.equal(await save.innerText(),'Save');
+  assert.equal(await sheet.evaluate(e=>getComputedStyle(e).borderRadius),'20px 20px 0px 0px');
+  const bounds=await sheet.boundingBox();assert.equal(bounds.x,0);assert.equal(bounds.width,width);
+  assert.equal(await save.evaluate(e=>getComputedStyle(e).borderRadius),'0px');
+  assert.equal(await save.locator('.job-sheet-label').innerText(),'Save role');
   await save.tap();
-  await page.waitForFunction(()=>document.querySelector('.job-action-sheet [data-action=favorite]')?.textContent==='Remove from saved');
+  await page.waitForFunction(()=>document.querySelector('.job-action-sheet [data-action=favorite] .job-sheet-label')?.textContent==='Remove saved role');
   await save.tap();
-  await sheet.locator('.job-sheet-close').tap();
+  await dismissNative(page,sheet,()=>sheet.locator('.job-sheet-close').tap());
   await sheet.waitFor({state:'hidden'});
   // Cross the mobile breakpoint repeatedly. Check for async page errors
   // after resize callbacks and their scheduled chart work have settled.
@@ -844,7 +891,7 @@ async function jdDisclosure(browser,engine){
   link:'https://www.linkedin.com/jobs/view/4444304387',location:'CN',city:'Shanghai',
   firstSeen:'2026-07-24',pushTime:'2026-10-21',jobStatus:'active',employerType:'direct_employer',hasJd:true};
  const jobIndex={...index,jobs:[job]};
- const {context,page,errors,timing}=await open(browser,{width,reducedMotion:'reduce',jobIndex});
+ const {context,page,errors,timing}=await open(browser,{fragment:'#roles',width,reducedMotion:'reduce',jobIndex});
  try{
   await page.route('**/jd-parts/*.json',route=>route.fulfill({json:{details:{[id]:{
    descriptionHtml:'<p>'+('Review transaction banking activity and coordinate business execution across regional teams. ').repeat(35)+'</p>'
@@ -899,19 +946,31 @@ async function checkStickyEdges(page,engine,width){
   const {left,right,top,height}=el.getBoundingClientRect();
   return {left,right,y:top,height,vw:innerWidth,vh:innerHeight};
  });
- assert.ok(Math.abs(box.y)<1);
- const y=Math.round(box.height/2);
+ const header=await page.locator('.nj-global').boundingBox();assert.ok(Math.abs(box.y-header.height)<1);
+ const y=Math.round(box.y+box.height/2);
  const probe=await page.evaluateHandle(y=>{
   const band=document.createElement('div');
   band.style.cssText='position:fixed;left:0;right:0;height:5px;background:magenta;z-index:1;pointer-events:none;top:'+y+'px';
-  document.body.append(band);
-  return band;
+  // Mark two independently measured DOM points, away from the tested row.
+  // This proves the CSS-pixel → screenshot-pixel transform in browsers with
+  // a native leading scrollbar gutter instead of assuming an x=0 origin.
+  const group=document.createElement('div');
+  group.append(band);document.body.append(group);
+  for(const [i,color] of ['rgb(31,241,227)','rgb(229,53,243)'].entries()){
+   const marker=document.createElement('div');marker.dataset.stickyCalibration=String(i);
+   marker.style.cssText='position:fixed;width:9px;height:9px;z-index:2147483647;pointer-events:none;background:'+color+';'+(i?'right:64px;bottom:12px':'left:64px;top:12px');
+   group.append(marker);
+  }
+  return group;
  },y);
  try{
   // Sample an uncut viewport in image coordinates. A cropped WebKit
   // capture can exclude the scrollbar and leave a transparent canvas tail.
+  const markers=await probe.evaluate(el=>[...el.querySelectorAll('[data-sticky-calibration]')].map(m=>{
+   const r=m.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};
+  }));
   const shot=await page.screenshot({path:resolve(out,engine+'-edge-probe-'+width+'.png')});
-  const pixels=await page.evaluate(async({data,box,y})=>{
+  const reading=await page.evaluate(async({data,box,y,markers})=>{
    const image=new Image();
    image.src='data:image/png;base64,'+data;
    await image.decode();
@@ -919,16 +978,32 @@ async function checkStickyEdges(page,engine,width){
    canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
    const ctx=canvas.getContext('2d');
    ctx.drawImage(image,0,0);
+   const imagePixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+   const centers=[[31,241,227],[229,53,243]].map(([r,g,b])=>{
+    let n=0,totalX=0,totalY=0;
+    for(let j=0;j<imagePixels.length;j+=4){
+     if(imagePixels[j]===r&&imagePixels[j+1]===g&&imagePixels[j+2]===b&&imagePixels[j+3]===255){
+      const pixel=j/4;n++;totalX+=pixel%canvas.width+.5;totalY+=Math.floor(pixel/canvas.width)+.5;
+     }
+    }
+    if(n<16)throw Error('Calibration marker not painted: '+JSON.stringify({r,g,b,n}));
+    return {x:totalX/n,y:totalY/n,n};
+   });
+   const sx=(centers[1].x-centers[0].x)/(markers[1].x-markers[0].x);
+   const sy=(centers[1].y-centers[0].y)/(markers[1].y-markers[0].y);
+   const ox=centers[0].x-sx*markers[0].x,oy=centers[0].y-sy*markers[0].y;
+   if(Math.abs(sx-canvas.width/box.vw)>.04||Math.abs(sy-canvas.height/box.vh)>.04||Math.abs(ox)>32||Math.abs(oy)>32)
+    throw Error('Unexpected screenshot transform '+JSON.stringify({sx,sy,ox,oy,markers,centers}));
    const colors=[];
-   const row=Math.floor((y+2)*canvas.height/box.vh);
+   const row=Math.floor((y+2)*sy+oy);
    for(let i=.5;i<12;i++)for(const pos of [box.left-i,box.right+i]){
-    const col=Math.floor(pos*canvas.width/box.vw);
+    const col=Math.floor(pos*sx+ox);
     if(col<0||col>=canvas.width)throw Error('Gutter outside viewport '+JSON.stringify(box));
     colors.push([...ctx.getImageData(col,row,1,1).data].join(','));
    }
-   return [...new Set(colors)];
-  },{data:shot.toString('base64'),box,y});
-  assert.deepEqual(pixels,['246,246,246,255'],engine+' '+width+' sticky edges cover protruding rows');
+   return {colors:[...new Set(colors)],sx,sy,ox,oy,markers,centers,box,row};
+  },{data:shot.toString('base64'),box,y,markers});
+  const paper=await page.locator('#roles').evaluate(e=>getComputedStyle(e).backgroundColor.match(/\d+/g).slice(0,3).join(',')+',255');console.log('STICKY_CALIBRATION',engine,width,JSON.stringify(reading));assert.deepEqual(reading.colors,[paper],engine+' '+width+' sticky edges cover protruding rows');
  }finally{await probe.evaluate(el=>el.remove());await probe.dispose()}
 }
 
@@ -939,7 +1014,7 @@ async function boardShortcuts(browser,engine,width){
  try{
   await waitScrollRest(page);
   const toolbarTop=await page.locator('#roles').evaluate(el=>el.getBoundingClientRect().top);
-  assert.ok(toolbarTop>=0&&toolbarTop<=24,'direct #roles respects the rendered chart height, got '+toolbarTop);
+  const headHeight=await page.locator('.nj-global').evaluate(n=>n.offsetHeight);assert.ok(toolbarTop>=headHeight-1&&toolbarTop<=headHeight+12,'direct #roles lands immediately below the global header, got '+toolbarTop);
   await page.evaluate(()=>scrollBy({top:700,behavior:'instant'}));
   await settle(page);
   await checkStickyEdges(page,engine,width);
@@ -951,7 +1026,7 @@ async function boardShortcuts(browser,engine,width){
    assert.equal(await page.locator('#roles :is(.gb-fab,#totop)').count(),0);
    await page.screenshot({path:resolve(out,engine+'-listing-page.png'),animations:'disabled'});
    await settle(page);
-   assert.ok(Math.abs(await page.locator('#roles').evaluate(n=>n.getBoundingClientRect().top))<1);
+   assert.ok(Math.abs(await page.locator('#roles').evaluate(n=>n.getBoundingClientRect().top)-headHeight)<1);
    await page.locator('.njw-site-menu summary').tap();
    await page.locator('[data-open-guestbook]').tap();
    await page.locator('.gb-overlay.open').waitFor();
@@ -960,9 +1035,12 @@ async function boardShortcuts(browser,engine,width){
    await page.locator('.njw-destinations a[href="#market"]').tap();
    await page.waitForFunction(()=>scrollY<2);
   }
-  const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
-  await toggle.click();
-  assert.equal(await charts.isVisible(),false);
+  await page.locator('.njw-destinations a[href="#market"]').click();
+  const overview=page.locator('#marketViews button[data-market-view=overview]'),notes=page.locator('#marketViews button[data-market-view=notes]');
+  await notes.click();
+  assert.equal(await notes.getAttribute('aria-selected'),'true');
+  assert.equal(await page.locator('#marketWidthMap').isVisible(),false);
+  await overview.click();assert.equal(await page.locator('#marketWidthMap').isVisible(),true);
   if(width<=720)await page.locator('[data-preset="week"]').click();
   else{
    await page.locator('.njw-find button:last-child').click();
@@ -982,29 +1060,26 @@ async function boardShortcuts(browser,engine,width){
   await page.locator('#clearFilters').click();
   await waitScrollRest(page);
   assert.equal(await page.locator('#age').inputValue(),'all');
+  await page.locator('.njw-destinations a[href="#market"]').click();
   await page.locator('.nj-market-row[data-region="CN"]').click();
   await waitScrollRest(page);
   assert.equal(await page.locator('#activeOnlyToggle').getAttribute('aria-pressed'),'true');
   assert.ok(await page.evaluate(()=>activeRegion==='CN'&&listRuntime.view.rows.every(i=>listRuntime.meta[i].region==='CN'&&listRuntime.meta[i].status!=='expired')));
   if(width<=720){
-   assert.equal(await page.locator('#moreFilters').count(),0);
-   for(const selector of ['#age','#company','#favToggle','#densityToggle','#kwToggle'])
-    assert.ok(await page.locator(selector).isVisible(),selector+' stays visible on mobile');
-   await page.locator('#kwToggle').click();
-   await page.keyboard.press('Escape');
-   assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'false');
+   await page.locator('.njw-filter-entry').click();const sheet=page.locator('.njw-modal[data-scene=filters]');assert.equal(await sheet.locator('select').count(),3);assert.ok(await sheet.locator('.njw-switch-label input').first().isChecked());await sheet.locator('.njw-exclusion').first().click();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.keyboard.press('Escape'));await page.locator('.njw-modal[open]').waitFor({state:'hidden'});
   }
   await page.locator('#search').fill('unmatched-zzzz-156094');
   await page.waitForFunction(()=>listRuntime.view.rows.length===0&&!document.getElementById('emptyReset').hidden);
-  await page.locator('#emptyReset').click();
+  await page.locator('.njw-query-reset').click();
   await page.waitForFunction(()=>!activeOnly&&activeRegion==='all'&&listRuntime.view.rows.length===listRuntime.meta.length);
   await waitScrollRest(page);
   await page.reload();
   await page.waitForSelector('#jobs .job');
   await page.evaluate(()=>document.fonts.ready);
   await waitScrollRest(page);
-  assert.equal(await charts.isVisible(),false);
-  await toggle.click();
+  await page.locator('.njw-destinations a[href="#market"]').click();
+  await overview.click();assert.equal(await overview.getAttribute('aria-selected'),'true');
+  assert.equal(await notes.getAttribute('aria-selected'),'false');
   await page.waitForSelector('#marketWidthMap[data-empty]');
   // The fragment and fold/expand sequences above exercise real scrolling.
   // Reopening shifts #roles again; end any residual Safari scroll animation
@@ -1039,11 +1114,11 @@ async function boardShortcuts(browser,engine,width){
    await switchLanguage(page);
    assert.equal(await languageControl.textContent(),'简中');
    assert.match(await page.locator('#postingsTitle').textContent(),/新增发布/);
-   assert.match(await page.locator('#kwToggle').innerText(),/屏蔽词/);
+   assert.match(await page.locator('#kwToggle').textContent(),/屏蔽词/);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await switchLanguage(page);
    assert.equal(await languageControl.textContent(),'EN');
-   assert.equal((await page.locator('#kwToggle').innerText()).trim(),'Keywords');
+   assert.equal((await page.locator('#kwToggle').textContent()).trim(),'Keywords');
   }
   assert.deepEqual(errors,[]);
   evidence.push({engine,width,case:'board-shortcuts',timing});
@@ -1051,7 +1126,7 @@ async function boardShortcuts(browser,engine,width){
 }
 
 async function rolesPalette(browser,engine,theme){
- const {context,page,errors,timing}=await open(browser,{width:1280,theme,reducedMotion:'reduce'});
+ const {context,page,errors,timing}=await open(browser,{fragment:'#roles',width:1280,theme,reducedMotion:'reduce'});
  try{
   const appearance=async css=>page.locator(css).evaluate(el=>{
    const c=getComputedStyle(el);return [c.color,c.backgroundColor];
@@ -1136,35 +1211,22 @@ async function rolesPalette(browser,engine,theme){
   assert.deepEqual(await appearance('#densityToggle'),selection);
   await page.locator('#kwToggle').press('Enter');
   assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'true');
-  await borderless('#kwInput');
-  const focus=await page.locator('#kwInput').evaluate(el=>{
-   const c=getComputedStyle(el);
-   return {visible:el.matches(':focus-visible'),style:c.outlineStyle,width:parseFloat(c.outlineWidth),
-    offset:parseFloat(c.outlineOffset),ink:c.outlineColor,face:c.backgroundColor};
-  });
-  assert.ok(focus.visible&&focus.style!=='none'&&focus.width>=2,'keyboard focus is visible');
-  assert.ok(focus.offset<=-focus.width&&ratio(focus.ink,focus.face)>=3,'focus fits inside the scrolling panel and contrasts with the input');
-  assert.deepEqual(await appearance('#kwToggle'),selection);
-  await page.locator('#kwInput').fill('example filter');
-  await page.locator('#kwInput').press('Enter');
-  await page.locator('#kwToggle').click();
-  assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'false');
+  const entry=page.locator('.njw-rule-form input');
+  await entry.waitFor();await page.waitForFunction(()=>document.activeElement?.matches('.njw-rule-form input'));
+  const focus=await entry.evaluate(el=>{const c=getComputedStyle(el);return {visible:el.matches(':focus-visible'),style:c.outlineStyle,width:parseFloat(c.outlineWidth),ink:c.outlineColor,face:c.backgroundColor};});
+  assert.ok(focus.visible&&focus.style!=='none'&&focus.width>=2&&ratio(focus.ink,focus.face)>=3,'real exclusion field has a contrasting keyboard focus indicator');
+  await entry.fill('example filter');await entry.press('Enter');await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
+  await page.waitForFunction(()=>document.getElementById('kwToggle').getAttribute('aria-expanded')==='false');assert.equal(await page.locator('#kwToggle').getAttribute('aria-expanded'),'false');
   assert.deepEqual(await appearance('#kwToggle'),selection,'applied keywords show as active even after collapse');
   await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
   await page.locator('#roles').screenshot({path:resolve(out,'roles-palette-'+engine+'-'+theme+'.png'),animations:'disabled'});
   await page.setViewportSize({width:390,height:844});
-  for(const selector of ['#densityToggle','#kwToggle'])assert.ok(await page.locator(selector).isVisible(),selector+' is not folded on phones');
-  assert.equal(await page.locator('#moreFilters').count(),0);
-  assert.ok(await page.locator('#age').isVisible());
-  assert.ok(await page.locator('#company').isVisible());
-  const compact=await page.locator('.desk-quick').evaluate(row=>{
-   const spans=[...row.querySelectorAll('.pill')].map(el=>[el.getBoundingClientRect(),el.querySelector('span')?.getBoundingClientRect()]);
-   return spans.every(([button,label])=>label&&button.width>=label.width-1&&button.height>=40);
-  });
-  assert.ok(compact,'phone quick actions fit their labels');
-  assert.deepEqual(await appearance('#age'),selection);
-  assert.deepEqual(await appearance('#densityToggle'),selection);
-  await borderless('#roles :is(.search input,.segmented,select,.pill,.seg)');
+  for(const selector of ['#age','#company','#densityToggle','#kwToggle'])assert.equal(await page.locator(selector).isVisible(),false,selector+' has moved into the explicit filter sheet');
+  await page.locator('.njw-filter-entry').click();const filter=page.locator('.njw-modal[data-scene=filters]');
+  assert.equal(await filter.locator('select').count(),3);assert.equal(await filter.locator('select').nth(2).inputValue(),'0-6');
+  assert.equal(await filter.locator('.njw-density [aria-pressed=true]').innerText(),'Compact');assert.match(await filter.locator('.njw-exclusion').first().innerText(),/1/);
+  for(const control of await filter.locator('select,.njw-exclusion').all()){const box=await control.boundingBox();assert.ok(box.width>70&&box.height>=42&&box.x>=0&&box.x+box.width<=390,'sheet controls retain full labels and hit targets');}
+  await dismissNative(page,filter,()=>filter.locator('footer .njw-primary').click());assert.equal(await page.locator('#densityToggle').getAttribute('aria-pressed'),'true');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),'phone has no page overflow');
   await page.locator('#roles').evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}));
   await settle(page);
@@ -1180,7 +1242,7 @@ async function continuationDividers(browser,engine,theme){
  const day=groups.get('2026-09-24')?.length>=66?'2026-09-24':[...groups].find(([,jobs])=>jobs.length>=66)[0];
  const prior=[...groups.keys()].filter(k=>k<day).sort().at(-1);
  const jobs=[...groups.get(day).slice(0,66),...groups.get(prior).slice(0,2)];
- const {context,page,errors,timing}=await open(browser,{width:theme==='dark'?320:1280,theme,touch:theme==='dark',reducedMotion:'reduce',jobIndex:{...index,jobs}});
+ const {context,page,errors,timing}=await open(browser,{fragment:'#roles',width:theme==='dark'?320:1280,theme,touch:theme==='dark',reducedMotion:'reduce',jobIndex:{...index,jobs}});
  try{
   await page.evaluate(()=>document.getElementById('jobs')._jobView.expandAll());
   const details=await page.locator('#jobs > .day').evaluateAll(sections=>sections.map(section=>{
@@ -1237,7 +1299,7 @@ async function localizedSavedAndExclusions(browser,engine){
   ['Hideable Analyst', 'Sample Bank']
  ].map(([title,company],i)=>({title,company,location:'SG',city:'Singapore',link:'https://www.linkedin.com/jobs/view/'+(4444406001+i),
    firstSeen:'2026-12-15',jobStatus:'active',employerType:'direct_employer',hasJd:false}));
- const {context,page,errors,timing}=await open(browser,{width:1280,reducedMotion:'reduce',jobIndex:{...index,jobs:rows}});
+ const {context,page,errors,timing}=await open(browser,{fragment:'#roles',width:1280,reducedMotion:'reduce',jobIndex:{...index,jobs:rows}});
  try{
   const row=page.locator('#jobs .job').filter({hasText:'Financial Analyst'}),star=row.locator('.star');
   const summary=page.locator('#deskContext'),badge=page.locator('.desk-total');
@@ -1272,13 +1334,13 @@ async function localizedSavedAndExclusions(browser,engine){
   assert.equal(await summary.textContent(),'1 listing · Saved roles');
   await saveList.click();
   await kw.click();
-  assert.match(await page.locator('.kw-help').innerText(),/whole words: intern does not hide international.*intern\*/);
-  const field=page.locator('#kwInput');
+  assert.match(await page.locator('.njw-modal[data-scene=rules] .njw-body').innerText(),/whole words: intern does not hide international.*intern\*/);
+  const field=page.locator('.njw-rule-form input');
   await field.fill('hideable');await field.press('Enter');
   await page.waitForFunction(()=>listRuntime.view.rows.length===1&&!document.querySelector('#jobs .job-title').textContent.includes('Hideable'));
   assert.match(await kw.textContent(),/Keywords \(1\)/);
   assert.equal(await kw.getAttribute('aria-label'),'Hide jobs by title keyword');
-  await page.locator('#kwClear').click();
+  await page.locator('.njw-rule-list .njw-chip').filter({hasText:'hideable'}).click();
   await page.waitForFunction(()=>listRuntime.view.rows.length===2);
   // Use the same form and account operations as a real user. Do not write
   // to the transient render set: the account sync will legitimately replace it.
@@ -1288,25 +1350,16 @@ async function localizedSavedAndExclusions(browser,engine){
   }
   await page.evaluate(()=>window.AccountPreferences.flush());
   await page.waitForFunction(()=>window.AccountPreferences.snapshot().blockedKw.length===16&&document.getElementById('kwToggle').textContent.includes('Keywords (16)'));
+  await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
   for(const width of [320,360,375,390,430,440,720,721,1024,1140,1280]){
    await page.setViewportSize({width,height:900});
    await page.evaluate(()=>document.fonts.ready);await settle(page);
-   assert.equal((await kw.innerText()).trim(),'Keywords (16)');
-   if(width<=720){
-    const layout=await page.evaluate(()=>{
-     const rect=s=>document.querySelector(s).getBoundingClientRect();
-     const row=rect('.desk-quick'),buttons=[...document.querySelectorAll('.desk-quick button')].map(b=>b.getBoundingClientRect());
-     const scope=rect('#activeOnlyToggle'),label=rect('.desk-total');
-     return {count:buttons.length,full:Math.abs(row.left-buttons[0].left)<1&&Math.abs(row.right-buttons.at(-1).right)<1,
-       aligned:buttons.every(b=>Math.abs(b.top-row.top)<1&&b.height>=40),
-       heading:scope.left>=label.right-1&&scope.right<=innerWidth&&scope.top<=label.top&&scope.bottom>=label.bottom};
-    });
-    assert.deepEqual(layout,{count:3,full:true,aligned:true,heading:true},engine+' '+width+' scope and quick filters');
-    await page.locator('#roles').evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}));
-    await settle(page);
-    assert.equal(await field.evaluate(el=>el.offsetHeight===40 && el.form.offsetHeight<=44),true,engine+' '+width+' compact keyword entry');
-    await page.locator('#roles').evaluate(el=>el.scrollTop=0);
-    if([320,390,430].includes(width))await page.locator('#roles').screenshot({path:resolve(out,engine+'-scope-'+width+'.png'),animations:'disabled'});
+   assert.equal((await kw.textContent()).trim(),'Keywords (16)');
+   if(width<=760){
+    assert.equal(await kw.isVisible(),false);await page.locator('.njw-filter-entry').click();const sheet=page.locator('.njw-modal[open]');assert.match(await sheet.locator('.njw-exclusion').first().innerText(),/16/);
+    await sheet.locator('.njw-exclusion').first().click();assert.equal(await sheet.locator('.njw-rule-list .njw-chip').count(),16);
+    assert.equal(await field.evaluate(el=>el.offsetHeight>=44&&el.getBoundingClientRect().right<=innerWidth),true,engine+' '+width+' comfortable keyword entry');
+    if([320,390,430].includes(width))await sheet.screenshot({path:resolve(out,engine+'-scope-'+width+'.png'),animations:'disabled'});await dismissNative(page,sheet,()=>sheet.locator('.njw-close').click());continue;
    }
    const clip=await kw.evaluate(button=>{
     const range=document.createRange();range.selectNodeContents(button.querySelector('.kw-label'));
@@ -1323,14 +1376,22 @@ async function localizedSavedAndExclusions(browser,engine){
 
 async function localizedSupportPages(browser,engine){
  const {context,page,timing}=await open(browser,{width:960,persistTheme:true});
+ async function toolButton(selector){
+  const button=page.locator(selector);
+  if(!await button.isVisible())await page.locator('.reader-site-menu summary').click();
+  await button.click();
+  const menu=page.locator('.reader-site-menu[open] summary');
+  if(await menu.isVisible())await menu.click();
+ }
  try{
   await page.goto(base+'/about.html',{waitUntil:'domcontentloaded'});
   for(const width of [320,390,1280]){
    await page.setViewportSize({width,height:850});
    for(const dark of [false,true]){
     if((await page.locator('html').getAttribute('data-theme')==='dark')!==dark)
-     await page.locator('#aboutThemeToggle').click();
+     await toolButton('#aboutThemeToggle');
     assert.equal(await page.locator('.about-primary-link').getAttribute('href'),'/#roles');
+    assert.equal(await page.locator('.reader-back').getAttribute('href'),'/#roles');
     const metrics=await page.evaluate(()=>{
      const rgb=s=>s.match(/[0-9.]+/g).slice(0,3).map(Number);
      const lum=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
@@ -1345,7 +1406,7 @@ async function localizedSupportPages(browser,engine){
     await page.locator('.reader-hero').screenshot({path:resolve(out,'about-'+engine+'-'+width+'-'+dark+'.png'),animations:'disabled'});
    }
   }
-  await page.locator('#aboutThemeToggle').click();
+  await toolButton('#aboutThemeToggle');
   await page.setViewportSize({width:960,height:900});
   for(const [path,title,anchor] of [
    ['/about.html','About · Next Journey','Find and review roles'],
@@ -1359,11 +1420,11 @@ async function localizedSupportPages(browser,engine){
     await page.waitForFunction(()=>document.getElementById('signInTitle').textContent==='Welcome back');
     assert.equal(await page.locator('#authExistingName').innerText(),'Regression');
    }
-   await switchLanguage(page);
+   await toolButton('#language');
    assert.match(await page.title(),/[\p{Script=Han}]/u,path+' localized browser title');
    assert.equal(await page.locator('#language').innerText(),'简中');
    if(path==='/login.html')assert.equal(await page.locator('#signInTitle').innerText(),'欢迎回来');
-   await switchLanguage(page);
+   await toolButton('#language');
    assert.equal(await page.title(),title);
   }
   // Check rendered visibility: a component display rule can override [hidden].
@@ -1372,7 +1433,7 @@ async function localizedSupportPages(browser,engine){
   const checkSupportTheme=async(path,theme)=>{
    const dark=theme==='dark';
    assert.equal(await page.locator('html').getAttribute('data-theme'),theme,path+' theme');
-   const canvas=dark?'rgb(19, 35, 51)':'rgb(246, 246, 246)';
+   const canvas=dark?'rgb(19, 35, 51)':path==='/privacy.html'?'rgb(248, 249, 246)':'rgb(246, 246, 246)';
    await page.waitForFunction(color=>getComputedStyle(document.body).backgroundColor===color,canvas,{timeout:2000});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' overflow');
    await page.screenshot({path:resolve(out,path.slice(1,-5)+'-'+engine+'-320-'+theme+'.png'),animations:'disabled'});
@@ -1382,11 +1443,11 @@ async function localizedSupportPages(browser,engine){
   for(const id of ['authExisting','continueBrowsing','authRetry'])
    assert.equal(await page.locator('#'+id).isVisible(),false,id);
   await checkSupportTheme('/login.html','light');
-  await page.locator('#aboutThemeToggle').click();
+  await toolButton('#aboutThemeToggle');
   await checkSupportTheme('/login.html','dark');
   await page.goto(base+'/privacy.html',{waitUntil:'domcontentloaded'});
   await checkSupportTheme('/privacy.html','dark');
-  await page.locator('#aboutThemeToggle').click();
+  await toolButton('#aboutThemeToggle');
   await checkSupportTheme('/privacy.html','light');
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('html').getAttribute('data-theme'),'light','privacy reload persists theme');
@@ -1395,7 +1456,7 @@ async function localizedSupportPages(browser,engine){
   await page.locator('.reader-contents summary').click();
   await page.locator('.about-toc a[href="#deletion"]').click();
   assert.equal(await page.locator('.reader-contents').evaluate(n=>n.open),false);
-  await switchLanguage(page);
+  await toolButton('#language');
   assert.equal(await page.locator('#deletion-heading').innerText(),'账号删除');
   assert.ok((await page.locator('#deletion').innerText()).includes('留言是公开的'));
   const privateReads=[],posts=[];
@@ -1436,17 +1497,21 @@ async function reviewedJourney(browser,engine,width){
    const hero=page.locator('.njw-find input');await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
    await page.locator('#empty.show').waitFor();
    const save=page.locator('.njw-save-here');await save.scrollIntoViewIfNeeded();await waitScrollRest(page);await save.click();
-   await page.locator('.njw-modal[open]').waitFor();await page.locator('.njw-close').click();
-   await page.locator('#empty button').filter({hasText:/Clear query only|仅清除搜索词/}).click();assert.equal(await page.locator('#search').inputValue(),'');
+   await page.locator('.njw-modal[open]').waitFor();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
+   await page.locator('#empty button').filter({hasText:/Clear search|清除搜索词/}).click();assert.equal(await page.locator('#search').inputValue(),'');
    if(width<=720){
      await page.locator('.njw-filter-entry').click();const company=page.locator('.njw-editor select').nth(1);
-     const firm=await company.locator('option').last().getAttribute('value');await company.selectOption(firm);await page.locator('.njw-close').click();
+     const firm=await company.locator('option').last().getAttribute('value');await company.selectOption(firm);await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
      assert.equal(await page.locator('#company').inputValue(),'all');
-     await page.locator('.njw-filter-entry').click();await company.selectOption(firm);await page.locator('.njw-modal footer .njw-primary').click();
+     await page.locator('.njw-filter-entry').click();await company.selectOption(firm);await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-modal footer .njw-primary').click());
      assert.equal(await page.locator('#company').inputValue(),firm);
-     await page.locator('.njw-company-line button').first().click();
-     await page.locator('.njw-modal[open] #coPanel').waitFor();await page.locator('.njw-close').click();assert.equal(await page.locator('.content-row #coPanel').count(),1);
-     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-original]').waitFor();await page.locator('.job-sheet-close').click();
+     const insight=page.locator('.njw-company-line .njw-firm-insight');await insight.click();
+     const detailDialog=page.locator('.njw-modal[open]');await detailDialog.locator('#coPanel').waitFor();
+     await dismissNative(page,detailDialog,()=>page.locator('.njw-close').click());
+     assert.equal(await page.locator('.content-row #coPanel').count(),1);
+     assert.equal(await page.locator('.njw-modal #coPanel').count(),0);
+     assert.ok(await insight.isVisible());assert.equal(await insight.evaluate(n=>document.activeElement===n),true,'dismissed insight panel restores focus to the visible trigger');
+     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-original]').waitFor();await dismissNative(page,page.locator('.job-action-sheet[open]'),()=>page.locator('.job-sheet-close').click());
    }
    await page.locator('.njw-destinations a[href="#market"]').click();await waitScrollRest(page);
    assert.ok(await page.locator('.njw-destinations').isVisible());
@@ -1470,14 +1535,16 @@ async function marketReview(browser,engine,width,theme){
    },{span,end});
    assert.equal(+((await page.locator('#marketWidthCount').textContent()).replace(/,/g,'')),counts);
   }
-  if(await page.locator('#top50').isHidden())await page.locator('#top50Toggle').click();
-  const ledger=page.locator('#top50 table'),view=page.locator('#top50 .chart-view');
+  await selectMarketScene(page,'notes');
+  assert.equal(await page.locator('.market-data-notes a[href="/about#faq-title"]').isVisible(),true);
+  await selectMarketScene(page,'top');
+  const ledger=page.locator('#top50 table');
   const mobile=width<=720;
   assert.equal(await ledger.isVisible(),mobile);
   if(!mobile){
    assert.equal(await page.locator('.top-rank-side li').count(),10);
    assert.equal(await page.locator('.top-rank-side').isVisible(),true);
-   await view.click();
+   await selectRankView(page,'table');
   }
   await page.locator('#top50Tabs [data-top-region="HK"]').click();
   await page.waitForFunction(()=>document.querySelector('#top50').dataset.scopeRegion==='HK');
@@ -1488,15 +1555,17 @@ async function marketReview(browser,engine,width,theme){
    await page.locator('.rank-mobile-facts').first().waitFor({state:'visible'});
    await page.locator('.rank-mobile-sort').selectOption('total:1');
   }else{
-   const h=page.locator('#top50 th[data-key=total] button');await h.click();await h.click();
+   const h=page.locator('#top50 th[data-key=total] button');await h.scrollIntoViewIfNeeded();await waitScrollRest(page);await h.click();
   }
+  await page.waitForFunction(()=>document.querySelector('#top50 th[data-key=total]')?.getAttribute('aria-sort')==='ascending',null,{timeout:5000});
   assert.deepEqual(await volume(),[...baseline].sort((a,b)=>a-b));
   assert.equal(await page.locator('#top50 th[data-key=total]').getAttribute('aria-sort'),'ascending');
-  await view.click();assert.equal(await page.locator('#top50 .bubble-svg').isVisible(),true);
+  await selectRankView(page,'chart');assert.equal(await page.locator('#top50 .bubble-svg').isVisible(),true);
   await switchLanguage(page);
-  await page.waitForFunction(()=>document.querySelector('#top50 .chart-view')?.textContent.includes('榜单'));
+  await page.waitForFunction(()=>/榜单|表格/.test(document.querySelector('.rank-view-options [data-rank-view=table]')?.textContent));
   assert.match(await page.locator('#marketWidthLedger summary').textContent(),/机构/);
-  await page.locator('#cnCityMapToggle').click();
+  await selectMarketScene(page,'city');
+  await page.locator('.cn-map-rank[aria-pressed=true]').waitFor({state:'visible'});
   const id=await page.locator('.cn-map-rank[aria-pressed=true]').getAttribute('data-city-id');
   const count=await page.locator('.cn-map-rank[aria-pressed=true] .cn-map-rank-count').textContent();
   assert.equal(await page.locator('.cn-map-zoom').count(),3);

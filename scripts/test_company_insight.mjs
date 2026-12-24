@@ -214,7 +214,7 @@ test('English company panel matches the Singapore case, including reposts, units
   const copy=panelStrings(u);
   assert.doesNotMatch(copy,/\p{Script=Han}|NaN|undefined|\bClose\b/u);
   assert.match(copy,/Active <b>241<\/b>/);
-  assert.match(copy,/Closed <b>0<\/b>/);
+  assert.match(copy,/Closed<\/span><b>0<\/b>/);
   assert.equal(u.get('coFresh').textContent,9);
   assert.match(copy,/80 <small>days<\/small>/);
   assert.match(copy,/76\.3 <small>days<\/small>/);

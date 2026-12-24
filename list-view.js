@@ -46,6 +46,9 @@
     }
     read(){
       const y=scrollY,root=this.host.getBoundingClientRect();this.top=root.top+y;this.width=root.width;
+      // A different primary destination hides the list. A zero-width host has no
+      // meaningful scroll coordinates; do not turn every block into a match at y=0.
+      if(!this.width)return;
       for(const block of this.blocks){const box=block.el.getBoundingClientRect();block.top=box.top+y;block.height=box.height;}
     }
     mount(block){
@@ -67,6 +70,7 @@
     indexAt(y){let low=0,high=this.blocks.length-1,result=0;while(low<=high){const mid=(low+high)>>1;if(this.blocks[mid].top<=y){result=mid;low=mid+1;}else high=mid-1;}return result;}
     update(){
       if(!this.blocks.length)return;
+      if(!this.width){if(!this.blocks.some(b=>b.mounted))this.mount(this.blocks[0]);return;}
       if(this.full){for(const block of this.blocks)this.mount(block);this.read();this.onMount?.();return;}
       const low=scrollY-innerHeight*.7,high=scrollY+innerHeight*1.7,start=Math.max(0,this.indexAt(low)),end=Math.min(this.blocks.length-1,this.indexAt(high));let changed=false;const anchor=this.capture();
       for(let i=0;i<this.blocks.length;i++){const block=this.blocks[i];if(i>=start&&i<=end){if(!block.mounted){this.mount(block);changed=true;}}else if(block.mounted&&!this.pinned(block)&&(block.top+block.height<scrollY-innerHeight*3||block.top>scrollY+innerHeight*4)){this.unmount(block);changed=true;}}
@@ -136,7 +140,7 @@
     const li=document.createElement('li');li.className='job-history-item'+(closed?' is-closed':'');li.dataset.historyId=identity;
     const latest=identity===group.owner?'<span class="job-history-latest">'+(zh?'最新记录':'Latest record')+'</span>':'';
     const closedDate=closed&&job.expiredAt&&Number.isFinite(Date.parse(job.expiredAt))?'<span class="job-history-closed-date"><span>'+(zh?'关闭日期':'Closed on')+'</span> <time>'+escape(date(job.expiredAt))+'</time></span>':'';
-    li.innerHTML='<div class="job-history-item-heading"><time>'+escape(date(job.pushTime||job.firstSeen))+'</time>'+latest+'<span class="job-history-state'+(closed?' is-closed':'')+'">'+(closed?(zh?'已关闭':'Closed'):(zh?'有效':'Active'))+'</span></div><div class="job-history-item-meta">'+closedDate+'<a class="job-history-link" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+(zh?'原帖 ↗':'Original post ↗')+'</a></div>';
+    li.innerHTML='<time class="job-history-date">'+escape(date(job.pushTime||job.firstSeen))+'</time><div class="job-history-item-heading"><span class="job-history-role">'+escape(job.title)+'</span>'+latest+closedDate+'</div><div class="job-history-item-meta"><span class="job-history-state'+(closed?' is-closed':'')+'">'+(closed?(zh?'已关闭':'Closed'):(zh?'有效':'Active'))+'</span><a class="job-history-link" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+(zh?'原帖 ↗':'Original post ↗')+'</a></div>';
     ol.append(li);
    }
    return ol;
@@ -147,7 +151,7 @@
    const context=group.company+' · '+group.region+(group.city?' · '+group.city:'');
    panel.innerHTML='<header class="job-history-heading"><div><h3>Role history</h3><p>'+escape(context)+'</p></div><span>'+group.entries.length+' listings</span></header>';
    panel.append(historyList(group));
-   card.querySelector('.job-meta-line').appendChild(panel);return panel;
+   card.appendChild(panel);return panel;
   }
   function set(card,expanded,{focus=false}={}){
    const trigger=card?.querySelector('.job-history-toggle'),group=trigger&&get(card.dataset.id);if(!group)return;

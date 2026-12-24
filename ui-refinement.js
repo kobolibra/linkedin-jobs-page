@@ -1,46 +1,51 @@
-/* Progressive disclosure only; chart data and rendering stay in top30-layout.js.
-   The Top 30 field adds roughly 960px above the job list, so it starts folded,
-   as before. Its headline, summary and controls stay visible, and a reader who
-   opens it finds it open on the next visit. */
-(() => {
-  const toggle = document.getElementById('top50Toggle');
-  const chart = document.getElementById('top50');
-  const legend = document.getElementById('top50Legend');
-  if (!toggle || !chart) return;
-  const KEY = 'top30-expanded';
-  const remembered = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
-  const remember = open => { try { localStorage.setItem(KEY, open ? '1' : '0'); } catch {} };
-  const setExpanded = expanded => {
-    chart.hidden = !expanded;
-    if (legend) legend.hidden = !expanded;
-    toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.textContent = expanded ? 'Collapse' : 'Expand';
-  };
-  setExpanded(remembered());
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    setExpanded(open);
-    remember(open);
-  });
-})();
-
-// A reader returning to the job list can keep the charts folded. Use the
-// same DOM when reopened so region, date and city selections are retained.
-(() => {
-  const charts = document.getElementById('marketCharts');
-  const toggle = document.getElementById('chartsToggle');
-  if (!charts || !toggle) return;
-  const key = 'next-journey-charts-folded';
-  function show(expanded) {
-    charts.hidden = !expanded;
-    toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.querySelector('span').textContent = expanded ? 'Hide charts' : 'Show charts';
-    if (!expanded) window.VizTip?.hide();
-  }
-  try { show(localStorage.getItem(key) !== '1'); } catch {}
-  toggle.addEventListener('click', () => {
-    show(charts.hidden);
-    try { localStorage.setItem(key, charts.hidden ? '1' : '0'); } catch {}
-  });
+/* Market has four task views. Keep the same DOM and data owners so a reader
+   returning to Overview or Citywalk retains region, window and city state. */
+(()=>{
+ const nav=document.getElementById('marketViews'),charts=document.getElementById('marketCharts');
+ const card=charts?.querySelector('.analytics-card'),toggle=document.getElementById('chartsToggle');
+ if(!nav||!charts||!card||!toggle)return;
+ const tabs=[...nav.querySelectorAll('[role=tab]')],panels=[...card.querySelectorAll('[data-market-panel]')];
+ const key='next-journey-charts-folded';
+ const zh=()=>document.documentElement.lang.startsWith('zh');
+ const refreshLabel=()=>{toggle.querySelector('span').textContent=charts.hidden?(zh()?'显示图表':'Show charts'):(zh()?'隐藏图表':'Hide charts')};
+ function expanded(open){charts.hidden=!open;toggle.setAttribute('aria-expanded',String(open));refreshLabel();if(!open)window.VizTip?.hide();}
+ function scrollToScene(){
+   const head=parseFloat(getComputedStyle(nav).getPropertyValue('--njw-global-header-height'))||(innerWidth<=760?58:76);
+   // Offset from the natural document position before sticky clamping occurs.
+   if(nav.getBoundingClientRect().top>head+2)window.scrollTo({top:scrollY+nav.getBoundingClientRect().top-head,behavior:'instant'});
+   else {const gap=parseFloat(getComputedStyle(charts).marginTop)||0,target=head+nav.offsetHeight+gap;if(charts.getBoundingClientRect().top<target-4)window.scrollBy({top:charts.getBoundingClientRect().top-target,behavior:'instant'});}
+ }
+ function show(view,{scroll=true}={}){
+   if(!tabs.some(t=>t.dataset.marketView===view))return;
+   nav.dataset.marketView=card.dataset.marketView=view;
+   for(const tab of tabs){const on=tab.dataset.marketView===view;tab.setAttribute('aria-selected',String(on));tab.tabIndex=on?0:-1;}
+   for(const panel of panels)panel.hidden=panel.dataset.marketPanel!==view;
+   expanded(true);try{localStorage.setItem(key,'0')}catch{}
+   window.VizTip?.hide();
+   const top=document.getElementById('top50'),legend=document.getElementById('top50Legend');
+   if(view==='top'){
+     top.hidden=false;
+     if(legend)legend.hidden=top.dataset.view==='table';
+     if(typeof top50Rows!=='undefined'&&top50Rows.length)window.Top30Layout?.render(top50Rows,top50Mode);
+   }
+   if(view==='city'){
+     const map=document.getElementById('cnCityMap'),button=document.getElementById('cnCityMapToggle');
+     if(map.hidden){if(window.CNCityMap?.show)window.CNCityMap.show();else button.click();} // Citywalk owns its atlas loader
+   }
+   if(scroll)requestAnimationFrame(scrollToScene);
+ }
+ for(const tab of tabs)tab.onclick=()=>show(tab.dataset.marketView);
+ nav.addEventListener('keydown',e=>{
+   const at=tabs.indexOf(e.target);if(at<0)return;
+   const i=e.key==='ArrowRight'?(at+1)%tabs.length:e.key==='ArrowLeft'?(at+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+   if(i===null)return;e.preventDefault();tabs[i].focus();show(tabs[i].dataset.marketView);
+ });
+ // Preserve the old programmatic control IDs, but not their redundant
+ // visible accordion buttons. Their jobs are now owned by the market tabs.
+ const oldTop=document.getElementById('top50Toggle');
+ if(oldTop){oldTop.hidden=true;oldTop.addEventListener('click',()=>show('top'));}
+ toggle.onclick=()=>{expanded(charts.hidden);try{localStorage.setItem(key,charts.hidden?'1':'0')}catch{}};
+ window.MarketViews={show};
+ window.addEventListener('languagechangeui',refreshLabel);
+ try{expanded(localStorage.getItem(key)!=='1')}catch{expanded(true)}
 })();

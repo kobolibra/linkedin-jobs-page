@@ -134,6 +134,45 @@ function treemap(values,width=640,height=340){
  commit();
  return out;
 }
+/* Reviewed editorial mosaic. Reserve a vertical feature tile when it has
+   enough space to read, then the next ranked strip(s). The wider rolling
+   windows use a second vertical pair; the daily window uses a top row.
+   Every strip occupies exactly the sum of its data shares, and the remaining
+   cells retain the ordinary squarified packing. No institution, date or
+   count is singled out by name. Sparse/extreme layouts keep pure squarify. */
+function reviewedTreemap(values,width,height,span=1){
+ const W=Math.max(1,width),H=Math.max(1,height);
+ const rows=values.filter(t=>t.count>0).slice().sort((a,b)=>b.count-a.count||a.i-b.i);
+ if(rows.length<4)return treemap(rows,W,H);
+ const total=rows.reduce((sum,r)=>sum+r.count,0),first=rows[0].count/total;
+ if(first<.18||first>.72||W*first<78||W*(1-first)<105)return treemap(rows,W,H);
+ let box={x:0,y:0,w:W,h:H},rest=rows.slice(),out=[];
+ function strip(n,vertical){
+  if(rest.length<n)return false;
+  const group=rest.slice(0,n),sum=group.reduce((a,b)=>a+b.count,0),remaining=rest.reduce((a,b)=>a+b.count,0);
+  const thick=(vertical?box.w:box.h)*sum/remaining,other=vertical?box.h:box.w;
+  // Thin remaining slivers are handled by the generic area-preserving packer.
+  if(thick<38||group.some(t=>other*t.count/sum<28))return false;
+  let shift=0;
+  group.forEach((entry,i)=>{
+   const long=i===group.length-1?other-shift:other*entry.count/sum;
+   out.push({...entry,x:box.x+(vertical?0:shift),y:box.y+(vertical?shift:0),w:vertical?thick:long,h:vertical?long:thick});shift+=long;
+  });
+  rest=rest.slice(n);
+  box=vertical?{...box,x:box.x+thick,w:box.w-thick}:{...box,y:box.y+thick,h:box.h-thick};
+  return true;
+ }
+ strip(1,true);
+ if(span===1)strip(2,false);
+ else if(strip(2,true)&&rest.length>=2){
+  // Adjacent equal-ranked institutions read together; otherwise give the
+  // first one its own row and pair the next two only when both fit.
+  if(rest[0].count===rest[1].count)strip(2,false);
+  else if(rest.length>=3&&strip(1,false))strip(2,false);
+ }
+ if(rest.length&&box.w>0&&box.h>0)out.push(...treemap(rest,box.w,box.h).map(t=>({...t,x:t.x+box.x,y:t.y+box.y})));
+ return out;
+}
 /* A zero datum has no quantitative area, but the user needs all eighteen
    institutions visible in one coherent mosaic. Give neutral placeholders a
    small, NON-QUANTITATIVE visual footprint, then distribute the remaining
@@ -194,14 +233,26 @@ function colorPosition(count){
  const level=colorLevel(count);
  return level===null?null:(level*100).toFixed(4)+'%';
 }
+// The reviewed ramp compares institutions within the selected window.
+ // Identical shares use identical colours; tile areas and labels remain exact.
+function windowPalette(count,max,dark=false){
+ const scale=dark?[[0,'#263952'],[.06,'#3b5070'],[.17,'#45608c'],[.46,'#5479be'],[.62,'#7397d7'],[1,'#bad6eb']]:
+ [[0,'#dce4f4'],[.06,'#c2d0e9'],[.17,'#a5bbe3'],[.30,'#7e9bd5'],[.46,'#7a99d3'],[.62,'#5069b9'],[1,'#334eac']];
+ const ratio=Math.max(0,Math.min(1,count/Math.max(1,max)));
+ const i=Math.max(0,scale.findIndex(([v])=>ratio<=v)-1),a=scale[i],b=scale[i+1],u=(ratio-a[0])/(b[0]-a[0]);
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=rgb(a[1]),y=rgb(b[1]),c=x.map((n,j)=>Math.round(n+(y[j]-n)*u));
+ const lum=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,j)=>sum+v*[.2126,.7152,.0722][j],0);
+ const L=lum(c),INK='#132944',navy=(L+.05)/(lum(rgb(INK))+.05),white=1.05/(L+.05),ink=navy>=4.5&&navy>=white?INK:white>=4.5?'#ffffff':navy>=4.5?INK:'#000000';
+ return {fill:'rgb('+c.join(',')+')',ink};
+}
 /* Shared typographic scale: generous and large rectangles use the SAME
    18/26px hierarchy. Only genuinely constrained cells step down; approved
    compact names are tried before squeezing letterforms to micro type. */
 function tileTypography(w,h){
  const area=w*h;
- if(w>=210&&h>=95&&area>=24500)return {tier:'feature',name:18,count:26,gap:6};
- if(w>=145&&h>=76&&area>=11500)return {tier:'large',name:18,count:26,gap:6};
- if(w>=78&&h>=56&&area>=6000)return {tier:'medium',name:15,count:21,gap:3};
+ if(w>=205&&h>=110&&area>=30000)return {tier:'feature',name:18,count:38,gap:7};
+ if(w>=145&&h>=76&&area>=11500)return {tier:'large',name:15,count:28,gap:5};
+ if(w>=78&&h>=56&&area>=6000)return {tier:'medium',name:13,count:20,gap:3};
  return {tier:'small',name:11,count:15,gap:2};
 }
 function fitTileContent(button,rect,zero){
@@ -336,6 +387,9 @@ function render(rows,days){
  rootEl._mwPlaybackCleanup?.();
  const events=new AbortController();
  const listen=(node,type,handler)=>node?.addEventListener(type,handler,{signal:events.signal});
+ const method=document.querySelector('.mw-method');
+ listen(method,'click',()=>{const ledger=el('marketWidthLedger');if(ledger){ledger.open=!ledger.open;if(ledger.open)ledger.scrollIntoView({block:'nearest',behavior:'instant'});}});
+ listen(el('marketWidthLedger'),'toggle',()=>method?.setAttribute('aria-expanded',String(el('marketWidthLedger').open)));
  const history=periodSeries(rows,days),series={keys:history.keys.slice(29),counts:Object.fromEntries(REGIONS.map(r=>[r,history.counts[r].slice(29)]))},last=series.keys.length-1;
  const strip=el('marketWidthStrip');
  const updatedAt=latestUpdate(rows);
@@ -358,7 +412,7 @@ function render(rows,days){
   rootEl.classList.toggle('is-all-zero',data.firms===0);
   const width=Math.max(1,Math.round(board.getBoundingClientRect().width||540));
   const height=Math.max(1,Math.round(board.getBoundingClientRect().height||320));
-  const tiles=treemap(values.map((count,i)=>({count,i})),width,height);
+  const tiles=reviewedTreemap(values.map((count,i)=>({count,i})),width,height,span);
   const active=new Set(tiles.map(t=>String(t.i)));
   for(const old of board.querySelectorAll('.mw-tile'))if(!active.has(old.dataset.firm))old.remove();
   board.dataset.empty=String(!tiles.length);
@@ -389,7 +443,13 @@ function render(rows,days){
    const zero=tile.zero,type=tileTypography(tile.w,tile.h);
    button.className='mw-tile '+(zero?'mw-is-zero':'mw-is-active')+
     ' mw-tile-'+type.tier+(!zero&&tile.visualFloor?' mw-display-floor':'');
-   if(!zero)button.style.setProperty('--mw-tone',colorPosition(tile.count));
+   if(!zero){
+     button.style.setProperty('--mw-tone',colorPosition(tile.count));
+     for(const [theme,dark] of [['light',false],['dark',true]]){
+      const palette=windowPalette(tile.count,Math.max(...values),dark);
+      button.style.setProperty('--mw-fill-'+theme,palette.fill);button.style.setProperty('--mw-ink-'+theme,palette.ink);
+     }
+   }
    else button.style.removeProperty('--mw-tone');
    button.dataset.layout=type.tier;button.dataset.zero=String(zero);
    button.setAttribute('aria-label',label(tile.i));
@@ -399,6 +459,7 @@ function render(rows,days){
    button.style.top=(tile.y/height*100).toFixed(5)+'%';
    button.style.width=(tile.w/width*100).toFixed(5)+'%';
    button.style.height=(tile.h/height*100).toFixed(5)+'%';
+   button.style.setProperty('--mw-tile-inset',(Math.min(tile.w,tile.h)<2?0:Math.min(1,Math.min(tile.w,tile.h)/4))+'px');
    const lockup=button.querySelector('.mw-tile-lockup');
    lockup.querySelector('.mw-tile-name').textContent=DISPLAY[tile.i];
    let amount=lockup.querySelector('.mw-tile-count');
@@ -411,10 +472,25 @@ function render(rows,days){
   // board resize, never during hover. Every positive tile remains stacked.
   for(const tile of tiles){
    const button=board.querySelector('.mw-tile[data-firm="'+tile.i+'"]');
-   if(button){const tiny=tile.w<37||tile.h<28;button.dataset.tiny=String(tiny);if(!tiny)fitTileContent(button,tile,false);}
+   if(button){const tiny=tile.w<38||tile.h<34;button.dataset.tiny=String(tiny);if(!tiny)fitTileContent(button,tile,false);}
   }
-  count.textContent=fmt(data.total);firms.textContent=data.firms+'/18';
-  date.textContent=zh()?series.keys[day].slice(5).replace('-','/') : prettyDate(series.keys[day]);date.title=(span>1?dates.addDays(series.keys[day],1-span)+' – ':'')+series.keys[day];date.setAttribute('aria-label',series.keys[day]);
+  const outside=(target,label,items,valuesShown)=>{
+    if(!target)return;target.hidden=!items.length;target.replaceChildren();
+    if(!items.length)return;
+    const head=document.createElement('b');head.textContent=label;target.append(head,' · ');
+    items.forEach((i,n)=>{if(n)target.append(' · ');target.append(DISPLAY[i]);if(valuesShown){const amount=document.createElement('b');amount.textContent=' '+fmt(values[i]);target.append(amount);}});
+  };
+  const tiny=tiles.filter(t=>board.querySelector('.mw-tile[data-firm="'+t.i+'"]')?.dataset.tiny==='true').map(t=>t.i);
+  outside(el('marketWidthSmall'),zh()?'较小方块':'Smaller tiles',tiny,true);
+  outside(el('marketWidthZeros'),zh()?'无新增职位':'No new roles',DISPLAY.map((_,i)=>i).filter(i=>!values[i]),false);
+  count.textContent=fmt(data.total);firms.textContent=String(data.firms);
+  el('marketWidthSummaryRoles').textContent=zh()?'个新增职位，覆盖':'new roles across';
+  el('marketWidthSummaryFirms').textContent=zh()?' / 18 家机构':'of 18 firms';
+  const end=series.keys[day],start=dates.addDays(end,1-span);
+  if(span===1)date.textContent=zh()?end.slice(5).replace('-','/'):prettyDate(end);
+  else if(zh())date.textContent=start.slice(5).replace('-','/')+' – '+end.slice(5).replace('-','/');
+  else date.textContent=(start.slice(0,7)===end.slice(0,7)?String(+start.slice(8)):prettyDate(start))+' – '+prettyDate(end);
+  date.title=(span>1?start+' – ':'')+end;date.setAttribute('aria-label',end);
   date.dataset.partial=String(!isComplete(series.keys[day],updatedAt));
   el('marketWidthPeriods')?.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.span===span)));
   const note=el('marketWidthWindowNote');
@@ -612,7 +688,7 @@ function render(rows,days){
   sizeObserver?.disconnect();
  };
 }
-const api={FIRMS,DISPLAY,COMPACT,MICRO,REGIONS,firmIndex,aggregate,daily,periodSeries,periodAt,limit,treemap,marketTiles,colorLevel,colorPosition,tileTypography,initialDay,latestUpdate,playbackIndices,nextPlaybackDay,trendGeometry,trendPointAt,render};
+const api={FIRMS,DISPLAY,COMPACT,MICRO,REGIONS,firmIndex,aggregate,daily,periodSeries,periodAt,limit,treemap,reviewedTreemap,marketTiles,colorLevel,colorPosition,windowPalette,tileTypography,initialDay,latestUpdate,playbackIndices,nextPlaybackDay,trendGeometry,trendPointAt,render};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(root)root.MarketWidth=api;
 })(typeof window!=='undefined'?window:typeof globalThis!=='undefined'?globalThis:null);

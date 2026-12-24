@@ -2,15 +2,16 @@
 (()=>{
  const card=document.getElementById('signIn'),message=document.getElementById('authMessage'),retry=document.getElementById('authRetry'),google=document.getElementById('googleLogin'),label=google.querySelector('.auth-provider-label'),existing=document.getElementById('authExisting'),resume=document.getElementById('continueBrowsing');
  const params=new URLSearchParams(location.search);
- if(params.has('error')){try{for(const k of ['finance-preview-intent','nj-hero-query','njw-return-saved'])sessionStorage.removeItem(k);}catch{}}
- if(!card.closest('dialog'))document.querySelector('.auth-footer a[href="/"]')?.addEventListener('click',()=>{try{for(const k of ['finance-preview-intent','nj-hero-query','njw-return-saved'])sessionStorage.removeItem(k);}catch{}});
+ function forgetIntent(){try{for(const k of ['finance-preview-intent','nj-hero-query','njw-return-saved','njw-return-scope'])sessionStorage.removeItem(k);}catch{}}
+ if(params.has('error'))forgetIntent();
+ if(!card.closest('dialog'))for(const back of document.querySelectorAll('.auth-footer a[href="/"],.auth-header .auth-brand[href="/"]'))back.addEventListener('click',forgetIntent);
  const safeNext=value=>typeof value==='string'&&value.startsWith('/')&&!value.startsWith('//')&&!/[\\\u0000-\u001f\u007f]/.test(value)&&!/^\/(?:auth(?:\/|$)|login)/i.test(value)?value.slice(0,1000):'/';
  const next=safeNext(params.get('next'));google.href='/auth/start/google?next='+encodeURIComponent(next);resume.href=next;
  const errors={session_expired:'Your session has expired. Sign in to continue.',invalid_state:'This sign-in could not be verified. Please try again.',expired_login:'This sign-in has timed out. Please try again.',cancelled:'Sign-in was cancelled. You can try again when you are ready.',login_failed:'We could not complete sign-in. Please try again.',link_expired:'Your session has expired. Please sign in again.'};
  let available=false,loading=false,leaving=false,watchdog;
  function state(name,text){card.dataset.state=name;message.textContent=text;google.setAttribute('aria-disabled',String(!available||leaving));google.setAttribute('aria-busy',String(name==='redirecting'));label.textContent=name==='redirecting'?'Opening Google…':existing.hidden?'Continue with Google':'Use another Google account';}
  async function read(path){const control=new AbortController(),timer=setTimeout(()=>control.abort(),10000);try{const r=await fetch(path,{credentials:'same-origin',cache:'no-store',signal:control.signal});return {response:r,data:r.ok?await r.json():null};}finally{clearTimeout(timer);}}
- async function load(){if(loading)return;loading=true;existing.hidden=true;resume.hidden=true;document.getElementById('signInTitle').textContent='Sign in';document.getElementById('authIntro').textContent=document.documentElement.lang.startsWith('zh')?'登录后可查看完整职位、收藏职位并跨设备跟进。':'Sign in to see all roles, save searches and follow your applications across devices.';retry.hidden=true;available=false;state('loading','');
+ async function load(){if(loading)return;loading=true;existing.hidden=true;resume.hidden=true;document.getElementById('signInTitle').textContent=card.closest('dialog')?(document.documentElement.lang.startsWith('zh')?'登录 Next Journey':'Sign in to Next Journey'):'Sign in';document.getElementById('authIntro').textContent=document.documentElement.lang.startsWith('zh')?'浏览完整职位、跨市场搜索，并同步您的收藏和求职记录。':'Browse the full list, search across markets and keep your saved roles in sync.';retry.hidden=true;available=false;state('loading','');
   try{
    const {response,data}=await read('/auth/providers');if(!response.ok)throw Error('network');if(!data.enabled){location.replace(next);return;}
    available=Array.isArray(data.providers)&&data.providers.includes('google');

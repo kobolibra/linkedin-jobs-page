@@ -71,7 +71,7 @@ test('mode face follows selected option while the full fixed rail remains a nati
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const css=readFileSync(new URL('../next-journey-masthead.css',import.meta.url),'utf8');
  const js=readFileSync(new URL('../employer-mode.js',import.meta.url),'utf8');
- assert.match(html,/<span class="nj-mode-label" aria-hidden="true">Full mode<\/span>/);
+ assert.match(html,/<span class="nj-mode-label" aria-hidden="true">All employers<\/span>/);
  assert.match(css,/grid-template-columns:minmax\(0,1fr\) max-content 3px 11px minmax\(0,1fr\);column-gap:0/);
  assert.match(css,/#headerTools \.nj-mode-chevron\{grid-column:4;grid-row:1;/);
  assert.match(css,/#headerTools \.nj-mode-label\{grid-column:2;grid-row:1;/);

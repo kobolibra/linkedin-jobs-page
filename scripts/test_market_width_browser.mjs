@@ -3,11 +3,11 @@
    no hover layout shift, desktop/mobile, light/dark, and sparse extremes. */
 import assert from 'node:assert/strict';
 import {readFileSync,mkdirSync} from 'node:fs';
-import {chromium} from 'playwright';
+import {chromium,webkit} from 'playwright';
 const source=new URL('../',import.meta.url);
 const html=readFileSync(new URL('index.html',source),'utf8');
-const styles=['styles.css','styles-refinement.css','cn-city-map.css','market-width.css','home.css']
- .map(name=>readFileSync(new URL(name,source),'utf8')).join('\n');
+const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)]
+ .map(([,href])=>readFileSync(new URL(href.split('?')[0].replace(/^\//,''),source),'utf8')).join('\n');
 const script=readFileSync(new URL('market-width.js',source),'utf8');
 const calendarScript=readFileSync(new URL('calendar-date.js',source),'utf8');
 const appSource=readFileSync(new URL('app.js',source),'utf8');
@@ -17,7 +17,7 @@ const leftEnd=appSource.indexOf(leftEndTag,leftStart);
 assert.ok(leftStart>=0&&leftEnd>leftStart,'left chart drawing must use real app.js code');
 const leftDrawing=appSource.slice(leftStart,leftEnd+leftEndTag.length);
 
-const analytics=html.match(/<div class="analytics reveal"[\s\S]*?(?=<\/header>)/)?.[0];
+const analytics=html.match(/<div class="[^"]*\banalytics\b[^"]*" id="marketCharts"[\s\S]*?(?=<\/header>)/)?.[0];
 assert.ok(analytics,'homepage analytics block exists');
 const firms=['HSBC','Standard Chartered','Citi','JPMorgan Chase','BNP Paribas',
  'Societe Generale','DBS Bank','Deutsche Bank','Goldman Sachs','BlackRock',
@@ -39,7 +39,9 @@ for(let day=0;day<29;day++){
  }
 }
 mkdirSync(new URL('artifacts/market-width/',source),{recursive:true});
-const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
+const engine=process.env.MARKET_BROWSER||'chromium';
+assert.ok(['chromium','webkit'].includes(engine));
+const browser=await ({chromium,webkit}[engine]).launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 const make=async(width,theme)=>{
  const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
  await page.setContent('<!doctype html><html data-theme="'+theme+'"><head><style>'+styles+'</style></head><body><div class="shell">'+analytics+'</div></body></html>');
@@ -438,7 +440,7 @@ async function renderLeft(page,chartData,theme){
  }
  for(let i=1;i<quality.legendItems.length;i++){
   const previous=quality.legendItems[i-1],current=quality.legendItems[i];
-  assert.ok(current.bounds.x-previous.bounds.x>=quality.svgBounds.w*65/520,'labels visibly progress rightward with their arrows');
+  assert.ok(current.bounds.x-previous.bounds.x>=quality.svgBounds.w*65/520-1/64,'labels visibly progress rightward with their arrows: '+JSON.stringify({width:quality.viewportWidth,frame:quality.svgBounds.w,previous,current}));
   assert.ok(current.bounds.y<previous.bounds.y,'regional readings ascend along the actual stack');
  }
  const checkScale=(ticks,name)=>{
@@ -506,14 +508,17 @@ async function inspectMosaic(page,nonzero){
     stacked:cr?nr.bottom<=cr.top+1:true,lockupHeight:gr.height,faceHeight:fr.height
    };
   });
-  return {board:{w:board.width,h:board.height,x:board.x,y:board.y},rects};
+  return {dark:document.documentElement.dataset.theme==='dark',board:{w:board.width,h:board.height,x:board.x,y:board.y},rects};
  });
  assert.equal(details.rects.length,nonzero,'only positive counts own quantitative area');
  assert.equal(await page.locator('#marketWidthLedger li').count(),18);
  assert.equal(await page.locator('#marketWidthLedger li.quiet').count(),18-nonzero);
- const badGap=details.rects.filter(t=>t.w>2&&t.h>2&&Object.values(t.inset).some(v=>Math.abs(v-.5)>.1));
- assert.equal(badGap.length,0,'each tile must use a .5px inset for a 1px shared hairline: '+JSON.stringify(badGap));
- assert.ok(details.rects.every(t=>t.cornerRadius==='1px'),'tight mosaic corners must be barely rounded');
+ const badGap=details.rects.filter(t=>{
+  const smallest=Math.min(t.w,t.h),expected=smallest<2?0:Math.min(1,smallest/4);
+  return Object.values(t.inset).some(v=>Math.abs(v-expected)>.1);
+ });
+ assert.equal(badGap.length,0,'each tile must leave the approved 1px inset: '+JSON.stringify(badGap));
+ assert.ok(details.rects.every(t=>t.cornerRadius==='0px'),'quantitative treemap rectangles have square corners');
 
  assert.equal(new Set(details.rects.map(t=>t.i)).size,nonzero,'unique institutional tiles');
  assert.equal(details.rects.filter(t=>!t.zero).length,nonzero,'correct hiring breadth');
@@ -534,8 +539,8 @@ async function inspectMosaic(page,nonzero){
   const a=rgb(live[i-1].faceBg),b=rgb(live[i].faceBg);
   assert.ok(a.some((v,k)=>Math.abs(v-b[k])>=1),
    'higher count must visibly change the shade');
-  assert.ok(lum(live[i-1].faceBg)>lum(live[i].faceBg),
-   'higher count must be darker, in either theme');
+  assert.ok(details.dark?lum(live[i-1].faceBg)<lum(live[i].faceBg):lum(live[i-1].faceBg)>lum(live[i].faceBg),
+   'larger relative share darkens the light ramp and brightens the dark ramp');
  }
  if(nonzero>0&&18-nonzero>=4){
   const edge=t=>Math.abs(t.x-details.board.x)<1.25||
@@ -553,6 +558,14 @@ async function inspectMosaic(page,nonzero){
  const boardArea=details.board.w*details.board.h;
  assert.ok(Math.abs(totalArea-(nonzero?boardArea:0))<=boardArea*.001,
   'all 18 tiles fully cover the mosaic: '+JSON.stringify({boardArea,totalArea,board:details.board,rects:details.rects.map(t=>({i:t.i,count:t.count,area:t.area,x:t.x,y:t.y,w:t.w,h:t.h}))}));
+ // A large tile may not compensate for a missing or inflated small tile.
+ // Browser layout quantizes computed CSS widths and heights to a subpixel.
+ const sum=details.rects.reduce((v,t)=>v+Number(t.count.replaceAll(',','')),0);
+ for(const tile of details.rects){
+  const expectedArea=boardArea*Number(tile.count.replaceAll(',',''))/sum;
+  assert.ok(Math.abs(tile.area-expectedArea)<(details.board.w+details.board.h)/32+1,'individual on-screen tile area must encode its true count: '+JSON.stringify({tile,expectedArea}));
+  assert.ok(tile.x+tile.w<=details.board.x+details.board.w+1/32&&tile.y+tile.h<=details.board.y+details.board.h+1/32,'no inflated edge tile may bleed past the board');
+ }
  const readable=[];
  for(const t of details.rects){
   const lockup=page.locator('.mw-tile[data-firm="'+t.i+'"] .mw-tile-lockup');
@@ -578,22 +591,29 @@ const brightness=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};
 const lum=raw=>{const a=rgb(raw).map(brightness);return a[0]*.2126+a[1]*.7152+a[2]*.0722};
 const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 try{
- for(const width of [1440,960,390]){
+ for(const width of [1440,960,820,390]){
   for(const theme of ['light','dark']){
    const page=await make(width,theme);
    await page.evaluate(([rows,dates])=>window.MarketWidth.render(rows,dates),[regular,days]);
    await renderLeft(page,regular,theme);
    assert.equal(await page.locator('#marketWidthTitle').textContent(),'Market Breadth: 18 institutions we watch closely');
    assert.equal(await page.locator('#marketWidthDate').getAttribute('aria-label'),days[29].key);
-   assert.equal(await summary(page),'0 new roles across 0/18 institutions');
+   assert.equal(await summary(page),'0 new roles across 0 of 18 firms');
    await inspectMosaic(page,0);
    for(const [span,n] of [[7,84],[30,406],[1,0]]){
      await page.locator('[data-span="'+span+'"]').click();
      assert.equal(await page.locator('#marketWidthCount').textContent(),String(n));
    }
-   await page.locator('.mw-strip-day').nth(27).click();
-   assert.equal(await summary(page),'14 new roles across 4/18 institutions');
-   assert.equal(await page.locator('.mw-encoding').textContent(),'Darker, larger tiles show more new roles. Reposts excluded.');
+   // CSS-pixel coordinates are stable in WebKit even when classic scrollbar
+   // gutters make the automation backend's content-quad centre drift by a day.
+   // Prove the target owns this pixel and that a REAL pointer selects its date.
+   const dayTarget=page.locator('.mw-strip-day').nth(27);
+   await dayTarget.scrollIntoViewIfNeeded();
+   const point=await dayTarget.evaluate(el=>{const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,reachable:document.elementFromPoint(x,y)===el};});
+   assert.ok(point.reachable,'target day must own its visible hitbox');await page.mouse.click(point.x,point.y);
+   assert.equal(await page.locator('#marketWidthDate').getAttribute('aria-label'),days[27].key);
+   assert.equal(await summary(page),'14 new roles across 4 of 18 firms');
+   assert.equal(await page.locator('.mw-encoding').textContent(),'Tile area shows actual additions; colour intensity compares institutions within the selected window. Reposts excluded.');
    const trend=await page.evaluate(()=>{
     const chart=document.querySelector('#marketWidthStrip .mw-trend-svg');
     const line=chart?.querySelector('.mw-trend-line');
@@ -605,8 +625,7 @@ try{
      markerDay:Number(point?.dataset.day),markerTransform:point?.getAttribute('transform'),
      hitTargets:document.querySelectorAll('#marketWidthStrip .mw-strip-day').length,
      chart:bounds(chart),summary:bounds(document.querySelector('#marketWidthPeriods')),
-     date:bounds(document.querySelector('.mw-date-nav')),
-     footer:bounds(document.querySelector('.mw-subline'))};
+     date:bounds(document.querySelector('.mw-date-nav'))};
    });
    assert.ok(trend.line?.startsWith('M ')&&((trend.line.match(/ C /g)||[]).length===29),
     '30 daily readings form a smooth cubic trend, not a histogram');
@@ -626,16 +645,12 @@ try{
    const positives=initial.rects;
    assert.deepEqual(positives.map(t=>Number(t.count)).sort(),[2,3,4,5]);
    assert.equal(new Set(positives.map(t=>t.faceBg)).size,4);
-   if(theme==='light')assert.ok(positives.every(t=>{
-    const [r,g,b]=rgb(t.faceBg);return b>r&&b>g&&r>=175;
-   }),'approved Soft Indigo C remains bright with blue-violet tint, not mint or turquoise');
-   const accent=theme==='light'?'rgb(16, 43, 68)':'rgb(245, 240, 232)';
-   assert.ok(positives.every(t=>t.countInk===accent),
-    'precise counts use high-contrast site-compatible text');
-   assert.ok(positives.every(t=>t.faceShadow==='none'),
-    'avoid decorative keylines and artificial elevation');
-   if(theme==='light')assert.ok(positives.every(t=>lum(t.faceBg)>.28),
-    'even the highest rendered tiles must remain appropriately luminous');
+   const peak=positives.reduce((a,b)=>Number(a.count)>Number(b.count)?a:b);
+   assert.equal(peak.faceBg,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)','highest share uses the original Porcelain endpoint');
+   for(const tile of positives){
+    assert.equal(contrast(tile.faceBg,tile.countInk)>=4.5,true,'count text must also meet WCAG AA on its actual tile');
+    assert.equal(tile.faceShadow,'none','avoid artificial elevation');
+   }
    for(const tile of initial.rects){
     assert.ok(contrast(tile.faceBg,tile.faceInk)>=4.5,
      'small-name contrast must be AA: '+JSON.stringify({theme,i:tile.i,bg:tile.faceBg,ink:tile.faceInk,ratio:contrast(tile.faceBg,tile.faceInk)}));
@@ -663,17 +678,18 @@ try{
    });
    assert.ok(bounds.footer.y>=bounds.board.b-2,
     'Market Width information must follow its treemap board');
-   assert.ok(['summary','encoding'].every(k=>bounds[k].y>=bounds.board.b-2),
-    'summary and explanation follow the chart');
+   assert.ok(bounds.summary.y>=bounds.date.b-2&&bounds.summary.b<=bounds.board.y+2,'selected-window total belongs directly before its map');
+   assert.equal(await page.locator('.mw-ledger').evaluate(n=>n.open),false,'methodology is collapsed until requested');
    assert.ok(bounds.date.b<=bounds.board.y+2&&bounds.tabs.b<=bounds.board.y+2,
     'region controls must sit alongside the heading, above the map');
-   assert.ok(bounds.board.h>=280,'footer must not compress the map');
-   assert.ok(bounds.post.y>=bounds.dist.b-2);
-   assert.ok(bounds.dist.h>bounds.post.h*1.3,
-    'allocate materially more vertical space to the true stacked regional chart');
-   assert.ok(bounds.top.y>=Math.max(bounds.left.b,bounds.right.b)-2);
+   assert.ok(Math.abs(bounds.board.h-(width<=720?270:334))<=1,'reference map height is reserved: '+JSON.stringify(bounds.board));
+   if(width>=960||width<=720){
+    assert.ok(bounds.post.y>=bounds.dist.b-2,'stacked history before posting flow');
+    assert.ok(bounds.dist.h>bounds.post.h,'history charts retain room for the regional readings');
+   }else assert.ok(bounds.post.x>=bounds.dist.x+bounds.dist.w-2,'tablet places two history charts side by side');
+   assert.ok(!await page.locator('.ac-col-top50').isVisible(),'Top 30 is a separate tab, not a second chart on Overview');
    assert.ok(bounds.pageWidth<=width+2,'no horizontal page overflow: '+JSON.stringify({width,theme,bounds}));
-   if(width>1100)assert.ok(bounds.tabs.x>=bounds.heading.x+bounds.heading.w-2,
+   if(width>720)assert.ok(bounds.tabs.x>=bounds.heading.x+bounds.heading.w-2,
     'wide-screen tabs must sit to the right of the heading');
    else assert.ok(bounds.tabs.y>=bounds.heading.b-2,
     'smaller screens keep full-size headings above the right-aligned tabs');
@@ -681,16 +697,23 @@ try{
     'the complete 18 institutions we watch closely phrase stays on one line');
    assert.ok(bounds.titlePhrase.x+bounds.titlePhrase.w<=bounds.right.x+bounds.right.w+1,
     'the unbroken Market Width subtitle must stay within its panel');
-   if(width>1100)assert.ok(Math.abs((bounds.tabs.y+bounds.tabs.h/2)-(bounds.heading.y+bounds.heading.h/2))<18,
+   if(width>720)assert.ok(Math.abs((bounds.tabs.y+bounds.tabs.h/2)-(bounds.heading.y+bounds.heading.h/2))<18,
     'wide-screen tabs and heading should have compatible vertical alignment');
    if(bounds.topBg)assert.equal(bounds.regionBg,bounds.topBg,'Top30 and Market Width region controls share chrome');
-   if(width>720){
+   if(width>=960){
     assert.ok(bounds.right.x>=bounds.left.x+bounds.left.w-2);
     assert.ok(Math.abs(bounds.right.h-bounds.left.h)<3,'charts align in desktop grid');
    }else{
     assert.ok(bounds.right.y>=bounds.left.b-2);
     assert.ok(bounds.regionW<bounds.right.w/2,
      'mobile title and regional controls share a compact row: '+JSON.stringify(bounds));
+   }
+   if(width<=720){
+    const method=page.locator('.mw-method'),tabs=page.locator('#marketWidthRegions');
+    const m=await method.boundingBox(),t=await tabs.boundingBox();
+    assert.ok(m&&t&&m.height>=44&&m.x>=t.x+t.width-1&&Math.abs(m.y+m.height/2-t.y-t.height/2)<=3,'Method must be a reachable peer on the market-picker row: '+JSON.stringify({m,t}));
+    await method.click();assert.ok(await page.locator('#marketWidthLedger').evaluate(n=>n.open),'Method exposes numerical ledger and encoding');
+    await page.locator('#marketWidthLedger summary').click();assert.ok(!await page.locator('#marketWidthLedger').evaluate(n=>n.open));
    }
    const before=await page.evaluate(()=>({
     page:document.documentElement.scrollHeight,
@@ -708,15 +731,15 @@ try{
    }));
    assert.deepEqual(before,after,'moving over tiles must never shift document geometry');
    await page.locator('[data-market-region="CN"]').click();
-   assert.equal(await summary(page),'7 new roles across 2/18 institutions');
+   assert.equal(await summary(page),'7 new roles across 2 of 18 firms');
    await inspectMosaic(page,2);
    await page.locator('[data-market-region="HK"]').click();
-   assert.equal(await summary(page),'3 new roles across 1/18 institutions');
+   assert.equal(await summary(page),'3 new roles across 1 of 18 firms');
    await inspectMosaic(page,1);
    await page.locator('[data-market-region="SG"]').click();
-   assert.equal(await summary(page),'4 new roles across 1/18 institutions');
+   assert.equal(await summary(page),'4 new roles across 1 of 18 firms');
    await page.locator('[data-market-region="all"]').click();
-   assert.equal(await summary(page),'14 new roles across 4/18 institutions');
+   assert.equal(await summary(page),'14 new roles across 4 of 18 firms');
    // The fixture's last update is 09:00 on day 28, so day 27 is the latest
    // complete day and the default; day 28 is labelled as still collecting.
    assert.equal(await page.locator('#marketWidthDate').getAttribute('aria-label'),days[27].key);
@@ -727,9 +750,9 @@ try{
     'the selected date never appends a partial-day footnote');
    assert.equal(await page.locator('.mw-trend-indicator').getAttribute('data-day'),'28',
     'selected marker follows previous/next day navigation');
-   assert.equal(await summary(page),'14 new roles across 4/18 institutions');
+   assert.equal(await summary(page),'14 new roles across 4 of 18 firms');
    await page.locator('#marketWidthNext').click();
-   assert.equal(await summary(page),'0 new roles across 0/18 institutions');
+   assert.equal(await summary(page),'0 new roles across 0 of 18 firms');
    const allZero=await inspectMosaic(page,0);
    assert.ok(allZero.rects.every(t=>t.count===null),'all-zero day shows no numeral inside any tile');
    if(width===1440&&theme==='light'){
@@ -737,7 +760,7 @@ try{
     await page.locator('.ac-col-market').screenshot({path:new URL('artifacts/market-width/all-zero-1440-light.png',source).pathname,animations:'disabled'});
    }
    await page.locator('#marketWidthPrev').click();
-   assert.equal(await summary(page),'14 new roles across 4/18 institutions');
+   assert.equal(await summary(page),'14 new roles across 4 of 18 firms');
    await page.evaluate(()=>document.activeElement?.blur?.());
    if(width!==960){
     await page.locator('.ac-col-market').screenshot({path:new URL('artifacts/market-width/mosaic-'+width+'-'+theme+'.png',source).pathname,animations:'disabled'});
@@ -916,7 +939,7 @@ try{
  // Sparse: only one firm is hiring, the other 17 are muted within the SAME map.
  const one=await make(960,'light');
  await one.evaluate(([date])=>window.MarketWidth.render([{company:'Standard Chartered',location:'CN',firstSeen:date+'T09:00:00Z',jobStatus:'active'}],[date]),[days[28].key]);
- assert.equal(await summary(one),'1 new roles across 1/18 institutions');
+ assert.equal(await summary(one),'1 new roles across 1 of 18 firms');
  const sparse=await inspectMosaic(one,1);
  assert.equal(sparse.rects.find(t=>t.i===1).count,'1');
  const featured=sparse.rects.find(t=>t.i===1);
@@ -929,7 +952,7 @@ try{
  const dense=await make(960,'dark');
  const jobs=firms.map(company=>({company,location:'HK',firstSeen:days[28].key+'T09:00:00Z',jobStatus:'active'}));
  await dense.evaluate(([rows,date])=>window.MarketWidth.render(rows,[date]),[jobs,days[28].key]);
- assert.equal(await summary(dense),'18 new roles across 18/18 institutions');
+ assert.equal(await summary(dense),'18 new roles across 18 of 18 firms');
  const denseMap=await inspectMosaic(dense,18);
  assert.equal(new Set(denseMap.rects.map(t=>t.faceBg)).size,1,
   'eighteen identical posting counts must render exactly the same fill');
@@ -940,7 +963,7 @@ try{
  const extreme=Array.from({length:700},()=>({company:'HSBC',location:'CN',firstSeen:days[28].key+'T09:00:00Z',jobStatus:'active'}));
  extreme.push({company:'Morgan Stanley',location:'CN',firstSeen:days[28].key+'T09:00:00Z',jobStatus:'active'});
  await skew.evaluate(([rows,date])=>window.MarketWidth.render(rows,[date]),[extreme,days[28].key]);
- assert.equal(await summary(skew),'701 new roles across 2/18 institutions');
+ assert.equal(await summary(skew),'701 new roles across 2 of 18 firms');
  await inspectMosaic(skew,2);
  await skew.locator('.ac-col-market').screenshot({path:new URL('artifacts/market-width/extreme-960-light.png',source).pathname,animations:'disabled'});
  await skew.close();
