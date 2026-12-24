@@ -86,6 +86,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.auth-modal').open);assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-saved')),null);
    await page.evaluate(()=>AuthGuest.openMyJobs());await one('.auth-modal[open]').waitFor();
    guest=false;await page.goto('http://localhost');await one('.njw-sections [data-key="saved"][aria-current]').waitFor();assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-saved')),null);
+   guest=true;await page.goto('http://localhost');await page.waitForFunction(()=>!!window.AuthGuest?.openChartScope);
+   await page.evaluate(()=>AuthGuest.openChartScope({company:'BNY',region:'HK'}));await one('.auth-modal[open]').waitFor();
+   await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.auth-modal').open);assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-scope')),null);
+   await page.evaluate(()=>AuthGuest.openChartScope({company:'BNY',region:'HK'}));await one('.auth-modal[open]').waitFor();
+   guest=false;await page.goto('http://localhost');await page.waitForFunction(()=>typeof activeRegion!=='undefined'&&activeRegion==='HK'&&document.querySelector('#company').value==='BNY'&&activeOnly);
+   assert.equal(await page.evaluate(()=>sessionStorage.getItem('njw-return-scope')),null);
  }
  assert.deepEqual(errors,[]);console.log('Personal workspace passed',width,zh?'ZH':'EN',dark?'dark':'light');
  await page.close();

@@ -134,7 +134,9 @@
    for(const job of group.entries){
     const closed=job.jobStatus==='expired',identity=id(job),href=link(job.link),zh=document.documentElement.lang.startsWith('zh');
     const li=document.createElement('li');li.className='job-history-item'+(closed?' is-closed':'');li.dataset.historyId=identity;
-    li.innerHTML='<div class="job-history-item-heading"><time>'+escape(date(job.pushTime||job.firstSeen))+'</time><span class="job-history-state'+(closed?' is-closed':'')+'">'+(closed?(zh?'已关闭':'Closed'):(zh?'有效':'Active'))+'</span></div><div class="job-history-item-meta"><a class="job-history-link" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+(zh?'原帖 ↗':'Original post ↗')+'</a></div>';
+    const latest=identity===group.owner?'<span class="job-history-latest">'+(zh?'最新记录':'Latest record')+'</span>':'';
+    const closedDate=closed&&job.expiredAt&&Number.isFinite(Date.parse(job.expiredAt))?'<span class="job-history-closed-date"><span>'+(zh?'关闭日期':'Closed on')+'</span> <time>'+escape(date(job.expiredAt))+'</time></span>':'';
+    li.innerHTML='<div class="job-history-item-heading"><time>'+escape(date(job.pushTime||job.firstSeen))+'</time>'+latest+'<span class="job-history-state'+(closed?' is-closed':'')+'">'+(closed?(zh?'已关闭':'Closed'):(zh?'有效':'Active'))+'</span></div><div class="job-history-item-meta">'+closedDate+'<a class="job-history-link" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+(zh?'原帖 ↗':'Original post ↗')+'</a></div>';
     ol.append(li);
    }
    return ol;

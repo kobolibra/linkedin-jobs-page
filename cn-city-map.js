@@ -465,7 +465,7 @@
       const visit=html('button','cn-map-visit',english?'View '+number(count)+' roles →':'查看 '+number(count)+' 个职位 →');
       visit.dataset.sourceLanguage='';visit.type='button';
       visit.onclick=()=>{
-        if(document.documentElement.dataset.authState==='guest'){document.querySelector('.auth-guest-sign')?.click();return;}
+        if(document.documentElement.dataset.authState==='guest'){if(window.AuthGuest?.openChartScope)window.AuthGuest.openChartScope({city:id});else document.querySelector('.auth-guest-sign')?.click();return;}
         window.dispatchEvent(new CustomEvent('citywalkdrill',{detail:{id,name:shortName(id)}}));
       };
       detail.replaceChildren(head,figures,visit,facts,html('p','cn-map-detail-label','主要招聘机构'),firmsList);

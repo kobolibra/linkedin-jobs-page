@@ -6,6 +6,9 @@ Each bar counts roles first recorded that day. Reposts do not add to the count. 
 Larger bubbles represent more active roles. The axes show average and median days since first recorded; reposting does not reset listing age. If a bubble moves to avoid overlap, a line points to its plotted position. Select an institution to see its roles, or switch to the table.|气泡越大，有效职位越多。横轴和纵轴分别为自首次收录起的平均和中位天数，重发不重新计时。若为避免重叠而挪动气泡，细线指向其实际位置。可选中机构查看其职位，也可切换到表格。
 Search job titles, organizations or cities. Job descriptions are not searched. The list groups roles by the date we recorded the listing or its repost. Listing age and the date filter use the first recorded date.|可按职位名称、机构或城市搜索，不搜索职位描述全文。列表按职位或重发的收录日期分组；职位天数和日期筛选以首次收录日为准。
 English exclusions match whole words: intern does not hide international. Use intern* for a prefix. Chinese matches within a phrase.|英文默认按整词屏蔽，intern 不会屏蔽 international；intern* 才按前缀屏蔽。中文按连续字词匹配。
+Original post ↗|原帖 ↗
+Latest record|最新记录
+Closed on|关闭日期
 Role history|职位历史
 Role analysis|职位解读
 Saved roles, hidden organizations, excluded keywords, read status and application history are stored in your site account and synced across devices signed into that account. Saved searches, in-site alerts, followed firms, external applications and notes also sync. Alerts are in-site only. Avoid sensitive details in notes. Existing local records are imported once into the first account that uses sync. Accounts stay separate. Your browser automatically syncs pending changes when it reconnects. Theme and display density stay on this device.|收藏、屏蔽机构、屏蔽词、已读状态和申请记录保存在网站账号中，并在登录同一账号的设备之间同步。保存的搜索、站内提醒、关注机构、站外申请和跟进备注也会随账号同步。提醒仅在站内展示，不发送邮件。请勿在备注中填写敏感信息。当前浏览器的既有记录只会迁入首次使用同步的账号。不同账号的记录分开保存。网络恢复后，浏览器会自动补传待同步的更改。主题和显示密度只保存在本机。
@@ -1041,7 +1044,7 @@ function translate(raw){
 window.translateUI=translate;
 function apply(node){
  const text=node.nodeType===3,el=text?node.parentElement:node;
- if(!el||el.nodeType!==1||el.closest('script,style,#language,#coPanel,.ri blockquote,[data-source-language],.gb-mtext,.gb-mname[data-author],.job-title,.job-history-link,.job-history-heading p,.mono,.job-city,.gb-content,#company option:not([value="all"])'))return;
+ if(!el||el.nodeType!==1||el.closest('script,style,#language,#coPanel,.ri blockquote,[data-source-language],.gb-mtext,.gb-mname[data-author],.job-title,.job-history-heading p,.mono,.job-city,.gb-content,#company option:not([value="all"])'))return;
  if(el.closest('.company-name')&&!el.closest('.co-count'))return;
  if(el.closest('.job-jd-text')&&!el.closest('.job-jd-note'))return;
  if(text&&el.closest('.bl-chip'))return;

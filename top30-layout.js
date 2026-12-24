@@ -543,7 +543,7 @@
     stage.classList.toggle('with-side',sideWidth>0);stage.append(graph,side);host.append(stage);
     const records=layout.points.map((p,i)=>({name:p.name,rank:i+1,kind:p.kind,total:p.total,mean:+p.mean.toFixed(1),median:+p.median.toFixed(1)}));
     const openRoles=r=>{
-      if(document.documentElement.dataset.authState==='guest'){document.querySelector('.auth-guest-sign')?.click();return;}
+      if(document.documentElement.dataset.authState==='guest'){if(window.AuthGuest?.openChartScope)window.AuthGuest.openChartScope({company:r.name,region:mode});else document.querySelector('.auth-guest-sign')?.click();return;}
       if(typeof resetSearch==='function')resetSearch(mode,true);
       if(typeof drillTop50Company==='function')drillTop50Company(r.name);
     };

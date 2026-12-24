@@ -574,6 +574,11 @@
    try{
      const requested=Number(sessionStorage.getItem('njw-return-saved'));sessionStorage.removeItem('njw-return-saved');
      if(requested>0&&Date.now()>=requested&&Date.now()-requested<1800000){dashboard('saved');return;}
+     const scope=JSON.parse(sessionStorage.getItem('njw-return-scope')||'null');sessionStorage.removeItem('njw-return-scope');
+     if(scope&&Date.now()>=scope.at&&Date.now()-scope.at<1800000&&scope.mode===currentMode()){
+       if(/^\d{6}$/.test(scope.city||'')){restore({...defaults(),region:'CN',city:'map:'+scope.city,activeOnly:true});return;}
+       if(typeof scope.company==='string'&&scope.company&&['all','HK','SG','CN'].includes(scope.region)){restore({...defaults(),region:scope.region,company:scope.company,activeOnly:true});return;}
+     }
      const pending=JSON.parse(sessionStorage.getItem(intent)||'null');sessionStorage.removeItem(intent);
      if(pending&&Date.now()-pending.at<600000&&typeof pending.q==='string')restore({...defaults(),q:pending.q.slice(0,180)});
    }catch{}

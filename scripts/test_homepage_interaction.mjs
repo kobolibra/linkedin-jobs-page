@@ -108,8 +108,10 @@ async function switchLanguage(page){
  const header=page.locator('#language');
  if(await header.isVisible()){await header.click();return;}
  const trigger=page.locator('.account-trigger');
- if(await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();
- await page.locator('.njw-settings button').first().click();
+ if(await trigger.getAttribute('aria-expanded')!=='true'){await trigger.scrollIntoViewIfNeeded();await waitScrollRest(page);await trigger.click();}
+ const language=page.locator('.njw-settings button').first(),prior=await page.locator('html').getAttribute('lang');
+ await language.scrollIntoViewIfNeeded();await waitScrollRest(page);await language.click();
+ await page.waitForFunction(was=>document.documentElement.lang!==was,prior);
  if(await trigger.getAttribute('aria-expanded')==='true')await trigger.click();
 }
 const tip=page=>page.evaluate(()=>{const t=document.querySelector('.viz-tip');if(!t||t.hidden)return null;const r=t.getBoundingClientRect();return {text:t.innerText,left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
@@ -1482,8 +1484,8 @@ async function marketReview(browser,engine,width,theme){
   const volume=async()=>await page.locator('#top50 tbody td[data-key=total]').evaluateAll(ns=>ns.map(n=>Number(n.textContent)));
   const baseline=await volume(); assert.deepEqual(baseline,[...baseline].sort((a,b)=>b-a));
   if(mobile){
-   await page.locator('.rank-mobile-name').first().click();
-   assert.equal(await page.locator('.rank-mobile-facts').first().isVisible(),true);
+   const expand=page.locator('.rank-mobile-name').first();await expand.scrollIntoViewIfNeeded();await waitScrollRest(page);await expand.click();
+   await page.locator('.rank-mobile-facts').first().waitFor({state:'visible'});
    await page.locator('.rank-mobile-sort').selectOption('total:1');
   }else{
    const h=page.locator('#top50 th[data-key=total] button');await h.click();await h.click();
@@ -1492,7 +1494,7 @@ async function marketReview(browser,engine,width,theme){
   assert.equal(await page.locator('#top50 th[data-key=total]').getAttribute('aria-sort'),'ascending');
   await view.click();assert.equal(await page.locator('#top50 .bubble-svg').isVisible(),true);
   await switchLanguage(page);
-  assert.match(await page.locator('#top50 .chart-view').textContent(),/榜单/);
+  await page.waitForFunction(()=>document.querySelector('#top50 .chart-view')?.textContent.includes('榜单'));
   assert.match(await page.locator('#marketWidthLedger summary').textContent(),/机构/);
   await page.locator('#cnCityMapToggle').click();
   const id=await page.locator('.cn-map-rank[aria-pressed=true]').getAttribute('data-city-id');
