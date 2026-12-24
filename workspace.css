@@ -1,0 +1,77 @@
+/* Scope the additions to the existing paper, typography and porcelain palette. */
+.njw-find,.njw-actions,.njw-firm,.njw-group,.njw-modal header,.njw-modal footer{
+ display:flex;align-items:center;gap:8px;flex-wrap:wrap
+}
+.njw-find{width:min(100%,438px);margin-top:10px;gap:0;flex-wrap:nowrap;border-bottom:1px solid var(--nj-rule);transition:border-color .15s}
+.njw-find:focus-within{border-color:var(--h-accent)}
+.njw-find input,.njw-find button,.njw-actions button,.njw-firm button,.njw-modal button,.njw-modal a{
+ appearance:none;background:transparent;border:0;color:var(--h-ink);font:550 13px/1.45 var(--sans,system-ui);cursor:pointer;letter-spacing:normal;text-align:left;text-decoration:none
+}
+.njw-find input{flex:1;min-width:0;cursor:text;padding:9px 0;outline:none;font-weight:400;font-size:15px}
+.njw-find input::placeholder{color:var(--h-muted)}
+.njw-find button{padding:10px 1px 10px 10px;color:var(--h-accent);white-space:nowrap}
+.njw-find button:hover,.njw-link:hover{text-decoration:underline;text-underline-offset:4px}
+.njw-actions:empty,.njw-firm:empty,.njw-modal footer:empty,.njw-toast:empty{display:none}
+.njw-actions{padding:10px 0 14px;gap:6px}
+.njw-actions button,.njw-firm button,.njw-modal button,.njw-modal footer a{
+ border-radius:6px;padding:8px 12px;border:1px solid var(--line);background:var(--surface);overflow-wrap:anywhere;max-width:100%
+}
+.njw-actions .njw-chip,.njw-actions .njw-link,.njw-firm button{font-size:12px;color:var(--h-accent);padding:6px 10px}
+.njw-actions .njw-chip{background:color-mix(in srgb,var(--h-market-porcelain-data) 6%,var(--surface));border-color:transparent}
+.njw-actions .njw-link{margin-left:auto}
+.njw-firm{margin:10px 0 16px;gap:5px}
+.njw-menu{border-bottom:1px solid var(--nj-rule);padding-bottom:10px;margin-bottom:14px}
+#accountPanel{max-height:calc(100dvh - 92px);overflow:auto}
+.account-trigger.njw-dot{position:relative}
+.account-trigger.njw-dot:after{content:"";position:absolute;top:4px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--h-market-porcelain-data);box-shadow:0 0 0 2px var(--surface)}
+.njw-modal{background:var(--surface);color:var(--h-ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 80px #0f203327;width:min(560px,94vw);max-width:none;max-height:88dvh;padding:0;margin:auto;overflow:hidden;font:14px/1.6 var(--sans,system-ui);text-align:left}
+.njw-modal[open]{display:flex;flex-direction:column}
+.njw-modal::backdrop{background:rgba(13,32,56,.32)}
+html:has(.njw-modal[open]){overflow:hidden;scrollbar-gutter:stable}
+.njw-modal.njw-reader{height:100dvh;max-height:100dvh;width:clamp(490px,45vw,740px);border-radius:0;margin:0 0 0 auto;border:0}
+.njw-modal header,.njw-modal footer{padding:18px 26px;flex:none;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}
+.njw-modal h2{margin:0;font:500 27px/1.21 "Next Journey Serif",Georgia,serif;flex:1;min-width:0;letter-spacing:-.025em;overflow-wrap:anywhere;max-height:23dvh;overflow:auto}
+.njw-modal h3{margin:9px 0 5px;font:600 16px/1.45 var(--sans,system-ui);letter-spacing:-.01em}
+.njw-modal .njw-close{border:0;font:normal 25px/1 Arial;padding:7px 12px}
+.njw-body{padding:22px 26px;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;min-height:0}
+.njw-body article{padding:17px 0;border-top:1px solid var(--line)}
+.njw-body .njw-group{margin:12px 0}
+.njw-modal footer{border:0;border-top:1px solid var(--line);justify-content:flex-end;padding-block:14px}
+.njw-muted,.njw-meta{color:var(--h-muted);font-size:13px;margin:0 0 12px}
+.njw-meta,.njw-due{font-weight:600;color:var(--h-accent)}
+.njw-note{white-space:pre-wrap}
+.njw-editor label,.njw-check{display:block;margin-bottom:16px;font-size:13px;font-weight:550}
+.njw-editor input,.njw-editor textarea{box-sizing:border-box;display:block;width:100%;background:var(--surface);color:inherit;border:1px solid var(--nj-rule);margin-top:6px;padding:10px;border-radius:5px;font:400 16px/1.45 var(--sans,system-ui)}
+.njw-check{display:flex;gap:10px;align-items:center;padding:15px;background:var(--surface-2);margin-top:22px;cursor:pointer}
+.njw-check input{appearance:auto;width:17px;height:17px;accent-color:var(--h-accent)}
+.njw-modal button.njw-result{width:100%;display:block;border:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 4px;color:var(--h-accent)}
+:is(.njw-modal,.njw-firm,.njw-actions) button:hover{background:var(--surface-2);color:var(--h-accent)}
+.njw-modal .njw-primary,.njw-modal footer .njw-primary{color:var(--nj-on-action);background:var(--nj-action);border-color:var(--nj-action)}
+.njw-modal .njw-primary:hover{filter:brightness(1.18)}
+.njw-reader .njw-copy .job-jd-text,.njw-reader .njw-copy .jev-analysis-tools{display:block;width:auto;max-height:none;overflow:visible;margin:0;padding:0;border:0;text-align:left}
+.njw-reader .njw-copy .job-jd-text{font:400 15px/1.78 var(--sans,system-ui);color:var(--h-body)}
+.njw-reader .njw-copy .job-jd-text :is(h2,h3,h4){font:650 16px/1.4 var(--sans,system-ui);margin:21px 0 9px}
+.njw-reader .job-jd-text p{margin:0 0 12px}
+.njw-reader .job-jd-text li{margin:0 0 7px}
+.njw-reader .jev-result:not([hidden]){margin-bottom:22px}
+.njw-toast{position:fixed;inset:auto 50% 32px auto;transform:translateX(50%);z-index:9999;padding:12px 20px;background:var(--nj-action);color:var(--nj-on-action);border-radius:8px;max-width:94vw;font:500 14px/1.5 var(--sans,system-ui);pointer-events:none}
+@media(max-width:720px){
+ .njw-find input{font-size:16px}.njw-modal header,.njw-modal footer,.njw-body{padding:16px}
+ .njw-modal h2{font-size:22px}.njw-modal button,.njw-actions button,.njw-firm button{min-height:40px}
+ .njw-actions{padding:6px 0 10px}
+}
+.njw-reader .njw-body{flex:1;padding:25px clamp(26px,2.65vw,46px)}
+.njw-reader header,.njw-reader footer{padding-inline:clamp(26px,2.65vw,46px)}
+.njw-reader footer{gap:6px}
+.njw-reader footer button:first-child{margin-right:auto}
+.njw-reader .njw-meta{font-size:12px;letter-spacing:.015em;margin-bottom:22px}
+.njw-reader .njw-copy{max-width:68ch}
+.njw-editor select{display:block;width:100%;border:1px solid var(--nj-rule);background:var(--surface);color:var(--ink);font:400 15px/1.5 var(--sans,system-ui);padding:10px;margin-top:6px;border-radius:5px;appearance:auto}
+#accountPanel .njw-menu button{display:flex;align-items:center;gap:10px;padding-inline:5px}
+.njw-menu button svg{width:18px;height:18px;flex:none;color:var(--h-accent)}
+.njw-menu button:not(.account-journey) svg{stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.njw-menu .account-caption{padding-inline:5px;color:var(--h-muted)}
+.njw-modal .njw-toast:not(:empty){position:static;transform:none;max-width:100%;border-radius:0}
+.njw-modal summary{cursor:pointer;color:var(--h-accent);padding-block:10px}
+.njw-find:has(input:focus-visible){box-shadow:0 1px var(--h-accent)}
+.njw-find:before{content:'';flex:none;width:16px;height:16px;background:var(--h-muted);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") center/contain no-repeat;margin-right:10px}

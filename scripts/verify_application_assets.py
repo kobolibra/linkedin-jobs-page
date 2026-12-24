@@ -51,7 +51,7 @@ def _expected_public_total(index):
 # Keep the page reference and byte checks on the same manifest.
 RELEASE_PAGES = {
     '/': ('index.html', (
-        'job-applications.js', 'porcelain.css', 'calendar-date.js', 'app.js',
+        'workspace.js', 'job-applications.js', 'porcelain.css', 'calendar-date.js', 'app.js',
         'employer-mode.js', 'account.js', 'locale.js', 'top30-layout.js', 'company-logos.js', 'cn-city-map.js',
         'list-view.js', 'salary-display.js', 'market-width.js', 'guestbook.js',
     )),

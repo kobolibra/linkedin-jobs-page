@@ -230,3 +230,14 @@ test('a failed index keeps browser legacy favorites available for the next succe
  assert.equal(await reload.sync.flush(),true);
  assert.deepEqual(JSON.parse(reload.sync.get('favs')),[current]);
 });
+test('workspace follows the account across devices, never imports unrelated local keys and respects removals',async()=>{
+ const f=fixture(),a=f.client('alpha',f.storage({workspace:'["untrusted"]'})),b=f.client(),other=f.client('beta');
+ await a.sync.flush();assert.deepEqual(JSON.parse(a.sync.get('workspace')),[]);
+ const entries=[JSON.stringify({id:'demo',type:'search',filter:{q:'Analyst'}}),JSON.stringify({id:'outside',type:'task',title:'Analyst',firm:'BNY',date:'2027-01-02'})];
+ a.sync.set('workspace',JSON.stringify(entries));assert.ok(await a.sync.flush());
+ await b.sync.flush();await other.sync.flush();
+ assert.deepEqual(JSON.parse(b.sync.get('workspace')),entries);
+ assert.deepEqual(JSON.parse(other.sync.get('workspace')),[]);
+ b.sync.set('workspace','[]');await b.sync.flush();await a.sync.flush();
+ assert.deepEqual(JSON.parse(a.sync.get('workspace')),[]);
+});
