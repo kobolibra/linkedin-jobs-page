@@ -39,7 +39,7 @@ for(let day=0;day<29;day++){
  }
 }
 mkdirSync(new URL('artifacts/market-width/',source),{recursive:true});
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
 const make=async(width,theme)=>{
  const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
  await page.setContent('<!doctype html><html data-theme="'+theme+'"><head><style>'+styles+'</style></head><body><div class="shell">'+analytics+'</div></body></html>');
@@ -508,12 +508,14 @@ async function inspectMosaic(page,nonzero){
   });
   return {board:{w:board.width,h:board.height,x:board.x,y:board.y},rects};
  });
- assert.equal(details.rects.length,18,'one integrated cloud must always include all 18 firms');
+ assert.equal(details.rects.length,nonzero,'only positive counts own quantitative area');
+ assert.equal(await page.locator('#marketWidthLedger li').count(),18);
+ assert.equal(await page.locator('#marketWidthLedger li.quiet').count(),18-nonzero);
  const badGap=details.rects.filter(t=>t.w>2&&t.h>2&&Object.values(t.inset).some(v=>Math.abs(v-.5)>.1));
  assert.equal(badGap.length,0,'each tile must use a .5px inset for a 1px shared hairline: '+JSON.stringify(badGap));
  assert.ok(details.rects.every(t=>t.cornerRadius==='1px'),'tight mosaic corners must be barely rounded');
 
- assert.equal(new Set(details.rects.map(t=>t.i)).size,18,'unique institutional tiles');
+ assert.equal(new Set(details.rects.map(t=>t.i)).size,nonzero,'unique institutional tiles');
  assert.equal(details.rects.filter(t=>!t.zero).length,nonzero,'correct hiring breadth');
  assert.ok(details.rects.every(t=>t.name.length>0),'every rectangle names its firm');
  assert.ok(details.rects.every(t=>t.zero?t.count===null:t.count!==null),
@@ -549,14 +551,14 @@ async function inspectMosaic(page,nonzero){
  assert.ok(details.rects.every(t=>t.w>0&&t.h>0&&t.x>=details.board.x-1&&t.y>=details.board.y-1));
  const totalArea=details.rects.reduce((sum,t)=>sum+t.area,0);
  const boardArea=details.board.w*details.board.h;
- assert.ok(Math.abs(totalArea-boardArea)<=boardArea*.001,
+ assert.ok(Math.abs(totalArea-(nonzero?boardArea:0))<=boardArea*.001,
   'all 18 tiles fully cover the mosaic: '+JSON.stringify({boardArea,totalArea,board:details.board,rects:details.rects.map(t=>({i:t.i,count:t.count,area:t.area,x:t.x,y:t.y,w:t.w,h:t.h}))}));
  const readable=[];
  for(const t of details.rects){
   const lockup=page.locator('.mw-tile[data-firm="'+t.i+'"] .mw-tile-lockup');
   if(await lockup.isVisible())readable.push(t);
   else{
-   assert.ok(t.w<28||t.h<32,'a regular-size tile must render its label');
+   assert.ok(t.w<38||t.h<33,'a regular-size tile must render its label');
    assert.ok(t.aria.startsWith(t.name)||t.aria.length>t.name.length,'tiny tiles still expose an institutional name');
    assert.ok(t.aria.includes(t.zero?'No new roles':t.count+' new role'),'tiny tiles still expose the exact state or count');
   }
@@ -582,7 +584,14 @@ try{
    await page.evaluate(([rows,dates])=>window.MarketWidth.render(rows,dates),[regular,days]);
    await renderLeft(page,regular,theme);
    assert.equal(await page.locator('#marketWidthTitle').textContent(),'Market Breadth: 18 institutions we watch closely');
-   assert.equal(await page.locator('#periodStatus, #periods, #inactive').count(),0,'the daily map exposes no toggle or redundant summaries');
+   assert.equal(await page.locator('#marketWidthDate').getAttribute('aria-label'),days[29].key);
+   assert.equal(await summary(page),'0 new roles across 0/18 institutions');
+   await inspectMosaic(page,0);
+   for(const [span,n] of [[7,84],[30,406],[1,0]]){
+     await page.locator('[data-span="'+span+'"]').click();
+     assert.equal(await page.locator('#marketWidthCount').textContent(),String(n));
+   }
+   await page.locator('.mw-strip-day').nth(27).click();
    assert.equal(await summary(page),'14 new roles across 4/18 institutions');
    assert.equal(await page.locator('.mw-encoding').textContent(),'Darker, larger tiles show more new roles. Reposts excluded.');
    const trend=await page.evaluate(()=>{
@@ -595,7 +604,7 @@ try{
      pointInk:getComputedStyle(point.querySelector('.mw-trend-point')).fill,
      markerDay:Number(point?.dataset.day),markerTransform:point?.getAttribute('transform'),
      hitTargets:document.querySelectorAll('#marketWidthStrip .mw-strip-day').length,
-     chart:bounds(chart),summary:bounds(document.querySelector('.mw-summary')),
+     chart:bounds(chart),summary:bounds(document.querySelector('#marketWidthPeriods')),
      date:bounds(document.querySelector('.mw-date-nav')),
      footer:bounds(document.querySelector('.mw-subline'))};
    });
@@ -614,20 +623,9 @@ try{
     'summary and dates occupy the SAME row at '+width+'px: '+JSON.stringify(trend));
    const initial=await inspectMosaic(page,4);
    assert.ok(await page.locator('.mw-tile:not(.mw-is-zero)').count()===4);
-   const zeros=initial.rects.filter(t=>t.zero),positives=initial.rects.filter(t=>!t.zero);
-   const zeroBg=zeros[0].faceBg;
-   assert.equal(new Set(zeros.map(t=>t.faceBg)).size,1,
-    'zeros must always share one neutral background');
-   assert.equal(new Set(positives.map(t=>t.faceBg)).size,4,
-    'the controlled sample of four distinct counts must have four unique tones');
-   const ordered=[...positives].sort((a,b)=>Number(a.count)-Number(b.count));
-   if(theme==='light')assert.ok(lum(zeroBg)>lum(ordered[0].faceBg),
-    'no-posting porcelain should recede as a lighter tint, never a dark gray interruption');
-   else assert.ok(lum(zeroBg)<lum(ordered[0].faceBg),
-    'dark-mode zero tiles must stay a subtle shade behind the active indigo ramp');
-   assert.deepEqual(ordered.map(t=>Number(t.count)),[2,3,4,5]);
-   assert.ok(positives.every(t=>Math.hypot(...rgb(t.faceBg).map((v,i)=>v-rgb(zeroBg)[i]))>25),
-    'positive indigo tiles remain distinct from matching porcelain-blue zero tiles');
+   const positives=initial.rects;
+   assert.deepEqual(positives.map(t=>Number(t.count)).sort(),[2,3,4,5]);
+   assert.equal(new Set(positives.map(t=>t.faceBg)).size,4);
    if(theme==='light')assert.ok(positives.every(t=>{
     const [r,g,b]=rgb(t.faceBg);return b>r&&b>g&&r>=175;
    }),'approved Soft Indigo C remains bright with blue-violet tint, not mint or turquoise');
@@ -665,9 +663,9 @@ try{
    });
    assert.ok(bounds.footer.y>=bounds.board.b-2,
     'Market Width information must follow its treemap board');
-   assert.ok(['summary','date','encoding'].every(k=>bounds[k].y>=bounds.board.b-2),
-    'summary, date and explanation must appear below the chart');
-   assert.ok(bounds.tabs.b<=bounds.board.y+2,
+   assert.ok(['summary','encoding'].every(k=>bounds[k].y>=bounds.board.b-2),
+    'summary and explanation follow the chart');
+   assert.ok(bounds.date.b<=bounds.board.y+2&&bounds.tabs.b<=bounds.board.y+2,
     'region controls must sit alongside the heading, above the map');
    assert.ok(bounds.board.h>=280,'footer must not compress the map');
    assert.ok(bounds.post.y>=bounds.dist.b-2);

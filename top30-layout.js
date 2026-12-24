@@ -513,7 +513,10 @@
       .filter(([, d]) => d.ages.length)
       .sort((a, b) => b[1].total - a[1].total || a[0].localeCompare(b[0], 'zh-Hans-CN'))
       .slice(0, 30);
-    if (!top.length) return;
+    if (!top.length) {
+      host.replaceChildren();host.textContent=document.documentElement.lang.startsWith('zh')?'当前范围没有可排名的机构。':'No ranked institutions in this market.';
+      host.dataset.scopeRegion=mode;host.dataset.layout=MARK;lastRender=null;return;
+    }
     for(const [name,item] of top){
       const mix=fullMix.get(name)||{CN:0,HK:0,SG:0};
       item.mix=mix;item.mixTotal=mix.CN+mix.HK+mix.SG;
@@ -526,35 +529,79 @@
     const available = host.clientWidth || (column ? column.clientWidth - pad : 0);
     const width = Math.max(phone ? 640 : 0, available || 0);
     lastRender = { rows, mode, width };
-    const layout = computeLayout(top, { width, phone, measure: labelMeasure(phone), measureCount: countMeasure(phone) });
+    const sideWidth=!phone&&width>=900?Math.round(width*.22)+20:0;
+    const layout = computeLayout(top, { width:width-sideWidth, phone, measure: labelMeasure(phone), measureCount: countMeasure(phone) });
     const svg=buildSvg(layout);
     if (!opts.quiet) host.classList.remove('is-ready');
     host.classList.remove('is-inspecting');
     g.VizTip?.hide(); // Never leave a stale tooltip over a newly filtered chart.
     wire(host);
     host.innerHTML = svg;
-    const button=document.createElement('button'),table=document.createElement('table');
-    button.className='chart-view';button.type='button';
-    table.innerHTML='<thead><tr>'+['Institution','Type','Active roles','Mean days','Median days'].map((title,i)=>'<th><button data-col="'+i+'">'+title+'</button></th>').join('')+'</tr></thead>';
-    const body=table.createTBody();
-    const records=layout.points.map(p=>[companyLabel(p.name),p.kind,p.total,+p.mean.toFixed(1),+p.median.toFixed(1)]);
-    const fill=()=>{body.replaceChildren();for(const row of records){const tr=body.insertRow();for(const v of row)tr.insertCell().textContent=v;}};
+    const zh=document.documentElement.lang.startsWith('zh'),t=(en,cn)=>zh?cn:en;
+    const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+    const graph=host.firstElementChild,stage=make('div','top-rank-stage'),side=make('aside','top-rank-side');
+    stage.classList.toggle('with-side',sideWidth>0);stage.append(graph,side);host.append(stage);
+    const records=layout.points.map((p,i)=>({name:p.name,rank:i+1,kind:p.kind,total:p.total,mean:+p.mean.toFixed(1),median:+p.median.toFixed(1)}));
+    const openRoles=r=>{
+      if(document.documentElement.dataset.authState==='guest'){if(window.AuthGuest?.openChartScope)window.AuthGuest.openChartScope({company:r.name,region:mode});else document.querySelector('.auth-guest-sign')?.click();return;}
+      if(typeof resetSearch==='function')resetSearch(mode,true);
+      if(typeof drillTop50Company==='function')drillTop50Company(r.name);
+    };
+    side.append(make('h4','',t('Leading institutions','领先机构')));
+    const leaders=make('ol','');
+    for(const r of records.slice(0,10)){
+      const li=make('li',''),link=make('button','');link.type='button';link.title=r.name;
+      link.append(make('span','rank-num',String(r.rank).padStart(2,'0')),make('span','rank-label',r.name),make('b','',String(r.total)));
+      link.onclick=()=>openRoles(r);li.append(link);leaders.append(li);
+    }
+    side.append(leaders);
+    const controls=make('div','top-rank-controls'),button=make('button','chart-view');button.type='button';
+    const table=make('table','rank-ledger'),thead=table.createTHead().insertRow(),body=table.createTBody();
+    const keys=['rank','name','kind','total','mean','median'];
+    const labels=[t('Rank','名次'),t('Institution','机构'),t('Type','类型'),t('Active roles','有效职位'),t('Mean days','平均天数'),t('Median days','中位天数')];
+    const sort=host._rankSort||{key:'rank',dir:1};
+    const kind=k=>zh?({Direct:'直招',Agency:'中介',Intermediary:'中介',Platform:'平台',Other:'其他'}[k]||k):k;
+    const mobileSort=make('select','rank-mobile-sort');mobileSort.setAttribute('aria-label',t('Rank table order','榜单排序'));
+    const setSort=(key,dir)=>{sort.key=key;sort.dir=dir;host._rankSort=sort;fill();};
+    for(const [i,key] of keys.entries()){
+      const th=document.createElement('th'),b=make('button','',labels[i]);th.scope='col';th.dataset.key=key;b.type='button';th.append(b);thead.append(th);
+      b.onclick=()=>setSort(key,key===sort.key?-sort.dir:(key==='total'?-1:1));
+      for(const d of [1,-1])mobileSort.add(new Option(labels[i]+' '+(d===1?'↑':'↓'),key+':'+d));
+    }
+    mobileSort.onchange=()=>{const [k,d]=mobileSort.value.split(':');setSort(k,+d);};
+    const fill=()=>{
+      const k=sort.key,d=sort.dir;
+      const sorted=records.slice().sort((a,b)=>d*(typeof a[k]==='string'?a[k].localeCompare(b[k]):a[k]-b[k])||a.rank-b.rank);
+      for(const h of thead.cells)if(h.dataset.key===k)h.setAttribute('aria-sort',d===1?'ascending':'descending');else h.removeAttribute('aria-sort');
+      mobileSort.value=k+':'+d;body.replaceChildren();
+      for(const r of sorted){
+        const tr=body.insertRow();for(const key of keys){
+          const td=tr.insertCell();td.dataset.key=key;
+          if(key==='name'){
+            const name=make('span','rank-desktop-name',r.name),exp=make('button','rank-mobile-name',r.name);
+            exp.type='button';exp.setAttribute('aria-expanded','false');
+            const details=make('div','rank-mobile-facts');details.hidden=true;
+            details.append(make('span','',kind(r.kind)+' · '+labels[4]+' '+r.mean+' · '+labels[5]+' '+r.median));
+            const visit=make('button','rank-visit',t('View roles','查看职位'));visit.type='button';visit.onclick=()=>openRoles(r);details.append(visit);
+            exp.onclick=()=>{details.hidden=!details.hidden;exp.setAttribute('aria-expanded',String(!details.hidden));};
+            td.append(name,exp,details);
+          }else{
+            td.textContent=key==='kind'?kind(r[key]):String(r[key]);
+            if(key==='total')td.style.setProperty('--share',(r.total/records[0].total*100)+'%');
+          }
+        }
+      }
+    };
     fill();
-    let direction=1;
-    table.onclick=e=>{
-      if(!e.target.matches('button'))return;
-      const k=Number(e.target.dataset.col);direction*=-1;
-      records.sort((a,b)=>direction*(k<2?a[k].localeCompare(b[k]):a[k]-b[k]));fill();
-    };
-    const graphic=host.querySelector('svg');
     const switchView=()=>{
-      const active=host.dataset.view==='table';
-      table.hidden=!active;graphic.style.display=active?'none':'';
-      button.textContent=active?'Chart':'Table';
-      host.classList.toggle('tabular',active);
+      const isTable=(host.dataset.preferredView||(phone?'table':'chart'))==='table';
+      host.dataset.view=isTable?'table':'chart';
+      table.hidden=!isTable;stage.hidden=isTable;mobileSort.hidden=!isTable;
+      button.textContent=isTable?t('View chart','查看图表'):t('View table','查看榜单');
+      host.classList.toggle('tabular',isTable);
     };
-    button.onclick=()=>{host.dataset.view=table.hidden?'table':'chart';switchView()};
-    host.prepend(button);host.append(table);switchView();
+    button.onclick=()=>{host.dataset.preferredView=table.hidden?'table':'chart';switchView()};
+    controls.append(mobileSort,button);host.prepend(controls);host.append(table);switchView();
     host.dataset.layout = MARK;
     if (!refreshAfterFonts && document.fonts?.status === 'loading') {
       refreshAfterFonts = true;
@@ -644,6 +691,7 @@
     host.addEventListener('focusout', () => { if (!armedRow) focus(null); });
   };
 
+  g.addEventListener('languagechangeui',()=>{if(lastRender)render(lastRender.rows,lastRender.mode,{quiet:true});});
   const safeRender = (rows, mode) => {
     try { render(rows, mode); } catch (err) { console.warn('[top30-layout] render failed', err); }
   };

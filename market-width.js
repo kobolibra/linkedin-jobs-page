@@ -250,7 +250,7 @@ const fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n);
 const prettyDate=key=>dates.shortDay(key);
 /* A date is considered ended once the latest index update is beyond its
    local midnight. This is NOT proof every collector finished successfully.
-   The default is the latest ended day, regardless of daily posting volume. */
+   This observation marker never changes the selected date: the newest bucket opens first. */
 const dayEnd=key=>dates.dayEnd(key);
 function latestUpdate(rows){
  let latest=0;
@@ -261,11 +261,18 @@ function latestUpdate(rows){
  }
  return latest||null;
 }
-function initialDay(series,updatedAt){
- const last=series.keys.length-1;
- if(!Number.isFinite(updatedAt))return last;
- for(let day=last;day>=0;day--)if(dayEnd(series.keys[day])<=updatedAt)return day;
- return last;
+function initialDay(series){return series.keys.length-1;}
+// Prepend 29 calendar days so a 30D window ending on the oldest navigable
+// date is still thirty days, not one clipped day. Never count repost dates.
+function periodSeries(rows,days){
+ const keys=days.map(d=>typeof d==='string'?d:d.key||dateKey(d.date));
+ const prefix=Array.from({length:29},(_,i)=>dates.addDays(keys[0],i-29));
+ return aggregate(rows,[...prefix,...keys]);
+}
+function periodAt(series,region,day,span=1){
+ const end=day+29,values=Array(FIRMS.length).fill(0);
+ for(const row of series.counts[region].slice(end+1-span,end+1))row.forEach((n,i)=>{values[i]+=n});
+ return {values,firms:values.filter(Boolean).length,total:values.reduce((a,b)=>a+b,0)};
 }
 const isComplete=(key,updatedAt)=>Number.isFinite(updatedAt)&&dayEnd(key)<=updatedAt;
 // Playback uses precisely the newest seven calendar-day buckets (including
@@ -329,26 +336,42 @@ function render(rows,days){
  rootEl._mwPlaybackCleanup?.();
  const events=new AbortController();
  const listen=(node,type,handler)=>node?.addEventListener(type,handler,{signal:events.signal});
- const series=aggregate(rows,days),last=series.keys.length-1;
+ const history=periodSeries(rows,days),series={keys:history.keys.slice(29),counts:Object.fromEntries(REGIONS.map(r=>[r,history.counts[r].slice(29)]))},last=series.keys.length-1;
  const strip=el('marketWidthStrip');
  const updatedAt=latestUpdate(rows);
+ const earliest=(rows||[]).reduce((first,r)=>{const k=dates.key(r?.firstSeen);return k&&(!first||k<first)?k:first},'');
  let day=initialDay(series,updatedAt);
- let region='all',selectedFirm=null,lastSize='';
+ let span=1,region='all',selectedFirm=null,lastSize='';
  const motion=matchMedia('(prefers-reduced-motion: reduce)'),DISSOLVE_MS=200;
  let markerRaf=null,trendDay=null,trendRegion=null,sizeObserver;
- const datum=i=>series.counts[region][day][i];
+ const zh=()=>document.documentElement.lang.startsWith('zh');
+ let current;
+ const datum=i=>current.values[i];
  const label=i=>{
-  const n=datum(i),what=n>0?fmt(n)+' new '+(n===1?'role':'roles'):'No new roles';
-  return DISPLAY[i]+' · '+what+' · '+series.keys[day]+' · '+(region==='all'?'all regions':region);
+  const n=datum(i),what=zh()?'新增 '+fmt(n)+' 个职位':n>0?fmt(n)+' new '+(n===1?'role':'roles'):'No new roles';
+  return DISPLAY[i]+' · '+what+' · '+span+'D · '+series.keys[day]+' · '+(region==='all'?'all regions':region);
  };
  const quietDetail=()=>{if(selectedFirm===null){detail.textContent='';detail.hidden=true;}};
  const explain=i=>{detail.textContent=label(i);detail.hidden=false;};
  function draw(){
-  const data=daily(series,region,day),values=data.values;
+  const data=current=periodAt(history,region,day,span),values=data.values;
   rootEl.classList.toggle('is-all-zero',data.firms===0);
   const width=Math.max(1,Math.round(board.getBoundingClientRect().width||540));
   const height=Math.max(1,Math.round(board.getBoundingClientRect().height||320));
-  const tiles=marketTiles(values,width,height);
+  const tiles=treemap(values.map((count,i)=>({count,i})),width,height);
+  const active=new Set(tiles.map(t=>String(t.i)));
+  for(const old of board.querySelectorAll('.mw-tile'))if(!active.has(old.dataset.firm))old.remove();
+  board.dataset.empty=String(!tiles.length);
+  const ledger=el('marketWidthLedger');
+  if(ledger){
+   const zero=DISPLAY.filter((_,i)=>!values[i]);
+   ledger.querySelector('summary').textContent=zh()?'按机构查看 · '+zero.length+' 家无新增':'Institution counts · '+zero.length+' without additions';
+   const list=ledger.querySelector('ul');list.replaceChildren();
+   [...FIRMS.keys()].sort((a,b)=>values[b]-values[a]||a-b).forEach(i=>{
+    const li=document.createElement('li'),name=document.createElement('span'),n=document.createElement('b');
+    name.textContent=DISPLAY[i];n.textContent=fmt(values[i]);li.classList.toggle('quiet',!values[i]);li.append(name,n);list.append(li);
+   });
+  }
   if(!motion.matches&&lastSize&&board.animate){
    board.getAnimations().forEach(a=>a.cancel());
    board.animate([{opacity:.8},{opacity:1}],{duration:180,easing:'ease-out'});
@@ -388,11 +411,21 @@ function render(rows,days){
   // board resize, never during hover. Every positive tile remains stacked.
   for(const tile of tiles){
    const button=board.querySelector('.mw-tile[data-firm="'+tile.i+'"]');
-   if(button)fitTileContent(button,tile,tile.zero);
+   if(button){const tiny=tile.w<37||tile.h<28;button.dataset.tiny=String(tiny);if(!tiny)fitTileContent(button,tile,false);}
   }
   count.textContent=fmt(data.total);firms.textContent=data.firms+'/18';
-  date.textContent=prettyDate(series.keys[day]);date.title=dates.fullDay(series.keys[day]);date.setAttribute('aria-label',series.keys[day]);
+  date.textContent=zh()?series.keys[day].slice(5).replace('-','/') : prettyDate(series.keys[day]);date.title=(span>1?dates.addDays(series.keys[day],1-span)+' – ':'')+series.keys[day];date.setAttribute('aria-label',series.keys[day]);
   date.dataset.partial=String(!isComplete(series.keys[day],updatedAt));
+  el('marketWidthPeriods')?.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.span===span)));
+  const note=el('marketWidthWindowNote');
+  if(note){
+   note.hidden=span===1;const start=dates.addDays(series.keys[day],1-span);
+   if(!note.hidden){
+    const range=start+' – '+series.keys[day];
+    note.textContent=zh()?range+'（含首尾，UTC+8）。方块按期内新增合计；折线按日。':range+' inclusive (UTC+8). Tiles show window totals; the line shows daily additions.';
+    if(!earliest||earliest>start)note.append(zh()?' 较早日期的记录覆盖情况未确认。':' Earlier coverage is unconfirmed.');
+   }
+  }
   if(strip)drawStrip();
   prev.disabled=day===0;next.disabled=day===last;
   tabs.querySelectorAll('[data-market-region]').forEach(tab=>{
@@ -503,6 +536,11 @@ function render(rows,days){
   const r=strip.getBoundingClientRect();dragDay=Math.round(last*(e.clientX-r.left)/r.width);
   if(!dragFrame)dragFrame=requestAnimationFrame(()=>{dragFrame=0;chooseDay(dragDay)});
  });
+ listen(el('marketWidthPeriods'),'click',e=>{
+  const requested=Number(e.target.closest('[data-span]')?.dataset.span);
+  if([1,7,30].includes(requested)&&requested!==span){span=requested;draw();}
+ });
+ listen(root,'languagechangeui',draw);
  listen(prev,'click',()=>chooseDay(day-1));
  listen(next,'click',()=>chooseDay(day+1));
  listen(tabs,'click',e=>{
@@ -574,7 +612,7 @@ function render(rows,days){
   sizeObserver?.disconnect();
  };
 }
-const api={FIRMS,DISPLAY,COMPACT,MICRO,REGIONS,firmIndex,aggregate,daily,limit,treemap,marketTiles,colorLevel,colorPosition,tileTypography,initialDay,latestUpdate,playbackIndices,nextPlaybackDay,trendGeometry,trendPointAt,render};
+const api={FIRMS,DISPLAY,COMPACT,MICRO,REGIONS,firmIndex,aggregate,daily,periodSeries,periodAt,limit,treemap,marketTiles,colorLevel,colorPosition,tileTypography,initialDay,latestUpdate,playbackIndices,nextPlaybackDay,trendGeometry,trendPointAt,render};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(root)root.MarketWidth=api;
 })(typeof window!=='undefined'?window:typeof globalThis!=='undefined'?globalThis:null);

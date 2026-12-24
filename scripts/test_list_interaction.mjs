@@ -15,7 +15,7 @@ const element = (value='all') => ({value,style:{display:''},dataset:{},classList
   contains(){return true;},addEventListener(name,fn){this.events[name]=fn;},setAttribute(name,v){this[name]=v;},parentElement:{classList:new Classes()}});
 function card(id, region='CN', status='active', title='analyst') {
   return {dataset:{id,region,status,comp:'Bank',city:'Shanghai',title,search:title+' bank shanghai',age:'1'},
-    style:{display:''},classList:new Classes(),_coData:{status,region}};
+    querySelector:()=>null,style:{display:''},classList:new Classes(),_coData:{status,region}};
 }
 function section(cards,key='2026-10-11',continuation=false) {
   const s={dataset:{dayKey:key,dayLabel:key},style:{display:'',height:'',minHeight:''},_jobCards:cards,_favoriteCards:new Set(),
@@ -37,7 +37,7 @@ function harness(sections=[]) {
     isActiveJob:j=>j.jobStatus!=='expired',seenAt:j=>j.firstSeen,placeAt:j=>j.pushTime||j.firstSeen,jobId:s=>s,ageDays:()=>1,ageMatch:(sel,d)=>sel==='all'||sel==='0'&&d===0||sel==='1-7'&&d>=1&&d<=7,
     clearTimeout(){},cancelAnimationFrame(){},setTimeout(){},requestAnimationFrame(){},coRecords:[],
     saveFavs(){},renderCo(name,records){c.coRecords=records;}};
-  vm.createContext(c);
+  vm.createContext(c);vm.runInContext(fs.readFileSync(new URL('../list-query.js',import.meta.url),'utf8'),c);
   const controls=app.slice(app.indexOf('favEl.addEventListener("click"'),app.indexOf('const setRegion='));
   const filtering=app.slice(app.indexOf('function countLoadedActiveJobs(){'),app.indexOf('document.addEventListener("keydown"',app.indexOf('function refreshFavoriteFilterView(){')));
   const clicks=app.slice(app.indexOf('jobsEl.addEventListener("click",e=>{'),app.indexOf('jobsEl.addEventListener("keydown",e=>',app.indexOf('jobsEl.addEventListener("click",e=>{')));

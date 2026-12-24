@@ -129,11 +129,24 @@
  function bind(host,{get,id,link,onVisit}){
   const desktop=()=>matchMedia('(min-width:721px)').matches,opened=new Set(),events=new AbortController();
   const date=value=>window.JobDates.fullDay(value);
+  function historyList(group){
+   const ol=document.createElement('ol');ol.className='job-history-list';
+   for(const job of group.entries){
+    const closed=job.jobStatus==='expired',identity=id(job),href=link(job.link),zh=document.documentElement.lang.startsWith('zh');
+    const li=document.createElement('li');li.className='job-history-item'+(closed?' is-closed':'');li.dataset.historyId=identity;
+    const latest=identity===group.owner?'<span class="job-history-latest">'+(zh?'最新记录':'Latest record')+'</span>':'';
+    const closedDate=closed&&job.expiredAt&&Number.isFinite(Date.parse(job.expiredAt))?'<span class="job-history-closed-date"><span>'+(zh?'关闭日期':'Closed on')+'</span> <time>'+escape(date(job.expiredAt))+'</time></span>':'';
+    li.innerHTML='<div class="job-history-item-heading"><time>'+escape(date(job.pushTime||job.firstSeen))+'</time>'+latest+'<span class="job-history-state'+(closed?' is-closed':'')+'">'+(closed?(zh?'已关闭':'Closed'):(zh?'有效':'Active'))+'</span></div><div class="job-history-item-meta">'+closedDate+'<a class="job-history-link" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+(zh?'原帖 ↗':'Original post ↗')+'</a></div>';
+    ol.append(li);
+   }
+   return ol;
+  }
   function populate(card,group){
    let panel=card.querySelector('.job-history-panel');if(panel)return panel;
    panel=document.createElement('section');panel.className='job-history-panel';panel.id=panelId(group.owner);panel.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','Listings with the same title');
    const context=group.company+' · '+group.region+(group.city?' · '+group.city:'');
-   panel.innerHTML='<header class="job-history-heading"><div><h3>Role history</h3><p>'+escape(context)+'</p></div><span>'+group.entries.length+' listings</span></header><ol class="job-history-list">'+group.entries.map((job,index)=>{const closed=job.jobStatus==='expired',identity=id(job),href=link(job.link);return '<li class="job-history-item'+(closed?' is-closed':'')+'" data-history-id="'+escape(identity)+'"><div class="job-history-item-heading"><a class="job-history-link" href="'+escape(href)+'" target="_blank" rel="noopener">'+escape(job.title)+'</a><span class="job-history-state'+(closed?' is-closed':'')+'">'+(closed?'Closed':'Active')+'</span></div><div class="job-history-item-meta"><span>'+escape(date(job.firstSeen||job.pushTime))+(closed?' – '+escape(date(job.expiredAt)):'')+'</span></div></li>';}).join('')+'</ol>';
+   panel.innerHTML='<header class="job-history-heading"><div><h3>Role history</h3><p>'+escape(context)+'</p></div><span>'+group.entries.length+' listings</span></header>';
+   panel.append(historyList(group));
    card.querySelector('.job-meta-line').appendChild(panel);return panel;
   }
   function set(card,expanded,{focus=false}={}){
@@ -149,7 +162,7 @@
    const target=event.target.closest?.('.job-history-link');if(target){const item=target.closest('.job-history-item');if(item)onVisit?.(item.dataset.historyId);}
   },{capture:true,signal:events.signal});
   host.addEventListener('keydown',event=>{if(event.key!=='Escape')return;const target=event.target.closest?.('.job-history-panel,.job-history-toggle');if(!target)return;const card=target.closest('.job');if(card?.querySelector('.job-history-toggle')?.getAttribute('aria-expanded')!=='true')return;event.preventDefault();event.stopImmediatePropagation();set(card,false,{focus:true});},{capture:true,signal:events.signal});
-  return {dispose(){events.abort();opened.clear();},restore(){if(!opened.size||!desktop())return;for(const trigger of host.querySelectorAll('.job-history-toggle')){const card=trigger.closest('.job');if(opened.has(card.dataset.id)&&trigger.getAttribute('aria-expanded')!=='true')set(card,true);}}};
+  return {entries:key=>get(key)?.entries||[],historyList:key=>{const group=get(key);return group?historyList(group):null},dispose(){events.abort();opened.clear();},restore(){if(!opened.size||!desktop())return;for(const trigger of host.querySelectorAll('.job-history-toggle')){const card=trigger.closest('.job');if(opened.has(card.dataset.id)&&trigger.getAttribute('aria-expanded')!=='true')set(card,true);}}};
  }
  window.JobRoleHistory={build,button,bind};
 })();

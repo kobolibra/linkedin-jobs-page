@@ -239,8 +239,8 @@ test('homepage and About describe an all-in-one daily map, without zero lists or
    pos('class="mw-footer"')<pos('id="marketWidthCount"')&&
    pos('id="marketWidthCount"')<pos('class="mw-encoding"'),
    'the board must sit above daily summary, navigation and explanation');
- assert.ok(pos('id="marketWidthMap"')<pos('id="marketWidthPrev"'),
-   'date controls belong below the treemap, not above');
+ assert.ok(pos('id="marketWidthPrev"')<pos('id="marketWidthMap"'),
+   'period and cutoff controls precede the treemap');
  assert.match(css,/\.mw-footer\s*\{[^}]*display:flex/);
 
  assert.doesNotMatch(html,/marketWidthZeroNames|marketWidthZeroPanel|No new postings<\/span>|mw-matrix|mw-cell|mw-legend-chip|mw-axis-tick/);
@@ -380,21 +380,17 @@ test('numerical ramp remains light-first and accessible at both extremes, in bot
 
 
 
-test('Market Width opens on the latest ended calendar day, independent of its volume',()=>{
- const {initialDay,latestUpdate}=require('../market-width.js');
- const keys=['2026-11-12','2026-11-13','2026-11-14','2026-11-15','2026-11-16'];
- const series=totals=>({keys,counts:{all:totals.map(n=>Array.from({length:18},(_,i)=>i===0?n:0))}});
- const at=s=>Date.parse(s+'+08:00');
- // Data last updated during 16 Nov: 16 Nov is still being collected, 15 Nov is complete.
- assert.equal(initialDay(series([40,213,3,2,2]),at('2026-11-16T12:02:00')),3,
-  'a complete but quiet Sunday is shown as it is; volume never moves the default');
- assert.equal(initialDay(series([40,213,3,0,2]),at('2026-11-16T12:02:00')),3,
-  'a complete day with zero postings is still the latest complete day');
- assert.equal(initialDay(series([40,213,3,2,2]),at('2026-11-17T00:05:00')),4,
-  'once an update lands after midnight, the previous day becomes the default');
- assert.equal(initialDay(series([0,0,0,0,9]),at('2026-11-12T08:00:00')),4,
-  'with no complete day in the window, fall back to the latest day');
- assert.equal(initialDay(series([1,1,1,1,1]),null),4,'unknown update time falls back to the latest day');
+test('Market Width opens on the newest available date including a partial or zero-volume date',()=>{
+ const {initialDay,latestUpdate,periodSeries,periodAt}=require('../market-width.js');
+ const keys=['2026-12-23','2026-12-24'];
+ assert.equal(initialDay({keys},Date.parse('2026-12-24T12:00:00+08:00')),1);
+ const data=[['2026-11-25','CN'],['2026-11-24','CN'],['2026-12-18','HK'],['2026-12-23','SG']].map(([firstSeen,location])=>({company:'HSBC',location,firstSeen}));
+ const hist=periodSeries(data,keys);
+ assert.equal(periodAt(hist,'all',1,1).total,0);
+ assert.equal(periodAt(hist,'all',1,7).total,2);
+ assert.equal(periodAt(hist,'all',1,30).total,3);
+ assert.equal(periodAt(hist,'all',0,30).total,4);
+ assert.equal(periodAt(hist,'CN',1,30).total,1);
  assert.equal(latestUpdate([{pushTime:'2026-11-16T04:02:00Z'},{firstSeen:'2026-11-15T01:00:00Z'},{pushTime:'2026-11-17T00:00:00Z',jobStatus:'expired'},{firstSeen:'bad'}]),
   Date.parse('2026-11-16T04:02:00Z'),'latest update reads active rows only and ignores invalid dates');
  assert.doesNotMatch(read('market-width.js'),/mid\*\.5|median of the active days/,'no volume threshold decides the default day');

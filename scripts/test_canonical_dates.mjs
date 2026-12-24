@@ -47,7 +47,7 @@ test('Market Breadth groups exact UTC+8 posting days, not visitor local days',()
  assert.equal(series.counts.all[0][0],1);
  assert.equal(series.counts.all[1][0],1);
  assert.equal(series.counts.all[1][2],1);
- assert.equal(initialDay(series,Date.parse('2026-11-17T15:59:59Z')),0);
+ assert.equal(initialDay(series,Date.parse('2026-11-17T15:59:59Z')),1);
  assert.equal(initialDay(series,Date.parse('2026-11-17T16:00:00Z')),1);
 });
 test('repost keeps the original listing age and Market Breadth first-day cohort',()=>{
@@ -104,7 +104,7 @@ test('site loads one shared calendar and all known user-facing dates use it',()=
  for(const file of ['app.js','market-width.js','list-view.js','job-applications.js','guestbook.js','visitor-count.js'])
   assert.match(read(file),/JobDates|calendar-date\.js/,file);
  assert.match(app,/const dayKey=iso=>window\.JobDates\.key/);
- assert.match(app,/const today=window\.JobDates\.key\(Date\.now\(\)\)/);
+ assert.match(app,/const today=window\.JobDates\.key\(window\.AuthGuest\?\.overview\?\.updated/);
  assert.match(breadth,/const dateKey=d=>dates\.key\(d\)/);
  assert.doesNotMatch(app,/toLocaleDateString\("zh-CN"/);
 });

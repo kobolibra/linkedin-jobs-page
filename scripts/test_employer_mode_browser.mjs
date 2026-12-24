@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,mkdirSync,existsSync,statSync} from 'node:fs';
 import {resolve,extname} from 'node:path';
 import {createRequire} from 'node:module';
+import {createServer} from 'node:http';
 import {chromium,webkit} from 'playwright';
 import {publicPreviewPayload,previewData} from './guest_preview.mjs';
 const root=resolve('.');
@@ -20,11 +21,18 @@ const scoped=mode=>jobs.filter(j=>mode==='full'||modeOf(j)===mode);
 const guest=publicPreviewPayload(previewData(index,{},now.getTime()),index,now.getTime());
 const totals=Object.fromEntries(['full','direct','agency'].map(mode=>[mode,scoped(mode).filter(j=>j.jobStatus!=='expired').length]));
 const types={'.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2'};
+// A local rejecting proxy is a fail-closed safety net; the fixture intercepts
+// every request. Never forward a real request to an external service.
+const denyProxy=createServer((_req,res)=>{res.writeHead(403);res.end();});
+denyProxy.on('connect',(_req,socket)=>socket.destroy());
+await new Promise(resolve=>denyProxy.listen(0,'127.0.0.1',resolve));
+try{
 for(const engine of (process.env.MODE_BROWSERS||'chromium').split(',')){
-const browser=await ({chromium,webkit}[engine]).launch({headless:true});
+const browser=await ({chromium,webkit}[engine]).launch({headless:true,proxy:{server:'http://127.0.0.1:'+denyProxy.address().port},...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 try{
  for(const [width,theme,isGuest] of [[1440,'light',false],[1280,'dark',false],[768,'light',true],[721,'dark',false],[720,'light',true],[430,'light',false],[421,'dark',true],[420,'light',false],[393,'dark',false],[390,'dark',false],[390,'light',true],[375,'dark',true],[370,'light',false],[369,'dark',true],[360,'dark',false],[320,'light',false],[320,'dark',true]]){
-  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',hasTouch:width<=720,isMobile:width<=720});
+  // Block service workers so they cannot intercept or escape the fixture.
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',hasTouch:width<=720,isMobile:width<=720,serviceWorkers:'block'});
   await context.addInitScript(({theme})=>{if(!localStorage.getItem('theme'))localStorage.setItem('theme',theme);},{theme});
   await context.route('**/*',async route=>{
    const url=new URL(route.request().url());
@@ -109,6 +117,10 @@ try{
     const nodes=[document.querySelector('.nj-brand'),document.querySelector('.nj-about-link'),document.getElementById('employerMode'),document.getElementById('themeToggle'),document.getElementById('headerAccount')];
     const rects=nodes.map(n=>n.getBoundingClientRect()),row=document.querySelector('.nj-brand-row').getBoundingClientRect();
     const middle=r=>(r.top+r.bottom)/2;
+    const language=document.getElementById('language').getBoundingClientRect();
+    const visibleRects=[...rects.slice(0,3),language,rects[3],rects[4]].filter(r=>r.width&&r.height);
+    const settingsInHeader=language.width>0&&rects[3].width>0;
+    const settingsBothMatch=!!language.width===!!rects[3].width;
     const mode=nodes[2],style=getComputedStyle(mode),sample=document.createElement('span');
     sample.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;';
     sample.style.font=style.font;sample.style.letterSpacing=style.letterSpacing;sample.textContent=mode.selectedOptions[0].textContent;document.body.append(sample);
@@ -129,32 +141,36 @@ try{
     const dividerBox=divider.getBoundingClientRect(),dividerCenter=(dividerBox.left+dividerBox.right)/2;
     const themeIcon=nodes[3].querySelector('svg'),accountIcon=nodes[4].querySelector('.account-person-icon');
     const iconInk=svg=>{const r=svg.getBoundingClientRect(),b=svg.getBBox(),v=svg.viewBox.baseVal,k=r.width/v.width;return {left:r.left+(b.x-v.x-.75)*k,right:r.left+(b.x+b.width-v.x+.75)*k,center:(r.left+r.right)/2};};
-    const themeInk=iconInk(themeIcon),accountInk=accountIcon?iconInk(accountIcon):null;
-    const language=document.getElementById('language').getBoundingClientRect();
-    const modeThemeGap=language.left-(chevronBox.left+(pathBox.x+pathBox.width+.7)*scale);
+    const themeInk=settingsInHeader?iconInk(themeIcon):null,accountInk=accountIcon?iconInk(accountIcon):null;
+    const chevronRight=chevronBox.left+(pathBox.x+pathBox.width+.7)*scale;
+    const modeThemeGap=settingsInHeader?language.left-chevronRight:null;
+    const modeAccountGap=!settingsInHeader&&accountInk?accountInk.left-chevronRight:null;
     const faceCenterDelta=Math.abs((labelInk.left+chevronBox.right)/2-(rects[2].left+rects[2].right)/2);
     const hit=(r)=>document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2)===mode;
     const brandAboutGap=aboutInk.left-rects[0].right;
     const sign=nodes[4].querySelector('.auth-guest-sign');
     let guestThemeGap=null;
     if(sign){const r=document.createRange();r.selectNodeContents(sign.firstChild);guestThemeGap=r.getBoundingClientRect().left-themeInk.right;}
-    const centerDelta=accountInk?Math.abs((dividerCenter-themeInk.center)-(accountInk.center-dividerCenter)):0;
-    const inkDelta=accountInk?Math.abs((dividerBox.left-themeInk.right)-(accountInk.left-dividerBox.right)):0;
+    const centerDelta=accountInk&&themeInk?Math.abs((dividerCenter-themeInk.center)-(accountInk.center-dividerCenter)):0;
+    const inkDelta=accountInk&&themeInk?Math.abs((dividerBox.left-themeInk.right)-(accountInk.left-dividerBox.right)):0;
     // WebKit can report innerWidth including a scrollbar at 721px while
     // applying the compact CSS media query. Test the actual layout breakpoint.
     const desktop=!matchMedia('(max-width:720px)').matches,aboutMin=desktop?30:14;
-    const dividerVisible=getComputedStyle(divider).visibility==='visible';
+    const dividerVisible=dividerBox.width>0&&getComputedStyle(divider).visibility==='visible';
     const oldDivider=nodes[4].querySelector('.account-control');
     const name=nodes[0].querySelector('.nj-brand-name');
     const actualAccount=nodes[4].firstElementChild?.getBoundingClientRect();
-    return {ordered:rects.every((r,i)=>i===0||r.left>=rects[i-1].right-1),
-     aligned:rects.every(r=>Math.abs(middle(r)-middle(row))<=1),
-     within:rects.every(r=>r.left>=row.left-1&&r.right<=row.right+1),
+    return {ordered:visibleRects.every((r,i)=>i===0||r.left>=visibleRects[i-1].right-1),
+     aligned:visibleRects.every(r=>Math.abs(middle(r)-middle(row))<=1),
+     within:visibleRects.every(r=>r.left>=row.left-1&&r.right<=row.right+1),
+     settingsBothMatch,settingsInHeader,
+     accountAtRight:!!actualAccount&&rects[4].right-actualAccount.right<=1&&row.right-rects[4].right<=1,
      accountFits:!!actualAccount&&actualAccount.left>=rects[4].left-1&&actualAccount.right<=rects[4].right+1,
      labelFits:labelWidth<=mode.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),
      labelMatches,compactChevron,pickerCoversFace,chevronGap,modeThemeGap,faceCenterDelta,brandAboutGap,
      pickerHitTargets:hit(labelInk)&&hit(chevronBox),
-     modeThemeBreathingRoom:modeThemeGap>=1&&language.right<=rects[3].left+1&&language.width>=36&&Math.abs(middle(language)-middle(rects[2]))<=1,
+     modeThemeBreathingRoom:settingsInHeader?modeThemeGap>=1&&language.right<=rects[3].left+1&&language.width>=36&&Math.abs(middle(language)-middle(rects[2]))<=1:modeAccountGap!==null&&modeAccountGap>=12&&modeAccountGap<=45&&!!accountIcon&&accountIcon.closest('button').getBoundingClientRect().width>=40,
+     modeAccountGap,
      balancedModeFace:faceCenterDelta<=1,
      brandAboutBreathingRoom:brandAboutGap>=(desktop?23:7),
      guestThemeGap,guestThemeBreathingRoom:guestThemeGap===null||(guestThemeGap>=7&&guestThemeGap<=(desktop?32:24)),
@@ -163,14 +179,14 @@ try{
      nameExpected:!matchMedia('(max-width:387px)').matches,
      layout:desktop?'desktop':'compact',
      aboutBreathingRoom:aboutGap>=aboutMin&&aboutGap<=(desktop?52:34),
-     dividerSymmetry:!accountIcon||(centerDelta<=1&&inkDelta<=1.5),
-     dividerCorrect:dividerVisible===!!accountIcon&&(!oldDivider||getComputedStyle(oldDivider,'::before').display==='none'),
+     dividerSymmetry:!(accountIcon&&themeInk)||(centerDelta<=1&&inkDelta<=1.5),
+     dividerCorrect:dividerVisible===!!(accountIcon&&settingsInHeader)&&(!oldDivider||getComputedStyle(oldDivider,'::before').display==='none'),
      rects:rects.map(r=>[r.left,r.top,r.width,r.height]),labelWidth,aboutGap,centerDelta,inkDelta,
-     leftInkGap:dividerBox.left-themeInk.right,rightInkGap:accountInk?accountInk.left-dividerBox.right:null};
+     leftInkGap:themeInk?dividerBox.left-themeInk.right:null,rightInkGap:accountInk&&themeInk?accountInk.left-dividerBox.right:null};
    });
-   const expectedGeometry={ordered:true,aligned:true,within:true,accountFits:true,labelFits:true,labelMatches:true,compactChevron:true,pickerCoversFace:true,pickerHitTargets:true,modeThemeBreathingRoom:true,balancedModeFace:true,brandAboutBreathingRoom:true,guestThemeBreathingRoom:true,brandFits:true,nameVisible:geometry.nameExpected,aboutBreathingRoom:true,dividerSymmetry:true,dividerCorrect:true};
+   const expectedGeometry={ordered:true,aligned:true,within:true,settingsBothMatch:true,settingsInHeader:isGuest||geometry.layout==='desktop',accountAtRight:true,accountFits:true,labelFits:true,labelMatches:true,compactChevron:true,pickerCoversFace:true,pickerHitTargets:true,modeThemeBreathingRoom:true,balancedModeFace:true,brandAboutBreathingRoom:true,guestThemeBreathingRoom:true,brandFits:true,nameVisible:geometry.nameExpected,aboutBreathingRoom:true,dividerSymmetry:true,dividerCorrect:true};
    for(const [key,value] of Object.entries(expectedGeometry))assert.equal(geometry[key],value,engine+' '+width+' '+theme+' '+mode+' '+key+' '+JSON.stringify(geometry));
-   console.log('MASTHEAD_GEOMETRY '+JSON.stringify({engine,width,theme,isGuest,mode,layout:geometry.layout,chevronGap:geometry.chevronGap,aboutGap:geometry.aboutGap,modeThemeGap:geometry.modeThemeGap,faceCenterDelta:geometry.faceCenterDelta,brandAboutGap:geometry.brandAboutGap,guestThemeGap:geometry.guestThemeGap,centerDelta:geometry.centerDelta,inkDelta:geometry.inkDelta,leftInkGap:geometry.leftInkGap,rightInkGap:geometry.rightInkGap}));
+   console.log('MASTHEAD_GEOMETRY '+JSON.stringify({engine,width,theme,isGuest,mode,layout:geometry.layout,chevronGap:geometry.chevronGap,aboutGap:geometry.aboutGap,modeThemeGap:geometry.modeThemeGap,modeAccountGap:geometry.modeAccountGap,faceCenterDelta:geometry.faceCenterDelta,brandAboutGap:geometry.brandAboutGap,guestThemeGap:geometry.guestThemeGap,centerDelta:geometry.centerDelta,inkDelta:geometry.inkDelta,leftInkGap:geometry.leftInkGap,rightInkGap:geometry.rightInkGap}));
    // Capture before clicking any other element; the select is still focused.
    await page.locator('.nj-brand-row').screenshot({path:resolve(output,engine+'-'+width+'-'+theme+(isGuest?'-guest':'')+'-'+mode+'.png')});
    await assertBorderless('focused after screenshot '+mode,true);
@@ -187,6 +203,21 @@ try{
     await page.evaluate(async()=>{window.scrollTo({top:0,left:0,behavior:'instant'});await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
    }
   }
+  // Settings on small member screens are reached via the actual account menu.
+  // Check the visible entry points, not a programmatic click on hidden controls.
+  if(!isGuest&&await page.evaluate(()=>matchMedia('(max-width:720px)').matches)){
+   await page.locator('.njw-settings').waitFor({state:'attached'});
+   assert.equal(await page.locator('#language').isVisible(),false);
+   assert.equal(await page.locator('#themeToggle').isVisible(),false);
+   const account=page.locator('.account-trigger'),settings=page.locator('.njw-settings button');
+   const choose=async i=>{if(await account.getAttribute('aria-expanded')!=='true')await account.click();await settings.nth(i).click();if(await account.getAttribute('aria-expanded')==='true')await account.click();};
+   const initialLang=await page.locator('html').getAttribute('lang');
+   await choose(0);await page.waitForFunction(lang=>document.documentElement.lang!==lang,initialLang);
+   await choose(0);await page.waitForFunction(lang=>document.documentElement.lang===lang,initialLang);
+   await choose(1);await page.waitForFunction(t=>document.documentElement.dataset.theme!==t,theme);
+   await choose(1);await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+   assert.equal(navigations,0,'settings should not navigate');
+  }
   // Three consecutive changes in one task exercise the same document and latest scope.
   await page.evaluate(()=>{EmployerMode.set('direct');EmployerMode.set('agency');EmployerMode.set('direct');});await wait('direct');
   assert.equal(navigations,0);assert.equal(indexRequests,initialFetches,'mode switches must reuse one master snapshot');
@@ -198,3 +229,5 @@ try{
  }
 }finally{await browser.close();}
 }
+
+}finally{await new Promise(resolve=>denyProxy.close(resolve));}

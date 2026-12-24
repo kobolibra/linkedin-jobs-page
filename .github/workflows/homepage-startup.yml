@@ -70,6 +70,10 @@ jobs:
       - name: Install pinned Chromium and WebKit test engines
         run: |
           bash scripts/install_browser_tests.sh chromium webkit
+      - name: Verify saved searches, alert scopes and application journeys
+        run: |
+          PERSONAL_BROWSER=chromium node scripts/test_personal_workspace_browser.cjs
+          PERSONAL_BROWSER=webkit node scripts/test_personal_workspace_browser.cjs
       - name: Boot actual homepage through populated lists with canonical data
         run: node scripts/test_homepage_startup.mjs
       - name: Verify calendar labels and true-height staircase geometry in both engines

@@ -3,7 +3,7 @@ const ctx={};vm.runInNewContext(readFileSync(new URL('../list-query.js',import.m
 test('data filtering preserves all combinations, active totals and company age distribution',()=>{
  const records=Array.from({length:12000},(_,i)=>({id:String(i),comp:'C'+i%17,title:i%2?'risk analyst':'manager',search:'risk analyst manager city'+i%9,city:'city'+i%9,region:['CN','HK','SG'][i%3],age:i%105,status:i%5?'active':'expired'}));
  for(let n=0;n<240;n++){const state={favorites:['3','6','9','30','33'],blocked:n%7?[]:['C0','C3'],keywords:n%13?[]:['manager'],region:n%4?['CN','HK','SG'][n%3]:'all',city:n%6?'all':'city3',company:n%5?'all':'C3',favoriteOnly:n%11===0,activeOnly:n%2===0,age:['all','1-7','8-14','22-28','29-35','36-42','43-49','50-56','57-63','64-70','71+'][n%11],q:n%9?'':'analyst'};
- const base=records.filter(r=>!state.blocked.includes(r.comp)&&!state.keywords.some(k=>r.title.includes(k))&&(state.region==='all'||r.region===state.region)&&(state.city==='all'||r.city===state.city)&&(state.company==='all'||r.comp===state.company)&&(!state.favoriteOnly||state.favorites.includes(r.id))&&(!state.q||r.search.includes(state.q)));
+ const base=records.filter(r=>!state.blocked.includes(r.comp)&&!state.keywords.some(k=>r.title.includes(k))&&(state.region==='all'||r.region===state.region)&&(state.city==='all'||r.city===state.city)&&(state.company==='all'||r.comp===state.company)&&(!state.favoriteOnly||state.favorites.includes(r.id))&&(!state.q||[r.title,r.comp,r.city].some(field=>field.split(' ').includes(state.q))));
  const expected=base.filter(r=>(!state.activeOnly||r.status!=='expired')&&ageMatch(state.age,r.age));const actual=query(records,state);
  assert.deepEqual(Array.from(actual.indices),expected.map(r=>+r.id));assert.equal(actual.active,expected.filter(r=>r.status!=='expired').length);assert.deepEqual(Array.from(actual.company),state.company==='all'?[]:base.map(r=>+r.id));
  }
@@ -63,3 +63,14 @@ test('versioned deployment strips only tracking keys, preserves job identity, an
  const {mkdtempSync,writeFileSync,readFileSync,rmSync}=await import('node:fs'),{tmpdir}=await import('node:os'),{join}=await import('node:path'),{embedCompanyLogos}=await import('./build_jd_shards.mjs');const root=mkdtempSync(join(tmpdir(),'index-revision-'));try{const index=join(root,'jobs-index.json'),manifest=join(root,'company-logos.json'),state=join(root,'state.json');writeFileSync(index,JSON.stringify({jobs:[{link:'https://hk.linkedin.com/jobs/view/12345678?position=3&currentJobId=12345678&refId=abc&trackingId=def&pageNum=9',title:'Risk Analyst'},{link:'https://example.com/jobs?trackingId=keep'}]}));writeFileSync(manifest,'{}');writeFileSync(state,'{}');embedCompanyLogos(index,manifest,state);const doc=JSON.parse(readFileSync(index));assert.equal(doc.jobs[0].link,'https://hk.linkedin.com/jobs/view/12345678?currentJobId=12345678');assert.equal(doc.jobs[1].link,'https://example.com/jobs?trackingId=keep');assert.match(doc.dataVersion,/^[a-f0-9]{64}$/);assert.equal(JSON.parse(readFileSync(join(root,'jobs-version.json'))).dataVersion,doc.dataVersion);const first=readFileSync(index,'utf8');embedCompanyLogos(index,manifest,state);assert.equal(readFileSync(index,'utf8'),first);doc.jobs[0].title='Senior Risk Analyst';writeFileSync(index,JSON.stringify(doc));embedCompanyLogos(index,manifest,state);assert.notEqual(JSON.parse(readFileSync(index)).dataVersion,doc.dataVersion);}finally{rmSync(root,{recursive:true,force:true});}
 });
 
+
+test('persistent title blocks share normalized exact-word and explicit prefix semantics',()=>{
+ const block=ctx.JobListQuery.compileTitleBlocks(['intern','内控','fixed income','C++']);
+ for(const title of ['Summer INTERN','Ｃ＋＋ Developer','实习内控专员','Fixed Income—Analyst','INTERN（上海）'])assert.equal(block(title),true,title);
+ for(const title of ['International Bank','Internal Auditor','Internship','Fixed Incomes','C#'])assert.equal(block(title),false,title);
+ const prefix=ctx.JobListQuery.compileTitleBlocks(['intern*']);
+ assert.equal(prefix('Internal Auditor'),true);assert.equal(prefix('Noninternal'),false);
+ const records=['Intern','Internal','International','Internship'].map((title,id)=>({id,comp:'Bank',title,status:'active'}));
+ const result=query(records,{keywords:['intern'],region:'all',city:'all',company:'all',age:'all',q:''});
+ assert.deepEqual(Array.from(result.indices),[1,2,3]);assert.equal(result.active,3);
+});

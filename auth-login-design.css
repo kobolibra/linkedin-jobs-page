@@ -84,10 +84,11 @@ body.auth-page{
 .auth-modal .auth-footer{min-height:58px}
 .auth-modal-close{position:absolute;top:14px;right:18px}
 .auth-modal #signInTitle:focus{outline:none}
-@media(max-width:480px){
+@media(max-width:720px){
   .auth-header{min-height:64px}
   .auth-page .auth-brand{font-size:17px;gap:8px}
-  .auth-modal.auth-page{padding-inline:20px}
+  .auth-modal.auth-page{inset:auto 0 0;width:100%;max-width:none;margin:0;padding:0 20px max(12px,env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
+  .auth-modal .auth-layout{padding:24px 0}
 }
 }
 @layer utilities { .auth-page [hidden]{display:none} }

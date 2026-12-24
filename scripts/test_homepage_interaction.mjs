@@ -103,6 +103,17 @@ async function waitScrollRest(page){
   };requestAnimationFrame(tick);
  }));
 }
+// On small member screens language is an account setting; exercise its visible entry point.
+async function switchLanguage(page){
+ const header=page.locator('#language');
+ if(await header.isVisible()){await header.click();return;}
+ const trigger=page.locator('.account-trigger');
+ if(await trigger.getAttribute('aria-expanded')!=='true'){await trigger.scrollIntoViewIfNeeded();await waitScrollRest(page);await trigger.click();}
+ const language=page.locator('.njw-settings button').first(),prior=await page.locator('html').getAttribute('lang');
+ await language.scrollIntoViewIfNeeded();await waitScrollRest(page);await language.click();
+ await page.waitForFunction(was=>document.documentElement.lang!==was,prior);
+ if(await trigger.getAttribute('aria-expanded')==='true')await trigger.click();
+}
 const tip=page=>page.evaluate(()=>{const t=document.querySelector('.viz-tip');if(!t||t.hidden)return null;const r=t.getBoundingClientRect();return {text:t.innerText,left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
 const inViewport=(box,width)=>box&&box.left>=0&&box.right<=width&&box.top>=0&&box.bottom<=900;
 
@@ -448,8 +459,8 @@ async function phone(browser,engine,theme){
   const mwRow=await page.evaluate(()=>{
    const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();
     return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width};};
-   return {summary:rect('.mw-summary'),date:rect('.mw-date-nav'),
-    full:rect('.mw-subline'),line:document.querySelector('.mw-trend-line')?.getAttribute('d'),
+   return {summary:rect('#marketWidthPeriods'),date:rect('.mw-date-nav'),
+    full:rect('.mw-period-row'),line:document.querySelector('.mw-trend-line')?.getAttribute('d'),
     day:document.querySelector('.mw-trend-indicator')?.dataset.day,
     redundantLegend:document.querySelectorAll('.region-chart-legend').length,
     folioBorder:getComputedStyle(document.querySelector('.nj-masthead-folio')).borderTopWidth};
@@ -477,6 +488,11 @@ async function phone(browser,engine,theme){
 
   // Touch: the first tap on a bubble reads it, the second opens its roles.
   await page.locator('#top50Toggle').tap();
+  assert.equal(await page.locator('#top50 table').isVisible(),true,'mobile opens the ranked ledger');
+  const first=page.locator('.rank-mobile-name').first();await first.tap();
+  assert.equal(await first.getAttribute('aria-expanded'),'true');
+  assert.ok(await page.locator('.rank-mobile-facts:not([hidden])').first().isVisible());
+  await page.locator('#top50 .chart-view').tap();
   // Production bubbles can overlap as the company mix changes. A forced tap
   // on the DOM's FIRST circle can physically land on a later-painted circle,
   // falsely diagnosing a two-tap bug. Pick a genuinely visible circle whose
@@ -550,9 +566,9 @@ async function narrowPlayback(browser,engine){
   });
   assert.ok(bounds.left>=0&&bounds.right<=320,'date controls fit 320px: '+JSON.stringify(bounds));
   const row=await page.evaluate(()=>{
-   const s=document.querySelector('.mw-summary').getBoundingClientRect();
+   const s=document.querySelector('#marketWidthPeriods').getBoundingClientRect();
    const d=document.querySelector('.mw-date-nav').getBoundingClientRect();
-   const f=document.querySelector('.mw-subline').getBoundingClientRect();
+   const f=document.querySelector('.mw-period-row').getBoundingClientRect();
    return {summary:{right:s.right,top:s.top,bottom:s.bottom},
     date:{left:d.left,right:d.right,top:d.top,bottom:d.bottom},footerRight:f.right};
   });
@@ -698,7 +714,7 @@ async function mobileDisclosure(browser,engine){
   assert.ok(await action.isVisible());
   for(const lang of ['en','zh','en']){
    const control=page.locator('#language');
-   if((await page.locator('html').getAttribute('lang')).split('-')[0]!==lang)await control.tap();
+   if((await page.locator('html').getAttribute('lang')).split('-')[0]!==lang)await switchLanguage(page);
    for(const w of [320,390,430]){
     await measure(w);
     const alignment=await action.evaluate(el=>{
@@ -936,11 +952,12 @@ async function boardShortcuts(browser,engine,width){
    await page.screenshot({path:resolve(out,engine+'-listing-page.png'),animations:'disabled'});
    await settle(page);
    assert.ok(Math.abs(await page.locator('#roles').evaluate(n=>n.getBoundingClientRect().top))<1);
-   await page.locator('body > .gb-fab').tap();
+   await page.locator('.njw-site-menu summary').tap();
+   await page.locator('[data-open-guestbook]').tap();
    await page.locator('.gb-overlay.open').waitFor();
    await page.locator('.gb-close').tap();
    await page.locator('.gb-overlay.open').waitFor({state:'hidden'});
-   await page.locator('body > #totop.show').tap();
+   await page.locator('.njw-destinations a[href="#market"]').tap();
    await page.waitForFunction(()=>scrollY<2);
   }
   const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
@@ -988,7 +1005,7 @@ async function boardShortcuts(browser,engine,width){
   await waitScrollRest(page);
   assert.equal(await charts.isVisible(),false);
   await toggle.click();
-  await page.waitForSelector('#marketWidthMap .mw-tile');
+  await page.waitForSelector('#marketWidthMap[data-empty]');
   // The fragment and fold/expand sequences above exercise real scrolling.
   // Reopening shifts #roles again; end any residual Safari scroll animation
   // before testing the independent date controls with real pointer input.
@@ -1019,12 +1036,12 @@ async function boardShortcuts(browser,engine,width){
   if(width===390){
    const languageControl=page.locator('#language');
    assert.equal(await languageControl.textContent(),'EN');
-   await languageControl.tap();
+   await switchLanguage(page);
    assert.equal(await languageControl.textContent(),'简中');
    assert.match(await page.locator('#postingsTitle').textContent(),/新增发布/);
    assert.match(await page.locator('#kwToggle').innerText(),/屏蔽词/);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   await languageControl.tap();
+   await switchLanguage(page);
    assert.equal(await languageControl.textContent(),'EN');
    assert.equal((await page.locator('#kwToggle').innerText()).trim(),'Keywords');
   }
@@ -1200,7 +1217,7 @@ async function bilingualMasthead(browser,engine){
   const english=await read();
   assert.doesNotMatch(english.chart+english.visits,/[\p{Script=Han}]/u);
   assert.ok(english.gap>=15,engine+' English tablet headline crosses into coverage: '+JSON.stringify(english));
-  await page.locator('#language').click();
+  await switchLanguage(page);
   for(const width of [1024,1200,1280]){
    await page.setViewportSize({width,height:900});
    await page.evaluate(()=>document.fonts.ready);await settle(page);
@@ -1248,14 +1265,14 @@ async function localizedSavedAndExclusions(browser,engine){
   await saveList.click();
   await page.waitForFunction(()=>document.getElementById('deskContext').textContent==='1 listing · Saved roles');
   assert.equal((await badge.textContent()).trim(),'1 active role');
-  await page.locator('#language').click();
+  await switchLanguage(page);
   assert.equal(await summary.textContent(),'共 1 条 · 已收藏职位');
   assert.match(await kw.textContent(),/屏蔽词/);
-  await page.locator('#language').click();
+  await switchLanguage(page);
   assert.equal(await summary.textContent(),'1 listing · Saved roles');
   await saveList.click();
   await kw.click();
-  assert.equal(await page.locator('.kw-help').innerText(),'Hide jobs whose titles contain any of these keywords.');
+  assert.match(await page.locator('.kw-help').innerText(),/whole words: intern does not hide international.*intern\*/);
   const field=page.locator('#kwInput');
   await field.fill('hideable');await field.press('Enter');
   await page.waitForFunction(()=>listRuntime.view.rows.length===1&&!document.querySelector('#jobs .job-title').textContent.includes('Hideable'));
@@ -1325,7 +1342,7 @@ async function localizedSupportPages(browser,engine){
     });
     assert.ok(metrics.ratio>=4.5,JSON.stringify(metrics));
     assert.ok(metrics.overflow<=1&&metrics.menu.every(([h,overflow])=>h>=40&&overflow<=1),JSON.stringify(metrics));
-    await page.locator('.about-hero').screenshot({path:resolve(out,'about-'+engine+'-'+width+'-'+dark+'.png'),animations:'disabled'});
+    await page.locator('.reader-hero').screenshot({path:resolve(out,'about-'+engine+'-'+width+'-'+dark+'.png'),animations:'disabled'});
    }
   }
   await page.locator('#aboutThemeToggle').click();
@@ -1342,11 +1359,11 @@ async function localizedSupportPages(browser,engine){
     await page.waitForFunction(()=>document.getElementById('signInTitle').textContent==='Welcome back');
     assert.equal(await page.locator('#authExistingName').innerText(),'Regression');
    }
-   await page.locator('#language').click();
+   await switchLanguage(page);
    assert.match(await page.title(),/[\p{Script=Han}]/u,path+' localized browser title');
    assert.equal(await page.locator('#language').innerText(),'简中');
    if(path==='/login.html')assert.equal(await page.locator('#signInTitle').innerText(),'欢迎回来');
-   await page.locator('#language').click();
+   await switchLanguage(page);
    assert.equal(await page.title(),title);
   }
   // Check rendered visibility: a component display rule can override [hidden].
@@ -1355,8 +1372,8 @@ async function localizedSupportPages(browser,engine){
   const checkSupportTheme=async(path,theme)=>{
    const dark=theme==='dark';
    assert.equal(await page.locator('html').getAttribute('data-theme'),theme,path+' theme');
-   assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),
-    dark?'rgb(19, 35, 51)':'rgb(246, 246, 246)',path+' background');
+   const canvas=dark?'rgb(19, 35, 51)':'rgb(246, 246, 246)';
+   await page.waitForFunction(color=>getComputedStyle(document.body).backgroundColor===color,canvas,{timeout:2000});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' overflow');
    await page.screenshot({path:resolve(out,path.slice(1,-5)+'-'+engine+'-320-'+theme+'.png'),animations:'disabled'});
   };
@@ -1373,7 +1390,121 @@ async function localizedSupportPages(browser,engine){
   await checkSupportTheme('/privacy.html','light');
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('html').getAttribute('data-theme'),'light','privacy reload persists theme');
+  // Follow the guest-accessible support path, intercepting every external
+  // request. Posting/liking live messages has no place in an acceptance test.
+  await page.locator('.reader-contents summary').click();
+  await page.locator('.about-toc a[href="#deletion"]').click();
+  assert.equal(await page.locator('.reader-contents').evaluate(n=>n.open),false);
+  await switchLanguage(page);
+  assert.equal(await page.locator('#deletion-heading').innerText(),'账号删除');
+  assert.ok((await page.locator('#deletion').innerText()).includes('留言是公开的'));
+  const privateReads=[],posts=[];
+  await page.route(base+'/',route=>route.fulfill({contentType:'text/html',body:html.replace('<html ', '<html data-auth-state="guest" ')}));
+  await page.route(base+'/?guestbook=1',route=>route.fulfill({contentType:'text/html',body:html.replace('<html ', '<html data-auth-state="guest" ')}));
+  await page.route('**/api/public-preview',route=>route.fulfill({json:{preview:true,jobs:[],previewOverview:{chartBuckets:[]}}}));
+  await page.route(/\/(?:jobs-index\.json|auth\/preferences|jd-parts\/[^/]+)(?:\?|$)/,route=>{
+   privateReads.push(new URL(route.request().url()).pathname);return route.fulfill({status:401,json:{}});
+  });
+  const message={id:'local-feedback',name:'',text:'Local fixture',likes:0,time:'2026-12-01T12:00:00Z',replies:[]};
+  await page.route('**/__fixture_feedback**',route=>{
+   if(route.request().method()==='GET')return route.fulfill({json:[message]});
+   posts.push({path:new URL(route.request().url()).pathname,data:route.request().postDataJSON()});
+   return route.fulfill({json:{...message,id:'local-post'}});
+  });
+  await page.locator('.reader-text-link').click();
+  await page.locator('.gb-overlay.open').waitFor();
+  assert.ok(!(new URL(page.url())).searchParams.has('guestbook'));
+  assert.equal(await page.locator('#gbSubmit').innerText(),'公开发布');
+  assert.equal(await page.locator('.gb-modal [data-act="del"],.gb-modal [data-act="pin"]').count(),0);
+  await page.locator('.gb-modal [data-act="reply"]').first().click();
+  assert.equal(await page.locator('.gb-rsubmit').innerText(),'公开回复');
+  await page.locator('.gb-rcancel').click();
+  await page.locator('#gbText').fill('Fixture only');
+  await page.locator('#gbSubmit').click();
+  await page.waitForFunction(()=>document.querySelector('#gbText').value==='');
+  assert.deepEqual(posts,[{path:'/__fixture_feedback/',data:{name:'',text:'Fixture only'}}]);
+  assert.deepEqual(privateReads,[],'opening public feedback does not request private data');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.gb-overlay').evaluate(n=>n.inert),true);
   evidence.push({engine,width:960,case:'localized-support-pages',timing});
+ }finally{await context.close();}
+}
+
+async function reviewedJourney(browser,engine,width){
+ const {page,context,errors,timing}=await open(browser,{width,touch:width<=720});
+ try{
+   const hero=page.locator('.njw-find input');await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
+   await page.locator('#empty.show').waitFor();
+   const save=page.locator('.njw-save-here');await save.scrollIntoViewIfNeeded();await waitScrollRest(page);await save.click();
+   await page.locator('.njw-modal[open]').waitFor();await page.locator('.njw-close').click();
+   await page.locator('#empty button').filter({hasText:/Clear query only|仅清除搜索词/}).click();assert.equal(await page.locator('#search').inputValue(),'');
+   if(width<=720){
+     await page.locator('.njw-filter-entry').click();const company=page.locator('.njw-editor select').nth(1);
+     const firm=await company.locator('option').last().getAttribute('value');await company.selectOption(firm);await page.locator('.njw-close').click();
+     assert.equal(await page.locator('#company').inputValue(),'all');
+     await page.locator('.njw-filter-entry').click();await company.selectOption(firm);await page.locator('.njw-modal footer .njw-primary').click();
+     assert.equal(await page.locator('#company').inputValue(),firm);
+     await page.locator('.njw-company-line button').first().click();
+     await page.locator('.njw-modal[open] #coPanel').waitFor();await page.locator('.njw-close').click();assert.equal(await page.locator('.content-row #coPanel').count(),1);
+     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-original]').waitFor();await page.locator('.job-sheet-close').click();
+   }
+   await page.locator('.njw-destinations a[href="#market"]').click();await waitScrollRest(page);
+   assert.ok(await page.locator('.njw-destinations').isVisible());
+   const hit=await page.locator('.njw-destinations button').evaluate(n=>{const r=n.getBoundingClientRect();return n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))});assert.equal(hit,true,'primary My Jobs destination is visible and not covered');
+   assert.equal(await page.locator('.nj-visits').isVisible(),false);
+   assert.deepEqual(errors,[]);
+   evidence.push({engine,width,case:'reviewed-search-and-actions',timing});
+ }finally{await context.close()}
+}
+// Cross-component acceptance on the shipped entry point and canonical snapshot.
+async function marketReview(browser,engine,width,theme){
+ const {context,page,errors,timing}=await open(browser,{width,theme,touch:width<721});
+ try{
+  const end=await page.evaluate(()=>JobDates.key(snapshotUpdatedAt));
+  assert.equal(await page.locator('#marketWidthDate').getAttribute('aria-label'),end);
+  for(const span of [7,30,1]){
+   await page.locator('#marketWidthPeriods [data-span="'+span+'"]').click();
+   const counts=await page.evaluate(({span,end})=>{
+    const start=JobDates.addDays(end,1-span);
+    return window.__jobsScopedRows.filter(j=>MarketWidth.firmIndex(j.company)>=0&&['CN','HK','SG'].includes(j.location)&&JobDates.key(j.firstSeen)>=start&&JobDates.key(j.firstSeen)<=end).length;
+   },{span,end});
+   assert.equal(+((await page.locator('#marketWidthCount').textContent()).replace(/,/g,'')),counts);
+  }
+  if(await page.locator('#top50').isHidden())await page.locator('#top50Toggle').click();
+  const ledger=page.locator('#top50 table'),view=page.locator('#top50 .chart-view');
+  const mobile=width<=720;
+  assert.equal(await ledger.isVisible(),mobile);
+  if(!mobile){
+   assert.equal(await page.locator('.top-rank-side li').count(),10);
+   assert.equal(await page.locator('.top-rank-side').isVisible(),true);
+   await view.click();
+  }
+  await page.locator('#top50Tabs [data-top-region="HK"]').click();
+  await page.waitForFunction(()=>document.querySelector('#top50').dataset.scopeRegion==='HK');
+  const volume=async()=>await page.locator('#top50 tbody td[data-key=total]').evaluateAll(ns=>ns.map(n=>Number(n.textContent)));
+  const baseline=await volume(); assert.deepEqual(baseline,[...baseline].sort((a,b)=>b-a));
+  if(mobile){
+   const expand=page.locator('.rank-mobile-name').first();await expand.scrollIntoViewIfNeeded();await waitScrollRest(page);await expand.click();
+   await page.locator('.rank-mobile-facts').first().waitFor({state:'visible'});
+   await page.locator('.rank-mobile-sort').selectOption('total:1');
+  }else{
+   const h=page.locator('#top50 th[data-key=total] button');await h.click();await h.click();
+  }
+  assert.deepEqual(await volume(),[...baseline].sort((a,b)=>a-b));
+  assert.equal(await page.locator('#top50 th[data-key=total]').getAttribute('aria-sort'),'ascending');
+  await view.click();assert.equal(await page.locator('#top50 .bubble-svg').isVisible(),true);
+  await switchLanguage(page);
+  await page.waitForFunction(()=>document.querySelector('#top50 .chart-view')?.textContent.includes('榜单'));
+  assert.match(await page.locator('#marketWidthLedger summary').textContent(),/机构/);
+  await page.locator('#cnCityMapToggle').click();
+  const id=await page.locator('.cn-map-rank[aria-pressed=true]').getAttribute('data-city-id');
+  const count=await page.locator('.cn-map-rank[aria-pressed=true] .cn-map-rank-count').textContent();
+  assert.equal(await page.locator('.cn-map-zoom').count(),3);
+  await page.locator('#cnCityMap').screenshot({path:resolve(out,'citywalk-'+width+'-'+theme+'.png'),animations:'disabled'});
+  await page.locator('.cn-map-visit').click();
+  await page.waitForFunction(id=>activeCity==='map:'+id,id);
+  assert.equal(await page.evaluate(()=>listRuntime.view.rows.length),Number(count.replace(/,/g,'')));
+  assert.deepEqual(errors,[]);evidence.push({engine,width,theme,case:'market-review',timing});
  }finally{await context.close();}
 }
 
@@ -1381,6 +1512,11 @@ const engines=(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',');
 for(const [engine,type] of Object.entries({webkit,chromium}).filter(([name])=>engines.includes(name))){
  const browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  try{
+  if(process.env.SUPPORT_PAGES_ONLY){await localizedSupportPages(browser,engine);continue;}
+  if(!process.env.ROLES_READER_ONLY)for(const width of [390,1280])await reviewedJourney(browser,engine,width);
+  if(process.env.REVIEWED_FLOW_ONLY)continue;
+  if(!process.env.ROLES_READER_ONLY)for(const [w,t] of [[390,'dark'],[1280,'light']])await marketReview(browser,engine,w,t);
+  if(process.env.MARKET_REVIEW_ONLY)continue;
   if(!process.env.ROLES_READER_ONLY)for(const width of [390,1280])await boardShortcuts(browser,engine,width);
   await mobileDisclosure(browser,engine);
   await jdDisclosure(browser,engine);

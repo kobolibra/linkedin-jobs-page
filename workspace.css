@@ -97,3 +97,79 @@ html:has(.njw-modal[open]){overflow:hidden;scrollbar-gutter:stable;padding-right
 }
 .njw-modal button.njw-example{font:550 14px/1.6 var(--mono,monospace);padding-bottom:4px;border-bottom:0}
 .njw-modal .njw-example+p{padding-bottom:9px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+
+/* Reviewed destinations and contextual tools. Existing role-list layout stays in place. */
+.njw-destinations{display:flex;align-items:center;gap:clamp(10px,1.5vw,24px);margin-inline:clamp(12px,2vw,30px) auto;white-space:nowrap}
+.njw-destinations :is(a,button),.njw-preview-access,.njw-filter-entry,.njw-save-here,.njw-company-line button{border:0;background:none;color:var(--h-accent);font:600 12px/1.4 var(--sans,system-ui);text-decoration:none;cursor:pointer}
+.njw-destinations :is(a,button){display:block;padding:8px 0;color:var(--h-muted)}
+.njw-destinations [aria-current]{color:var(--h-ink);text-decoration:underline;text-decoration-color:var(--h-accent);text-underline-offset:6px}
+.njw-filter-entry,.job-more-mobile{display:none}
+.njw-find .njw-help,#roles .search .njw-help{display:inline-grid;place-items:center;width:auto;min-width:36px;padding:0 5px;border:0;background:none;color:var(--h-muted);font:600 11px/1 var(--sans,system-ui);text-underline-offset:3px;cursor:pointer}
+.njw-find .njw-help:hover,#roles .search .njw-help:hover{text-decoration:underline;color:var(--h-accent)}
+#roles .search .njw-help{position:absolute;right:4px;top:50%;transform:translateY(-50%);height:32px}
+#roles .search:has(.njw-help) input{padding-right:46px}
+#roles .search:has(.njw-help) .s-key{display:none}
+.njw-save-here:not([hidden]),.njw-preview-access{padding:6px 8px;text-decoration:underline;text-underline-offset:3px}
+.njw-company-line{display:flex;gap:16px;align-items:center;border-top:1px solid var(--line);padding-block:10px;font-size:14px}
+.njw-company-line button:first-of-type{margin-left:auto}
+.njw-company-line:empty{display:none}
+.njw-company-detail #coPanel{width:100%;max-width:none;position:static;margin:0;padding:0;max-height:none;overflow:visible;transform:none;opacity:1}
+.njw-company-detail .co-close{display:none}
+.njw-exclusions{margin:12px 0;border-top:1px solid var(--line)}
+.njw-exclusions .njw-chip{margin:5px 5px 0 0}
+.njw-exclusions .njw-rules input{margin-bottom:6px}
+.njw-rule-group{margin-block:8px}.njw-rule-group .njw-muted{display:block}
+.njw-editor .njw-check input{display:inline;width:18px;min-width:18px;height:18px;margin:0;padding:0}
+.job-action-sheet [data-original]{display:block;font-weight:600;color:var(--h-accent);padding:12px}
+.job-history-latest,.job-history-closed-date{color:var(--h-muted);font:500 11px/1.45 var(--sans,system-ui)}
+.job-history-closed-date{margin-right:8px}
+.job-action-sheet .job-history-list{max-height:40dvh;overflow:auto}
+@media(max-width:760px){
+ .njw-destinations{position:fixed;z-index:40;bottom:0;left:0;right:0;margin:0;padding:3px 10px max(4px,env(safe-area-inset-bottom));justify-content:space-evenly;gap:2px;background:var(--surface);border-top:1px solid var(--line)}
+ .njw-destinations :is(a,button){min-height:44px;display:grid;place-items:center;flex:1}
+ body:has(.njw-destinations){padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+ .nj-masthead-folio>.njw-find{display:flex;width:100%;grid-column:1/-1;margin:10px 0}
+ .nj-masthead-folio:has(.njw-find)>.nj-browse-roles{display:none}
+ .njw-find input{font-size:16px}
+ .njw-filter-entry{display:block;grid-column:1/-1;justify-self:end;min-height:32px}
+ .njw-modal:not(.njw-reader){width:100%;max-height:90dvh;margin:auto 0 0;border-radius:14px 14px 0 0}
+ .njw-modal footer{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ .njw-save-here:not([hidden]){grid-column:1/-1;justify-self:start;min-height:32px}
+ .njw-company-line{gap:8px;flex-wrap:wrap}.njw-company-line button{min-height:40px}
+ .job-more-mobile{display:inline-grid;place-items:center;appearance:none;width:28px;height:32px;flex:none;border:0;background:none;border-radius:4px;color:var(--h-muted);font:bold 18px/1 system-ui;cursor:pointer}
+ .job-action-sheet[open]{max-height:90dvh;overflow:auto}
+ .njw-preview-access{display:inline-block;padding:2px 0}
+ body:has(.njw-destinations) :is(.totop,.gb-launcher){bottom:calc(62px + env(safe-area-inset-bottom))}
+}
+@media(min-width:761px) and (max-width:1000px){.njw-destinations{gap:10px;margin-inline:10px auto}}
+.nj-visits[hidden]{display:none}
+@media(min-width:761px){.nj-brand-row:has(.njw-destinations){grid-template-columns:auto minmax(0,1fr) auto}}
+.njw-site-menu{position:relative}
+.njw-site-menu summary{display:grid;place-items:center;min-width:30px;min-height:40px;cursor:pointer;color:var(--h-muted);list-style:none}
+.njw-site-menu summary::-webkit-details-marker{display:none}
+.njw-site-menu>div{position:absolute;z-index:87;right:0;top:100%;min-width:150px;box-shadow:0 6px 24px #14264122;background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:6px}
+@media(max-width:760px){.njw-site-menu>div{bottom:100%;top:auto}.njw-site-menu>div>a{display:flex;align-items:center;justify-content:start}.njw-site-menu summary{min-width:44px;min-height:44px}body:has(.njw-destinations) #totop{display:none}}
+/* Personal workspace: switches navigate between tasks; saved-role cards use the
+   existing Porcelain type and data colours without restyling the listing. */
+.njw-sections{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:-5px 0 18px;padding-bottom:8px}
+.njw-modal .njw-sections button{border:0;background:transparent;color:var(--h-muted);padding:8px 10px;border-radius:4px}
+.njw-modal .njw-sections button[aria-current]{background:var(--surface-2);color:var(--h-accent);font-weight:700}
+.njw-saved-tools{display:flex;gap:8px;align-items:stretch;margin:0 0 12px}.njw-saved-tools input,.njw-saved-tools select{box-sizing:border-box;min-width:0;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--h-ink);font:inherit;padding:8px}.njw-saved-tools input{flex:1}
+.njw-saved-row .njw-star{float:right;color:var(--h-accent);border:0}
+.njw-saved-row .job-title{display:block;color:var(--h-ink);font-size:17px}
+.njw-modal .njw-stage{color:var(--h-accent)}
+.njw-alert-options{border:1px solid var(--line);padding:8px 16px;margin:0 0 12px;min-width:0}.njw-alert-options legend{font-weight:650;color:var(--h-ink)}.njw-alert-options .njw-check{background:transparent;margin:0;padding:7px 0}.njw-alert-options:disabled{opacity:.6}
+.njw-journey-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.njw-journey-totals dt{font-size:12px;color:var(--h-muted)}.njw-journey-totals dd{margin:0;font:500 28px/1.35 var(--serif,Georgia);font-variant-numeric:tabular-nums}
+.njw-region-counts{list-style:none;margin:15px 0;padding:0}.njw-region-counts li,.njw-stage-counts>div{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:7px 0}.njw-stage-counts dd{margin:0;font-variant-numeric:tabular-nums}
+.njw-settings{display:grid;grid-template-columns:1fr 1fr;gap:4px}.njw-settings a{padding:8px 5px;font:inherit;color:var(--h-accent);text-decoration:none}.ap-reset-note{font-size:11px;color:var(--h-muted);margin:6px 0}
+.njw-section-name{color:var(--h-muted)}
+@media(max-width:720px){
+ /* Member-only display settings live in Account. Remove their grid rails as
+    well as the controls; otherwise the account icon occupies the language
+    track and the separator floats over empty space. Guest rails stay intact. */
+ #headerTools:has(.account-control){grid-template-columns:var(--rail-about) var(--rail-mode) var(--rail-account)}
+ #headerTools:has(.account-control) :is(#themeToggle,#language,.nj-account-divider){display:none}
+ .njw-sections{display:grid;grid-template-columns:1fr 1fr}
+}
+
+.njw-role-more{min-width:5ch}.njw-role-more>summary{padding:7px 4px;cursor:pointer}.njw-role-more[open]>:not(summary){display:inline-block;margin:4px 8px 4px 0}.njw-role-more a,.njw-settings a:focus-visible{color:var(--h-accent)}

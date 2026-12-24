@@ -97,12 +97,22 @@
     }
   }
   function ageMatch(sel,age){if(sel==='all')return true;if(age==null)return false;if(sel.endsWith('+'))return age>=Number(sel.slice(0,-1));const [a,b]=sel.split('-').map(Number);return b==null?age===a:age>=a&&age<=b;}
+  // Persistent blocks are title literals, not Boolean search expressions.
+  // Only an explicit trailing star broadens the right-hand word boundary.
+  function compileTitleBlocks(values=[]){
+    const rules=Array.from(values,clean).filter(Boolean).map(value=>{
+      const prefix=value.length>1&&value.endsWith('*')&&!value.slice(0,-1).includes('*');
+      return [prefix?value.slice(0,-1):value,prefix];
+    });
+    if(!rules.length)return ()=>false;
+    return title=>{const text=clean(title);return rules.some(([term,prefix])=>literal(text,term,prefix));};
+  }
   function query(records,state){
-    const favorites=new Set(state.favorites),blocked=new Set(state.blocked),keywords=state.keywords||[],q=compile(state.q);
+    const favorites=new Set(state.favorites),blocked=new Set(state.blocked),titleBlocked=compileTitleBlocks(state.keywords),q=compile(state.q);
     const indices=[],company=[];let active=0;
     for(let i=0;i<records.length;i++){
       const r=records[i];
-      if(blocked.has(r.comp)||keywords.some(word=>r.title.includes(word))||(state.region!=='all'&&r.region!==state.region)||(state.city!=='all'&&r.city!==state.city)||(state.company!=='all'&&r.comp!==state.company)||(state.favoriteOnly&&!favorites.has(r.id))||!q.matches(r))continue;
+      if(blocked.has(r.comp)||titleBlocked(r.title)||(state.region!=='all'&&r.region!==state.region)||(state.city!=='all'&&r.city!==state.city&&!(state.city?.startsWith('map:')&&r.mapCities?.includes(state.city.slice(4))))||(state.company!=='all'&&r.comp!==state.company)||(state.favoriteOnly&&!favorites.has(r.id))||!q.matches(r))continue;
       // The company distribution intentionally excludes the selected age bucket.
       if(state.company!=='all')company.push(i);
       if((state.activeOnly&&r.status==='expired')||!ageMatch(state.age,r.age))continue;
@@ -110,5 +120,5 @@
     }
     return {indices,company,active};
   }
-  scope.JobListQuery={query,ageMatch,compile};
+  scope.JobListQuery={query,ageMatch,compile,compileTitleBlocks};
 })(typeof self!=='undefined'?self:globalThis);

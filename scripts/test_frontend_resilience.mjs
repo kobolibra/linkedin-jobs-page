@@ -142,10 +142,11 @@ test('permission failures do not download the protected index repeatedly',async(
 test('guestbook prefetch waits for jobs and stays deferred while loading',async()=>{
  const start=guestbook.indexOf('  let jobsSettled = '),end=guestbook.indexOf('  document.addEventListener("visibilitychange"',start);
  let finish,requests=0;const queued=[];
- const context={window:{__jobsDataPromise:new Promise(r=>finish=r)},document:{hidden:false},overlay:{classList:{contains:()=>false}},load(){requests++},setTimeout(fn){queued.push(fn)}};
+ const context={ownerAlertsEnabled:true,window:{__jobsDataPromise:new Promise(r=>finish=r)},document:{hidden:false},overlay:{classList:{contains:()=>false}},load(){requests++},setTimeout(fn){queued.push(fn)}};
  vm.createContext(context);vm.runInContext(guestbook.slice(start,end)+';this.refresh=refreshUnread;',context);
  context.refresh();assert.equal(requests,0);assert.equal(queued.length,0);
  finish();await Promise.resolve();assert.equal(requests,0);assert.equal(queued.length,1);queued[0]();assert.equal(requests,1);
+ context.ownerAlertsEnabled=false;context.refresh();assert.equal(requests,1,'ordinary visitors never prefetch public messages');
 });
 
 

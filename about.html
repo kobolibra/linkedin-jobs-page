@@ -14,21 +14,21 @@
   <link rel="canonical" href="https://linkedin.claudecowork.workers.dev/about">
   <title>About · Next Journey</title>
   <link rel="preload" href="/assets/fonts/next-journey-serif-regular.woff2?v=1" as="font" type="font/woff2" crossorigin>
-  <script src="/about.js?v=6"></script>
+  <script src="/about.js?v=reader-2"></script>
   <link rel="stylesheet" href="/styles.css?v=classic-1">
-  <link rel="stylesheet" href="/about.css?v=editorial-1">
+  <link rel="stylesheet" href="/about.css?v=reader-2">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/next-journey-favicon-32.png?v=8">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/next-journey-mark.svg?v=8">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/next-journey-apple-touch-icon.png?v=8">
-<script defer src="/locale.js?v=dec18-ink"></script></head>
+<script defer src="/locale.js?v=reader-2"></script></head>
 <body class="about-page">
   <a class="about-skip" href="#main">Skip to content</a>
   <div class="about-shell">
     <header class="about-header">
       <a href="/" class="about-brand" aria-label="Next Journey home"><img src="/assets/next-journey-mark.svg?v=8" width="28" height="28" alt=""><span>Next Journey</span></a>
+      <nav class="reader-destinations" aria-label="Main navigation"><a href="/#market">Market</a><a href="/#roles">Jobs</a><a href="/#my-jobs">My Jobs</a></nav>
       <nav class="about-header-nav" aria-label="Page navigation">
         <span class="about-current" aria-current="page">About</span>
-        <a href="/#roles" class="about-home-link nav-control">Back to jobs <span aria-hidden="true">↗</span></a>
         <button type="button" id="language" class="nav-control" aria-label="Switch to Simplified Chinese">EN</button>
         <button id="aboutThemeToggle" type="button" class="about-theme-toggle nav-control" aria-label="Switch color theme">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor"></path></svg>
@@ -36,30 +36,27 @@
       </nav>
     </header>
 
-    <main id="main" tabindex="-1">
-      <section class="about-hero" aria-labelledby="about-title">
-        <div class="about-hero-main">
-          <p class="about-eyebrow">NEXT JOURNEY <span>/ ABOUT</span></p>
+    <main id="main" tabindex="-1" class="reader-layout">
+      <aside class="reader-side" aria-label="Guide contents"><details class="reader-contents" open><summary>In this guide</summary><nav class="about-toc" aria-label="Jump to section">
+            <a href="#coverage"><span>00</span>What the data covers</a>
+            <a href="#market"><span>01</span>The Landscape in Numbers</a>
+            <a href="#search"><span>02</span>Find &amp; review roles</a>
+            <a href="#save"><span>03</span>My Journey</a>
+            <a href="#account"><span>04</span>Access &amp; sync</a>
+            <a href="#faq"><span>05</span>Data notes</a>
+            <a href="#guestbook"><span>06</span>Guestbook</a>
+          </nav></details></aside>
+      <div class="reader-article">
+        <section class="reader-hero" aria-labelledby="about-title">
+          <p class="about-eyebrow">ABOUT NEXT JOURNEY</p>
           <h1 id="about-title">From opportunity<br><em>to outcome.</em></h1>
-          <p class="about-purpose"><strong>We offer a data-driven view of finance hiring and a clear way to manage your applications.</strong><span>Compare recorded roles across regions, institutions and time to make informed choices. Save opportunities worth pursuing, record each stage yourself, and follow your progress in My Journey's Sankey visualization.</span></p>
+          <p class="reader-deck">Explore finance hiring across three markets, save roles and track your applications.</p>
           <a class="about-primary-link" href="/#roles">View jobs <span aria-hidden="true">↗</span></a>
-          <p class="about-boundaries"><span>We don't monitor new openings in real time.</span><span>We don't match roles to your résumé.</span><span>We don't tailor your CV or cover letter to individual job descriptions.</span></p>
-        </div>
-        <aside class="about-facts" aria-label="Data at a glance">
-          <p class="about-small-label">DATA AT A GLANCE</p>
-          <dl>
-            <div><dt>Source</dt><dd>LinkedIn</dd></div>
-            <div><dt>RSS schedule</dt><dd>Every 6 hours</dd></div>
-            <div><dt>Markets</dt><dd>Mainland China<br>Hong Kong<br>Singapore</dd></div>
-          </dl>
-          <p>Listings come from LinkedIn, not employers’ career sites. We check feeds on a schedule. Details and status checks run separately, so some roles may be missed, appear late or close between checks. Confirm availability on the original posting.</p>
-        </aside>
-      </section>
-
-      <section class="about-coverage" id="coverage" aria-labelledby="coverage-title">
-        <div class="about-coverage-label"><h2 id="coverage-title" class="about-small-label">COVERAGE</h2><strong>18 <span>tracked firms</span></strong></div>
-        <div class="about-coverage-body">
-          <p class="about-coverage-copy">We follow 18 selected institutions and supplement their LinkedIn listings with roles found through keyword searches. Coverage is selective, not a complete picture of finance hiring.</p>
+        </section>
+        <section class="reader-intro" id="coverage" aria-labelledby="coverage-title">
+          <h2 id="coverage-title">What the data covers</h2>
+          <p>We follow 18 selected institutions and supplement their LinkedIn listings with roles found through keyword searches. Coverage is selective, not a complete picture of finance hiring.</p>
+          <p>Listings cover mainland China, Hong Kong and Singapore. They come from LinkedIn, not employers’ career sites.</p>
           <details class="about-coverage-details">
             <summary>View tracked firms <span aria-hidden="true">＋</span></summary>
             <div class="about-company-list">
@@ -70,24 +67,11 @@
               <span>Schroders</span><span>Invesco</span>
             </div>
           </details>
-        </div>
-      </section>
-
-      <div class="about-guide">
-        <aside class="about-sidebar" aria-label="Guide contents">
-          <p class="about-small-label">IN THIS GUIDE</p>
-          <nav class="about-toc" aria-label="Jump to section">
-            <a href="#market"><span>01</span>The Landscape in Numbers</a>
-            <a href="#search"><span>02</span>Find &amp; review roles</a>
-            <a href="#save"><span>03</span>My Journey</a>
-            <a href="#account"><span>04</span>Access &amp; sync</a>
-            <a href="#faq"><span>05</span>Data notes</a>
-            <a href="#guestbook"><span>06</span>Guestbook</a>
-          </nav>
-        </aside>
-
-        <div class="about-content">
-          <section class="about-section" id="market" aria-labelledby="market-title">
+          <h2>Before you apply</h2>
+          <p>Check the original posting for availability. Details and status checks run separately; a role may appear late or close between checks.</p>
+          <p class="about-boundaries"><span>We don't monitor new openings in real time.</span><span>We don't match roles to your résumé.</span><span>We don't tailor your CV or cover letter to individual job descriptions.</span></p>
+        </section>
+                  <section class="about-section" id="market" aria-labelledby="market-title">
             <p class="about-section-number">01 <span>/ THE HIRING LANDSCAPE</span></p>
             <h2 id="market-title">The Landscape in Numbers</h2>
             <div class="about-feature-list">
@@ -95,7 +79,7 @@
               <article><h3>New in 7 Days</h3><p>We compare today and the previous six calendar days with the seven days before them. Today is incomplete. Select the total to browse those listings, including roles that have since closed.</p></article>
               <article><h3>Active roles by market</h3><p>The stack groups today’s active roles by date first seen. Its slope shows how recently those roles appeared. It cannot tell you how many vacancies were open on a past date.</p></article>
               <article><h3>Daily additions</h3><p>Each bar counts roles first recorded that day. Reposts do not add to the count. Closed listings still count if their records are retained; removing records can revise past totals.</p></article>
-              <article><h3>Market Breadth</h3><p>Use the date controls to see roles first recorded that day across 18 tracked institutions. Larger, darker tiles indicate more new roles. Institutions with no new roles appear as neutral tiles. Reposts are excluded.</p></article>
+              <article><h3>Market Breadth</h3><p>Choose an end date and a 1D, 7D or 30D window to see roles first recorded across 18 tracked institutions. Tile area represents additions; the institution list includes exact counts and zeros. Reposts are excluded.</p></article>
               <article><h3>Recruitment modes</h3><p>Direct mode shows employers classified as direct. Agency mode includes all remaining employers. Full mode combines both. The selector updates all market charts and the list. This browser remembers your choice.</p></article>
               <article><h3>Top 30 Institutions by Active Roles</h3><p>Larger bubbles represent more active roles. The axes show average and median days since first recorded; reposting does not reset listing age. If a bubble moves to avoid overlap, a line points to its plotted position. Select an institution to see its roles, or switch to the table.</p></article>
               <article><h3>Mainland China by city</h3><p>Explore the distribution of recorded roles across mainland Chinese cities.</p></article>
@@ -156,11 +140,12 @@
               <a href="/?guestbook=1">Open Guestbook <span aria-hidden="true">↗</span></a>
             </div>
           </section>
-        </div>
+
       </div>
     </main>
     <footer class="about-footer">
       <span>Next Journey</span>
+      <span class="reader-visits" hidden><span>Site visits · last recorded</span> <strong></strong></span>
       <nav aria-label="Footer navigation"><a href="/">Jobs home</a><a href="/privacy">Privacy policy</a><a href="#main">Back to top ↑</a></nav>
     </footer>
   </div>
