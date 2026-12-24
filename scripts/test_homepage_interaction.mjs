@@ -184,7 +184,7 @@ async function desktop(browser,engine,theme){
    const inkRight=Math.max(...Array.from(headline.getClientRects(),r=>r.right));
    return {width:stats.width,left:stats.left,cells:[...document.querySelectorAll('.stats .stat')].map(n=>n.getBoundingClientRect().left),
     inkRight,panel:box('.nj-market-panel').left,market:box('.analytics-card > .ac-col-market').left,
-    rowText:document.querySelector('.nj-market-row .nj-market-index').getBoundingClientRect().left,browse:box('.nj-browse-roles').left,
+    searchStart:box('.njw-find').left,searchEnd:box('.njw-find').right,
     top:[baseline(document.querySelector('.nj-eyebrow')),baseline(document.querySelector('.nj-market-heading'))],
     foot:[baseline(document.querySelector('.nj-title'),true),baseline(document.querySelector('.nj-market-statement'),true)]};
   });
@@ -192,7 +192,7 @@ async function desktop(browser,engine,theme){
   grid.cells.forEach((x,i)=>assert.ok(Math.abs(x-(grid.left+grid.width*i/4))<=1,'ledger column '+i+' on the quarter line: '+JSON.stringify(grid)));
   assert.ok(grid.panel-grid.inkRight>=18&&grid.panel-grid.inkRight<=190,'headline and market coverage have a balanced gap: '+JSON.stringify(grid));
   assert.ok(Math.abs(grid.market-grid.cells[2])<=1,'figure divider continues the middle ledger rule: '+JSON.stringify(grid));
-  assert.ok(Math.abs(grid.browse-grid.rowText)<=1,'Browse all roles sits in the coverage column: '+JSON.stringify(grid));
+  assert.ok(Math.abs(grid.searchStart-grid.left)<=1&&grid.searchEnd<grid.panel,'Search shares the headline column: '+JSON.stringify(grid));
   assert.ok(Math.abs(grid.top[0]-grid.top[1])<=2,'kicker and coverage heading share a baseline: '+JSON.stringify(grid.top));
   assert.ok(Math.abs(grid.foot[0]-grid.foot[1])<=1.5,'headline and statement end on one baseline: '+JSON.stringify(grid.foot));
   assert.equal(density.top30Open,false,'Top 30 starts folded so the job list stays close to the fold');
@@ -202,7 +202,9 @@ async function desktop(browser,engine,theme){
 
   // The editorial masthead is also a direct route to the job-search tools.
   assert.equal(await page.locator('.nj-browse-roles').getAttribute('href'),'#roles');
-  await page.locator('.nj-browse-roles').click();
+  assert.ok(!await page.locator('.nj-browse-roles').isVisible());
+  assert.equal(await page.locator('.stat-link:visible').count(),0);
+  await page.locator('.njw-find button:last-child').click();
   assert.equal(await page.evaluate(()=>location.hash),'#roles','Browse all roles targets the full search toolbar without filtering');
   assert.equal(await page.locator('#regions .seg[data-region="all"]').getAttribute('aria-selected'),'true');
   await waitScrollRest(page);
@@ -944,7 +946,12 @@ async function boardShortcuts(browser,engine,width){
   const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
   await toggle.click();
   assert.equal(await charts.isVisible(),false);
-  await page.locator('[data-preset="week"]').click();
+  if(width<=720)await page.locator('[data-preset="week"]').click();
+  else{
+   await page.locator('.njw-find button:last-child').click();
+   await waitScrollRest(page);
+   await page.selectOption('#age','0-6');
+  }
   await waitScrollRest(page);
   assert.equal(await page.locator('#age').inputValue(),'0-6');
   const week=await page.evaluate(()=>({

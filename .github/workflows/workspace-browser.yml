@@ -7,6 +7,10 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -15,6 +19,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: bash scripts/install_browser_tests.sh chromium webkit
+      - run: bash scripts/install_browser_tests.sh ${{ matrix.browser }}
+      - if: matrix.browser == 'chromium'
+        run: node scripts/check-workspace.cjs
       - run: node scripts/test_homepage_interaction.mjs
-      - run: node scripts/check-workspace.cjs
+        env:
+          INTERACTION_BROWSERS: ${{ matrix.browser }}

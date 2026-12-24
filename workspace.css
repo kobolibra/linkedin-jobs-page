@@ -82,3 +82,18 @@ html:has(.njw-modal[open]){overflow:hidden;scrollbar-gutter:stable;padding-right
  .nj-masthead-folio>.nj-data-intro{grid-row:2}
 }
 @media(max-width:760px){.nj-masthead-folio>.njw-find{display:none}}
+/* One desktop entry point. The phone keeps its original links and metrics. */
+.njw-metric,#roles .search .njw-help{display:none}
+@media(min-width:761px){
+ .nj-masthead-folio:has(.njw-find)>.nj-browse-roles,.stats .k>.stat-link{display:none}
+ .stats .k>.njw-metric{display:inline}
+ .nj-masthead-folio>.njw-find{width:min(540px,calc(100% - 34px));gap:8px}
+ .njw-find button:last-child{padding:9px 0 9px 6px;font-weight:630}
+ .njw-find .njw-help,#roles .search .njw-help{display:inline-grid;place-items:center;flex:none;width:26px;height:28px;padding:0;border:0;background:none;cursor:pointer;color:var(--h-muted);font:600 13px/1 var(--sans)}
+ .njw-find .njw-help:hover,#roles .search .njw-help:hover{color:var(--h-accent);background:var(--surface-2);border-radius:5px}
+ #roles .search .njw-help{position:absolute;right:4px;top:50%;transform:translateY(-50%)}
+ #roles .search:has(.njw-help) .s-key{display:none}
+ #roles .search:has(.njw-help) #search{padding-right:34px}
+}
+.njw-modal button.njw-example{font:550 14px/1.6 var(--mono,monospace);padding-bottom:4px;border-bottom:0}
+.njw-modal .njw-example+p{padding-bottom:9px;margin-bottom:4px;border-bottom:1px solid var(--line)}

@@ -10,7 +10,7 @@
   if(done||!root.querySelector('.job'))return;
   if(!filtered){filtered=true;
    if(['CN','HK','SG'].includes(intent.region))document.querySelector('#regions .seg[data-region="'+intent.region+'"]')?.click();
-   if(intent.id&&typeof intent.title==='string'){const input=document.getElementById('search');if(input){input.value=intent.title;input.dispatchEvent(new Event('input',{bubbles:true}));}}
+   if(intent.id&&typeof intent.title==='string'){const input=document.getElementById('search');if(input){input.value=/^[a-z0-9]+$/i.test(intent.title)&&! /^(and|or|not)$/i.test(intent.title)?intent.title:JSON.stringify(intent.title);input.dispatchEvent(new Event('input',{bubbles:true}));}}
    if(!intent.id){done=true;observer.disconnect();clearTimeout(timeout);if(intent.action==='search')document.getElementById('search')?.focus();return;}
   }
   const card=[...root.querySelectorAll('.job')].find(c=>c.dataset.id===intent.id);if(!card)return;

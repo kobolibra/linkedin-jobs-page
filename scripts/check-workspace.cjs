@@ -29,7 +29,12 @@ const {chromium}=require('playwright-core'), fs=require('node:fs'),assert=requir
   await page.goto('http://localhost/');
   const l=s=>page.locator(s).first(), click=s=>l(s).click();
   await l('.job').waitFor({state:'attached'});
-  if(width>760){await l('.njw-find input').fill('Operations');await click('.njw-find button')}else{assert.ok(!await l('.njw-find').isVisible());await l('#search').fill('Operations')}
+  if(width>760){await l('.njw-find input').fill('Operations');await click('.njw-find button:last-child')}else{assert.ok(!await l('.njw-find').isVisible());await l('#search').fill('Operations')}
+  await page.waitForFunction(()=>document.querySelector('#search').value==='Operations'&&document.querySelector('.njw-link'));
+  await l('#search').fill('Operation');await l('#empty.show').waitFor();
+  await l('#search').fill('(operations OR analyst) NOT intern city:"Hong Kong"');
+  await l('.job').waitFor({state:'attached'});
+  await page.waitForFunction(()=>document.querySelector('.njw-chip')?.textContent.includes('NOT intern'));
   await click('.njw-link');await click('.njw-check input');await click('.njw-modal footer .njw-primary');
   console.log('saved',width);
   await click('.account-trigger');await click('.njw-menu button:nth-of-type(2)');
