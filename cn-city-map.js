@@ -122,7 +122,16 @@
      in the panel colour); the close-ups draw prefectures. Roles are circles in
      the CN pigment used by every other figure, area proportional to roles. */
   function render(atlas,rows) {
-    const s=summarize(rows,atlas);panel.replaceChildren();
+    const previousCity=panel.dataset.selectedCity,s=summarize(rows,atlas);panel.replaceChildren();
+    // The list and the map share one resolver, including ambiguous Suzhou names
+    // and multi-city metropolitan roles. Cache on the location signature.
+    const geoCache=new Map();
+    api.idsFor=(job)=>{
+      const key=String(job.city||'')+'\0'+String(job.locationRaw||'');
+      if(!geoCache.has(key))geoCache.set(key,locate(job,s.index));
+      return geoCache.get(key);
+    };
+    window.dispatchEvent(new CustomEvent('citywalkready'));
     const english=document.documentElement.lang==='en';
     const shortName=id=>{
       const city=s.index.byId.get(id);
@@ -142,7 +151,10 @@
       if(note)value_.append(html('small','',note));
       ledger.append(cell);
     }
-    panel.append(ledger);
+    const coverage=html('p','cn-map-intro',english
+      ?number(s.mapped)+' of '+number(s.total)+' active mainland roles can be mapped to '+number(s.counts.size)+' cities. City shares use mapped roles; multi-city listings count in each named city.'
+      :'中国大陆 '+number(s.total)+' 个有效职位中，有 '+number(s.mapped)+' 个可定位到 '+number(s.counts.size)+' 座城市。城市占比以已定位职位为分母，跨城职位分别计入各城市。');
+    coverage.dataset.sourceLanguage='';panel.append(coverage,ledger);
     // 2 · Map, close-ups and detail
     const layout=html('div','cn-map-layout'),stage=html('div','cn-map-stage');
     // The frame starts where the land does: the atlas leaves 100 units of empty
@@ -417,7 +429,7 @@
       if(!s.index.byId.has(id)||selected===id)return;
       for(const view of views){view.shapes.get(selected)?.classList.remove('is-selected');view.shapes.get(id)?.classList.add('is-selected');}
       rankButtons.get(selected)?.setAttribute('aria-pressed','false');
-      selected=id;markSelected(id);
+      selected=id;panel.dataset.selectedCity=id;markSelected(id);
       const row=rankButtons.get(id);row?.setAttribute('aria-pressed','true');
       // A city chosen on the map that sits below the fold of the list is revealed.
       if(reveal&&row?.closest('.is-extra')&&!showAll)aside.querySelector('.cn-map-rank-more')?.click();
@@ -450,7 +462,13 @@
         else li.setAttribute('aria-hidden','true');
         firmsList.append(li);
       }
-      detail.replaceChildren(head,figures,facts,html('p','cn-map-detail-label','主要招聘机构'),firmsList);
+      const visit=html('button','cn-map-visit',english?'View '+number(count)+' roles →':'查看 '+number(count)+' 个职位 →');
+      visit.dataset.sourceLanguage='';visit.type='button';
+      visit.onclick=()=>{
+        if(document.documentElement.dataset.authState==='guest'){document.querySelector('.auth-guest-sign')?.click();return;}
+        window.dispatchEvent(new CustomEvent('citywalkdrill',{detail:{id,name:shortName(id)}}));
+      };
+      detail.replaceChildren(head,figures,visit,facts,html('p','cn-map-detail-label','主要招聘机构'),firmsList);
     }
     const inspect=e=>{
       let el=e.target;
@@ -473,7 +491,7 @@
       const to=e.key==='ArrowDown'?at+1:e.key==='ArrowUp'?at-1:e.key==='Home'?0:e.key==='End'?buttons.length-1:null;
       if(to===null||to<0||to>=buttons.length)return;e.preventDefault();buttons[to].focus();
     });
-    if(s.ranked.length)select(s.ranked[0][0]);else{detail.replaceChildren(html('h4','','暂无可定位职位'),html('p','cn-map-detail-count','有明确城市的有效CN职位会显示在这里。'));}
+    if(s.ranked.length)select(s.counts.has(previousCity)?previousCity:s.ranked[0][0]);else{detail.replaceChildren(html('h4','','暂无可定位职位'),html('p','cn-map-detail-count','有明确城市的有效CN职位会显示在这里。'));}
   }
   async function load() {
     if(ready||pending)return pending;
@@ -489,6 +507,15 @@
       } finally {clearTimeout(timer);pending=null;}
     })();return pending;
   }
+  api.ensureFilter=async id=>{
+    if(!/^\d{6}$/.test(id))return false;
+    await load();
+    const city=atlasCache?.cities.find(c=>c.id===id),menu=document.getElementById('city');
+    if(!ready||!city||!menu)return false;
+    const value='map:'+id,label=(document.documentElement.lang==='en'?city.en:city.name)||city.name;
+    if(![...menu.options].some(o=>o.value===value))menu.add(new Option(label+' · Citywalk',value));
+    return true;
+  };
   window.addEventListener('languagechangeui',()=>{if(ready&&atlasCache)render(atlasCache,window.AuthGuest?.chartRows||window.__jobsScopedRows||[]);});
   window.addEventListener('employermodescoped',()=>{if(ready&&atlasCache)render(atlasCache,window.AuthGuest?.chartRows||window.__jobsScopedRows||[]);});
   toggle.addEventListener('click',()=>{

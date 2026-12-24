@@ -5,6 +5,7 @@ Totals cover roles still marked active and the organizations listing them. Listi
 Each bar counts roles first recorded that day. Reposts do not add to the count. Closed listings still count if their records are retained; removing records can revise past totals.|每根柱表示当天首次收录的职位。重发不重复计入。已关闭但仍保留记录的职位继续计入；移除记录可能改变历史数字。
 Larger bubbles represent more active roles. The axes show average and median days since first recorded; reposting does not reset listing age. If a bubble moves to avoid overlap, a line points to its plotted position. Select an institution to see its roles, or switch to the table.|气泡越大，有效职位越多。横轴和纵轴分别为自首次收录起的平均和中位天数，重发不重新计时。若为避免重叠而挪动气泡，细线指向其实际位置。可选中机构查看其职位，也可切换到表格。
 Search job titles, organizations or cities. Job descriptions are not searched. The list groups roles by the date we recorded the listing or its repost. Listing age and the date filter use the first recorded date.|可按职位名称、机构或城市搜索，不搜索职位描述全文。列表按职位或重发的收录日期分组；职位天数和日期筛选以首次收录日为准。
+English exclusions match whole words: intern does not hide international. Use intern* for a prefix. Chinese matches within a phrase.|英文默认按整词屏蔽，intern 不会屏蔽 international；intern* 才按前缀屏蔽。中文按连续字词匹配。
 Role history|职位历史
 Role analysis|职位解读
 Saved roles, hidden organizations, excluded keywords, read status and application history are stored in your site account and synced across devices signed into that account. Saved searches, in-site alerts, followed firms, external applications and notes also sync. Alerts are in-site only. Avoid sensitive details in notes. Existing local records are imported once into the first account that uses sync. Accounts stay separate. Your browser automatically syncs pending changes when it reconnects. Theme and display density stay on this device.|收藏、屏蔽机构、屏蔽词、已读状态和申请记录保存在网站账号中，并在登录同一账号的设备之间同步。保存的搜索、站内提醒、关注机构、站外申请和跟进备注也会随账号同步。提醒仅在站内展示，不发送邮件。请勿在备注中填写敏感信息。当前浏览器的既有记录只会迁入首次使用同步的账号。不同账号的记录分开保存。网络恢复后，浏览器会自动补传待同步的更改。主题和显示密度只保存在本机。
@@ -201,8 +202,9 @@ Market Breadth:|招聘广度：
 18 institutions we watch closely|重点跟踪的 18 家机构
 Top 30 Institutions by Active Roles: Who Is Hiring and Where?|有效职位数前 30 家机构：谁在招聘，在哪里招聘？
 Citywalk: A City-Level View of CN Roles|城市漫步：中国大陆城市招聘分布
-Daily activity at 18 institutions; neutral tiles indicate no new roles|18 家机构的每日招聘动态；中性色方块表示无新增职位
-Use the date controls to see roles first recorded that day across 18 tracked institutions. Larger, darker tiles indicate more new roles. Institutions with no new roles appear as neutral tiles. Reposts are excluded.|用日期按钮查看 18 家机构当天首次收录的职位。方块越大、颜色越深，新增职位越多；没有新增职位的机构用中性色方块表示。不含重发职位。
+Positive additions by institution|各机构新增职位
+Window ending on selected date|以所选日期为截止日的统计周期
+Choose an end date and a 1D, 7D or 30D window to see roles first recorded across 18 tracked institutions. Tile area represents additions; the institution list includes exact counts and zeros. Reposts are excluded.|选择截止日期及 1 天、7 天或 30 天周期，查看 18 家机构在该期间首次收录的职位。方块面积代表新增数量，机构清单列出准确数量及零值。不含重发职位。
 Bubble size indicates active roles|气泡大小反映有效职位数
 Darker, larger tiles show more new roles. Reposts excluded.|方块越大、颜色越深，新增职位越多。不含重发职位。
 Actions|操作
@@ -216,7 +218,7 @@ Reconnect to sync changes before signing out.|尚有更改未同步，请恢复�
 Sign-out failed. Check your connection and try again.|退出失败，请检查网络后重试
 Could not load your account or page. Check your connection and try again.|账号或页面加载失败，请检查网络后重试。
 Reload|重新加载
-No exclusions yet. Hide roles by adding keywords from their titles. Matching ignores case.|暂无屏蔽词，添加后标题包含该词的职位会被隐藏（不区分大小写）。
+No exclusions yet. Add a title word or phrase.|暂无屏蔽词。可添加职位名称中的词或短语。
 Remove keyword|移除屏蔽词
 Unblock|取消屏蔽
 Show jobs from this organization|取消屏蔽机构

@@ -10,7 +10,7 @@ const NOW=Date.parse('2026-10-07T12:00:00Z'),DAY=864e5;
 const ago=days=>new Date(NOW-days*DAY).toISOString();
 const record=(days,status='active',region='HK',expiredAt)=>({date:ago(days),status,region,expiredAt});
 function classList(){const set=new Set();return {add:(...a)=>a.forEach(x=>set.add(x)),remove:(...a)=>a.forEach(x=>set.delete(x)),contains:x=>set.has(x),toggle:(x,on)=>{on??=!set.has(x);if(on)set.add(x);else set.delete(x);return on;}};}
-function element(){return {textContent:'',innerHTML:'',title:'',style:{},dataset:{},classList:classList(),events:{},addEventListener(name,fn){this.events[name]=fn;},querySelectorAll:()=>[]};}
+function element(){return {textContent:'',innerHTML:'',title:'',style:{},dataset:{},classList:classList(),events:{},addEventListener(name,fn){this.events[name]=fn;},querySelectorAll:()=>[],querySelector:()=>null};}
 function ui(lang="zh-CN"){
   const elements=new Map(),get=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
   for(const id of ['coCount','coFresh','coMed','coMean','coCloseMed','coCloseMean'])get(id).previousElementSibling=element();
@@ -280,6 +280,7 @@ function appScope(){
   const activeLabel=element();
   const c={window:{},document:{dispatchEvent:()=>{},getElementById:id=>id==="activeJobCountLabel"?activeLabel:null},CustomEvent:class{},searchEl:{value:''},companyEl:{...controls(),value:'ACME'},ageEl:controls(),cityEl:controls(),compClear:{...element(),parentElement:element()},jobsEl:element(),emptyEl:element(),countEl:element(),daySections:[sec],blocked:new Set(),blockedKw:new Set(),favs:new Set(['a','d']),favOnly:false,activeOnly:false,activeOnlyEl:{...element(),setAttribute(name,value){this[name]=value;}},activeCountEl:element(),activeRegion:'all',activeCity:'all',simpleFilterActive:false,renderReady:true,loadedJobs:null,filteredCards:new Set(),REGIONS:{HK:{},CN:{}},ageMatch:(v,d)=>v==='all'||(v==='0'?d===0:v==='1-7'?d!==null&&d>=1&&d<=7:false),renderCo:(name,rows,age)=>{received={name,rows,age};}};
   const context=vm.createContext(c);
+  vm.runInContext(readFileSync(new URL('../list-query.js',import.meta.url),'utf8'),context);
   vm.runInContext(app.slice(app.indexOf('function updateJobCount(count){'),app.indexOf('document.addEventListener("keydown"')),context);
   return {c:context,cards,run:()=>{context.apply();return received;},get result(){return received;}};
 }
@@ -331,6 +332,7 @@ test('early count precedes card rendering and respects existing filters',async()
   ];
   const events=[],c={loadedJobs:rows,searchEl:{value:''},companyEl:{value:'all'},ageEl:{value:'all'},blocked:new Set(),blockedKw:new Set(),favs:new Set(['a']),favOnly:false,activeRegion:'all',activeCity:'all',isActiveJob:j=>j.jobStatus!=='expired',canonicalCompany:x=>x,norm:x=>x,cityOf:j=>j.city,jobId:x=>x,seenAt:j=>j.age,placeAt:j=>j.age,ageDays:x=>x,ageMatch:(sel,age)=>sel==='all'||age>=1&&age<=7};
   const context=vm.createContext(c);
+  vm.runInContext(readFileSync(new URL('../list-query.js',import.meta.url),'utf8'),context);
   vm.runInContext(app.slice(app.indexOf('function countLoadedActiveJobs(){'),app.indexOf('function updateJobCount(count){')),context);
   assert.equal(context.countLoadedActiveJobs(),3);
   c.blocked.add('OTHER');assert.equal(context.countLoadedActiveJobs(),2);

@@ -448,8 +448,8 @@ async function phone(browser,engine,theme){
   const mwRow=await page.evaluate(()=>{
    const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();
     return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width};};
-   return {summary:rect('.mw-summary'),date:rect('.mw-date-nav'),
-    full:rect('.mw-subline'),line:document.querySelector('.mw-trend-line')?.getAttribute('d'),
+   return {summary:rect('#marketWidthPeriods'),date:rect('.mw-date-nav'),
+    full:rect('.mw-period-row'),line:document.querySelector('.mw-trend-line')?.getAttribute('d'),
     day:document.querySelector('.mw-trend-indicator')?.dataset.day,
     redundantLegend:document.querySelectorAll('.region-chart-legend').length,
     folioBorder:getComputedStyle(document.querySelector('.nj-masthead-folio')).borderTopWidth};
@@ -477,6 +477,11 @@ async function phone(browser,engine,theme){
 
   // Touch: the first tap on a bubble reads it, the second opens its roles.
   await page.locator('#top50Toggle').tap();
+  assert.equal(await page.locator('#top50 table').isVisible(),true,'mobile opens the ranked ledger');
+  const first=page.locator('.rank-mobile-name').first();await first.tap();
+  assert.equal(await first.getAttribute('aria-expanded'),'true');
+  assert.ok(await page.locator('.rank-mobile-facts:not([hidden])').first().isVisible());
+  await page.locator('#top50 .chart-view').tap();
   // Production bubbles can overlap as the company mix changes. A forced tap
   // on the DOM's FIRST circle can physically land on a later-painted circle,
   // falsely diagnosing a two-tap bug. Pick a genuinely visible circle whose
@@ -550,9 +555,9 @@ async function narrowPlayback(browser,engine){
   });
   assert.ok(bounds.left>=0&&bounds.right<=320,'date controls fit 320px: '+JSON.stringify(bounds));
   const row=await page.evaluate(()=>{
-   const s=document.querySelector('.mw-summary').getBoundingClientRect();
+   const s=document.querySelector('#marketWidthPeriods').getBoundingClientRect();
    const d=document.querySelector('.mw-date-nav').getBoundingClientRect();
-   const f=document.querySelector('.mw-subline').getBoundingClientRect();
+   const f=document.querySelector('.mw-period-row').getBoundingClientRect();
    return {summary:{right:s.right,top:s.top,bottom:s.bottom},
     date:{left:d.left,right:d.right,top:d.top,bottom:d.bottom},footerRight:f.right};
   });
@@ -940,7 +945,7 @@ async function boardShortcuts(browser,engine,width){
    await page.locator('.gb-overlay.open').waitFor();
    await page.locator('.gb-close').tap();
    await page.locator('.gb-overlay.open').waitFor({state:'hidden'});
-   await page.locator('body > #totop.show').tap();
+   await page.locator('.njw-destinations a[href="#market"]').tap();
    await page.waitForFunction(()=>scrollY<2);
   }
   const charts=page.locator('#marketCharts'),toggle=page.locator('#chartsToggle');
@@ -988,7 +993,7 @@ async function boardShortcuts(browser,engine,width){
   await waitScrollRest(page);
   assert.equal(await charts.isVisible(),false);
   await toggle.click();
-  await page.waitForSelector('#marketWidthMap .mw-tile');
+  await page.waitForSelector('#marketWidthMap[data-empty]');
   // The fragment and fold/expand sequences above exercise real scrolling.
   // Reopening shifts #roles again; end any residual Safari scroll animation
   // before testing the independent date controls with real pointer input.
@@ -1377,10 +1382,91 @@ async function localizedSupportPages(browser,engine){
  }finally{await context.close();}
 }
 
+async function reviewedJourney(browser,engine,width){
+ const {page,context,errors,timing}=await open(browser,{width,touch:width<=720});
+ try{
+   const hero=page.locator('.njw-find input');await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
+   await page.locator('#empty.show').waitFor();await page.locator('.njw-save-here').click();
+   await page.locator('.njw-modal[open]').waitFor();await page.locator('.njw-close').click();
+   await page.locator('#empty button').filter({hasText:/Clear query only|仅清除搜索词/}).click();assert.equal(await page.locator('#search').inputValue(),'');
+   if(width<=720){
+     await page.locator('.njw-filter-entry').click();const company=page.locator('.njw-editor select').nth(1);
+     const firm=await company.locator('option').last().getAttribute('value');await company.selectOption(firm);await page.locator('.njw-close').click();
+     assert.equal(await page.locator('#company').inputValue(),'all');
+     await page.locator('.njw-filter-entry').click();await company.selectOption(firm);await page.locator('.njw-modal footer .njw-primary').click();
+     assert.equal(await page.locator('#company').inputValue(),firm);
+     await page.locator('.njw-company-line button').first().click();
+     await page.locator('.njw-modal[open] #coPanel').waitFor();await page.locator('.njw-close').click();assert.equal(await page.locator('.content-row #coPanel').count(),1);
+     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-original]').waitFor();await page.locator('.job-sheet-close').click();
+   }
+   await page.locator('.njw-destinations a[href="#market"]').click();await waitScrollRest(page);
+   assert.ok(await page.locator('.njw-destinations').isVisible());
+   const hit=await page.locator('.njw-destinations button').evaluate(n=>{const r=n.getBoundingClientRect();return n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))});assert.equal(hit,true,'primary My Jobs destination is visible and not covered');
+   assert.equal(await page.locator('.nj-visits').isVisible(),false);
+   assert.deepEqual(errors,[]);
+   evidence.push({engine,width,case:'reviewed-search-and-actions',timing});
+ }finally{await context.close()}
+}
+// Cross-component acceptance on the shipped entry point and canonical snapshot.
+async function marketReview(browser,engine,width,theme){
+ const {context,page,errors,timing}=await open(browser,{width,theme,touch:width<721});
+ try{
+  const end=await page.evaluate(()=>JobDates.key(snapshotUpdatedAt));
+  assert.equal(await page.locator('#marketWidthDate').getAttribute('aria-label'),end);
+  for(const span of [7,30,1]){
+   await page.locator('#marketWidthPeriods [data-span="'+span+'"]').click();
+   const counts=await page.evaluate(({span,end})=>{
+    const start=JobDates.addDays(end,1-span);
+    return window.__jobsScopedRows.filter(j=>MarketWidth.firmIndex(j.company)>=0&&['CN','HK','SG'].includes(j.location)&&JobDates.key(j.firstSeen)>=start&&JobDates.key(j.firstSeen)<=end).length;
+   },{span,end});
+   assert.equal(+((await page.locator('#marketWidthCount').textContent()).replace(/,/g,'')),counts);
+  }
+  if(await page.locator('#top50').isHidden())await page.locator('#top50Toggle').click();
+  const ledger=page.locator('#top50 table'),view=page.locator('#top50 .chart-view');
+  const mobile=width<=720;
+  assert.equal(await ledger.isVisible(),mobile);
+  if(!mobile){
+   assert.equal(await page.locator('.top-rank-side li').count(),10);
+   assert.equal(await page.locator('.top-rank-side').isVisible(),true);
+   await view.click();
+  }
+  await page.locator('#top50Tabs [data-top-region="HK"]').click();
+  await page.waitForFunction(()=>document.querySelector('#top50').dataset.scopeRegion==='HK');
+  const volume=async()=>await page.locator('#top50 tbody td[data-key=total]').evaluateAll(ns=>ns.map(n=>Number(n.textContent)));
+  const baseline=await volume(); assert.deepEqual(baseline,[...baseline].sort((a,b)=>b-a));
+  if(mobile){
+   await page.locator('.rank-mobile-name').first().click();
+   assert.equal(await page.locator('.rank-mobile-facts').first().isVisible(),true);
+   await page.locator('.rank-mobile-sort').selectOption('total:1');
+  }else{
+   const h=page.locator('#top50 th[data-key=total] button');await h.click();await h.click();
+  }
+  assert.deepEqual(await volume(),[...baseline].sort((a,b)=>a-b));
+  assert.equal(await page.locator('#top50 th[data-key=total]').getAttribute('aria-sort'),'ascending');
+  await view.click();assert.equal(await page.locator('#top50 .bubble-svg').isVisible(),true);
+  await page.locator('#language').click();
+  assert.match(await page.locator('#top50 .chart-view').textContent(),/榜单/);
+  assert.match(await page.locator('#marketWidthLedger summary').textContent(),/机构/);
+  await page.locator('#cnCityMapToggle').click();
+  const id=await page.locator('.cn-map-rank[aria-pressed=true]').getAttribute('data-city-id');
+  const count=await page.locator('.cn-map-rank[aria-pressed=true] .cn-map-rank-count').textContent();
+  assert.equal(await page.locator('.cn-map-zoom').count(),3);
+  await page.locator('#cnCityMap').screenshot({path:resolve(out,'citywalk-'+width+'-'+theme+'.png'),animations:'disabled'});
+  await page.locator('.cn-map-visit').click();
+  await page.waitForFunction(id=>activeCity==='map:'+id,id);
+  assert.equal(await page.evaluate(()=>listRuntime.view.rows.length),Number(count.replace(/,/g,'')));
+  assert.deepEqual(errors,[]);evidence.push({engine,width,theme,case:'market-review',timing});
+ }finally{await context.close();}
+}
+
 const engines=(process.env.INTERACTION_BROWSERS||'chromium,webkit').split(',');
 for(const [engine,type] of Object.entries({webkit,chromium}).filter(([name])=>engines.includes(name))){
  const browser=await type.launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  try{
+  if(!process.env.ROLES_READER_ONLY)for(const width of [390,1280])await reviewedJourney(browser,engine,width);
+  if(process.env.REVIEWED_FLOW_ONLY)continue;
+  if(!process.env.ROLES_READER_ONLY)for(const [w,t] of [[390,'dark'],[1280,'light']])await marketReview(browser,engine,w,t);
+  if(process.env.MARKET_REVIEW_ONLY)continue;
   if(!process.env.ROLES_READER_ONLY)for(const width of [390,1280])await boardShortcuts(browser,engine,width);
   await mobileDisclosure(browser,engine);
   await jdDisclosure(browser,engine);

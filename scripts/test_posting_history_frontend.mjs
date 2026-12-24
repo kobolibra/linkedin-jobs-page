@@ -5,7 +5,7 @@ import {previewData,publicPreviewPayload} from './guest_preview.mjs';
 
 const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
 const begin=app.indexOf('    const rcounts={};');
-const end=app.indexOf('    const today=window.JobDates.key(Date.now())',begin);
+const end=app.indexOf('    const today=window.JobDates.key(',begin);
 assert.ok(begin>=0&&end>begin,'production New Postings daily-count block exists');
 const logic=new Function('postingHistoryDaily','chartData','postingAt','norm','dayKey','RKEYS',app.slice(begin,end)+'\nreturn rcounts;');
 const run=(history,active=[])=>logic(history,active,j=>j.postingLastDate||j.firstSeen||j.pushTime,location=>location,j=>j.slice(0,10),['OTHER','SG','HK','CN']);

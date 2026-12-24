@@ -202,3 +202,9 @@ body.anim .cn-map-stage.is-entering .cn-map-city-marks{animation:cn-map-fade .3s
 }
 
 }
+
+@layer components{
+.cn-map-intro{max-width:78ch;font:400 13px/1.6 var(--sans);color:var(--h-body);margin:2px 0 15px}
+.cn-map-visit{display:inline-block;background:none;border:0;border-bottom:1px solid currentColor;color:var(--h-market-porcelain-data);font:600 12px/1.5 var(--sans);margin:0 0 8px;padding:4px 0;cursor:pointer}
+.cn-map-visit:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+}
