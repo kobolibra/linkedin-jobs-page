@@ -472,7 +472,7 @@ function render(rows,days){
   // board resize, never during hover. Every positive tile remains stacked.
   for(const tile of tiles){
    const button=board.querySelector('.mw-tile[data-firm="'+tile.i+'"]');
-   if(button){const tiny=tile.w<45||tile.h<36;button.dataset.tiny=String(tiny);if(!tiny)fitTileContent(button,tile,false);}
+   if(button){const tiny=tile.w<38||tile.h<34;button.dataset.tiny=String(tiny);if(!tiny)fitTileContent(button,tile,false);}
   }
   const outside=(target,label,items,valuesShown)=>{
     if(!target)return;target.hidden=!items.length;target.replaceChildren();

@@ -50,7 +50,7 @@ async function main(){
    await page.evaluate(()=>document.fonts.ready);
    const settle=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
    const nav=async key=>{await page.locator('#marketViews button[data-market-view="'+key+'"]').click();await settle();await page.waitForFunction(k=>document.querySelector('#marketCharts .analytics-card').dataset.marketView===k,key);};
-   const anchor=async selector=>{await page.locator(selector).evaluate(e=>{const n=document.getElementById('marketViews'),header=parseFloat(getComputedStyle(n).getPropertyValue('--njw-global-header-height'))||0;const gap=e.classList.contains('ac-col-cn-map')?(innerWidth<=720?18:26):4;const y=e.getBoundingClientRect().top+scrollY-header-n.offsetHeight-gap;scrollTo({top:Math.max(0,y),behavior:'instant'});});await settle();};
+   const anchor=async selector=>{await page.locator(selector).evaluate(e=>{const n=document.getElementById('marketViews'),header=parseFloat(getComputedStyle(n).getPropertyValue('--njw-global-header-height'))||0;const gap=e.classList.contains('ac-col-cn-map')?(innerWidth<=720?18:26):0;const y=e.getBoundingClientRect().top+scrollY-header-n.offsetHeight-gap;scrollTo({top:Math.max(0,y),behavior:'instant'});});await settle();};
    const shot=async(key,detail={})=>{
     await page.mouse.move(0,0);await settle();
     const file=engine==='chromium'?key+'.png':engine+'-'+key+'.png';
@@ -92,6 +92,10 @@ async function main(){
    assert.equal(await page.locator('.cn-map-rank[data-city-id="310000"] .cn-map-rank-count').textContent(),'340');
    await shot('a'+m+'city',{city:'Shanghai',roles:340,regionalCharts:3});
    await page.locator('[data-city-view=employers]').click();assert.equal(await page.locator('.cn-map-employer-item').count(),15);
+   await shot('city-employers-'+m,{city:'Shanghai',employers:15});
+   const zoomFile=(engine==='chromium'?'':engine+'-')+'city-regions-'+m+'.png';
+   await page.locator('.cn-map-zooms').screenshot({path:path.join(out,zoomFile),animations:'disabled'});
+   evidence.push({engine,key:'city-regions-'+m,file:zoomFile,viewport:[width,height],regionalCharts:3});
    assert.deepEqual(errors,[]);
   }finally{await ctx.close();}
  }}finally{await browser.close();}

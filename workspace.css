@@ -752,3 +752,6 @@ html:not([data-auth-state=guest]) #empty.show{padding-top:113px}
  .njw-personal-sheet header{padding-right:9px}
  .njw-personal-sheet footer .njw-primary,.njw-personal-sheet .njw-form-actions .njw-primary{min-width:47%}
 }
+/* Approved exceptions: retain the original list controls and reader palettes. */
+#roles,.njw-reader{--nj-action:#19345b;--nj-on-action:#fff}
+[data-theme=dark] :is(#roles,.njw-reader){--nj-action:#e8e2d6;--nj-on-action:#132333}

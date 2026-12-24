@@ -545,3 +545,12 @@
   #marketCharts .mw-method{grid-column:2;grid-row:2;position:static;align-self:center;margin:0;min-height:44px;padding:0}
  }
 }
+@layer components{
+ #marketCharts #top50Title .heading-detail,#marketCharts #cnCityMapTitle .heading-detail{display:inline;margin:0 0 0 4px;letter-spacing:0}
+ #marketCharts .top-rank-stage.with-side .bubble-svg{position:relative;left:-20px}
+ #marketCharts .top-rank-stage.with-side .top-rank-side{margin-top:-24px}
+ @media(max-width:720px){
+  #marketCharts .ac-col-market{border-top:0}
+  #marketCharts #top50Title .heading-detail,#marketCharts #cnCityMapTitle .heading-detail{display:inline;margin-left:2px;font-size:12px}
+ }
+}

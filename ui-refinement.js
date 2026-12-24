@@ -13,7 +13,7 @@
    const head=parseFloat(getComputedStyle(nav).getPropertyValue('--njw-global-header-height'))||(innerWidth<=760?58:76);
    // Offset from the natural document position before sticky clamping occurs.
    if(nav.getBoundingClientRect().top>head+2)window.scrollTo({top:scrollY+nav.getBoundingClientRect().top-head,behavior:'instant'});
-   else if(charts.getBoundingClientRect().top< head+nav.offsetHeight-4)window.scrollBy({top:charts.getBoundingClientRect().top-head-nav.offsetHeight,behavior:'instant'});
+   else {const gap=parseFloat(getComputedStyle(charts).marginTop)||0,target=head+nav.offsetHeight+gap;if(charts.getBoundingClientRect().top<target-4)window.scrollBy({top:charts.getBoundingClientRect().top-target,behavior:'instant'});}
  }
  function show(view,{scroll=true}={}){
    if(!tabs.some(t=>t.dataset.marketView===view))return;
