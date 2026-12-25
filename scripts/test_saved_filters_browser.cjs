@@ -83,16 +83,22 @@ async function run(){
      const css=await stage.evaluate(e=>({display:getComputedStyle(e).display,wrap:getComputedStyle(e).whiteSpace,chevron:getComputedStyle(e,'::after').display,align:getComputedStyle(e).alignItems}));assert.deepEqual(css,{display:'flex',wrap:'nowrap',chevron:'block',align:'center'});
    }
    assert.equal(await row(0).locator('.njw-saved-city').textContent(),'Shanghai');assert.equal(await row(2).locator('.njw-saved-city').textContent(),'Hong Kong');assert.equal(await row(4).locator('.njw-saved-city').textContent(),'Singapore');assert.equal(await row(3).locator('.njw-saved-city').textContent(),'Kowloon');assert.equal(await row(5).locator('.njw-saved-city').count(),0);assert.equal(await row(5).locator('.njw-saved-jd-toggle').count(),0);
-   // The menu follows the last populated line. Dates and regions keep their columns.
+   // The menu stays below the market even when city, salary and JD are all missing.
    const center=async (i,selector,axis='y')=>{
      const b=await row(i).locator(selector).first().boundingBox();assert.ok(b,selector);
      return b[axis]+b[axis==='y'?'height':'width']/2;
    };
    const aligned=(a,b)=>assert.ok(Math.abs(a-b)<=1.5,`Expected aligned centers, saw ${a} and ${b}`);
    if(compact){
-     aligned(await center(5,'.job-sub'),await center(5,'.njw-actions-trigger'));
+     const column=await center(0,'.job-right-mobile .tag','x');
+     for(let i=0;i<7;i++){
+       const tag=await row(i).locator('.job-right-mobile .tag').boundingBox();
+       const menu=await row(i).locator('.njw-actions-trigger').boundingBox();
+       aligned(tag.x+tag.width/2,column);
+       aligned(menu.x+menu.width/2,column);
+       assert.ok(menu.y>=tag.y+tag.height,'Menu must sit below market for row '+i);
+     }
      aligned(await center(1,'.njw-saved-city'),await center(1,'.njw-actions-trigger'));
-     aligned(await center(1,'.job-right-mobile .tag','x'),await center(1,'.njw-actions-trigger','x'));
    }else{
      aligned(await center(1,'.job-status .age','x'),await center(1,'.njw-saved-close-date','x'));
      aligned(await center(1,'.njw-stage'),await center(1,'.njw-actions-trigger'));
