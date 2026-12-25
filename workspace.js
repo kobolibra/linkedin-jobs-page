@@ -821,10 +821,10 @@
            editTask({...old,firm:j.comp,title:j.displayTitle,source:'role',job:j.id,stage:old?.stage||current},()=>dashboard('saved'));
          },'njw-follow-up');
          sheet.append(mobile,follow);
-         if(narrowNav.matches&&scopeHistoryUi?.entries(j.id).length)sheet.append(action(t('Role history','同岗历史'),()=>{
+         const historyAction=scopeHistoryUi?.entries(j.id).length?action(t('Role history','同岗历史'),()=>{
            show(t('Role history','同岗历史'));modal.classList.add('job-action-sheet');content.append(scopeHistoryUi.historyList(j.id));
            modal.addEventListener('close',()=>modal.classList.remove('job-action-sheet'),{once:true});
-         }));
+         }):null;
          const link=el('a','',t('Original post ↗','查看原帖 ↗'));
          link.href=row.querySelector('.job-title').href;link.target='_blank';link.rel='noopener noreferrer';
          link.onclick=()=>{sheet.close();reads.add(j.id);saveReads();row.classList.add('read')};
@@ -832,13 +832,27 @@
            confirmSavedRoleRemoval(j.id,j.displayTitle,more,()=>prefs.toggleFavorite(j.id),()=>results.querySelector('.njw-actions-trigger')||input);
          },'njw-star'));
          sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
-         sheet.onclose=()=>sheet.remove();
-         document.body.append(sheet);sheet.showModal();
-         if(!narrowNav.matches){
-           const b=more.getBoundingClientRect();
-           sheet.style.left=Math.max(8,b.right-sheet.offsetWidth)+'px';
-           sheet.style.top=Math.max(8,b.bottom+sheet.offsetHeight+8>innerHeight?b.top-sheet.offsetHeight-4:b.bottom+4)+'px';
+         // The desktop anchor is data for CSS, not an inline inset. A mobile
+         // bottom sheet therefore never inherits a stale desktop position.
+         let frame=0;
+         function place(){
+           if(!sheet.open)return;
+           if(historyAction){
+             if(narrowNav.matches&&!historyAction.isConnected)link.before(historyAction);
+             else if(!narrowNav.matches)historyAction.remove();
+           }
+           if(narrowNav.matches)return;
+           const trigger=more.isConnected?more:results.querySelector('.njw-saved-row[data-id="'+CSS.escape(j.id)+'"] .njw-actions-trigger');
+           if(!trigger){sheet.close();return;}
+           const b=trigger.getBoundingClientRect();
+           sheet.style.setProperty('--saved-menu-left',Math.max(8,b.right-sheet.offsetWidth)+'px');
+           const y=b.bottom+sheet.offsetHeight+8>innerHeight?b.top-sheet.offsetHeight-4:b.bottom+4;
+           sheet.style.setProperty('--saved-menu-top',Math.max(8,Math.min(y,innerHeight-sheet.offsetHeight-8))+'px');
          }
+         const onResize=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(place);};
+         sheet.onclose=()=>{removeEventListener('resize',onResize);cancelAnimationFrame(frame);sheet.remove();};
+         document.body.append(sheet);sheet.showModal();place();
+         addEventListener('resize',onResize);
        }
        results.append(row);
      }start+=40;if(start<matched.length)results.append(more);savedHistory?.restore();}
