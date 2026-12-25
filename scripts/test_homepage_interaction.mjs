@@ -1428,11 +1428,26 @@ async function localizedSupportPages(browser,engine){
  const {context,page,timing}=await open(browser,{width:960,persistTheme:true});
  async function toolButton(selector){
   const button=page.locator(selector);
-  if(!await button.isVisible())await page.locator('.reader-site-menu summary').click();
+  // CSS changes at the breakpoint before the matchMedia callback can move
+  // the single control rail. During that frame both the desktop button and
+  // the compact menu can be hidden. Wait for the actual responsive mount,
+  // not an instantaneous isVisible() branch that may target the wrong menu.
+  const compact=page.viewportSize().width<=760;
+  const entry=await page.waitForFunction(({selector,compact})=>{
+   const button=document.querySelector(selector),menu=document.querySelector('.reader-site-menu');
+   if(!button)return false;
+   if(!menu)return 'direct'; // the sign-in page has standalone controls
+   const mobile=matchMedia('(max-width:760px)').matches;
+   if(mobile!==compact||menu.contains(button)!==mobile)return false;
+   return mobile&&!menu.open?'menu':'direct';
+  },{selector,compact},{timeout:5000});
+  try{if(await entry.jsonValue()==='menu')await page.locator('.reader-site-menu summary').click();}
+  finally{await entry.dispose();}
   await button.click();
   const menu=page.locator('.reader-site-menu[open] summary');
   if(await menu.isVisible())await menu.click();
  }
+
  try{
   await page.goto(base+'/about.html',{waitUntil:'domcontentloaded'});
   for(const width of [320,390,1280]){

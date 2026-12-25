@@ -139,16 +139,24 @@ async function run(){
      await page.waitForFunction(id=>{
        const s=document.querySelector('.saved-actions-sheet[open]'),trigger=document.querySelector('.njw-saved-row[data-id="'+id+'"] .njw-actions-trigger');
        if(!s||!trigger)return false;
+       // The media-query layout may settle before the resize event's menu
+       // reflow. Require correct geometry, semantics and hit targets in
+       // the same observed frame, not a box followed by a separate RPC.
+       const mobile=matchMedia('(max-width:760px)').matches;
+       const history=[...s.querySelectorAll('button')].filter(n=>/Role history|同岗历史/.test(n.textContent));
+       const hit=node=>{
+         if(!node)return false;
+         const b=node.getBoundingClientRect();
+         return b.width>0&&b.height>0&&node.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+       };
+       if(history.length!==(mobile?1:0)||!hit(s.querySelector('.njw-follow-up'))||(mobile&&!hit(history[0])))return false;
        const b=s.getBoundingClientRect(),r=trigger.getBoundingClientRect(),near=(a,b)=>Math.abs(a-b)<=1;
-       if(matchMedia('(max-width:760px)').matches)return near(b.left,0)&&near(b.right,document.documentElement.clientWidth)&&near(b.bottom,innerHeight);
+       if(mobile)return near(b.left,0)&&near(b.right,document.documentElement.clientWidth)&&near(b.bottom,innerHeight);
        const y=r.bottom+s.offsetHeight+8>innerHeight?r.top-s.offsetHeight-4:r.bottom+4;
        const top=Math.max(8,Math.min(y,innerHeight-s.offsetHeight-8));
        // A stable scrollbar gutter can offset the fixed containing block.
        return near(parseFloat(getComputedStyle(s).left),Math.max(8,r.right-s.offsetWidth))&&near(b.top,top)&&b.bottom<=innerHeight;
      },roleID(1));
-     const accessible=await sheet.locator('.njw-follow-up').evaluate(el=>{const b=el.getBoundingClientRect();return el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))});
-     assert.ok(accessible,'Follow-up remains reachable in the positioned sheet');
-     assert.equal(await sheet.locator('button').filter({hasText:/Role history|同岗历史/}).count(),await page.evaluate(()=>matchMedia('(max-width:760px)').matches)?1:0);
    }
    await checkSheetPosition();
    if(!zh&&!dark&&(width===390||width===1440)){
@@ -156,7 +164,17 @@ async function run(){
      await page.setViewportSize(other);await checkSheetPosition();
      await page.setViewportSize(original);await checkSheetPosition();
    }
-   await page.keyboard.press('Escape');
+   if(width===390&&!zh&&!dark){
+     // After portrait → landscape → portrait, activate rather than merely
+     // count the restored menu entry. It must open this exact saved record.
+     await sheet.getByRole('button',{name:/Role history|同岗历史/}).click();
+     const historyModal=one('dialog.njw-modal.job-action-sheet[open]');
+     await historyModal.locator('.job-history-item').first().waitFor();
+     assert.equal(await historyModal.locator('.job-history-item').count(),2);
+     assert.equal(await historyModal.locator('.job-history-item[aria-current=true]').getAttribute('data-history-id'),roleID(1));
+     await historyModal.locator('.njw-close').click();
+     await historyModal.waitFor({state:'hidden'});
+   }else await page.keyboard.press('Escape');
    await filters();await bounds();await shot('01-filters');await select('market','HK');await select('status','expired');assert.match(await one('.njw-saved-filter-sheet footer .njw-primary').textContent(),/1/);await count(7);
    // Dismissing a draft leaves applied results unchanged.
    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.njw-saved-filter-sheet')?.open);await count(7);
