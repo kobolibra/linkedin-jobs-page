@@ -1197,7 +1197,7 @@ body:has(.njw-company-line) #coPanel .njw-firm-recent b{color:inherit}
  #jobs .job.is-favorite .job-more-mobile:before{content:"";width:11px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
  #my-jobs .job .njw-actions-trigger:after{content:"";position:absolute;inset:-9px -5px}
 }
-.saved-actions-sheet{position:fixed;inset:auto;margin:0;padding:6px;min-width:215px;background:var(--surface);color:var(--h-ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 25px #152d471c}
+.saved-actions-sheet{position:fixed;inset:var(--saved-menu-top,auto) auto auto var(--saved-menu-left,auto);margin:0;padding:6px;min-width:215px;background:var(--surface);color:var(--h-ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 25px #152d471c}
 .saved-actions-sheet::backdrop{background:transparent}
 .saved-actions-sheet :is(a,button){display:block;box-sizing:border-box;width:100%;padding:12px;text-align:left;border:0;background:none;color:inherit;font:550 14px/1.4 var(--sans);text-decoration:none;cursor:pointer}
 .saved-actions-sheet :is(button,a):hover{background:var(--surface-2)}
@@ -1205,7 +1205,7 @@ body:has(.njw-company-line) #coPanel .njw-firm-recent b{color:inherit}
 [data-theme=dark] .saved-actions-sheet .njw-star{color:#ffadaa}
 .saved-action-info{display:none}
 @media(max-width:760px){
- .saved-actions-sheet{inset:auto 0 0!important;width:100%;max-width:100%;box-sizing:border-box;padding:12px 18px max(18px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+ .saved-actions-sheet{inset:auto 0 0;width:100%;max-width:100%;box-sizing:border-box;padding:12px 18px max(18px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
  .saved-actions-sheet::backdrop{background:#152d4755}
  .saved-action-info{display:block}
  .saved-action-info strong,.saved-action-info span{display:block;padding:4px 12px;font:600 16px/1.45 var(--sans)}

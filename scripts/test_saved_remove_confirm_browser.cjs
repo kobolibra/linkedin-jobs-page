@@ -34,12 +34,24 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
    let origin;
    if(width>720){
      await card.hover();origin=card.locator('.star');
-     const block=await card.locator('.ban').boundingBox(),star=await origin.boundingBox();
-     const gap=block.x-star.x-star.width;
-     assert.ok(Math.abs(gap-6)<1,'Keep the original save then block spacing');
-     const glass=await card.locator('.job-actions').evaluate(el=>{const css=getComputedStyle(el);return css.backdropFilter||css.webkitBackdropFilter});
-     assert.match(glass,/blur\(14px\)/);
-     assert.ok(Math.abs(block.y+block.height/2-star.y-star.height/2)<=1);
+     // The first hover can coincide with scroll-gutter and account layout
+     // changes. Wait for the capsule to appear, then read both buttons in
+     // one browser frame rather than across separate boundingBox RPCs.
+     await page.waitForFunction(id=>{
+      const actions=document.querySelector('#jobs .job[data-id="'+id+'"] .job-actions');
+      return actions&&getComputedStyle(actions).opacity==='1';
+     },id);
+     const geometry=await card.evaluate(el=>{
+      const block=el.querySelector('.ban'),star=el.querySelector('.star');
+      const b=block.getBoundingClientRect(),s=star.getBoundingClientRect(),css=getComputedStyle(el.querySelector('.job-actions'));
+      const hits=(button,r)=>r.width>0&&r.height>0&&button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+      return {gap:b.left-s.right,alignment:Math.abs(b.y+b.height/2-s.y-s.height/2),
+       glass:css.backdropFilter||css.webkitBackdropFilter,interactable:hits(block,b)&&hits(star,s)};
+     });
+     assert.ok(Math.abs(geometry.gap-6)<1,'Keep the original save then block spacing: '+JSON.stringify(geometry));
+     assert.match(geometry.glass,/blur\(14px\)/);
+     assert.ok(geometry.alignment<=1,'Keep both action centers aligned: '+JSON.stringify(geometry));
+     assert.equal(geometry.interactable,true,'Both original hover controls remain reachable');
    }
    else{assert.equal(await card.locator('.job-more-mobile').isVisible(),false);await card.locator('.job-title').press('Shift+F10');await sheet.waitFor();origin=sheet.locator('[data-action=favorite]');}
    await origin.click();await assertSaved(true);assert.equal(await confirmation.count(),0,'first save needs no confirmation');await page.waitForFunction(el=>el.getAttribute('aria-pressed')==='true',await origin.elementHandle());

@@ -20,8 +20,8 @@ const out=resolve(root,'artifacts/homepage-interaction');mkdirSync(out,{recursiv
 const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
 const evidence=[];
 
-async function open(browser,{width,theme='light',touch=false,reducedMotion='no-preference',jobIndex=index,fragment='',persistTheme=false}){
- const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,colorScheme:theme,locale:'zh-CN',timezoneId:'Asia/Shanghai',hasTouch:touch,isMobile:touch&&width<=720,reducedMotion});
+async function open(browser,{width,height=900,theme='light',touch=false,reducedMotion='no-preference',jobIndex=index,fragment='',persistTheme=false}){
+ const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,colorScheme:theme,locale:'zh-CN',timezoneId:'Asia/Shanghai',hasTouch:touch,isMobile:touch&&width<=720,reducedMotion});
  await context.addInitScript(({theme,persistTheme})=>{try{
   if(!persistTheme||!localStorage.getItem('theme'))localStorage.setItem('theme',theme);
  }catch{}},{theme,persistTheme});
@@ -682,6 +682,49 @@ async function checkRoleAnalysisGrid(page,brief,engine,width){
 }
 
 
+// The date shares the time column with the age on a pointer device. Touch
+// landscape keeps both the closing date and the capsule visible side by side.
+async function checkClosedActions(page,engine,hasHover){
+ const row=page.locator('#jobs .job.expired[data-id="ln:4444304388"]');
+ // Account initialization may replace this row. Do not hold a stale DOM node
+ // while waiting for scrolling; every subsequent read resolves its stable ID.
+ await row.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+ await waitScrollRest(page);
+ assert.equal(await page.evaluate(()=>matchMedia('(hover:hover)').matches),hasHover);
+ const sample=async state=>{
+  await settle(page);
+  await row.evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{}))));
+  const s=await row.evaluate(el=>{
+   const node=sel=>el.querySelector(sel),box=sel=>node(sel).getBoundingClientRect();
+   const holder=node('.job-meta-end .status-expired-company'),stamp=node('.job-meta-end .closed-date');
+   const date=stamp.getBoundingClientRect(),actions=box('.job-actions'),age=box('.job-status .age'),rail=box('.job-status');
+   const hit=sel=>{const button=node(sel),r=button.getBoundingClientRect();return button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};
+   return {text:stamp.innerText,dateX:date.x,dateRight:date.right,dateWidth:date.width,dateHeight:date.height,
+    dateOpacity:+getComputedStyle(holder).opacity,actionOpacity:+getComputedStyle(node('.job-actions')).opacity,
+    actionLeft:actions.left,actionRight:actions.right,railRight:rail.right,ageCenter:(age.left+age.right)/2,
+    buttonsReachable:hit('.job-actions .star')&&hit('.job-actions .ban')};
+  });
+  const label=engine+' '+(hasHover?'mouse':'touch')+' '+state+': '+JSON.stringify(s);
+  const showingActions=!hasHover||state==='hover'||state==='keyboard';
+  assert.equal(s.text,'12 Dec',label);assert.ok(s.dateWidth>0&&s.dateHeight>0,label);
+  assert.equal(s.dateOpacity,hasHover&&showingActions?0:1,label);
+  assert.equal(s.actionOpacity,showingActions?1:0,label);
+  assert.equal(s.buttonsReachable,showingActions,label);
+  assert.ok(Math.abs(s.actionRight-s.railRight)<1,label);
+  if(hasHover)assert.ok(Math.abs(s.dateX+s.dateWidth/2-s.ageCenter)<1,label);
+  else assert.ok(s.actionLeft-s.dateRight>=0&&s.actionLeft-s.dateRight<=12,label);
+  return s.dateX;
+ };
+ await page.mouse.move(0,0);await page.evaluate(()=>document.activeElement?.blur?.());
+ const atRest=await sample('rest');
+ await row.hover();assert.ok(Math.abs(await sample('hover')-atRest)<1,'the closing date does not shift');
+ await page.mouse.move(0,0);
+ await row.locator('.job-actions .star').focus();await page.keyboard.press('Tab');
+ assert.ok(await row.locator('.job-actions .ban').evaluate(el=>el===document.activeElement),'keyboard reaches the block action');
+ assert.ok(Math.abs(await sample('keyboard')-atRest)<1,'keyboard focus does not move the date');
+ await row.locator('.job-actions .ban').blur();await sample('restored');
+}
+
 async function mobileDisclosure(browser,engine){
  const width=390;
  const jobs=['Shanghai','Hangzhou-Shaoxing Metropolitan Area','Beijing'].map((city,i)=>({
@@ -812,16 +855,11 @@ async function mobileDisclosure(browser,engine){
   await page.setViewportSize({width:844,height:390});
   await settle(page);
   await card.locator('details summary').waitFor();
-  const closedRow=page.locator('.job.expired').first();
-  await closedRow.hover();
-  const dateCheck=await closedRow.evaluate(el=>{
-   const stamp=el.querySelector('.job-meta-end .closed-date');
-   const right=el.querySelector('.job-status .tag').getBoundingClientRect().right;
-   const actions=el.querySelector('.job-actions').getBoundingClientRect();
-   const date=stamp.getBoundingClientRect();
-   return stamp.innerText==='12 Dec'&&Math.abs(date.right-right)<1&&actions.right<=date.left;
-  });
-  assert.ok(dateCheck,'hover actions leave the closing date readable and right-aligned');
+  await checkClosedActions(page,engine,false);
+  const mouse=await open(browser,{fragment:'#roles',width:844,height:390,reducedMotion:'reduce',jobIndex:{...index,jobs}});
+  try{
+   await checkClosedActions(mouse.page,engine,true);assert.deepEqual(mouse.errors,[]);
+  }finally{await mouse.context.close()}
   await page.setViewportSize({width,height:844});
   await toggle.waitFor();
   await toggle.tap();await body.waitFor();
@@ -1390,11 +1428,26 @@ async function localizedSupportPages(browser,engine){
  const {context,page,timing}=await open(browser,{width:960,persistTheme:true});
  async function toolButton(selector){
   const button=page.locator(selector);
-  if(!await button.isVisible())await page.locator('.reader-site-menu summary').click();
+  // CSS changes at the breakpoint before the matchMedia callback can move
+  // the single control rail. During that frame both the desktop button and
+  // the compact menu can be hidden. Wait for the actual responsive mount,
+  // not an instantaneous isVisible() branch that may target the wrong menu.
+  const compact=page.viewportSize().width<=760;
+  const entry=await page.waitForFunction(({selector,compact})=>{
+   const button=document.querySelector(selector),menu=document.querySelector('.reader-site-menu');
+   if(!button)return false;
+   if(!menu)return 'direct'; // the sign-in page has standalone controls
+   const mobile=matchMedia('(max-width:760px)').matches;
+   if(mobile!==compact||menu.contains(button)!==mobile)return false;
+   return mobile&&!menu.open?'menu':'direct';
+  },{selector,compact},{timeout:5000});
+  try{if(await entry.jsonValue()==='menu')await page.locator('.reader-site-menu summary').click();}
+  finally{await entry.dispose();}
   await button.click();
   const menu=page.locator('.reader-site-menu[open] summary');
   if(await menu.isVisible())await menu.click();
  }
+
  try{
   await page.goto(base+'/about.html',{waitUntil:'domcontentloaded'});
   for(const width of [320,390,1280]){

@@ -50,6 +50,7 @@ async function run(){
    });
    await page.addInitScript(({zh,dark})=>{localStorage.setItem('nj-language',zh?'zh':'en');localStorage.setItem('theme',dark?'dark':'light')},{zh,dark});
    await page.goto('http://localhost/#my-jobs');await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.AccountPreferences&&!!window.JobApplications?.workspaceSummary);
+   await page.locator('#my-jobs[data-tab="saved"] .njw-saved-search-field input').waitFor(); // cold #my-jobs must still mount
    await page.evaluate(ids=>{for(const id of ids)AccountPreferences.toggleFavorite(id);AccountPreferences.set('blocked',JSON.stringify(['BlackRock']));window.dispatchEvent(new Event('njw-open-my-jobs'));},favorites);
    const one=s=>page.locator(s).first(),rows=()=>page.locator('.njw-saved-row'),row=i=>page.locator('.njw-saved-row[data-id="'+roleID(i)+'"]');
    const shot=async name=>{await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:path.join(output,[engine,width,zh?'zh':'en',dark?'dark':'light',name].join('-')+'.png'),animations:'disabled'});};
@@ -133,7 +134,47 @@ async function run(){
    assert.equal(await page.locator('.saved-actions-sheet button').filter({hasText:/Role history|同岗历史/}).count(),compact?1:0);
    assert.equal(await one('.saved-actions-sheet .saved-stage-action').isVisible(),compact);
    assert.equal(await one('.saved-actions-sheet .saved-action-info span').isVisible(),compact);
-   await page.keyboard.press('Escape');
+   const sheet=one('.saved-actions-sheet[open]');
+   async function checkSheetPosition(){
+     await page.waitForFunction(id=>{
+       const s=document.querySelector('.saved-actions-sheet[open]'),trigger=document.querySelector('.njw-saved-row[data-id="'+id+'"] .njw-actions-trigger');
+       if(!s||!trigger)return false;
+       // The media-query layout may settle before the resize event's menu
+       // reflow. Require correct geometry, semantics and hit targets in
+       // the same observed frame, not a box followed by a separate RPC.
+       const mobile=matchMedia('(max-width:760px)').matches;
+       const history=[...s.querySelectorAll('button')].filter(n=>/Role history|同岗历史/.test(n.textContent));
+       const hit=node=>{
+         if(!node)return false;
+         const b=node.getBoundingClientRect();
+         return b.width>0&&b.height>0&&node.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+       };
+       if(history.length!==(mobile?1:0)||!hit(s.querySelector('.njw-follow-up'))||(mobile&&!hit(history[0])))return false;
+       const b=s.getBoundingClientRect(),r=trigger.getBoundingClientRect(),near=(a,b)=>Math.abs(a-b)<=1;
+       if(mobile)return near(b.left,0)&&near(b.right,document.documentElement.clientWidth)&&near(b.bottom,innerHeight);
+       const y=r.bottom+s.offsetHeight+8>innerHeight?r.top-s.offsetHeight-4:r.bottom+4;
+       const top=Math.max(8,Math.min(y,innerHeight-s.offsetHeight-8));
+       // A stable scrollbar gutter can offset the fixed containing block.
+       return near(parseFloat(getComputedStyle(s).left),Math.max(8,r.right-s.offsetWidth))&&near(b.top,top)&&b.bottom<=innerHeight;
+     },roleID(1));
+   }
+   await checkSheetPosition();
+   if(!zh&&!dark&&(width===390||width===1440)){
+     const original=page.viewportSize(),other=width===390?{width:844,height:390}:{width:390,height:844};
+     await page.setViewportSize(other);await checkSheetPosition();
+     await page.setViewportSize(original);await checkSheetPosition();
+   }
+   if(width===390&&!zh&&!dark){
+     // After portrait → landscape → portrait, activate rather than merely
+     // count the restored menu entry. It must open this exact saved record.
+     await sheet.getByRole('button',{name:/Role history|同岗历史/}).click();
+     const historyModal=one('dialog.njw-modal.job-action-sheet[open]');
+     await historyModal.locator('.job-history-item').first().waitFor();
+     assert.equal(await historyModal.locator('.job-history-item').count(),2);
+     assert.equal(await historyModal.locator('.job-history-item[aria-current=true]').getAttribute('data-history-id'),roleID(1));
+     await historyModal.locator('.njw-close').click();
+     await historyModal.waitFor({state:'hidden'});
+   }else await page.keyboard.press('Escape');
    await filters();await bounds();await shot('01-filters');await select('market','HK');await select('status','expired');assert.match(await one('.njw-saved-filter-sheet footer .njw-primary').textContent(),/1/);await count(7);
    // Dismissing a draft leaves applied results unchanged.
    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.njw-saved-filter-sheet')?.open);await count(7);
@@ -150,8 +191,24 @@ async function run(){
        await one('.njw-reader[open] .job-jd-text[data-loaded="true"]').waitFor();
        assert.equal(await one('.njw-reader .njw-document').getAttribute('data-id'),roleID(i));assert.match(await one('.njw-reader .job-jd-text').textContent(),new RegExp(roles[i].title));
        if(i===0)await shot('04-jd');
-       if(i===2)await page.keyboard.press('Escape');else if(i===4)await page.goBack();else await one('.njw-reader .njw-close').click();await page.waitForFunction(()=>!document.querySelector('.njw-reader')?.open);
+       if(i===2)await page.keyboard.press('Escape');else if(i===4)await page.goBack();else await one('.njw-reader .njw-close').click();
+       await page.waitForFunction(()=>!document.querySelector('.njw-reader')?.open&&location.hash==='#my-jobs'&&!history.state?.njwReader);
        await page.waitForFunction(id=>document.activeElement?.closest('.njw-saved-row')?.dataset.id===id,roleID(i));
+       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+       assert.equal(await jd.evaluate(el=>el===document.activeElement),true,'Reader focus must remain on its JD trigger after returning to Saved');
+       if(i===0){
+         // A real same-destination traversal must not rebuild the already mounted
+         // Saved workspace. WebKit can deliver a reader's route notification
+         // after focus has returned, which previously detached the trigger.
+         const originalTrigger=await jd.elementHandle();
+         await page.evaluate(()=>history.pushState(history.state,'',location.href));
+         await page.goBack();
+         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+         // Unlike returning from a dialog, a plain browser Back may clear
+         // focus natively. What the router must not do is detach the trigger.
+         assert.equal(await originalTrigger.evaluate(el=>el.isConnected),true,'Same-route Back must not recreate the Saved list');
+         await originalTrigger.dispose();
+       }
        assert.ok(Math.abs(await page.evaluate(()=>scrollY)-before)<3);assert.equal(await page.evaluate(()=>document.body.dataset.njwRoute),'my-jobs');
        assert.equal(await row(i).locator('.njw-saved-jd-content').count(),0);
      }
@@ -166,6 +223,11 @@ async function run(){
    // Reset on sheet is a draft until applied; native radio accessibility works with keyboard.
    await filters();await select('market','SG');await select('status','active');await one('.njw-saved-filter-sheet footer .njw-text').click();assert.equal(await one('.njw-saved-filter-sheet [data-market="all"] input').isChecked(),true);assert.equal(await one('.njw-saved-filter-sheet [data-status="all"] input').isChecked(),true);await applyFilter();await count(7);
    assert.deepEqual((await page.evaluate(()=>AccountPreferences.snapshot().favs)).sort(),favorites.slice().sort());assert.deepEqual(errors,[]);
+   await page.locator('.njw-destinations a[href="#roles"]').click();
+   await page.waitForFunction(()=>document.body.dataset.njwRoute==='roles');
+   await page.goBack();
+   await page.waitForFunction(()=>document.body.dataset.njwRoute==='my-jobs'&&!document.querySelector('.njw-reader[open]'));
+   await count(7);
    console.log('Saved filter packed UI passed',engine,width,zh?'ZH':'EN',dark?'dark':'light');
    await page.close();
  }
