@@ -328,7 +328,6 @@
  #marketCharts .ac-col-market{padding:0 0 0 36px;border-left:1px solid var(--h-rule);border-top:0;display:block;--mw-seam:1px;--mw-map-ground:var(--surface)}
  #marketCharts .mw-topline{align-items:center;gap:12px;flex-wrap:nowrap;margin:0 0 19px}
  #marketCharts .mw-topline h3{flex:1 1 auto}
- #marketCharts .mw-method{display:none;appearance:none;background:none;border:0;color:var(--h-market-porcelain-data);font:600 13px var(--sans);cursor:pointer;min-height:44px}
  #marketCharts :is(.mw-tabs,.top50-tabs,#marketWidthPeriods,.rank-view-options,.cn-map-view-tabs){display:flex;align-items:center;gap:2px;flex:none;width:max-content;height:36px;padding:3px;border:0;border-radius:6px;background:color-mix(in srgb,var(--h-ink) 5%,var(--surface))}
  #marketCharts :is(.mw-tab,.top50-tab,#marketWidthPeriods button,.rank-view-options button,.cn-map-view-tabs button){appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:30px;height:30px;min-width:37px;padding:0 10px;margin:0;border:0;border-radius:4px;box-shadow:none;background:none;color:var(--h-muted);font:550 12px/1.3 var(--sans);letter-spacing:0;cursor:pointer;white-space:nowrap}
  #marketCharts :is(.mw-tab.active,.top50-tab.active,#marketWidthPeriods button[aria-pressed=true],.rank-view-options button[aria-pressed=true],.cn-map-view-tabs button[aria-pressed=true]){color:var(--h-market-porcelain-data);background:var(--h-control-active);box-shadow:0 1px 4px rgba(19,41,68,.13);font-weight:600}
@@ -453,7 +452,6 @@
   #marketCharts .ac-col-market{border:0;border-top:1px solid var(--h-rule);padding:17px 0 0;margin-top:20px;position:relative}
   #marketCharts .mw-topline{display:block;margin:0 0 10px}
   #marketCharts .mw-topline h3{margin-bottom:11px}
-  #marketCharts .mw-method{display:block;position:absolute;top:73px;right:0}
   #marketCharts :is(.mw-tabs,.top50-tabs,#marketWidthPeriods,.rank-view-options,.cn-map-view-tabs){height:44px;padding:3px}
   #marketCharts :is(.mw-tab,.top50-tab,#marketWidthPeriods button,.rank-view-options button,.cn-map-view-tabs button){min-height:38px;height:38px;min-width:37px;padding:0 9px;font-size:12px}
   #marketCharts .mw-nav{height:42px;width:28px}
@@ -505,7 +503,6 @@
   #marketCharts :is(.mw-tab,.top50-tab,#marketWidthPeriods button,.rank-view-options button,.cn-map-view-tabs button){min-width:33px;padding-inline:6px}
   #marketCharts .mw-nav{width:23px}
   #marketCharts .mw-date-nav output{font-size:11px}
-  #marketCharts .mw-method{font-size:12px}
   #marketCharts .mw-map-layout{height:245px}
  }
 }
@@ -522,13 +519,11 @@
  @media(max-width:720px){
   #marketCharts #dist{max-width:none;margin-top:18px}
   #marketCharts #marketWidthLedger:not([open]){display:none}
-  #marketCharts .mw-method{top:auto;bottom:auto;right:0;transform:none;margin-top:0}
   #marketCharts .ac-col-market{display:grid;grid-template-columns:minmax(0,1fr) auto}
   #marketCharts .ac-col-market>*{grid-column:1/-1}
   #marketCharts .mw-topline{grid-column:1/-1;display:grid;grid-template-columns:1fr auto}
   #marketCharts .mw-topline h3{grid-column:1/-1}
   #marketCharts .mw-topline .mw-tabs{grid-column:1}
-  #marketCharts .mw-method{grid-column:2;grid-row:1;position:relative;align-self:end;margin-bottom:10px}
   #marketCharts .top50-short-dek{margin-bottom:13px}
   #marketCharts .rank-ledger th[data-key=total] button{display:none}
   #marketCharts .rank-mobile-sort-label{display:block;white-space:nowrap;font:550 12px var(--sans);color:var(--h-muted)}
@@ -544,7 +539,6 @@
   #marketCharts .mw-topline{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 44px;column-gap:10px;row-gap:0}
   #marketCharts .mw-topline h3{grid-column:1/-1;grid-row:1}
   #marketCharts #marketWidthRegions{grid-column:1;grid-row:2}
-  #marketCharts .mw-method{grid-column:2;grid-row:2;position:static;align-self:center;margin:0;min-height:44px;padding:0}
  }
 }
 @layer components{

@@ -850,7 +850,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   --desk-switch-off:#75808c;--desk-switch-knob:#f3eee4;--desk-switch-rim:rgba(0,0,0,.25);
 }
 /* Job search. Results on the left, actions on the right. */
-#roles{
+:is(#roles,#saved-roles){
   --control-height:36px;--control-radius:9px;
   --filter-face:var(--surface);
   --region-on-ink:#fff;
@@ -869,7 +869,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 .desk-context{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--h-muted);font:400 12px/1.5 var(--sans)}
 .desk-context::before{content:"";border-left:1px solid var(--h-rule);margin-right:14px}
 .desk-heading .count{display:inline-flex;align-items:center;width:auto;margin-left:auto;color:var(--h-body);font:500 12.5px/1.4 var(--sans)}
-#roles .active-only-toggle{
+:is(#roles,#saved-roles) .active-only-toggle{
   display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0;
   border:0;border-radius:var(--control-radius);background:transparent;
   font:550 12.5px/1.4 var(--sans);color:var(--h-body);white-space:nowrap;cursor:pointer
@@ -883,75 +883,75 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   content:"";width:11px;height:11px;border-radius:50%;background:var(--desk-switch-knob);
   box-shadow:0 1px 2px var(--desk-switch-rim)
 }
-#roles .active-only-toggle[aria-pressed="true"]{color:var(--desk-choice-ink)}
+:is(#roles,#saved-roles) .active-only-toggle[aria-pressed="true"]{color:var(--desk-choice-ink)}
 .active-only-toggle[aria-pressed="true"] .active-track{background:var(--desk-choice-ink)}
 .active-only-toggle[aria-pressed="true"] .active-track::before{transform:translateX(11px);background:var(--nj-on-action)}
 @media(prefers-reduced-motion:no-preference){
   .active-track::before{transition:transform .14s ease-out}
 }
 @media(hover:hover){
-  #roles .active-only-toggle:not([aria-pressed="true"]):hover{color:var(--h-ink)}
+  :is(#roles,#saved-roles) .active-only-toggle:not([aria-pressed="true"]):hover{color:var(--h-ink)}
 }
 .desk-quick{display:contents}
 #clearFilters{min-height:32px;white-space:nowrap}
-#roles .blocked-bar.show{margin-top:0;padding-right:0}
+:is(#roles,#saved-roles) .blocked-bar.show{margin-top:0;padding-right:0}
 /* One surface and optical baseline for the entire set of filters. */
-[data-theme="dark"] #roles{
+[data-theme="dark"] :is(#roles,#saved-roles){
   --region-on-ink:var(--bg)
 }
-#roles :is(.search input,select.ctrl,.segmented,.pill,.kw-form input){
+:is(#roles,#saved-roles) :is(.search input,select.ctrl,.segmented,.pill,.kw-form input){
   box-sizing:border-box;height:var(--control-height);border:0;border-radius:var(--control-radius);
   background-color:var(--filter-face);color:var(--h-body);box-shadow:none;
   -webkit-backdrop-filter:none;backdrop-filter:none
 }
-#roles .search input{padding:0 34px;color:var(--h-ink);font-size:13px}
-#roles .search input::placeholder{color:var(--h-muted);opacity:1}
+:is(#roles,#saved-roles) .search input{padding:0 34px;color:var(--h-ink);font-size:13px}
+:is(#roles,#saved-roles) .search input::placeholder{color:var(--h-muted);opacity:1}
 #search::-webkit-search-cancel-button{cursor:pointer}
-#roles .search .s-ic{left:11px;color:var(--h-muted);width:15px;height:15px}
-#roles .search .s-key{
+:is(#roles,#saved-roles) .search .s-ic{left:11px;color:var(--h-muted);width:15px;height:15px}
+:is(#roles,#saved-roles) .search .s-key{
   display:grid;place-items:center;right:9px;width:18px;height:19px;padding:0;
   border:0;border-radius:5px;background:var(--h-control);color:var(--h-muted);font:500 11px/1 var(--mono)
 }
-#roles .search:focus-within .s-key,#roles #search:not(:placeholder-shown) + .s-key{display:none}
-#roles .search:focus-within .s-ic{color:var(--desk-focus)}
-#roles .search input:not(:placeholder-shown){padding-right:10px}
-#roles select.ctrl{background-image:var(--caret);background-position:right 9px center;background-size:12px;background-repeat:no-repeat;font-weight:500}
-#roles .comp-group.filtering select.ctrl{background-image:none}
-#roles .segmented{padding:4px;gap:2px;align-items:center}
-#roles .seg,#roles .city-filter{height:100%;border-radius:6px;color:var(--h-body);font-weight:500}
-#roles .seg{min-width:36px;font-variant-numeric:tabular-nums}
-#roles .city-filter.is-default{
+:is(#roles,#saved-roles) .search:focus-within .s-key,:is(#roles,#saved-roles) :is(#search,#saved-search):not(:placeholder-shown) + .s-key{display:none}
+:is(#roles,#saved-roles) .search:focus-within .s-ic{color:var(--desk-focus)}
+:is(#roles,#saved-roles) .search input:not(:placeholder-shown){padding-right:10px}
+:is(#roles,#saved-roles) select.ctrl{background-image:var(--caret);background-position:right 9px center;background-size:12px;background-repeat:no-repeat;font-weight:500}
+:is(#roles,#saved-roles) .comp-group.filtering select.ctrl{background-image:none}
+:is(#roles,#saved-roles) .segmented{padding:4px;gap:2px;align-items:center}
+:is(#roles,#saved-roles) .seg,:is(#roles,#saved-roles) .city-filter{height:100%;border-radius:6px;color:var(--h-body);font-weight:500}
+:is(#roles,#saved-roles) .seg{min-width:36px;font-variant-numeric:tabular-nums}
+:is(#roles,#saved-roles) .city-filter.is-default{
   color:var(--h-body);font-weight:500;background-color:transparent;
   border:0;box-shadow:none;padding-left:10px
 }
-#roles .toolbar-inner .pill{
+:is(#roles,#saved-roles) .toolbar-inner .pill{
   justify-content:center;gap:5px;padding-inline:10px;font-weight:500;
   font-variant-numeric:tabular-nums;white-space:nowrap
 }
-#roles .pill svg{width:14px;height:14px;flex:none}
+:is(#roles,#saved-roles) .pill svg{width:14px;height:14px;flex:none}
 @media(hover:hover){
-  #roles :is(.seg:not(.active),.city-filter.is-default):enabled:hover{background-color:var(--h-control);color:var(--h-ink)}
-  #roles :is(.pill,select.ctrl):enabled:hover{background-color:var(--h-control);color:var(--h-ink)}
+  :is(#roles,#saved-roles) :is(.seg:not(.active),.city-filter.is-default):enabled:hover{background-color:var(--h-control);color:var(--h-ink)}
+  :is(#roles,#saved-roles) :is(.pill,select.ctrl):enabled:hover{background-color:var(--h-control);color:var(--h-ink)}
 }
-#roles .toolbar-inner :is(.pill.active,.pill[aria-pressed="true"],.pill[aria-expanded="true"],select.ctrl.on){
+:is(#roles,#saved-roles) .toolbar-inner :is(.pill.active,.pill[aria-pressed="true"],.pill[aria-expanded="true"],select.ctrl.on){
   background-color:var(--desk-choice);color:var(--desk-choice-ink);font-weight:650;
   border:0;box-shadow:none;transition:none
 }
-#roles #regions .seg[data-region="CN"]{--region-on:var(--cn)}
-#roles #regions .seg[data-region="HK"]{--region-on:var(--hk)}
-#roles #regions .seg[data-region="SG"]{--region-on:var(--sg)}
-#roles #regions .seg:is(.active,[aria-selected="true"]){
+:is(#roles,#saved-roles) :is(#regions,#saved-regions) .seg[data-region="CN"]{--region-on:var(--cn)}
+:is(#roles,#saved-roles) :is(#regions,#saved-regions) .seg[data-region="HK"]{--region-on:var(--hk)}
+:is(#roles,#saved-roles) :is(#regions,#saved-regions) .seg[data-region="SG"]{--region-on:var(--sg)}
+:is(#roles,#saved-roles) :is(#regions,#saved-regions) .seg:is(.active,[aria-selected="true"]){
   background:var(--region-on);color:var(--region-on-ink);font-weight:650;
   border:0;box-shadow:none;transition:none
 }
-#roles #regions .seg[data-region="all"]{--region-on:var(--nj-action);--region-on-ink:var(--nj-on-action)}
-#roles #regions .city-filter.on{
+:is(#roles,#saved-roles) :is(#regions,#saved-regions) .seg[data-region="all"]{--region-on:var(--nj-action);--region-on-ink:var(--nj-on-action)}
+:is(#roles,#saved-roles) :is(#regions,#saved-regions) .city-filter.on{
   color:var(--r-cn-ink);background-color:var(--cn-bg);border:0;box-shadow:none;font-weight:650
 }
-#roles :is(.pill,.seg,select,input):disabled{cursor:not-allowed;color:var(--h-muted)}
-#roles .pill.active .star-ic{fill:currentColor}
-#roles :is(input,select,button):focus-visible{outline:2px solid var(--desk-focus);outline-offset:2px;box-shadow:none}
-#roles :is(.search input,.kw-form input):focus{
+:is(#roles,#saved-roles) :is(.pill,.seg,select,input):disabled{cursor:not-allowed;color:var(--h-muted)}
+:is(#roles,#saved-roles) .pill.active .star-ic{fill:currentColor}
+:is(#roles,#saved-roles) :is(input,select,button):focus-visible{outline:2px solid var(--desk-focus);outline-offset:2px;box-shadow:none}
+:is(#roles,#saved-roles) :is(.search input,.kw-form input):focus{
   outline:2px solid var(--desk-focus);outline-offset:2px;box-shadow:none
 }
 /* Dec 16 title and date hierarchy. Supporting text stays neutral in daylight. */
@@ -1054,55 +1054,55 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 [data-auth-state=guest] #empty.show{padding:24px 0 48px}
 .empty-reset:not([hidden]){padding:10px 16px;margin-top:16px;font:600 13px var(--sans);background:var(--nj-action);color:var(--nj-on-action);border:0;border-radius:6px;cursor:pointer}
 @media(min-width:1140px){
-  #roles .toolbar-inner{display:grid;grid-template-columns:minmax(0,1fr) max-content 124px 160px;grid-auto-columns:max-content;grid-auto-flow:column;column-gap:8px}
-  #roles .toolbar-inner .pill{padding-inline:9px}
-  #roles #age{width:100%;max-width:none;min-width:0}
-  #roles .comp-group{max-width:none}
-  #roles .search{width:100%;min-width:0}
-  #roles .city-filter.on{min-width:86px;width:86px;max-width:86px;flex-basis:86px}
+  :is(#roles,#saved-roles) .toolbar-inner{display:grid;grid-template-columns:minmax(0,1fr) max-content 124px 160px;grid-auto-columns:max-content;grid-auto-flow:column;column-gap:8px}
+  :is(#roles,#saved-roles) .toolbar-inner .pill{padding-inline:9px}
+  :is(#roles,#saved-roles) :is(#age,#saved-age){width:100%;max-width:none;min-width:0}
+  :is(#roles,#saved-roles) .comp-group{max-width:none}
+  :is(#roles,#saved-roles) .search{width:100%;min-width:0}
+  :is(#roles,#saved-roles) .city-filter.on{min-width:86px;width:86px;max-width:86px;flex-basis:86px}
 }
 @media(min-width:761px) and (max-width:1139px){
-  #roles .toolbar-inner{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-  #roles .search,#roles .segmented{grid-column:span 3}
-  #roles .seg{flex:1}
-  #roles #age,#roles .comp-group{width:100%;min-width:0;max-width:none}
-  #roles .comp-group{grid-column:span 2}
-  #roles .comp-group select{width:100%;max-width:none}
-  #roles .pill{justify-content:center}
+  :is(#roles,#saved-roles) .toolbar-inner{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  :is(#roles,#saved-roles) .search,:is(#roles,#saved-roles) .segmented{grid-column:span 3}
+  :is(#roles,#saved-roles) .seg{flex:1}
+  :is(#roles,#saved-roles) :is(#age,#saved-age),:is(#roles,#saved-roles) .comp-group{width:100%;min-width:0;max-width:none}
+  :is(#roles,#saved-roles) .comp-group{grid-column:span 2}
+  :is(#roles,#saved-roles) .comp-group select{width:100%;max-width:none}
+  :is(#roles,#saved-roles) .pill{justify-content:center}
 }
 @media(max-width:760px){
-  #roles{position:sticky;top:0;padding:7px 0;--control-height:40px}
+  :is(#roles,#saved-roles){position:sticky;top:0;padding:7px 0;--control-height:40px}
   /* The listing scope remains beside the count. Reset belongs to the summary. */
-  #roles .desk-heading{
+  :is(#roles,#saved-roles) .desk-heading{
     display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;
     grid-template-rows:40px minmax(20px,auto);gap:0 8px;margin:-5px 0 8px
   }
   .desk-heading h2{font-size:17px;letter-spacing:0}
-  #roles .desk-total{gap:4px;font-size:11.5px;line-height:1.2}
-  #roles .desk-total b{font-size:13px}
-  #roles .desk-heading .count{grid-area:1/3;align-self:center;margin:0}
-  #roles .active-only-toggle{font-size:12px;gap:6px;padding:0}
-  #roles .desk-context{grid-area:2/1/3/-1;margin:0;font-size:11.5px}
-  #roles .desk-heading:has(#clearFilters:not([hidden])) .desk-context{grid-column-end:3}
+  :is(#roles,#saved-roles) .desk-total{gap:4px;font-size:11.5px;line-height:1.2}
+  :is(#roles,#saved-roles) .desk-total b{font-size:13px}
+  :is(#roles,#saved-roles) .desk-heading .count{grid-area:1/3;align-self:center;margin:0}
+  :is(#roles,#saved-roles) .active-only-toggle{font-size:12px;gap:6px;padding:0}
+  :is(#roles,#saved-roles) .desk-context{grid-area:2/1/3/-1;margin:0;font-size:11.5px}
+  :is(#roles,#saved-roles) .desk-heading:has(:is(#clearFilters,#saved-clearFilters):not([hidden])) .desk-context{grid-column-end:3}
   .desk-context::before{display:none}
-  #roles #clearFilters{grid-area:2/3;justify-self:end;min-height:30px;padding:0;font-weight:550}
-  #roles .toolbar-inner{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-  #roles .search{grid-column:1/-1;grid-row:1;margin:0}
-  #roles .search .s-key{display:none}
-  #roles .search input{font-size:16px;padding-right:8px}
-  #roles .search input::placeholder{font-size:13px}
-  #roles .segmented{grid-column:1/-1}
-  #roles .seg{padding:0;font-size:13px;min-width:0}
-  #roles .city-filter{flex-grow:1.5}
-  #roles #age,#roles .comp-group{grid-column:span 3}
-  #roles .desk-quick{
+  :is(#roles,#saved-roles) :is(#clearFilters,#saved-clearFilters){grid-area:2/3;justify-self:end;min-height:30px;padding:0;font-weight:550}
+  :is(#roles,#saved-roles) .toolbar-inner{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+  :is(#roles,#saved-roles) .search{grid-column:1/-1;grid-row:1;margin:0}
+  :is(#roles,#saved-roles) .search .s-key{display:none}
+  :is(#roles,#saved-roles) .search input{font-size:16px;padding-right:8px}
+  :is(#roles,#saved-roles) .search input::placeholder{font-size:13px}
+  :is(#roles,#saved-roles) .segmented{grid-column:1/-1}
+  :is(#roles,#saved-roles) .seg{padding:0;font-size:13px;min-width:0}
+  :is(#roles,#saved-roles) .city-filter{flex-grow:1.5}
+  :is(#roles,#saved-roles) :is(#age,#saved-age),:is(#roles,#saved-roles) .comp-group{grid-column:span 3}
+  :is(#roles,#saved-roles) .desk-quick{
     grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.22fr;gap:7px
   }
-  #roles .desk-quick > .pill{
+  :is(#roles,#saved-roles) .desk-quick > .pill{
     min-width:0;width:100%;height:40px;gap:5px;padding-inline:3px;font-size:12px
   }
-  #roles #kwToggle span{white-space:nowrap}
-  #roles:has(.kw-panel.open),#roles:has(.blocked-bar.open){max-height:70dvh;overflow-y:auto}
+  :is(#roles,#saved-roles) :is(#kwToggle,#saved-kwToggle) span{white-space:nowrap}
+  :is(#roles,#saved-roles):has(.kw-panel.open),:is(#roles,#saved-roles):has(.blocked-bar.open){max-height:70dvh;overflow-y:auto}
   :is(#jobs,.njw-saved-results) .day-date{font-size:18px}
   /* On phones the city, current salary, JD, and date share one line.
      Keep the complete history available without breaking the salary badge. */
@@ -1158,24 +1158,24 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 
 }
 @media(max-width:389px){
-  #roles .toolbar-inner{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
-  #roles #age,#roles .comp-group{grid-column:span 1}
-  #roles .desk-heading{column-gap:6px}
-  #roles .desk-total{font-size:11px;gap:3px}
-  #roles .desk-total b{font-size:12px}
-  #roles .desk-heading h2{font-size:15px}
-  #roles .active-only-toggle{gap:4px;font-size:11.5px}
-  #roles .desk-quick{grid-template-columns:1fr 1fr 1.18fr}
-  #roles .desk-quick > .pill svg{display:none}
+  :is(#roles,#saved-roles) .toolbar-inner{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+  :is(#roles,#saved-roles) :is(#age,#saved-age),:is(#roles,#saved-roles) .comp-group{grid-column:span 1}
+  :is(#roles,#saved-roles) .desk-heading{column-gap:6px}
+  :is(#roles,#saved-roles) .desk-total{font-size:11px;gap:3px}
+  :is(#roles,#saved-roles) .desk-total b{font-size:12px}
+  :is(#roles,#saved-roles) .desk-heading h2{font-size:15px}
+  :is(#roles,#saved-roles) .active-only-toggle{gap:4px;font-size:11.5px}
+  :is(#roles,#saved-roles) .desk-quick{grid-template-columns:1fr 1fr 1.18fr}
+  :is(#roles,#saved-roles) .desk-quick > .pill svg{display:none}
 }
 @media(max-width:354px){
-  #roles .desk-heading{column-gap:5px}
-  #roles .desk-total{flex-wrap:wrap;row-gap:0}
-  #roles .desk-quick{gap:5px;grid-template-columns:1fr 1fr 1.25fr}
-  #roles .desk-quick > .pill{font-size:11.5px}
+  :is(#roles,#saved-roles) .desk-heading{column-gap:5px}
+  :is(#roles,#saved-roles) .desk-total{flex-wrap:wrap;row-gap:0}
+  :is(#roles,#saved-roles) .desk-quick{gap:5px;grid-template-columns:1fr 1fr 1.25fr}
+  :is(#roles,#saved-roles) .desk-quick > .pill{font-size:11.5px}
 }
 @media(max-height:540px) and (max-width:959px){
-  #roles{position:relative}
+  :is(#roles,#saved-roles){position:relative}
 }
 
 /* Closed roles: explicit but quiet. The solid slate badge was the heaviest
@@ -1192,10 +1192,10 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
    reached for a taller touch area without the matching height, so its label
    sat 3px above CN / HK / SG. Grow it symmetrically to the strip's height. */
 @media (max-width:760px){
-  #roles #regions .city-filter{font-size:13px}
+  :is(#roles,#saved-roles) :is(#regions,#saved-regions) .city-filter{font-size:13px}
 }
 @media (max-width:760px) and (pointer:coarse){
-  #roles #regions .city-filter{align-self:stretch;height:auto;min-height:42px;margin:-4px 0}
+  :is(#roles,#saved-roles) :is(#regions,#saved-regions) .city-filter{align-self:stretch;height:auto;min-height:42px;margin:-4px 0}
 }
 /* Phones: let the closed-row tint breathe past the logo and the date.
    Outer shadows paint only outside the box, so layout and row height
@@ -1248,7 +1248,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   .top50-chart :is(td,th):first-child{text-align:left}
   .top50-chart.tabular{height:auto;overflow:auto}
   .bubble-svg .agency .bubble-point{stroke-dasharray:3 2;fill-opacity:.28}
-  #roles{border-bottom:1px solid var(--h-rule);background:var(--bg)}
+  :is(#roles,#saved-roles){border-bottom:1px solid var(--h-rule);background:var(--bg)}
   :is(.job,#my-jobs .njw-saved-logo) .mono:not(.has-company-logo){display:grid;place-items:center;background:color-mix(in srgb,var(--r-dot,var(--h-muted)) 14%,var(--surface));color:var(--r-ink,var(--ink));font:600 12px var(--sans);border-radius:3px}
   @media(min-width:900px){
     .job .job-status{display:grid;grid-template-columns:112px 88px 44px;justify-items:end;font-variant-numeric:tabular-nums}

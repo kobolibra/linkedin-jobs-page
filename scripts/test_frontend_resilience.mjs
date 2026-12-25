@@ -281,8 +281,8 @@ test('the active-only switch exposes its state with the site action color',()=>{
  assert.match(html,/<button type="button" class="active-only-toggle" id="activeOnlyToggle" aria-pressed="false"[^>]*>[\s\S]*?仅看有效<\/span><\/button>/);
  assert.match(app,/activeOnlyEl\.setAttribute\("aria-pressed",String\(activeOnly\)\)/);
  assert.doesNotMatch(html,/active-only-ring/);
- assert.match(css,/#roles \.active-only-toggle\[aria-pressed="true"\]\{[^}]*--desk-choice/);
- assert.match(css,/#roles :is\(input,select,button\):focus-visible\{outline:2px solid/);
+ assert.match(css,/:is\(#roles,#saved-roles\) \.active-only-toggle\[aria-pressed="true"\]\{[^}]*--desk-choice/);
+ assert.match(css,/:is\(#roles,#saved-roles\) :is\(input,select,button\):focus-visible\{outline:2px solid/);
 });
 
 test('chart tooltip uses measured fixed origin on a panned WebKit viewport',()=>{

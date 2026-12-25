@@ -480,3 +480,4 @@
  .about-header-nav .reader-account{justify-content:center;width:40px;color:var(--reader-muted);margin:0}
  .reader-account span{display:none}
 }
+@media(max-width:760px){.reader-menu-links .about-header-nav #language{width:auto;white-space:nowrap}}

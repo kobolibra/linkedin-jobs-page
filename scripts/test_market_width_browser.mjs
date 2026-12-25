@@ -714,11 +714,8 @@ try{
      'mobile title and regional controls share a compact row: '+JSON.stringify(bounds));
    }
    if(width<=720){
-    const method=page.locator('.mw-method'),tabs=page.locator('#marketWidthRegions');
-    const m=await method.boundingBox(),t=await tabs.boundingBox();
-    assert.ok(m&&t&&m.height>=44&&m.x>=t.x+t.width-1&&Math.abs(m.y+m.height/2-t.y-t.height/2)<=3,'Method must be a reachable peer on the market-picker row: '+JSON.stringify({m,t}));
-    await method.click();assert.ok(await page.locator('#marketWidthLedger').evaluate(n=>n.open),'Method exposes numerical ledger and encoding');
-    await page.locator('#marketWidthLedger summary').click();assert.ok(!await page.locator('#marketWidthLedger').evaluate(n=>n.open));
+    assert.equal(await page.locator('.mw-method').isVisible(),false);
+    assert.equal(await page.locator('#marketWidthLedger').isVisible(),false);
    }
    const before=await page.evaluate(()=>({
     page:document.documentElement.scrollHeight,

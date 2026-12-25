@@ -301,10 +301,10 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
   const actions=[
    ['Sign-in charts','#guestChartAccess'],['Top 30','#marketViews [data-market-view=top]'],['Citywalk','#marketViews [data-market-view=city]'],
    ['market region','#marketWidthRegions [data-market-region=HK]'],['7D','#marketWidthPeriods [data-span="7"]'],['30D','#marketWidthPeriods [data-span="30"]'],
-   ['previous date','#marketWidthPrev'],...(touch?[['method','.mw-method']]:[['ledger','#marketWidthLedger summary']]),[expectedTiles.length?'firm tile':'empty firm board',marketTarget],
+   ['previous date','#marketWidthPrev'],...(touch?[]:[['ledger','#marketWidthLedger summary']]),[expectedTiles.length?'firm tile':'empty firm board',marketTarget],
    ['date strip','.mw-strip-day[data-day="5"]'],['cumulative chart','[data-locked-plot=dist]'],['new postings','[data-locked-plot=spark]']
   ];
-  if(touch)assert.equal(await page.locator('#marketWidthLedger summary').isVisible(),false,'mobile uses Method for collapsed ledger');
+  if(touch)assert.equal(await page.locator('#marketWidthLedger summary').isVisible(),false,'mobile omits ledger');
   else assert.equal(await page.locator('.mw-method').isVisible(),false,'desktop uses ledger summary');
   for(const [label,selector] of actions){
    console.log('GUEST_MARKET_ACTION',engine,width,label);
@@ -383,7 +383,7 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
   await click('#marketWidthRegions [data-market-region=HK]');assert.equal((await snapshot(page)).region,'HK');
   const before=(await snapshot(page)).date;
   await click('#marketWidthPrev');assert.notEqual((await snapshot(page)).date,before);
-  await click(touch?'.mw-method':'#marketWidthLedger summary');assert.equal((await snapshot(page)).ledger,true);
+  if(touch)assert.equal(await page.locator('.mw-method').isVisible(),false);else{await click('#marketWidthLedger summary');assert.equal((await snapshot(page)).ledger,true);}
   assert.equal(await modal(page).count(),0);
   noGuestData();assert.ok(guestRequests.includes('/api/public-preview'));assert.ok(guestRequests.includes('/about')&&guestRequests.includes('/privacy'));
   const detail={engine,width,guestPreview:publicSample.payload.jobs.length,protectedStatus:denied,guestNoPrivate:true,guestNoAtlas:true,guestGateActions:actions.map(x=>x[0]),memberReturn:'top',memberAtlas:true};

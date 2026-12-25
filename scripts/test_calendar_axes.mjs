@@ -44,7 +44,7 @@ test('every rolling 30-day window keeps every Monday, including across DST and N
  for(const end of ['2026-11-13T12:00:00','2027-01-04T12:00:00','2026-03-16T12:00:00']){
   const days=Array.from({length:30},(_,i)=>{const date=new Date(end);date.setHours(0,0,0,0);date.setDate(date.getDate()-29+i);return {date};});
   const keyOf=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-  const c={window:{JobDates},days:days.map(d=>({...d,key:JobDates.key(d.date)})),keyOf,SW:520,sLeft:33,sRight:17,sx:i=>33+i/29*470};
+  const c={window:{JobDates},days:days.map(d=>({...d,key:JobDates.key(d.date)})),keyOf,SW:520,sLeft:43,sRight:17,sx:i=>43+(i+.5)/30*460};
   vm.runInNewContext(week+'\nthis.result={marks:rhythmMarks,labels:dateLabels};',c);
   const marks=Array.from(c.result.marks);assert.deepEqual(marks,days.flatMap((d,i)=>JobDates.weekday(JobDates.key(d.date))===1?[i]:[]));
   assert.ok(marks.length>=4&&marks.length<=5);

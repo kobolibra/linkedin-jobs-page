@@ -1430,8 +1430,8 @@ async function renderJobScope(raw,mode){
        Figure 01 (HK at the base, then SG, then CN; OTHER on top, neutral).
        Daily inspection retains exact date, count and a trailing 7-day
        average in tooltips; no average line is drawn over the columns. */
-    const SW=520,SH=158,sLeft=33,sRight=17,sTop=24,sBase=130,sPlotW=SW-sLeft-sRight,sPlotH=sBase-sTop;
-    const sx=i=>sLeft+(i/(days.length-1))*sPlotW;
+    const SW=520,SH=158,sLeft=43,sRight=17,sTop=24,sBase=130,sPlotW=SW-sLeft-sRight,sPlotH=sBase-sTop;
+    const step=sPlotW/days.length,sx=i=>sLeft+(i+.5)*step;
     const rhythmAxis=niceCountAxis(smax);
     const sy=v=>sBase-(v/rhythmAxis.max)*sPlotH;
     const barWidth=Math.min(11.3,sPlotW/days.length*.72);
@@ -1450,7 +1450,6 @@ async function renderJobScope(raw,mode){
       '<text class="rhythm-scale-label" x="'+(sLeft-10)+'" y="'+(sy(v)+3).toFixed(2)+
       '" text-anchor="end">'+v+'</text>'
     ).join('');
-    const step=sPlotW/(days.length-1);
     const weekendBands=days.map((d,i)=>d.weekend?'<rect class="rhythm-weekend" x="'+(sx(i)-step/2).toFixed(2)+
       '" y="'+sTop+'" width="'+step.toFixed(2)+'" height="'+sPlotH+'"/>':'').join('');
     const peakIndex=peak>0?days.findIndex(d=>d.total===peak):-1;

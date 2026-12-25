@@ -57,7 +57,7 @@ async function run(){
      await one('.njw-page-actions button').click();await one('.njw-saved-tools select').waitFor();await shot('01-filters');await page.close();continue;
    }
    assert.equal(await page.locator('.njw-saved-row.job .job-heading a.job-title[target="_blank"]').count(),7);
-   assert.equal(await page.locator('.njw-saved-row .njw-follow-up').count(),7);
+   assert.equal(await page.locator('.njw-saved-row .njw-actions-trigger').count(),7);
    async function marketColor(k,selector){
      if(k==='OTHER')return;
      const actual=await page.evaluate(({k,selector})=>{
@@ -68,7 +68,8 @@ async function run(){
    }
    const pick=async k=>{const selector='.njw-saved-market-pick[data-market="'+k+'"]';await one(selector).click();assert.equal(await one(selector).getAttribute('aria-pressed'),'true');await marketColor(k,selector)};
    const railCounts=async expected=>{for(const [k,n] of Object.entries(expected))assert.equal(await one('.njw-saved-market-pick[data-market="'+k+'"] .njw-market-pick-count').textContent(),String(n));};
-   const filters=async()=>{await one('.njw-saved-tool[aria-haspopup="dialog"]').click();await one('.njw-saved-filter-sheet[open]').waitFor()};
+   const compact=await page.evaluate(()=>matchMedia("(max-width:760px)").matches);
+   const filters=async()=>{await one(!compact?'.saved-scope':'.njw-saved-tool[aria-haspopup="dialog"]').click();await one('.njw-saved-filter-sheet[open]').waitFor()};
    const select=async (group,key)=>{const selector='.njw-saved-filter-sheet [data-'+group+'="'+key+'"]';await one(selector+' input').check();if(group==='market')await marketColor(key,selector);};
    const applyFilter=async()=>{await one('.njw-saved-filter-sheet footer .njw-primary').click();await page.waitForFunction(()=>!document.querySelector('.njw-saved-filter-sheet')?.open)};
    const bounds=async()=>{assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);const close=await page.locator('.njw-saved-filter-sheet[open] footer .njw-primary').count()?await one('.njw-saved-filter-sheet[open] footer .njw-primary').boundingBox():null;if(close){assert.ok(close.x>=-1&&close.x+close.width<=width+1);assert.ok(close.y+close.height<=await page.evaluate(()=>innerHeight)+1);}};
@@ -78,17 +79,37 @@ async function run(){
    for(const i of [0,2,4,6])assert.equal(await row(i).locator('.job-state-closed,.njw-saved-close-date').count(),0);
    assert.equal(await row(1).locator('.njw-saved-close-date').getAttribute('datetime'),await page.evaluate(value=>JobDates.key(value),roles[1].expiredAt));
    for(const stage of await page.locator('.njw-saved-row .njw-stage').all()){
+     if(compact){assert.equal(await stage.isVisible(),false);continue;}
      const css=await stage.evaluate(e=>({display:getComputedStyle(e).display,wrap:getComputedStyle(e).whiteSpace,chevron:getComputedStyle(e,'::after').display,align:getComputedStyle(e).alignItems}));assert.deepEqual(css,{display:'flex',wrap:'nowrap',chevron:'block',align:'center'});
    }
    assert.equal(await row(0).locator('.njw-saved-city').textContent(),'Shanghai');assert.equal(await row(2).locator('.njw-saved-city').textContent(),'Hong Kong');assert.equal(await row(4).locator('.njw-saved-city').textContent(),'Singapore');assert.equal(await row(3).locator('.njw-saved-city').textContent(),'Kowloon');assert.equal(await row(5).locator('.njw-saved-city').count(),0);assert.equal(await row(5).locator('.njw-saved-jd-toggle').count(),0);
+   // The menu follows the last populated line. Dates and regions keep their columns.
+   const center=async (i,selector,axis='y')=>{
+     const b=await row(i).locator(selector).first().boundingBox();assert.ok(b,selector);
+     return b[axis]+b[axis==='y'?'height':'width']/2;
+   };
+   const aligned=(a,b)=>assert.ok(Math.abs(a-b)<=1.5,`Expected aligned centers, saw ${a} and ${b}`);
+   if(compact){
+     aligned(await center(5,'.job-sub'),await center(5,'.njw-actions-trigger'));
+     aligned(await center(1,'.njw-saved-city'),await center(1,'.njw-actions-trigger'));
+     aligned(await center(1,'.job-right-mobile .tag','x'),await center(1,'.njw-actions-trigger','x'));
+   }else{
+     aligned(await center(1,'.job-status .age','x'),await center(1,'.njw-saved-close-date','x'));
+     aligned(await center(1,'.njw-stage'),await center(1,'.njw-actions-trigger'));
+     aligned(await center(1,'.njw-stage'),await center(1,'.njw-saved-close-date'));
+   }
+   await row(1).locator('.njw-actions-trigger').click();
+   assert.equal(await one('.saved-actions-sheet .saved-stage-action').isVisible(),compact);
+   assert.equal(await one('.saved-actions-sheet .saved-action-info span').isVisible(),compact);
+   await page.keyboard.press('Escape');
    await filters();await bounds();await shot('01-filters');await select('market','HK');await select('status','expired');assert.match(await one('.njw-saved-filter-sheet footer .njw-primary').textContent(),/1/);await count(7);
    // Dismissing a draft leaves applied results unchanged.
    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('.njw-saved-filter-sheet')?.open);await count(7);
    await pick('HK');await count(2);await filters();await select('status','expired');await applyFilter();await count(1);assert.equal(await row(3).count(),1);await railCounts({all:3,CN:1,HK:1,SG:1,OTHER:0});await shot('02-filtered');
    // Query and status/market are intersections, and empty results offer recovery.
-   await one('.njw-saved-tool[aria-controls="njw-saved-search-tools"]').click();await one('.njw-saved-search-field input').fill('Risk');await count(0);await shot('03-empty');
+   await one('.njw-saved-search-field input').fill('Risk');await count(0);await shot('03-empty');
    await one('#njw-saved-results .njw-page-empty button').click();await count(7);await railCounts({all:7,CN:2,HK:2,SG:2,OTHER:1});
-   if(await one('.njw-saved-search-field input').isVisible())await one('.njw-saved-tool[aria-controls="njw-saved-search-tools"]').click();
+
    // Real source ID, lazy shard fetch, desktop and full-screen mobile readers.
    for(const [i,market] of [[0,'CN'],[1,'CN'],[2,'HK'],[4,'SG']]){
      await pick(market);await count(2);const jd=row(i).locator('.njw-saved-jd-toggle');const before=await page.evaluate(()=>scrollY);

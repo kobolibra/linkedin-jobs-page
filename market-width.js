@@ -388,9 +388,7 @@ function render(rows,days){
  const events=new AbortController();
  const guest=()=>!!root.AuthGuest||document.documentElement.dataset.authState==='guest';
  const listen=(node,type,handler)=>node?.addEventListener(type,e=>{if(guest()&&!['languagechangeui','resize','toggle'].includes(type))return;handler(e);},{signal:events.signal});
- const method=document.querySelector('.mw-method');
- listen(method,'click',()=>{const ledger=el('marketWidthLedger');if(ledger){ledger.open=!ledger.open;if(ledger.open)ledger.scrollIntoView({block:'nearest',behavior:'instant'});}});
- listen(el('marketWidthLedger'),'toggle',()=>{const ledger=el('marketWidthLedger');if(guest()&&ledger.open){ledger.open=false;return;}method?.setAttribute('aria-expanded',String(ledger.open));});
+ listen(el('marketWidthLedger'),'toggle',()=>{const ledger=el('marketWidthLedger');if(guest()&&ledger.open){ledger.open=false;return;}});
  const history=periodSeries(rows,days),series={keys:history.keys.slice(29),counts:Object.fromEntries(REGIONS.map(r=>[r,history.counts[r].slice(29)]))},last=series.keys.length-1;
  const strip=el('marketWidthStrip');
  const updatedAt=latestUpdate(rows);
@@ -419,8 +417,7 @@ function render(rows,days){
   board.dataset.empty=String(!tiles.length);
   const ledger=el('marketWidthLedger');
   if(ledger){
-   const zero=DISPLAY.filter((_,i)=>!values[i]);
-   ledger.querySelector('summary').textContent=zh()?'按机构查看 · '+zero.length+' 家无新增':'Institution counts · '+zero.length+' without additions';
+   ledger.querySelector('summary').textContent=zh()?'全部 '+DISPLAY.length+' 家机构 · 数量与统计口径':'All '+DISPLAY.length+' institutions · Counts & method';
    const list=ledger.querySelector('ul');list.replaceChildren();
    [...FIRMS.keys()].sort((a,b)=>values[b]-values[a]||a-b).forEach(i=>{
     const li=document.createElement('li'),name=document.createElement('span'),n=document.createElement('b');

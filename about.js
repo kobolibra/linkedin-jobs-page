@@ -39,6 +39,10 @@
         if (compactHeader.matches) menu.querySelector('.reader-menu-links').append(controls);
         else { tools.insertBefore(controls, menu); menu.open = false; }
       };
+      compactHeader.addEventListener('change',()=>requestAnimationFrame(()=>{
+        const language=document.getElementById('language'),zh=document.documentElement.lang.startsWith('zh');
+        if(language)language.textContent=compactHeader.matches?(zh?'简体中文':'English'):(zh?'简中':'EN');
+      }));
       mount(); compactHeader.addEventListener('change', mount);
       menu.addEventListener('keydown', e => {if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}});
       document.addEventListener('pointerdown',event=>{if(menu.open&&!menu.contains(event.target))menu.open=false;});

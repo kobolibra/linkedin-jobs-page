@@ -1114,7 +1114,7 @@ function sync(){
  document.documentElement.lang=chinese?'zh-CN':'en';
  if(pageTitle&&!document.querySelector('#marketCharts'))document.title=translate(pageTitle);
  if(language){
-  language.textContent=chinese?'简中':'EN';
+  language.textContent=language.closest('.reader-menu-links')?(chinese?'简体中文':'English'):(chinese?'简中':'EN');
   const target=chinese?'切换为英文':'Switch to Simplified Chinese';
   language.setAttribute('title',target);language.setAttribute('aria-label',target);
  }

@@ -182,12 +182,12 @@ try{
    const menu=page.locator('.njw-site-menu'),summary=menu.locator('summary');
    async function openMenu(){await summary.click();assert.equal(await menu.evaluate(e=>e.open),true);}
    await openMenu();
-   for(const label of ['About','Feedback',isGuest?'Sign in':'Account & settings','简体中文','Switch theme'])
+   for(const label of ['About','Feedback',isGuest?'Sign in':'Account & settings','English','Switch theme'])
     assert.ok(await menu.getByText(label,{exact:true}).isVisible(),label);
    const locale=await page.locator('html').getAttribute('lang');
-   await menu.getByRole('button',{name:'简体中文',exact:true}).click();
+   await menu.getByRole('button',{name:'English',exact:true}).click();
    await page.waitForFunction(l=>document.documentElement.lang!==l,locale);
-   await openMenu();await menu.getByRole('button',{name:'English',exact:true}).click();
+   await openMenu();await menu.getByRole('button',{name:'简体中文',exact:true}).click();
    await page.waitForFunction(l=>document.documentElement.lang===l,locale);
    for(const target of [theme==='dark'?'light':'dark',theme]){
     await openMenu();await menu.getByRole('button',{name:'Switch theme',exact:true}).click();
