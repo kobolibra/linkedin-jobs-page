@@ -35,8 +35,10 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
    if(width>720){
      await card.hover();origin=card.locator('.star');
      const block=await card.locator('.ban').boundingBox(),star=await origin.boundingBox();
-     const gap=star.x-block.x-block.width;
-     assert.ok(gap>=0&&gap<=10,'Block and save must be adjacent');
+     const gap=block.x-star.x-star.width;
+     assert.ok(Math.abs(gap-6)<1,'Keep the original save then block spacing');
+     const glass=await card.locator('.job-actions').evaluate(el=>{const css=getComputedStyle(el);return css.backdropFilter||css.webkitBackdropFilter});
+     assert.match(glass,/blur\(14px\)/);
      assert.ok(Math.abs(block.y+block.height/2-star.y-star.height/2)<=1);
    }
    else{assert.equal(await card.locator('.job-more-mobile').isVisible(),false);await card.locator('.job-title').press('Shift+F10');await sheet.waitFor();origin=sheet.locator('[data-action=favorite]');}
