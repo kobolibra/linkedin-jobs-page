@@ -1015,6 +1015,7 @@
      panel.popover='auto';
      panel.addEventListener('toggle',()=>{if(!panel.matches(':popover-open'))cleanup()});
      NJLayers.menu(panel,trigger);
+     if(narrowNav.matches){panel.style.inset="auto 0 0";options.firstChild.focus({preventScroll:true});return}
      const rect=trigger.getBoundingClientRect();
      panel.style.left=Math.max(8,Math.min(innerWidth-panel.offsetWidth-8,rect.right-panel.offsetWidth))+'px';
      panel.style.top=Math.max(8,rect.bottom+panel.offsetHeight>innerHeight?rect.top-panel.offsetHeight:rect.bottom)+'px';

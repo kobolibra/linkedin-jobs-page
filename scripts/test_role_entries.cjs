@@ -95,7 +95,7 @@ async function run(engine,width,zh=false){
   assert(requests.indexOf('recent-all.json')<requests.indexOf('jobs-index.json'));
   assert.equal(await page.locator('[data-market-view=notes]').count(),0);
   assert.equal(await page.locator('.chart-method,.mw-method').count(),5);
-  await click('[aria-controls=distTitleMethod]');await one('#distTitleMethod').scrollIntoViewIfNeeded();await shot('method');
+  await click('[aria-controls=distTitleMethod]');await one('#distTitleMethod').evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}));await shot('method');
   await click(menu);await shot('help');
   assert.equal(await page.locator('.njw-site-menu [data-open-guestbook]').count(),1);
   await outside();assert(!await one('.njw-site-menu').evaluate(n=>n.open));
@@ -116,6 +116,9 @@ async function run(engine,width,zh=false){
   assert.equal(await row.locator('.job-sub-link').evaluate(n=>n.tagName),'BUTTON');
   assert.equal(await row.locator('summary button,summary [role=button]').count(),0);
   assert.equal(await row.locator('a').count(),1);
+  const names=await row.locator('.job-jd-toggle:visible,.job-jd summary:visible,.job-more-mobile:visible').evaluateAll(nodes=>nodes.map(n=>n.ariaLabel||n.getAttribute('aria-label')));
+  assert.equal(names.length,2);
+  for(const name of names)assert(name&&/[\u4e00-\u9fff]/.test(name)===zh,name);
   await click(row.locator('.job-history-toggle'));await shot('history');
   assert.equal(await page.locator('.job-history-item[aria-current=true]').count(),1);
   if(touch)await back();else await click(row.locator('.job-history-toggle'));
@@ -145,7 +148,7 @@ async function run(engine,width,zh=false){
   if(touch){await click('.njw-filter-entry');await shot('filters');await click('.njw-switch-label input');await click('.njw-modal footer .njw-primary')}
   else await click('#favToggle');
   await shot('saved-filter');await click('.application-journey-toggle');await shot('journey');
-  await click('.njw-sections [data-key=saved]');await shot('saved');
+  await click('.njw-sections [data-key=saved]');await shot('saved');assert(await one('.njw-personal-history-button').isVisible());await click('.njw-personal-history-button');await shot('saved-history');if(touch)await back();else await click('.njw-personal-history-button');
   await click('.njw-role-more summary');await shot('saved-menu');await outside();assert(!await one('[data-action=follow]').isVisible());
   await click('.njw-role-more summary');await esc();
   await click('.njw-role-more summary');await back();
@@ -156,7 +159,7 @@ async function run(engine,width,zh=false){
   await click(menu);await click('.njw-site-menu a[href="/about"]');await one('.reader-sign-in').waitFor({state:'attached'});await shot('about');
   await click('.reader-site-menu summary');await click('.reader-site-menu [href="/about#faq"]');await shot('notes');
   await click('#guestbook [data-open-guestbook]');await one('#gbText').waitFor();await esc();
-  guest=true;await page.goto(origin);await one(jobsNav).waitFor();await click(jobsNav);await one('.njw-sample').waitFor();await shot('guest');
+  guest=true;await page.goto(origin);await one(jobsNav).waitFor();await click(jobsNav);await one('.njw-sample').waitFor();await shot('guest');assert.equal(await page.locator('.job .star:visible').count(),0);
   await click('.njw-sample .njw-preview-access');await one('#googleLogin').waitFor();await shot('login');
   await click('#googleLogin');await ready();assert(!guest);
   assert.deepEqual(errors,[]);

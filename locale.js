@@ -1,6 +1,17 @@
 // Interface strings only. Job and company data retain their source spelling.
 (()=>{
-const pairs=`Find and review roles|查找与查看职位
+const pairs=`Chart methods|图表口径
+Read job description|查看职位描述
+More role actions|更多职位操作
+More actions|更多操作
+Original post|原帖
+Privacy|隐私
+Help|帮助
+Close sign-in|关闭登录
+Listings are grouped by posting or repost date. Only confirmed reposts are labelled. Age uses the first recorded date.|职位按发布或重发日期分组，仅标注明确确认的重发，职位天数从首次收录日起算。
+Some roles include earlier listings with the same institution, title and region. Similar records may represent different vacancies.|部分职位含同一机构、职位名和地区的往期记录，相似记录可能对应不同空缺。
+View your applications in My Jobs › Journey.|在我的求职 › 申请历程查看。
+Find and review roles|查找与查看职位
 Totals cover roles still marked active and the organizations listing them. Listing age is measured from the first recorded date. Last Updated shows the most recent successful data update (UTC+8).|总数包括仍标为有效的职位及发布这些职位的机构。职位天数从首次收录日算起。最后更新显示最近一次成功更新数据的时间（UTC+8）。
 Each bar counts roles first recorded that day. Reposts do not add to the count. Closed listings still count if their records are retained; removing records can revise past totals.|每根柱表示当天首次收录的职位。重发不重复计入。已关闭但仍保留记录的职位继续计入；移除记录可能改变历史数字。
 Larger bubbles represent more active roles. The axes show average and median days since first recorded; reposting does not reset listing age. If a bubble moves to avoid overlap, a line points to its plotted position. Select an institution to see its roles, or switch to the table.|气泡越大，有效职位越多。横轴和纵轴分别为自首次收录起的平均和中位天数，重发不重新计时。若为避免重叠而挪动气泡，细线指向其实际位置。可选中机构查看其职位，也可切换到表格。
@@ -426,7 +437,7 @@ Top 30|前30家
 Citywalk|城市漫步
 Data notes|数据说明
 Market views|市场视图
-Method|统计口径
+Method|口径
 Daily additions · Last 30 days|每日新增 · 最近30天
 Last 30 days · Excludes reposts|最近30天 · 不含重发
 Excludes reposts|不含重发
