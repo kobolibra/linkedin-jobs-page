@@ -106,6 +106,13 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
  let page=await context.newPage();
  const errors=[],unapprovedExternal=[],guestRequests=[],memberRequests=[],explicitProbes=[],signIns=[];
  page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));
+ async function freshTab(){
+  await page.evaluate(()=>new Promise(resolve=>NJLayers.afterClose(resolve)));
+  await page.close();
+  page=await context.newPage();
+  page.setDefaultTimeout(10000);
+  page.on('pageerror',e=>errors.push(e.message));
+ }
  let member=false,probe=false,providerStarted=false;
  const preferences=new Map();let revision=0;
  await context.route('**/*',async route=>{
@@ -205,6 +212,14 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
    await closeLogin(page,touch?'button':'escape');
    assert.equal(await intent(),null);assert.equal(await page.locator('#search').inputValue(),'');
    assert.deepEqual(await guestRows(),before);
+   // Isolate the Linux WebKit cross-document navigation from the preceding
+   // repeated Back events. The entire new intent and callback use one tab.
+   if(engine==='webkit'){
+    await freshTab();
+    await page.goto(base+'/#roles',{waitUntil:'domcontentloaded',timeout:60000});
+    await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&document.body.dataset.njwRoute==='roles'&&document.querySelectorAll('#jobs .job').length===12);
+    assert.deepEqual(await guestRows(),before);assert.equal(await intent(),null);
+   }
    // A later selection starts a fresh intent; click the actual provider
    // entry and locally intercept the callback, retaining the same tab.
    await choose('#roles .search .njw-help','intern*');const dialog=modal(page);await dialog.waitFor();
@@ -356,13 +371,7 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
   assert.equal(await page.evaluate(()=>loadedJobs.length),12);
   assert.ok(await page.locator('#jobs .job:visible').count()>0);
   assert.ok(await page.locator('#jobs .job').count()<=12);
-  await page.evaluate(()=>new Promise(resolve=>NJLayers.afterClose(resolve)));
-  // Public guide checks start independently of the prior chart interaction
-  // history. Keep this tab through the provider callback below.
-  await page.close();
-  page=await context.newPage();
-  page.setDefaultTimeout(10000);
-  page.on('pageerror',e=>errors.push(e.message));
+  await freshTab();
   await page.goto(base+'/about',{waitUntil:'domcontentloaded',timeout:30000});await page.locator('#about-title').waitFor({state:'visible'});assert.equal(await modal(page).count(),0);
   await page.goto(base+'/privacy');await page.locator('#deletion-heading').waitFor({state:'visible'});assert.equal(await modal(page).count(),0);
   await page.goto(base+'/');await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.MarketViews,null,{timeout:30000});

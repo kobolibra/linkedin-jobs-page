@@ -9,6 +9,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  const context=await browser.newContext({viewport:{width,height:860},hasTouch:width<500,serviceWorkers:'block'});
  let page=await context.newPage();
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(7000);
+ async function freshTab(){
+   await page.evaluate(()=>new Promise(resolve=>NJLayers.afterClose(resolve)));
+   await page.close();
+   page=await context.newPage();
+   page.on('pageerror',e=>errors.push(e.message));
+   page.setDefaultTimeout(7000);
+ }
  const now=Date.now(),since=now-86400000;const entries=new Map();
  const jobs=['New active','Old active','New closed','Old closed'].map((title,i)=>({
    title:title+' analyst',link:'https://www.linkedin.com/jobs/view/'+(123456789+i),company:'BNY',location:'HK',city:'Hong Kong',
@@ -78,6 +85,23 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    // Real reload into a later publication: B's firstSeen is older than
    // already-acknowledged A; C's is later. Both remain unread.
    await close();assert.ok(await page.evaluate(()=>AccountPreferences.flush()));
+   // Linux WebKit stalls on a cross-document load following repeated
+   // same-document Back events. Start the publication test with clean tab
+   // history, preserving account storage and verifying receipts before reload.
+   if(engine==='webkit'){
+     await freshTab();
+     await page.goto('http://localhost');
+     await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.JobApplications?.workspaceSummary);
+     await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));await tab('search');
+     await page.locator(q).first().waitFor();
+     assert.equal(await count(),0,'the previous publication is fully acknowledged');
+   }
+   // Keep Back and the publication reload in the same document session.
+   await page.evaluate(()=>new Promise(resolve=>NJLayers.afterClose(resolve)));
+   await one('.njw-site-menu summary').click();
+   await page.waitForFunction(()=>document.querySelector('.njw-site-menu').open&&history.state?.njLayer);
+   await page.goBack();
+   await page.waitForFunction(()=>!document.querySelector('.njw-site-menu').open);
    for(const [i,title,offset] of [[4,'Late B',.5],[5,'Late C',2]])jobs.push({...jobs[0],title:title+' analyst',link:'https://www.linkedin.com/jobs/view/'+(123456789+i),firstSeen:new Date(since+offset*3600000).toISOString()});
    version='b'.repeat(64);await page.reload();
    await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&listRuntime?.meta.some(j=>j.displayTitle==='Late B analyst'));
@@ -123,13 +147,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    async function becomeGuest(){
      const drained=await page.evaluate(async()=>{const p=window.AccountPreferences;if(!p)return true;const synced=await p.flush();if(!synced||p.pending().length)return false;p.stop();return true;});
      assert.equal(drained,true,'the old fixture account finishes its sync before being signed out');
-     await page.evaluate(()=>new Promise(resolve=>NJLayers.afterClose(resolve)));
      // A fixture sign-out starts a new guest session. Only the subsequent
      // provider callback should inherit the guest tab's sessionStorage.
-     await page.close();
-     page=await context.newPage();
-     page.on('pageerror',e=>errors.push(e.message));
-     page.setDefaultTimeout(7000);
+     await freshTab();
      guest=true;await page.goto('http://localhost/?guest=1',{waitUntil:'domcontentloaded',timeout:30000});
    }
    await becomeGuest();await page.waitForFunction(()=>!!window.AuthGuest?.openMyJobs);
