@@ -32,7 +32,13 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
    const cancel=async(origin,method='button')=>{if(method==='escape')await page.keyboard.press('Escape');else if(method==='close')await confirmation.locator('.njw-close').click();else await confirmation.locator('footer .njw-text').click();await catchup();await assertSaved(true);assert.deepEqual(await thorough(),preserved);await page.waitForFunction(el=>el===document.activeElement,await origin.elementHandle());};
    const accept=async()=>{await confirmation.locator('footer .njw-primary').click();await catchup();await assertSaved(false);assert.deepEqual(await thorough(),preserved);};
    let origin;
-   if(width>720){await card.hover();origin=card.locator('.star');}
+   if(width>720){
+     await card.hover();origin=card.locator('.star');
+     const block=await card.locator('.ban').boundingBox(),star=await origin.boundingBox();
+     const gap=star.x-block.x-block.width;
+     assert.ok(gap>=0&&gap<=10,'Block and save must be adjacent');
+     assert.ok(Math.abs(block.y+block.height/2-star.y-star.height/2)<=1);
+   }
    else{assert.equal(await card.locator('.job-more-mobile').isVisible(),false);await card.locator('.job-title').press('Shift+F10');await sheet.waitFor();origin=sheet.locator('[data-action=favorite]');}
    await origin.click();await assertSaved(true);assert.equal(await confirmation.count(),0,'first save needs no confirmation');await page.waitForFunction(el=>el.getAttribute('aria-pressed')==='true',await origin.elementHandle());
    if(width<=720)assert.equal(await card.locator('.job-more-mobile').isVisible(),true);
