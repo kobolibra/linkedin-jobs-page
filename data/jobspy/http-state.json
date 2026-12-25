@@ -1,1 +1,7 @@
-{}
+{
+  "linkedin.com": {
+    "cooldownUntil": 1798214583.3690453,
+    "stopUntil": 1798214583.3690453,
+    "reason": "HTTP 429"
+  }
+}

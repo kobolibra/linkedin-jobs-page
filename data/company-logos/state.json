@@ -16247,5 +16247,46 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQGKRSAbQTx7ag/company-logo_100_100/company-logo_100_100/0/1638198399363/typeable_logo?e=2147483647&v=beta&t=VAWV3vt2Y9o1ucBeq7SI560SYtlwHNHyL6Wm5zsEfpg",
     "companyUrl": "https://ru.linkedin.com/company/typeable",
     "sourceJobId": "4505172059"
+  },
+  "nium": {
+    "name": "Nium",
+    "checkedAt": "2026-12-25T16:01:57.926063+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "bd1194857e5cc45af4294e19.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQFVW_i4Tlsjyg/company-logo_100_100/B56aCG0qbUKIAI-/0/1788968347531/nium_global_logo?e=2147483647&v=beta&t=nPHbtZ1Z7suLXcz1qkf81wmIUNNN3VvmqYvnc3nJ4cw",
+    "companyUrl": "https://www.linkedin.com/company/nium-global",
+    "sourceJobId": "4498231918"
+  },
+  "ucloud": {
+    "name": "UCloud",
+    "checkedAt": "2026-12-25T16:01:59.227653+00:00",
+    "status": "missing",
+    "parserVersion": 6,
+    "attempts": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4506353013",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4506353013",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "jobId": "4506353013",
+        "reason": "rate_limited",
+        "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4506353013",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4506353013",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 62.36261527562746,
+        "deferred": true
+      }
+    ]
   }
 }
