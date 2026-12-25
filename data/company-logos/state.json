@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-25T10:01:54.950131+00:00",
+    "checkedAt": "2026-12-25T22:02:09.424093+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -2705,23 +2705,12 @@
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 404,
+        "contentType": "",
         "attempt": 1,
         "jobId": "4461002131",
-        "reason": "rate_limited",
+        "reason": "http_error",
         "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.69807681379306,
-        "deferred": true
       }
     ]
   },
@@ -5409,30 +5398,21 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-25T04:10:50.851277+00:00",
+    "checkedAt": "2026-12-25T22:02:06.506192+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
         "attempt": 1,
         "jobId": "4467705418",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4467705418",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 61.49856120920953,
-        "deferred": true
+        "reason": "no_employer",
+        "stage": "job",
+        "observedName": "",
+        "companyUrl": ""
       }
     ]
   },
@@ -16262,31 +16242,38 @@
   },
   "ucloud": {
     "name": "UCloud",
-    "checkedAt": "2026-12-25T16:01:59.227653+00:00",
-    "status": "missing",
+    "checkedAt": "2026-12-25T22:02:15.375961+00:00",
+    "status": "ready",
     "parserVersion": 6,
-    "attempts": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4506353013",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4506353013",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "jobId": "4506353013",
-        "reason": "rate_limited",
-        "stage": "job"
-      }
-    ],
-    "httpRetries": [
-      {
-        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4506353013",
-        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4506353013",
-        "status": 429,
-        "contentType": "text/html",
-        "attempt": 1,
-        "waitSeconds": 62.36261527562746,
-        "deferred": true
-      }
-    ]
+    "attempts": [],
+    "asset": "ceb2f385efa4c939a3894acf.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D560BAQH-U4pSQFyvhg/company-logo_100_100/company-logo_100_100/0/1732675811435/ucloud_logo?e=2147483647&v=beta&t=yz1cxWZfwkW6Nm-p5rr0NIl5UZRDwoFFIALDDJwWmfk",
+    "companyUrl": "https://cn.linkedin.com/company/ucloud",
+    "sourceJobId": "4506353013"
+  },
+  "della auto group": {
+    "name": "DELLA Auto Group",
+    "checkedAt": "2026-12-25T22:02:02.228607+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "0766ba8a26c261046fce8ab7.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQG4TocZCocWZw/company-logo_100_100/company-logo_100_100/0/1631320801728?e=2147483647&v=beta&t=p57F7UPe26K29ooNZlcoAucbJn4XvIpmwhVk6PYEpXE",
+    "companyUrl": "https://www.linkedin.com/company/della-auto-group",
+    "sourceJobId": "4504252061"
+  },
+  "weka": {
+    "name": "WEKA",
+    "checkedAt": "2026-12-25T22:02:03.585601+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "dbbe6013bb64d1620e0b1ed0.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQF93adEvkgyUw/company-logo_100_100/B4EZ8e6uaLIcAI-/0/1782930138969/weka_io_logo?e=2147483647&v=beta&t=8ZAMfaG8RrInAD-YQM1vW3oKf85In7BgZd1A9KX90ns",
+    "companyUrl": "https://www.linkedin.com/company/weka-io",
+    "sourceJobId": "4497358606"
   }
 }
