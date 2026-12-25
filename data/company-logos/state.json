@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-25T04:10:46.701748+00:00",
+    "checkedAt": "2026-12-25T10:01:54.950131+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -2705,12 +2705,23 @@
       {
         "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
         "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
-        "status": 404,
-        "contentType": "",
+        "status": 429,
+        "contentType": "text/html",
         "attempt": 1,
         "jobId": "4461002131",
-        "reason": "http_error",
+        "reason": "rate_limited",
         "stage": "job"
+      }
+    ],
+    "httpRetries": [
+      {
+        "requestUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "finalUrl": "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4461002131",
+        "status": 429,
+        "contentType": "text/html",
+        "attempt": 1,
+        "waitSeconds": 61.69807681379306,
+        "deferred": true
       }
     ]
   },
@@ -16212,5 +16223,29 @@
     "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
     "companyUrl": "https://www.linkedin.com/company/%E5%8C%97%E4%BA%AC%E5%AE%9D%E5%88%A9%E7%BF%94%E6%BA%90%E6%8A%95%E8%B5%84%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
     "sourceJobId": "4504228754"
+  },
+  "bentley systems": {
+    "name": "Bentley Systems",
+    "checkedAt": "2026-12-25T10:01:50.695090+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "fc62cd5fd5af483ad2b3288c.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQHkHC7vnDuBRQ/company-logo_100_100/company-logo_100_100/0/1719493210887/bentley_systems_logo?e=2147483647&v=beta&t=lvjLXulgjdLrkH2yESg-GzhUiiymPJCIjn6u68t4Bd4",
+    "companyUrl": "https://www.linkedin.com/company/bentley-systems",
+    "sourceJobId": "4504241664"
+  },
+  "typeable": {
+    "name": "Typeable",
+    "checkedAt": "2026-12-25T10:01:52.050122+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "bfe5fc01f15899ab4b90eff0.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQGKRSAbQTx7ag/company-logo_100_100/company-logo_100_100/0/1638198399363/typeable_logo?e=2147483647&v=beta&t=VAWV3vt2Y9o1ucBeq7SI560SYtlwHNHyL6Wm5zsEfpg",
+    "companyUrl": "https://ru.linkedin.com/company/typeable",
+    "sourceJobId": "4505172059"
   }
 }
