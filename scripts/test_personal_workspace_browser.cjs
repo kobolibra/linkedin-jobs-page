@@ -70,7 +70,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    await page.setViewportSize({width,height:860});await switches.first().click();await one('#my-jobs .njw-inline-flow svg').waitFor();
  }
  // Record two actual steps through the editor, then reopen Journey.
- await tab('saved');await one('.njw-stage').click();
+ await tab('saved');
+ if(await page.evaluate(()=>matchMedia('(max-width:760px)').matches)){
+   await one('.njw-actions-trigger').click();
+   await one('.saved-actions-sheet .saved-stage-action').click();
+ }else await one('.njw-stage').click();
  await one('.ap-steps [data-stage="first"]').click();await one('.ap-steps [data-stage="offer"]').click();await one('.application-editor .ap-close').click();
  await tab('journey');assert.equal(await journeyCopy.textContent(),zh?'0 个职位正在面试 · 1 个职位曾进入一面。其中 1 个随后获得了 Offer。':'0 interviewing now · 1 reached a first interview. One has since received an offer.');
  await tab('task');await one('#my-jobs .njw-page-toolbar .njw-primary').click();await page.locator('.njw-editor input').nth(0).fill('Outside firm');await page.locator('.njw-editor input').nth(1).fill('Risk analyst');await one('.njw-editor .njw-primary').click();
