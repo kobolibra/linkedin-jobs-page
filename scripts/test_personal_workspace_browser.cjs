@@ -103,7 +103,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    await page.goBack();
    await page.waitForFunction(()=>!document.querySelector('.njw-site-menu').open);
    for(const [i,title,offset] of [[4,'Late B',.5],[5,'Late C',2]])jobs.push({...jobs[0],title:title+' analyst',link:'https://www.linkedin.com/jobs/view/'+(123456789+i),firstSeen:new Date(since+offset*3600000).toISOString()});
-   version='b'.repeat(64);await page.reload();
+   // Return to Jobs, as in the original fixture, in the same tab.
+   await one('.njw-destinations [href="#roles"]').click();
+   await page.waitForFunction(()=>document.body.dataset.njwRoute==='roles'&&location.hash==='#roles');
+   version='b'.repeat(64);
+   const previous=await page.evaluate(()=>performance.timeOrigin);
+   page.once('crash',()=>console.error('WebKit renderer crashed during publication refresh'));
+   await page.reload({waitUntil:'domcontentloaded',timeout:30000});
+   assert.notEqual(await page.evaluate(()=>performance.timeOrigin),previous,'reload created a new document');
    await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&listRuntime?.meta.some(j=>j.displayTitle==='Late B analyst'));
    await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));await tab('search');
    assert.equal(await count(),2);
