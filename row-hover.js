@@ -22,7 +22,7 @@
     const box=current.getBoundingClientRect();
     if(!box.height)return hide();
     const parent=host.getBoundingClientRect();
-    const color=getComputedStyle(current).getPropertyValue('--region').trim();
+    const color='var(--muted)';
     if(!rail?.isConnected){
       rail=document.createElement('span');rail.className='job-hover-rail';
       rail.setAttribute('aria-hidden','true');host.appendChild(rail);instant=true;

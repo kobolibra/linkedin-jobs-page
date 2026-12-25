@@ -53,7 +53,7 @@
       const {details,toggle,analytics}=saved;
       details.open=toggle.getAttribute('aria-expanded')==='true';
       if(analytics){
-        details.querySelector('summary').append(analytics);
+        toggle.after(analytics);
         analytics.hidden=!details.open;
       }
       toggle.replaceWith(details);
@@ -73,14 +73,14 @@
     const toggle=document.createElement('button');
     toggle.type='button';
     toggle.className='job-jd-toggle';
-    // The triangle is the whole control; its name is in aria-label.
+    toggle.innerHTML=RoleUI.chip();
     if(document.getElementById('njw-dialog')){
       toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-controls','njw-dialog');
     }else if(body?.id)toggle.setAttribute('aria-controls',body.id);
     toggle.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-label',document.documentElement.lang.startsWith('zh')?'查看职位描述':'Read job description');
     // Move the original action with its busy/cache state across breakpoints.
-    const analytics=details.querySelector('.job-jd-analytics');
+    const analytics=parent.querySelector('.job-jd-analytics');
     disclosures.set(article,{details,toggle,body,analytics});
     details.replaceWith(toggle);
     if(analytics){toggle.after(analytics);analytics.hidden=!open;}

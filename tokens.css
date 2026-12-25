@@ -1,0 +1,17 @@
+@layer tokens,base,layout,components,pages,utilities;
+@layer tokens {
+ :root {
+  --ink:#142b43;--muted:#536477;--line:#d6dbdc;--paper:#fafaf8;--card:#fff;
+  --action:#334eac;--focus:var(--action);--press:rgba(20,43,67,.06);--danger:#ae302c;
+  --cn:#a13b38;--hk:#94641c;--sg:#516e2a;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;
+  --tag:4px;--control:8px;--panel:12px;--sheet:16px;--pill:999px;
+  --caption:12px;--meta:13px;--body:15px;--lead:17px;--subtitle:20px;--title:28px;--display:40px;
+  --logo-border:var(--line);--hover:color-mix(in srgb,var(--ink) 4%,transparent);
+ }
+ :root[data-theme=dark] {
+  --ink:#edf3fc;--muted:#b2c2d4;--line:#405365;--paper:#132333;--card:#1c3043;
+  --action:#9db2ff;--press:rgba(255,255,255,.06);--danger:#ffaca6;
+  --cn:#ffaaa3;--hk:#eec483;--sg:#b6d991;--logo-border:rgba(255,255,255,.12);
+ }
+}

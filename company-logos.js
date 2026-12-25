@@ -15,7 +15,7 @@
     const words=company.trim().split(/\s+/);
     letter=/^\p{Script=Han}/u.test(company)?company.slice(0,2):words.slice(0,2).map(w=>w[0]).join('').toUpperCase()||letter;
     if(!src)return '<div class="mono">'+esc(letter)+'</div>';
-    return '<div class="mono has-company-logo" data-monogram="'+esc(letter)+'"><img class="company-logo" src="'+esc(src)+'" alt="" width="24" height="24" loading="'+(eager?'eager':'lazy')+'" decoding="async" fetchpriority="'+(eager?'auto':'low')+'" /></div>';
+    return '<div class="mono has-company-logo" data-monogram="'+esc(letter)+'"><img class="company-logo" src="'+esc(src)+'" alt="" width="32" height="32" loading="'+(eager?'eager':'lazy')+'" decoding="async" fetchpriority="'+(eager?'auto':'low')+'" /></div>';
   }
   function failed(img){
     if(!img?.matches?.('img.company-logo'))return;
@@ -31,7 +31,7 @@
       img.loading='eager';img.addEventListener('error',()=>failed(img),{once:true});
       try{
         if(typeof Image==='undefined'){if(img.decode)await img.decode();return;}
-        const ready=new Image(24,24);ready.className='company-logo';ready.alt='';ready.loading='eager';ready.decoding='async';ready.src=img.getAttribute('src');
+        const ready=new Image(32,32);ready.className='company-logo';ready.alt='';ready.loading='eager';ready.decoding='async';ready.src=img.getAttribute('src');
         await ready.decode();
         if(img.parentElement&&img.getAttribute('src')===ready.getAttribute('src'))img.replaceWith(ready);
       }catch{if(!img.dataset.fallbackTried)failed(img);}

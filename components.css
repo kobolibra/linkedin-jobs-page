@@ -1,0 +1,87 @@
+.nj-icon{flex:none;vertical-align:middle;pointer-events:none;width:20px;height:20px;stroke-width:1.75}
+.nj-icon.icon-more{stroke-width:3.5}
+.nj-icon:is(.icon-next,.icon-original,.icon-down){width:16px;height:16px}
+:is(#my-jobs,#jobs,#roles,#coPanel) .mono{
+ --size:32px;display:grid;place-items:center;box-sizing:border-box;width:var(--size);height:var(--size);min-width:var(--size);
+ flex:0 0 var(--size);background:white;color:#142b43;border:1px solid var(--logo-border);border-radius:6px;padding:3px;font-size:var(--caption);overflow:hidden
+}
+:is(#coPanel,#roles) .mono{--size:40px}
+:is(#my-jobs,#jobs,#roles,#coPanel) .mono img.company-logo{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border:0;padding:0}
+#my-jobs .njw-saved-logo{width:32px;height:32px;flex-basis:32px;background:none;border:0;padding:0}
+#jobs .job-sub{appearance:none;padding:0;background:none;border:0;text-align:left;font-family:inherit}
+#jobs .job-meta-end{display:flex;align-items:center;gap:var(--s2)}
+#jobs .job .job-actions{gap:var(--s2)}
+#jobs .job .ban{display:none}
+:is(#jobs,#my-jobs) :is(.job-jd summary,.job-jd-toggle,.njw-saved-jd-toggle,.job-history-toggle,.njw-stage,.application-trigger){
+ position:relative;inset:auto;display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);vertical-align:middle;
+ width:auto;min-width:44px;height:28px;min-height:28px;padding:0 var(--s2);border:1px solid var(--line);border-radius:var(--pill);
+ background:var(--card);color:var(--ink);font:550 var(--meta)/1 var(--sans,sans-serif);list-style:none;cursor:pointer;
+ white-space:nowrap;overflow:visible;opacity:1;visibility:visible;transform:none;box-shadow:none;flex:none
+}
+:is(#my-jobs,#jobs) :is(.job-jd summary,.job-jd-toggle,.njw-saved-jd-toggle,.job-history-toggle,.application-trigger,.star,.job-more-mobile)::before,
+:is(#my-jobs,#jobs) :is(.star,.njw-title-out,.job-more-mobile)::after{content:none;display:none}
+:is(#my-jobs,#jobs) :is(.job-jd summary,.job-jd-toggle,.njw-saved-jd-toggle,.job-history-toggle,.application-trigger)::after{
+ content:"";display:block;position:absolute;inset:-3px 0;transform:none;border:0;width:auto;height:auto;background:none
+}
+:is(#my-jobs,#jobs) :is(.job-jd summary,.job-jd-toggle,.njw-saved-jd-toggle,.job-history-toggle) svg{display:block;width:16px;height:16px;transform:none;fill:none}
+:is(#my-jobs,#jobs) :is(.star,.njw-star,.job-more-mobile,.njw-role-more summary),.njw-modal .njw-close,dialog .ap-close{
+ display:inline-grid;place-items:center;padding:0;width:44px;height:44px;min-width:44px;flex:none;
+ background:transparent;border:0;box-shadow:none;color:var(--muted);border-radius:var(--control);cursor:pointer
+}
+:is(#jobs,#my-jobs) :is(.star,.njw-star,.job-more-mobile,.njw-role-more summary) svg{display:block;width:20px;height:20px}
+:is(#jobs,#my-jobs) :is(.star,.njw-star)[aria-pressed=true],#favToggle.active{opacity:1;visibility:visible;color:var(--action)}
+[aria-pressed=true] .icon-save,#favToggle.active .icon-save{fill:currentColor}
+#jobs .job .job-more-mobile{position:absolute;inset:var(--s2) 0 auto auto;z-index:2}
+#jobs .job .star{position:absolute;inset:var(--s2) 44px auto auto;z-index:2;pointer-events:auto}
+#jobs .job{position:relative;padding-right:96px;grid-template-columns:32px minmax(0,1fr) auto;gap:var(--s2)}
+#jobs .job :is(.job-meta-line,.job-main,.job-right-mobile,.job-actions,.job-meta-end,.job-detail-line){position:static}
+#jobs .job .job-actions{opacity:1;visibility:visible;pointer-events:auto}
+#my-jobs .njw-saved-row,#my-jobs .njw-saved-header{grid-template-columns:minmax(0,1fr) 88px;gap:var(--s2)}
+#my-jobs .njw-saved-row .njw-saved-actions{align-self:start;flex-direction:row;gap:0}
+#my-jobs .njw-saved-firm{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s2);font-size:var(--meta)}
+#my-jobs .njw-saved-firm::after{content:none}
+#my-jobs .njw-saved-role-heading{display:flex;align-items:baseline;gap:var(--s2)}
+#my-jobs .njw-saved-info :is(.njw-stage,.njw-saved-jd-toggle,.job-history-toggle){margin:0 var(--s2) 0 0;min-height:28px}
+#my-jobs .job-history-panel,#jobs .job-history-panel{grid-column:1/-1}
+.job-history-list{list-style:none;margin:0;padding:0}
+:is(#jobs,#my-jobs,dialog) .job-history-item{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:var(--s2);padding:var(--s3) 0;font-size:var(--meta);align-items:center;border-bottom:1px solid var(--line)}
+.job-history-item::before{display:none}
+.job-history-link{color:var(--action);display:inline-flex;align-items:center;min-height:32px}
+:is(#roles,#my-jobs) :is(.njw-filter-entry,.njw-saved-tool),#favToggle{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--control);color:var(--ink);min-height:36px;gap:var(--s2)}
+#roles .njw-filter-entry::before{content:none}
+#roles .njw-filter-entry.filtered::after,#my-jobs .njw-saved-tool-badge:not([hidden]){content:"";position:absolute;inset:3px 3px auto auto;width:8px;min-width:8px;height:8px;min-height:8px;background:var(--action);border-radius:50%;padding:0}
+:is(#regions,.njw-saved-market-rail,.mw-tabs,.top50-tabs,.njw-density>div){background:var(--press);border-radius:var(--control);padding:var(--s1)}
+:is(#regions,#my-jobs,.analytics-card,.njw-density) :is(.seg,.njw-saved-market-pick,.njw-flow-switch,.mw-tab,.top50-tab,[aria-pressed]):not(.njw-star){min-height:32px;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:var(--control)}
+:is(#regions,#my-jobs,.analytics-card,.njw-density) :is(.seg,.njw-saved-market-pick,.njw-flow-switch,.mw-tab,.top50-tab,button[aria-pressed]):is(.active,[aria-pressed=true],[aria-selected=true]):not(.njw-star){background:var(--card);color:var(--action);border:1px solid var(--line)}
+#my-jobs .njw-sections [aria-current],#marketViews [aria-selected=true]{background:none;color:var(--action);box-shadow:inset 0 -2px var(--action);border-radius:0}
+#coPanel.on .co-name{font-size:var(--subtitle);overflow-wrap:normal;word-break:normal;hyphens:auto}
+@media(hover:hover){
+ #jobs .job:not(:hover,:focus-within,.is-favorite) .star{opacity:0}
+ :is(#jobs,#my-jobs) :is(.job,.njw-saved-row,.star,.njw-star,.job-more-mobile,summary):hover{background:var(--hover)}
+ .job-title:hover{text-decoration:underline}
+}
+@media(min-width:761px){
+ .njw-modal .njw-close,dialog .ap-close{width:36px;min-width:36px;height:36px}
+ #roles .njw-company-line{display:none}
+}
+@media(max-width:760px){
+ #jobs .job{grid-template-columns:32px minmax(0,1fr);padding:var(--s4) 0}
+ #jobs .job .job-heading{padding-inline-end:88px}
+ #jobs .job :is(.job-meta-line,.job-detail-line,.job-jd-row,.job-meta-end,.job-right-mobile){display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);min-width:0;overflow:visible}
+ #jobs .job :is(.job-jd-row,.job-detail-line,.job-meta-end,.job-actions){display:contents}
+ #jobs .job :is(.job-jd-toggle,.job-history-toggle,.application-trigger){order:3;margin-block:var(--s2)}
+ :is(#my-jobs,#jobs) :is(.job-jd summary,.job-jd-toggle,.njw-saved-jd-toggle,.job-history-toggle,.application-trigger)::after{inset:-9px 0}
+ #my-jobs .njw-saved-row{display:block;position:relative}
+ #my-jobs .njw-saved-role-heading{padding-right:88px;flex-wrap:wrap;gap:var(--s1)}
+ #my-jobs .njw-saved-row .njw-saved-actions{position:absolute;right:0;top:var(--s2)}
+ #my-jobs .njw-saved-row .njw-saved-firm{margin-bottom:var(--s4)}
+ #my-jobs .njw-saved-info :is(.njw-stage,.njw-saved-jd-toggle,.job-history-toggle){margin:0 var(--s1) var(--s3) 0}
+ #my-jobs .njw-saved-market-pick,#roles .seg{flex:1;min-height:44px}
+ dialog .job-history-item{grid-template-columns:1fr auto}
+ .job-history-link{min-height:44px}
+ :is(#roles,#my-jobs) :is(.njw-filter-entry,.njw-saved-tool){min-height:44px}
+}
+@keyframes nj-enter{from{opacity:0;transform:translateY(4px)}}
+[popover]:popover-open,.njw-site-menu[open]>div,.job-history-panel:not([hidden]){animation:nj-enter 140ms ease-out}
+@media(max-width:760px){dialog[open]:not(.njw-reader){animation:nj-enter 220ms ease-out;border-radius:var(--sheet) var(--sheet) 0 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0ms!important;transition-duration:0ms!important;animation-delay:0ms!important;scroll-behavior:auto!important}}

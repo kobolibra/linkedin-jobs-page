@@ -50,6 +50,12 @@ def thumbnail(raw):
     with Image.open(io.BytesIO(raw)) as im:
         if im.width*im.height>4000000 or min(im.size)<8: raise ValueError('invalid dimensions')
         im=ImageOps.exif_transpose(im).convert('RGBA')
+        # Trim transparent and near-white margins without clipping pale logos.
+        background=Image.new('RGBA', im.size, 'white')
+        background.alpha_composite(im)
+        bounds=background.convert('L').point(lambda p: 255 if p < 248 else 0).getbbox()
+        if bounds and min(bounds[2]-bounds[0],bounds[3]-bounds[1])>=8:
+            im=im.crop(bounds)
         im.thumbnail((64,64),Image.Resampling.LANCZOS)
         canvas=Image.new('RGBA',(64,64),(255,255,255,0));canvas.alpha_composite(im,((64-im.width)//2,(64-im.height)//2))
         out=io.BytesIO();canvas.save(out,'WEBP',quality=85,method=4)
