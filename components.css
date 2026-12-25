@@ -51,8 +51,8 @@
 #roles .njw-filter-entry::before{content:none}
 #roles .njw-filter-entry.filtered::after,#my-jobs .njw-saved-tool-badge:not([hidden]){content:"";position:absolute;inset:3px 3px auto auto;width:8px;min-width:8px;height:8px;min-height:8px;background:var(--action);border-radius:50%;padding:0}
 :is(#regions,.njw-saved-market-rail,.mw-tabs,.top50-tabs,.njw-density>div){background:var(--press);border-radius:var(--control);padding:var(--s1)}
-:is(#regions,#my-jobs,.analytics-card,.njw-density) :is(.seg,.njw-saved-market-pick,.njw-flow-switch,.mw-tab,.top50-tab,[aria-pressed]):not(.njw-star){min-height:32px;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:var(--control)}
-:is(#regions,#my-jobs,.analytics-card,.njw-density) :is(.seg,.njw-saved-market-pick,.njw-flow-switch,.mw-tab,.top50-tab,button[aria-pressed]):is(.active,[aria-pressed=true],[aria-selected=true]):not(.njw-star){background:var(--card);color:var(--action);border:1px solid var(--line)}
+:is(#regions,#my-jobs,.analytics-card,.njw-density) :is(.seg,.njw-saved-market-pick,.njw-flow-switch,.mw-tab,.top50-tab,.njw-density button[aria-pressed]):not(.njw-star){min-height:32px;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:var(--control)}
+:is(#regions,#my-jobs,.analytics-card,.njw-density) :is(.seg,.njw-saved-market-pick,.njw-flow-switch,.mw-tab,.top50-tab,.njw-density button[aria-pressed]):is(.active,[aria-pressed=true],[aria-selected=true]):not(.njw-star){background:var(--card);color:var(--action);border:1px solid var(--line)}
 #my-jobs .njw-sections [aria-current],#marketViews [aria-selected=true]{background:none;color:var(--action);box-shadow:inset 0 -2px var(--action);border-radius:0}
 #coPanel.on .co-name{font-size:var(--subtitle);overflow-wrap:normal;word-break:normal;hyphens:auto}
 @media(hover:hover){

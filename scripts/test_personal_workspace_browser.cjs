@@ -122,7 +122,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    async function becomeGuest(){
      const drained=await page.evaluate(async()=>{const p=window.AccountPreferences;if(!p)return true;const synced=await p.flush();if(!synced||p.pending().length)return false;p.stop();return true;});
      assert.equal(drained,true,'the old fixture account finishes its sync before being signed out');
-     guest=true;await page.goto('http://localhost/?guest=1');
+     await page.evaluate(()=>new Promise(resolve=>NJLayers.afterClose(resolve)));
+     guest=true;await page.goto('http://localhost/?guest=1',{waitUntil:'domcontentloaded',timeout:30000});
    }
    await becomeGuest();await page.waitForFunction(()=>!!window.AuthGuest?.openMyJobs);
    await page.evaluate(()=>AuthGuest.openMyJobs());await one('.auth-modal[open]').waitFor();assert.match(await one('#authIntro').textContent(),/同步|in sync/);

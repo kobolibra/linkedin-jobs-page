@@ -355,7 +355,8 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
   assert.equal(await page.evaluate(()=>loadedJobs.length),12);
   assert.ok(await page.locator('#jobs .job:visible').count()>0);
   assert.ok(await page.locator('#jobs .job').count()<=12);
-  await page.goto(base+'/about');await page.locator('#about-title').waitFor({state:'visible'});assert.equal(await modal(page).count(),0);
+  await page.evaluate(()=>new Promise(resolve=>NJLayers.afterClose(resolve)));
+  await page.goto(base+'/about',{waitUntil:'domcontentloaded',timeout:30000});await page.locator('#about-title').waitFor({state:'visible'});assert.equal(await modal(page).count(),0);
   await page.goto(base+'/privacy');await page.locator('#deletion-heading').waitFor({state:'visible'});assert.equal(await modal(page).count(),0);
   await page.goto(base+'/');await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.MarketViews,null,{timeout:30000});
   console.log('GUEST_MARKET_PHASE',engine,width,'mock login');

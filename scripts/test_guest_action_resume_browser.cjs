@@ -39,9 +39,7 @@ const today=new Date().toISOString(),fixtureJobs=[
     await page.goto('http://localhost/'+(startMarket?'#market':'#roles'));await page.waitForFunction(()=>!!window.AuthGuest?.openMyJobs&&!!document.querySelector('#jobs .job'));
     if(!startMarket){
      await page.locator('#regions [data-region="HK"]').click();
-     if(width>720){await page.locator('#company').selectOption('BNY');await page.locator('#age').selectOption('0-6');}
-     else {await page.locator('.njw-filter-entry').click();await page.locator('.njw-editor select').nth(1).selectOption('BNY');await page.locator('.njw-editor select').nth(2).selectOption('0-6');await page.locator('.njw-modal footer .njw-primary').click();await page.locator('.njw-modal[open]').waitFor({state:'detached'});}
-     await page.waitForFunction(()=>document.querySelector('#company').value==='BNY'&&document.querySelector('#age').value==='0-6');
+     for(const selector of ['#company','#age'])assert.equal(await page.locator(selector).isVisible(),false);
     }
     const card=page.locator('#jobs .job[data-id="'+id+'"]');
     if(action==='search'||action==='cancel')await page.locator('#search').click();
@@ -65,7 +63,7 @@ const today=new Date().toISOString(),fixtureJobs=[
      const expected=action==='myjobs'?'my-jobs':action==='market'?'market':'roles';
      await page.waitForFunction(route=>document.body.dataset.njwRoute===route,expected);
      if(!startMarket){
-      await page.waitForFunction(()=>activeRegion==='HK'&&document.querySelector('#company').value==='BNY'&&document.querySelector('#age').value==='0-6');
+      await page.waitForFunction(()=>activeRegion==='HK');
       if(action==='search')await page.waitForFunction(()=>document.activeElement===document.querySelector('#search'));
       if(action==='details'){
        await page.locator('.njw-reader[open] .job-jd-text[data-loaded="true"]').waitFor();
