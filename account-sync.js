@@ -34,6 +34,7 @@
   setJobReplacements(replacements){
    const edges=new Map(Object.entries(replacements||{}).filter(([old,next])=>/^ln:[0-9]+$/.test(old)&&typeof next==='string'&&/^ln:[0-9]+$/.test(next)));
    this.jobReplacements.clear();
+   this.replacementEdges=edges;
    for(const old of edges.keys()){
     const visited=new Set();let current=old;
     while(edges.has(current)&&!visited.has(current)){visited.add(current);current=edges.get(current);}
@@ -42,20 +43,43 @@
    this.emit();
   }
   jobKey(item){const key=storedJobKey(item);return this.jobReplacements.get(key)||key;}
-  snapshot(){
-   // Resolve server revisions and queued user actions across the entire replacement chain.
-   const pending=this.pending(),map=new Map(this.rows),favorites=new Map();
+  favoriteKeys(pending){
+   // Resolve formats of the SAME listing before grouping different LinkedIn IDs.
+   // The outbox is already ordered and takes precedence over committed revisions.
+   const listings=new Map();
+   const remember=(row,order)=>{
+    const id=storedJobKey(row.item);
+    if(!listings.has(id)||listings.get(id).order<order)listings.set(id,{order,present:row.present});
+   };
+   let order=0;
    for(const row of this.rows.values()){
     if(row.kind!=='favs')continue;
-    const item=this.jobKey(row.item);
-    if((favorites.get(item)?.revision||0)<row.revision)favorites.set(item,row);
+    remember(row,row.revision);
+    order=Math.max(order,row.revision);
    }
-   for(const op of pending){
-    if(op.kind==='favs')favorites.set(this.jobKey(op.item),op);
-    else map.set(keyOf(op.kind,op.item),op);
+   for(const op of pending)if(op.kind==='favs')remember(op,++order);
+
+   // A removal on A cannot erase an independent save on B if A -> B.
+   // Ignore only those removals. A later unstar on B still clears A's
+   // inherited favorite, even if B later becomes a predecessor of C.
+   const favorites=new Map();
+   for(const [id,row] of listings){
+    const item=this.jobReplacements.get(id)||id;
+    // Follow only paths resolved to a terminal ID, never cycles or sibling branches.
+    if(!row.present&&id!==item){
+     let next=this.replacementEdges.get(id);
+     while(next&&!listings.get(next)?.present)next=this.replacementEdges.get(next);
+     if(next)continue;
+    }
+    if(!favorites.has(item)||favorites.get(item).order<row.order)favorites.set(item,row);
    }
+   return [...favorites].filter(([,row])=>row.present).map(([item])=>item);
+  }
+  snapshot(){
+   const pending=this.pending(),map=new Map(this.rows);
+   for(const op of pending)if(op.kind!=='favs')map.set(keyOf(op.kind,op.item),op);
    const lists=Object.fromEntries(kinds.map(k=>[k,[]]));
-   for(const [item,row] of favorites)if(row.present)lists.favs.push(item);
+   lists.favs=this.favoriteKeys(pending);
    for(const row of map.values()){
     if(!row.present||!lists[row.kind]||row.kind==='favs')continue;
     let item=row.item;

@@ -319,3 +319,73 @@ test('a full-size historical acknowledgement round-trips through the real batche
  assert.deepEqual(unread(r,[alertRole('ln:9999999999',100)],get(b)),['ln:9999999999']);
  b.sync.set('workspace',JSON.stringify(alertAPI.replace(get(b),r,true)));assert.ok(await b.sync.flush());assert.ok(await a.sync.flush());assert.deepEqual(get(a),[]);
 });
+
+test('a late replacement map keeps independently saved successors when old ads were cleared',async()=>{
+ const f=fixture(),device=f.client(),second=f.client();
+ const old='ln:8100001',next='ln:8100002',third='ln:8100003',other='ln:8100004';
+ const save=async item=>{device.sync.toggleFavorite(item);assert.ok(await device.sync.flush());};
+ await save(old);await save(other);await save(next);await save(old);
+ const rows=()=>f.sql.prepare('SELECT * FROM account_sync_changes ORDER BY revision').all();
+ const original=rows();
+ for(const client of [device,second]){
+  client.sync.setJobReplacements({[old]:next});
+  await client.sync.flush();
+  assert.deepEqual(Array.from(client.sync.snapshot().favs),[next,other]);
+  client.sync.setJobReplacements({[old]:next,[next]:third});
+  assert.deepEqual(Array.from(client.sync.snapshot().favs),[third,other]);
+  assert.equal(client.sync.pending().length,0);
+ }
+ assert.deepEqual(rows(),original,'reading a new mapping must not change stored favorites');
+ assert.equal(second.sync.toggleFavorite(old),false,'intentional unstar now addresses the displayed successor');
+ assert.equal(second.sync.pending()[0].item,third);
+ await second.sync.flush();await device.sync.flush();
+ assert.deepEqual(Array.from(device.sync.snapshot().favs),[other]);
+});
+
+test('an old-device removal stays local to its predecessor across offline replay and retry',async()=>{
+ const f=fixture(),stale=f.client(),fresh=f.client(),other=f.client('beta');
+ const old='ln:8200001',next='ln:8200002',edges={[old]:next};
+ stale.sync.toggleFavorite(old);await stale.sync.flush();
+ stale.offline(true);stale.sync.toggleFavorite(old);
+ fresh.sync.toggleFavorite(next);await fresh.sync.flush();
+ other.sync.toggleFavorite(old);await other.sync.flush();
+ for(const c of [fresh,other])c.sync.setJobReplacements(edges);
+ const reload=f.client('alpha',stale.store);
+ reload.sync.setJobReplacements(edges);reload.loseAck();
+ assert.equal(await reload.sync.flush(),false);
+ assert.deepEqual(Array.from(reload.sync.snapshot().favs),[next]);
+ assert.ok(await reload.sync.flush());await fresh.sync.flush();
+ assert.deepEqual(Array.from(fresh.sync.snapshot().favs),[next]);
+ fresh.sync.toggleFavorite(next);await fresh.sync.flush();await reload.sync.flush();
+ assert.equal(reload.sync.snapshot().favs.length,0);
+ assert.deepEqual(Array.from(other.sync.snapshot().favs),[next]);
+});
+
+test('late alias resolution respects the direction of confirmed replacements, not numeric ID order',()=>{
+ const {sync}=fixture().client();
+ const a='ln:8800003',b='ln:8800001',c='ln:8800002',alias='https://cn.linkedin.com/jobs/view/demo-8800001';
+ const cases=[
+  [[[a,true]],true],
+  [[[a,true],[b,false]],false],
+  [[[b,true],[a,false]],true],
+  [[[a,true],[b,true],[c,false],[a,false]],false],
+  [[[b,true],[alias,false],[a,false]],false],
+  [[[alias,true],[a,false]],true],
+  [[[b,true],[c,false],[c,true],[a,false]],true],
+ ];
+ sync.setJobReplacements({[a]:b,[b]:c});
+ for(const [ops,expected] of cases){
+  sync.rows.clear();
+  for(const [i,[item,present]] of ops.entries())sync.rows.set(item,{kind:'favs',item,present,revision:i+1});
+  assert.deepEqual(Array.from(sync.snapshot().favs),expected?[c]:[],JSON.stringify(ops));
+ }
+ sync.rows.clear();
+ sync.rows.set(a,{kind:'favs',item:a,present:false,revision:2});
+ sync.rows.set(b,{kind:'favs',item:b,present:true,revision:1});
+ sync.setJobReplacements({[a]:c,[b]:c});
+ assert.deepEqual(Array.from(sync.snapshot().favs),[],'no inferred order between siblings');
+ sync.setJobReplacements({[a]:b,[b]:a});
+ assert.deepEqual(Array.from(sync.snapshot().favs),[b],'cycles do not merge');
+ sync.setJobReplacements({});
+ assert.deepEqual(Array.from(sync.snapshot().favs),[b],'no mapping, no inheritance');
+});
