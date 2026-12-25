@@ -4,7 +4,10 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const app=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8');
 const source=app.split('// A single delegated gesture handler keeps large lists inexpensive.')[1];
-const helper=app.slice(app.indexOf('function requestListFavorite('),app.indexOf('jobsEl.addEventListener("click",e=>{',app.indexOf('function requestListFavorite(')));
+const helperStart=app.indexOf('function requestListFavorite(');
+const helperEnd=app.indexOf('jobsEl.addEventListener("click"',helperStart);
+assert.ok(helperStart>=0&&helperEnd>helperStart,'favorite helper must end before delegated list clicks');
+const helper=app.slice(helperStart,helperEnd);
 function setup(){
   const events={}, fields={},favs=new Set(),blocked=new Set();let modal=null,selection='',mobile=true,pendingRemoval=null;
   const node=()=>({textContent:'',children:[],setAttribute(k,v){this[k]=v;},append(...n){this.children.push(...n);},replaceChildren(...n){this.children=n;this.textContent=n.map(x=>x.textContent||'').join('');}});

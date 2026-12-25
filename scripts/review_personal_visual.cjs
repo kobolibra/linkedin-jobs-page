@@ -2,11 +2,12 @@
  * From the candidate checkout:
  *   CHROME_EXECUTABLE=/path/to/chrome node scripts/review_personal_visual.cjs \
  *     --snapshot /path/to/34e2e65 --output /tmp/review-en --lang en --theme light
+ *   Add --journey-only to check #25 alone; PERSONAL_BROWSER=webkit selects WebKit.
  *   Repeat with --lang zh --theme dark. Optional --baseline for the
  *   previous implementation (dialog-based My Jobs). All requests are local
  *   fixtures, including a demo account; no production sign-in or writes.
  */
-const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright-core');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url'),engines=require('playwright-core');
 const args=process.argv.slice(2),arg=(key,fallback)=>{const i=args.indexOf('--'+key);return i>=0?args[i+1]:fallback;};
 const root=process.cwd(),snapshot=path.resolve(arg('snapshot',root)),out=path.resolve(arg('output','artifacts/personal-review'));
 const language=arg('lang','en'),theme=arg('theme','light'),baseline=args.includes('--baseline');fs.mkdirSync(out,{recursive:true});
@@ -21,7 +22,9 @@ const exactRoles=[
  ['ALYST, Specialist, Equity Capital Markets - Structuring & Execution, DBS Asia Capital, Global Financial Markets','DBS Bank']
 ];
 const chosen=exactRoles.map(([title,company])=>jobs.filter(j=>j.title===title&&j.company===company&&j.jobStatus==='active').sort((a,b)=>String(b.pushTime||b.firstSeen).localeCompare(String(a.pushTime||a.firstSeen)))[0]);
-assert.equal(chosen.filter(Boolean).length,6,'review saved-role source is missing');
+const journeyOnly=args.includes('--journey-only'),engine=process.env.PERSONAL_BROWSER||'chromium';
+assert.ok(['chromium','webkit'].includes(engine));
+if(!journeyOnly)assert.equal(chosen.filter(Boolean).length,6,'review saved-role source is missing');
 const keys=[],manifest=[];
 (async()=>{
  const assets=baseline?root:path.resolve(process.env.REVIEW_ASSET_ROOT||path.join(root,'public-assets'));
@@ -31,7 +34,7 @@ const keys=[],manifest=[];
  buildJdShards(path.join(snapshot,'jobs-details.json'),path.join(shardRoot,'jd-parts'));
  const {previewData,publicPreviewPayload}=await import(pathToFileURL(path.join(snapshot,'scripts/guest_preview.mjs')));
  const snapshotTime=Date.parse(index.updatedAt)||Date.now(),publicIndex=publicPreviewPayload(previewData(index,{},snapshotTime),index,snapshotTime);
- const browser=await chromium.launch({...process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{},args:['--no-sandbox']});
+ const browser=await engines[engine].launch(engine==='chromium'?{...process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{},args:['--no-sandbox']}:{});
  try{
   for(const [device,width,height] of [['m',390,844],['d',1440,960]]){
    async function setup(guest=false){
@@ -77,8 +80,10 @@ const keys=[],manifest=[];
     function targetLabel(){return (baseline?'before':'actual')+' '+language+' '+theme;}
     return {page,one,tab,show,route,close,shot,errors,requests};
    }
+   let f,page,one,tab,show,route,close,shot;
+   if(!journeyOnly){
    // #18–19: exact six roles from the original pinned snapshot, current Saved.
-   let f=await setup(),{page,one,tab,show,route,close,shot}=f;
+   f=await setup();({page,one,tab,show,route,close,shot}=f);
    await page.evaluate(ids=>AccountPreferences.set('favs',JSON.stringify(ids)),chosen.map(stableId));await page.waitForTimeout(180);await show();await one('.njw-saved-row').waitFor();assert.equal(await page.locator('.njw-saved-row').count(),6);await shot('fav');
    await one('.njw-stage').click();assert.deepEqual(await page.locator('.ap-step-dot').allTextContents(),['1','2','3','4','5','6']);await shot('stage');await page.locator('.application-editor .ap-close').click();
    // #21: one saved risk-analyst alert, no new matches; no followed firms.
@@ -104,6 +109,7 @@ const keys=[],manifest=[];
      assert.ok((await one('.njw-editor input').inputValue()).includes('Standard Chartered'));await shot('edit');
    }
    await page.close();
+   }
    // #25: same original 20 saved, 15 recorded, 6 interviewing, 1 Offer;
    // stages actually recorded 15/10/7/4/2/1, region totals 5/9/6.
    f=await setup();({page,one,tab,show,route,close,shot}=f);
@@ -116,8 +122,16 @@ const keys=[],manifest=[];
    });
    await page.waitForFunction(()=>{const d=JobApplications.workspaceSummary();return d.total===20&&d.applied===15&&d.interviewing===6&&d.counts.offer===1;});await show();await tab('journey');
    if(!baseline&&device==='d')await one('#my-jobs .njw-inline-flow svg').waitFor();
-   if(!baseline&&device==='m')assert.deepEqual(await page.locator('#my-jobs .njw-stage-bars dd').allTextContents(),['20','15','10','7','4','2','1']);
-   await shot('journey');await page.close();
+   if(!baseline){
+     assert.equal(await one('.njw-journey-totals + p').textContent(),language==='zh'?'6 个职位正在面试 · 7 个职位曾进入一面。其中 1 个随后获得了 Offer。':'6 interviewing now · 7 reached a first interview. One has since received an offer.');
+     assert.equal(await one('.njw-interview-summary strong').textContent(),language==='zh'?'6 个职位正在面试':'6 interviewing now');
+     if(device==='m'){
+       assert.equal(await one('#my-jobs .njw-page-toolbar h2').textContent(),language==='zh'?'已到达阶段':'Stages reached');
+       assert.equal(await one('#my-jobs .njw-page-toolbar + p').textContent(),language==='zh'?'各阶段累计占比，以 20 个收藏职位为基数':'Cumulative share of 20 saved roles');
+       assert.deepEqual(await page.locator('#my-jobs .njw-stage-bars dd').allTextContents(),['20 · 100%','15 · 75%','10 · 50%','7 · 35%','4 · 20%','2 · 10%','1 · 5%']);
+     }
+   }
+   await shot('journey');await page.close();if(journeyOnly)continue;
    // #26: settings over Market; original authenticated account name Demo.
    f=await setup();({page,one,tab,show,route,close,shot}=f);await page.evaluate(()=>AccountPreferences.flush());await route('market');
    if(!baseline&&device==='m'){await one('.njw-site-menu summary').click();await one('.njw-site-menu button:first-of-type').click();}
@@ -127,6 +141,6 @@ const keys=[],manifest=[];
    f=await setup(true);({page,one,tab,show,route,close,shot}=f);await page.evaluate(()=>AuthGuest.openMyJobs());await one('.auth-modal[open]').waitFor();await one('#googleLogin[aria-disabled="false"]').waitFor();await shot('sign');
    assert.ok(!f.requests.some(x=>x==='jobs-index.json'||x==='account-sync.js'||x.startsWith('jd-parts/')),'guest requested protected data');await page.close();
   }
-  assert.equal(keys.length,19);fs.writeFileSync(path.join(out,'personal-manifest.json'),JSON.stringify(manifest,null,2));console.log('All '+keys.length+' original image keys rendered.');
+  assert.equal(keys.length,journeyOnly?2:19);fs.writeFileSync(path.join(out,'personal-manifest.json'),JSON.stringify(manifest,null,2));console.log('All '+keys.length+' original image keys rendered.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1});

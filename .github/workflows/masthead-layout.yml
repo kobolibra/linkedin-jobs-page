@@ -5,6 +5,8 @@ on:
       - 'scripts/install_browser_tests.sh'
       - 'index.html'
       - 'next-journey-masthead.css'
+      - 'workspace.css'
+      - 'workspace.js'
       - 'account-identity.css'
       - 'auth.css'
       - 'account.js'

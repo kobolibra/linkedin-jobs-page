@@ -761,6 +761,11 @@
    const details=el('details','njw-stage-detail'),dl=el('dl','njw-stage-counts');details.append(el('summary','',t('Current stage breakdown','当前阶段明细')),dl);
    for(const [key] of JobApplications.stages){const line=el('div');line.append(el('dt','',stageText(key)),el('dd','',String(data.counts[key])));dl.append(line);}return details;
  }
+ const journeyPhone=matchMedia('(max-width:720px)');
+ journeyPhone.addEventListener('change',()=>{
+   // Rotate/resize in place without reopening the workspace or closing its flow dialog.
+   if(personalActive()&&activePersonalTab==='journey'){pageContent.replaceChildren();journeyPage();}
+ });
  function journeyPage(){
    const data=JobApplications.workspaceSummary?.();
    if(!data){pageContent.append(small(t('Loading application history…','正在载入申请历程…')));return;}
@@ -769,16 +774,22 @@
      const item=el('div');item.append(el('dd','',String(value)),el('dt','',label));nums.append(item);
    }
    pageContent.append(nums);
-   if(data.total)pageContent.append(small(t('Interviewing counts current interviews. The flow and stage totals count every saved role that reached each recorded stage.','面试中只计当前状态。流图与阶段累计按曾到达各阶段的收藏职位统计。')));
+   if(data.total){
+     const note=el('p','njw-interview-summary'),[current,reached]=JobApplications.interviewSummary(data,{chinese:document.documentElement.lang.startsWith('zh')});
+     note.append(el('strong','',current),' · '+reached);pageContent.append(note);
+   }
    const title=el('div','njw-page-toolbar'),h=el('h2','',t('Application journey','申请历程')),actions=el('div','njw-page-actions');
-   const phone=matchMedia('(max-width:720px)').matches;
+   const phone=journeyPhone.matches;
    const chosen=journeyView||(phone?'totals':'flow');
-   const subtitle=small(t('Share of ','占 ')+data.total+' '+t('saved roles · Stages you recorded','条收藏职位 · 仅记录的阶段'));
+   const roleCount=data.total+' '+(data.total===1?'saved role':'saved roles');
+   const subtitle=small(phone
+     ?t('Cumulative share of '+roleCount,'各阶段累计占比，以 '+data.total+' 个收藏职位为基数')
+     :t('Share of '+roleCount+' · Stages you recorded','占 '+data.total+' 条收藏职位 · 仅记录的阶段'));
    if(phone){title.append(h,actions);pageContent.append(title,subtitle);}else{
      const copy=el('div','njw-journey-heading');copy.append(h,subtitle);title.append(copy,actions);pageContent.append(title);
    }
    if(phone){
-     h.textContent=t('Stage totals','阶段累计');
+     h.textContent=t('Stages reached','已到达阶段');
      actions.append(button(t('View flow ↗','查看流图 ↗'),()=>JobApplications.openFlow(),'njw-text'));
    }else for(const [key,label] of [['flow',t('Flow','流图')],['totals',t('Stage totals','阶段累计')]]){
      const b=button(label,()=>{journeyView=key;dashboard('journey')},'njw-flow-switch');b.setAttribute('aria-pressed',String(chosen===key));actions.append(b);
@@ -790,7 +801,7 @@
      const totals=el('dl','njw-stage-bars');
      for(const [key] of JobApplications.stages.slice(0,7)){
        const n=data.nodes.find(node=>node.id===key)?.value||0,line=el('div'),track=el('span','njw-stage-track'),fill=el('i');fill.style.width=Math.min(100,n/data.total*100)+'%';track.append(fill);
-       const amount=el('dd','',String(n));amount.dataset.percent=Number((100*n/data.total).toFixed(1))+'%';
+       const amount=el('dd','',n+' · '+Number((100*n/data.total).toFixed(1))+'%');
        line.append(el('dt','',stageText(key)),track,amount);totals.append(line);
      }
      pageContent.append(totals);

@@ -40,7 +40,10 @@ function harness(sections=[]) {
   vm.createContext(c);vm.runInContext(fs.readFileSync(new URL('../list-query.js',import.meta.url),'utf8'),c);
   const controls=app.slice(app.indexOf('favEl.addEventListener("click"'),app.indexOf('const setRegion='));
   const filtering=app.slice(app.indexOf('function countLoadedActiveJobs(){'),app.indexOf('document.addEventListener("keydown"',app.indexOf('function refreshFavoriteFilterView(){')));
-  const clicks=app.slice(app.indexOf('function requestListFavorite('),app.indexOf('jobsEl.addEventListener("keydown",e=>',app.indexOf('jobsEl.addEventListener("click",e=>{')));
+  const start=app.indexOf('function requestListFavorite('),listener=app.indexOf('jobsEl.addEventListener("click"',start);
+  const end=app.indexOf('jobsEl.addEventListener("keydown"',listener);
+  assert.ok(start>=0&&listener>start&&end>listener,'load the actual delegated click listener together with its handler');
+  const clicks=app.slice(start,end);
   vm.runInContext(controls+'\n'+filtering+'\n'+clicks,c);
   return c;
 }
@@ -107,7 +110,11 @@ test('all date-heading paths format active counts as 有效 N',()=>{
 test('each star click synchronizes both device buttons and the favorite index',()=>{
   const a=card('saved'),s=section([a]),c=harness([s]),buttons=[element(),element()];
   a.closest=()=>s;a.querySelectorAll=()=>buttons;
-  const event={preventDefault(){},target:{closest:selector=>selector==='.job'?a:selector==='.star'?buttons[0]:null}};
+  c.jobsEl.contains=node=>node===a;
+  const event={currentTarget:c.jobsEl,preventDefault(){},target:{closest:selector=>selector==='.job'?a:selector==='.star'?buttons[0]:null}};
+  const outside=card('other-list');
+  c.jobsEl.events.click({...event,target:{closest:selector=>selector==='.job'?outside:selector==='.star'?buttons[0]:null}});
+  assert.equal(c.favs.size,0,'a row outside this delegated list cannot be changed');
   c.jobsEl.events.click(event);
   assert.equal(c.favs.has('saved'),true);assert.equal(s._favoriteCards.has(a),true);
   for(const b of buttons){assert.equal(b.classList.contains('on'),true);assert.equal(b['aria-pressed'],'true');}

@@ -51,8 +51,28 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  await one('.ap-steps [data-stage="applied"]').click();await one('.application-editor .ap-close').click();
  assert.match(await one('.njw-stage').textContent(),/Applied|已投递/);
  await tab('journey');assert.equal(await one('.njw-journey-totals dd').textContent(),'1');
- if(width<500){assert.equal(await page.locator('.njw-stage-bars>div').count(),7);await one('#my-jobs .njw-page-actions .njw-text').click();await one('dialog.application-journey[open] .ap-chart svg').waitFor();assert.equal(await one('#ap-journey-title').textContent(),zh?'申请历程':'Your application journey');assert.equal(await one('.ap-legend .ap-key-progress').textContent(),zh?'已投递':'Applied');assert.equal(await one('.ap-chart svg .ap-node[data-tone="applied"] .ap-node-label').textContent(),zh?'已投递':'Applied');await one('.application-journey .ap-close').click();}
+ const journeyCopy=one('.njw-journey-totals + p'),journeyTitle=one('#my-jobs .njw-page-toolbar h2');
+ assert.equal(await journeyCopy.textContent(),zh?'0 个职位正在面试 · 0 个职位曾进入一面。':'0 interviewing now · 0 reached a first interview.');
+ assert.equal(await journeyTitle.textContent(),width<500?(zh?'已到达阶段':'Stages reached'):(zh?'申请历程':'Application journey'));
+ if(width<500){
+ assert.equal(await one('#my-jobs .njw-page-toolbar + p').textContent(),zh?'各阶段累计占比，以 1 个收藏职位为基数':'Cumulative share of 1 saved role');
+ assert.equal(await page.locator('.njw-stage-bars>div').count(),7);await one('#my-jobs .njw-page-actions .njw-text').click();await one('dialog.application-journey[open] .ap-chart svg').waitFor();assert.equal(await one('#ap-journey-title').textContent(),zh?'申请历程':'Your application journey');assert.equal(await one('.ap-legend .ap-key-progress').textContent(),zh?'已投递':'Applied');assert.equal(await one('.ap-chart svg .ap-node[data-tone="applied"] .ap-node-label').textContent(),zh?'已投递':'Applied');await one('.application-journey .ap-close').click();}
  else{await one('#my-jobs .njw-inline-flow svg').waitFor();assert.equal(await one('#my-jobs .njw-inline-flow .ap-node[data-tone="applied"] .ap-node-label').textContent(),zh?'已投递':'Applied');assert.equal(await page.locator('dialog.application-journey[open]').count(),0);}
+ if(width===1440){
+   // Rotate an open Journey across its actual layout breakpoint. Desktop choice survives.
+   const switches=page.locator('#my-jobs .njw-flow-switch');
+   await switches.last().click();await one('.njw-stage-bars').waitFor();
+   await page.setViewportSize({width:720,height:860});await page.getByRole('heading',{name:'Stages reached',exact:true}).waitFor();
+   assert.equal(await switches.count(),0);assert.equal(await one('#my-jobs .njw-page-toolbar + p').textContent(),'Cumulative share of 1 saved role');
+   // WebKit's non-overlay vertical scrollbar can take 12 CSS px out of its media viewport.
+   const gutter=await page.evaluate(()=>innerWidth-document.documentElement.clientWidth);
+   await page.setViewportSize({width:721+gutter,height:860});await switches.last().waitFor();assert.equal(await switches.last().getAttribute('aria-pressed'),'true');
+   await page.setViewportSize({width,height:860});await switches.first().click();await one('#my-jobs .njw-inline-flow svg').waitFor();
+ }
+ // Record two actual steps through the editor, then reopen Journey.
+ await tab('saved');await one('.njw-stage').click();
+ await one('.ap-steps [data-stage="first"]').click();await one('.ap-steps [data-stage="offer"]').click();await one('.application-editor .ap-close').click();
+ await tab('journey');assert.equal(await journeyCopy.textContent(),zh?'0 个职位正在面试 · 1 个职位曾进入一面。其中 1 个随后获得了 Offer。':'0 interviewing now · 1 reached a first interview. One has since received an offer.');
  await tab('task');await one('#my-jobs .njw-page-toolbar .njw-primary').click();await page.locator('.njw-editor input').nth(0).fill('Outside firm');await page.locator('.njw-editor input').nth(1).fill('Risk analyst');await one('.njw-editor .njw-primary').click();
  assert.equal(await page.locator('#my-jobs .njw-page-body article').count(),1);
  let task=await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).find(r=>r.type==='task'));assert.equal(task.source,'outside');

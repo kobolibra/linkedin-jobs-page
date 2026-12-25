@@ -41,6 +41,30 @@ test('graph conserves flow for mixed states and counts only unique favorites, in
  assert.equal(g.nodes.filter(n=>!g.links.some(l=>l.source===n.id)).reduce((s,n)=>s+n.value,0),10);
  assert.ok(!/NaN|Infinity/.test(svg(g)));assert.match(svg(g),/viewBox/);
 });
+test('Journey copy uses actual paths of unique, in-scope favorites; skips, terminals and corrections are not inferred',()=>{
+ const all=[];
+ for(const [id,steps] of Object.entries({
+  later:['first','final','offer','rejected'],direct:['offer'],skipped:['second'],rewind:['first','offer','first'],
+  reset:['first','offer','saved'],noReply:['first','no_response'],another:['first','offer'],removed:['first','offer']
+ })){
+  let event;for(const step of steps){event=change(event,step,id);all.unshift(JSON.stringify(event));}
+ }
+ const {interviewSummary}=scope.JobApplications;
+ const summary=(favorites,zh=false)=>interviewSummary(graph(favorites,index(all)),{chinese:zh}).join(' · ');
+ const included=['later','direct','skipped','rewind','reset','noReply','another','another'];
+ const mixed=graph(included,index(all));
+ assert.equal(mixed.interviewing,2);assert.equal(mixed.counts.offer,2);
+ assert.equal(mixed.nodes.find(n=>n.id==='first').value,4);assert.equal(mixed.offersAfterFirst,2);
+ assert.equal(summary(included),'2 interviewing now · 4 reached a first interview. 2 have since received an offer.');
+ assert.equal(summary(included,true),'2 个职位正在面试 · 4 个职位曾进入一面。其中 2 个随后获得了 Offer。');
+ // Same current and cumulative counts, but a skipped first and a later outcome:
+ // equality does not imply zero later offers. A terminal still retains its path.
+ assert.equal(summary(['later','skipped']),'1 interviewing now · 1 reached a first interview. One has since received an offer.');
+ assert.equal(summary(['later','skipped'],true),'1 个职位正在面试 · 1 个职位曾进入一面。其中 1 个随后获得了 Offer。');
+ assert.equal(summary(['rewind','reset','noReply','direct']),'1 interviewing now · 2 reached a first interview.');
+ assert.equal(summary(['skipped']),'1 interviewing now · 0 reached a first interview.');
+ assert.equal(summary([]),'0 interviewing now · 0 reached a first interview.');
+});
 test('the server and client reject malformed stages, paths and timestamps',()=>{
  const event=change(null,'first');assert.ok(validApplicationItem(JSON.stringify(event)));assert.ok(valid(event));
  for(const override of [{s:'admin'},{p:['second','first']},{p:['applied']},{s:'saved'},{t:-1},{j:'\njob'},{id:'short'},{t:Infinity},{p:['first','first']}]){const e={...event,...override};assert.equal(valid(e),false,JSON.stringify(override));assert.equal(validApplicationItem(JSON.stringify(e)),false);}
