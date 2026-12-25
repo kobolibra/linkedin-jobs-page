@@ -79,11 +79,15 @@
   const splitOffers=selected.some(job=>{const state=states.get(job);return terminal(state?.s)&&state.p.includes('offer');});
   const node=(id,label,column,type='stage',context='')=>{if(!nodes.has(id))nodes.set(id,{id,label,column,type,context,value:0});return id;};
   const connect=(a,b)=>{const key=a+'>'+b;if(!links.has(key))links.set(key,{source:a,target:b,value:0});links.get(key).value++;};
-  let interviewing=0,applied=0;
+  let interviewing=0,applied=0,offersAfterFirst=0;
   for(const job of selected){
    const state=states.get(job)||{s:'saved',p:[]};counts[state.s]++;
    if(state.p.length)applied++;
    if(['first','second','final'].includes(state.s))interviewing++;
+   // Count the intersection on this role's effective path, not the difference
+   // between stage totals. Skips, corrections and resets are intentional.
+   const first=state.p.indexOf('first');
+   if(first>=0&&state.p.indexOf('offer',first+1)>=0)offersAfterFirst++;
    let from=node('saved','Saved',offset),column=offset;
    const r=regionOf(job,states,regions);connect(node('region:'+r,regionNames[r],0,'region',r),from);
    for(const stage of state.p){column=rank(stage)+1+offset;const next=node(stage,labels[stage],column);connect(from,next);from=next;}
@@ -96,7 +100,15 @@
    const incoming=[...links.values()].filter(l=>l.target===n.id).reduce((v,l)=>v+l.value,0),outgoing=[...links.values()].filter(l=>l.source===n.id).reduce((v,l)=>v+l.value,0);
    n.value=Math.max(incoming,outgoing);
   }
-  return {nodes:[...nodes.values()],links:[...links.values()],counts,total:selected.length,allTotal:unique.length,interviewing,applied,regionCounts};
+  return {nodes:[...nodes.values()],links:[...links.values()],counts,total:selected.length,allTotal:unique.length,interviewing,applied,regionCounts,offersAfterFirst};
+ }
+ // The first-interview figure is the same cumulative count shown by its bar.
+ function interviewSummary(data,{chinese=false}={}){
+  const first=data.nodes.find(n=>n.id==='first')?.value||0,offers=data.offersAfterFirst;
+  if(chinese)return [`${data.interviewing} 个职位正在面试`,`${first} 个职位曾进入一面。`+
+    (offers?`其中 ${offers} 个随后获得了 Offer。`:'')];
+  return [`${data.interviewing} interviewing now`,`${first} reached a first interview.`+
+    (offers===1?' One has since received an offer.':offers>1?` ${offers} have since received an offer.`:'')];
  }
  // A poster composition: regional sources, a central saved-role hub, rising stages.
  function layout(data,{compact=false}={}){
@@ -199,7 +211,7 @@
   }
   requestAnimationFrame(update);
  }
- const api={stages,valid,index,transition,graph,layout,svg,observeFlow,jobKey,regionOf,regionIndex,employerIndex,validFavoriteType,favoriteTypeIndex,captureFavoriteTypes,favoriteScope,button:()=>'',sheet:()=>{},open:()=>{}};globalThis.JobApplications=api;
+ const api={stages,valid,index,transition,graph,interviewSummary,layout,svg,observeFlow,jobKey,regionOf,regionIndex,employerIndex,validFavoriteType,favoriteTypeIndex,captureFavoriteTypes,favoriteScope,button:()=>'',sheet:()=>{},open:()=>{}};globalThis.JobApplications=api;
  if(typeof document==='undefined'||!globalThis.AccountPreferences)return;
  const isChinese=()=>document.documentElement.lang.startsWith('zh'),l=text=>translate(text,isChinese()),stageLabel=stage=>l(labels[stage]),both=(en,zh)=>isChinese()?zh:en;
  const staticText=(root,selector,text)=>{root.querySelector(selector).textContent=l(text);};
