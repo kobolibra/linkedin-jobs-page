@@ -1241,3 +1241,9 @@ body:has(.njw-company-line) #coPanel .njw-firm-recent b{color:inherit}
  #my-jobs .njw-page-body #saved-roles h2{font:400 26px/1.2 var(--h-serif);letter-spacing:-.04em;margin-right:4px}
  #my-jobs .njw-saved-results .day-head{margin-top:10px}
 }
+@media(min-width:371px) and (max-width:760px){
+ #my-jobs #saved-roles.njw-member-toolbar .desk-heading{align-items:baseline}
+ #my-jobs #saved-roles #saved-count{align-self:center}
+ #my-jobs #saved-roles .njw-result-total{display:block;line-height:1.2;white-space:nowrap}
+ #my-jobs #saved-roles .njw-result-total::before{content:"·";margin-right:4px}
+}
