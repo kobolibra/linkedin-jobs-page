@@ -95,7 +95,14 @@ jobs:
       - name: Verify saved searches, alert scopes and application journeys
         run: |
           PERSONAL_BROWSER=chromium node scripts/test_personal_workspace_browser.cjs
-          PERSONAL_BROWSER=webkit node scripts/test_personal_workspace_browser.cjs
+          # Linux WebKit 2215 crashes during Back → reload at 320px.
+          # Keep the same scenario, assertions and fixture paths on a newer
+          # WebKit build without changing the other visual regression engines.
+          wk=$(mktemp -d)
+          npm install --prefix "$wk" --no-save --ignore-scripts --package-lock=false playwright-core@1.58.2
+          node "$wk/node_modules/playwright-core/cli.js" install webkit
+          cp scripts/test_personal_workspace_browser.cjs "$wk/"
+          PERSONAL_BROWSER=webkit node "$wk/test_personal_workspace_browser.cjs"
       - name: Boot actual homepage through populated lists with canonical data
         run: node scripts/test_homepage_startup.mjs
       - name: Verify calendar labels and true-height staircase geometry in both engines
