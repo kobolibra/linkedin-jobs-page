@@ -5,55 +5,43 @@
     {
       "company": "深圳市九立供应链股份有限公司",
       "category": "target",
-      "reason": "待查证",
+      "reason": "供应链管理（物流）",
       "pushTime": "2026-12-24T10:01:34.411Z"
     },
     {
       "company": "YUBIT",
       "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-24T10:01:34.411Z"
-    },
-    {
-      "company": "Panthera Growth Partners",
-      "category": "target",
-      "reason": "待查证",
+      "reason": "加密货币交易平台",
       "pushTime": "2026-12-24T10:01:34.411Z"
     },
     {
       "company": "ChangXin Memory Technologies, Inc.",
       "category": "target",
-      "reason": "待查证",
+      "reason": "半导体（DRAM 存储芯片）",
       "pushTime": "2026-12-24T10:01:34.411Z"
     },
     {
       "company": "Umicore",
       "category": "target",
-      "reason": "待查证",
+      "reason": "先进材料与回收（材料科技）",
       "pushTime": "2026-12-24T16:01:16.143Z"
     },
     {
       "company": "Cohere",
       "category": "target",
-      "reason": "待查证",
+      "reason": "人工智能（大语言模型）",
       "pushTime": "2026-12-24T16:01:16.143Z"
     },
     {
       "company": "Freightos",
       "category": "target",
-      "reason": "待查证",
+      "reason": "数字货运平台（物流科技）",
       "pushTime": "2026-12-24T22:01:38.946Z"
-    },
-    {
-      "company": "北京宝利翔源投资有限公司",
-      "category": "target",
-      "reason": "待查证",
-      "pushTime": "2026-12-25T04:01:59.738Z"
     },
     {
       "company": "Andishgaran Sepehr Ara Consulting Engineers (ASA)",
       "category": "target",
-      "reason": "待查证",
+      "reason": "工程咨询",
       "pushTime": "2026-12-25T04:01:59.738Z"
     },
     {
@@ -273,10 +261,22 @@
       "category": "excluded",
       "reason": "blacklist exact match (financial/headhunter)",
       "pushTime": "2026-12-25T04:01:59.738Z"
+    },
+    {
+      "company": "Panthera Growth Partners",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-24T10:01:34.411Z"
+    },
+    {
+      "company": "北京宝利翔源投资有限公司",
+      "category": "excluded",
+      "reason": "verified financial/headhunter (reclassified)",
+      "pushTime": "2026-12-25T04:01:59.738Z"
     }
   ],
-  "total_target": 10,
-  "total_excluded": 35,
+  "total_target": 8,
+  "total_excluded": 37,
   "total_today_jobs": 114,
   "total_all_jobs": 16841
 }

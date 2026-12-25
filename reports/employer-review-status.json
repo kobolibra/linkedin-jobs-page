@@ -6,288 +6,17 @@
     "indexJobs": 16841,
     "websiteJobs": 6081,
     "trackedCompanies": 541,
-    "reviewQueue": 10,
-    "deferredCompanies": 9,
+    "reviewQueue": 0,
+    "deferredCompanies": 10,
     "deferredByStatus": {
-      "inconclusive": 9
+      "inconclusive": 10
     },
-    "queueByStatus": {
-      "not_started": 10
-    },
-    "queueBySource": {
-      "unlisted": 10
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Umicore",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 3,
-      "websiteJobsForKey": 3,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-25",
-      "observedFirstOn": "2026-12-25",
-      "observedLastOn": "2026-12-25",
-      "observedJobIds": [
-        "4503893987",
-        "4503898798",
-        "4504211249"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4503893987",
-        "4503898798",
-        "4504211249"
-      ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
-    },
-    {
-      "company": "Freightos",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 2,
-      "websiteJobsForKey": 2,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-25",
-      "observedFirstOn": "2026-12-25",
-      "observedLastOn": "2026-12-25",
-      "observedJobIds": [
-        "4506195749",
-        "4506301579"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4506195749",
-        "4506301579"
-      ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
-    },
-    {
-      "company": "Andishgaran Sepehr Ara Consulting Engineers (ASA)",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-25",
-      "observedFirstOn": "2026-12-25",
-      "observedLastOn": "2026-12-25",
-      "observedJobIds": [
-        "4504249209"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504249209"
-      ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
-    },
-    {
-      "company": "Ascendtech",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-25",
-      "observedFirstOn": "2026-12-25",
-      "observedLastOn": "2026-12-25",
-      "observedJobIds": [
-        "4504238621"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504238621"
-      ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
-    },
-    {
-      "company": "ChangXin Memory Technologies, Inc.",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-25",
-      "observedFirstOn": "2026-12-24",
-      "observedLastOn": "2026-12-24",
-      "observedJobIds": [
-        "4504984428"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504984428"
-      ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
-    },
-    {
-      "company": "Cohere",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-25",
-      "observedFirstOn": "2026-12-25",
-      "observedLastOn": "2026-12-25",
-      "observedJobIds": [
-        "4504902820"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504902820"
-      ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
-    },
-    {
-      "company": "Panthera Growth Partners",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-25",
-      "observedFirstOn": "2026-12-24",
-      "observedLastOn": "2026-12-24",
-      "observedJobIds": [
-        "4504953860"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504953860"
-      ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
-    },
-    {
-      "company": "YUBIT",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-25",
-      "observedFirstOn": "2026-12-24",
-      "observedLastOn": "2026-12-24",
-      "observedJobIds": [
-        "4506135469"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4506135469"
-      ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
-    },
-    {
-      "company": "北京宝利翔源投资有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-25",
-      "observedFirstOn": "2026-12-25",
-      "observedLastOn": "2026-12-25",
-      "observedJobIds": [
-        "4504228754"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504228754"
-      ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
-    },
-    {
-      "company": "深圳市九立供应链股份有限公司",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-25",
-      "observedFirstOn": "2026-12-24",
-      "observedLastOn": "2026-12-25",
-      "observedJobIds": [
-        "4504981378"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504981378"
-      ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -2443,20 +2172,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "工程咨询",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-25",
       "observedFirstOn": "2026-12-25",
       "observedLastOn": "2026-12-25",
       "observedJobIds": [
         "4504249209"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504249209"
+      ],
       "candidateJobIds": [
         "4504249209"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "queries": [
+        "WebSearch: Andishgaran Sepehr Ara Consulting Engineers ASA Iran company"
+      ],
+      "lastReviewedOn": "2026-12-25",
+      "identityStatus": "confirmed",
+      "industry": "工程咨询",
+      "industryEvidence": [
+        {
+          "url": "https://www.andishgaran.com/en/about",
+          "note": "官网确认 Andishgaran Sepehr Ara 为伊朗咨询工程公司（2004 年成立），主营结构、办公、商业、工业、军事及加固等工程咨询、设计与施工监理服务，非目标行业。"
+        }
+      ]
     },
     {
       "company": "Angel Hive Recruitment",
@@ -3406,7 +3149,7 @@
       "indexNotCanonical": false,
       "existingRecord": null,
       "existingIndustry": null,
-      "investigationStatus": "not_started",
+      "investigationStatus": "inconclusive",
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-12-25",
       "observedFirstOn": "2026-12-25",
@@ -3414,11 +3157,21 @@
       "observedJobIds": [
         "4504238621"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504238621"
+      ],
       "candidateJobIds": [
         "4504238621"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "queries": [
+        "WebSearch: Ascendtech company customer service IT software Singapore",
+        "WebSearch: \"Ascendtech\" linkedin Singapore company customer service remote",
+        "WebFetch: https://www.ascend-tech.com/",
+        "WebFetch: https://ascendtechsolution.com/services"
+      ],
+      "lastReviewedOn": "2026-12-25",
+      "remainingQuestion": "无法唯一确认 LinkedIn 上「Ascendtech」的准确招聘发布主体与主营业务。该名称存在多家相近主体：新加坡工程测试/校准公司 AscendTech（ascend-tech.com，主营工程测试、测量与咨询，服务航空航天/国防/汽车等）、印度招聘与人力外包机构 Ascend Tech Solution（ascendtechsolution.com，主营 IT/非 IT 招聘、BPO 批量招聘）以及美国 PC 零部件供应商 Ascendtech（ascendtech.com），均无法与新加坡「Ascendtech」远程客服代表职位唯一对应。"
     },
     {
       "company": "Asia Partners Corporation",
@@ -6228,20 +5981,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "半导体（DRAM 存储芯片）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-25",
       "observedFirstOn": "2026-12-24",
       "observedLastOn": "2026-12-24",
       "observedJobIds": [
         "4504984428"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504984428"
+      ],
       "candidateJobIds": [
         "4504984428"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "queries": [
+        "WebSearch: ChangXin Memory Technologies CXMT DRAM semiconductor company"
+      ],
+      "lastReviewedOn": "2026-12-25",
+      "identityStatus": "confirmed",
+      "industry": "半导体（DRAM 存储芯片）",
+      "industryEvidence": [
+        {
+          "url": "https://www.cxmt.com/index.html",
+          "note": "官网确认长鑫存储（CXMT，长鑫科技集团）为一体化存储器制造公司，专注于 DRAM 动态随机存取存储芯片的设计、研发、生产与销售，非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Charterhouse Partnership | Asia",
@@ -7046,20 +6813,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "人工智能（大语言模型）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-25",
       "observedFirstOn": "2026-12-25",
       "observedLastOn": "2026-12-25",
       "observedJobIds": [
         "4504902820"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504902820"
+      ],
       "candidateJobIds": [
         "4504902820"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "queries": [
+        "WebSearch: Cohere company AI large language models official website"
+      ],
+      "lastReviewedOn": "2026-12-25",
+      "identityStatus": "confirmed",
+      "industry": "人工智能（大语言模型）",
+      "industryEvidence": [
+        {
+          "url": "https://cohere.com/models-overview",
+          "note": "官网确认 Cohere 为企业级大语言模型与检索（RAG/语义搜索）AI 基础设施公司，提供 Command、Embed、Rerank 等模型，非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Commodity Supplies AG",
@@ -10454,9 +10235,9 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "数字货运平台（物流科技）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-25",
       "observedFirstOn": "2026-12-25",
       "observedLastOn": "2026-12-25",
@@ -10464,12 +10245,27 @@
         "4506195749",
         "4506301579"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4506195749",
+        "4506301579"
+      ],
       "candidateJobIds": [
         "4506195749",
         "4506301579"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "queries": [
+        "WebSearch: Freightos company digital freight marketplace official website"
+      ],
+      "lastReviewedOn": "2026-12-25",
+      "identityStatus": "confirmed",
+      "industry": "数字货运平台（物流科技）",
+      "industryEvidence": [
+        {
+          "url": "https://www.freightos.com/about-us/",
+          "note": "官网确认 Freightos（NASDAQ: CRGO）为供应商中立的全球数字货运预订与支付平台，连接航司、船司、货代与进出口商，非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "GAIA Culinary",
@@ -18379,21 +18175,54 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Panthera Growth Partners",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.pantheragp.com/",
+          "reviewedOn": "2026-12-25",
+          "note": "官网确认 Panthera 为科技聚焦的成长型投资机构（technology-focused growth investment firm），主营对印度及东南亚科技/SaaS/分析等领域公司的股权投资，属金融行业，为自身投资运营招聘。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-25",
       "observedFirstOn": "2026-12-24",
       "observedLastOn": "2026-12-24",
       "observedJobIds": [
         "4504953860"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504953860"
+      ],
       "candidateJobIds": [
         "4504953860"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "queries": [
+        "WebSearch: Panthera Growth Partners growth equity Singapore company",
+        "WebFetch: https://www.pantheragp.com/"
+      ],
+      "lastReviewedOn": "2026-12-25",
+      "identityStatus": "confirmed",
+      "industry": "成长型股权投资（私募股权）",
+      "industryEvidence": [
+        {
+          "url": "https://www.pantheragp.com/",
+          "note": "官网确认 Panthera 为科技聚焦的成长型投资机构（technology-focused growth investment firm），主营对印度及东南亚科技/SaaS/分析等领域公司的股权投资，属金融行业，为自身投资运营招聘。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Panthera Growth Partners",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.pantheragp.com/",
+          "reviewedOn": "2026-12-25",
+          "note": "官网确认 Panthera 为科技聚焦的成长型投资机构（technology-focused growth investment firm），主营对印度及东南亚科技/SaaS/分析等领域公司的股权投资，属金融行业，为自身投资运营招聘。"
+        }
+      }
     },
     {
       "company": "Panthera Partners",
@@ -24502,9 +24331,9 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "先进材料与回收（材料科技）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-25",
       "observedFirstOn": "2026-12-25",
       "observedLastOn": "2026-12-25",
@@ -24513,13 +24342,29 @@
         "4503898798",
         "4504211249"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4503893987",
+        "4503898798",
+        "4504211249"
+      ],
       "candidateJobIds": [
         "4503893987",
         "4503898798",
         "4504211249"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "queries": [
+        "WebSearch: Umicore company business materials technology recycling official website"
+      ],
+      "lastReviewedOn": "2026-12-25",
+      "identityStatus": "confirmed",
+      "industry": "先进材料与回收（材料科技）",
+      "industryEvidence": [
+        {
+          "url": "https://www.umicore.com/en/About/",
+          "note": "官网确认 Umicore 为全球先进材料与回收集团（circular materials technology company），主营贵金属/关键金属回收、电池材料、催化剂等，非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "Undisclosed Employer",
@@ -25952,20 +25797,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "加密货币交易平台",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-25",
       "observedFirstOn": "2026-12-24",
       "observedLastOn": "2026-12-24",
       "observedJobIds": [
         "4506135469"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4506135469"
+      ],
       "candidateJobIds": [
         "4506135469"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "queries": [
+        "WebSearch: YUBIT company Singapore crypto blockchain"
+      ],
+      "lastReviewedOn": "2026-12-25",
+      "identityStatus": "confirmed",
+      "industry": "加密货币交易平台",
+      "industryEvidence": [
+        {
+          "url": "https://chainwire.org/2025/10/30/safex-unveils-new-global-identity-introducing-yubit-a-new-era-of-growth-and-innovation/",
+          "note": "官方新闻稿确认 YUBIT（原 SAFEX，2020 年成立）为加密货币交易平台，提供现货、合约、杠杆交易及质押等服务，属加密货币/区块链行业，非受保护的金融机构。"
+        }
+      ]
     },
     {
       "company": "ZA",
@@ -26588,21 +26447,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "北京宝利翔源投资有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://polysoar.com/",
+          "reviewedOn": "2026-12-25",
+          "note": "官网确认北京宝利翔源投资（宝利投资）为专业化投资服务与投资咨询企业，主营股权投资咨询、FOF 投资咨询、家族财务规划、海外资产配置等服务，属金融行业，为自身业务招聘财富顾问。"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-25",
       "observedFirstOn": "2026-12-25",
       "observedLastOn": "2026-12-25",
       "observedJobIds": [
         "4504228754"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504228754"
+      ],
       "candidateJobIds": [
         "4504228754"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "queries": [
+        "WebSearch: 北京宝利翔源投资有限公司 主营业务"
+      ],
+      "lastReviewedOn": "2026-12-25",
+      "identityStatus": "confirmed",
+      "industry": "投资服务与财富管理",
+      "industryEvidence": [
+        {
+          "url": "https://polysoar.com/",
+          "note": "官网确认北京宝利翔源投资（宝利投资）为专业化投资服务与投资咨询企业，主营股权投资咨询、FOF 投资咨询、家族财务规划、海外资产配置等服务，属金融行业，为自身业务招聘财富顾问。"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "北京宝利翔源投资有限公司",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://polysoar.com/",
+          "reviewedOn": "2026-12-25",
+          "note": "官网确认北京宝利翔源投资（宝利投资）为专业化投资服务与投资咨询企业，主营股权投资咨询、FOF 投资咨询、家族财务规划、海外资产配置等服务，属金融行业，为自身业务招聘财富顾问。"
+        }
+      }
     },
     {
       "company": "埃特博朗咨询(上海)有限公司",
@@ -27105,20 +26996,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "供应链管理（物流）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-25",
       "observedFirstOn": "2026-12-24",
       "observedLastOn": "2026-12-25",
       "observedJobIds": [
         "4504981378"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504981378"
+      ],
       "candidateJobIds": [
         "4504981378"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "queries": [
+        "WebSearch: 深圳市九立供应链股份有限公司 主营业务"
+      ],
+      "lastReviewedOn": "2026-12-25",
+      "identityStatus": "confirmed",
+      "industry": "供应链管理（物流）",
+      "industryEvidence": [
+        {
+          "url": "https://www.szjiuli.com/2",
+          "note": "官网确认深圳市九立供应链主营一体化供应链管理服务，包括方案设计、代理采购及分销、保税仓储、物流及信息系统支持等，非金融、金融科技或招聘服务行业。"
+        }
+      ]
     },
     {
       "company": "深圳市海格金谷工业科技有限公司",
@@ -27586,5 +27491,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-25T04:06:30.867093+00:00"
+  "generatedAt": "2026-12-25T04:09:53.285672+00:00"
 }
