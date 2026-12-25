@@ -1104,8 +1104,9 @@ body:has(.njw-company-line) #coPanel .njw-firm-recent b{color:inherit}
  #headerTools .nj-top-nav{display:flex;gap:var(--utility-gap);margin-right:calc(var(--utility-gap) - 6px)}
  #headerTools .nj-top-nav a,#headerTools .nj-mode-label{display:flex;align-items:center;min-height:40px;color:var(--h-muted);font:500 13px/1.3 var(--sans);letter-spacing:0;text-decoration:none}
  #headerTools .nj-top-nav a:hover{color:var(--h-ink)}
- #headerTools .nj-employer-mode{width:max-content;flex:none;padding-right:var(--utility-gap);margin-right:4px}
- #headerTools .nj-employer-mode:after{content:"";position:absolute;right:0;width:1px;height:18px;background:var(--h-rule)}
+ #headerTools .nj-employer-mode{width:calc(var(--rail-mode) + var(--utility-gap));flex:none;padding-right:var(--utility-gap);margin-right:4px}
+ /* ::after is reserved for the keyboard focus underline. */
+ #headerTools .nj-employer-mode::before{content:"";position:absolute;right:0;width:1px;height:18px;background:var(--h-rule);pointer-events:none}
  #headerTools #language,#headerTools .theme-toggle{width:40px;flex:none}
  #headerTools .nj-account-divider{display:none}
  #headerTools{--utility-gap:22px}
@@ -1130,7 +1131,11 @@ body:has(.njw-company-line) #coPanel .njw-firm-recent b{color:inherit}
  #my-jobs .njw-tracking button{min-height:36px}
 }
 @media(min-width:761px) and (max-width:850px){
- #headerTools{--utility-gap:9px}
+ /* Reserve a constant picker width and space between the destinations and
+    both utility links at the first desktop breakpoint. */
+ .nj-global .njw-destinations{gap:10px;margin:0 8px 0 12px}
+ .nj-global .nj-brand-name{font-size:18px}
+ #headerTools,#headerTools:has(.account-control){--utility-gap:7px;--rail-mode:98px;gap:5px;margin-left:auto}
  #headerTools .nj-top-nav a,#headerTools .nj-mode-label{font-size:12px}
  #headerTools #language,#headerTools .theme-toggle{width:32px}
 }
