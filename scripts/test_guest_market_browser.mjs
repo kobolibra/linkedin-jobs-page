@@ -103,7 +103,8 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
  const touch=width<721,height=touch?844:960;
  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:'en-GB',timezoneId:'Asia/Shanghai',colorScheme:'light',reducedMotion:'reduce',hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
  await context.addInitScript(()=>{localStorage.setItem('nj-language','en');localStorage.setItem('theme','light');localStorage.setItem('next-journey-charts-folded','1')});
- const page=await context.newPage(),errors=[],unapprovedExternal=[],guestRequests=[],memberRequests=[],explicitProbes=[],signIns=[];
+ let page=await context.newPage();
+ const errors=[],unapprovedExternal=[],guestRequests=[],memberRequests=[],explicitProbes=[],signIns=[];
  page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));
  let member=false,probe=false,providerStarted=false;
  const preferences=new Map();let revision=0;
@@ -356,6 +357,12 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
   assert.ok(await page.locator('#jobs .job:visible').count()>0);
   assert.ok(await page.locator('#jobs .job').count()<=12);
   await page.evaluate(()=>new Promise(resolve=>NJLayers.afterClose(resolve)));
+  // Public guide checks start independently of the prior chart interaction
+  // history. Keep this tab through the provider callback below.
+  await page.close();
+  page=await context.newPage();
+  page.setDefaultTimeout(10000);
+  page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/about',{waitUntil:'domcontentloaded',timeout:30000});await page.locator('#about-title').waitFor({state:'visible'});assert.equal(await modal(page).count(),0);
   await page.goto(base+'/privacy');await page.locator('#deletion-heading').waitFor({state:'visible'});assert.equal(await modal(page).count(),0);
   await page.goto(base+'/');await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.MarketViews,null,{timeout:30000});

@@ -6,7 +6,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  const browser=await engines[engine].launch(engine==='chromium'?{...process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{},args:['--no-sandbox']}:{});
  try{
  for(const [width,zh,dark] of [[1440,false,false],[390,true,true],[320,false,false]]){
- const page=await browser.newPage({viewport:{width,height:860},hasTouch:width<500});
+ const context=await browser.newContext({viewport:{width,height:860},hasTouch:width<500,serviceWorkers:'block'});
+ let page=await context.newPage();
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(7000);
  const now=Date.now(),since=now-86400000;const entries=new Map();
  const jobs=['New active','Old active','New closed','Old closed'].map((title,i)=>({
@@ -14,7 +15,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    hasJd:true,firstSeen:new Date(since+(i%2?-1:1)*3600000).toISOString(),jobStatus:i<2?'active':'expired',employerType:'direct_employer'
  }));
  let guest=false,version='a'.repeat(64),guestPreferenceReads=0;
- await page.route('**/*',async route=>{
+ await context.route('**/*',async route=>{
    const req=route.request(),url=new URL(req.url()),p=url.pathname.slice(1)||'index.html';
    if(url.hostname!=='localhost')return route.abort();
    if(p==='auth/session')return route.fulfill(guest?{status:401,json:{}}:{json:{enabled:true,user:{id:'test',name:'Demo'},csrf:'demo'}});
@@ -36,7 +37,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    if(fs.existsSync(p)&&fs.statSync(p).isFile())return route.fulfill({path:p});
    return route.fulfill({status:404});
  });
- await page.addInitScript(({zh,dark})=>{if(zh)localStorage.setItem('nj-language','zh');if(dark)localStorage.setItem('theme','dark');},{zh,dark});
+ await context.addInitScript(({zh,dark})=>{if(zh)localStorage.setItem('nj-language','zh');if(dark)localStorage.setItem('theme','dark');},{zh,dark});
  await page.goto('http://localhost');await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.JobApplications?.workspaceSummary);
  const one=s=>page.locator(s).first(),tab=k=>one('.njw-sections [data-key="'+k+'"]').click(),close=async()=>{if(await page.locator('.njw-modal[open]').count())await one('.njw-modal[open] .njw-close').click();else await page.evaluate(()=>window.dispatchEvent(new CustomEvent('njw-route',{detail:{route:'roles'}})))};
  await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));
@@ -123,6 +124,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
      const drained=await page.evaluate(async()=>{const p=window.AccountPreferences;if(!p)return true;const synced=await p.flush();if(!synced||p.pending().length)return false;p.stop();return true;});
      assert.equal(drained,true,'the old fixture account finishes its sync before being signed out');
      await page.evaluate(()=>new Promise(resolve=>NJLayers.afterClose(resolve)));
+     // A fixture sign-out starts a new guest session. Only the subsequent
+     // provider callback should inherit the guest tab's sessionStorage.
+     await page.close();
+     page=await context.newPage();
+     page.on('pageerror',e=>errors.push(e.message));
+     page.setDefaultTimeout(7000);
      guest=true;await page.goto('http://localhost/?guest=1',{waitUntil:'domcontentloaded',timeout:30000});
    }
    await becomeGuest();await page.waitForFunction(()=>!!window.AuthGuest?.openMyJobs);
@@ -171,7 +178,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  }
  assert.equal(guestPreferenceReads,0,'anonymous fixture never requests account preferences');
  assert.deepEqual(errors,[]);console.log('Personal workspace passed',width,zh?'ZH':'EN',dark?'dark':'light');
- await page.close();
+ await context.close();
  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
