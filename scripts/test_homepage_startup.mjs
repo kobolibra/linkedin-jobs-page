@@ -123,25 +123,29 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
    // Verify actual CSS geometry at desktop and mobile breakpoints before chart checks.
    await page.locator('#jobs .day-head').first().scrollIntoViewIfNeeded();
    await page.waitForFunction(()=>[...document.querySelectorAll('#jobs .day')].some(day=>
-     day.querySelector('.day-meta')&&day.querySelector(innerWidth>720?'.job-right .tag':'.job-right-mobile .tag')
+     day.querySelector('.day-meta')&&day.querySelector(matchMedia('(min-width:761px)').matches?'.job-right .tag':'.job-right-mobile .tag')
    ),null,{timeout:10000});
    const rightEdge=await page.evaluate(()=>{
-     const mobile=innerWidth<=720,tagSel=mobile?'.job-right-mobile .tag':'.job-right .tag';
+     const mobile=matchMedia('(max-width:760px)').matches,tagSel=mobile?'.job-right-mobile .tag':'.job-right .tag';
      const day=[...document.querySelectorAll('#jobs .day')].find(d=>d.querySelector('.day-meta')&&d.querySelector(tagSel));
      const header=day.querySelector('.day-head'),card=day.querySelector('.job'),count=day.querySelector('.day-meta');
      const tag=day.querySelector(tagSel),footer=card.querySelector('.job-meta-end'),closed=card.querySelector('.status-expired-company');
-     return {mobile,countRight:count.getBoundingClientRect().right,tagRight:tag.getBoundingClientRect().right,
+     // The tag is centered in the action column. The closure date sits below the age.
+     const center=node=>{const r=node.getBoundingClientRect();return r.left+r.width/2};
+     const columnWidth=parseFloat(getComputedStyle(card).getPropertyValue('--action-col'));
+     return {mobile,countRight:count.getBoundingClientRect().right,tagColumnRight:center(tag)+columnWidth/2,
        footerRight:mobile?null:footer?.getBoundingClientRect().right,
-       closedRight:mobile?null:closed?.getBoundingClientRect().right,
+       closedCenter:mobile||!closed?null:center(closed),
+       ageCenter:mobile||!closed?null:center(card.querySelector('.job-status .age')),
        headerPadding:getComputedStyle(header).paddingRight,cardPadding:getComputedStyle(card).paddingRight};
    });
-   assert.ok(Math.abs(rightEdge.countRight-rightEdge.tagRight)<=1,
-     'date total must align with region tag: '+JSON.stringify(rightEdge));
+   assert.ok(Math.abs(rightEdge.countRight-rightEdge.tagColumnRight)<=1,
+     'date total must align with region column: '+JSON.stringify(rightEdge));
    if(!rightEdge.mobile){
      assert.ok(Math.abs(rightEdge.countRight-rightEdge.footerRight)<=1,
        'date total must align with metadata right edge: '+JSON.stringify(rightEdge));
-     if(rightEdge.closedRight!=null)assert.ok(Math.abs(rightEdge.countRight-rightEdge.closedRight)<=1,
-       'date total must align with closed-date text: '+JSON.stringify(rightEdge));
+     if(rightEdge.closedCenter!=null)assert.ok(Math.abs(rightEdge.ageCenter-rightEdge.closedCenter)<=1,
+       'age must align with closed-date text: '+JSON.stringify(rightEdge));
    }
    assert.equal(rightEdge.headerPadding,rightEdge.cardPadding,'date header and card end padding must match');
    console.log('Day heading right-edge geometry:',JSON.stringify(rightEdge));
@@ -215,10 +219,10 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
       const m=listRuntime.meta[listRuntime.view.rows[0]];
       const original=loadedJobs.find(job=>job.title==='CFO - Financial Reporting Manager - VP');
      return {day:m.day,age:m.age,expectedAge:window.JobDates.calendarAge('2026-08-26'),
-       expectedDay:window.JobDates.key(original?.firstSeen||original?.pushTime),
-       expectedLabel:window.JobDates.fullDay(original?.firstSeen||original?.pushTime),label:m.label};
+       expectedDay:window.JobDates.key(original?.pushTime||original?.firstSeen),
+       expectedLabel:window.JobDates.fullDay(original?.pushTime||original?.firstSeen),label:m.label};
      });
-     assert.equal(role.day,role.expectedDay,'list headings follow the first-seen day, the same clock as the age');
+     assert.equal(role.day,role.expectedDay,'verified repost headings follow the current pushTime');
      assert.equal(role.age,role.expectedAge,'repost never resets age');
      assert.ok(role.label.includes(role.expectedLabel),'current posting day label matches the source record');
      await page.locator('#search').fill('Asset Management - AI Product Manager');
@@ -227,9 +231,9 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
       const m=listRuntime.meta[listRuntime.view.rows[0]];
       const original=loadedJobs.find(job=>job.title==='Asset Management - AI Product Manager');
      return {day:m.day,age:m.age,expectedAge:window.JobDates.calendarAge('2026-11-16'),
-       expectedDay:window.JobDates.key(original?.firstSeen||original?.pushTime)};
+       expectedDay:window.JobDates.key(original?.pushTime||original?.firstSeen)};
      });
-     assert.equal(ai.day,ai.expectedDay,'Beijing heading day follows the first-seen day');
+     assert.equal(ai.day,ai.expectedDay,'Beijing heading day follows the current pushTime');
      assert.equal(ai.age,ai.expectedAge,'AI role age stays on November 16');
 
      await page.locator('#search').fill('');

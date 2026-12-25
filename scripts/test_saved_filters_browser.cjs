@@ -15,6 +15,9 @@ const roles=[
  ['Hidden Analyst','BlackRock','CN','Shanghai','direct_employer','active',false]
 ].map(([title,company,location,city,employerType,jobStatus,hasJd],i)=>({title,company,location,city,locationRaw:city,employerType,jobStatus,hasJd,link:'https://www.linkedin.com/jobs/view/'+(910000001+i),firstSeen:new Date(now-i*3600000).toISOString(),postingLastDate:new Date(now-i*3600000).toISOString(),pushTime:new Date(now-i*3600000).toISOString(),...(jobStatus==='expired'?{expiredAt:new Date(now).toISOString()}:{})}));
 // Exercise Jobs' exact locationRaw fallback as well as truly missing data.
+// Same ID repost and projected cross-ID cycle. Neither resets listing age.
+Object.assign(roles[0],{firstSeen:'2026-08-19T16:03:30.747Z',postingLastDate:'2026-12-06',pushTime:'2026-12-06'});
+Object.assign(roles[1],{firstSeen:'2026-07-17',postingLastDate:'2026-09-17',pushTime:'2026-09-18T03:35:22Z',repost:true});
 roles[3].city='';roles[3].locationRaw='Kowloon, Hong Kong';delete roles[5].expiredAt;
 const roleID=i=>'ln:'+(910000001+i),favorites=[0,1,2,3,4,5,6,8].map(roleID),jdText=i=>'Fixture description for '+roles[i].title+'. Original supplied responsibilities include analysis, reporting, and stakeholder communication.';
 const shard=id=>{let n=0;for(const c of id)n=(n*31+c.charCodeAt(0))>>>0;return (n%256).toString(16).padStart(2,'0')};
@@ -52,6 +55,16 @@ async function run(){
    const shot=async name=>{await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:path.join(output,[engine,width,zh?'zh':'en',dark?'dark':'light',name].join('-')+'.png'),animations:'disabled'});};
    const count=async n=>{await page.waitForFunction(({n})=>document.querySelectorAll('#my-jobs .njw-saved-row').length===n,{n});assert.equal(await rows().count(),n)};
    await count(7);assert.equal(await row(8).count(),0);assert.equal(await row(7).count(),0);
+   for(const [i,day] of [[0,'2026-12-06'],[1,'2026-09-18']]){
+     const actual=await row(i).evaluate((el,{day,firstSeen,zh})=>{
+       const meta=listRuntime.meta.find(m=>m.id===el.dataset.id);
+       let group=el.previousElementSibling;
+       while(group&&!group.matches('.day-head'))group=group.previousElementSibling;
+       return [meta.day,group.querySelector('.day-date').textContent,
+         zh?day:JobDates.fullDay(day,{weekday:true}),meta.age,JobDates.calendarAge(firstSeen)];
+     },{day,firstSeen:roles[i].firstSeen,zh});
+     assert.equal(actual[0],day);assert.equal(actual[1],actual[2]);assert.equal(actual[3],actual[4]);
+   }
    await shot('00-default');
    if(baseline){
      await one('.njw-page-actions button').click();await one('.njw-saved-tools select').waitFor();await shot('01-filters');await page.close();continue;
@@ -111,6 +124,7 @@ async function run(){
      assert.equal(await panel.getAttribute('id'),await toggle.getAttribute('aria-controls'));
      assert.equal(await panel.locator('.job-history-item').count(),2);
      assert.equal(await panel.locator('.job-history-item[aria-current=true]').getAttribute('data-history-id'),roleID(1));
+     assert.equal(await panel.locator('[aria-current=true] .job-history-date').getAttribute('datetime'),roles[1].pushTime);
      assert.equal(await page.locator('dialog[open]').count(),0);
      await toggle.press('Escape');assert.equal(await panel.isVisible(),false);
      assert.equal(await toggle.getAttribute('aria-expanded'),'false');

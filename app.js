@@ -335,8 +335,8 @@ const isActiveJob=job=>job?.jobStatus!=="expired";
 const seenAt=j=>j.firstSeen;
 // Posting/reposting event charts have a separate, deliberate source-date clock.
 const postingAt=j=>j.postingLastDate||j.firstSeen||j.pushTime;
-// List headings, row ages and pure-new counts all use firstSeen.
-const placeAt=j=>j.firstSeen||j.pushTime;
+// List headings use pushTime; pure-new counts and every age use firstSeen.
+const placeAt=j=>j.pushTime||j.firstSeen;
 // Within a posted calendar day, retain captured update order and region ties.
 const displayRegionRank={CN:0,HK:1,SG:2,OTHER:3};
 const displayRegionOf=j=>norm(j?.location);
@@ -832,7 +832,7 @@ function describeResults(){
   if(activeCity!=="all")labels.push(cityEl.selectedOptions[0]?.textContent);
   if(activeRegion!=="all"&&activeCity==="all")labels.unshift(zh?REGIONS[activeRegion]?.label:regionNames[activeRegion]);
   const summary=labels.filter(Boolean).join(" · ");
-  const detail=summary||label("By date first recorded","按首次收录日期排列");
+  const detail=summary||label("By date recorded or reposted","按收录或重发日期排列");
   const n=new Intl.NumberFormat(zh?"zh-CN":"en-US").format(size??0);
   const records=!activeOnly&&size!=null?label(n+(size===1?" listing":" listings")+" · ","共 "+n+" 条 · "):"";
   context.textContent=guest?label("Preview of "+n+" · Sign in for all roles","预览 "+n+" 条 · 登录查看全部"):records+detail;

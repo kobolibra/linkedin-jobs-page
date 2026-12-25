@@ -102,7 +102,7 @@ test('About accurately describes posting-day analytics, historical dates and man
  assert.match(about,/The axes show average and median days since first recorded; reposting does not reset listing age/);
  assert.match(about,/a line points to its plotted position/);
  assert.match(about,/Job descriptions are not searched/);
- assert.match(about,/groups roles by the date we first recorded the listing\. Listing age and the date filter use the same date/);
+ assert.match(about,/groups roles by the date we recorded the listing or its repost\. Listing age and the date filter use the first recorded date/);
  assert.match(about,/Record each stage yourself/);
  assert.match(about,/Your history is preserved/);
  assert.match(about,/width of each flow represents the number of roles, not the likelihood of an offer/);

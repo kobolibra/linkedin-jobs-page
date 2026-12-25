@@ -750,7 +750,7 @@
      active.setAttribute('aria-pressed',String(savedStatus==='active'));
      get('#saved-activeJobCount').textContent=format(matched.filter(j=>j.status!=='expired').length);
      const total=t(format(matched.length)+' total','共 '+format(matched.length)+' 条');
-     totalButton.textContent=total+t(' · By date first recorded',' · 按首次收录日期排列');
+     totalButton.textContent=total+t(' · By date recorded or reposted',' · 按收录或重发日期排列');
      get('.njw-result-total').textContent=total;
      for(const {pick} of quick.values())pick.classList.toggle('active',pick.dataset.market===savedMarket);
      const statusMatches=matching(searched,'all',savedStatus);

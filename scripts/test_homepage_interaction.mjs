@@ -1235,9 +1235,9 @@ async function rolesPalette(browser,engine,theme){
 }
 
 async function continuationDividers(browser,engine,theme){
- // Same clock as the list headings: the first-seen day (UTC+8).
- const key=j=>new Date(Date.parse(j.firstSeen||j.pushTime)+28800000).toISOString().slice(0,10);
- const groups=Map.groupBy(index.jobs.filter(j=>Number.isFinite(Date.parse(j.firstSeen||j.pushTime))),key);
+ // Use the same UTC+8 recording or repost day as list headings.
+ const key=j=>new Date(Date.parse(j.pushTime||j.firstSeen)+28800000).toISOString().slice(0,10);
+ const groups=Map.groupBy(index.jobs.filter(j=>Number.isFinite(Date.parse(j.pushTime||j.firstSeen))),key);
  const day=groups.get('2026-09-24')?.length>=66?'2026-09-24':[...groups].find(([,jobs])=>jobs.length>=66)[0];
  const prior=[...groups.keys()].filter(k=>k<day).sort().at(-1);
  const jobs=[...groups.get(day).slice(0,66),...groups.get(prior).slice(0,2)];
