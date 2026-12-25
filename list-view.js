@@ -187,7 +187,7 @@
    const target=event.target.closest?.('.job-history-link');if(target){const item=target.closest('.job-history-item');if(item)onVisit?.(item.dataset.historyId);}
   },{capture:true,signal:events.signal});
   host.addEventListener('keydown',event=>{if(event.key!=='Escape')return;const target=event.target.closest?.('.job-history-panel,.job-history-toggle');if(!target)return;const card=target.closest('.job');if(card?.querySelector('.job-history-toggle')?.getAttribute('aria-expanded')!=='true')return;event.preventDefault();event.stopImmediatePropagation();set(card,false,{focus:true});},{capture:true,signal:events.signal});
-  return {entries:key=>get(key)?.entries||[],historyList:key=>{const group=get(key);return group?historyList(group,key):null},dispose(){events.abort();opened.clear();},restore(){if(!opened.size||!desktop())return;for(const trigger of host.querySelectorAll('.job-history-toggle')){const card=trigger.closest('.job');if(opened.has(card.dataset.id)&&trigger.getAttribute('aria-expanded')!=='true')set(card,true);}}};
+  return {bindTo:other=>bind(other,{get,id,link,onVisit}),entries:key=>get(key)?.entries||[],historyList:key=>{const group=get(key);return group?historyList(group,key):null},dispose(){events.abort();opened.clear();},restore(){if(!opened.size||!desktop())return;for(const trigger of host.querySelectorAll('.job-history-toggle')){const card=trigger.closest('.job');if(opened.has(card.dataset.id)&&trigger.getAttribute('aria-expanded')!=='true')set(card,true);}}};
  }
  window.JobRoleHistory={build,lookup,button,bind};
 })();

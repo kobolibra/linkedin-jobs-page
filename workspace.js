@@ -732,6 +732,7 @@
    }
    const indices=new Map((listRuntime?.meta||[]).map((job,i)=>[job,i]));
 
+   const savedHistory=scopeHistoryUi?.bindTo(results);
    results.addEventListener('click',handleJobClick);
    results.addEventListener('keydown',e=>{
      if(['Enter',' '].includes(e.key)&&e.target.matches('.job-sub-link')){e.preventDefault();e.target.click();}
@@ -782,7 +783,6 @@
        for(const node of row.querySelectorAll('[id]'))node.id='saved-'+node.id;
        for(const node of row.querySelectorAll('[aria-controls]'))node.setAttribute('aria-controls','saved-'+node.getAttribute('aria-controls'));
        row.querySelector('.job-actions').remove();
-       row.querySelector('.job-history-toggle')?.remove();
        row.querySelector('.job-city')?.classList.add('njw-saved-city');
        row.querySelector('.job-jd summary')?.classList.add('njw-saved-jd-toggle');
        const closed=row.querySelector('.job-meta-end .closed-date');
@@ -813,7 +813,7 @@
            editTask({...old,firm:j.comp,title:j.displayTitle,source:'role',job:j.id,stage:old?.stage||current},()=>dashboard('saved'));
          },'njw-follow-up');
          sheet.append(mobile,follow);
-         if(scopeHistoryUi?.entries(j.id).length)sheet.append(action(t('Role history','同岗历史'),()=>{
+         if(narrowNav.matches&&scopeHistoryUi?.entries(j.id).length)sheet.append(action(t('Role history','同岗历史'),()=>{
            show(t('Role history','同岗历史'));modal.classList.add('job-action-sheet');content.append(scopeHistoryUi.historyList(j.id));
            modal.addEventListener('close',()=>modal.classList.remove('job-action-sheet'),{once:true});
          }));
@@ -833,17 +833,19 @@
          }
        }
        results.append(row);
-     }start+=40;if(start<matched.length)results.append(more);}
+     }start+=40;if(start<matched.length)results.append(more);savedHistory?.restore();}
      append();
    }
    input.oninput=draw;draw();
-   const stop=new AbortController();window.addEventListener('account-preferences',e=>{
+   const stop=new AbortController();
+   narrowNav.addEventListener('change',draw,{signal:stop.signal});
+   window.addEventListener('account-preferences',e=>{
      if(!personalActive()||!results.isConnected)return;
      const snapshot=e.detail||prefs.snapshot();if(listKey(snapshot)!==lastListKey){draw();return;}
      const states=JobApplications.index(snapshot.applications);
      for(const row of results.querySelectorAll('.njw-saved-row')){const state=states.get(row.dataset.id)?.s||'saved',button=row.querySelector('.njw-stage');button.textContent=stageText(state);button.setAttribute('aria-label',t('Application stage: ','申请阶段：')+stageText(state));}
    },{signal:stop.signal});
-   const observer=new MutationObserver(()=>{if(!results.isConnected){stop.abort();observer.disconnect()}});
+   const observer=new MutationObserver(()=>{if(!results.isConnected){savedHistory?.dispose();stop.abort();observer.disconnect()}});
    observer.observe(pageContent,{childList:true});
  }
  function currentStageDetails(data){

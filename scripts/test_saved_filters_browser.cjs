@@ -11,7 +11,7 @@ const roles=[
  ['Portfolio Analyst','DBS Bank','SG','Singapore','direct_employer','active',true],
  ['Relationship Manager','Randstad','SG','','recruitment_agency','expired',false],
  ['Senior Analyst','Nomura','OTHER','Tokyo','direct_employer','active',false],
- ['Unsaved Analyst','BNY','HK','Hong Kong','direct_employer','active',true],
+ ['Compliance Associate','Michael Page','CN','Beijing','recruitment_agency','active',true],
  ['Hidden Analyst','BlackRock','CN','Shanghai','direct_employer','active',false]
 ].map(([title,company,location,city,employerType,jobStatus,hasJd],i)=>({title,company,location,city,locationRaw:city,employerType,jobStatus,hasJd,link:'https://www.linkedin.com/jobs/view/'+(910000001+i),firstSeen:new Date(now-i*3600000).toISOString(),postingLastDate:new Date(now-i*3600000).toISOString(),pushTime:new Date(now-i*3600000).toISOString(),...(jobStatus==='expired'?{expiredAt:new Date(now).toISOString()}:{})}));
 // Exercise Jobs' exact locationRaw fallback as well as truly missing data.
@@ -104,7 +104,19 @@ async function run(){
      aligned(await center(1,'.njw-stage'),await center(1,'.njw-actions-trigger'));
      aligned(await center(1,'.njw-stage'),await center(1,'.njw-saved-close-date'));
    }
+   if(!compact){
+     const toggle=row(1).locator('.job-history-toggle'),panel=row(1).locator(':scope > .job-history-panel');
+     await toggle.click();
+     assert.equal(await panel.isVisible(),true);
+     assert.equal(await panel.getAttribute('id'),await toggle.getAttribute('aria-controls'));
+     assert.equal(await panel.locator('.job-history-item').count(),2);
+     assert.equal(await panel.locator('.job-history-item[aria-current=true]').getAttribute('data-history-id'),roleID(1));
+     assert.equal(await page.locator('dialog[open]').count(),0);
+     await toggle.press('Escape');assert.equal(await panel.isVisible(),false);
+     assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+   }
    await row(1).locator('.njw-actions-trigger').click();
+   assert.equal(await page.locator('.saved-actions-sheet button').filter({hasText:/Role history|同岗历史/}).count(),compact?1:0);
    assert.equal(await one('.saved-actions-sheet .saved-stage-action').isVisible(),compact);
    assert.equal(await one('.saved-actions-sheet .saved-action-info span').isVisible(),compact);
    await page.keyboard.press('Escape');

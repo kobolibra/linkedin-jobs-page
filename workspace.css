@@ -712,7 +712,7 @@ body:has(.njw-company-line) #coPanel .co-table tbody tr:last-child :is(th,td){bo
  :is(#jobs,.njw-saved-results) .job-history-heading{border:0;padding-bottom:7px;align-items:flex-start}
  :is(#jobs,.njw-saved-results) .job-history-heading h3{font:650 15px/1.4 var(--sans);color:var(--h-ink);letter-spacing:0}
  :is(#jobs,.njw-saved-results) .job-history-heading p,:is(#jobs,.njw-saved-results) .job-history-heading>span{font:400 12px/1.45 var(--sans);color:var(--h-muted)}
- :is(#jobs,.njw-saved-results) .job-history-item{display:grid;grid-template-columns:minmax(104px,13%) minmax(0,1fr) minmax(108px,15%) minmax(103px,13%);align-items:baseline;gap:clamp(12px,1.6vw,24px);padding:14px 0;min-height:46px;box-sizing:border-box;border-bottom:1px solid var(--line)}
+ :is(#jobs,.njw-saved-results) .job-history-item{display:grid;grid-template-columns:minmax(116px,13%) minmax(0,1fr) minmax(108px,15%) minmax(103px,13%);align-items:baseline;gap:clamp(12px,1.6vw,24px);padding:14px 0;min-height:46px;box-sizing:border-box;border-bottom:1px solid var(--line)}
  :is(#jobs,.njw-saved-results) .job-history-item::before{display:none}
  :is(#jobs,.njw-saved-results) .job-history-item:last-child{border-bottom:0}
  :is(#jobs,.njw-saved-results) .job-history-date{font:650 13px/1.4 var(--sans);font-variant-numeric:tabular-nums;color:var(--h-ink)}
@@ -1113,7 +1113,6 @@ body:has(.njw-company-line) #coPanel .njw-firm-recent b{color:inherit}
  .nj-global .njw-destinations{gap:14px;margin-left:18px}
 }
 #my-jobs .njw-tracking .njw-stage{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
-#my-jobs .njw-saved-row>.job-history-panel:not([hidden]){grid-row:4}
 #my-jobs .njw-page-actions:has(.njw-flow-switch){gap:18px;border-bottom:1px solid var(--my-line)}
 #my-jobs .njw-flow-switch{padding:10px 0;color:var(--my-muted);font-size:13px;font-weight:550;border-radius:0}
 #my-jobs .njw-flow-switch:is(:hover,[aria-pressed=true]){color:var(--my-blue)}
