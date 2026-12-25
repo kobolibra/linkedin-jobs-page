@@ -713,22 +713,21 @@ async function mobileDisclosure(browser,engine){
 
     const stamp=row.querySelector('.job-jd-row>.closed-date');
     const date=stamp?.getBoundingClientRect();
-    const tag=rect('.job-right-mobile .tag');
-    if(!jd)return {noJD:true,aligned:Math.abs(date.right-tag.right)<1&&date.left>=salary.right&&
-      Math.abs(date.top+date.height/2-salary.top-salary.height/2)<1&&nowrap,closed:stamp.textContent,salary:salary.toJSON(),date:date.toJSON(),tag:tag.toJSON()};
+    const aligned=!stamp||(!date.width&&!date.height);
+    if(!jd)return {noJD:true,aligned:aligned&&nowrap,closed:stamp.textContent};
     return {delta:Math.max(...centers)-Math.min(...centers),gap:jd.left-(salary||city).right,width:jd.width,
      room:(!salary||!city||city.right<=salary.left+.5)&&(!salary||salary.width>24)&&nowrap,
-     closed:stamp?.textContent,aligned:!stamp||Math.abs(date.right-tag.right)<1&&date.left>=jd.right,
+     closed:stamp?.textContent,aligned,
      overflow:document.documentElement.scrollWidth-innerWidth};
    }));
    assert.equal(rows.length,5);
    const closedLabel=(await page.locator('html').getAttribute('lang')).startsWith('zh')?'12月12日':'12 Dec';
    assert.deepEqual(rows.map(r=>r.closed).filter(Boolean),Array(3).fill(closedLabel));
-   assert.ok(rows.find(r=>r.noJD)?.aligned,'salary stays beside the date without a JD at '+w+': '+JSON.stringify(rows));
+   assert.ok(rows.find(r=>r.noJD)?.aligned,'unsaved role without JD hides closure date and keeps salary inline at '+w+': '+JSON.stringify(rows));
    for(const row of rows){
     if(row.noJD)continue;
     assert.ok(row.delta<.75&&row.width>=44&&row.room&&row.overflow<=1,engine+' '+w+' city, salary and JD: '+JSON.stringify(row));
-    assert.ok(row.gap>=-.5&&row.gap<=8&&row.aligned,'inline disclosure follows metadata, date at right: '+JSON.stringify(row));
+    assert.ok(row.gap>=-.5&&row.gap<=8&&row.aligned,'inline disclosure follows metadata, unsaved date hidden: '+JSON.stringify(row));
    }
    return Math.max(...rows.map(r=>r.delta??0));
   };

@@ -1191,7 +1191,7 @@ body:has(.njw-company-line) #coPanel .njw-firm-recent b{color:inherit}
  :is(#jobs,#my-jobs) .job .job-jd-row>.closed-date{width:var(--time-col);text-align:center;padding:0}
  #my-jobs .job .njw-tracking :is(.status-expired-company,.njw-stage){display:none}
  #jobs .job .job-more-mobile,#my-jobs .job .njw-actions-trigger{grid-area:2/3;justify-self:center;width:var(--action-col);height:26px;min-height:0;margin:0;position:relative}
- #jobs .job:not(.is-favorite) .job-more-mobile{display:none}
+ #jobs .job:not(.is-favorite) :is(.job-more-mobile,.closed-date){display:none}
  #jobs .job.is-favorite .job-more-mobile{font-size:0;color:var(--h-accent)}
  #jobs .job.is-favorite .job-more-mobile:before{content:"";width:11px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
  #my-jobs .job .njw-actions-trigger:after{content:"";position:absolute;inset:-9px -5px}
