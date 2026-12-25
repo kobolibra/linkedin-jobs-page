@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="styles-list.css?v=subtract-1" />
   <link rel="stylesheet" href="layout-fixes.css?v=roles-reader-2" />
   <link rel="stylesheet" href="styles-company.css?v=dec17-locale-3" />
-  <link rel="stylesheet" href="styles-refinement.css?v=closed-title-line-6" />
+  <link rel="stylesheet" href="styles-refinement.css?v=closed-title-line-7" />
   <link rel="stylesheet" href="cn-city-map.css?v=guest-market-1" />
   <link rel="stylesheet" href="market-width.css?v=personal-chronology-1" />
   <link rel="stylesheet" href="job-applications.css?v=subtract-1" />
@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="/next-journey-masthead.css?v=mode-rail-15" />
   <link rel="stylesheet" href="/account-identity.css?v=5" />
   <!-- Homepage design system: tokens, masthead, metrics and figure chrome. Loaded last so it owns the homepage surface. -->
-  <link rel="stylesheet" href="/home.css?v=subtract-1" />
+  <link rel="stylesheet" href="/home.css?v=review-1" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/next-journey-favicon-32.png?v=8" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/next-journey-favicon-48.png?v=8" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/next-journey-mark.svg?v=8" />
@@ -59,14 +59,14 @@
   <link rel="preload" as="script" href="visitor-count.js?v=porcelain-1" />
   <link rel="preload" as="script" href="company-logos.js?v=dec17-baseline-2" />
   <link rel="preload" as="script" href="list-query.js?v=journey-review-1" />
-  <link rel="preload" as="script" href="list-view.js?v=subtract-1" />
+  <link rel="preload" as="script" href="list-view.js?v=review-1" />
   <link rel="preload" as="script" href="job-store.js?v=porcelain-1" />
-  <link rel="preload" as="script" href="app.js?v=subtract-1" />
+  <link rel="preload" as="script" href="app.js?v=review-1" />
   <link rel="preload" as="script" href="job-applications.js?v=subtract-1" />
   <link rel="preload" as="script" href="row-fixes.js?v=porcelain-1" />
   <link rel="preload" as="script" href="row-hover.js?v=review-fidelity-3" />
   <link rel="preload" as="script" href="top30-layout.js?v=guest-market-1" />
-  <link rel="preload" as="script" href="ui-refinement.js?v=guest-market-1" />
+  <link rel="preload" as="script" href="ui-refinement.js?v=review-1" />
   <link rel="preload" as="script" href="cn-city-map.js?v=guest-market-1" />
   <link rel="preload" as="script" href="market-width.js?v=guest-market-1" />
   <link rel="preload" as="script" href="salary-display.js?v=dec17-locale-3" />
@@ -74,9 +74,9 @@
   <link rel="preload" as="script" href="guestbook.js?v=public-guide-3" />
   <script src="employer-mode.js?v=porcelain-1" defer></script>
   <script src="account.js?v=personal-chronology-1" defer></script>
-<script src="/locale.js?v=subtract-1" defer></script>
-  <link rel="stylesheet" href="workspace.css?v=subtract-1" />
-  <link rel="preload" as="script" href="workspace.js?v=subtract-1" />
+<script src="/locale.js?v=review-1" defer></script>
+  <link rel="stylesheet" href="workspace.css?v=review-1" />
+  <link rel="preload" as="script" href="workspace.js?v=review-1" />
 </head>
 <body>
   <div class="shell">
@@ -139,7 +139,6 @@
           <button type="button" role="tab" aria-selected="true" aria-controls="marketCharts" data-market-view="overview">Overview</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="marketCharts" tabindex="-1" data-market-view="top">Top 30</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="marketCharts" tabindex="-1" data-market-view="city">Citywalk</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="marketCharts" tabindex="-1" data-market-view="notes">Data notes</button>
         </div>
         <button type="button" id="chartsToggle" aria-controls="marketCharts" aria-expanded="true"><span>Hide charts</span><svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.35"/></svg></button>
       </div>
@@ -184,16 +183,7 @@
       </section>
       <div class="ac-col ac-col-top50" data-market-panel="top" hidden><div class="top50-head"><div class="top50-heading"><h3 id="top50Title">Top 30 Institutions by Active Roles: <span class="heading-detail">Who Is Hiring and Where?</span></h3><p class="top50-short-dek" data-source-language id="top50ScopeDek">Ranked by active roles across all three markets.</p><p hidden class="fig-dek" id="top50Dek">The horizontal axis shows average listing age; the vertical axis shows median age. The dashed line marks where the two are equal. Larger bubbles represent more active roles. Colour shows the leading market or a mix of markets. Select a bubble to see that organization’s jobs.</p></div><div class="top50-controls"><div class="top50-tabs" id="top50Tabs" role="tablist" aria-label="Top 30 by market"><button class="top50-tab active" data-top-region="all" role="tab" aria-selected="true">ALL</button><button class="top50-tab" data-top-region="CN" role="tab" aria-selected="false">CN</button><button class="top50-tab" data-top-region="HK" role="tab" aria-selected="false">HK</button><button class="top50-tab" data-top-region="SG" role="tab" aria-selected="false">SG</button></div><div class="rank-view-options" role="group" aria-label="Institution view"><button type="button" data-rank-view="chart" aria-pressed="true">Chart</button><button type="button" data-rank-view="table" aria-pressed="false">Table</button></div><button type="button" class="top50-toggle" id="top50Toggle" aria-controls="top50" aria-expanded="true" hidden>Collapse</button></div></div><ul class="top50-legend" id="top50Legend" role="list" aria-label="Bubble colors"><li data-region="CN"><i aria-hidden="true"></i>Mostly Mainland China</li><li data-region="HK"><i aria-hidden="true"></i>Mostly Hong Kong</li><li data-region="SG"><i aria-hidden="true"></i>Mostly Singapore</li><li data-region="MIX"><i aria-hidden="true"></i>No market above 60%</li><li class="top50-legend-size"><i aria-hidden="true"></i><i aria-hidden="true"></i>Bubble size indicates active roles</li></ul><div class="top50-chart" id="top50" hidden aria-label="职位数量最多的 30 家公司"></div></div>
       <section class="ac-col ac-col-cn-map" data-market-panel="city" hidden aria-labelledby="cnCityMapTitle"><div class="cn-map-head"><div class="cn-map-heading"><h3 id="cnCityMapTitle">Citywalk: <span class="heading-detail">A City-Level View of CN Roles</span></h3></div><button type="button" class="top50-toggle" id="cnCityMapToggle" aria-controls="cnCityMap" aria-expanded="false" hidden>Expand</button></div><div id="cnCityMap" hidden></div></section>
-      <section data-market-panel="notes" class="market-data-notes" hidden aria-labelledby="marketNotesTitle">
-        <h3 id="marketNotesTitle">Data notes</h3>
-        <dl>
-          <div><dt>Active roles by market</dt><dd>Active today, grouped by date first seen.</dd></div>
-          <div><dt>New postings · 30 days</dt><dd>Last 30 days · Excludes reposts</dd></div>
-          <div><dt>Market Breadth</dt><dd>Choose an end date and a 1D, 7D or 30D window to see roles first recorded across 18 tracked institutions. Tile area represents additions; the institution list includes exact counts and zeros. Reposts are excluded.</dd></div>
-          <div><dt>Top 30</dt><dd>The horizontal axis shows average listing age; the vertical axis shows median age. The dashed line marks where the two are equal. Larger bubbles represent more active roles. Colour shows the leading market or a mix of markets. Select a bubble to see that organization’s jobs.</dd></div>
-          <div><dt>Citywalk</dt><dd>A role can appear in more than one city. City shares use mapped roles.</dd></div>
-        </dl>
-      </section>
+
       </div></div>
     </header>
     <div class="toolbar" id="roles" tabindex="-1" role="search" aria-labelledby="jobsHeading">
@@ -219,7 +209,7 @@
     <div class="content-row"><main id="jobs"></main><aside class="co-panel" id="coPanel" aria-labelledby="coName" aria-live="polite"><div class="co-card"><div class="co-head"><p class="co-eyebrow">Company Insight</p><button class="co-close" id="coClose" aria-label="清除机构筛选" title="清除机构筛选"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><div class="co-id"><span class="co-mono" id="coMono">—</span><h2 class="co-name" id="coName">—</h2></div><div class="co-meta" id="coRegions"></div><div class="co-status" id="coStatus"></div></div><div class="co-kpis"><div class="co-kpi"><p class="co-k">有效职位</p><p class="co-v tnum" id="coCount">—</p></div><div class="co-kpi co-kpi-fresh"><p class="co-k" title="近7天发布或重发的职位，包含其后关闭的职位">7日发布</p><p class="co-v tnum" id="coFresh">—</p></div><div class="co-kpi"><p class="co-k" title="有效职位距首次记录的天数中位数，重发不重置">在招天数中位数</p><p class="co-v tnum" id="coMed">—</p></div><div class="co-kpi"><p class="co-k" title="有效职位距首次记录的平均天数，重发不重置">平均在招天数</p><p class="co-v tnum" id="coMean">—</p></div></div><section class="co-sec" id="coHistSec"><h3 class="co-h">距首次记录的天数<span class="co-hint">点击筛选</span></h3><div class="co-hist" id="coHist"></div></section><section class="co-sec" id="coAxisSec"><h3 class="co-h">在招天数分布<span class="co-hint"><i class="co-sw co-sw-med"></i>中位<i class="co-sw co-sw-mean"></i>平均</span></h3><div class="co-axis"><div class="co-plot" id="coPlot"></div><div class="co-scale" id="coScale"></div></div><p class="co-range" id="coOpenRange"></p></section><section class="co-sec" id="coCloseSec"><h3 class="co-h" title="标记关闭日期减首次记录日期；重新发布不重置起点。这是观测到的职位存续时长">关闭用时<span class="co-hint" id="coCloseSample" title="可计算时长的关闭职位数 / 关闭职位总数"></span></h3><dl class="co-close-metrics"><div><dt>中位数</dt><dd id="coCloseMed">—</dd></div><div><dt>平均数</dt><dd id="coCloseMean">—</dd></div></dl><p class="co-range" id="coCloseRange"></p></section><section class="co-foot"><h3 class="co-h">招聘分析</h3><div id="coFoot"></div><details class="co-history"><summary>近4周明细</summary><table class="co-table" id="coRhythm" aria-label="最近四个7天窗口的发布与关闭职位"></table></details><p class="co-quality" id="coQuality"></p></section></div></aside></div>
     <div class="empty" id="empty" role="status" aria-live="polite"><div class="big">没有符合条件的职位</div><div>试试更短的关键词，或重置筛选。</div><button type="button" class="empty-reset" id="emptyReset" hidden>重置筛选</button></div><footer class="footer"><span>来源为 LinkedIn，定时采集。申请前请核对原帖。</span></footer>
   </div><button class="totop" id="totop" aria-label="回到顶部"></button>
-<script type="application/json" id="appScripts">["calendar-date.js?v=porcelain-1","visitor-count.js?v=porcelain-1","company-logos.js?v=dec17-baseline-2","list-query.js?v=journey-review-1","list-view.js?v=subtract-1","job-store.js?v=porcelain-1","app.js?v=subtract-1","job-applications.js?v=subtract-1","row-fixes.js?v=porcelain-1","row-hover.js?v=review-fidelity-3","top30-layout.js?v=guest-market-1","ui-refinement.js?v=guest-market-1","cn-city-map.js?v=guest-market-1","market-width.js?v=guest-market-1","salary-display.js?v=dec17-locale-3","company-insight.js?v=review-fidelity-3","guestbook.js?v=public-guide-3","workspace.js?v=subtract-1"]</script>
+<script type="application/json" id="appScripts">["calendar-date.js?v=porcelain-1","visitor-count.js?v=porcelain-1","company-logos.js?v=dec17-baseline-2","list-query.js?v=journey-review-1","list-view.js?v=review-1","job-store.js?v=porcelain-1","app.js?v=review-1","job-applications.js?v=subtract-1","row-fixes.js?v=porcelain-1","row-hover.js?v=review-fidelity-3","top30-layout.js?v=guest-market-1","ui-refinement.js?v=review-1","cn-city-map.js?v=guest-market-1","market-width.js?v=guest-market-1","salary-display.js?v=dec17-locale-3","company-insight.js?v=review-fidelity-3","guestbook.js?v=public-guide-3","workspace.js?v=review-1"]</script>
 <script src="/guest-resume.js?v=personal-chronology-1" defer></script>
 </body>
 </html>

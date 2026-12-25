@@ -999,7 +999,7 @@ pairs.push(
  ['Listings cover mainland China, Hong Kong and Singapore. They come from LinkedIn, not employers’ career sites.','职位覆盖中国大陆、香港及新加坡。信息来自 LinkedIn，而非雇主招聘官网。'],
  ['Check the original posting for availability. Details and status checks run separately; a role may appear late or close between checks.','申请前请查看原帖确认职位仍开放。职位详情与状态分别核验，收录可能滞后，职位也可能在两次检查之间关闭。'],
  ['Site visits · last recorded','最近记录的访问总数'],['Sign-in','登录'],['Saved data & sync','已保存的数据与同步'],
- ['Account deletion','账号删除'],['Open public feedback','打开公开留言板'],['Public feedback','公开反馈'],
+ ['More','更多'],['Account & settings','账户与设置'],['Account deletion','账号删除'],['Open public feedback','打开公开留言板'],['Public feedback','公开反馈'],
  ['Public discussion','公开讨论'],['Everyone can read these messages. Leave out contact details and other personal information.','所有人都可以阅读留言。请勿填写联系方式或其他个人信息。'],
  ['Name · optional','名字（选填）'],['Message','留言内容'],['Post publicly','公开发布'],['Reply publicly','公开回复']
 );
@@ -1087,7 +1087,8 @@ function translate(raw){
 window.translateUI=translate;
 function apply(node){
  const text=node.nodeType===3,el=text?node.parentElement:node;
- if(!el||el.nodeType!==1||el.closest('script,style,#language,#coPanel,.ri blockquote,[data-source-language],.gb-mtext,.gb-mname[data-author],.job-title,.job-history-heading p,.mono,.job-city,.gb-content,#company option:not([value="all"])'))return;
+ if(!el||el.nodeType!==1||el.closest('script,style,#language,#coPanel,.ri blockquote,[data-source-language]:not(#my-jobs),.gb-mtext,.gb-mname[data-author],.job-title,.job-history-heading p,.mono,.job-city,.gb-content,#company option:not([value="all"])'))return;
+ if(el.closest('#my-jobs')&&!el.closest('.njw-saved-row'))return;
  if(el.closest('.company-name')&&!el.closest('.co-count'))return;
  if(el.closest('.job-jd-text')&&!el.closest('.job-jd-note'))return;
  if(text&&el.closest('.bl-chip'))return;

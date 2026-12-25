@@ -452,3 +452,31 @@
   .reader-sync-facts dt{color:var(--reader-accent);font-weight:650}
   .reader-sync-facts dd{color:var(--reader-muted);overflow-wrap:anywhere}
 }
+
+/* Keep the displayed label as wide as the current selection. */
+.reader-mode .nj-mode-label{white-space:nowrap;padding-right:16px;pointer-events:none}
+.reader-mode select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.reader-mode:focus-within{outline:1px solid currentColor;outline-offset:4px}
+.reader-mode{min-height:40px}
+@media(min-width:761px){
+ .reader-header-inner{gap:0;max-width:1360px;padding-inline:40px}
+ .reader-destinations{margin-left:clamp(30px,4.5vw,66px);gap:30px}
+ .reader-destinations a{padding:0;font-weight:550;white-space:nowrap}
+ .about-page .about-brand{white-space:nowrap;gap:9px;font-weight:650}
+ .reader-header-tools{white-space:nowrap}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .reader-header-inner{padding-inline:16px}
+ .reader-destinations{gap:14px;margin-left:18px}
+ .about-page .about-brand{font-size:17px}
+}
+@media(min-width:761px) and (max-width:850px){
+ .reader-header-tools{gap:9px;font-size:12px}
+ .about-page .about-header-nav .nav-control{min-width:32px;width:32px}
+ .about-header-nav .reader-sign-in{margin-left:0}
+}
+.reader-site-menu summary{font:550 13px var(--sans)}
+@media(min-width:761px){
+ .about-header-nav .reader-account{justify-content:center;width:40px;color:var(--reader-muted);margin:0}
+ .reader-account span{display:none}
+}

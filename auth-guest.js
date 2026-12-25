@@ -3,7 +3,7 @@
  let payload,chartRows,marketBreadthRows,loginDialog,loginLoading;
  const loginUrl='/login?next=%2F';
  const intentKey='finance-preview-intent',stateKey='finance-preview-state',viewKey='njw-return-market-view';
- const chartViews=['overview','top','city','notes'];
+ const chartViews=['overview','top','city'];
  function remember(){try{sessionStorage.setItem(stateKey,JSON.stringify({scroll:scrollY,region:document.querySelector('#regions .seg.active')?.dataset.region||'all',at:Date.now()}));}catch{}}
  function rememberIntent(kind='browse',card){remember();try{
   const route=document.body?.dataset?.njwRoute==='roles'?'roles':'market',region=document.querySelector('#regions .seg.active')?.dataset.region||'all';

@@ -134,7 +134,7 @@
   }
   listingGroups.set(latest,byListing);return latest;
  }
- function button(group,listingId=group?.owner){if(!group||!listingId)return '';return '<button type="button" class="job-history-toggle" aria-expanded="false" aria-controls="'+escape(panelId(listingId))+'" aria-label="Show '+group.entries.length+' listings with this exact title" title="View all '+group.entries.length+' listings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 6m-2-6V4m0 7h7m2-4v5l3 2"/></svg></button>';}
+ function button(group,listingId=group?.owner){if(!group||!listingId)return '';return '<button type="button" class="job-history-toggle" aria-expanded="false" aria-controls="'+escape(panelId(listingId))+'" aria-label="Show '+group.entries.length+' listings with this exact title" title="View all '+group.entries.length+' listings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h.01M12 12h.01M20 12h.01" style="stroke-width:4;stroke-linecap:round"/></svg></button>';}
  function bind(host,{get,id,link,onVisit}){
   const desktop=()=>matchMedia('(min-width:761px)').matches,opened=new Set(),events=new AbortController();
   const zh=()=>document.documentElement.lang.startsWith('zh');
@@ -168,7 +168,7 @@
   }
   function populate(card,group){
    let panel=card.querySelector('.job-history-panel');if(panel)return panel;
-   panel=document.createElement('section');panel.className='job-history-panel';panel.id=panelId(card.dataset.id);panel.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','Listings with the same title');
+   panel=document.createElement('section');panel.className='job-history-panel';panel.id=card.querySelector(".job-history-toggle").getAttribute("aria-controls");panel.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','Listings with the same title');
    const context=group.company+' · '+group.region+(group.city?' · '+group.city:'');
    panel.innerHTML='<header class="job-history-heading"><div><h3>Role history</h3><p>'+escape(context)+'</p></div><span>'+group.entries.length+' listings</span></header>';
    panel.append(historyList(group,card.dataset.id));

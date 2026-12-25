@@ -1035,9 +1035,9 @@ async function boardShortcuts(browser,engine,width){
    await page.waitForFunction(()=>scrollY<2);
   }
   await page.locator('.njw-destinations a[href="#market"]').click();
-  const overview=page.locator('#marketViews button[data-market-view=overview]'),notes=page.locator('#marketViews button[data-market-view=notes]');
-  await notes.click();
-  assert.equal(await notes.getAttribute('aria-selected'),'true');
+  const overview=page.locator('#marketViews button[data-market-view=overview]'),topTab=page.locator('#marketViews button[data-market-view=top]');
+  await topTab.click();
+  assert.equal(await topTab.getAttribute('aria-selected'),'true');
   assert.equal(await page.locator('#marketWidthMap').isVisible(),false);
   await overview.click();assert.equal(await page.locator('#marketWidthMap').isVisible(),true);
   if(width<=720)await page.locator('[data-preset="week"]').click();
@@ -1078,7 +1078,7 @@ async function boardShortcuts(browser,engine,width){
   await waitScrollRest(page);
   await page.locator('.njw-destinations a[href="#market"]').click();
   await overview.click();assert.equal(await overview.getAttribute('aria-selected'),'true');
-  assert.equal(await notes.getAttribute('aria-selected'),'false');
+  assert.equal(await topTab.getAttribute('aria-selected'),'false');
   await page.waitForSelector('#marketWidthMap[data-empty]');
   // The fragment and fold/expand sequences above exercise real scrolling.
   // Reopening shifts #roles again; end any residual Safari scroll animation
@@ -1575,7 +1575,7 @@ async function marketReview(browser,engine,width,theme){
    },{span,end});
    assert.equal(+((await page.locator('#marketWidthCount').textContent()).replace(/,/g,'')),counts);
   }
-  await selectMarketScene(page,'notes');
+  assert.equal(await page.locator('[data-market-view=notes]').count(),0);
   assert.equal(await page.locator('.market-data-notes a').count(),0);
   await selectMarketScene(page,'top');
   const ledger=page.locator('#top50 table');

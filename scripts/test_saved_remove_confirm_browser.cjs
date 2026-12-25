@@ -49,7 +49,7 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
     // position and saved state. No pending reminder is committed.
     const readerUrl=page.url(),body=reader.locator('.njw-body');
     const scroll=await body.evaluate(n=>(n.scrollTop=100,n.scrollTop));
-    await reader.locator('footer button').nth(0).click();await page.locator('dialog[open][data-reader-editor]').waitFor();
+    await reader.locator('footer button').nth(1).click();await page.locator('dialog[open][data-reader-editor]').waitFor();
     await page.goBack({waitUntil:'commit'});await page.locator('dialog[open][data-reader-editor]').waitFor({state:'detached'});
     assert.equal(page.url(),readerUrl);assert.equal(await body.evaluate(n=>n.scrollTop),scroll);
     assert.deepEqual(await thorough(),preserved);assert.equal(await saved(),true);
@@ -65,7 +65,7 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
     // position and saved state. No pending reminder is committed.
     const readerUrl=page.url(),body=reader.locator('.njw-body');
     const scroll=await body.evaluate(n=>(n.scrollTop=100,n.scrollTop));
-    await reader.locator('footer button').nth(0).click();await page.locator('dialog[open][data-reader-editor]').waitFor();
+    await reader.locator('footer button').nth(1).click();await page.locator('dialog[open][data-reader-editor]').waitFor();
     await page.goBack({waitUntil:'commit'});await page.locator('dialog[open][data-reader-editor]').waitFor({state:'detached'});
     assert.equal(page.url(),readerUrl);assert.equal(await body.evaluate(n=>n.scrollTop),scroll);
     assert.deepEqual(await thorough(),preserved);assert.equal(await saved(),true);

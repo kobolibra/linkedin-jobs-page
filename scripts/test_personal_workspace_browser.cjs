@@ -42,7 +42,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));
  assert.equal(await one('.njw-sections [aria-current]').getAttribute('data-key'),'saved');assert.equal(await page.evaluate(()=>document.body.dataset.njwRoute),'my-jobs');assert.equal(await page.locator('.njw-modal[open]').count(),0);await close();
  await page.evaluate(()=>AccountPreferences.toggleFavorite('ln:123456789'));await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));
- await one('.njw-saved-row').waitFor();await one('.njw-role-more summary').click();assert.equal(await page.locator('.njw-saved-row').first().locator('.njw-role-more a').count(),0);assert.equal(await one('.njw-saved-row .job-title').getAttribute('href'),jobs[0].link);await one('.njw-role-more button').click();await one('.njw-form-actions .njw-text').click();await one('.njw-stage').click();
+ await one('.njw-saved-row').waitFor();assert.equal(await one('.njw-saved-row .job-title').getAttribute('href'),jobs[0].link);await one('.njw-follow-up').click();await one('.njw-form-actions .njw-text').click();await one('.njw-stage').click();
  assert.equal(await page.locator('.ap-steps button').count(),6);assert.deepEqual(await page.locator('.ap-step-dot').allTextContents(),['1','2','3','4','5','6']);
  assert.equal(await one('#ap-editor-title').textContent(),zh?'申请阶段':'Application stage');
  assert.equal(await one('.ap-steps [data-stage="first"] span:nth-child(2)').textContent(),zh?'一面':'1st Interview');

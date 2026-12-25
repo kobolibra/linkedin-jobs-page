@@ -45,7 +45,12 @@
     }
     // A signed-in reader has nothing to sign in to.
     const signIn = document.querySelector('.reader-sign-in');
-    if (signIn) fetch('/auth/session', {credentials:'same-origin'}).then(r => r.ok ? r.json() : null).then(session => { if (session?.user) signIn.remove(); }).catch(() => {});
+    if (signIn) fetch('/auth/session', {credentials:'same-origin'}).then(r => r.ok ? r.json() : null).then(session => { if(session?.user){
+      signIn.href='/#settings';
+      signIn.classList.add('reader-account');
+      signIn.setAttribute('aria-label','Account & settings');
+      signIn.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Account & settings</span>';
+    } }).catch(() => {});
     // Carry a mode selected without local storage through ordinary links.
     document.addEventListener('click',event=>{
       const link=event.target.closest('a[href^="/"]');

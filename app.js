@@ -444,8 +444,9 @@ function requestListFavorite(card,origin,after=()=>{}){
   if(roleIsSaved(id))confirmSavedRoleRemoval(id,card.querySelector('.job-title')?.textContent,origin,toggle);
   else toggle();
 }
-jobsEl.addEventListener("click",e=>{
-  const card=e.target.closest(".job");if(!card||!jobsEl.contains(card))return;
+jobsEl.addEventListener("click",handleJobClick);
+function handleJobClick(e){
+  const card=e.target.closest(".job");if(!card||!e.currentTarget.contains(card))return;
   const id=card.dataset.id;
   if(e.target.closest(".job-jd-analytics")){e.preventDefault();e.stopPropagation();runRoleAnalysis(card);return;}
   const pay=e.target.closest("button.salary-ref-mobile[aria-controls]");
@@ -467,7 +468,7 @@ jobsEl.addEventListener("click",e=>{
   if(ban){e.preventDefault();const c=card.dataset.comp;if(c){if(blocked.has(c))blocked.delete(c);else blocked.add(c);saveBlocked();renderBlocked();apply();}return;}
   const sub=e.target.closest(".job-sub-link");
   if(sub){e.preventDefault();e.stopPropagation();const c=card.dataset.comp;if(c){companyEl.value=c;apply();const tb=document.querySelector(".toolbar");if(tb)tb.scrollIntoView({behavior:"smooth",block:"start"});}}
-});
+}
 jobsEl.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const sub=e.target.closest(".job-sub-link");if(!sub)return;e.preventDefault();const card=sub.closest(".job"),c=card?.dataset.comp;if(c){companyEl.value=c;apply();const tb=document.querySelector(".toolbar");if(tb)tb.scrollIntoView({behavior:"smooth",block:"start"});}});
 const kwToggle=document.getElementById("kwToggle"),kwPanel=document.getElementById("kwPanel"),kwForm=document.getElementById("kwForm"),kwInput=document.getElementById("kwInput"),kwList=document.getElementById("kwList");
 let activeRegion="all",activeCity="all",activeOnly=false,favOnly=false,blockedOpen=false,simpleFilterActive=true,renderReady=false;
@@ -1575,7 +1576,7 @@ async function renderJobScope(raw,mode){
       const meta=rows.map(job=>{const region=norm(job.location),title=(job.title||'').toLowerCase(),comp=canonicalCompany(job.company),cityLabel=job.city||((job.locationRaw||'').split(',')[0].trim())||'';return {id:jobId(job.link)||(job.title+'|'+job.company),region,comp,title,displayTitle:job.title||'',locationLabel:cityLabel,locationRaw:job.locationRaw||'',mapCities:region==='CN'?window.CNCityMap?.idsFor?.(job):null,search:(title+' '+comp+' '+cityLabel).toLowerCase(),city:region==='OTHER'?'OTHER':cityOf(job),age:ageDays(seenAt(job)),status:job.jobStatus==='expired'?'expired':'active',day:rowDays.get(job).day,label:rowDays.get(job).label,coData:{date:job.firstSeen,postingDate:postingAt(job),expiredAt:job.expiredAt,expiredReason:job.expiredReason,status:job.jobStatus==='expired'?'expired':'active',region}};});
       const byId=new Map(meta.map(r=>[r.id,r]));
       const view=new JobListView({host:jobsEl,render:(index,i)=>renderJobRow(rows[index],i,index<120),onMount:()=>{daySections=view.blocks.map(b=>b.el);jobCards=daySections.flatMap(sec=>sec._jobCards);jobCards.forEach(card=>card._coData=byId.get(card.dataset.id)?.coData);roleHistoryUi?.restore();}});
-      listRuntime={meta,view,lastKey:null};renderReady=true;delete regionsEl.dataset.pendingRegion;apply();finishScope(mode,revision);return;
+      listRuntime={meta,view,lastKey:null,historyFor:id=>roleHistoryIndex&&JobRoleHistory.lookup(roleHistoryIndex,id)};renderReady=true;delete regionsEl.dataset.pendingRegion;apply();finishScope(mode,revision);return;
     }
     let first=true,batchJobs=0,batch=document.createDocumentFragment();
     for(const[key,g]of renderGroups){

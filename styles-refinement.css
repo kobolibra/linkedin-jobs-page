@@ -338,13 +338,13 @@ body.compact .job .mono { width:28px; height:22px; border:0; border-radius:0; fo
     box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.025),0 2px 8px rgba(0,0,0,.16);
   }
   .job:is(:hover,:focus-within) .job-actions { opacity:1;pointer-events:auto; }
-  #jobs .job-actions .icon-btn {
+  :is(#jobs,.njw-saved-results) .job-actions .icon-btn {
     flex:none;width:24px;height:22px;padding:0;border-radius:4px;
     background:transparent;box-shadow:none;
   }
-  #jobs .job-actions .icon-btn::before { width:12px;height:12px; }
-  #jobs .job-actions .icon-btn:is(:hover,:focus-visible,:active) { background:color-mix(in srgb,var(--ink) 6%,transparent); }
-  #jobs .job-actions button:focus-visible { outline:2px solid currentColor;outline-offset:1px; }
+  :is(#jobs,.njw-saved-results) .job-actions .icon-btn::before { width:12px;height:12px; }
+  :is(#jobs,.njw-saved-results) .job-actions .icon-btn:is(:hover,:focus-visible,:active) { background:color-mix(in srgb,var(--ink) 6%,transparent); }
+  :is(#jobs,.njw-saved-results) .job-actions button:focus-visible { outline:2px solid currentColor;outline-offset:1px; }
   .job-actions .application-trigger { height:20px; }
   /* A saved row shows its filled bookmark at rest, drawn where the capsule's bookmark appears on hover. */
   .job.is-favorite .job-meta-end { position:relative; }
@@ -354,7 +354,7 @@ body.compact .job .mono { width:28px; height:22px; border:0; border-radius:0; fo
   /* Tablets have the desktop row layout, but no hover or phone swipe. */
   .job-meta-end { height:36px; }
   .job-actions { min-height:36px;opacity:1;pointer-events:auto; }
-  #jobs .job-actions .icon-btn { width:36px;height:32px; }
+  :is(#jobs,.njw-saved-results) .job-actions .icon-btn { width:36px;height:32px; }
 }
 @media (max-width:760px) {
   .job { touch-action:pan-y pinch-zoom;--job-swipe-size:0px; }

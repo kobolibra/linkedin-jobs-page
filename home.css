@@ -955,16 +955,16 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   outline:2px solid var(--desk-focus);outline-offset:2px;box-shadow:none
 }
 /* Dec 16 title and date hierarchy. Supporting text stays neutral in daylight. */
-:root:not([data-theme="dark"]) #jobs .job.read:not(.expired) .job-title:not(:hover){color:#484848}
-#jobs .day-head{border-bottom-color:var(--day-rule);padding-bottom:10px}
-#jobs .day-date{font:600 19px/1.35 var(--h-serif);letter-spacing:-.018em;color:var(--h-ink)}
-#jobs .day-meta{font:500 12px/1.4 var(--sans);color:var(--desk-meta);font-variant-numeric:tabular-nums}
+:root:not([data-theme="dark"]) :is(#jobs,.njw-saved-results) .job.read:not(.expired) .job-title:not(:hover){color:#484848}
+:is(#jobs,.njw-saved-results) .day-head{border-bottom-color:var(--day-rule);padding-bottom:10px}
+:is(#jobs,.njw-saved-results) .day-date{font:600 19px/1.35 var(--h-serif);letter-spacing:-.018em;color:var(--h-ink)}
+:is(#jobs,.njw-saved-results) .day-meta{font:500 12px/1.4 var(--sans);color:var(--desk-meta);font-variant-numeric:tabular-nums}
 
-#jobs .job .job-title{letter-spacing:-.012em}
-#jobs .job:not(.expired) .job-title:hover{color:var(--h-ink)}
-#jobs .job .job-title:focus-visible,#jobs .job .job-sub:focus-visible,#jobs .job summary:focus-visible{outline:2px solid var(--desk-focus);outline-offset:3px}
-#jobs .job .job-sub-link{color:var(--desk-subject);font-weight:500}
-#jobs .job .salary-ref{
+:is(#jobs,.njw-saved-results) .job .job-title{letter-spacing:-.012em}
+:is(#jobs,.njw-saved-results) .job:not(.expired) .job-title:hover{color:var(--h-ink)}
+:is(#jobs,.njw-saved-results) .job .job-title:focus-visible,:is(#jobs,.njw-saved-results) .job .job-sub:focus-visible,:is(#jobs,.njw-saved-results) .job summary:focus-visible{outline:2px solid var(--desk-focus);outline-offset:3px}
+:is(#jobs,.njw-saved-results) .job .job-sub-link{color:var(--desk-subject);font-weight:500}
+:is(#jobs,.njw-saved-results) .job .salary-ref{
   box-sizing:border-box;align-items:center;min-height:19px;padding:1px 6px;
   background:var(--desk-pay);color:var(--desk-pay-ink);font:500 11px/1.45 var(--sans);
   /* Proportional figures: tabular "1"s opened a gap on both sides of the
@@ -972,30 +972,30 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
      in a column, so it has no use for tabular widths. */
   font-variant-numeric:lining-nums proportional-nums;letter-spacing:0;border:0;border-radius:4px
 }
-#jobs .salary-ref-desktop{display:inline-flex;max-width:min(28vw,260px);white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
-#jobs .salary-ref-mobile,#jobs .salary-history-panel{display:none}
-#jobs .salary-ref-desktop.has-history{gap:6px}
-#jobs .job .salary-ref del{color:var(--desk-pay-history);text-decoration-thickness:1px}
-#jobs .salary-current{font-weight:550}
-#jobs .job-company-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
-#jobs .job .closed-date{font:500 11.5px/18px var(--sans);font-variant-numeric:tabular-nums;color:var(--desk-meta);white-space:nowrap;text-align:right}
-#jobs .job-jd-row>.closed-date{display:none}
+:is(#jobs,.njw-saved-results) .salary-ref-desktop{display:inline-flex;max-width:min(28vw,260px);white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
+:is(#jobs,.njw-saved-results) .salary-ref-mobile,:is(#jobs,.njw-saved-results) .salary-history-panel{display:none}
+:is(#jobs,.njw-saved-results) .salary-ref-desktop.has-history{gap:6px}
+:is(#jobs,.njw-saved-results) .job .salary-ref del{color:var(--desk-pay-history);text-decoration-thickness:1px}
+:is(#jobs,.njw-saved-results) .salary-current{font-weight:550}
+:is(#jobs,.njw-saved-results) .job-company-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
+:is(#jobs,.njw-saved-results) .job .closed-date{font:500 11.5px/18px var(--sans);font-variant-numeric:tabular-nums;color:var(--desk-meta);white-space:nowrap;text-align:right}
+:is(#jobs,.njw-saved-results) .job-jd-row>.closed-date{display:none}
 @media(min-width:761px){
   /* Let the title rewrap when the salary column arrives. WebKit can
      otherwise keep a single-line track beneath a two-line title. */
-  #jobs .job{grid-template-rows:max-content auto}
-  #jobs .job-meta-end{align-self:center}
-  #jobs .job-meta-end .status-expired-company{display:flex;align-items:center;justify-content:flex-end}
+  :is(#jobs,.njw-saved-results) .job{grid-template-rows:max-content auto}
+  :is(#jobs,.njw-saved-results) .job-meta-end{align-self:center}
+  :is(#jobs,.njw-saved-results) .job-meta-end .status-expired-company{display:flex;align-items:center;justify-content:flex-end}
 }
-#jobs .job .job-city{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-#jobs .job .age{color:var(--desk-meta);font:500 11.5px var(--sans);font-variant-numeric:tabular-nums}
-#jobs .job .tag{background:color-mix(in srgb,var(--r-dot) 10%,var(--surface));border-radius:4px;font:650 10.5px/1.4 var(--sans);letter-spacing:.035em}
-#jobs .job .job-city{color:var(--desk-meta);font:400 12px/18px var(--sans);letter-spacing:0}
+:is(#jobs,.njw-saved-results) .job .job-city{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+:is(#jobs,.njw-saved-results) .job .age{color:var(--desk-meta);font:500 11.5px var(--sans);font-variant-numeric:tabular-nums}
+:is(#jobs,.njw-saved-results) .job .tag{background:color-mix(in srgb,var(--r-dot) 10%,var(--surface));border-radius:4px;font:650 10.5px/1.4 var(--sans);letter-spacing:.035em}
+:is(#jobs,.njw-saved-results) .job .job-city{color:var(--desk-meta);font:400 12px/18px var(--sans);letter-spacing:0}
 /* JD disclosure: one glyph, no label. The same small neutral triangle on
    Jobs and My Jobs sits after the city; it turns a quarter on open. Drawn
    as a vector mask, so it stays crisp and centred while it rotates; the
    hit area is 32px+. */
-#jobs :is(.job-jd summary,.job-jd-toggle),#my-jobs .njw-saved-jd-toggle{
+:is(#jobs,.njw-saved-results) :is(.job-jd summary,.job-jd-toggle),#my-jobs .njw-saved-jd-toggle{
   --jd-ink:var(--h-muted);
   display:inline-flex;align-items:center;gap:6px;position:relative;flex:none;
   /* The glyph is centred in a 20px wash circle; pull it back so the
@@ -1005,50 +1005,50 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
   appearance:none;list-style:none;align-self:center
 }
-#jobs .job-jd summary::-webkit-details-marker{display:none}
-#jobs .job-jd summary .jd-label{display:none}
+:is(#jobs,.njw-saved-results) .job-jd summary::-webkit-details-marker{display:none}
+:is(#jobs,.njw-saved-results) .job-jd summary .jd-label{display:none}
 /* Phones: a 44px touch box, glyph at its leading edge so the visible gap
    after the salary stays the same as on desktop. */
-#jobs .job-jd-toggle{width:44px;justify-content:flex-start;font-size:0}
-#jobs :is(.job-jd summary,.job-jd-toggle)::before,#my-jobs .njw-saved-jd-toggle::before{
+:is(#jobs,.njw-saved-results) .job-jd-toggle{width:44px;justify-content:flex-start;font-size:0}
+:is(#jobs,.njw-saved-results) :is(.job-jd summary,.job-jd-toggle)::before,#my-jobs .njw-saved-jd-toggle::before{
   content:"";order:0;flex:none;width:20px;height:20px;border:0;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8'%3E%3Cpath d='M1.2.6 6.3 3.55a.52.52 0 0 1 0 .9L1.2 7.4A.52.52 0 0 1 .4 6.95V1.05A.52.52 0 0 1 1.2.6Z'/%3E%3C/svg%3E") 50% 50%/6.5px 7.5px no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8'%3E%3Cpath d='M1.2.6 6.3 3.55a.52.52 0 0 1 0 .9L1.2 7.4A.52.52 0 0 1 .4 6.95V1.05A.52.52 0 0 1 1.2.6Z'/%3E%3C/svg%3E") 50% 50%/6.5px 7.5px no-repeat;
   transform:rotate(0);transform-origin:50% 50%
 }
-#jobs .job-jd[open] summary::before,#jobs .job-jd-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
+:is(#jobs,.njw-saved-results) .job-jd[open] summary::before,:is(#jobs,.njw-saved-results) .job-jd-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
 /* Generous, invisible hit area around the glyph only. */
-#jobs .job-jd summary::after{content:"";position:absolute;left:-6px;top:-7px;width:32px;height:34px}
-#jobs .job-jd-toggle::after{content:"";position:absolute;inset:-7px -6px}
-#jobs :is(.job-jd summary,.job-jd-toggle):focus-visible,#my-jobs .njw-saved-jd-toggle:focus-visible{outline:2px solid var(--desk-focus);outline-offset:1px;border-radius:3px}
+:is(#jobs,.njw-saved-results) .job-jd summary::after{content:"";position:absolute;left:-6px;top:-7px;width:32px;height:34px}
+:is(#jobs,.njw-saved-results) .job-jd-toggle::after{content:"";position:absolute;inset:-7px -6px}
+:is(#jobs,.njw-saved-results) :is(.job-jd summary,.job-jd-toggle):focus-visible,#my-jobs .njw-saved-jd-toggle:focus-visible{outline:2px solid var(--desk-focus);outline-offset:1px;border-radius:3px}
 @media(prefers-reduced-motion:no-preference){
-  #jobs :is(.job-jd-toggle,.job-jd summary)::before{transition:transform .18s cubic-bezier(.2,.7,.2,1)}
+  :is(#jobs,.njw-saved-results) :is(.job-jd-toggle,.job-jd summary)::before{transition:transform .18s cubic-bezier(.2,.7,.2,1)}
 }
 /* Closed rows keep the triangle in the closed slate, like their text. */
-#jobs .job.expired :is(.job-jd summary,.job-jd-toggle){--jd-ink:var(--closed-ink)}
-#jobs .job-jd-analytics{position:relative;z-index:1;order:2;font:550 11.5px/18px var(--sans);letter-spacing:0;color:var(--desk-subject)}
-#jobs .job-jd-analytics:hover{text-decoration:underline;text-underline-offset:3px}
-#jobs .job-jd-status{display:none}
-#jobs .job-jd-text .job-jd-note{margin:0;color:var(--h-muted);font:400 12px/18px var(--sans)}
+:is(#jobs,.njw-saved-results) .job.expired :is(.job-jd summary,.job-jd-toggle){--jd-ink:var(--closed-ink)}
+:is(#jobs,.njw-saved-results) .job-jd-analytics{position:relative;z-index:1;order:2;font:550 11.5px/18px var(--sans);letter-spacing:0;color:var(--desk-subject)}
+:is(#jobs,.njw-saved-results) .job-jd-analytics:hover{text-decoration:underline;text-underline-offset:3px}
+:is(#jobs,.njw-saved-results) .job-jd-status{display:none}
+:is(#jobs,.njw-saved-results) .job-jd-text .job-jd-note{margin:0;color:var(--h-muted);font:400 12px/18px var(--sans)}
 /* Pre-10:02 prose treatment: transparent, unframed, original scale.
    Keep the current reader slot, so expanding never reflows the metadata. */
-#jobs .job-jd-text:not(:empty){
+:is(#jobs,.njw-saved-results) .job-jd-text:not(:empty){
   box-sizing:border-box;order:9;margin:6px 0 0;padding:0;border:0;background:transparent;
   color:var(--desk-jd-ink);font:400 .75rem/1.5 var(--sans);
   letter-spacing:0;overflow-wrap:anywhere
 }
-#jobs .job-jd-text :is(h3,h4){color:var(--desk-jd-heading);font-size:1em;font-weight:700}
+:is(#jobs,.njw-saved-results) .job-jd-text :is(h3,h4){color:var(--desk-jd-heading);font-size:1em;font-weight:700}
 /* Same frameless 12px prose, at a readable measure: full-width lines ran
    to ~170 characters on desktop. (Padding <br> runs around lists are
    trimmed when the description is sanitised, in app.js.) */
 /* The box always takes the full row (a narrower flex item could sit beside
    the metadata); the measure is capped from the inside. */
-#jobs .job-jd-text:not(:empty){flex:1 1 100%;inline-size:100%;max-inline-size:100%;padding-inline-end:max(0px,100% - 88ch)}
-#jobs .job-jd-text :is(ul,ol){margin:6px 0 1.5em;padding-inline-start:20px}
-#jobs .job-jd-text li + li{margin-top:3px}
-#jobs .job-jd-text li::marker{color:var(--h-faint)}
-#jobs .job-jd-text > :last-child,#jobs .job-jd-text > div > :last-child{margin-bottom:0}
-#jobs .job-jd-text :is(b,strong){color:var(--desk-jd-heading)}
+:is(#jobs,.njw-saved-results) .job-jd-text:not(:empty){flex:1 1 100%;inline-size:100%;max-inline-size:100%;padding-inline-end:max(0px,100% - 88ch)}
+:is(#jobs,.njw-saved-results) .job-jd-text :is(ul,ol){margin:6px 0 1.5em;padding-inline-start:20px}
+:is(#jobs,.njw-saved-results) .job-jd-text li + li{margin-top:3px}
+:is(#jobs,.njw-saved-results) .job-jd-text li::marker{color:var(--h-faint)}
+:is(#jobs,.njw-saved-results) .job-jd-text > :last-child,:is(#jobs,.njw-saved-results) .job-jd-text > div > :last-child{margin-bottom:0}
+:is(#jobs,.njw-saved-results) .job-jd-text :is(b,strong){color:var(--desk-jd-heading)}
 [data-auth-state=guest] .auth-guest-gate:has(+ #empty.show){margin:0;padding:24px 0 0}
 [data-auth-state=guest] .auth-guest-gate:has(+ #empty.show)::before{display:none}
 [data-auth-state=guest] #empty.show{padding:24px 0 48px}
@@ -1103,58 +1103,58 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   }
   #roles #kwToggle span{white-space:nowrap}
   #roles:has(.kw-panel.open),#roles:has(.blocked-bar.open){max-height:70dvh;overflow-y:auto}
-  #jobs .day-date{font-size:18px}
+  :is(#jobs,.njw-saved-results) .day-date{font-size:18px}
   /* On phones the city, current salary, JD, and date share one line.
      Keep the complete history available without breaking the salary badge. */
-  #jobs .job-jd-row{
+  :is(#jobs,.njw-saved-results) .job-jd-row{
     display:grid;grid-template-columns:minmax(0,max-content) max-content max-content minmax(0,1fr) max-content;
     column-gap:0;row-gap:0;align-items:center;max-width:100%
   }
-  #jobs .job-jd-row:not(:empty){margin-top:3px}
-  #jobs .job .job-city{
+  :is(#jobs,.njw-saved-results) .job-jd-row:not(:empty){margin-top:3px}
+  :is(#jobs,.njw-saved-results) .job .job-city{
     grid-column:1;grid-row:1;margin:0;max-width:none;min-width:0;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap
   }
-  #jobs .salary-ref-desktop{display:none}
-  #jobs .job .salary-ref-mobile{
+  :is(#jobs,.njw-saved-results) .salary-ref-desktop{display:none}
+  :is(#jobs,.njw-saved-results) .job .salary-ref-mobile{
     display:inline-flex;grid-column:2;grid-row:1;justify-self:start;margin:0;min-width:0;
     max-width:min(42vw,150px);gap:4px;line-height:14px;white-space:nowrap
   }
-  #jobs .salary-ref-mobile .salary-current{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  :is(#jobs,.njw-saved-results) .salary-ref-mobile .salary-current{min-width:0;overflow:hidden;text-overflow:ellipsis}
   #jobs button.salary-ref-mobile{appearance:none;cursor:pointer}
   #jobs button.salary-ref-mobile:focus-visible{outline:2px solid var(--h-accent);outline-offset:2px}
-  #jobs .salary-caret{width:4px;height:4px;flex:none;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-1px) rotate(45deg)}
+  :is(#jobs,.njw-saved-results) .salary-caret{width:4px;height:4px;flex:none;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-1px) rotate(45deg)}
   #jobs button.salary-ref-mobile[aria-expanded="true"] .salary-caret{transform:translateY(1px) rotate(225deg)}
-  #jobs .salary-history-panel:not([hidden]){
+  :is(#jobs,.njw-saved-results) .salary-history-panel:not([hidden]){
     display:flex;flex-wrap:wrap;gap:3px 9px;grid-column:1/-1;grid-row:2;
     padding:5px 0 3px;color:var(--h-muted);font:400 11px/1.5 var(--sans);
     font-variant-numeric:tabular-nums;overflow-wrap:anywhere
   }
-  #jobs .salary-history-panel span:last-child{color:var(--h-body)}
-  #jobs .job-city + .salary-ref-mobile{margin-inline-start:6px}
-  #jobs .job-jd-toggle,#jobs .job-jd summary{grid-column:3;grid-row:1;justify-self:start}
-  #jobs :is(.job-city,.salary-ref-mobile,.salary-history-panel) + :is(.job-jd-toggle,.job-jd){margin-inline-start:5px}
-  #jobs .job-jd-row>.closed-date{display:block;grid-column:5;grid-row:1;padding-left:6px;justify-self:end}
-  #jobs .job-jd-text,#jobs .jev-analysis-tools{grid-column:1/-1;grid-row:3;order:9}
+  :is(#jobs,.njw-saved-results) .salary-history-panel span:last-child{color:var(--h-body)}
+  :is(#jobs,.njw-saved-results) .job-city + .salary-ref-mobile{margin-inline-start:6px}
+  :is(#jobs,.njw-saved-results) .job-jd-toggle,:is(#jobs,.njw-saved-results) .job-jd summary{grid-column:3;grid-row:1;justify-self:start}
+  :is(#jobs,.njw-saved-results) :is(.job-city,.salary-ref-mobile,.salary-history-panel) + :is(.job-jd-toggle,.job-jd){margin-inline-start:5px}
+  :is(#jobs,.njw-saved-results) .job-jd-row>.closed-date{display:block;grid-column:5;grid-row:1;padding-left:6px;justify-self:end}
+  :is(#jobs,.njw-saved-results) .job-jd-text,#jobs .jev-analysis-tools{grid-column:1/-1;grid-row:3;order:9}
   /* The expanded reader, its text action and its prose share one left edge.
      The target remains tall without using horizontal visual indentation. */
-  #jobs .job-jd-toggle ~ .job-jd-analytics{
+  :is(#jobs,.njw-saved-results) .job-jd-toggle ~ .job-jd-analytics{
     grid-area:3 / 1 / auto / -1;justify-self:start;
     min-height:38px;margin:3px 0 0;padding:0 10px 0 0;
     font-size:12px
   }
-  #jobs .job-jd-toggle[aria-expanded="true"] ~ .jev-analysis-tools:has(> .jev-result:not([hidden])){display:block;grid-row:4;min-width:0}
-  #jobs .job-jd-toggle[aria-expanded="true"] ~ .job-jd-text{grid-row:5}
-  #jobs .job-jd-toggle ~ .job-jd-text{display:none}
-  #jobs .job-jd-toggle[aria-expanded="true"] ~ .job-jd-text{display:block}
+  :is(#jobs,.njw-saved-results) .job-jd-toggle[aria-expanded="true"] ~ .jev-analysis-tools:has(> .jev-result:not([hidden])){display:block;grid-row:4;min-width:0}
+  :is(#jobs,.njw-saved-results) .job-jd-toggle[aria-expanded="true"] ~ .job-jd-text{grid-row:5}
+  :is(#jobs,.njw-saved-results) .job-jd-toggle ~ .job-jd-text{display:none}
+  :is(#jobs,.njw-saved-results) .job-jd-toggle[aria-expanded="true"] ~ .job-jd-text{display:block}
   /* Do not double the space after Analyze when the first block is a
      heading. Headings inside the description retain their own rhythm. */
-  #jobs .job-jd-text:not(:empty){margin-top:6px}
-  #jobs .job-jd-text > :is(h3,h4):first-child{margin-block-start:0}
-  #jobs .job-jd summary::after{inset:-9px -5px}
-  #jobs .job-jd summary{min-height:26px}
-  #jobs .job-sub{display:flex;align-items:center;min-width:0}
-  #jobs .job-company-text{white-space:nowrap}
+  :is(#jobs,.njw-saved-results) .job-jd-text:not(:empty){margin-top:6px}
+  :is(#jobs,.njw-saved-results) .job-jd-text > :is(h3,h4):first-child{margin-block-start:0}
+  :is(#jobs,.njw-saved-results) .job-jd summary::after{inset:-9px -5px}
+  :is(#jobs,.njw-saved-results) .job-jd summary{min-height:26px}
+  :is(#jobs,.njw-saved-results) .job-sub{display:flex;align-items:center;min-width:0}
+  :is(#jobs,.njw-saved-results) .job-company-text{white-space:nowrap}
 
 }
 @media(max-width:389px){
@@ -1184,7 +1184,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
    cool neutral axis instead of the older teal-grey. */
 :root{--closed-ink:#555555;--closed-wash:rgba(0,0,0,.038)}
 [data-theme="dark"]{--closed-ink:#95a3b3;--closed-wash:rgba(149,163,179,.04)}
-#jobs .job-state-closed,[data-theme="dark"] #jobs .job-state-closed{
+:is(#jobs,.njw-saved-results) .job-state-closed,[data-theme="dark"] :is(#jobs,.njw-saved-results) .job-state-closed{
   background:var(--desk-status);color:var(--desk-status-ink);border:0;font-weight:650
 }
 
@@ -1201,7 +1201,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
    Outer shadows paint only outside the box, so layout and row height
    are untouched. */
 @media (max-width:720px){
-  #jobs .job.expired{box-shadow:-10px 0 0 var(--closed-wash),10px 0 0 var(--closed-wash)}
+  :is(#jobs,.njw-saved-results) .job.expired{box-shadow:-10px 0 0 var(--closed-wash),10px 0 0 var(--closed-wash)}
 }
 
 }

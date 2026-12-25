@@ -56,10 +56,8 @@ async function run(){
    if(baseline){
      await one('.njw-page-actions button').click();await one('.njw-saved-tools select').waitFor();await shot('01-filters');await page.close();continue;
    }
-   for(const title of await page.locator('.njw-saved-row .njw-title-out').all()){
-     const line=await title.evaluate(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let last,t;while(t=w.nextNode()){if(t.textContent.trim())last=t;}const range=document.createRange();range.selectNodeContents(last);const rects=range.getClientRects(),end=rects[rects.length-1],box=e.getBoundingClientRect();return {bottom:box.bottom-end.bottom,height:parseFloat(getComputedStyle(e).lineHeight),arrow:getComputedStyle(e,'::after').content};});
-     assert.ok(line.arrow.includes('↗')&&line.bottom<line.height*.65,'external-link arrow may not occupy an orphan line: '+JSON.stringify(line));
-   }
+   assert.equal(await page.locator('.njw-saved-row.job .job-heading a.job-title[target="_blank"]').count(),7);
+   assert.equal(await page.locator('.njw-saved-row .njw-follow-up').count(),7);
    async function marketColor(k,selector){
      if(k==='OTHER')return;
      const actual=await page.evaluate(({k,selector})=>{
@@ -80,7 +78,7 @@ async function run(){
    for(const i of [0,2,4,6])assert.equal(await row(i).locator('.job-state-closed,.njw-saved-close-date').count(),0);
    assert.equal(await row(1).locator('.njw-saved-close-date').getAttribute('datetime'),await page.evaluate(value=>JobDates.key(value),roles[1].expiredAt));
    for(const stage of await page.locator('.njw-saved-row .njw-stage').all()){
-     const css=await stage.evaluate(e=>({display:getComputedStyle(e).display,wrap:getComputedStyle(e).whiteSpace,chevron:getComputedStyle(e,'::after').display,align:getComputedStyle(e).alignItems}));assert.deepEqual(css,{display:'inline-flex',wrap:'nowrap',chevron:'block',align:'center'});
+     const css=await stage.evaluate(e=>({display:getComputedStyle(e).display,wrap:getComputedStyle(e).whiteSpace,chevron:getComputedStyle(e,'::after').display,align:getComputedStyle(e).alignItems}));assert.deepEqual(css,{display:'flex',wrap:'nowrap',chevron:'block',align:'center'});
    }
    assert.equal(await row(0).locator('.njw-saved-city').textContent(),'Shanghai');assert.equal(await row(2).locator('.njw-saved-city').textContent(),'Hong Kong');assert.equal(await row(4).locator('.njw-saved-city').textContent(),'Singapore');assert.equal(await row(3).locator('.njw-saved-city').textContent(),'Kowloon');assert.equal(await row(5).locator('.njw-saved-city').count(),0);assert.equal(await row(5).locator('.njw-saved-jd-toggle').count(),0);
    await filters();await bounds();await shot('01-filters');await select('market','HK');await select('status','expired');assert.match(await one('.njw-saved-filter-sheet footer .njw-primary').textContent(),/1/);await count(7);
