@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-24T22:02:29.609397+00:00",
+    "checkedAt": "2026-12-25T04:03:13.583979+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-24T22:02:35.414495+00:00",
+    "checkedAt": "2026-12-25T04:03:19.486784+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -16167,5 +16167,41 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQEEyZt6jgcdqQ/company-logo_100_100/B4EZ4_hEwlJEAI-/0/1779182095638/freightos_logo?e=2147483647&v=beta&t=QIuMXgKQFhDcD_ZefcwfU7JfAXHAzeR2E3LypS4jGOc",
     "companyUrl": "https://es.linkedin.com/company/freightos",
     "sourceJobId": "4506195749"
+  },
+  "andishgaran sepehr ara consulting engineers (asa)": {
+    "name": "Andishgaran Sepehr Ara Consulting Engineers (ASA)",
+    "checkedAt": "2026-12-25T04:03:06.341384+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "689ca4f8c64a52c7de360e92.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQGRaUBKCvaSNw/company-logo_100_100/company-logo_100_100/0/1677395231305/andishgaran_logo?e=2147483647&v=beta&t=j9iORX0byUo4Lv6IWFgLv-j7FXxIrrhrZGh7mpgW-P0",
+    "companyUrl": "https://ir.linkedin.com/company/andishgaran",
+    "sourceJobId": "4504249209"
+  },
+  "ascendtech": {
+    "name": "Ascendtech",
+    "checkedAt": "2026-12-25T04:03:07.640636+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "6dd483d85f964a51d50beae9.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQFU9j3HlRftdw/company-logo_100_100/company-logo_100_100/0/1631314492700?e=2147483647&v=beta&t=08TkKqB0SLPdBH78LEVbZSNiUE62pCSIz3mWcR67nns",
+    "companyUrl": "https://www.linkedin.com/company/ascendtech",
+    "sourceJobId": "4504238621"
+  },
+  "北京宝利翔源投资有限公司": {
+    "name": "北京宝利翔源投资有限公司",
+    "checkedAt": "2026-12-25T04:03:10.620998+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "daf22b8e5d0fce84b55b93df.svg",
+    "imageKind": "placeholder",
+    "sourceUrl": "https://static.licdn.com/aero-v1/sc/h/aajlclc14rr2scznz5qm2rj9u",
+    "companyUrl": "https://www.linkedin.com/company/%E5%8C%97%E4%BA%AC%E5%AE%9D%E5%88%A9%E7%BF%94%E6%BA%90%E6%8A%95%E8%B5%84%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8",
+    "sourceJobId": "4504228754"
   }
 }
