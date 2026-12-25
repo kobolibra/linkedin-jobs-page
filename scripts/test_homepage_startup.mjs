@@ -155,7 +155,7 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
    await assertRegionVisualBalance(page);
    // New This Week has one definition for guests and signed-in readers:
    // roles first seen in the 7 days to the latest update, including closed ones.
-   const flow=weeklyFlow(document.jobs);
+   const flow=weeklyFlow(document.jobs,document.updatedAt||Date.now());
    await page.waitForFunction(n=>Number(document.getElementById('stat-week')?.textContent.replace(/\D/g,''))===n,flow?.current??-1,{timeout:5000});
    if(flow?.prior)assert.match(await page.locator('#stat-week-note').textContent(),/% vs the prior 7 days|level with the prior 7 days/);
    // The source snapshot has an exact update clock even when jobs have

@@ -25,7 +25,7 @@ test('browser and guest payload compute the same weekly flow on the real index',
  assert.deepEqual(browser,server);
  assert.ok(server.current>0&&server.prior>0,'the real index has two comparable weeks');
  const payload=publicPreviewPayload(previewData(index,{},FIXED_NOW),index);
- assert.deepEqual(payload.previewOverview.weekly,server,'guests receive the same counts');
+ assert.deepEqual(payload.previewOverview.weekly,plain(browserFlow(index.jobs,dates.timestamp(index.updatedAt))),'guest counts use the snapshot date');
 });
 
 test('weekly flow counts since-closed roles, excludes other regions and anchors on today independently of record updates',()=>{
@@ -103,4 +103,25 @@ test('deleting or reposting the newest record cannot move the weekly window',()=
  assert.equal(before.prior,1);assert.equal(after.prior,1);
  assert.equal(before.end,after.end);
  assert.deepEqual(plain(after),serverFlow([old]));
+});
+
+test('crossing Beijing midnight without a new index keeps guest, member and list windows aligned',()=>{
+ const updatedAt='2026-12-25T10:01:04Z',after=Date.parse('2026-12-25T16:10:00Z');
+ const jobs=['2026-12-19','2026-12-19','2026-12-25'].map((firstSeen,i)=>({
+  firstSeen,location:'SG',title:'Analyst',company:'Example',link:'https://sg.linkedin.com/jobs/view/'+(123456789+i),
+  jobStatus:i===1?'expired':'active',employerType:i===0?'direct_employer':'recruitment_agency'
+ }));
+ const index={jobs,updatedAt,employerModeSchema:1};
+ const payload=publicPreviewPayload(previewData(index,{},after),index,after);
+ const snippet=app.slice(app.indexOf('  const asOf=',app.indexOf('function renderHeadline')),app.indexOf('  const weekEl='));
+ for(const mode of ['full','direct','agency']){
+  const rows=jobs.filter(j=>mode==='full'||(mode==='direct')===(j.employerType==='direct_employer'));
+  const expected=rows.filter(j=>dates.calendarAge(j.firstSeen,updatedAt)<=6).length;
+  const guest=mode==='full'?payload.previewOverview:payload.previewOverviewByMode[mode];
+  const member=vm.runInNewContext(snippet+'flow',{window:{JobDates:dates},now:after,snapshotUpdatedAt:updatedAt,overview:null,weeklyFlow:browserFlow,allRows:rows});
+  assert.equal(member.current,expected);
+  assert.deepEqual(guest.weekly,plain(member));
+ }
+ assert.equal(serverFlow(jobs,after).current,1);
+ assert.equal(previewData({...index,updatedAt:null},{},after).weekly.current,1);
 });

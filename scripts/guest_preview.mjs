@@ -11,7 +11,7 @@ const date=v=>Number.isFinite(dates.timestamp(v))?dates.timestamp(v):0;
 const postedAt=j=>j.postingLastDate||j.firstSeen||j.pushTime;
 const number=v=>Number(v).toLocaleString('en-US');
 // New-role flow, shared definition with app.js weeklyFlow(): CN/HK/SG roles
-// first recorded in the 7 local calendar days through today, including roles
+// first recorded in the 7 local calendar days through the index date, including roles
 // that have since closed; prior = the 7 days before that. The guest payload
 // cannot carry closed roles, so the counts are computed here from the index.
 export function weeklyFlow(jobs,now=Date.now()){
@@ -59,7 +59,8 @@ export function previewData(index,details={},now=Date.now()){
  // Legacy date-only job fields do not supply an HH:mm.
  const observed=typeof index.updatedAt==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(index.updatedAt)
    &&Number.isFinite(dates.timestamp(index.updatedAt))?index.updatedAt:null;
- return {jobs,totals,total:active.length,companies:new Set(active.map(j=>j.company.trim().toLowerCase())).size,days,updated:observed||(updated?new Date(updated).toISOString():null),weekly:weeklyFlow(index.jobs,now)};
+ const asOf=dates.timestamp(index.updatedAt);
+ return {jobs,totals,total:active.length,companies:new Set(active.map(j=>j.company.trim().toLowerCase())).size,days,updated:observed||(updated?new Date(updated).toISOString():null),weekly:weeklyFlow(index.jobs,Number.isFinite(asOf)?asOf:now)};
 }
 function basePublicPreviewPayload(data,index){
  const selected=new Map(data.jobs.map(j=>[j.id,j]));

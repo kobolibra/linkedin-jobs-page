@@ -54,17 +54,30 @@ class RunCompanySearchesTest(unittest.TestCase):
             self.assertEqual(got['statusSummary'],{'HSBC::CN':'ok: 1 jobs'})
             self.assertIsNotNone(got['queryStartedAt']['HSBC::CN'])
 
+    def test_singapore_has_its_own_query_only_on_expanded_runs(self):
+        args = ["run", "--location","China","--location","Hong Kong","--location","Singapore"]
+        with tempfile.TemporaryDirectory() as tmp, patch("sys.argv", args+["--output-dir",tmp]), patch(
+                "run_company_searches.subprocess.run",return_value=SimpleNamespace(returncode=0,stdout="",stderr="")) as run:
+            self.assertEqual(runner.main(),0)
+            commands = [call.args[0] for call in run.call_args_list]
+            self.assertEqual(len(commands),20)
+            def query(name):
+                cmd, = [cmd for cmd in commands if cmd[cmd.index("--company")+1] == name]
+                return cmd[cmd.index("--company-id")+1], [cmd[i+1] for i,v in enumerate(cmd) if v=="--location"]
+            self.assertEqual(query("Standard Chartered Singapore"),("102867016",["Singapore"]))
+            self.assertEqual(query("Standard Chartered"),("2235",["China","Hong Kong","Singapore"]))
+
     def test_company_keys_and_count(self):
         keys = [spec["canonical"].replace(" ", "_") for spec in runner.COMPANIES.values()]
-        self.assertEqual(len(keys), 19)
-        # Adding a new institution must never displace any of the established 18.
-        self.assertEqual(keys[-1], "state_street")
+        self.assertEqual(len(keys), 20)
+        # Adding a new institution must never displace any of the established 19.
+        self.assertEqual(keys[-1], "standard_chartered_singapore")
         self.assertEqual(
             keys,
             [
                 "hsbc", "standard_chartered", "citi", "jpmorgan_chase",
                 "bnp_paribas", "societe_generale", "dbs_bank", "deutsche_bank",
-                "goldman_sachs", "blackrock", "bank_of_america", "fidelity_international", "morgan_stanley", "bbva", "natixis", "ubs", "schroders", "invesco", "state_street",
+                "goldman_sachs", "blackrock", "bank_of_america", "fidelity_international", "morgan_stanley", "bbva", "natixis", "ubs", "schroders", "invesco", "state_street", "standard_chartered_singapore",
             ],
         )
 

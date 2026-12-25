@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Rules for probing non-target CN LinkedIn jobs without side effects."""
+"""Eligibility and lifecycle for per-listing CN, HK and SG checks."""
 from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 import re
+from functools import lru_cache
 
 from fetch_linkedin_requests import COMPANIES, canonical
-from reconcile_full_snapshots import jid, location_key, company_key
+from reconcile_full_snapshots import jid, location_key, company_key, company_location_key
 from linkedin_ids import linkedin_job_id
 from posting_dates import apply_posting_date, liveness_timezone_only_candidate
 
@@ -15,6 +16,10 @@ LIVENESS_EXPIRED_REASONS = {
 }
 NON_TARGET_RETENTION_DAYS = 15
 COVERED = {str(spec.get("canonical", "")).strip().casefold() for spec in COMPANIES.values()}
+PROBE_WITH_SNAPSHOT = {
+    company_location_key(spec["canonical"], market)
+    for spec in COMPANIES.values() for market in spec.get("probe_regions", ())
+}
 _APPLY_CONTROL = re.compile(r'data-tracking-control-name\s*=\s*["\']public_jobs_apply-link-(?:offsite|onsite)', re.I)
 _CANONICAL = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)', re.I)
 
@@ -33,17 +38,56 @@ def iso(value=None):
         return str(value)
     return datetime.now(timezone.utc).isoformat()
 
-def in_scope(row, location="CN"):
+@lru_cache(maxsize=4096)
+def target_alias(name):
+    folded = canonical(name)
+    return any(name.casefold() == v.casefold() or (
+        folded and canonical(v) and re.search(r"(?:^| )" + re.escape(canonical(v)) + r"(?: |$)", folded)
+    ) for spec in COMPANIES.values() for v in spec["variants"]) if name else False
+
+
+def snapshot_coverage(doc):
+    """Use the same exact employer/market keys as full-snapshot absence checks.
+
+    Missing metadata on legacy inputs must not opt all targets into probing.
+    A CN-only batch must not erase the last HK or SG query.
+    """
+    snapshot = doc.get("jobspySnapshot") if isinstance(doc, dict) else None
+    times = snapshot.get("completeQueryTimes") if isinstance(snapshot, dict) else None
+    if not isinstance(times, dict):
+        return None
+    valid = {k for k, v in times.items() if parse_time(v)}
+    return valid or None
+
+
+def checks_both_sources(row):
+    region = location_key(row)
+    return any(company_location_key(name, region) in PROBE_WITH_SNAPSHOT
+               for name in (company_key(row), row.get("company", "")))
+
+
+def needs_target_probe(row, coverage):
+    key = company_key(row)
+    scope = company_location_key(key, location_key(row))
+    # A successful Singapore snapshot must not disable the individual checks.
+    if checks_both_sources(row):
+        return True
+    if coverage is None or scope in coverage:
+        return False
+    return key in COVERED or target_alias(str(row.get("company") or "").strip())
+
+
+def in_scope(row, location="CN", coverage=None):
     if location_key(row) != str(location).upper():
         return False
-    name = str(row.get("company") or "").strip()
-    folded = canonical(name)
-    variants = [v for spec in COMPANIES.values() for v in spec["variants"]]
-    alias = any(name.casefold() == v.casefold() or (
-        folded and canonical(v) and re.search(r"(?:^| )" + re.escape(canonical(v)) + r"(?: |$)", folded)
-    ) for v in variants) if name else False
-    if company_key(row) in COVERED or alias:
-        return False
+    if company_key(row) in COVERED or target_alias(str(row.get("company") or "").strip()):
+        # Never start cleanup for an existing historical closure. Only
+        # recheck expiry episodes that this fallback actually observed.
+        if row.get("jobStatus") == "expired" and (
+                not row.get("expiredAt") or row.get("fallbackExpiryAt") != row["expiredAt"]):
+            return False
+        if not needs_target_probe(row, coverage):
+            return False
     status = row.get("jobStatus")
     reason = row.get("expiredReason")
     return status != "expired" or reason in LIVENESS_EXPIRED_REASONS
@@ -94,11 +138,11 @@ def mark_deletion_check(row, observed_at, delete_after_days):
         row['liveDeletionCheckedAt']=observed_at
 
 
-def select_candidates(rows, now=None, max_probes=150, min_interval_hours=20, gone_confirm_hours=12, recheck_expired_hours=None, recheck_expired_days=None, location="CN", delete_after_days=NON_TARGET_RETENTION_DAYS):
+def select_candidates(rows, now=None, max_probes=150, min_interval_hours=20, gone_confirm_hours=12, recheck_expired_hours=None, recheck_expired_days=None, location="CN", delete_after_days=NON_TARGET_RETENTION_DAYS, coverage=None):
     now = parse_time(now) or datetime.now(timezone.utc)
     priorities = []
     for row in rows:
-        if not isinstance(row, dict) or not in_scope(row, location):
+        if not isinstance(row, dict) or not in_scope(row, location, coverage):
             continue
         last = _last(row)
         age_hours = (now - last).total_seconds() / 3600 if last else None

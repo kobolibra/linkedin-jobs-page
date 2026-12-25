@@ -38,7 +38,9 @@ test('About sourcing and firm list match collector configuration',()=>{
  const roster=about.match(/<div class="about-company-list">([\s\S]*?)<\/div>/)?.[1]||'';
  const companyConfig=source.match(/^COMPANIES = \{([\s\S]*?)^\}/m);
  assert.ok(companyConfig,'tracked company configuration exists');
- assert.equal([...companyConfig[1].matchAll(/^    "[^"]+": \{/gm)].length,19);
+ assert.equal([...companyConfig[1].matchAll(/^    "[^"]+": \{/gm)].length,20);
+ assert.match(companyConfig[1],/"Standard Chartered Singapore": \{"canonical": "standard chartered singapore",\s*"company_id": "102867016", "variants": \[\], "regions": \("SG",\), "probe_regions": \("SG",\)/);
+ assert.match(roster,/<span>Standard Chartered<\/span>/);
  assert.equal((roster.match(/<span>/g)||[]).length,18);
  assert.match(about,/track 18 selected institutions/);
  assert.match(roster,/<span>Schroders<\/span>/);

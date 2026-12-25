@@ -18,9 +18,14 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from fetch_linkedin_requests import COMPANIES
+from fetch_linkedin_requests import COMPANIES, location_code
 
 LOG = logging.getLogger("jobspy-orchestrator")
+
+
+def company_locations(spec, locations):
+    regions = spec.get("regions")
+    return [loc for loc in locations if not regions or location_code(loc) in regions]
 
 
 def run_one(args: argparse.Namespace, key: str, company: str, company_id: str, *, resume=False) -> tuple[str, int, str]:
@@ -40,7 +45,8 @@ def run_one(args: argparse.Namespace, key: str, company: str, company_id: str, *
     ]
     if resume:
         command.append("--resume")
-    for location in args.locations:
+    locations = company_locations(COMPANIES[company], args.locations)
+    for location in locations:
         command.extend(["--location", location])
     LOG.info("starting %s (%s)", key, company)
     env=os.environ.copy();env.pop('LINKEDIN_HTTP_DEADLINE',None)
@@ -58,13 +64,13 @@ def run_one(args: argparse.Namespace, key: str, company: str, company_id: str, *
                 {
                     "schemaVersion": "1.1",
                     "generatedAt": "",
-                    "country": "Multi-region" if len(args.locations) > 1 else "CN",
-                    "scopeLocations": ["CN", "HK", "SG"] if len(args.locations) > 1 else ["CN"],
+                    "country": "Multi-region" if len(locations) > 1 else location_code(locations[0]),
+                    "scopeLocations": [location_code(loc) for loc in locations],
                     "descriptionFetchEnabled": False,
                     "count": 0,
                     "statusSummary": {
                         f"{company}::{code}": f"process-failed: exit={completed.returncode}"
-                        for code in (["CN", "HK", "SG"] if len(args.locations) > 1 else ["CN"])
+                        for code in map(location_code, locations)
                     },
                     "jobs": [],
                 },
@@ -104,7 +110,8 @@ def main() -> int:
     if args.max_workers < 1:
         parser.error("--max-workers must be >= 1")
 
-    selected = list(COMPANIES.items())
+    selected = [(company, spec) for company, spec in COMPANIES.items()
+                if company_locations(spec, args.locations)]
     failures = []
     with ThreadPoolExecutor(max_workers=args.max_workers) as pool:
         futures = [

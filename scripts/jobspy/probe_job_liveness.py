@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check non-target CN/HK/SG jobs once; use only already-fetched date evidence."""
+"""Check eligible CN/HK/SG jobs once; use only already-fetched date evidence."""
 from __future__ import annotations
 import argparse, json, time, signal
 from contextlib import contextmanager
@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
-from job_liveness import classify, jid, select_regional_candidates, NON_TARGET_RETENTION_DAYS
+from job_liveness import classify, jid, needs_target_probe, snapshot_coverage, select_regional_candidates, NON_TARGET_RETENTION_DAYS
 from reconcile_full_snapshots import location_key
 from posting_evidence import detail_posting_date, detail_posting_raw, relative_posting_bounds, search_posting_dates
 from posting_dates import posting_day
@@ -109,9 +109,11 @@ def main():
         for row in rows(doc):
             key=linkedin_job_id(jid(row)) if isinstance(row,dict) else None
             if key: unique.setdefault(key,row)
-        candidates=select_regional_candidates(list(unique.values()), locations, now=now, max_probes=args.max_probes,
+        coverage=snapshot_coverage(doc)
+        candidates=select_regional_candidates(list(unique.values()), locations, coverage=coverage, now=now, max_probes=args.max_probes,
             min_interval_hours=args.min_interval_hours, gone_confirm_hours=args.gone_confirm_hours,
             delete_after_days=args.delete_after_days)
+        out["stats"]["targetProbesSelected"]=sum(needs_target_probe(row, coverage) for row in candidates)
         # Restore the pre-regression 3s baseline. A rate limit may slow this
         # stage to the existing 6s ceiling, but success does not accelerate it
         # again mid-pass. All host/server cooldowns still apply.

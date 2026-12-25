@@ -689,10 +689,11 @@ function renderHeadline(allRows,chartRows){
   const ages=[];
   for(const job of chartRows){const age=window.JobDates.calendarAge(seenAt(job),now);if(age!=null)ages.push(age);}
   // One definition in both modes (see weeklyFlow in scripts/guest_preview.mjs):
-  // CN/HK/SG roles first recorded in the 7 Beijing calendar days ending today,
+  // CN/HK/SG roles first recorded in the 7 Beijing calendar days ending on the index date,
   // including roles that have since closed. Guests receive the counts from the
   // server because their preview payload carries open roles only.
-  const flow=overview?overview.weekly:weeklyFlow(allRows);
+  const asOf=window.JobDates.timestamp(snapshotUpdatedAt);
+  const flow=overview?overview.weekly:weeklyFlow(allRows,Number.isFinite(asOf)?asOf:now);
   const weekEl=document.getElementById("stat-week"),weekNote=document.getElementById("stat-week-note");
   if(weekEl){
     if(flow)animNum(weekEl,flow.current);else{if(typeof numberFrames!=='undefined')cancelAnimationFrame(numberFrames.get(weekEl)||0);weekEl.textContent='—';}

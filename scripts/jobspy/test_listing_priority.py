@@ -89,7 +89,8 @@ class ListingPriorityTests(unittest.TestCase):
             return type('Completed',(),{'returncode':0,'stdout':'','stderr':''})()
         with tempfile.TemporaryDirectory() as tmp,patch('run_company_searches.subprocess.run',side_effect=network),patch.object(sys,'argv',['runner','--output-dir',tmp,'--max-workers','1']):
             self.assertEqual(runner.main(),0)
-        initial_count = len(runner.COMPANIES)
+        self.assertNotIn(('Standard Chartered Singapore', False), calls)
+        initial_count = 19  # China-only batch
         self.assertEqual(len(calls), initial_count + 1)
         self.assertTrue(all(not resume for _,resume in calls[:initial_count]))
         self.assertEqual(calls[-1],('HSBC',True))

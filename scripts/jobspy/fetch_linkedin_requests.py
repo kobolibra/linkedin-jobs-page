@@ -48,6 +48,10 @@ COMPANIES = {
     "Schroders": {"canonical": "schroders", "company_id": "5494", "variants": ["schroders", "schroder investment management"]},
     "Invesco": {"canonical": "invesco", "company_id": "3582438", "variants": ["invesco", "invesco ltd"]},
     "State Street": {"canonical": "state street", "company_id": "1767,1089754", "variants": ["state street", "state street investment management", "state street global advisors"]},
+    # The Singapore company's own LinkedIn Jobs link filters on this ID.
+    # Keep its absence checks independent from Standard Chartered (2235).
+    "Standard Chartered Singapore": {"canonical": "standard chartered singapore",
+        "company_id": "102867016", "variants": [], "regions": ("SG",), "probe_regions": ("SG",)},
 }
 
 
@@ -247,6 +251,8 @@ def main() -> int:
     for location in locations:
         region = location_code(location)
         for company in companies:
+            if region not in COMPANIES[company].get("regions", ("CN", "HK", "SG")):
+                continue
             fetched_at = datetime.now(timezone.utc).isoformat()
             jobs_by_id = {}
             start = 0
