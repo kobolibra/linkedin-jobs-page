@@ -392,7 +392,7 @@
  #marketCharts .rank-value-wrap{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px;align-items:center}
  #marketCharts .rank-value-wrap b{text-align:right;font-weight:650}
  #marketCharts .rank-desktop-name,#marketCharts .rank-mobile-name{appearance:none;border:0;background:none;padding:10px 0;cursor:pointer;font:inherit;color:var(--h-ink);text-align:left;max-width:100%}
- #marketCharts .rank-mobile-name::after{display:none}
+ #marketCharts .rank-ledger th{background:var(--surface-2)}
  #marketCharts .rank-mobile-sort{display:none}
  #marketCharts .cn-map-intro{margin:9px 0 22px;color:var(--h-muted);font:400 13px/1.55 var(--sans);max-width:none}
  #marketCharts .cn-map-layout{grid-template-columns:minmax(0,1fr) 26.7%;gap:0;margin:0;align-items:start}
@@ -483,7 +483,9 @@
   #marketCharts .rank-ledger th[data-key=total]{text-align:right}
   #marketCharts .rank-ledger :is(th,td):is([data-key=kind],[data-key=mean],[data-key=median]),#marketCharts .rank-desktop-name{display:none}
   #marketCharts .rank-ledger th[data-key=total] .rank-mobile-sort:not([hidden]){display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-  #marketCharts .rank-mobile-name{display:block;min-height:44px;font-weight:400}
+  #marketCharts .rank-mobile-name{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:44px;font-weight:500;overflow-wrap:anywhere}
+  #marketCharts .rank-mobile-name::after{font-size:15px;color:var(--h-accent);flex:none;margin-right:10px}
+  #marketCharts .rank-ledger tr:has([aria-expanded=true]) td{background:color-mix(in srgb,var(--h-market-porcelain-data) 8%,var(--surface))}
   #marketCharts .rank-value-wrap{grid-template-columns:minmax(0,1fr) 39px;gap:8px}
   #marketCharts .rank-mobile-facts{font-size:11.5px}
   #marketCharts .cn-map-intro{font-size:12.5px;margin:9px 0 18px}
@@ -562,4 +564,14 @@
  @media(max-width:720px){
   #marketCharts :is(#top50Title,#cnCityMapTitle) .heading-detail{display:block;margin:4px 0 0}
  }
+}
+
+@layer components{
+ #marketCharts .cn-map-detail .cn-map-visit{background:var(--njw-primary-fill);color:var(--njw-primary-ink);padding:8px 11px;border:0;border-radius:5px;min-height:32px}
+ #marketCharts .cn-map-detail .cn-map-visit:focus-visible{outline:2px solid var(--h-accent);outline-offset:2px}
+ #marketCharts .cn-map-summary-firms{margin:7px 0 0;color:var(--h-muted);font:400 13px/1.5 var(--sans)}
+ #marketCharts .cn-map-summary-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 8px;color:var(--h-ink);font-weight:500;font-variant-numeric:tabular-nums}
+ #marketCharts .cn-map-share-track{grid-column:1/-1;height:4px;background:var(--h-rule);overflow:hidden}
+ #marketCharts .cn-map-share-track i{display:block;height:100%;width:var(--mapped-share);background:var(--cm-data)}
+ #marketCharts .cn-map-share-pct{font-weight:650}
 }

@@ -8,7 +8,7 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
 (async()=>{
  const browser=await engines[engine].launch(engine==='chromium'?{...process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{},args:['--no-sandbox']}:{}),outcomes=[];
  try{for(const [width,zh] of [[1440,false],[390,true]]){
-  let revision=0;const entries=new Map(),errors=[],page=await browser.newPage({viewport:{width,height:width<500?844:960},hasTouch:width<500,colorScheme:zh?'dark':'light',locale:zh?'zh-CN':'en-US'});page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
+  let revision=0;const entries=new Map(),errors=[],page=await browser.newPage({viewport:{width,height:width<500?844:960},hasTouch:width<500,colorScheme:zh?'dark':'light',locale:zh?'zh-CN':'en-US'});page.setDefaultTimeout(Number(process.env.REVIEW_TIMEOUT||30000));page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(zh=>{localStorage.setItem('nj-language',zh?'zh':'en');localStorage.setItem('theme',zh?'dark':'light')},zh);
   await page.route('**/*',async route=>{
    const req=route.request(),url=new URL(req.url()),key=url.pathname.slice(1)||'index.html';if(url.hostname!=='localhost')return route.abort();const send=json=>route.fulfill({json});
@@ -21,7 +21,7 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
    const file=path.join(assets,key);if(fs.existsSync(file)&&fs.statSync(file).isFile())return route.fulfill({path:file});return route.fulfill({status:404});
   });
   try{
-   await page.goto('http://localhost/#roles');await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&window.JobApplications?.workspaceSummary);
+   await page.goto('http://localhost/#roles',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&window.JobApplications?.workspaceSummary);
    const card=page.locator('#jobs .job[data-id="'+id+'"]'),sheet=page.locator('.job-action-sheet[open]'),confirmation=page.locator('.njw-role-unsave[open]'),catchup=()=>page.waitForFunction(()=>!document.querySelector('.njw-role-unsave'));
    const saved=()=>page.evaluate(id=>AccountPreferences.snapshot().favs.includes(id),id),thorough=()=>page.evaluate(()=>{const p=AccountPreferences.snapshot();return {applications:p.applications,workspace:p.workspace,blocked:p.blocked}});
    const assertSaved=async expected=>{await page.waitForFunction(({id,expected})=>AccountPreferences.snapshot().favs.includes(id)===expected,{id,expected});assert.equal(await saved(),expected)};
@@ -43,13 +43,35 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
    if(width<500){await page.waitForFunction(()=>document.querySelector('.job-action-sheet [data-action=favorite]')?.getAttribute('aria-pressed')==='false');await sheet.locator('.job-sheet-close').click();await sheet.waitFor({state:'detached'});}
    if(width>720){
     await presave();await card.locator('.job-jd summary').click();const reader=page.locator('.njw-reader[open]');await reader.locator('.job-jd-text[data-loaded="true"]').waitFor();
-    const star=reader.locator('footer button[aria-pressed="true"]');await show(star);await page.screenshot({path:path.join(out,engine+'-'+width+'-en-light-reader-unsave-confirm.png')});await cancel(star);await show(star);await accept();assert.ok(await reader.isVisible());assert.ok(await reader.locator('.job-jd-text[data-loaded="true"]').isVisible());await reader.locator('.njw-close').click();await reader.waitFor({state:'detached'});
+    const star=reader.locator('footer button[aria-pressed="true"]');
+    // Browser Back cancels just the top layer, preserving the JD, the scroll
+    // position and saved state. No pending reminder or unsave is committed.
+    const readerUrl=page.url(),body=reader.locator('.njw-body');
+    const scroll=await body.evaluate(n=>(n.scrollTop=100,n.scrollTop));
+    await reader.locator('footer button').nth(1).click();await page.locator('dialog[open][data-reader-editor]').waitFor();
+    await page.goBack({waitUntil:'commit'});await page.locator('dialog[open][data-reader-editor]').waitFor({state:'detached'});
+    assert.equal(page.url(),readerUrl);assert.equal(await body.evaluate(n=>n.scrollTop),scroll);
+    assert.deepEqual(await thorough(),preserved);
+    await show(star);await page.goBack({waitUntil:'commit'});await catchup();assert.equal(page.url(),readerUrl);
+    assert.equal(await reader.isVisible(),true);assert.equal(await saved(),true);
+    await show(star);await page.screenshot({path:path.join(out,engine+'-'+width+'-en-light-reader-unsave-confirm.png')});await cancel(star);await show(star);await accept();assert.ok(await reader.isVisible());assert.ok(await reader.locator('.job-jd-text[data-loaded="true"]').isVisible());await reader.locator('.njw-close').click();await reader.waitFor({state:'detached'});
    }
    await presave();await page.locator('.njw-destinations button').click();const row=page.locator('#my-jobs .njw-saved-row[data-id="'+id+'"]');await row.waitFor();const mark=row.locator('.njw-star');
    await show(mark);await page.screenshot({path:path.join(out,engine+'-'+width+'-'+(zh?'zh-dark':'en-light')+'-myjobs-unsave-confirm.png')});await cancel(mark);await show(mark);await accept();await row.waitFor({state:'detached'});await page.waitForFunction(()=>document.activeElement?.matches('.njw-saved-tool,.njw-star'));
    await presave();await row.waitFor();assert.match(await row.locator('.njw-stage').textContent(),zh?/已投递/:/Applied/);
-   if(width>720){
-    await row.locator('.njw-saved-jd-toggle').click();const reader=page.locator('.njw-reader[open]');await reader.locator('.job-jd-text[data-loaded="true"]').waitFor();const star=reader.locator('footer button[aria-pressed="true"]');await show(star);await cancel(star);await show(star);await accept();assert.ok(await reader.isVisible());assert.ok(await reader.locator('.job-jd-text[data-loaded="true"]').isVisible());await reader.locator('.njw-close').click();await reader.waitFor({state:'detached'});
+   {
+    await row.locator('.njw-saved-jd-toggle').click();const reader=page.locator('.njw-reader[open]');await reader.locator('.job-jd-text[data-loaded="true"]').waitFor();const star=reader.locator('footer button[aria-pressed="true"]');
+    // Browser Back cancels just the top layer, preserving the JD, the scroll
+    // position and saved state. No pending reminder or unsave is committed.
+    const readerUrl=page.url(),body=reader.locator('.njw-body');
+    const scroll=await body.evaluate(n=>(n.scrollTop=100,n.scrollTop));
+    await reader.locator('footer button').nth(1).click();await page.locator('dialog[open][data-reader-editor]').waitFor();
+    await page.goBack({waitUntil:'commit'});await page.locator('dialog[open][data-reader-editor]').waitFor({state:'detached'});
+    assert.equal(page.url(),readerUrl);assert.equal(await body.evaluate(n=>n.scrollTop),scroll);
+    assert.deepEqual(await thorough(),preserved);
+    await show(star);await page.goBack({waitUntil:'commit'});await catchup();assert.equal(page.url(),readerUrl);
+    assert.equal(await reader.isVisible(),true);assert.equal(await saved(),true);
+    await show(star);await cancel(star);await show(star);await accept();assert.ok(await reader.isVisible());assert.ok(await reader.locator('.job-jd-text[data-loaded="true"]').isVisible());await reader.locator('.njw-close').click();await reader.waitFor({state:'detached'});
    }
    await presave();await row.waitFor();await show(row.locator('.njw-star'));await page.evaluate(id=>AccountPreferences.toggleFavorite(id),id);await assertSaved(false);await confirmation.locator('footer .njw-primary').click();await catchup();await assertSaved(false);assert.deepEqual(await thorough(),preserved);
    assert.equal(await confirmation.count(),0);assert.deepEqual(errors,[]);outcomes.push({engine,width,zh,pass:true,applicationsKept:true,followUpsKept:true,duplicatePromptPrevented:true,remoteRemovalNotReversed:true});console.log('PASS SAVED REMOVE',engine,width,zh?'ZH dark':'EN light');

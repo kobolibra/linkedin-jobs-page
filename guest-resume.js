@@ -66,6 +66,7 @@
    const mobileToggle=card.querySelector('.job-jd-toggle'),details=card.querySelector('.job-jd'),summary=details?.querySelector('summary');
    if(mobileToggle){
     if(mobileToggle.getAttribute('aria-expanded')!=='true')mobileToggle.click();
+    if(document.querySelector('.njw-reader[open]'))return;
     mobileToggle.focus({preventScroll:true});return;
    }
    if(summary&&!details.open)summary.click();

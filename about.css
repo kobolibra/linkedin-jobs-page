@@ -442,3 +442,13 @@
 }
 
 .reader-intro .about-coverage-details summary .reader-chev{color:var(--reader-accent)}
+
+/* The reviewed guide is an editorial reference, not another hero or form. */
+@layer components{
+  .about-page .reader-article .reader-deck{color:var(--reader-muted);font:400 16px/1.55 var(--sans)}
+  .privacy-page .reader-sync-facts{margin:0;max-width:100%;font:400 15px/1.55 var(--sans)}
+  .reader-sync-facts>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px}
+  .reader-sync-facts :is(dt,dd){padding:9px 0;margin:0;border-top:1px solid var(--reader-line)}
+  .reader-sync-facts dt{color:var(--reader-accent);font-weight:650}
+  .reader-sync-facts dd{color:var(--reader-muted);overflow-wrap:anywhere}
+}

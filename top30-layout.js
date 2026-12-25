@@ -582,13 +582,15 @@
         const tr=body.insertRow();for(const key of keys){
           const td=tr.insertCell();td.dataset.key=key;
           if(key==='name'){
-            const name=make('button','rank-desktop-name',companyLabel(r.name)),exp=make('button','rank-mobile-name',companyLabel(r.name));
-            name.type='button';name.title=exp.title=r.name;name.onclick=()=>openRoles(r);exp.type='button';exp.setAttribute('aria-expanded','false');
+            const exp=make('button',phone?'rank-mobile-name':'rank-desktop-name',companyLabel(r.name));
+            exp.type='button';exp.title=r.name;td.append(exp);
+            if(!phone){exp.onclick=()=>openRoles(r);continue;}
+            exp.setAttribute('aria-expanded','false');
             const details=make('div','rank-mobile-facts');details.hidden=true;
             details.append(make('span','',kind(r.kind)+' · '+labels[4]+' '+r.mean+' · '+labels[5]+' '+r.median));
             const visit=make('button','rank-visit',t('View roles','查看职位'));visit.type='button';visit.onclick=()=>openRoles(r);details.append(visit);
             exp.onclick=()=>{details.hidden=!details.hidden;exp.setAttribute('aria-expanded',String(!details.hidden));};
-            td.append(name,exp,details);
+            td.append(details);
           }else{
             if(key==='total'){
              const wrap=make('div','rank-value-wrap'),bar=make('span','rank-value-bar'),ink=make('i','');bar.setAttribute('aria-hidden','true');ink.style.width=(r.total/records[0].total*100)+'%';bar.append(ink);wrap.append(bar,make('b','rank-value',String(r.total)));td.append(wrap);
@@ -604,7 +606,15 @@
       table.hidden=!isTable;stage.hidden=isTable;mobileSort.hidden=!isTable;
       for(const b of viewControls){const on=(b.dataset.rankView==='table')===isTable;b.setAttribute('aria-pressed',String(on));b.classList.toggle('chart-view',!on);}
       document.getElementById('top50Legend').hidden=isTable;
-      const deck=document.getElementById('top50ScopeDek');if(deck)deck.textContent=mode==='all'?t('Ranked by active roles across all three markets.','按三地有效职位数排名。'):t('Ranked by active roles in '+({CN:'Mainland China',HK:'Hong Kong',SG:'Singapore'}[mode])+'.','按'+({CN:'中国大陆',HK:'香港',SG:'新加坡'}[mode])+'有效职位数排名。');
+      const deck=document.getElementById('top50ScopeDek');
+      if(deck){
+        deck.dataset.sourceLanguage='';
+        // The legend already defines bubble area; explain only the interaction
+        // available in this view. Original rank does not change when re-sorted.
+        deck.textContent=!isTable?t('The dashed line marks equal mean and median listing age.','虚线表示平均与中位在架天数相等。')
+          :phone?t('Tap a name for listing ages and jobs.','轻触机构名查看在架天数与职位。')
+          :t('Select an institution to view its jobs. Sort by any column.','选择机构可查看其职位。点选任一列标题可排序。');
+      }
       host.classList.toggle('tabular',isTable);
     };
     const choose=view=>{host.dataset.preferredView=view;switchView();};

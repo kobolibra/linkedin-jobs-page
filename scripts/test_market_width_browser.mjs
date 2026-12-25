@@ -52,8 +52,9 @@ const make=async(width,theme)=>{
 const summary=page=>page.locator('.mw-summary').textContent().then(v=>v.replace(/\s+/g,' ').trim());
 // Render both left charts with their production SVG logic and a deterministic
 // fixture, not a hand-drawn approximation. The fixture is the same as Market Width.
-async function renderLeft(page,chartData,theme){
- await page.evaluate(([draw,rows])=>{
+async function renderLeft(page,chartData,theme,observedAt='2026-11-12T16:05:00Z'){
+ // Fix a near-midnight UTC+8 source observation, not the runner wall clock.
+ await page.evaluate(([draw,rows,stamp])=>{
   const norm=location=>location;
   const seenAt=job=>job.firstSeen;
   const postingAt=job=>job.postingLastDate||job.firstSeen||job.pushTime;
@@ -63,8 +64,8 @@ async function renderLeft(page,chartData,theme){
    SG:{label:'Singapore'},OTHER:{label:'Other'}};
   const cityEl=document.createElement('select');
   new Function('chartData','norm','seenAt','postingAt','dayKey','keyOf',
-   'REGIONS','cityEl',draw)(rows,norm,seenAt,postingAt,dayKey,keyOf,REGIONS,cityEl);
- },[leftDrawing,chartData]);
+   'REGIONS','cityEl','snapshotUpdatedAt',draw)(rows,norm,seenAt,postingAt,dayKey,keyOf,REGIONS,cityEl,stamp);
+ },[leftDrawing,chartData,observedAt]);
  const quality=await page.evaluate(()=>{
   const lines=[...document.querySelectorAll('#dist .region-spark-line')];
   const bars=[...document.querySelectorAll('#spark .rhythm-bar')];
@@ -149,11 +150,9 @@ async function renderLeft(page,chartData,theme){
    regionDateMarks:regionDateNodes.map(node=>({
      day:Number(node.dataset.day),date:node.dataset.date,label:node.textContent,bounds:rect(node)
    })),
-   postingDateMarks:postingDateNodes.map(node=>{
-     const day=Number(node.dataset.day);
-     const date=new Date();date.setHours(0,0,0,0);date.setDate(date.getDate()-29+day);
-     return {day,label:node.textContent,weekday:date.getDay(),bounds:rect(node)};
-   }),
+   postingDateMarks:postingDateNodes.map(node=>({
+     day:Number(node.dataset.day),date:node.dataset.date,label:node.textContent,bounds:rect(node)
+   })),
    labelParts:statRows.map(node=>({
      name:node.querySelectorAll('.region-end-name').length,
      count:node.querySelectorAll('.region-end-count').length,
@@ -432,8 +431,14 @@ async function renderLeft(page,chartData,theme){
  checkDateSpacing(quality.regionDateMarks,'Regional history');
  checkDateSpacing(quality.postingDateMarks,'New Postings');
  assert.equal(quality.ranges.length,0,'unrequested range captions are absent from both charts');
- assert.ok(quality.postingDateMarks.every(m=>m.weekday===1),'every New Postings tick is Monday');
- for(let i=1;i<quality.postingDateMarks.length;i++)assert.equal(quality.postingDateMarks[i].day-quality.postingDateMarks[i-1].day,7,'no skipped or invented week');
+ // Independent UTC+8 oracle: compare every printed date AND its true offset,
+ // not a local-time weekday reconstructed from the machine's current date.
+ const endKey=new Date(Date.parse(observedAt)+8*3600000).toISOString().slice(0,10);
+ const endMs=Date.parse(endKey+'T00:00:00Z');
+ const mondays=Array.from({length:30},(_,day)=>({day,date:new Date(endMs-(29-day)*86400000)}))
+  .filter(m=>m.date.getUTCDay()===1).map(m=>[m.day,m.date.toISOString().slice(0,10)]);
+ assert.deepEqual(quality.postingDateMarks.map(m=>[m.day,m.date]),mondays,
+  'every Monday in the actual observed UTC+8 window appears once at its true position');
  if(['quarter','month'].includes(quality.calendarMode)){
   const months=quality.regionDateMarks.map(m=>{const d=new Date(m.date+'T00:00:00Z');assert.equal(d.getUTCDate(),1);return d.getUTCFullYear()*12+d.getUTCMonth();});
   for(let i=1;i<months.length;i++)assert.equal(months[i]-months[i-1],quality.calendarStep,'month cadence is fixed');
@@ -807,7 +812,7 @@ try{
  assert.ok(valid2026.length>1000,'production source must contain a substantive 2026 active cohort');
  for(const [width,theme] of [[1440,'light'],[1440,'dark'],[390,'light']]){
   const productionPage=await make(width,theme);
-  const visual=await renderLeft(productionPage,liveRows,theme);
+  const visual=await renderLeft(productionPage,liveRows,theme,indexDoc.updatedAt);
   const validAll=liveRows.filter(j=>['HK','SG','CN'].includes(j.location)&&Number.isFinite(Date.parse(j.firstSeen||j.pushTime)));
   assert.equal(visual.finalTotal,validAll.length,
    'real production y-axis must end at the sum of all first-observed active HK/SG/CN roles, including earlier ones');

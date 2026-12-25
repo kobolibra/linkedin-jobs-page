@@ -91,21 +91,18 @@ async function run(){
    await one('.njw-saved-tool[aria-controls="njw-saved-search-tools"]').click();await one('.njw-saved-search-field input').fill('Risk');await count(0);await shot('03-empty');
    await one('#njw-saved-results .njw-page-empty button').click();await count(7);await railCounts({all:7,CN:2,HK:2,SG:2,OTHER:1});
    if(await one('.njw-saved-search-field input').isVisible())await one('.njw-saved-tool[aria-controls="njw-saved-search-tools"]').click();
-   // Real source ID, lazy shard fetch, same existing reader on desktop and inline content on mobile.
+   // Real source ID, lazy shard fetch, desktop and full-screen mobile readers.
    for(const [i,market] of [[0,'CN'],[1,'CN'],[2,'HK'],[4,'SG']]){
      await pick(market);await count(2);const jd=row(i).locator('.njw-saved-jd-toggle');const before=await page.evaluate(()=>scrollY);
      await jd.click();
-     if(width>720){
+     {
        await one('.njw-reader[open] .job-jd-text[data-loaded="true"]').waitFor();
        assert.equal(await one('.njw-reader .njw-document').getAttribute('data-id'),roleID(i));assert.match(await one('.njw-reader .job-jd-text').textContent(),new RegExp(roles[i].title));
        if(i===0)await shot('04-jd');
        if(i===2)await page.keyboard.press('Escape');else if(i===4)await page.goBack();else await one('.njw-reader .njw-close').click();await page.waitForFunction(()=>!document.querySelector('.njw-reader')?.open);
        await page.waitForFunction(id=>document.activeElement?.closest('.njw-saved-row')?.dataset.id===id,roleID(i));
        assert.ok(Math.abs(await page.evaluate(()=>scrollY)-before)<3);assert.equal(await page.evaluate(()=>document.body.dataset.njwRoute),'my-jobs');
-     }else{
-       await row(i).locator('.job-jd-text[data-loaded="true"]').waitFor();assert.match(await row(i).locator('.job-jd-text').textContent(),new RegExp(roles[i].title));
-       assert.equal(await jd.getAttribute('aria-expanded'),'true');assert.equal(await row(i).locator('.njw-saved-jd-content').isVisible(),true);
-       if(i===0)await shot('04-jd');await jd.click();assert.equal(await jd.getAttribute('aria-expanded'),'false');assert.equal(await row(i).locator('.njw-saved-jd-content').isVisible(),false);
+       assert.equal(await row(i).locator('.njw-saved-jd-content').count(),0);
      }
      assert.equal(await one('.njw-saved-market-pick[data-market="'+market+'"]').getAttribute('aria-pressed'),'true');await count(2);
      assert.ok(jdRequests.includes('jd-parts/'+shard(roleID(i))+'.json'));

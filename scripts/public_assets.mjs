@@ -111,6 +111,36 @@ export function assertCssBoundary(css,name) {
   if(quote||comment||stack.length)throw Error('Unbalanced CSS in '+name);
 }
 
+export function jdShard(id) {
+  let hash=0;
+  for(const char of String(id)) hash=(hash*31+char.charCodeAt(0))>>>0;
+  return (hash%256).toString(16).padStart(2,'0');
+}
+export function buildJdShards(source='jobs-details.json', output='jd-parts') {
+  const doc=JSON.parse(readFileSync(source,'utf8'));
+  if(!doc.details || typeof doc.details!=='object' || Array.isArray(doc.details)) throw Error('Invalid JD payload');
+  // Bind analysis to published metadata. Never accept arbitrary prompt text from a browser.
+  const index=resolve(source,'..','jobs-index.json');
+  if(existsSync(index)){
+    for(const {link,title,company,location} of JSON.parse(readFileSync(index,'utf8')).jobs||[]){
+      const slug=String(link).match(/\/jobs\/view\/([^/?#]+)/i)?.[1];
+      const id=slug?.match(/\d{5,}/g)?.at(-1)||String(link).match(/[?&]currentJobId=(\d+)/)?.[1];
+      const entry=doc.details['ln:'+id];
+      if(entry)entry.roleContext={title,company,location};
+    }
+  }
+  const buckets=Array.from({length:256},()=>({schemaVersion:doc.schemaVersion,source:doc.source,details:{}}));
+  for(const [id,entry] of Object.entries(doc.details)) buckets[parseInt(jdShard(id),16)].details[id]=entry;
+  rmSync(output,{recursive:true,force:true});
+  mkdirSync(output,{recursive:true});
+  const sizes=buckets.map((bucket,i)=>{
+    const text=JSON.stringify(bucket)+'\n';
+    writeFileSync(resolve(output,i.toString(16).padStart(2,'0')+'.json'),text);
+    return Buffer.byteLength(text);
+  });
+  return {entries:Object.keys(doc.details).length,partitions:256,maxBytes:Math.max(...sizes)};
+}
+
 export function buildPublicAssets(source = '.', destination = 'public-assets') {
   const root = resolve(source), output = resolve(root, destination);
   // Never erase the checkout, its parent, or a caller's unrelated directory.
@@ -118,7 +148,9 @@ export function buildPublicAssets(source = '.', destination = 'public-assets') {
   if (existsSync(output) && lstatSync(output).isSymbolicLink()) throw Error('Public output is a symbolic link');
   buildGuestPreview(root);
   const selected = PUBLIC_FILES.concat([...optional].filter(name => existsSync(resolve(root, name))));
-  for (const directory of ['assets', 'avatars', 'jd-parts']) {
+  const canonicalDetails=resolve(root,'jobs-details.json');
+  if(!existsSync(canonicalDetails)||!lstatSync(canonicalDetails).isFile()||lstatSync(canonicalDetails).isSymbolicLink())throw Error('Missing or unsafe canonical JD source');
+  for (const directory of ['assets', 'avatars']) {
     const path = resolve(root, directory);
     if (existsSync(path)) {
       if (lstatSync(path).isSymbolicLink()) throw Error('Asset input directory is a symbolic link');
@@ -135,6 +167,9 @@ export function buildPublicAssets(source = '.', destination = 'public-assets') {
     mkdirSync(resolve(target, '..'), {recursive: true});
     cpSync(resolve(root, name), target);
   }
+  // A complete but stale tracked set of 256 shards is not proof of identity.
+  // Always derive the private per-role output from this same checkout's source.
+  buildJdShards(canonicalDetails,resolve(output,'jd-parts'));
   const page=resolve(output,'index.html');
   const sources=[];
   const html=readFileSync(page,'utf8').replace(/<link rel="stylesheet" href="\/?([\w-]+\.css)[^"]*" \/>/g,(_,name)=>{

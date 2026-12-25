@@ -341,7 +341,8 @@ const placeAt=j=>j.pushTime||j.firstSeen;
 const displayRegionRank={CN:0,HK:1,SG:2,OTHER:3};
 const displayRegionOf=j=>norm(j?.location);
 const displayRegionTieBreak=(a,b)=>(displayRegionRank[displayRegionOf(a)]??9)-(displayRegionRank[displayRegionOf(b)]??9);
-const ageDays=iso=>window.JobDates.calendarAge(iso);
+// Use the published market day for both list age filters and insight drill-downs.
+const ageDays=iso=>window.JobDates.calendarAge(iso,snapshotUpdatedAt||Date.now());
 const ageLabel=d=>d===0?"今天":d+"天前";
 const ageMatch=(sel,d)=>{if(sel==="all")return true;if(d==null)return false;if(sel.endsWith("+"))return d>=Number(sel.slice(0,-1));const p=sel.split("-").map(Number);return p[1]==null?d===p[0]:(d>=p[0]&&d<=p[1]);};
 function levelOf(t){t=(t||"").toLowerCase();if(/\bintern(s|ship)?\b/.test(t)||/实习/.test(t))return"Intern";if(/\b(md|managing director|director|head of)\b/.test(t)||/总监|主管/.test(t))return"Director+";if(/\b(vp|svp|evp|vice president)\b/.test(t)||/副总裁/.test(t))return"VP";if(/associate/.test(t)||/经理/.test(t))return"Associate";if(/analyst/.test(t)||/分析师|专员/.test(t))return"Analyst";return"Other";}
@@ -1546,7 +1547,7 @@ async function renderJobScope(raw,mode){
     orderedGroups.forEach(([key,g])=>{for(let i=0;i<g.items.length;i+=120)renderGroups.push([key,{label:g.label,items:g.items.slice(i,i+120),continuation:i>0}]);});
     let roleHistoryIndex=null;
     const roleHistoryGroup=job=>{
-      if(document.documentElement.dataset.authState==='guest'||!window.JobRoleHistory||!matchMedia('(min-width:721px)').matches)return null;
+      if(document.documentElement.dataset.authState==='guest'||!window.JobRoleHistory||!matchMedia('(min-width:761px)').matches)return null;
       roleHistoryIndex??=JobRoleHistory.build(data,{company:j=>canonicalCompany(j.company),region:j=>norm(j.location),city:cityOf,id:j=>jobId(j.link)});
       return JobRoleHistory.lookup(roleHistoryIndex,jobId(job.link));
     };
@@ -1817,7 +1818,7 @@ document.addEventListener("keydown",e=>{
 });
 const totop=document.getElementById("totop");
 // Keep the bottom utilities out of the way as the filters enter the viewport.
-const phoneList=matchMedia("(max-width:720px)");
+const phoneList=matchMedia("(max-width:760px)");
 const rolesBar=document.getElementById("roles");
 let cornerFrame=0;
 function syncCornerSpace(){
@@ -1845,7 +1846,7 @@ totop.addEventListener("click",()=>{
 // A single delegated gesture handler keeps large lists inexpensive.
 (() => {
   let gesture=null, suppressUntil=0, swipedCard=null, sheet=null, selected=null, returnFocus=null,confirmBlock=false;
-  const mobile=()=>window.matchMedia('(max-width:720px)').matches;
+  const mobile=()=>window.matchMedia('(max-width:760px)').matches;
   const refresh=()=>{
     if(!selected||!sheet)return;
     const favorite=favs.has(selected.dataset.id), hidden=blocked.has(selected.dataset.comp);
@@ -1865,10 +1866,13 @@ totop.addEventListener("click",()=>{
     const history=sheet.querySelector('[data-action=history]'),entries=scopeHistoryUi?.entries(selected.dataset.id)||[];
     history.hidden=!entries.length;draw(history,'history',label('Role history','同岗历史'),entries.length+label(' listings',' 条记录'));
     window.JobApplications?.sheet(sheet,selected,favorite);
-    const application=sheet.querySelector('[data-action=application]');if(application)draw(application,'application',application.textContent);
+    const application=sheet.querySelector('[data-action=application]');if(application){
+      if(application.nextElementSibling!==block)block.before(application);
+      draw(application,'application',application.textContent);
+    }
   };
-  const open=card=>{
-    if(window.AuthGuest)return;selected=card;returnFocus=document.activeElement;confirmBlock=false;
+  const open=(card,opener)=>{
+    if(window.AuthGuest)return;selected=card;returnFocus=opener||card.querySelector('.job-more-mobile')||document.activeElement;confirmBlock=false;
     if(!sheet){
       sheet=document.createElement('dialog');sheet.className='job-action-sheet';
       sheet.setAttribute('aria-labelledby','job-action-heading');
@@ -1943,8 +1947,8 @@ totop.addEventListener("click",()=>{
   jobsEl.addEventListener('click',event=>{
     if(performance.now()<suppressUntil&&event.target.closest('.job')===swipedCard&&event.isTrusted){event.preventDefault();event.stopImmediatePropagation();}
   },true);
-  jobsEl.addEventListener('click',event=>{const more=event.target.closest('.job-more-mobile');if(more&&mobile()){event.preventDefault();open(more.closest('.job'))}});
+  jobsEl.addEventListener('click',event=>{const more=event.target.closest('.job-more-mobile');if(more&&mobile()){event.preventDefault();open(more.closest('.job'),more)}});
   // Keyboard shortcut for compact layouts.
-  jobsEl.addEventListener('keydown',event=>{if(mobile()&&event.shiftKey&&event.key==='F10'){const card=event.target.closest('.job');if(card){event.preventDefault();open(card);}}});
+  jobsEl.addEventListener('keydown',event=>{if(mobile()&&event.shiftKey&&event.key==='F10'){const card=event.target.closest('.job');if(card){event.preventDefault();open(card,event.target);}}});
   window.addEventListener('resize',()=>{if(!mobile()&&sheet?.open)sheet.close();},{passive:true});
 })();

@@ -163,10 +163,10 @@
   overlay.inert = true;
   overlay.innerHTML =
     '<div class="gb-modal" role="dialog" aria-modal="true" aria-labelledby="gbTitle" aria-describedby="gbNotice">' +
-      '<div class="gb-head"><div><h2 id="gbTitle" tabindex="-1">留言板</h2></div>' +
+      '<div class="gb-head"><div><h2 id="gbTitle" tabindex="-1">Public feedback</h2></div>' +
         '<button class="gb-close" id="gbClose" type="button" aria-label="关闭">&times;</button></div>' +
       '<div class="gb-body">' +
-        '<div class="gb-notice" id="gbNotice"><strong>Public discussion</strong><span>Everyone can read these messages. Leave out contact details and other personal information.</span></div>' +
+        '<div class="gb-notice" id="gbNotice"><span>Everyone can read these messages. Leave out contact details and other personal information.</span></div>' +
         '<form class="gb-form" id="gbForm">' +
           '<label for="gbName" class="gb-label">Name · optional</label><input class="gb-name" id="gbName" type="text" aria-label="留言昵称" placeholder="Anonymous" maxlength="40" autocomplete="off" />' +
           '<label for="gbText" class="gb-label">Message</label><textarea class="gb-text" id="gbText" aria-label="留言内容" placeholder="Write your feedback" maxlength="500"></textarea>' +
@@ -373,7 +373,7 @@
       // A failed background check must not replace a working conversation.
       if (options.render !== false) {
         if (loaded) toast("暂时无法更新，已保留当前留言");
-        else listEl.innerHTML = '<div class="gb-state">留言加载失败，请重试。<br><button type="button" class="gb-act" data-act="retry">重新加载</button></div>';
+        else listEl.innerHTML = '<div class="gb-state">留言加载失败，请重试。<br><button type="button" class="gb-act" data-act="retry">重新加载留言</button></div>';
       }
       return false;
     });

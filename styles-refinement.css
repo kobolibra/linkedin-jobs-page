@@ -288,7 +288,7 @@ body.compact .job .mono { width:28px; height:22px; border:0; border-radius:0; fo
 .job-jd-text:empty { display:none ; }
 
 /* Desktop rows: title/actions share a height; metadata has its own clear row. */
-@media (min-width:721px) {
+@media (min-width:761px) {
   .job { --job-top-row-height:26px; }
   body.compact .job { --job-top-row-height:22px; }
   .job-heading { min-height:var(--job-top-row-height); }
@@ -304,7 +304,7 @@ body.compact .job .mono { width:28px; height:22px; border:0; border-radius:0; fo
 
 
 /* The metadata footer remains in flow; first-row status can never be pushed down by salary. */
-@media (min-width:721px) {
+@media (min-width:761px) {
   .job { row-gap:6px; }
   .job > .mono { grid-column:1;grid-row:1 / 3; }
   .job-main { display:contents; }
@@ -347,13 +347,13 @@ body.compact .job .mono { width:28px; height:22px; border:0; border-radius:0; fo
   #jobs .job-actions button:focus-visible { outline:2px solid currentColor;outline-offset:1px; }
   .job-actions .application-trigger { height:20px; }
 }
-@media (min-width:721px) and (hover:none) {
+@media (min-width:761px) and (hover:none) {
   /* Tablets have the desktop row layout, but no hover or phone swipe. */
   .job-meta-end { height:36px; }
   .job-actions { min-height:36px;opacity:1;pointer-events:auto; }
   #jobs .job-actions .icon-btn { width:36px;height:32px; }
 }
-@media (max-width:720px) {
+@media (max-width:760px) {
   .job { touch-action:pan-y pinch-zoom;--job-swipe-size:0px; }
   .job-right-mobile { margin-left:auto;justify-content:flex-end; }
   .job-meta-end { display:none; }

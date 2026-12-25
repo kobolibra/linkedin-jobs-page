@@ -268,7 +268,7 @@ test('masthead and summary labels use natural case, while geography acronyms rem
 
 test('day totals share a precise right edge with desktop cards and mobile region tags',()=>{
  const css=readFileSync(new URL('../styles-list.css',import.meta.url),'utf8');
- assert.match(css,/@media \(min-width:721px\) \{ \.day-head \{ padding-inline-end:var\(--s2\); \} \}/);
+ assert.match(css,/@media \(min-width:761px\) \{ \.day-head \{ padding-inline-end:var\(--s2\); \} \}/);
  assert.equal((css.match(/grid-template-columns:minmax\(0,1fr\) auto;align-items:baseline;column-gap:var\(--s2\);row-gap:4px;/g)||[]).length,2,
   'the two mobile breakpoints must not retain an empty third grid track');
 });

@@ -250,7 +250,8 @@
   }
   let current=null;
   function render(comp,records,ageSel){
-    const s=summarize(records);
+    const asOf=(typeof snapshotUpdatedAt==='string'&&snapshotUpdatedAt)||Date.now();
+    const s=summarize(records,asOf);
     if(!comp||!s.total){
       current=null;
       panel.classList.remove('on','in');document.body.classList.remove('co-open');return;

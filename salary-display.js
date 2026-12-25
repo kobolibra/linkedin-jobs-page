@@ -7,7 +7,7 @@
   // Mobile-only bridge: native <details> creates an anonymous internal box on
   // some mobile engines. Keep desktop unchanged, but use stable siblings on
   // mobile so the arrow/body cannot be reordered when cached JEV tools mount.
-  const mobile=window.matchMedia?.('(max-width:720px)');
+  const mobile=window.matchMedia?.('(max-width:760px)');
   const disclosures=new WeakMap();
 
   // Watch the expanded row, not just its source text. Analysis mounts
@@ -74,7 +74,9 @@
     toggle.type='button';
     toggle.className='job-jd-toggle';
     // The triangle is the whole control; its name is in aria-label.
-    if(body?.id)toggle.setAttribute('aria-controls',body.id);
+    if(document.getElementById('njw-dialog')){
+      toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-controls','njw-dialog');
+    }else if(body?.id)toggle.setAttribute('aria-controls',body.id);
     toggle.setAttribute('aria-expanded',String(open));
     toggle.setAttribute('aria-label',open?'收起职位描述':'展开职位描述');
     // Move the original action with its busy/cache state across breakpoints.
