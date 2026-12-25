@@ -1,22 +1,293 @@
 {
   "version": 1,
-  "sourceCommit": "eba6156963069684b8aafde726e19e1b5ba1d35a",
+  "sourceCommit": "d929ad87599b93d810dfe027a840786a63b67371",
   "summary": {
-    "canonicalJobs": 16784,
-    "indexJobs": 16784,
-    "websiteJobs": 6089,
-    "trackedCompanies": 531,
-    "reviewQueue": 0,
+    "canonicalJobs": 16841,
+    "indexJobs": 16841,
+    "websiteJobs": 6081,
+    "trackedCompanies": 541,
+    "reviewQueue": 10,
     "deferredCompanies": 9,
     "deferredByStatus": {
       "inconclusive": 9
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 10
+    },
+    "queueBySource": {
+      "unlisted": 10
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Umicore",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 3,
+      "websiteJobsForKey": 3,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4503893987",
+        "4503898798",
+        "4504211249"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503893987",
+        "4503898798",
+        "4504211249"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
+      "company": "Freightos",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 2,
+      "websiteJobsForKey": 2,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4506195749",
+        "4506301579"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506195749",
+        "4506301579"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
+      "company": "Andishgaran Sepehr Ara Consulting Engineers (ASA)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504249209"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504249209"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
+      "company": "Ascendtech",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504238621"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504238621"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
+      "company": "ChangXin Memory Technologies, Inc.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504984428"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504984428"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
+      "company": "Cohere",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504902820"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504902820"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
+      "company": "Panthera Growth Partners",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504953860"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504953860"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
+      "company": "YUBIT",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4506135469"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506135469"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
+      "company": "北京宝利翔源投资有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504228754"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504228754"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
+      "company": "深圳市九立供应链股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504981378"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504981378"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1393,7 +1664,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -2160,6 +2431,32 @@
           "note": "官网确认 Anchor Conzult 为招聘咨询公司（Recruitment Consultancy），提供科技/金融科技、金融服务、教育等行业的招聘服务与培训，核心业务为代客户招聘，属猎头/招聘机构。"
         }
       }
+    },
+    {
+      "company": "Andishgaran Sepehr Ara Consulting Engineers (ASA)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504249209"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504249209"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
     },
     {
       "company": "Angel Hive Recruitment",
@@ -3096,6 +3393,32 @@
           "note": "Exact Singapore company profile identifies financial referral/intermediation rather than employment placement."
         }
       }
+    },
+    {
+      "company": "Ascendtech",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504238621"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504238621"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
     },
     {
       "company": "Asia Partners Corporation",
@@ -5741,7 +6064,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -5893,6 +6216,32 @@
       "investigationSummary": "原始 LinkedIn 公司页 ace-aviation-group 可由官网发展史中的 ACE Aviation 及后续 Challenge Group 整合对应。主营航空货运、地勤、物流与维修，非金融、招聘或招聘平台业务，故删除。",
       "remainingQuestion": null,
       "lastReviewedOn": "2026-11-26"
+    },
+    {
+      "company": "ChangXin Memory Technologies, Inc.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504984428"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504984428"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
     },
     {
       "company": "Charterhouse Partnership | Asia",
@@ -6687,6 +7036,32 @@
       }
     },
     {
+      "company": "Cohere",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504902820"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504902820"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
       "company": "Commodity Supplies AG",
       "sourceStatuses": [
         "unlisted"
@@ -6756,7 +7131,7 @@
       "candidateJobIds": [
         "4503654758"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Company Confidential\" anonymous employer job posting meaning"
       ],
@@ -10069,6 +10444,34 @@
       ]
     },
     {
+      "company": "Freightos",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 2,
+      "websiteJobsForKey": 2,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4506195749",
+        "4506301579"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506195749",
+        "4506301579"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
       "company": "GAIA Culinary",
       "sourceStatuses": [
         "resolved_observation",
@@ -10376,7 +10779,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -11795,7 +12198,7 @@
         "4500932288"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -17967,6 +18370,32 @@
       ]
     },
     {
+      "company": "Panthera Growth Partners",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4504953860"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504953860"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
       "company": "Panthera Partners",
       "firstQueuedOn": "2026-11-26",
       "sourceStatuses": [
@@ -24063,6 +24492,36 @@
       }
     },
     {
+      "company": "Umicore",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 3,
+      "websiteJobsForKey": 3,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4503893987",
+        "4503898798",
+        "4504211249"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4503893987",
+        "4503898798",
+        "4504211249"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
       "company": "Undisclosed Employer",
       "sourceStatuses": [
         "historical_pending",
@@ -24091,7 +24550,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -24128,7 +24587,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -24594,7 +25053,7 @@
         "4501781370"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -25483,6 +25942,32 @@
       }
     },
     {
+      "company": "YUBIT",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-24",
+      "observedJobIds": [
+        "4506135469"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506135469"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
       "company": "ZA",
       "sourceStatuses": [
         "resolved_observation",
@@ -26094,6 +26579,32 @@
       ]
     },
     {
+      "company": "北京宝利翔源投资有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504228754"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504228754"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
+    },
+    {
       "company": "埃特博朗咨询(上海)有限公司",
       "sourceStatuses": [
         "unlisted"
@@ -26470,7 +26981,7 @@
         "4502809385"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-24T04:05:47.230911+00:00",
+      "observationAt": "2026-12-25T04:06:22.708355+00:00",
       "queries": [
         "派尔科技 公司 主营业务",
         "派尔科技 医疗健康 投融资 公司",
@@ -26582,6 +27093,32 @@
           "note": "官网确认海思科医药集团是集研发、生产、销售于一体的国际化医药企业（002653.SZ），聚焦麻醉镇痛、慢病代谢、呼吸、自免、肿瘤等领域；属制药行业而非金融、金融科技或招聘服务行业。"
         }
       ]
+    },
+    {
+      "company": "深圳市九立供应链股份有限公司",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-25",
+      "observedFirstOn": "2026-12-24",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504981378"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504981378"
+      ],
+      "observationAt": "2026-12-25T04:06:22.708355+00:00"
     },
     {
       "company": "深圳市海格金谷工业科技有限公司",
@@ -27049,5 +27586,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-24T04:12:55.801589+00:00"
+  "generatedAt": "2026-12-25T04:06:30.867093+00:00"
 }
