@@ -346,6 +346,9 @@ body.compact .job .mono { width:28px; height:22px; border:0; border-radius:0; fo
   #jobs .job-actions .icon-btn:is(:hover,:focus-visible,:active) { background:color-mix(in srgb,var(--ink) 6%,transparent); }
   #jobs .job-actions button:focus-visible { outline:2px solid currentColor;outline-offset:1px; }
   .job-actions .application-trigger { height:20px; }
+  /* A saved row shows its filled bookmark at rest, drawn where the capsule's bookmark appears on hover. */
+  .job.is-favorite .job-meta-end { position:relative; }
+  .job.is-favorite:not(:hover,:focus-within) .job-meta-end::after { content:"";position:absolute;right:43px;top:50%;width:12px;height:12px;transform:translateY(-50%);background:var(--h-accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E") center/contain no-repeat; }
 }
 @media (min-width:761px) and (hover:none) {
   /* Tablets have the desktop row layout, but no hover or phone swipe. */
@@ -356,6 +359,7 @@ body.compact .job .mono { width:28px; height:22px; border:0; border-radius:0; fo
 @media (max-width:760px) {
   .job { touch-action:pan-y pinch-zoom;--job-swipe-size:0px; }
   .job-right-mobile { margin-left:auto;justify-content:flex-end; }
+  .job.is-favorite .job-right-mobile::before { content:"";flex:none;width:12px;height:12px;background:var(--h-accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E") center/contain no-repeat; }
   .job-meta-end { display:none; }
   html:lang(zh) .job { --job-actions-label:'操作'; }
   .job.is-swiping::after,.job.swipe-return::after { content:var(--job-actions-label,'Actions');position:absolute;inset-block:0 -1px;right:0;width:var(--job-swipe-size);overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:0;background:var(--nj-action);color:var(--nj-on-action);font:600 11px/1 var(--sans,sans-serif);letter-spacing:.03em;opacity:1;pointer-events:none;transition:width .2s cubic-bezier(.2,.8,.2,1),opacity .2s; }
@@ -698,9 +702,8 @@ body.compact .job > .mono { margin-top:2px; }
 /* Exact-title history lives under the logo; company and JD controls keep their positions. */
 .job-history-toggle,.job-history-panel{display:none}
 @media(min-width:721px){
- .job .job-history-toggle{position:absolute;left:-46px;top:.5px;display:grid;grid-template-columns:repeat(3,2px);grid-template-rows:2px;grid-auto-flow:column;align-content:center;align-items:center;justify-content:center;gap:0 3px;box-sizing:border-box;width:32px;height:20px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ink-faint);cursor:pointer;transition:color .15s ease,background .15s ease}
+ .job .job-history-toggle{position:absolute;left:-46px;top:.5px;display:grid;place-items:center;box-sizing:border-box;width:32px;height:20px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ink-faint);cursor:pointer;transition:color .15s ease,background .15s ease}
  body.compact .job .job-history-toggle{left:-40px;width:28px}
- .job .job-history-toggle .co-separator{display:block;position:static;width:2px;height:2px;margin:0;top:auto;grid-row:1;vertical-align:baseline;pointer-events:none}
  .job .job-history-toggle:hover,.job .job-history-toggle[aria-expanded=true]{color:var(--ink-faint);background:color-mix(in srgb,var(--region,var(--ink)) 9%,transparent)}
  .job .job-history-toggle:focus-visible{outline:2px solid var(--region,var(--gold));outline-offset:2px}
  .job-history-panel:not([hidden]){display:block;flex:1 0 100%;width:100%;min-width:0;box-sizing:border-box;margin:8px 0 3px;padding:15px 17px 2px;border:1px solid var(--line);border-radius:3px;background:color-mix(in srgb,var(--surface) 72%,transparent);font-family:var(--sans);font-size:12px;cursor:auto}

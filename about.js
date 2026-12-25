@@ -41,8 +41,11 @@
       };
       mount(); compactHeader.addEventListener('change', mount);
       menu.addEventListener('keydown', e => {if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}});
-      document.addEventListener('click',event=>{if(menu.open&&!menu.contains(event.target))menu.open=false;});
+      document.addEventListener('pointerdown',event=>{if(menu.open&&!menu.contains(event.target))menu.open=false;});
     }
+    // A signed-in reader has nothing to sign in to.
+    const signIn = document.querySelector('.reader-sign-in');
+    if (signIn) fetch('/auth/session', {credentials:'same-origin'}).then(r => r.ok ? r.json() : null).then(session => { if (session?.user) signIn.remove(); }).catch(() => {});
     // Carry a mode selected without local storage through ordinary links.
     document.addEventListener('click',event=>{
       const link=event.target.closest('a[href^="/"]');

@@ -50,7 +50,7 @@ const today=new Date().toISOString(),fixtureJobs=[
     // Dispatch the real gated DOM control to test its callback contract, without
     // claiming that a restricted guest control is a visible hit target.
     else if(action==='save'||action==='block')await card.locator(action==='save'?'.star':'.ban').evaluate(n=>n.click());
-    else if(action==='browse')await page.locator('.njw-preview-access').click();
+    else if(action==='browse')await page.locator(width>720?'.auth-guest-sign':'.njw-preview-access').click(); // desktop keeps one Sign in, in the header
     else if(action==='market'){if(width>720)await page.locator('.auth-guest-sign').click();else{await page.locator('.njw-site-menu summary').click();await page.locator('.njw-site-menu button:first-of-type').click();}}
     else if(action==='hero'){await page.locator('.njw-find input').fill('Fixture payments');await page.locator('.njw-find button:last-child').click();}
     else if(action==='myjobs')await page.locator('.njw-destinations button').click();

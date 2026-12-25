@@ -4,7 +4,7 @@ const pairs=`Find and review roles|查找与查看职位
 Totals cover roles still marked active and the organizations listing them. Listing age is measured from the first recorded date. Last Updated shows the most recent successful data update (UTC+8).|总数包括仍标为有效的职位及发布这些职位的机构。职位天数从首次收录日算起。最后更新显示最近一次成功更新数据的时间（UTC+8）。
 Each bar counts roles first recorded that day. Reposts do not add to the count. Closed listings still count if their records are retained; removing records can revise past totals.|每根柱表示当天首次收录的职位。重发不重复计入。已关闭但仍保留记录的职位继续计入；移除记录可能改变历史数字。
 Larger bubbles represent more active roles. The axes show average and median days since first recorded; reposting does not reset listing age. If a bubble moves to avoid overlap, a line points to its plotted position. Select an institution to see its roles, or switch to the table.|气泡越大，有效职位越多。横轴和纵轴分别为自首次收录起的平均和中位天数，重发不重新计时。若为避免重叠而挪动气泡，细线指向其实际位置。可选中机构查看其职位，也可切换到表格。
-Search job titles, organizations or cities. Job descriptions are not searched. The list groups roles by the date we recorded the listing or its repost. Listing age and the date filter use the first recorded date.|可按职位名称、机构或城市搜索，不搜索职位描述全文。列表按职位或重发的收录日期分组；职位天数和日期筛选以首次收录日为准。
+Search job titles, organizations or cities. Job descriptions are not searched. The list groups roles by the date we first recorded the listing. Listing age and the date filter use the same date.|可按职位名称、机构或城市搜索，不搜索职位描述全文。列表按首次收录日期分组；职位天数和日期筛选使用同一日期。
 English exclusions match whole words: intern does not hide international. Use intern* for a prefix. Chinese matches within a phrase.|英文默认按整词屏蔽，intern 不会屏蔽 international；intern* 才按前缀屏蔽。中文按连续字词匹配。
 Original post ↗|原帖 ↗
 Latest record|最新记录
@@ -529,6 +529,9 @@ Role history|职位历史
 Company Insight|机构概览
 Analyze|分析
 Job description|职位描述
+Expand job description|展开职位描述
+Collapse job description|收起职位描述
+More role actions|更多职位操作
 Hide organization|屏蔽机构
 Remove from saved|取消收藏
 Save|收藏此职位
@@ -756,8 +759,8 @@ pairs.push(...[
   "搜索与筛选"
  ],
  [
-  "Search job titles, organizations or cities. Job descriptions are not searched. The list groups roles by the date we recorded the listing or its repost. Listing age and the date filter use the first recorded date.",
-  "可按职位名称、机构或城市搜索，不搜索职位描述全文。列表按职位或重发的收录日期分组；职位天数和日期筛选以首次收录日为准。"
+  "Search job titles, organizations or cities. Job descriptions are not searched. The list groups roles by the date we first recorded the listing. Listing age and the date filter use the same date.",
+  "可按职位名称、机构或城市搜索，不搜索职位描述全文。列表按首次收录日期分组；职位天数和日期筛选使用同一日期。"
  ],
  [
   "Expand a listing to review available responsibilities and requirements, or open the original posting on LinkedIn.",
@@ -1064,7 +1067,7 @@ function translate(raw){
  .replace(/^已屏蔽机构 /,'Hidden organizations ').replace(/^回复 · /,'Reply · ').replace(/^留言，有 (.+) 条新留言$/,'Feedback · $1 new')
  .replace(/^(\d+) 分钟前$/,'$1m ago').replace(/^(\d+) 小时前$/,'$1h ago')
  .replace(/^首次收录于/,'First seen ').replace(/^关闭日期 /,'Closed ').replace(/^薪资历史 /,'Salary history ').replace('，当前薪资 ', ', current salary ').replace(/^薪资 /,'Salary ').replace('；查看历史薪资',', view salary history')
- .replace(/^共 ([\d,]+) 条 · /,'$1 listings · ').replace('按收录或重发日期排列','By date recorded or reposted').replace(/^筛选 · /,'Filters · ').replace(/^有效 ([\d,]+)$/,'$1 active').replace(/^预览 (\d+) 条 · 登录查看全部$/,'Preview of $1 · Sign in for all roles')
+ .replace(/^共 ([\d,]+) 条 · /,'$1 listings · ').replace('按首次收录日期排列','By date first recorded').replace(/^筛选 · /,'Filters · ').replace(/^有效 ([\d,]+)$/,'$1 active').replace(/^预览 (\d+) 条 · 登录查看全部$/,'Preview of $1 · Sign in for all roles')
  .replace(/^(\d+)天前$/,'$1d ago').replace(/^([\d–]+) 天前$/,'$1 days ago').replace(/^(\d+) 天及以上$/,'$1+ days')
  .replace(/^(.+) 在 (CN|HK|SG|OTHER) 的有效职位：([\d,]+)$/,(m,org,region,count)=>count+(count==='1'?' active role':' active roles')+' at '+org+' · '+region)
  .replace(/^全部 (\d+) 个城市$/,'All $1 cities').replace(/第\s*(\d+)\s*\/\s*(\d+)/,'Rank $1/$2')

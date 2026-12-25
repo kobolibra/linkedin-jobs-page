@@ -748,8 +748,8 @@ async function mobileDisclosure(browser,engine){
    return {city:getComputedStyle(el.querySelector('.job-city')).color,toggle:getComputedStyle(toggle).color,market,label,glyph:getComputedStyle(toggle,'::before').maskImage||getComputedStyle(toggle,'::before').webkitMaskImage};
   });
   const assertTriangle=(type,where)=>{
-   assert.equal(type.toggle,type.market,where+' JD triangle uses the market ink');
-   assert.notEqual(type.toggle,type.city,where+' JD triangle is not the city ink');
+   // The JD triangle is one neutral grey on every market, never the market ink.
+   assert.notEqual(type.toggle,type.market,where+' JD triangle does not use the market ink');
    assert.equal(type.label,'',where+' JD control has no visible text label');
    assert.match(type.glyph,/svg/,where+' JD control draws its triangle glyph');
   };
@@ -768,7 +768,7 @@ async function mobileDisclosure(browser,engine){
     const boxes=await reader.locator('footer > *').evaluateAll(items=>items.map(el=>{
       const r=el.getBoundingClientRect();return [r.x,r.right,r.y,r.height,el.scrollWidth-el.clientWidth];
     }));
-    assert.equal(boxes.length,4);
+    assert.equal(boxes.length,3);
     boxes.forEach(([x,right,y,h,overflow],i)=>assert.ok(x>=0&&right<=w&&h>=44&&overflow<=1&&y===boxes[0][2]&&(!i||x>=boxes[i-1][1]),JSON.stringify(boxes)));
     assert.ok(await body.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=15&&el.scrollWidth<=el.clientWidth+1));
    }
@@ -1065,7 +1065,7 @@ async function boardShortcuts(browser,engine,width){
   assert.equal(await page.locator('#activeOnlyToggle').getAttribute('aria-pressed'),'true');
   assert.ok(await page.evaluate(()=>activeRegion==='CN'&&listRuntime.view.rows.every(i=>listRuntime.meta[i].region==='CN'&&listRuntime.meta[i].status!=='expired')));
   if(width<=720){
-   await page.locator('.njw-filter-entry').click();const sheet=page.locator('.njw-modal[data-scene=filters]');assert.equal(await sheet.locator('select').count(),3);assert.ok(await sheet.locator('.njw-switch-label input').first().isChecked());await sheet.locator('.njw-exclusion').first().click();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.keyboard.press('Escape'));await page.locator('.njw-modal[open]').waitFor({state:'hidden'});
+   await page.locator('.njw-filter-entry').click();const sheet=page.locator('.njw-modal[data-scene=filters]');assert.equal(await sheet.locator('select').count(),3);assert.equal(await sheet.locator('.njw-switch-label input').count(),0,'Active only lives in the page header only');assert.equal(await page.locator('#activeOnlyToggle').getAttribute('aria-pressed'),'true');await sheet.locator('.njw-exclusion').first().click();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.keyboard.press('Escape'));await page.locator('.njw-modal[open]').waitFor({state:'hidden'});
   }
   await page.locator('#search').fill('unmatched-zzzz-156094');
   await page.waitForFunction(()=>listRuntime.view.rows.length===0&&!document.getElementById('emptyReset').hidden);
@@ -1236,8 +1236,9 @@ async function rolesPalette(browser,engine,theme){
 }
 
 async function continuationDividers(browser,engine,theme){
- const key=j=>new Date(Date.parse(j.pushTime||j.firstSeen)+28800000).toISOString().slice(0,10);
- const groups=Map.groupBy(index.jobs.filter(j=>j.pushTime||j.firstSeen),key);
+ // Same clock as the list headings: the first-seen day (UTC+8).
+ const key=j=>new Date(Date.parse(j.firstSeen||j.pushTime)+28800000).toISOString().slice(0,10);
+ const groups=Map.groupBy(index.jobs.filter(j=>Number.isFinite(Date.parse(j.firstSeen||j.pushTime))),key);
  const day=groups.get('2026-09-24')?.length>=66?'2026-09-24':[...groups].find(([,jobs])=>jobs.length>=66)[0];
  const prior=[...groups.keys()].filter(k=>k<day).sort().at(-1);
  const jobs=[...groups.get(day).slice(0,66),...groups.get(prior).slice(0,2)];
@@ -1323,15 +1324,11 @@ async function localizedSavedAndExclusions(browser,engine){
   assert.equal(await star.getAttribute('title'),'Save');
   await star.click();
   await page.waitForFunction(()=>document.querySelector('.is-favorite .star')?.title==='Remove from saved');
-  await saveList.click();
-  await page.waitForFunction(()=>document.getElementById('deskContext').textContent==='1 listing · Saved roles');
-  assert.equal((await badge.textContent()).trim(),'1 active role');
+  // Saved roles are listed in My Jobs only; Jobs has no second saved-only switch.
+  assert.equal(await saveList.isVisible(),false);
   await switchLanguage(page);
-  assert.equal(await summary.textContent(),'共 1 条 · 已收藏职位');
   assert.match(await kw.textContent(),/屏蔽词/);
   await switchLanguage(page);
-  assert.equal(await summary.textContent(),'1 listing · Saved roles');
-  await saveList.click();
   await kw.click();
   // Check each visible explanation against the matcher, independently of prose order.
   const rules=page.locator('.njw-modal[data-scene=rules] .njw-example-rules');
@@ -1554,7 +1551,7 @@ async function reviewedJourney(browser,engine,width){
      assert.equal(await page.locator('.content-row #coPanel').count(),1);
      assert.equal(await page.locator('.njw-modal #coPanel').count(),0);
      assert.ok(await insight.isVisible());assert.equal(await insight.evaluate(n=>document.activeElement===n),true,'dismissed insight panel restores focus to the visible trigger');
-     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-original]').waitFor();await dismissNative(page,page.locator('.job-action-sheet[open]'),()=>page.locator('.job-sheet-close').click());
+     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-action="favorite"]').waitFor();await dismissNative(page,page.locator('.job-action-sheet[open]'),()=>page.locator('.job-sheet-close').click());
    }
    await page.locator('.njw-destinations a[href="#market"]').click();await waitScrollRest(page);
    assert.ok(await page.locator('.njw-destinations').isVisible());
@@ -1579,7 +1576,7 @@ async function marketReview(browser,engine,width,theme){
    assert.equal(+((await page.locator('#marketWidthCount').textContent()).replace(/,/g,'')),counts);
   }
   await selectMarketScene(page,'notes');
-  assert.equal(await page.locator('.market-data-notes a[href="/about#faq-title"]').isVisible(),true);
+  assert.equal(await page.locator('.market-data-notes a').count(),0);
   await selectMarketScene(page,'top');
   const ledger=page.locator('#top50 table');
   const mobile=width<=720;
