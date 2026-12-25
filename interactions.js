@@ -24,7 +24,7 @@
       e.stopImmediatePropagation();
       if (top() && top().key !== history.state?.njLayer)
         history.pushState({...history.state, njLayer:top().key}, '', location.href);
-      return;
+      window.dispatchEvent(new Event('nj-layer-return'));return;
     }
     if (top() && history.state?.njLayer !== top().key) {
       e.stopImmediatePropagation();
@@ -80,6 +80,8 @@
     }
   }).observe(root, {subtree:true, attributes:true, attributeFilter:['open']});
   window.NJLayers = {
+    afterClose(fn) {if(unwinding)addEventListener('nj-layer-return',fn,{once:true});else fn()},
+    track, dismissNode(node) {const layer=layers.find(l=>l.node===node);if(layer)dismiss(layer);},
     closeMenu() { if (top()?.menu) dismiss(); },
     menu(node, trigger) {
       if (top()?.menu) dismiss();

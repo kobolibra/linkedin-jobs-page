@@ -27,11 +27,11 @@
     set(rows,meta,{anchor=null}={}){
       this.jump++;for(const block of this.blocks)if(block.mounted)this.remember(block);
       this.estimateWidth=this.host.clientWidth;this.compact=document.body.classList.contains("compact");this.full=false;this.rows=rows;this.meta=meta;this.blocks=[];this.cache=[];const days=new Map();
-      for(const index of rows){const r=meta[index];let day=days.get(r.day);if(!day){day={key:r.day,label:r.label,indices:[],active:0};days.set(r.day,day);}day.indices.push(index);if(r.status!=='expired')day.active++;}
+      for(const index of rows){const r=meta[index];let day=days.get(r.day);if(!day){day={key:r.day,label:r.label,indices:[],active:0,fresh:0,reposted:0};days.set(r.day,day);}day.indices.push(index);if(r.status!=='expired'){day.active++;if(r.firstDay===r.day)day.fresh++;if(r.repost)day.reposted++;}}
       this.days=[...days.values()];const fragment=document.createDocumentFragment();
       for(const day of this.days)for(let offset=0;offset<day.indices.length;offset+=64){
         const indices=day.indices.slice(offset,offset+64),el=document.createElement('section');el.className='day';el.dataset.dayKey=day.key;el.dataset.dayLabel=day.label;el.dataset.dayContinuation=offset?'1':'0';
-        if(!offset)el.innerHTML='<div class="day-head"><span class="day-date">'+escape(day.label)+'</span><span class="day-meta tnum" data-role="daycount">有效 '+day.active+'</span></div>';
+        if(!offset)el.innerHTML='<div class="day-head"><span class="day-date">'+escape(day.label)+'</span><span class="day-meta tnum" data-role="daycount">'+(document.documentElement.lang.startsWith('zh')?day.active+' 有效 · '+day.fresh+' 新增 · '+day.reposted+' 重发':day.active+' active · '+day.fresh+' new · '+day.reposted+' reposted')+'</span></div>';
         const height=indices.reduce((sum,i)=>sum+this.estimate(meta[i]),0)+(offset?0:36);el.style.height=height+'px';el._jobCards=[];el._favoriteCards=new Set();
         const block={el,indices,height,mounted:false,top:0};this.blocks.push(block);fragment.appendChild(el);
       }

@@ -128,7 +128,7 @@ try{
     const centered=(a,b)=>Math.abs((a.y+a.height/2)-(b.y+b.height/2))<=1.5;
     const row=q('.nj-brand-row'),brand=q('.nj-brand'),name=q('.nj-brand-name'),mark=q('.nj-brand-mark');
     const mode=q('#employerMode'),label=q('.nj-mode-label'),chevron=q('.nj-mode-chevron');
-    const about=q('.nj-about-link'),language=q('#language'),theme=q('#themeToggle');
+    const language=q('#language'),theme=q('#themeToggle');
     const account=q('#headerAccount .account-trigger,#headerAccount .auth-guest-sign'),menu=q('.njw-site-menu summary');
     const nav=q('.njw-destinations'),tabs=[...nav.children],boxes=tabs.map(r),n=r(nav);
     const nameRange=document.createRange();nameRange.selectNodeContents(name);
@@ -136,11 +136,11 @@ try{
     const range=document.createRange();range.selectNodeContents(label);const ink=range.getBoundingClientRect();
     const c=r(chevron),path=chevron.querySelector('path').getBBox(),scale=c.width/chevron.viewBox.baseVal.width;
     const chevronGap=c.left+(path.x-.7)*scale-ink.right,face=r(mode);
-    const rails=compact?[brand,mode,menu]:[brand,nav,about,mode,language,theme,account];
+    const rails=compact?[brand,mode,menu]:[brand,nav,mode,language,theme,menu,account];
     const boxesOK=rails.every((e,i)=>visible(e)&&r(e).left>=r(row).left-1&&r(e).right<=r(row).right+1&&centered(r(e),r(row))&&(i===0||r(e).left>=r(rails[i-1]).right-1));
     return {compact,boxesOK,railRects:rails.map(e=>e?[e.className,r(e).x,r(e).y,r(e).width,r(e).height]:null),
      brand:visible(name)&&visible(mark)&&name.textContent==='Next Journey'&&nameInk.width>50&&nameInk.left>=r(mark).right&&nameInk.right<=r(brand).right+1&&hit(brand),
-     settings:compact?[about,language,theme,account].every(e=>!visible(e))&&visible(menu)&&hit(menu):[about,language,theme,account].every(e=>visible(e)&&hit(e)),
+     settings:compact?[language,theme,account].every(e=>!visible(e))&&visible(menu)&&hit(menu):[menu,language,theme,account].every(e=>visible(e)&&hit(e)),
      destinations:tabs.map(t=>t.textContent.trim()),
      navLayout:tabs.length===3&&tabs.every(e=>visible(e)&&hit(e))&&boxes.every((b,i)=>i===0||b.left>=boxes[i-1].right-1)&&
        (compact?getComputedStyle(nav).position==='fixed'&&Math.abs(n.bottom-innerHeight)<=1&&Math.abs(n.width-document.documentElement.clientWidth)<=1&&boxes.every(b=>b.height>=44&&Math.abs(b.width-boxes[0].width)<=1)&&tabs.every(e=>visible(e.querySelector('svg'))):

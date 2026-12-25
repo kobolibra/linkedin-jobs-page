@@ -58,13 +58,13 @@ async function run(){
    }
    for(const title of await page.locator('.njw-saved-row .njw-title-out').all()){
      const line=await title.evaluate(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let last,t;while(t=w.nextNode()){if(t.textContent.trim())last=t;}const range=document.createRange();range.selectNodeContents(last);const rects=range.getClientRects(),end=rects[rects.length-1],box=e.getBoundingClientRect();return {bottom:box.bottom-end.bottom,height:parseFloat(getComputedStyle(e).lineHeight),arrow:getComputedStyle(e,'::after').content};});
-     assert.ok(line.arrow.includes('↗')&&line.bottom<line.height*.65,'external-link arrow may not occupy an orphan line: '+JSON.stringify(line));
+     assert.ok(!line.arrow.includes('↗')&&line.bottom<line.height*.65,'title must remain the only link without an arrow: '+JSON.stringify(line));
    }
    async function marketColor(k,selector){
      if(k==='OTHER')return;
      const actual=await page.evaluate(({k,selector})=>{
        const jobs=getComputedStyle(document.querySelector('#roles .seg[data-region="'+k+'"]')),saved=getComputedStyle(document.querySelector(selector));
-       const probe=document.createElement('span');probe.style.backgroundColor=jobs.getPropertyValue('--region-on');probe.style.color=jobs.getPropertyValue('--region-on-ink');document.body.append(probe);
+       const probe=document.createElement('span');probe.style.backgroundColor=jobs.getPropertyValue('--card');probe.style.color=jobs.getPropertyValue('--action');document.body.append(probe);
        const expected=getComputedStyle(probe),a=[saved.backgroundColor,saved.color],e=[expected.backgroundColor,expected.color];probe.remove();return {a,e};
      },{k,selector});assert.deepEqual(actual.a,actual.e,'Saved market selection must match Jobs region palette for '+k);
    }

@@ -1554,7 +1554,7 @@ async function reviewedJourney(browser,engine,width){
      assert.equal(await page.locator('.content-row #coPanel').count(),1);
      assert.equal(await page.locator('.njw-modal #coPanel').count(),0);
      assert.ok(await insight.isVisible());assert.equal(await insight.evaluate(n=>document.activeElement===n),true,'dismissed insight panel restores focus to the visible trigger');
-     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-original]').waitFor();await dismissNative(page,page.locator('.job-action-sheet[open]'),()=>page.locator('.job-sheet-close').click());
+     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-action=block]').waitFor();await dismissNative(page,page.locator('.job-action-sheet[open]'),()=>page.locator('.job-sheet-close').click());
    }
    await page.locator('.njw-destinations a[href="#market"]').click();await waitScrollRest(page);
    assert.ok(await page.locator('.njw-destinations').isVisible());
@@ -1578,8 +1578,8 @@ async function marketReview(browser,engine,width,theme){
    },{span,end});
    assert.equal(+((await page.locator('#marketWidthCount').textContent()).replace(/,/g,'')),counts);
   }
-  await selectMarketScene(page,'notes');
-  assert.equal(await page.locator('.market-data-notes a[href="/about#faq-title"]').isVisible(),true);
+  assert.equal(await page.locator('[data-market-view=notes]').count(),0);
+  assert.equal(await page.locator('.njw-site-menu a[href="/about#faq"]').count(),1);
   await selectMarketScene(page,'top');
   const ledger=page.locator('#top50 table');
   const mobile=width<=720;

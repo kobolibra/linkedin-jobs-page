@@ -3,7 +3,7 @@
  let payload,chartRows,marketBreadthRows,loginDialog,loginLoading;
  const loginUrl='/login?next=%2F';
  const intentKey='finance-preview-intent',stateKey='finance-preview-state',viewKey='njw-return-market-view';
- const chartViews=['overview','top','city','notes'];
+ const chartViews=['overview','top','city'];
  function remember(){try{sessionStorage.setItem(stateKey,JSON.stringify({scroll:scrollY,region:document.querySelector('#regions .seg.active')?.dataset.region||'all',at:Date.now()}));}catch{}}
  function rememberIntent(kind='browse',card){remember();try{
   const route=document.body?.dataset?.njwRoute==='roles'?'roles':'market',region=document.querySelector('#regions .seg.active')?.dataset.region||'all';
@@ -32,7 +32,7 @@
  async function prepareLogin(){
   const styleReady=new Promise((resolve,reject)=>{const link=document.createElement('link');link.rel='stylesheet';link.href='/auth-login-design.css?v=review-fidelity-3';link.onload=resolve;link.onerror=reject;document.head.append(link);});
   const [response]=await Promise.all([fetch(loginUrl,{credentials:'same-origin',cache:'no-store'}),styleReady]);if(!response.ok)throw Error('login unavailable');
-  const page=new DOMParser().parseFromString(await response.text(),'text/html');page.querySelector('.auth-tools')?.remove();const dialog=document.createElement('dialog');dialog.className='auth-page auth-modal';dialog.setAttribute('aria-labelledby','signInTitle');page.querySelector('#signInTitle')?.setAttribute('tabindex','-1');
+  const page=new DOMParser().parseFromString(await response.text(),'text/html');const brand=page.querySelector('.nj-brand');brand.className='auth-brand';const header=page.querySelector('.support-header');header.className='auth-header';header.replaceChildren(brand);const dialog=document.createElement('dialog');dialog.className='auth-page auth-modal';dialog.setAttribute('aria-labelledby','signInTitle');page.querySelector('#signInTitle')?.setAttribute('tabindex','-1');
   for(const selector of ['.auth-header','.auth-layout','.auth-footer']){const node=page.querySelector(selector);if(!node)throw Error('login unavailable');dialog.append(document.importNode(node,true));}
   function forget(){try{
    // A chosen Jobs search example is visible behind the login dialog but
@@ -108,7 +108,7 @@
   installChartGate();
   addEventListener('pagehide',remember);
   const shell=document.querySelector('.shell'),slot=document.getElementById('headerAccount');
-  const sign=document.createElement('a');sign.href=loginUrl;sign.className='auth-guest-sign';sign.innerHTML='Sign in <span class="auth-sign-arrow" aria-hidden="true">↗</span>';sign.onclick=entry;
+  const sign=document.createElement('a');sign.href=loginUrl;sign.className='auth-guest-sign';sign.innerHTML='Sign in';sign.onclick=entry;
   if(slot)slot.replaceChildren(sign);else{const utility=shell?.querySelector('.header-utility')||document.createElement('div');utility.classList.add('header-utility');utility.append(sign);if(!utility.isConnected)shell?.append(utility);}
   shell?.classList.add('account-host');
 

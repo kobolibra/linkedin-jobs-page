@@ -388,6 +388,7 @@
     document.documentElement.style.scrollbarGutter = "auto";
     overlay.inert = false;
     overlay.classList.add("open");
+    window.NJLayers?.track(overlay,opener,closeModal);
     document.body.style.overflow = "hidden";
     if (loaded) { if (renderedMessages !== JSON.stringify(messages) && !replyOpen) render({ preserveFocus:true }); markSeen(); }
     else listEl.innerHTML = '<div class="gb-state">留言加载中…</div>';
@@ -395,7 +396,9 @@
     titleEl.focus({ preventScroll:true });
   }
   function closeModal() {
+    if(!overlay.classList.contains("open"))return;
     overlay.inert = true; overlay.classList.remove("open");
+    window.NJLayers?.dismissNode(overlay);
     document.body.style.overflow = previousOverflow;
     document.documentElement.style.scrollbarGutter = previousGutter;
     const link = opener?.isConnected ? opener : document.querySelector('[data-open-guestbook]');

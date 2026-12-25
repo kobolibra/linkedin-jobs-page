@@ -22,22 +22,34 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/next-journey-apple-touch-icon.png?v=8">
 <script defer src="/employer-mode.js?v=faithful-3"></script>
 <script defer src="/locale.js?v=faithful-3"></script><script src="/interactions.js" defer></script>
+<link rel="stylesheet" href="/next-journey-masthead.css">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/components.css">
+<script defer src="/guestbook.js"></script>
 </head>
 <body class="about-page">
   <a class="about-skip" href="#main">Skip to content</a>
-  <header class="about-header">
-    <div class="reader-header-inner"><a href="/" class="about-brand" aria-label="Next Journey home"><img src="/assets/next-journey-mark.svg?v=8" width="28" height="28" alt=""><span>Next Journey</span></a><nav class="reader-destinations" aria-label="Main navigation"><a href="/#market"><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M9 20V4M14 20v-8M19 20V7"/></svg><span>Market</span></a><a href="/#roles"><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg><span>Jobs</span></a><a href="/#my-jobs"><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M3 21v-1a9 9 0 0 1 18 0v1"/></svg><span>My Jobs</span></a></nav>
-      <div class="reader-header-tools">
-        <a class="reader-about-link" href="/about">About</a><div class="reader-mode"><select id="employerMode" aria-label="Recruitment mode"><option value="full">All employers</option><option value="direct">Direct employers</option><option value="agency">Agencies</option></select><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
-        <nav class="about-header-nav" aria-label="Page navigation">
-          <button type="button" id="language" class="nav-control" aria-label="Switch to Simplified Chinese">EN</button>
-          <button id="aboutThemeToggle" type="button" class="about-theme-toggle nav-control" aria-label="Switch color theme"><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.2A8.8 8.8 0 0 1 8.8 4 8.8 8.8 0 1 0 20 15.2Z"/></svg></button>
-          <a class="reader-sign-in" href="/login">Sign in</a>
-        </nav>
-        <details class="reader-site-menu"><summary aria-label="More navigation"><svg class="" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></summary><div class="reader-menu-links"><a href="/about">About</a><a href="/privacy">Privacy policy</a><a href="/?guestbook=1">Public feedback</a></div></details>
-      </div>
-    </div>
-  </header>
+  <header class="nj-global support-header"><div class="nj-brand-row">
+          <a class="nj-brand" href="/" aria-label="Next Journey · 首页"><img class="nj-brand-mark" src="/assets/next-journey-mark.svg?v=8" width="28" height="28" alt=""><span class="nj-brand-name">Next Journey</span></a>
+          <nav class="support-links"><a href="/#market">Market</a><a href="/#roles">Jobs</a><a href="/#my-jobs">My Jobs</a></nav>
+          <div class="header-utility nj-header-tools" id="headerTools">
+
+            <div class="nj-employer-mode">
+              <span class="nj-mode-label" aria-hidden="true">All employers</span>
+              <select id="employerMode" aria-label="Recruitment mode" title="Change the scope of all job data and charts">
+                <option value="direct">Direct mode</option>
+                <option value="agency">Agency mode</option>
+                <option value="full" selected>All employers</option>
+              </select>
+              <svg class="nj-mode-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <button id="language" class="nav-control" type="button" aria-label="Switch to Simplified Chinese" title="Switch to Simplified Chinese">EN</button><button class="theme-toggle nav-control" id="aboutThemeToggle" type="button" role="switch" aria-label="Switch theme" aria-checked="false"><span class="tt-ic tt-half"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5 A8.5 8.5 0 0 1 12 20.5 Z" fill="currentColor" stroke="none"/></svg></span></button>
+            <span class="nj-account-divider" aria-hidden="true"></span>
+            <details class="njw-site-menu reader-site-menu"><summary>Help</summary><div class="reader-menu-links"><a href="/about">About</a><a href="/about#faq">Data notes</a><a href="/?guestbook=1" data-open-guestbook>Feedback</a><a href="/privacy">Privacy</a></div></details>
+            <a class="reader-sign-in" href="/login">Sign in</a>
+          </div>
+        </div>
+    </header>
   <div class="about-shell">
 
     <main id="main" tabindex="-1" class="reader-layout">
@@ -95,7 +107,7 @@
               <div><h3>Search &amp; filters</h3><p>Search job titles, organizations or cities. Job descriptions are not searched. The list groups roles by the date we recorded the listing or its repost. Listing age and the date filter use the first recorded date.</p></div>
               <div><h3>Job description</h3><p>Expand a listing to review available responsibilities and requirements, or open the original posting on LinkedIn.</p></div>
               <div><h3>Company Insight</h3><p>Compare an institution’s active and closed listings, recent additions and observed listing durations.</p></div>
-              <div><h3>Role history</h3><p>On desktop, some roles include earlier listings with the same institution, title and region. Similar records may represent different vacancies.</p></div>
+              <div><h3>Role history</h3><p>Some roles include earlier listings with the same institution, title and region. Similar records may represent different vacancies.</p></div>
               <div><h3>Role analysis</h3><p>Open a job description and select Analyze on desktop or mobile. Gemini reviews the published job text for business context, responsibilities, decision rights and hiring requirements. Expand a conclusion to check its source. Unstated conditions remain unconfirmed. This feature does not assess your suitability for the role.</p></div>
             </div>
           </section>
@@ -118,14 +130,22 @@
               <div><span>After sign-in</span><p>Saved roles, exclusions, read markers and application history sync across devices. Offline changes are retried when you reconnect; theme and list density are saved locally in each browser.</p><a href="/privacy">Privacy policy <span aria-hidden="true">↗</span></a></div>
             </div>
             <div class="about-usage-notes">
-              <p><strong>Desktop:</strong> Press <kbd>/</kbd> to focus search or <kbd>T</kbd> to change theme. Open My Journey from the account menu or saved-only view.</p>
-              <p><strong>Mobile:</strong> Date, organization and saved-role filters are shown above the job list. Swipe left on a job card, away from its buttons, for quick actions. My Journey uses a landscape canvas on portrait screens.</p>
+              <p><strong>Desktop:</strong> Press <kbd>/</kbd> to focus search or <kbd>T</kbd> to change theme. View your applications in My Jobs › Journey.</p>
+              <p><strong>Mobile:</strong> Date, organization and saved-role filters are shown above the job list. Swipe left on a job card, away from its buttons, for quick actions. View your applications in My Jobs › Journey.</p>
             </div>
           </section>
 
           <section class="about-section" id="faq" aria-labelledby="faq-title">
             <p class="about-section-number">05 <span>/ DATA NOTES</span></p>
             <h2 id="faq-title">Data notes</h2>
+            <p>Listings are grouped by posting or repost date. Only confirmed reposts are labelled. Age uses the first recorded date.</p>
+            <h3>Chart methods</h3><dl>
+          <div><dt>Active roles by market</dt><dd>Active today, grouped by date first seen.</dd></div>
+          <div><dt>New postings · 30 days</dt><dd>Last 30 days · Excludes reposts</dd></div>
+          <div><dt>Market Breadth</dt><dd>Choose an end date and a 1D, 7D or 30D window to see roles first recorded across 18 tracked institutions. Tile area represents additions; the institution list includes exact counts and zeros. Reposts are excluded.</dd></div>
+          <div><dt>Top 30</dt><dd>The horizontal axis shows average listing age; the vertical axis shows median age. The dashed line marks where the two are equal. Larger bubbles represent more active roles. Colour shows the leading market or a mix of markets. Select a bubble to see that organization’s jobs.</dd></div>
+          <div><dt>Citywalk</dt><dd>A role can appear in more than one city. City shares use mapped roles.</dd></div>
+        </dl>
             <div class="about-faq">
               <details><summary>Is “new” the original posting date?<span aria-hidden="true">＋</span></summary><p>Not necessarily. It is the earliest date retained in the site’s records; some historical entries use dates recovered from the source. Reposting never resets the listing’s age or its new listing date.</p></details>
               <details><summary>Does “active” mean a role is still open?<span aria-hidden="true">＋</span></summary><p>Not necessarily. “Active” means the site has not marked the role as closed; “closed” does not mean the position has been filled. Check the original listing before applying.</p></details>
@@ -139,7 +159,7 @@
             <h2 id="guestbook-title">Public feedback</h2>
             <div class="about-guestbook-panel">
               <div><strong>Feedback &amp; conversation</strong><p>Questions and suggestions are welcome. No sign-in is required, and names are optional. Messages are public and limited to 500 characters; please do not share sensitive information.</p></div>
-              <a href="/?guestbook=1">Open public feedback <span aria-hidden="true">↗</span></a>
+              <a href="/?guestbook=1" data-open-guestbook>Open public feedback</a>
             </div>
           </section>
 

@@ -13,18 +13,35 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/next-journey-apple-touch-icon.png?v=8" />
   <link rel="manifest" href="/site.webmanifest?v=8" />
   <meta name="apple-mobile-web-app-title" content="Next Journey" />
-<script defer src="/locale.js?v=journey-review-1"></script><script src="/interactions.js" defer></script>
+<script defer src="/employer-mode.js"></script><script defer src="/locale.js?v=journey-review-1"></script><script src="/interactions.js" defer></script>
+<link rel="stylesheet" href="/next-journey-masthead.css">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/components.css">
+<script defer src="/guestbook.js"></script>
 </head>
 <body class="auth-page" data-auth-page="login">
   <a class="auth-skip" href="#signIn">Skip to sign in</a>
-  <header class="auth-header">
-    <a class="auth-brand" href="/" aria-label="Next Journey home"><img src="/assets/next-journey-mark.svg?v=8" width="26" height="26" alt="">Next Journey</a>
-    <div class="auth-tools"><button type="button" id="language">EN</button>
-        <button id="aboutThemeToggle" type="button" class="about-theme-toggle nav-control" aria-label="Switch color theme">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor"></path></svg>
-        </button>
-    </div>
-  </header>
+  <header class="nj-global support-header"><div class="nj-brand-row">
+          <a class="nj-brand" href="/" aria-label="Next Journey · 首页"><img class="nj-brand-mark" src="/assets/next-journey-mark.svg?v=8" width="28" height="28" alt=""><span class="nj-brand-name">Next Journey</span></a>
+          <nav class="support-links"><a href="/#market">Market</a><a href="/#roles">Jobs</a><a href="/#my-jobs">My Jobs</a></nav>
+          <div class="header-utility nj-header-tools" id="headerTools">
+
+            <div class="nj-employer-mode">
+              <span class="nj-mode-label" aria-hidden="true">All employers</span>
+              <select id="employerMode" aria-label="Recruitment mode" title="Change the scope of all job data and charts">
+                <option value="direct">Direct mode</option>
+                <option value="agency">Agency mode</option>
+                <option value="full" selected>All employers</option>
+              </select>
+              <svg class="nj-mode-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <button id="language" class="nav-control" type="button" aria-label="Switch to Simplified Chinese" title="Switch to Simplified Chinese">EN</button><button class="theme-toggle nav-control" id="aboutThemeToggle" type="button" role="switch" aria-label="Switch theme" aria-checked="false"><span class="tt-ic tt-half"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5 A8.5 8.5 0 0 1 12 20.5 Z" fill="currentColor" stroke="none"/></svg></span></button>
+            <span class="nj-account-divider" aria-hidden="true"></span>
+            <details class="njw-site-menu reader-site-menu"><summary>Help</summary><div class="reader-menu-links"><a href="/about">About</a><a href="/about#faq">Data notes</a><a href="/?guestbook=1" data-open-guestbook>Feedback</a><a href="/privacy">Privacy</a></div></details>
+            <a class="reader-sign-in" href="/login">Sign in</a>
+          </div>
+        </div>
+    </header>
   <main class="auth-layout">
     
     <section class="auth-card" id="signIn" aria-labelledby="signInTitle" data-state="loading">

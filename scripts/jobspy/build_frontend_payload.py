@@ -76,7 +76,7 @@ def build(source: Path, index_out: Path, details_out: Path, boilerplate_out: Pat
         boilerplate_out.write_text(json.dumps({"schemaVersion": "1.0", "source": "jobs.json", "jevSchema": "jev-input-v4", "employers": boilerplate}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     index_fields = (
         "title", "company", "link", "location", "locationRaw", "city",
-        "jobStatus", "pushTime", "firstSeen", "postingLastDate", "expiredAt", "expiredReason", "salary", "salaryPrevious", "salaryHistory",
+        "jobStatus", "pushTime", "firstSeen", "postingLastDate", "repost", "lastRepostedAt", "expiredAt", "expiredReason", "salary", "salaryPrevious", "salaryHistory",
     )
     scb_grade_candidates = load_grade_candidates(source.parent)
     for job in rows:
@@ -103,6 +103,8 @@ def build(source: Path, index_out: Path, details_out: Path, boilerplate_out: Pat
             item["firstSeen"] = role_date
         if job.get("crossIdRepost"):
             item["repost"] = True
+            if job.get("pushTime"):
+                item.setdefault("lastRepostedAt", job["pushTime"])
         # Tracking keys carry no job identity and inflate the download.
         try:
             url=urlsplit(str(item.get("link") or ""))
@@ -221,7 +223,7 @@ def self_test() -> None:
         source = root / "jobs.json"
         source.write_text(json.dumps({"jobs": [
             {"link": "https://x/jobs/view/123456/", "title": "A", "descriptionHtml": "<p>JD</p>", "salary": "10k"},
-            {"link": "https://x/jobs/view/123457/", "title": "B", "firstSeen": "2026-09-01", "postingLastDate": "2026-09-09", "expiredAt": "2026-09-11", "expiredReason": "linkedin_closed", "jobStatus": "expired"},
+            {"link": "https://x/jobs/view/123457/", "title": "B", "repost": True, "lastRepostedAt": "2026-09-09", "firstSeen": "2026-09-01", "postingLastDate": "2026-09-09", "expiredAt": "2026-09-11", "expiredReason": "linkedin_closed", "jobStatus": "expired"},
             {"link": "https://x/jobs/view/123458/", "title": "C", "firstSeen": "2026-09-09",
              "rolePostDate": "2026-09-01", "crossIdRepost": {"rootId": "123455", "pending": False}},
         ], "linkedinJobReplacements": {"123455": "123458"}}), encoding="utf-8")
@@ -231,7 +233,7 @@ def self_test() -> None:
         detail_doc = json.loads(details.read_text(encoding="utf-8"))
         assert index_doc["linkedinJobReplacements"] == {"ln:123455": "ln:123458"}
         assert index_doc["jobs"][0]["hasJd"] is True
-        for key in ("firstSeen", "postingLastDate", "expiredAt", "expiredReason", "jobStatus"):
+        for key in ("firstSeen", "postingLastDate", "repost", "lastRepostedAt", "expiredAt", "expiredReason", "jobStatus"):
             assert index_doc["jobs"][1][key] == json.loads(source.read_text())["jobs"][1][key]
         legacy_repost = index_doc["jobs"][2]
         assert legacy_repost["firstSeen"] == "2026-09-01" and legacy_repost["repost"]

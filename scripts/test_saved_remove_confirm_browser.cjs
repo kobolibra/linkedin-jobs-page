@@ -31,16 +31,15 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
    const show=async origin=>{await origin.click();await confirmation.waitFor();assert.equal(await confirmation.count(),1);assert.equal(await saved(),true);assert.equal(await confirmation.locator('h2').textContent(),zh?'取消收藏此职位？':'Remove saved role?');assert.equal(await confirmation.locator('footer button').first().evaluate(n=>n===document.activeElement),true,'Cancel is default focus');assert.equal(await origin.getAttribute('aria-pressed'),'true');};
    const cancel=async(origin,method='button')=>{if(method==='escape')await page.keyboard.press('Escape');else if(method==='close')await confirmation.locator('.njw-close').click();else await confirmation.locator('footer .njw-text').click();await catchup();await assertSaved(true);assert.deepEqual(await thorough(),preserved);await page.waitForFunction(el=>el===document.activeElement,await origin.elementHandle());};
    const accept=async()=>{await confirmation.locator('footer .njw-primary').click();await catchup();await assertSaved(false);assert.deepEqual(await thorough(),preserved);};
-   let origin;
-   if(width>720){await card.hover();origin=card.locator('.star');}
-   else{await card.locator('.job-more-mobile').click();await sheet.waitFor();origin=sheet.locator('[data-action=favorite]');}
+   if(width>720)await card.hover();
+   const origin=card.locator('.star');
    await origin.click();await assertSaved(true);assert.equal(await confirmation.count(),0,'first save needs no confirmation');await page.waitForFunction(el=>el.getAttribute('aria-pressed')==='true',await origin.elementHandle());
    await show(origin);await page.screenshot({path:path.join(out,engine+'-'+width+'-'+(zh?'zh-dark':'en-light')+'-jobs-unsave-confirm.png')});
    // A second event on the origin while the native confirmation is open must
    // not cause another prompt or mutate the role.
    await origin.evaluate(n=>{n.click();n.click()});assert.equal(await confirmation.count(),1);assert.equal(await saved(),true);
    await cancel(origin,'escape');await show(origin);await cancel(origin,'close');await show(origin);await accept();
-   if(width<500){await page.waitForFunction(()=>document.querySelector('.job-action-sheet [data-action=favorite]')?.getAttribute('aria-pressed')==='false');await sheet.locator('.job-sheet-close').click();await sheet.waitFor({state:'detached'});}
+   assert.equal(await sheet.count(),0);
    if(width>720){
     await presave();await card.locator('.job-jd summary').click();const reader=page.locator('.njw-reader[open]');await reader.locator('.job-jd-text[data-loaded="true"]').waitFor();
     const star=reader.locator('footer button[aria-pressed="true"]');
@@ -48,7 +47,7 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
     // position and saved state. No pending reminder or unsave is committed.
     const readerUrl=page.url(),body=reader.locator('.njw-body');
     const scroll=await body.evaluate(n=>(n.scrollTop=100,n.scrollTop));
-    await reader.locator('footer button').nth(1).click();await page.locator('dialog[open][data-reader-editor]').waitFor();
+    await reader.locator('.reader-more').click();await reader.locator('[data-action=follow]').click();await page.locator('dialog[open][data-reader-editor]').waitFor();
     await page.goBack({waitUntil:'commit'});await page.locator('dialog[open][data-reader-editor]').waitFor({state:'detached'});
     assert.equal(page.url(),readerUrl);assert.equal(await body.evaluate(n=>n.scrollTop),scroll);
     assert.deepEqual(await thorough(),preserved);
@@ -65,7 +64,7 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
     // position and saved state. No pending reminder or unsave is committed.
     const readerUrl=page.url(),body=reader.locator('.njw-body');
     const scroll=await body.evaluate(n=>(n.scrollTop=100,n.scrollTop));
-    await reader.locator('footer button').nth(1).click();await page.locator('dialog[open][data-reader-editor]').waitFor();
+    await reader.locator('.reader-more').click();await reader.locator('[data-action=follow]').click();await page.locator('dialog[open][data-reader-editor]').waitFor();
     await page.goBack({waitUntil:'commit'});await page.locator('dialog[open][data-reader-editor]').waitFor({state:'detached'});
     assert.equal(page.url(),readerUrl);assert.equal(await body.evaluate(n=>n.scrollTop),scroll);
     assert.deepEqual(await thorough(),preserved);

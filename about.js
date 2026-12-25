@@ -30,19 +30,18 @@
       apply(theme);
       try { localStorage.setItem('theme', theme); } catch {}
     });
-    const menu = document.querySelector('.reader-site-menu');
-    const tools = document.querySelector('.reader-header-tools');
-    const controls = document.querySelector('.about-header-nav');
-    if (menu && tools && controls) {
-      const compactHeader = window.matchMedia('(max-width:760px)');
-      const mount = () => {
-        if (compactHeader.matches) menu.querySelector('.reader-menu-links').append(controls);
-        else { tools.insertBefore(controls, menu); menu.open = false; }
-      };
-      mount(); compactHeader.addEventListener('change', mount);
-      menu.addEventListener('keydown', e => {if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}});
-      document.addEventListener('click',event=>{if(menu.open&&!menu.contains(event.target))menu.open=false;});
+    const menu=document.querySelector('.reader-site-menu');
+    const tools=document.querySelector('#headerTools');
+    const controls=['.reader-sign-in','#language','#aboutThemeToggle'].map(s=>document.querySelector(s));
+    const compact=matchMedia('(max-width:760px)');
+    function arrange(){
+      const zh=document.documentElement.lang.startsWith('zh');
+      menu.querySelector('summary').innerHTML=compact.matches?RoleUI.icon('menu'):(zh?'帮助':'Help')+RoleUI.icon('down');
+      menu.querySelector('summary').ariaLabel=compact.matches?(zh?'菜单':'Menu'):(zh?'帮助':'Help');
+      if(compact.matches)menu.lastElementChild.append(...controls);
+      else{menu.before(controls[1],controls[2]);tools.append(controls[0])}
     }
+    arrange();compact.addEventListener('change',arrange);addEventListener('languagechangeui',arrange);
     // Carry a mode selected without local storage through ordinary links.
     document.addEventListener('click',event=>{
       const link=event.target.closest('a[href^="/"]');
@@ -101,7 +100,7 @@
   else ready();
 })();
 
-fetch('/auth/session',{cache:'no-store',credentials:'same-origin'})
+addEventListener('DOMContentLoaded',()=>fetch('/auth/session',{cache:'no-store',credentials:'same-origin'})
   .then(r=>r.ok?r.json():null).then(session=>{
     const link=document.querySelector('.reader-sign-in');
     if(!link||!session?.user)return;
@@ -109,4 +108,4 @@ fetch('/auth/session',{cache:'no-store',credentials:'same-origin'})
     link.textContent=Array.from(session.user.name||'Account')[0];
     link.title=session.user.name;
     link.ariaLabel=document.documentElement.lang.startsWith('zh')?'我的求职':'My Jobs';
-  }).catch(()=>{});
+  }).catch(()=>{}));

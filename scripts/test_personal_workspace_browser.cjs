@@ -42,7 +42,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));
  assert.equal(await one('.njw-sections [aria-current]').getAttribute('data-key'),'saved');assert.equal(await page.evaluate(()=>document.body.dataset.njwRoute),'my-jobs');assert.equal(await page.locator('.njw-modal[open]').count(),0);await close();
  await page.evaluate(()=>AccountPreferences.toggleFavorite('ln:123456789'));await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));
- await one('.njw-saved-row').waitFor();await one('.njw-role-more summary').click();assert.equal(await one('.njw-role-more a').getAttribute('href'),jobs[0].link);await one('.njw-role-more button').click();await one('.njw-form-actions .njw-text').click();await one('.njw-stage').click();
+ await one('.njw-saved-row').waitFor();await one('.njw-role-more summary').click();assert.equal(await one('.njw-saved-row a.job-title').getAttribute('href'),jobs[0].link);await one('[data-action=follow]').click();await one('.njw-form-actions .njw-text').click();await one('.njw-stage').click();
  assert.equal(await page.locator('.ap-steps button').count(),6);assert.deepEqual(await page.locator('.ap-step-dot').allTextContents(),['1','2','3','4','5','6']);
  assert.equal(await one('#ap-editor-title').textContent(),zh?'申请阶段':'Application stage');
  assert.equal(await one('.ap-steps [data-stage="first"] span:nth-child(2)').textContent(),zh?'一面':'1st Interview');
@@ -107,14 +107,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  await one('#my-jobs .njw-page-body article .njw-group .njw-primary').click();await page.waitForFunction(()=>EmployerMode.current()==='direct'&&renderReady&&document.querySelectorAll('#my-jobs .njw-page-body article .njw-result').length===4);
  await close();const card=page.locator('#jobs .job[data-id="ln:123456789"]');
  await card.locator('.job-jd summary').click();await one('.njw-reader').waitFor();const before=await one('.njw-reader h2').textContent();
- await page.getByRole('button',{name:'Follow up',exact:true}).click();await one('.njw-editor').waitFor();
+ await one('.reader-more').click();await one('[data-action=follow]').click();await one('.njw-editor').waitFor();
  assert.equal(await page.locator('.njw-editor input').nth(1).inputValue(),jobs[0].title);await page.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(await one('.njw-reader h2').textContent(),before);
- await page.getByRole('button',{name:'Follow up',exact:true}).click();await one('.njw-editor .njw-primary').click();let linked=await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).find(r=>r.job));assert.equal(linked.job,'ln:123456789');assert.equal(linked.source,'role');
+ await one('.reader-more').click();await one('[data-action=follow]').click();await one('.njw-editor .njw-primary').click();let linked=await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).find(r=>r.job));assert.equal(linked.job,'ln:123456789');assert.equal(linked.source,'role');
  }
  const box=await one('#my-jobs').boundingBox();assert.ok(box.width<=width+1);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await close();
- if(width<500){await one('.njw-site-menu summary').click();await one('.njw-site-menu button:first-of-type').click();}else await page.locator('.account-trigger').click();assert.equal(await page.locator('.njw-settings-sheet .njw-setting-row').count(),5);
- if(width<500){assert.equal(await page.locator('#themeToggle').isVisible(),false);await one('.njw-settings-sheet .njw-setting-row:nth-of-type(2)').click();}await one('.njw-settings-sheet .njw-close').click();
+ if(width<500){await one('.njw-site-menu summary').click();await one('.njw-site-menu button:first-of-type').click();}else await page.locator('.account-trigger').click();assert.equal(await page.locator('.njw-settings-sheet .njw-setting-row').count(),1);
+ if(width<500){assert.equal(await page.locator('#themeToggle').isVisible(),false);assert.equal(await page.locator('.njw-settings-sheet #themeToggle').count(),0);}await one('.njw-settings-sheet .njw-close').click();
  if(width===390){
    // The local fixture swaps the authenticated server session without the
    // real logout UI. Quiesce the old account just as that UI does, instead

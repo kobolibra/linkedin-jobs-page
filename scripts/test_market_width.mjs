@@ -218,7 +218,7 @@ test('extremely skewed counts preserve an honestly labeled legibility floor',()=
 test('reviewed market views preserve the chart titles and put period, summary and visible zero/tiny lists in reading order',()=>{
  const html=read('index.html'),css=read('market-width.css'),js=read('market-width.js');
  const pos=s=>html.indexOf(s);
- for(const v of ['overview','top','city','notes'])assert.ok(html.includes('data-market-view="'+v+'"'));
+ for(const v of ['overview','top','city'])assert.ok(html.includes('data-market-view="'+v+'"'));
  assert.ok(pos('class="analytics-left"')<pos('id="dist"')&&pos('id="dist"')<pos('id="spark"'));
  assert.ok(pos('id="spark"')<pos('id="marketWidth"')&&pos('id="marketWidth"')<pos('id="top50"'));
  assert.ok(pos('id="top50"')<pos('id="cnCityMap"'));

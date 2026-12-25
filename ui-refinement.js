@@ -55,9 +55,20 @@
  // Never replay a captured mouse position or an old filter automatically.
  const restore=()=>{
   let intent;try{intent=JSON.parse(sessionStorage.getItem('njw-return-market-view')||'null');sessionStorage.removeItem('njw-return-market-view');}catch{return;}
-  if(intent&&Date.now()>=intent.at&&Date.now()-intent.at<1800000&&['overview','top','city','notes'].includes(intent.view)){
+  if(intent&&Date.now()>=intent.at&&Date.now()-intent.at<1800000&&['overview','top','city'].includes(intent.view)){
    window.dispatchEvent(new CustomEvent('njw-route',{detail:{route:'market'}}));show(intent.view,{scroll:intent.view!=='overview'});
   }
  };
  Promise.resolve(window.__appScriptsReady).then(restore).catch(()=>{});
 })();
+
+for (const button of document.querySelectorAll('.chart-method')) {
+  const note=document.getElementById(button.getAttribute('aria-controls'));
+  const localize=()=>button.innerHTML=(document.documentElement.lang.startsWith('zh')?'口径':'Method')+RoleUI.icon('method');
+  localize();
+  addEventListener('languagechangeui',localize);
+  button.onclick=()=>{
+    note.hidden=!note.hidden;
+    button.setAttribute('aria-expanded',String(!note.hidden));
+  };
+}

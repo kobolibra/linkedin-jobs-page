@@ -299,7 +299,7 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
   {await page.mouse.move(r.x+r.width*.85,r.y+r.height/2);await page.mouse.down();await page.mouse.move(r.x+r.width*.2,r.y+r.height/2,{steps:8});await settle(page);await assertStatic('date-strip drag');await page.mouse.up();await settle(page);if(await rawIntent(page)!==null||await modal(page).count())await closeLogin(page);}
   await page.screenshot({path:resolve(out,engine+'-'+width+'-guest-market.png'),fullPage:true,animations:'disabled',timeout:60000});
   const actions=[
-   ['Sign-in charts','#guestChartAccess'],['Top 30','#marketViews [data-market-view=top]'],['Citywalk','#marketViews [data-market-view=city]'],['Data notes','#marketViews [data-market-view=notes]'],
+   ['Sign-in charts','#guestChartAccess'],['Top 30','#marketViews [data-market-view=top]'],['Citywalk','#marketViews [data-market-view=city]'],
    ['market region','#marketWidthRegions [data-market-region=HK]'],['7D','#marketWidthPeriods [data-span="7"]'],['30D','#marketWidthPeriods [data-span="30"]'],
    ['previous date','#marketWidthPrev'],...(touch?[['method','.mw-method']]:[['ledger','#marketWidthLedger summary']]),[expectedTiles.length?'firm tile':'empty firm board',marketTarget],
    ['date strip','.mw-strip-day[data-day="5"]'],['cumulative chart','[data-locked-plot=dist]'],['new postings','[data-locked-plot=spark]']
@@ -377,7 +377,7 @@ async function mockBrowser(browser,{engine,width,queryOnly=false,breadthProfile=
   await page.locator('.cn-map-rank').first().waitFor({state:'visible'});
   assert.ok(memberRequests.includes(atlas));
   assert.equal(await page.locator('.cn-map-zoom').count(),3);
-  await click('#marketViews [data-market-view=notes]');assert.equal(await page.locator('.market-data-notes').isVisible(),true);
+  assert.equal(await page.locator('[data-market-view=notes]').count(),0);
   await click('#marketViews [data-market-view=overview]');
   await click('#marketWidthPeriods [data-span="7"]');assert.equal((await snapshot(page)).span,'7');
   await click('#marketWidthRegions [data-market-region=HK]');assert.equal((await snapshot(page)).region,'HK');
