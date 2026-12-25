@@ -335,8 +335,8 @@ const isActiveJob=job=>job?.jobStatus!=="expired";
 const seenAt=j=>j.firstSeen;
 // Posting/reposting event charts have a separate, deliberate source-date clock.
 const postingAt=j=>j.postingLastDate||j.firstSeen||j.pushTime;
-// List headings use pushTime; pure-new counts and every age use firstSeen.
-const placeAt=j=>j.pushTime||j.firstSeen;
+// List headings, row ages and pure-new counts all use firstSeen.
+const placeAt=j=>j.firstSeen||j.pushTime;
 // Within a posted calendar day, retain captured update order and region ties.
 const displayRegionRank={CN:0,HK:1,SG:2,OTHER:3};
 const displayRegionOf=j=>norm(j?.location);
@@ -826,12 +826,12 @@ function describeResults(){
   const label=(english,chinese)=>zh?chinese:english;
   const localText=value=>value&&(window.translateUI?.(value)||value);
   const regionNames={CN:"Mainland China",HK:"Hong Kong",SG:"Singapore"};
-  const labels=[favOnly?label("Saved roles","已收藏职位"):null,companyEl.value!=="all"?companyEl.value:null,
+  const labels=[favOnly?label("Saved roles","已收藏职位"):null,
     ageEl.value!=="all"?localText(ageEl.selectedOptions[0]?.textContent):null];
   if(activeCity!=="all")labels.push(cityEl.selectedOptions[0]?.textContent);
   if(activeRegion!=="all"&&activeCity==="all")labels.unshift(zh?REGIONS[activeRegion]?.label:regionNames[activeRegion]);
   const summary=labels.filter(Boolean).join(" · ");
-  const detail=summary||label("By date recorded or reposted","按收录或重发日期排列");
+  const detail=summary||label("By date first recorded","按首次收录日期排列");
   const n=new Intl.NumberFormat(zh?"zh-CN":"en-US").format(size??0);
   const records=!activeOnly&&size!=null?label(n+(size===1?" listing":" listings")+" · ","共 "+n+" 条 · "):"";
   context.textContent=guest?label("Preview of "+n+" · Sign in for all roles","预览 "+n+" 条 · 登录查看全部"):records+detail;
@@ -1852,7 +1852,7 @@ totop.addEventListener("click",()=>{
     const favorite=favs.has(selected.dataset.id), hidden=blocked.has(selected.dataset.comp);
     const zh=document.documentElement.lang.startsWith('zh'),label=(en,cn)=>zh?cn:en;
     const draw=(node,key,text,detail='')=>{
-      const paths={original:'M7 17 17 7M7 7h10v10',favorite:'M6 3h12v18l-6-4-6 4z',history:'M3 11a9 9 0 1 1 2 6m-2-6V4m0 7h7m2-4v5l3 2',block:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M6 6l12 12',application:'M4 20V10m8 10V4m8 16V7'};
+      const paths={favorite:'M6 3h12v18l-6-4-6 4z',history:'M3 11a9 9 0 1 1 2 6m-2-6V4m0 7h7m2-4v5l3 2',block:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M6 6l12 12',application:'M4 20V10m8 10V4m8 16V7'};
       const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');
       svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');path.setAttribute('d',paths[key]);svg.append(path);
       const caption=document.createElement('span');caption.className='job-sheet-label';caption.textContent=text;
@@ -1862,7 +1862,6 @@ totop.addEventListener("click",()=>{
     };
     const fav=sheet.querySelector('[data-action="favorite"]');draw(fav,'favorite',favorite?label('Remove saved role','取消收藏'):label('Save role','收藏此职位'));fav.setAttribute('aria-pressed',String(favorite));
     const block=sheet.querySelector('[data-action="block"]');draw(block,'block',hidden?label('Unhide institution','取消屏蔽机构'):confirmBlock?label('Confirm: hide all roles from ','确认屏蔽该机构全部职位：')+selected.dataset.comp:label('Hide institution','屏蔽机构'));block.setAttribute('aria-pressed',String(hidden));
-    const original=sheet.querySelector('[data-original]');original.href=selected.querySelector('.job-title').href;draw(original,'original',label('Open original','查看原帖'));
     const history=sheet.querySelector('[data-action=history]'),entries=scopeHistoryUi?.entries(selected.dataset.id)||[];
     history.hidden=!entries.length;draw(history,'history',label('Role history','同岗历史'),entries.length+label(' listings',' 条记录'));
     window.JobApplications?.sheet(sheet,selected,favorite);
@@ -1876,7 +1875,7 @@ totop.addEventListener("click",()=>{
     if(!sheet){
       sheet=document.createElement('dialog');sheet.className='job-action-sheet';
       sheet.setAttribute('aria-labelledby','job-action-heading');
-      sheet.innerHTML='<div class="job-sheet-handle" aria-hidden="true"></div><header><h2 id="job-action-heading"></h2><button type="button" class="job-sheet-close" aria-label="关闭">×</button></header><div class="job-sheet-context"><strong class="job-sheet-role"></strong><p class="job-sheet-company"></p></div><div class="job-sheet-options"><a data-original target="_blank" rel="noopener noreferrer"></a><button type="button" data-action="favorite"></button><button type="button" data-action="history"></button><button type="button" data-action="block"></button></div>';
+      sheet.innerHTML='<div class="job-sheet-handle" aria-hidden="true"></div><header><h2 id="job-action-heading"></h2><button type="button" class="job-sheet-close" aria-label="关闭">×</button></header><div class="job-sheet-context"><strong class="job-sheet-role"></strong><p class="job-sheet-company"></p></div><div class="job-sheet-options"><button type="button" data-action="favorite"></button><button type="button" data-action="history"></button><button type="button" data-action="block"></button></div>';
       document.body.appendChild(sheet);
       sheet.addEventListener('click',event=>{
         if(event.target===sheet){const r=sheet.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)sheet.close();return;}

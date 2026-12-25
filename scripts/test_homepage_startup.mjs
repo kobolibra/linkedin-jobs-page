@@ -215,10 +215,10 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
       const m=listRuntime.meta[listRuntime.view.rows[0]];
       const original=loadedJobs.find(job=>job.title==='CFO - Financial Reporting Manager - VP');
      return {day:m.day,age:m.age,expectedAge:window.JobDates.calendarAge('2026-08-26'),
-       expectedDay:window.JobDates.key(original?.pushTime||original?.firstSeen),
-       expectedLabel:window.JobDates.fullDay(original?.pushTime||original?.firstSeen),label:m.label};
+       expectedDay:window.JobDates.key(original?.firstSeen||original?.pushTime),
+       expectedLabel:window.JobDates.fullDay(original?.firstSeen||original?.pushTime),label:m.label};
      });
-     assert.equal(role.day,role.expectedDay,'verified repost headings follow the current pushTime');
+     assert.equal(role.day,role.expectedDay,'list headings follow the first-seen day, the same clock as the age');
      assert.equal(role.age,role.expectedAge,'repost never resets age');
      assert.ok(role.label.includes(role.expectedLabel),'current posting day label matches the source record');
      await page.locator('#search').fill('Asset Management - AI Product Manager');
@@ -227,9 +227,9 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
       const m=listRuntime.meta[listRuntime.view.rows[0]];
       const original=loadedJobs.find(job=>job.title==='Asset Management - AI Product Manager');
      return {day:m.day,age:m.age,expectedAge:window.JobDates.calendarAge('2026-11-16'),
-       expectedDay:window.JobDates.key(original?.pushTime||original?.firstSeen)};
+       expectedDay:window.JobDates.key(original?.firstSeen||original?.pushTime)};
      });
-     assert.equal(ai.day,ai.expectedDay,'Beijing posting day follows the current canonical pushTime');
+     assert.equal(ai.day,ai.expectedDay,'Beijing heading day follows the first-seen day');
      assert.equal(ai.age,ai.expectedAge,'AI role age stays on November 16');
 
      await page.locator('#search').fill('');

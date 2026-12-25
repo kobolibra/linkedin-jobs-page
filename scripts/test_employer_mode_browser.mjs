@@ -195,12 +195,8 @@ try{
    if(!isGuest){
     await openMenu();await menu.getByRole('button',{name:'Account & settings',exact:true}).click();
     const panel=page.locator('dialog.njw-settings-sheet[open]');assert.ok(await panel.isVisible(),'member settings dialog opens from actual phone menu');
-    const prefsLang=panel.getByRole('button',{name:/Language/}),prefsTheme=panel.getByRole('button',{name:/Theme/});
-    assert.ok(await prefsLang.isVisible()&&await prefsTheme.isVisible(),'both controls are reachable inside the member sheet');
-    await prefsLang.click();await page.waitForFunction(l=>document.documentElement.lang!==l,locale);
-    await panel.getByRole('button',{name:/语言/}).click();await page.waitForFunction(l=>document.documentElement.lang===l,locale);
-    await prefsTheme.click();await page.waitForFunction(t=>document.documentElement.dataset.theme!==t,theme);
-    await prefsTheme.click();await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+    // Language and theme live in the phone menu only; the account sheet holds account content.
+    assert.equal(await panel.getByRole('button',{name:/Language|Theme|语言|主题/}).count(),0,'account sheet has no second language or theme control');
     const bounds=await panel.boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+1&&bounds.y>=0&&bounds.y<900,'account panel stays on screen');
     await page.keyboard.press('Escape');
    }

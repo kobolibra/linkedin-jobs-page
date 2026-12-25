@@ -768,7 +768,7 @@ async function mobileDisclosure(browser,engine){
     const boxes=await reader.locator('footer > *').evaluateAll(items=>items.map(el=>{
       const r=el.getBoundingClientRect();return [r.x,r.right,r.y,r.height,el.scrollWidth-el.clientWidth];
     }));
-    assert.equal(boxes.length,4);
+    assert.equal(boxes.length,3);
     boxes.forEach(([x,right,y,h,overflow],i)=>assert.ok(x>=0&&right<=w&&h>=44&&overflow<=1&&y===boxes[0][2]&&(!i||x>=boxes[i-1][1]),JSON.stringify(boxes)));
     assert.ok(await body.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=15&&el.scrollWidth<=el.clientWidth+1));
    }
@@ -1323,15 +1323,11 @@ async function localizedSavedAndExclusions(browser,engine){
   assert.equal(await star.getAttribute('title'),'Save');
   await star.click();
   await page.waitForFunction(()=>document.querySelector('.is-favorite .star')?.title==='Remove from saved');
-  await saveList.click();
-  await page.waitForFunction(()=>document.getElementById('deskContext').textContent==='1 listing · Saved roles');
-  assert.equal((await badge.textContent()).trim(),'1 active role');
+  // Saved roles are listed in My Jobs only; Jobs has no second saved-only switch.
+  assert.equal(await saveList.isVisible(),false);
   await switchLanguage(page);
-  assert.equal(await summary.textContent(),'共 1 条 · 已收藏职位');
   assert.match(await kw.textContent(),/屏蔽词/);
   await switchLanguage(page);
-  assert.equal(await summary.textContent(),'1 listing · Saved roles');
-  await saveList.click();
   await kw.click();
   // Check each visible explanation against the matcher, independently of prose order.
   const rules=page.locator('.njw-modal[data-scene=rules] .njw-example-rules');
@@ -1554,7 +1550,7 @@ async function reviewedJourney(browser,engine,width){
      assert.equal(await page.locator('.content-row #coPanel').count(),1);
      assert.equal(await page.locator('.njw-modal #coPanel').count(),0);
      assert.ok(await insight.isVisible());assert.equal(await insight.evaluate(n=>document.activeElement===n),true,'dismissed insight panel restores focus to the visible trigger');
-     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-original]').waitFor();await dismissNative(page,page.locator('.job-action-sheet[open]'),()=>page.locator('.job-sheet-close').click());
+     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-action="favorite"]').waitFor();await dismissNative(page,page.locator('.job-action-sheet[open]'),()=>page.locator('.job-sheet-close').click());
    }
    await page.locator('.njw-destinations a[href="#market"]').click();await waitScrollRest(page);
    assert.ok(await page.locator('.njw-destinations').isVisible());
@@ -1579,7 +1575,7 @@ async function marketReview(browser,engine,width,theme){
    assert.equal(+((await page.locator('#marketWidthCount').textContent()).replace(/,/g,'')),counts);
   }
   await selectMarketScene(page,'notes');
-  assert.equal(await page.locator('.market-data-notes a[href="/about#faq-title"]').isVisible(),true);
+  assert.equal(await page.locator('.market-data-notes a').count(),0);
   await selectMarketScene(page,'top');
   const ledger=page.locator('#top50 table');
   const mobile=width<=720;

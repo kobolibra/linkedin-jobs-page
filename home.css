@@ -991,17 +991,16 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 #jobs .job .age{color:var(--desk-meta);font:500 11.5px var(--sans);font-variant-numeric:tabular-nums}
 #jobs .job .tag{background:color-mix(in srgb,var(--r-dot) 10%,var(--surface));border-radius:4px;font:650 10.5px/1.4 var(--sans);letter-spacing:.035em}
 #jobs .job .job-city{color:var(--desk-meta);font:400 12px/18px var(--sans);letter-spacing:0}
-/* JD disclosure: one glyph, no label. A small triangle in the row's own
-   market ink (as before 10:02) sits after the city; it turns a quarter on
-   open. Drawn as a vector mask, so it stays crisp and centred while it
-   rotates. A round wash marks hover and focus; the hit area is 32px+. */
-#jobs :is(.job-jd summary,.job-jd-toggle){
-  --jd-ink:var(--r-ink,var(--h-muted));--jd-wash:transparent;
+/* JD disclosure: one glyph, no label. The same small neutral triangle on
+   Jobs and My Jobs sits after the city; it turns a quarter on open. Drawn
+   as a vector mask, so it stays crisp and centred while it rotates; the
+   hit area is 32px+. */
+#jobs :is(.job-jd summary,.job-jd-toggle),#my-jobs .njw-saved-jd-toggle{
+  --jd-ink:var(--h-muted);
   display:inline-flex;align-items:center;gap:6px;position:relative;flex:none;
   /* The glyph is centred in a 20px wash circle; pull it back so the
      visible gap after the city matches the gaps between other metadata. */
-  height:20px;min-width:0;margin:0 0 0 -5px;padding:0;border:0;border-radius:0;
-  background:radial-gradient(circle at 10px 50%,var(--jd-wash) 9.5px,transparent 10px);
+  height:20px;min-width:0;margin:0 0 0 -5px;padding:0;border:0;border-radius:0;background:none;
   color:var(--jd-ink);font:400 12px/18px var(--sans);letter-spacing:0;
   white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
   appearance:none;list-style:none;align-self:center
@@ -1011,7 +1010,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 /* Phones: a 44px touch box, glyph at its leading edge so the visible gap
    after the salary stays the same as on desktop. */
 #jobs .job-jd-toggle{width:44px;justify-content:flex-start;font-size:0}
-#jobs :is(.job-jd summary,.job-jd-toggle)::before{
+#jobs :is(.job-jd summary,.job-jd-toggle)::before,#my-jobs .njw-saved-jd-toggle::before{
   content:"";order:0;flex:none;width:20px;height:20px;border:0;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8'%3E%3Cpath d='M1.2.6 6.3 3.55a.52.52 0 0 1 0 .9L1.2 7.4A.52.52 0 0 1 .4 6.95V1.05A.52.52 0 0 1 1.2.6Z'/%3E%3C/svg%3E") 50% 50%/6.5px 7.5px no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8'%3E%3Cpath d='M1.2.6 6.3 3.55a.52.52 0 0 1 0 .9L1.2 7.4A.52.52 0 0 1 .4 6.95V1.05A.52.52 0 0 1 1.2.6Z'/%3E%3C/svg%3E") 50% 50%/6.5px 7.5px no-repeat;
@@ -1021,10 +1020,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 /* Generous, invisible hit area around the glyph only. */
 #jobs .job-jd summary::after{content:"";position:absolute;left:-6px;top:-7px;width:32px;height:34px}
 #jobs .job-jd-toggle::after{content:"";position:absolute;inset:-7px -6px}
-@media(hover:hover){
-  #jobs :is(.job-jd summary,.job-jd-toggle):hover{--jd-wash:color-mix(in srgb,var(--jd-ink) 13%,transparent)}
-}
-#jobs :is(.job-jd summary,.job-jd-toggle):focus-visible{outline:2px solid var(--desk-focus);outline-offset:1px;border-radius:3px}
+#jobs :is(.job-jd summary,.job-jd-toggle):focus-visible,#my-jobs .njw-saved-jd-toggle:focus-visible{outline:2px solid var(--desk-focus);outline-offset:1px;border-radius:3px}
 @media(prefers-reduced-motion:no-preference){
   #jobs :is(.job-jd-toggle,.job-jd summary)::before{transition:transform .18s cubic-bezier(.2,.7,.2,1)}
 }
@@ -1058,7 +1054,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 [data-auth-state=guest] #empty.show{padding:24px 0 48px}
 .empty-reset:not([hidden]){padding:10px 16px;margin-top:16px;font:600 13px var(--sans);background:var(--nj-action);color:var(--nj-on-action);border:0;border-radius:6px;cursor:pointer}
 @media(min-width:1140px){
-  #roles .toolbar-inner{display:grid;grid-template-columns:minmax(0,1fr) max-content 124px 160px repeat(3,max-content);column-gap:8px}
+  #roles .toolbar-inner{display:grid;grid-template-columns:minmax(0,1fr) max-content 124px 160px;grid-auto-columns:max-content;grid-auto-flow:column;column-gap:8px}
   #roles .toolbar-inner .pill{padding-inline:9px}
   #roles #age{width:100%;max-width:none;min-width:0}
   #roles .comp-group{max-width:none}
@@ -1253,7 +1249,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   .top50-chart.tabular{height:auto;overflow:auto}
   .bubble-svg .agency .bubble-point{stroke-dasharray:3 2;fill-opacity:.28}
   #roles{border-bottom:1px solid var(--h-rule);background:var(--bg)}
-  .job .mono:not(.has-company-logo){display:grid;place-items:center;background:color-mix(in srgb,var(--r-dot,var(--h-muted)) 14%,var(--surface));color:var(--r-ink,var(--ink));font:600 12px var(--sans);border-radius:3px}
+  :is(.job,#my-jobs .njw-saved-logo) .mono:not(.has-company-logo){display:grid;place-items:center;background:color-mix(in srgb,var(--r-dot,var(--h-muted)) 14%,var(--surface));color:var(--r-ink,var(--ink));font:600 12px var(--sans);border-radius:3px}
   @media(min-width:900px){
     .job .job-status{display:grid;grid-template-columns:112px 88px 44px;justify-items:end;font-variant-numeric:tabular-nums}
     .job-status .age{grid-column:2;grid-row:1}

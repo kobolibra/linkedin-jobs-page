@@ -474,7 +474,7 @@
 }
 .application-editor.is-modal .ap-role{margin-bottom:0}
 .application-editor.is-modal .ap-company{margin-top:0}
-.application-editor.is-modal .ap-stage-note{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:10px}
+.ap-stage-note{display:flex;align-items:center;justify-content:space-between;gap:10px}.application-editor.is-modal .ap-stage-note{font-size:13px}
 .application-editor.is-modal .ap-current-label{color:var(--ink-soft);font-size:12px;font-weight:550}
 .application-editor.is-modal .ap-steps button{color:var(--ink);font-size:13px}
 
