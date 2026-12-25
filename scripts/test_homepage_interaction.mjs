@@ -1333,7 +1333,24 @@ async function localizedSavedAndExclusions(browser,engine){
   assert.equal(await summary.textContent(),'1 listing · Saved roles');
   await saveList.click();
   await kw.click();
-  assert.match(await page.locator('.njw-modal[data-scene=rules] .njw-body').innerText(),/whole English words.*Hides Intern only.*Keeps Internship and International.*intern\*.*Hides Intern, Internship and International/s);
+  // Check each visible explanation against the matcher, independently of prose order.
+  const rules=page.locator('.njw-modal[data-scene=rules] .njw-example-rules');
+  await rules.waitFor();
+  assert.deepEqual(await rules.locator('dt').allInnerTexts(),['intern','intern*','实习']);
+  const examples=[
+   ['Summer Intern','Internship','Internal Audit','International'],
+   ['Internship','Internal Audit','International'],
+   ['实习生']
+  ];
+  for(const [i,titles] of examples.entries()){
+   const term=await rules.locator('dt').nth(i).innerText();
+   const copy=await rules.locator('dd').nth(i).innerText();
+   for(const title of titles)assert.ok(copy.includes(title),term+' example must explain '+title);
+   const hidden=await page.evaluate(({term,titles})=>titles.map(JobListQuery.compileTitleBlocks([term])),{term,titles});
+   assert.deepEqual(hidden,titles.map((_,j)=>term!=='intern'||j===0),term+' must match the illustrated title boundaries');
+  }
+  assert.match(await rules.locator('dd').nth(0).innerText(),/Hides Summer Intern.*Keeps Internship/);
+  assert.match(await rules.locator('dd').nth(1).innerText(),/hides Internship.*International/i);
   const field=page.locator('.njw-rule-form input');
   await field.fill('hideable');await field.press('Enter');
   await page.waitForFunction(()=>listRuntime.view.rows.length===1&&!document.querySelector('#jobs .job-title').textContent.includes('Hideable'));
