@@ -33,8 +33,9 @@ const index={jobs:[job],employerModeSchema:1,updatedAt:now,dataVersion:'a'.repea
    const accept=async()=>{await confirmation.locator('footer .njw-primary').click();await catchup();await assertSaved(false);assert.deepEqual(await thorough(),preserved);};
    let origin;
    if(width>720){await card.hover();origin=card.locator('.star');}
-   else{await card.locator('.job-more-mobile').click();await sheet.waitFor();origin=sheet.locator('[data-action=favorite]');}
+   else{assert.equal(await card.locator('.job-more-mobile').isVisible(),false);await card.locator('.job-title').press('Shift+F10');await sheet.waitFor();origin=sheet.locator('[data-action=favorite]');}
    await origin.click();await assertSaved(true);assert.equal(await confirmation.count(),0,'first save needs no confirmation');await page.waitForFunction(el=>el.getAttribute('aria-pressed')==='true',await origin.elementHandle());
+   if(width<=720)assert.equal(await card.locator('.job-more-mobile').isVisible(),true);
    await show(origin);await page.screenshot({path:path.join(out,engine+'-'+width+'-'+(zh?'zh-dark':'en-light')+'-jobs-unsave-confirm.png')});
    // A second event on the origin while the native confirmation is open must
    // not cause another prompt or mutate the role.

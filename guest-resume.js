@@ -74,7 +74,7 @@
    if(details?.open){summary?.focus({preventScroll:true});return;}
   }
   // Hiding is destructive to the current view; focus its control for confirmation.
-  const block=card.querySelector('.ban'),target=intent.action==='block'?(block?.getClientRects().length?block:card.querySelector('.job-more-mobile')):card.querySelector('.job-title');
+  const block=card.querySelector('.ban'),target=intent.action==='block'?(block?.getClientRects().length?block:card.querySelector('.is-favorite .job-more-mobile')):card.querySelector('.job-title');
   (target||card.querySelector('.job-title'))?.focus({preventScroll:true});
  }
  resume();

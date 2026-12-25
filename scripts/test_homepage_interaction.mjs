@@ -1551,7 +1551,7 @@ async function reviewedJourney(browser,engine,width){
      assert.equal(await page.locator('.content-row #coPanel').count(),1);
      assert.equal(await page.locator('.njw-modal #coPanel').count(),0);
      assert.ok(await insight.isVisible());assert.equal(await insight.evaluate(n=>document.activeElement===n),true,'dismissed insight panel restores focus to the visible trigger');
-     await page.locator('.job-more-mobile').first().click();await page.locator('.job-action-sheet[open] [data-action="favorite"]').waitFor();await dismissNative(page,page.locator('.job-action-sheet[open]'),()=>page.locator('.job-sheet-close').click());
+     assert.equal(await page.locator('#jobs .job:not(.is-favorite) .job-more-mobile:visible').count(),0);await page.locator('#jobs .job-title:visible').first().press('Shift+F10');await page.locator('.job-action-sheet[open] [data-action="favorite"]').waitFor();await dismissNative(page,page.locator('.job-action-sheet[open]'),()=>page.locator('.job-sheet-close').click());
    }
    await page.locator('.njw-destinations a[href="#market"]').click();await waitScrollRest(page);
    assert.ok(await page.locator('.njw-destinations').isVisible());
