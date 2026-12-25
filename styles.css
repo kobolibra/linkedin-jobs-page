@@ -326,6 +326,6 @@ button:focus:not(:focus-visible),input:focus:not(:focus-visible),select:focus:no
   }
 }
 html{-webkit-tap-highlight-color:transparent}
-html[data-input=pointer] :focus,html [tabindex="-1"]:is(h1,h2,h3):focus{outline:none!important;box-shadow:none!important}
-html[data-input=keyboard] :is(button,summary,a,input,select,textarea,[tabindex="0"]):focus{outline:2px solid var(--focus,#334eac)!important;outline-offset:2px!important}
+html:root[data-input=pointer] :focus,html [tabindex="-1"]:is(h1,h2,h3):focus{outline:none;box-shadow:none}
+html:root[data-input=keyboard] :is(button,summary,a,input,select,textarea,[tabindex="0"]):focus{outline:2px solid var(--focus,#334eac);outline-offset:2px}
 button:active{background-color:var(--press,rgba(20,43,67,.06))}

@@ -175,7 +175,7 @@ export async function assertRegionLegend(page){
   const svg=document.querySelector('#dist .region-time-svg');
   const title=document.getElementById('distTitle');
   const plot=document.getElementById('dist');
-  const caption=title.nextElementSibling;
+  const caption=title.parentElement.querySelector('.figure-note');
   const labels=[...plot.querySelectorAll('.region-end-label')].map(n=>({
    region:n.dataset.region,
    name:n.querySelector('.region-end-name')?.textContent?.trim(),

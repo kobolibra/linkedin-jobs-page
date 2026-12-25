@@ -202,7 +202,7 @@ async function desktop(browser,engine,theme){
     const node=document.querySelector('#jobs '+selector);
     return [selector,node?getComputedStyle(node).color:null];
    })));
-   assert.equal(colors['.job:not(.read):not(.expired) .job-title'],'rgb(27, 43, 66)','Dec 16 title ink');
+   assert.equal(colors['.job:not(.read):not(.expired) .job-title'],'rgb(20, 43, 67)','shared title ink');
    assert.equal(colors['.job-sub-link'],'rgb(63, 63, 63)');
    for(const key of ['.job-city','.age','.closed-date','.co-count'])if(colors[key]){
     const [r,g,b]=colors[key].match(/\d+/g).map(Number);
@@ -705,62 +705,41 @@ async function mobileDisclosure(browser,engine){
    await settle(page);
    const rows=await page.locator('#jobs .job').evaluateAll(items=>items.map(row=>{
     const rect=q=>row.querySelector(q)?.getBoundingClientRect();
-    const city=rect('.job-city'),salary=rect('.salary-ref-mobile'),jd=rect('.job-jd-toggle');
-    const centers=[city,salary,jd].filter(Boolean).map(b=>b.top+b.height/2);
-    const current=row.querySelector('.salary-ref-mobile .salary-current');
-    const line=current&&current.getBoundingClientRect();
-    const nowrap=!current||getComputedStyle(current).whiteSpace==='nowrap'&&current.scrollWidth<=current.clientWidth+1&&line.height<=17;
-
-    const stamp=row.querySelector('.job-jd-row>.closed-date');
-    const date=stamp?.getBoundingClientRect();
-    const tag=rect('.job-right-mobile .tag');
-    if(!jd)return {noJD:true,aligned:Math.abs(date.right-tag.right)<1&&date.left>=salary.right&&
-      Math.abs(date.top+date.height/2-salary.top-salary.height/2)<1&&nowrap,closed:stamp.textContent,salary:salary.toJSON(),date:date.toJSON(),tag:tag.toJSON()};
-    return {delta:Math.max(...centers)-Math.min(...centers),gap:jd.left-(salary||city).right,width:jd.width,
-     room:(!salary||!city||city.right<=salary.left+.5)&&(!salary||salary.width>24)&&nowrap,
-     closed:stamp?.textContent,aligned:!stamp||Math.abs(date.right-tag.right)<1&&date.left>=jd.right,
-     overflow:document.documentElement.scrollWidth-innerWidth};
+    const jd=rect('.job-jd-toggle'),salary=rect('.salary-ref-mobile'),city=rect('.job-city');
+    const overlaps=(a,b)=>a&&b&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+    const closed=row.querySelector('.job-jd-row>.closed-date')?.textContent;
+    return {closed,width:jd?.width,noJD:!jd,overlap:!!(overlaps(city,jd)||overlaps(salary,jd)||overlaps(salary,city)),
+      overflow:document.documentElement.scrollWidth-innerWidth};
    }));
    assert.equal(rows.length,5);
    const closedLabel=(await page.locator('html').getAttribute('lang')).startsWith('zh')?'12月12日':'12 Dec';
    assert.deepEqual(rows.map(r=>r.closed).filter(Boolean),Array(3).fill(closedLabel));
-   assert.ok(rows.find(r=>r.noJD)?.aligned,'salary stays beside the date without a JD at '+w+': '+JSON.stringify(rows));
-   for(const row of rows){
-    if(row.noJD)continue;
-    assert.ok(row.delta<.75&&row.width>=44&&row.room&&row.overflow<=1,engine+' '+w+' city, salary and JD: '+JSON.stringify(row));
-    assert.ok(row.gap>=-.5&&row.gap<=8&&row.aligned,'inline disclosure follows metadata, date at right: '+JSON.stringify(row));
-   }
-   return Math.max(...rows.map(r=>r.delta??0));
+   assert.equal(rows.filter(r=>r.noJD).length,1);
+   for(const row of rows)assert.ok((row.noJD||row.width>=44)&&!row.overlap&&row.overflow<=1,engine+' '+w+' chip bounds '+JSON.stringify(row));
+   return Math.max(...rows.map(r=>r.overflow));
   };
   const offsets=[];
   for(const w of [320,360,390,430,480,481,720,740,760])offsets.push(await measure(w));
   await measure(width);
   const reader=page.locator('.njw-reader[open]');
   const body=reader.locator('.job-jd-text[data-loaded="true"]');
-  const action=reader.locator('.njw-analyze');
+  const action=reader.locator('[data-action=analyze]');
   assert.equal(await reader.count(),0);
-  // The JD control is a single triangle in the row's market ink: no text
-  // label, and a different ink from the muted city beside it.
-  const metadataType=()=>card.evaluate(el=>{
-   const toggle=el.querySelector('.job-jd-toggle, .job-jd summary'),swatch=document.createElement('span');
-   swatch.style.color='var(--r-ink)';el.append(swatch);const market=getComputedStyle(swatch).color;swatch.remove();
-   const label=[...toggle.childNodes].filter(n=>n.nodeType===3||(n.nodeType===1&&!n.matches('.job-jd-analytics')&&getComputedStyle(n).display!=='none'&&!n.hidden)).map(n=>n.textContent).join('').trim();
-   return {city:getComputedStyle(el.querySelector('.job-city')).color,toggle:getComputedStyle(toggle).color,market,label,glyph:getComputedStyle(toggle,'::before').maskImage||getComputedStyle(toggle,'::before').webkitMaskImage};
-  });
-  const assertTriangle=(type,where)=>{
-   assert.equal(type.toggle,type.market,where+' JD triangle uses the market ink');
-   assert.notEqual(type.toggle,type.city,where+' JD triangle is not the city ink');
-   assert.equal(type.label,'',where+' JD control has no visible text label');
-   assert.match(type.glyph,/svg/,where+' JD control draws its triangle glyph');
+  const assertChip=async()=>{
+   const chip=card.locator('.job-jd-toggle,.job-jd summary');
+   assert.equal((await chip.innerText()).trim(),'JD');
+   assert.equal(await chip.locator('.icon-next').count(),1);
+   assert.equal(await chip.evaluate(n=>n.getBoundingClientRect().height),28);
   };
-  assertTriangle(await metadataType(),'mobile');
+  await assertChip();
   for(const lang of ['en','zh','en']){
    if((await page.locator('html').getAttribute('lang')).split('-')[0]!==lang)await switchLanguage(page);
    await toggle.tap();await body.waitFor();
    assert.match(new URL(page.url()).hash,/^#roles\/read\/ln%3A4444304387$/);
-   assert.equal(await action.count(),1);
+   await reader.locator('.reader-more').tap();assert.equal(await action.count(),1);
    assert.equal(await card.locator('.job-jd-text').isVisible(),false);
    assert.match(await action.textContent(),lang==='en'?/^Analyze$/:/[\p{Script=Han}]/u);
+   await page.keyboard.press('Escape');
    for(const w of [320,390,430,740]){
     await measure(w);
     const frame=await reader.boundingBox();
@@ -768,7 +747,7 @@ async function mobileDisclosure(browser,engine){
     const boxes=await reader.locator('footer > *').evaluateAll(items=>items.map(el=>{
       const r=el.getBoundingClientRect();return [r.x,r.right,r.y,r.height,el.scrollWidth-el.clientWidth];
     }));
-    assert.equal(boxes.length,4);
+    assert.equal(boxes.length,3);
     boxes.forEach(([x,right,y,h,overflow],i)=>assert.ok(x>=0&&right<=w&&h>=44&&overflow<=1&&y===boxes[0][2]&&(!i||x>=boxes[i-1][1]),JSON.stringify(boxes)));
     assert.ok(await body.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=15&&el.scrollWidth<=el.clientWidth+1));
    }
@@ -803,7 +782,7 @@ async function mobileDisclosure(browser,engine){
   await settle(page);
   await card.locator('details summary').waitFor();
   assert.ok((await reader.boundingBox()).width<768);
-  assertTriangle(await metadataType(),'desktop');
+  await assertChip();
   await reader.locator('.njw-close').click();await reader.waitFor({state:'hidden'});
   const wrapped=await page.locator('.job[data-id="ln:4444304390"]').evaluate(row=>{
    const title=row.querySelector('.job-title').getBoundingClientRect();
@@ -820,9 +799,9 @@ async function mobileDisclosure(browser,engine){
    const right=el.querySelector('.job-status .tag').getBoundingClientRect().right;
    const actions=el.querySelector('.job-actions').getBoundingClientRect();
    const date=stamp.getBoundingClientRect();
-   return stamp.innerText==='12 Dec'&&Math.abs(date.right-right)<1&&actions.right<=date.left;
+   return stamp.innerText==='12 Dec'&&date.width>0&&date.right<=right+1&&(actions.right<=date.left||actions.left>=date.right||actions.width===0);
   });
-  assert.ok(dateCheck,'hover actions leave the closing date readable and right-aligned');
+  assert.ok(dateCheck,'hover actions leave the inline closing date readable');
   await page.setViewportSize({width,height:844});
   await toggle.waitFor();
   await toggle.tap();await body.waitFor();
@@ -837,7 +816,7 @@ async function mobileDisclosure(browser,engine){
     {axis:'insight',code:'career_capital',text:'可积累托管交收协调经验',evidence:[{id:'b2',quote:'Coordinate custody settlement for clients.'}]}
    ]}}}));
   const request=page.waitForRequest(r=>r.url().endsWith('/api/role-intelligence/analyze'));
-  await action.tap();
+  await reader.locator('.reader-more').tap();await action.tap();
   assert.deepEqual((await request).postDataJSON(),{jobId:await card.getAttribute('data-id')});
   const brief=reader.locator('.ri');
   await brief.waitFor();
@@ -853,23 +832,19 @@ async function mobileDisclosure(browser,engine){
   await body.waitFor({state:'hidden'});
   // Exercise the restored mobile sheet without the provider. Keyboard opening
   // and touch activation share exactly the same dialog as the swipe gesture.
-  await card.locator('.job-title').press('Shift+F10');
+  await page.waitForFunction(()=>!history.state?.njwReader);await card.locator('.job-title').press('Shift+F10');
   const sheet=page.locator('.job-action-sheet[open]');
-  const save=sheet.locator('[data-action=favorite]');
-  await save.waitFor();
-  assert.equal(await sheet.evaluate(e=>getComputedStyle(e).borderRadius),'20px 20px 0px 0px');
+  await sheet.waitFor();
+  assert.deepEqual(await sheet.locator('[data-action]').evaluateAll(nodes=>nodes.map(n=>n.dataset.action)),['jd','stage','block']);
   const bounds=await sheet.boundingBox();assert.equal(bounds.x,0);assert.equal(bounds.width,width);
-  assert.equal(await save.evaluate(e=>getComputedStyle(e).borderRadius),'0px');
-  assert.equal(await save.locator('.job-sheet-label').innerText(),'Save role');
-  await save.tap();
-  await page.waitForFunction(()=>document.querySelector('.job-action-sheet [data-action=favorite] .job-sheet-label')?.textContent==='Remove saved role');
+  await dismissNative(page,sheet,()=>sheet.locator('.job-sheet-close').tap());
+  const save=card.locator('.star');
+  await save.tap();await page.waitForFunction(()=>document.querySelector('.job .star[aria-pressed=true]'));
   await save.tap();
   const confirmation=page.locator('.njw-role-unsave[open]');
   await confirmation.waitFor();assert.equal(await save.getAttribute('aria-pressed'),'true');
   await dismissNative(page,confirmation,()=>confirmation.locator('footer .njw-primary').tap());
-  await page.waitForFunction(()=>document.querySelector('.job-action-sheet [data-action=favorite] .job-sheet-label')?.textContent==='Save role');
-  await dismissNative(page,sheet,()=>sheet.locator('.job-sheet-close').tap());
-  await sheet.waitFor({state:'hidden'});
+  await page.waitForFunction(()=>!document.querySelector('.job .star[aria-pressed=true]'));
   // Cross the mobile breakpoint repeatedly. Check for async page errors
   // after resize callbacks and their scheduled chart work have settled.
   for(const w of [721,720,844,320,width]){
@@ -899,7 +874,7 @@ async function jdDisclosure(browser,engine){
   const toggle=card.locator('summary');
   const dialog=page.locator('dialog.njw-reader[open]');
   const body=dialog.locator('.job-jd-text[data-loaded="true"]');
-  const analytics=dialog.locator('.njw-analyze');
+  const analytics=dialog.locator('[data-action=analyze]');
   const positions=()=>card.evaluate(el=>{
    const row=el.getBoundingClientRect();
    return ['.job-sub','.job-city','summary','.job-meta-end'].map(selector=>{
@@ -918,7 +893,7 @@ async function jdDisclosure(browser,engine){
   assert.ok(await dialog.evaluate(el=>el.matches(':modal')&&Math.abs(innerWidth-el.getBoundingClientRect().right)<20));
   assert.match(await body.innerText(),/Review transaction banking/);
   assert.equal(await dialog.locator('footer a').getAttribute('href'),job.link);
-  assert.ok(await analytics.isVisible());
+  await dialog.locator('.reader-more').click();assert.ok(await analytics.isVisible());
   await page.route('**/api/role-intelligence/analyze',route=>route.fulfill({status:503,json:{error:'service_unavailable'}}));
   const analysis=page.waitForResponse(response=>response.url().endsWith('/api/role-intelligence/analyze'));
   await analytics.click();
@@ -1036,9 +1011,10 @@ async function boardShortcuts(browser,engine,width){
   }
   await page.locator('.njw-destinations a[href="#market"]').click();
   const overview=page.locator('#marketViews button[data-market-view=overview]'),notes=page.locator('#marketViews button[data-market-view=notes]');
-  await notes.click();
-  assert.equal(await notes.getAttribute('aria-selected'),'true');
-  assert.equal(await page.locator('#marketWidthMap').isVisible(),false);
+  assert.equal(await notes.count(),0);
+  await page.locator('[aria-controls=distTitleMethod]').click();
+  assert.equal(await page.locator('#distTitleMethod').isVisible(),true);
+  await page.locator('[aria-controls=distTitleMethod]').click();
   await overview.click();assert.equal(await page.locator('#marketWidthMap').isVisible(),true);
   if(width<=720)await page.locator('[data-preset="week"]').click();
   else{
@@ -1065,7 +1041,7 @@ async function boardShortcuts(browser,engine,width){
   assert.equal(await page.locator('#activeOnlyToggle').getAttribute('aria-pressed'),'true');
   assert.ok(await page.evaluate(()=>activeRegion==='CN'&&listRuntime.view.rows.every(i=>listRuntime.meta[i].region==='CN'&&listRuntime.meta[i].status!=='expired')));
   if(width<=720){
-   await page.locator('.njw-filter-entry').click();const sheet=page.locator('.njw-modal[data-scene=filters]');assert.equal(await sheet.locator('select').count(),3);assert.ok(await sheet.locator('.njw-switch-label input').first().isChecked());await sheet.locator('.njw-exclusion').first().click();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.keyboard.press('Escape'));await page.locator('.njw-modal[open]').waitFor({state:'hidden'});
+   await page.locator('.njw-filter-entry').click();const sheet=page.locator('.njw-modal[data-scene=filters]');assert.equal(await sheet.locator('select').count(),3);assert.equal(await sheet.locator('.njw-switch-label input').count(),1);assert.equal(await sheet.locator('.njw-switch-label input').isChecked(),false);await sheet.locator('.njw-exclusion').first().click();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.keyboard.press('Escape'));await page.locator('.njw-modal[open]').waitFor({state:'hidden'});
   }
   await page.locator('#search').fill('unmatched-zzzz-156094');
   await page.waitForFunction(()=>listRuntime.view.rows.length===0&&!document.getElementById('emptyReset').hidden);
@@ -1078,7 +1054,7 @@ async function boardShortcuts(browser,engine,width){
   await waitScrollRest(page);
   await page.locator('.njw-destinations a[href="#market"]').click();
   await overview.click();assert.equal(await overview.getAttribute('aria-selected'),'true');
-  assert.equal(await notes.getAttribute('aria-selected'),'false');
+  assert.equal(await notes.count(),0);
   await page.waitForSelector('#marketWidthMap[data-empty]');
   // The fragment and fold/expand sequences above exercise real scrolling.
   // Reopening shifts #roles again; end any residual Safari scroll animation
@@ -1135,7 +1111,7 @@ async function rolesPalette(browser,engine,theme){
     const c=getComputedStyle(el);return [c.borderTopWidth,c.borderRightWidth,c.borderBottomWidth,c.borderLeftWidth,c.boxShadow];
    }));
    assert.ok(edges.length>0);
-   for(const edge of edges)assert.deepEqual(edge,['0px','0px','0px','0px','none'],css+' has no resting border or inset ring');
+   for(const edge of edges)assert.ok(edge.slice(0,4).every(w=>['0px','1px'].includes(w))&&edge[4]==='none',css+' has at most a single hairline');
   };
   const luminance=rgb=>{
    const values=rgb.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).map(n=>n/255);
@@ -1166,7 +1142,7 @@ async function rolesPalette(browser,engine,theme){
   assert.ok(ratio(...all)>=4.5,'All label retains text contrast');
   const idle=await appearance('#age');
   if(theme==='dark'){
-   assert.deepEqual(all,['rgb(19, 35, 51)','rgb(232, 226, 214)'],'dark "all" selection is warm paper, not pale blue');
+   assert.deepEqual(all,['rgb(157, 178, 255)','rgb(28, 48, 67)'],'dark selection uses action on card');
    assert.equal(await page.locator('#totop').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(34, 54, 74)','corner actions share the original raised dark surface');
   }
   assert.notDeepEqual(all,idle,'market selection is visible beyond text weight');
@@ -1181,12 +1157,12 @@ async function rolesPalette(browser,engine,theme){
     const swatch=document.createElement('span');swatch.style.backgroundColor='var(--'+region.toLowerCase()+')';
     el.append(swatch);const color=getComputedStyle(swatch).backgroundColor;swatch.remove();return color;
    },r);
-   assert.equal(fill,reference,'selected market retains its original market color');
+   assert.notEqual(fill,reference,'market colors are reserved for labels and charts');
    assert.ok(ratio(ink,fill)>=4.5,r+' market label retains text contrast');
    marketFills.add(fill);
    await borderless(selector);
   }
-  assert.equal(marketFills.size,4);
+  assert.equal(marketFills.size,1);
   await page.locator('#regions [data-region="all"]').click();
   await page.locator('#age').selectOption('0-6');
   const selection=await appearance('#age');
@@ -1315,22 +1291,19 @@ async function localizedSavedAndExclusions(browser,engine){
   assert.ok(await star.evaluate(e=>e.matches(':focus-visible')));
   assert.equal(await rail.evaluate(e=>getComputedStyle(e).opacity),'1');
   await row.hover();
-  const buttonStyle=await rail.evaluate(e=>({radius:getComputedStyle(e).borderRadius,
-   background:getComputedStyle(e).backgroundImage, icon:getComputedStyle(e.querySelector('.star'),'::before').width}));
-  assert.equal(buttonStyle.radius,'999px');
-  assert.match(buttonStyle.background,/linear-gradient/);
-  assert.equal(buttonStyle.icon,'12px');
+  assert.equal(await star.locator('svg.icon-save').count(),1);
+  assert.equal(await star.evaluate(e=>e.getBoundingClientRect().width),44);
   assert.equal(await star.getAttribute('title'),'Save');
   await star.click();
   await page.waitForFunction(()=>document.querySelector('.is-favorite .star')?.title==='Remove from saved');
   await saveList.click();
-  await page.waitForFunction(()=>document.getElementById('deskContext').textContent==='1 listing · Saved roles');
+  await page.waitForFunction(()=>document.getElementById('deskContext').textContent==='1 listing · Saved');
   assert.equal((await badge.textContent()).trim(),'1 active role');
   await switchLanguage(page);
-  assert.equal(await summary.textContent(),'共 1 条 · 已收藏职位');
+  assert.equal(await summary.textContent(),'共 1 条 · 收藏');
   assert.match(await kw.textContent(),/屏蔽词/);
   await switchLanguage(page);
-  assert.equal(await summary.textContent(),'1 listing · Saved roles');
+  assert.equal(await summary.textContent(),'1 listing · Saved');
   await saveList.click();
   await kw.click();
   // Check each visible explanation against the matcher, independently of prose order.

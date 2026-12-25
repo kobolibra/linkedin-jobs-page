@@ -1,6 +1,7 @@
 import {writeFileSync,cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync} from 'node:fs';
 import {relative, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {recentJobs} from './recent_jobs.mjs';
 import {buildGuestPreview} from './guest_preview.mjs';
 
 // Only browser assets belong in the Worker static asset bundle.
@@ -26,7 +27,7 @@ const secrets = [
 ];
 
 export function isPublicAsset(path) {
-  if (path==='porcelain.css'||roots.has(path) || optional.has(path)) return true;
+  if (/^recent-(all|CN|HK|SG)\.json$/.test(path)||path==='porcelain.css'||roots.has(path) || optional.has(path)) return true;
   if (path.includes('\\') || path.split('/').some(p => !p || p.startsWith('.'))) return false;
   return /^jd-parts\/[a-f0-9]{2}\.json$/.test(path)
     || /^(?:assets|avatars)\/[^\s]+\.(?:webp|svg|png|jpe?g|gif|avif|ico|woff2?|ttf|otf)$/i.test(path);
@@ -170,6 +171,14 @@ export function buildPublicAssets(source = '.', destination = 'public-assets') {
   // A complete but stale tracked set of 256 shards is not proof of identity.
   // Always derive the private per-role output from this same checkout's source.
   buildJdShards(canonicalDetails,resolve(output,'jd-parts'));
+  const index=JSON.parse(readFileSync(resolve(output,'jobs-index.json'),'utf8'));
+  if(index.updatedAt&&index.dataVersion){
+    for(const region of ['all','CN','HK','SG']){
+      const jobs=recentJobs(index,region);
+      writeFileSync(resolve(output,'recent-'+region+'.json'),JSON.stringify({dataVersion:index.dataVersion,jobs}));
+    }
+    writeFileSync(resolve(output,'jobs-version.json'),JSON.stringify({dataVersion:index.dataVersion,recent:true}));
+  }
   const page=resolve(output,'index.html');
   const sources=[];
   const html=readFileSync(page,'utf8').replace(/<link rel="stylesheet" href="\/?([\w-]+\.css)[^"]*" \/>/g,(_,name)=>{

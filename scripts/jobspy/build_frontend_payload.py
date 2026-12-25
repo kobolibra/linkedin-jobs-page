@@ -101,6 +101,8 @@ def build(source: Path, index_out: Path, details_out: Path, boilerplate_out: Pat
                 item["pushTime"] = item.get("pushTime") or listing_date
                 item["postingLastDate"] = item.get("postingLastDate") or listing_date
             item["firstSeen"] = role_date
+        if job.get("jobspyRepost") is True:
+            item["repost"] = True
         if job.get("crossIdRepost"):
             item["repost"] = True
             if job.get("pushTime"):

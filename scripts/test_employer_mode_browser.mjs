@@ -83,7 +83,7 @@ try{
   await page.evaluate(async()=>{window.scrollTo({top:0,left:0,behavior:'instant'});await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
   const initialFetches=indexRequests;
   const initialHeader=await page.evaluate(()=>{window.__modeQA={header:document.getElementById('headerTools'),theme:document.getElementById('themeToggle'),account:document.getElementById('headerAccount').firstElementChild,select:document.getElementById('employerMode')};const rect=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height];};return [...document.getElementById('headerTools').children].map(rect);});
-  let navigations=0;page.on('framenavigated',frame=>{if(frame===page.mainFrame())navigations++;});
+  let navigations=0;page.on('request',req=>{if(req.isNavigationRequest()&&req.frame()===page.mainFrame())navigations++;});
   const assertBorderless=async (phase,requireFocus=false)=>{
    const style=await page.locator('#employerMode').evaluate(el=>{
     const c=getComputedStyle(el);
@@ -181,7 +181,7 @@ try{
    const menu=page.locator('.njw-site-menu'),summary=menu.locator('summary');
    async function openMenu(){await summary.click();assert.equal(await menu.evaluate(e=>e.open),true);}
    await openMenu();
-   for(const label of ['About','Public feedback',isGuest?'Sign in':'Account & settings','简体中文','Switch theme'])
+   for(const label of ['About','Data notes','Privacy','Feedback',isGuest?'Sign in':'Account & settings','简体中文','Switch theme'])
     assert.ok(await menu.getByText(label,{exact:true}).isVisible(),label);
    const locale=await page.locator('html').getAttribute('lang');
    await menu.getByRole('button',{name:'简体中文',exact:true}).click();
@@ -196,11 +196,8 @@ try{
     await openMenu();await menu.getByRole('button',{name:'Account & settings',exact:true}).click();
     const panel=page.locator('dialog.njw-settings-sheet[open]');assert.ok(await panel.isVisible(),'member settings dialog opens from actual phone menu');
     const prefsLang=panel.getByRole('button',{name:/Language/}),prefsTheme=panel.getByRole('button',{name:/Theme/});
-    assert.ok(await prefsLang.isVisible()&&await prefsTheme.isVisible(),'both controls are reachable inside the member sheet');
-    await prefsLang.click();await page.waitForFunction(l=>document.documentElement.lang!==l,locale);
-    await panel.getByRole('button',{name:/语言/}).click();await page.waitForFunction(l=>document.documentElement.lang===l,locale);
-    await prefsTheme.click();await page.waitForFunction(t=>document.documentElement.dataset.theme!==t,theme);
-    await prefsTheme.click();await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+    assert.equal(await prefsLang.count()+await prefsTheme.count(),0,'Display controls live exclusively in the menu');
+    assert.ok(await panel.getByRole('button',{name:/Sync now/}).isVisible());
     const bounds=await panel.boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+1&&bounds.y>=0&&bounds.y<900,'account panel stays on screen');
     await page.keyboard.press('Escape');
    }

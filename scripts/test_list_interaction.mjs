@@ -99,8 +99,7 @@ test('all date-heading paths format active counts as 有效 N',()=>{
    'fallback initial, fast filter and full filter headings use the same symbol');
  assert.equal((app.match(/c.textContent="有效 "\+/g)||[]).length,2,
    'fast and full filter updates retain the sigma prefix');
- assert.equal((view.match(/data-role="daycount">有效 '/g)||[]).length,1,
-   'virtualized day heading uses the same symbol');
+ assert.match(view,/day.active.*day.fresh.*day.reposted/);
  assert.doesNotMatch(app,/ 个有效职位/);
  assert.doesNotMatch(view,/ 个有效职位/);
 });

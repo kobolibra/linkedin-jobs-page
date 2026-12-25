@@ -18,7 +18,7 @@ function setup(){
 test('one shared full-height rail follows rows; moving inside a row does no extra measurement',()=>{
  const h=setup(),a=h.row(150,80),b=h.row(230,116,'#b07c22');h.over(a);h.flush();
  assert.equal(h.created.length,1);const rail=h.created[0];assert.equal(rail.style.height,'80px');assert.equal(rail.style.transform,'translate3d(0,50px,0)');assert.equal(rail['aria-hidden'],'true');
- h.over(a);h.flush();assert.equal(a.reads,1);h.over(b);h.flush();assert.equal(h.created.length,1);assert.equal(rail.style.height,'116px');assert.equal(rail.style.transform,'translate3d(0,130px,0)');assert.equal(rail.style.color,'#b07c22');assert.ok(rail.classList.contains('is-visible'));assert.equal(h.hostReads,2);
+ h.over(a);h.flush();assert.equal(a.reads,1);h.over(b);h.flush();assert.equal(h.created.length,1);assert.equal(rail.style.height,'116px');assert.equal(rail.style.transform,'translate3d(0,130px,0)');assert.equal(rail.style.color,'var(--muted)');assert.ok(rail.classList.contains('is-visible'));assert.equal(h.hostReads,2);
 });
 test('rapid switching batches only the last row and never scans offscreen jobs',()=>{
  const h=setup(),a=h.row(150,80),b=h.row(300,90);h.over(a);h.over(b);h.flush();assert.equal(a.reads,0);assert.equal(b.reads,1);assert.equal(h.created.length,1);

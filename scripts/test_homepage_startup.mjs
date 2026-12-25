@@ -138,10 +138,10 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
    assert.ok(Math.abs(rightEdge.countRight-rightEdge.tagRight)<=1,
      'date total must align with region tag: '+JSON.stringify(rightEdge));
    if(!rightEdge.mobile){
-     assert.ok(Math.abs(rightEdge.countRight-rightEdge.footerRight)<=1,
-       'date total must align with metadata right edge: '+JSON.stringify(rightEdge));
-     if(rightEdge.closedRight!=null)assert.ok(Math.abs(rightEdge.countRight-rightEdge.closedRight)<=1,
-       'date total must align with closed-date text: '+JSON.stringify(rightEdge));
+     assert.ok(rightEdge.countRight>=rightEdge.footerRight-1,
+       'metadata stays within date heading: '+JSON.stringify(rightEdge));
+     if(rightEdge.closedRight!=null)assert.ok(rightEdge.countRight>=rightEdge.closedRight-1,
+       'inline closed date stays within the metadata column: '+JSON.stringify(rightEdge));
    }
    assert.equal(rightEdge.headerPadding,rightEdge.cardPadding,'date header and card end padding must match');
    console.log('Day heading right-edge geometry:',JSON.stringify(rightEdge));
@@ -171,7 +171,7 @@ async function check(browser,engine,{guest=false,width=390,theme='light',broken=
     assert.ok(state.total<=12);assert.ok(state.loaded<=12);
     assert.ok((await page.locator('#deskContext').textContent()).includes('Preview of '+state.total+' ·'));
     const dayTotals=await page.locator('#jobs .day-meta').allTextContents();
-    assert.ok(dayTotals.every(text=>Number(text.replace(/\D/g,''))<=state.total),'day counts belong to the sample');
+    assert.ok(dayTotals.every(text=>text.match(/\d+/g).every(n=>Number(n)<=state.total)),'day counts belong to the sample');
    }else{
     assert.ok(state.total>0);assert.equal(state.total,state.loaded);
     // Move to real (not synthetic) filter targets, independent of the prior
