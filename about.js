@@ -100,3 +100,13 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, {once:true});
   else ready();
 })();
+
+fetch('/auth/session',{cache:'no-store',credentials:'same-origin'})
+  .then(r=>r.ok?r.json():null).then(session=>{
+    const link=document.querySelector('.reader-sign-in');
+    if(!link||!session?.user)return;
+    link.href='/#my-jobs';
+    link.textContent=Array.from(session.user.name||'Account')[0];
+    link.title=session.user.name;
+    link.ariaLabel=document.documentElement.lang.startsWith('zh')?'我的求职':'My Jobs';
+  }).catch(()=>{});

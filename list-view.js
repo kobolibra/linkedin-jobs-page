@@ -158,10 +158,22 @@
     const closed=job.jobStatus==='expired',identity=id(job),href=link(job.link),chinese=zh();
     const li=document.createElement('li');li.className='job-history-item'+(closed?' is-closed':'');li.dataset.historyId=identity;
     if(current&&identity===current)li.setAttribute('aria-current','true');
-    const posted=job.pushTime||job.firstSeen,closedLabel=closureLabel();
+    const posted=job.firstSeen||job.pushTime,closedLabel=closureLabel();
     const postedAttr=Number.isFinite(Date.parse(posted))?' datetime="'+escape(posted)+'"':'';
     const closedDate=closed&&job.expiredAt&&Number.isFinite(Date.parse(job.expiredAt))?'<time class="job-history-closed-date" datetime="'+escape(job.expiredAt)+'" data-source-language="1" title="'+closedLabel+'" aria-label="'+closedLabel+': '+escape(date(job.expiredAt))+'">'+escape(date(job.expiredAt))+'</time>':'';
     li.innerHTML='<time class="job-history-date"'+postedAttr+' data-source-language="1">'+escape(date(posted))+'</time><span class="job-history-role">'+escape(job.title)+'</span><div class="job-history-status"><span class="job-history-state'+(closed?' is-closed':'')+'">'+(closed?(chinese?'已关闭':'Closed'):(chinese?'有效':'Active'))+'</span>'+closedDate+'</div><a class="job-history-link" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+(chinese?'原帖 ↗':'Original post ↗')+'</a>';
+    const role=li.querySelector('.job-history-role');
+    role.textContent=(identity===current?(chinese?'当前 · ':'Current · '):'')+'#'+identity.slice(-6);
+    li.querySelector('.job-history-date').before(chinese?'首次收录 ':'First seen ');
+    const dates=document.createElement('div');
+    dates.className='listing-dates';
+    dates.append(li.firstChild,li.firstChild.nextSibling);
+    if(job.repost&&job.lastRepostedAt){
+      const last=document.createElement('div');
+      last.textContent=(chinese?'最近重发 ':'Last repost ')+date(job.lastRepostedAt);
+      dates.append(last);
+    }
+    li.prepend(dates);
     ol.append(li);
    }
    return ol;

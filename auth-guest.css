@@ -13,3 +13,4 @@
 @media(prefers-reduced-motion:reduce){.auth-guest-access,.auth-guest-access svg,.auth-guest-sign{transition:none}}
 
 }
+.auth-guest-access{box-sizing:border-box;max-width:100%}

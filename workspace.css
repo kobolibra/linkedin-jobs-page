@@ -1027,10 +1027,10 @@ html[data-theme=dark] .njw-modal.njw-reader{--h-ink:#f3efe7;--h-accent:#bad6eb}
 .njw-example-rules dd{margin:0}
 .njw-firm-weekly .njw-firm-caption{font-variant-numeric:tabular-nums;letter-spacing:.035em}
 .njw-alert-options label:has(input:disabled){color:var(--h-muted)}
-:is(.job-history-item,.njw-personal-history li)[aria-current=true],#my-jobs .njw-saved-info .njw-stage,.application-editor.is-modal .ap-stage-note{
+#my-jobs .njw-saved-info .njw-stage,.application-editor.is-modal .ap-stage-note{
  background:color-mix(in srgb,var(--h-market-porcelain-data) 9%,var(--surface));color:var(--h-accent);border-radius:6px
 }
-:is(.job-history-item,.njw-personal-history li)[aria-current=true]{box-shadow:-3px 0 var(--h-accent);padding-inline:9px}
+.job-history-item[aria-current=true] .job-history-role{font-weight:700;color:var(--h-accent)}
 .application-editor.is-modal .ap-stage-note{padding:9px 12px;border:0}
 #my-jobs .njw-saved-info .njw-stage{padding-inline:9px}
 #my-jobs .njw-stage-bars>div{grid-template-columns:minmax(84px,1fr) minmax(32px,1.35fr) auto;gap:9px}
@@ -1090,3 +1090,11 @@ html[data-theme=dark] .njw-modal.njw-reader{--h-ink:#f3efe7;--h-accent:#bad6eb}
 @media(min-width:371px){.njw-result-total:before{content:"· ";}}
 .njw-reader .njw-analyze:disabled{opacity:.6;cursor:progress}
 body:has(.njw-company-line) #coPanel .njw-firm-recent b{color:inherit}
+
+.ap-stage-note{display:flex;justify-content:space-between;gap:10px}
+.ap-saved:empty{display:none}
+.njw-modal select,select.ctrl{
+ appearance:none;min-height:44px;border:1px solid var(--line);border-radius:8px;padding-inline:12px 32px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='20' fill='none' stroke='%23758091' stroke-width='1.75'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+ background-position:right 8px center;background-repeat:no-repeat
+}

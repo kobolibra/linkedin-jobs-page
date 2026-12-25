@@ -78,7 +78,7 @@
       toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-controls','njw-dialog');
     }else if(body?.id)toggle.setAttribute('aria-controls',body.id);
     toggle.setAttribute('aria-expanded',String(open));
-    toggle.setAttribute('aria-label',open?'收起职位描述':'展开职位描述');
+    toggle.setAttribute('aria-label',document.documentElement.lang.startsWith('zh')?'查看职位描述':'Read job description');
     // Move the original action with its busy/cache state across breakpoints.
     const analytics=details.querySelector('.job-jd-analytics');
     disclosures.set(article,{details,toggle,body,analytics});
@@ -97,7 +97,7 @@
     toggle.setAttribute('aria-expanded',open?'false':'true');
     const analytics=toggle.parentElement.querySelector('.job-jd-analytics');
     if(analytics)analytics.hidden=open;
-    toggle.setAttribute('aria-label',open?'展开职位描述':'收起职位描述');
+    toggle.setAttribute('aria-label',document.documentElement.lang.startsWith('zh')?'查看职位描述':'Read job description');
   });
 
   mobile?.addEventListener('change',()=>host.querySelectorAll('.job').forEach(upgradeJd));
