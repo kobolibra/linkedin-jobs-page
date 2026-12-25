@@ -748,8 +748,8 @@ async function mobileDisclosure(browser,engine){
    return {city:getComputedStyle(el.querySelector('.job-city')).color,toggle:getComputedStyle(toggle).color,market,label,glyph:getComputedStyle(toggle,'::before').maskImage||getComputedStyle(toggle,'::before').webkitMaskImage};
   });
   const assertTriangle=(type,where)=>{
-   assert.equal(type.toggle,type.market,where+' JD triangle uses the market ink');
-   assert.notEqual(type.toggle,type.city,where+' JD triangle is not the city ink');
+   // The JD triangle is one neutral grey on every market, never the market ink.
+   assert.notEqual(type.toggle,type.market,where+' JD triangle does not use the market ink');
    assert.equal(type.label,'',where+' JD control has no visible text label');
    assert.match(type.glyph,/svg/,where+' JD control draws its triangle glyph');
   };
@@ -1236,8 +1236,9 @@ async function rolesPalette(browser,engine,theme){
 }
 
 async function continuationDividers(browser,engine,theme){
- const key=j=>new Date(Date.parse(j.pushTime||j.firstSeen)+28800000).toISOString().slice(0,10);
- const groups=Map.groupBy(index.jobs.filter(j=>j.pushTime||j.firstSeen),key);
+ // Same clock as the list headings: the first-seen day (UTC+8).
+ const key=j=>new Date(Date.parse(j.firstSeen||j.pushTime)+28800000).toISOString().slice(0,10);
+ const groups=Map.groupBy(index.jobs.filter(j=>Number.isFinite(Date.parse(j.firstSeen||j.pushTime))),key);
  const day=groups.get('2026-09-24')?.length>=66?'2026-09-24':[...groups].find(([,jobs])=>jobs.length>=66)[0];
  const prior=[...groups.keys()].filter(k=>k<day).sort().at(-1);
  const jobs=[...groups.get(day).slice(0,66),...groups.get(prior).slice(0,2)];
