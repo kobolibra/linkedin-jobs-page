@@ -219,7 +219,6 @@
  function openPersonal(){if(!prefs){if(window.AuthGuest?.openMyJobs)AuthGuest.openMyJobs();else $('.auth-guest-sign')?.click();return;}route('my-jobs');window.dispatchEvent(new Event('njw-open-my-jobs'));}
  window.NJWRoute={show:route};window.addEventListener('njw-route',e=>route(e.detail?.route));window.addEventListener('njw-open-my-jobs',()=>{if(prefs)route('my-jobs');});
  for(const [b,k] of [[market,'market'],[roles,'roles']])b.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();route(k)};
- let savedReaderBack=false;
  function hashRoute(){
    const hash=location.hash.slice(1);
    if(prefs&&readerRoute()){
@@ -228,7 +227,16 @@
      if(typeof renderReady!=='undefined'&&renderReady)requestAnimationFrame(resumeReader);
      return;
    }
-   if(hash==='my-jobs'&&document.body.dataset.njwRoute==='my-jobs'&&(savedReaderBack||(modal.open&&modal.dataset.savedReader==='true')))return;if(hash==='my-jobs'){if(prefs&&!(typeof renderReady!=='undefined'&&renderReady)){route('my-jobs',false);return;}if(!prefs&&!$('.auth-guest-sign'))return;openPersonal();}else route(hash,false);}
+   if(hash==='my-jobs'){
+     // popstate and hashchange may straddle a paint. Returning to the mounted
+     // workspace is not a new visit: rebuilding it detaches the focused JD
+     // and resets its scroll. A cold #my-jobs still mounts after data is ready.
+     if(prefs&&document.body.dataset.njwRoute==='my-jobs'&&$('#my-jobs[data-tab]'))return;
+     if(prefs&&!(typeof renderReady!=='undefined'&&renderReady)){route('my-jobs',false);return;}
+     if(!prefs&&!$('.auth-guest-sign'))return;
+     openPersonal();
+   }else route(hash,false);
+ }
  hashRoute();addEventListener('hashchange',hashRoute);addEventListener('popstate',hashRoute);
  if(location.hash==='#my-jobs')addEventListener('employermodescoped',()=>{if(location.hash==='#my-jobs')setTimeout(hashRoute,0)},{once:true});
  if(!prefs){
@@ -1121,8 +1129,7 @@
        history.scrollRestoration='auto';
      };
      if(history.state?.njwReader){
-       if(savedOrigin)savedReaderBack=true;
-       addEventListener('popstate',()=>{requestAnimationFrame(()=>{savedReaderBack=false;returnToRole()})},{once:true});history.back();
+       addEventListener('popstate',()=>requestAnimationFrame(returnToRole),{once:true});history.back();
      }else requestAnimationFrame(returnToRole);
      delete heading.dataset.sourceLanguage;delete modal.dataset.savedReader;returnToRole();
    };
@@ -1139,7 +1146,6 @@
        }
        nested.close();
      }
-     if(modal.dataset.savedReader==='true'){savedReaderBack=true;requestAnimationFrame(()=>savedReaderBack=false);}
      modal.close();
    }
  });

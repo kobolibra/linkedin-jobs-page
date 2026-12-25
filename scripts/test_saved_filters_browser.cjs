@@ -50,6 +50,7 @@ async function run(){
    });
    await page.addInitScript(({zh,dark})=>{localStorage.setItem('nj-language',zh?'zh':'en');localStorage.setItem('theme',dark?'dark':'light')},{zh,dark});
    await page.goto('http://localhost/#my-jobs');await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&!!window.AccountPreferences&&!!window.JobApplications?.workspaceSummary);
+   await page.locator('#my-jobs[data-tab="saved"] .njw-saved-search-field input').waitFor(); // cold #my-jobs must still mount
    await page.evaluate(ids=>{for(const id of ids)AccountPreferences.toggleFavorite(id);AccountPreferences.set('blocked',JSON.stringify(['BlackRock']));window.dispatchEvent(new Event('njw-open-my-jobs'));},favorites);
    const one=s=>page.locator(s).first(),rows=()=>page.locator('.njw-saved-row'),row=i=>page.locator('.njw-saved-row[data-id="'+roleID(i)+'"]');
    const shot=async name=>{await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:path.join(output,[engine,width,zh?'zh':'en',dark?'dark':'light',name].join('-')+'.png'),animations:'disabled'});};
@@ -150,8 +151,24 @@ async function run(){
        await one('.njw-reader[open] .job-jd-text[data-loaded="true"]').waitFor();
        assert.equal(await one('.njw-reader .njw-document').getAttribute('data-id'),roleID(i));assert.match(await one('.njw-reader .job-jd-text').textContent(),new RegExp(roles[i].title));
        if(i===0)await shot('04-jd');
-       if(i===2)await page.keyboard.press('Escape');else if(i===4)await page.goBack();else await one('.njw-reader .njw-close').click();await page.waitForFunction(()=>!document.querySelector('.njw-reader')?.open);
+       if(i===2)await page.keyboard.press('Escape');else if(i===4)await page.goBack();else await one('.njw-reader .njw-close').click();
+       await page.waitForFunction(()=>!document.querySelector('.njw-reader')?.open&&location.hash==='#my-jobs'&&!history.state?.njwReader);
        await page.waitForFunction(id=>document.activeElement?.closest('.njw-saved-row')?.dataset.id===id,roleID(i));
+       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+       assert.equal(await jd.evaluate(el=>el===document.activeElement),true,'Reader focus must remain on its JD trigger after returning to Saved');
+       if(i===0){
+         // A real same-destination traversal must not rebuild the already mounted
+         // Saved workspace. WebKit can deliver a reader's route notification
+         // after focus has returned, which previously detached the trigger.
+         const originalTrigger=await jd.elementHandle();
+         await page.evaluate(()=>history.pushState(history.state,'',location.href));
+         await page.goBack();
+         await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+         // Unlike returning from a dialog, a plain browser Back may clear
+         // focus natively. What the router must not do is detach the trigger.
+         assert.equal(await originalTrigger.evaluate(el=>el.isConnected),true,'Same-route Back must not recreate the Saved list');
+         await originalTrigger.dispose();
+       }
        assert.ok(Math.abs(await page.evaluate(()=>scrollY)-before)<3);assert.equal(await page.evaluate(()=>document.body.dataset.njwRoute),'my-jobs');
        assert.equal(await row(i).locator('.njw-saved-jd-content').count(),0);
      }
@@ -166,6 +183,11 @@ async function run(){
    // Reset on sheet is a draft until applied; native radio accessibility works with keyboard.
    await filters();await select('market','SG');await select('status','active');await one('.njw-saved-filter-sheet footer .njw-text').click();assert.equal(await one('.njw-saved-filter-sheet [data-market="all"] input').isChecked(),true);assert.equal(await one('.njw-saved-filter-sheet [data-status="all"] input').isChecked(),true);await applyFilter();await count(7);
    assert.deepEqual((await page.evaluate(()=>AccountPreferences.snapshot().favs)).sort(),favorites.slice().sort());assert.deepEqual(errors,[]);
+   await page.locator('.njw-destinations a[href="#roles"]').click();
+   await page.waitForFunction(()=>document.body.dataset.njwRoute==='roles');
+   await page.goBack();
+   await page.waitForFunction(()=>document.body.dataset.njwRoute==='my-jobs'&&!document.querySelector('.njw-reader[open]'));
+   await count(7);
    console.log('Saved filter packed UI passed',engine,width,zh?'ZH':'EN',dark?'dark':'light');
    await page.close();
  }
