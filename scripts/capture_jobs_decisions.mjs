@@ -55,8 +55,7 @@ async function capture(code){
  try{
    console.log('loading',code);await page.goto(base+'/',{waitUntil:'domcontentloaded'});console.log('DOM',code);await page.waitForFunction(()=>typeof renderReady!=='undefined'&&renderReady&&window.NJWRoute);console.log('ready',code);await page.evaluate(()=>document.fonts.ready);await page.locator('.njw-destinations a[href="#roles"]').click();await page.locator('#roles.njw-member-toolbar').waitFor();
    const h=await title();if(mobile||width===1440)assert.equal(h[1],mobile?'26px':'23px',code+' default heading');
-   const sample='#jobs .job[data-id$="4506152683"]';
-   const first=code==='m'?page.locator(sample):page.locator('#jobs .job').first(),more=first.locator('.job-more-mobile'),actions=first.locator('.job-actions');
+   const first=page.locator('#jobs .job').first(),more=first.locator('.job-more-mobile'),actions=first.locator('.job-actions');
    assert.equal(await more.isVisible(),mobile,'more at '+width);
    if(mobile){const r=await more.boundingBox();assert.ok(r.width>=40&&r.height>=40,JSON.stringify({width,more:r}));assert.equal(await actions.isVisible(),false,'duplicate mobile actions');}
    const ids={m:'mj0',d:'dj0',n:'320',t:'740',e:'820',z:'mzjobs',l:'721',u:'760',p:'761'};await snap(ids[code],'#roles');if(code==='m')await snap('mjobs','#roles');
@@ -84,7 +83,25 @@ async function capture(code){
    await page.locator('.njw-firm-recent').click();await page.waitForFunction(()=>document.querySelector('#age').value==='0-6');assert.equal(await page.evaluate(()=>listRuntime.view.rows.length),week.fresh);
    await page.locator('[data-filter-key=age]').click();await page.locator('[data-filter-key=activeOnly]').click();await search('risk analyst');if(mobile){assert.match(await page.locator('.njw-firm-insight').innerText(),new RegExp('^'+institution.toLocaleString('en-US')+' active'));assert.ok(await page.evaluate(()=>listRuntime.view.rows.length)<institution);}
    await page.locator('.njw-query-reset').click();
-   const card=page.locator(sample);await card.waitFor();const id=await card.getAttribute('data-id');
+   // Select an older same-day posting from this snapshot. The first virtual
+   // window changes after every publication, even if the role is still active.
+   const sample=await page.evaluate(()=>{
+     for(const i of listRuntime.view.rows){
+       const row=listRuntime.meta[i];
+       if(row.status!=='active'||!/^ln:\d+$/.test(row.id))continue;
+       const entries=scopeHistoryUi.entries(row.id);
+       if(entries.length<2||jobId(entries[0].link)===row.id)continue;
+       const current=entries.find(j=>jobId(j.link)===row.id);
+       const day=j=>JobDates.key(j.pushTime||j.firstSeen);
+       if(current&&day(current)&&day(current)===day(entries[0])&&!/["\\]/.test(current.title)&&current.title.length<=160)
+         return {id:row.id,title:current.title,href:new URL(safeJobLink(current.link),location.href).href};
+     }
+   });
+   assert.ok(sample,'expected distinct same-day listings in the review snapshot');
+   const {id}=sample;
+   await search('title:"'+sample.title+'"');
+   const card=page.locator('#jobs .job[data-id="'+id+'"]');await card.waitFor();
+   assert.equal(await card.locator('.job-title').evaluate(a=>a.href),sample.href);
    if(mobile){await card.locator('.job-more-mobile').click();await page.locator('.job-action-sheet[open] [data-action=history]').click();}
    else await card.locator('.job-history-toggle').click();
    await snap(code+'hist','.job-history-item[aria-current=true]');const current=page.locator('.job-history-item[aria-current=true]');assert.equal(await current.count(),1);assert.equal(await current.getAttribute('data-history-id'),id);
@@ -93,8 +110,13 @@ async function capture(code){
    if(mobile){await page.locator('.job-action-sheet[open] [data-action=favorite]').click();await close();}
    else{await card.locator('.job-history-toggle').click();await card.hover();await card.locator('.star').click();}
    await page.locator('.njw-destinations').getByRole('button',{name:'My Jobs',exact:true}).click();
-   const saved=page.locator('.njw-saved-row').filter({has:page.locator('.job-title[href*="4506152683"]')});
-   await saved.locator('.njw-personal-history-button').click();const own=page.locator('.njw-personal-history li[aria-current=true]');assert.equal(await own.count(),1);assert.match(await own.locator('a').getAttribute('href'),/4506152683/);
+   const saved=page.locator('.njw-saved-row[data-id="'+id+'"]');
+   if(mobile){
+     await saved.locator('.njw-role-more summary').click();
+     await saved.getByRole('button',{name:'Role history',exact:true}).click();
+   }else await saved.locator('.njw-personal-history-button').click();
+   const own=page.locator('.njw-personal-history li[aria-current=true]');
+   assert.equal(await own.count(),1);assert.equal(await own.locator('a').evaluate(a=>a.href),sample.href);
    const savedLinks=await page.locator('.njw-personal-history li a').evaluateAll(as=>as.map(a=>a.href));assert.deepEqual(savedLinks,links);
 
  }catch(e){console.log('diag',e.message,code,[...requests].slice(-30),await page.evaluate(()=>({auth:document.documentElement.dataset.authState,ready:typeof renderReady==='undefined'?null:renderReady,route:!!window.NJWRoute,jobs:document.querySelector('#jobs')?.textContent?.slice(0,200),loaded:typeof loadedJobs==='undefined'?null:loadedJobs?.length})).catch(()=>null));throw e;}finally{Object.assign(metrics,shots);writeFileSync(resolve(out,'metrics-'+code+'.json'),JSON.stringify(shots,null,2));await context.close();assert.deepEqual(errors,[]);assert.deepEqual(privateRequests,[]);}
