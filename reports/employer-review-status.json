@@ -1,22 +1,313 @@
 {
   "version": 1,
-  "sourceCommit": "d929ad87599b93d810dfe027a840786a63b67371",
+  "sourceCommit": "5a65140c1d003236113d1f987abb746bc17e5190",
   "summary": {
-    "canonicalJobs": 16841,
-    "indexJobs": 16841,
-    "websiteJobs": 6081,
-    "trackedCompanies": 541,
-    "reviewQueue": 0,
+    "canonicalJobs": 16910,
+    "indexJobs": 16910,
+    "websiteJobs": 6100,
+    "trackedCompanies": 552,
+    "reviewQueue": 11,
     "deferredCompanies": 10,
     "deferredByStatus": {
       "inconclusive": 10
     },
-    "queueByStatus": {},
-    "queueBySource": {},
+    "queueByStatus": {
+      "not_started": 11
+    },
+    "queueBySource": {
+      "unlisted": 11
+    },
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [],
+  "reviewQueue": [
+    {
+      "company": "Atlantic Lining Company, Inc.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4506380374"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506380374"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
+      "company": "Bentley Systems",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504241664"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504241664"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
+      "company": "Chinese Student and Scholar Association At GWU (GWU CSSA)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4506363977"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506363977"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
+      "company": "DELLA Auto Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4504252061"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504252061"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
+      "company": "Eventtime",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4505266819"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4505266819"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
+      "company": "Formación",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4506383198"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506383198"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
+      "company": "Glen Canyon Institute",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4506364940"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506364940"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
+      "company": "Nium",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4498231918"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498231918"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
+      "company": "Typeable",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4505172059"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4505172059"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
+      "company": "UCloud",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4506353013"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506353013"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
+      "company": "WEKA",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4497358606"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497358606"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    }
+  ],
   "companies": [
     {
       "company": "129Knots",
@@ -1393,7 +1684,7 @@
         "4497386819"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
       "queries": [
         "WebSearch: Alpine Investment Hong Kong investment analyst firm",
         "WebSearch: \"Alpine Investment\" Hong Kong fund management Japan Taiwan technology",
@@ -3140,11 +3431,14 @@
     {
       "company": "Ascendtech",
       "sourceStatuses": [
+        "historical_pending",
         "unlisted"
       ],
       "activeJobsForKey": 1,
       "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
+      "historicalPendingDates": [
+        "2026-12-25"
+      ],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
@@ -3163,7 +3457,7 @@
       "candidateJobIds": [
         "4504238621"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
       "queries": [
         "WebSearch: Ascendtech company customer service IT software Singapore",
         "WebSearch: \"Ascendtech\" linkedin Singapore company customer service remote",
@@ -3353,6 +3647,32 @@
           "note": "Official business identifies specialist private-banking and wealth-management executive search, including Hong Kong; existing Ateca Executive Search alias agrees."
         }
       }
+    },
+    {
+      "company": "Atlantic Lining Company, Inc.",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4506380374"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506380374"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
     },
     {
       "company": "Atlassian",
@@ -4268,6 +4588,32 @@
           "note": "Exact publisher explicitly recruits on behalf of Huawei in Singapore; recruitment intermediary rather than end employer."
         }
       }
+    },
+    {
+      "company": "Bentley Systems",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4504241664"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504241664"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
     },
     {
       "company": "Bess Broadway",
@@ -5817,7 +6163,7 @@
       "candidateJobIds": [
         "4494291100"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
       "queries": [
         "WebSearch: Cedar Lane Limited Hong Kong recruitment executive search institutional distribution",
         "WebSearch: \"Cedar Lane Limited\" Hong Kong",
@@ -6245,6 +6591,32 @@
           "note": "中国人寿（海外）官网确认其为中国人寿保险（集团）公司境外唯一全资子公司，主营寿险、投资及强积金等业务，属金融保险机构，自营招聘（本职位为「高级投资经理」）。"
         }
       }
+    },
+    {
+      "company": "Chinese Student and Scholar Association At GWU (GWU CSSA)",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4506363977"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506363977"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
     },
     {
       "company": "CI&T",
@@ -6912,7 +7284,7 @@
       "candidateJobIds": [
         "4503654758"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Company Confidential\" anonymous employer job posting meaning"
       ],
@@ -7860,6 +8232,32 @@
       }
     },
     {
+      "company": "DELLA Auto Group",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4504252061"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4504252061"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
       "company": "DFX Labs",
       "sourceStatuses": [
         "unlisted"
@@ -8664,6 +9062,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "Eventtime",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4505266819"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4505266819"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
     },
     {
       "company": "Everest Global (EVG)",
@@ -10086,6 +10510,32 @@
       }
     },
     {
+      "company": "Formación",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4506383198"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506383198"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
       "company": "FormFactor Inc.",
       "sourceStatuses": [
         "resolved_observation",
@@ -10544,6 +10994,32 @@
       ]
     },
     {
+      "company": "Glen Canyon Institute",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4506364940"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506364940"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
       "company": "Global ReachNetworks Co Ltd",
       "sourceStatuses": [
         "historical_pending",
@@ -10575,7 +11051,7 @@
         "4496068563",
         "4496083045"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
       "queries": [
         "WebSearch: Global ReachNetworks Co Ltd fund of funds Hong Kong asset management",
         "WebSearch: \"Global ReachNetworks Co Ltd\"",
@@ -11994,7 +12470,7 @@
         "4500932288"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
       "queries": [
         "WebSearch: HeyRemoteX company remote staffing app development",
         "WebSearch: \"HeyRemoteX\"",
@@ -16798,6 +17274,32 @@
         }
       },
       "existingIndustry": null
+    },
+    {
+      "company": "Nium",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4498231918"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4498231918"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
     },
     {
       "company": "No deviation",
@@ -24178,6 +24680,32 @@
       }
     },
     {
+      "company": "Typeable",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-25",
+      "observedLastOn": "2026-12-25",
+      "observedJobIds": [
+        "4505172059"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4505172059"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+    },
+    {
       "company": "TÜV Rheinland Group",
       "sourceStatuses": [
         "unlisted"
@@ -24257,6 +24785,32 @@
           "note": "官网确认 Uber Advertising 为 Uber 旗下的广告业务部门，向品牌提供 Uber 生态内的数字广告解决方案，属广告科技/数字广告行业，非金融或招聘服务公司。"
         }
       ]
+    },
+    {
+      "company": "UCloud",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4506353013"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4506353013"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
     },
     {
       "company": "Ultima Markets",
@@ -24395,7 +24949,7 @@
       "candidateJobIds": [
         "4499329742"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
       "queries": [
         "WebSearch: LinkedIn \"Undisclosed Employer\" anonymous job posting hidden company name meaning",
         "原始职位 https://cn.linkedin.com/jobs/view/quantitative-researcher-portfolio-manager%E2%80%94beijing-or-shanghai-at-undisclosed-employer-4499329742"
@@ -24432,7 +24986,7 @@
       "candidateJobIds": [
         "4494481685"
       ],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
       "queries": [
         "WebSearch: UX Group Holding Limited Hong Kong company business",
         "WebSearch: \"UX Group Holding Limited\" linkedin",
@@ -24898,7 +25452,7 @@
         "4501781370"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
       "queries": [
         "WebSearch: Vexis Global portfolio manager Hong Kong",
         "WebSearch: \"Vexis Global\" Hong Kong investment",
@@ -25241,6 +25795,32 @@
           "note": "官网确认其为新加坡综合房地产与投资平台，业务涵盖建筑、地产开发、酒店运营、房地产基金管理，属建筑与地产行业。"
         }
       ]
+    },
+    {
+      "company": "WEKA",
+      "sourceStatuses": [
+        "unlisted"
+      ],
+      "activeJobsForKey": 1,
+      "websiteJobsForKey": 1,
+      "historicalPendingDates": [],
+      "stagingNotCanonical": false,
+      "indexNotCanonical": false,
+      "existingRecord": null,
+      "existingIndustry": null,
+      "investigationStatus": "not_started",
+      "protectionDecision": "undetermined",
+      "firstQueuedOn": "2026-12-26",
+      "observedFirstOn": "2026-12-26",
+      "observedLastOn": "2026-12-26",
+      "observedJobIds": [
+        "4497358606"
+      ],
+      "reviewedJobIds": [],
+      "candidateJobIds": [
+        "4497358606"
+      ],
+      "observationAt": "2026-12-26T04:05:48.056997+00:00"
     },
     {
       "company": "Wellesley Partners",
@@ -26872,7 +27452,7 @@
         "4502809385"
       ],
       "candidateJobIds": [],
-      "observationAt": "2026-12-25T04:06:22.708355+00:00",
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
       "queries": [
         "派尔科技 公司 主营业务",
         "派尔科技 医疗健康 投融资 公司",
@@ -27491,5 +28071,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-25T04:09:53.285672+00:00"
+  "generatedAt": "2026-12-26T04:05:56.637029+00:00"
 }
