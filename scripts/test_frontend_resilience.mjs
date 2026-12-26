@@ -169,14 +169,14 @@ test('New Postings stacks each day by market in the same sand/sage/terracotta pa
   assert.ok(home.includes('--r-'+k+'-area:'+area));
   assert.ok(home.includes('--'+k+':var(--r-'+k+'-ink)'),'hover and badges use the same market ink');
  }
- assert.match(html,/How Active Roles Are Distributed: <span class="heading-detail">Mapping Geographic Density Over Time/);
+ assert.match(html,/How Active Roles Are Distributed <span class="heading-detail">Mapping Geographic Density Over Time/);
  assert.match(html,/Active today, grouped by date first seen/);
  assert.match(html,/Top 30 Institutions by Active Roles: <span class="heading-detail">Who Is Hiring and Where\?/);
  assert.match(html,/Citywalk: <span class="heading-detail">A City-Level View of CN Roles/);
  assert.doesNotMatch(css,/#dist \.region-series\.other/);
  assert.doesNotMatch(html,/class="region-chart-legend"/,'the regional chart now uses direct labels only');
  assert.doesNotMatch(home,/rhythm-avg|rhythm-avg-halo|rhythm-avg-label/,'retired average chart presentation is removed');
- assert.match(home,/\.mw-trend-line\{[^}]*stroke:var\(--h-market-porcelain-data\)/);
+ assert.match(home,/\.mw-trend-line\{[^}]*stroke:var\(--ui-action\)/);
  assert.match(source,/const regionOrder=\["HK","SG","CN"\];/);
  assert.match(source,/const cumulativeSeries=bucketCounts\.map\(\(daily,ri\)=>\{\s*let running=carryIn\[ri\];/,'each band starts at its roles first listed before the plotted calendar');
  assert.match(source,/const snapshotCounts=cumulativeSeries\.map\(values=>values\[bins\]\)/,
@@ -257,7 +257,7 @@ test('masthead and summary labels use natural case, while geography acronyms rem
   assert.ok(!html.includes(legacy),'unexpected all-caps label: '+legacy);
  }
  assert.match(html,/>CN<\/button>/);
- assert.match(html,/<h3 id="postingsTitle">New Postings: <span class="heading-detail heading-detail-desktop">A Rolling 30-Day Snapshot<\/span><\/h3>/,
+ assert.match(html,/<h3 id="postingsTitle">New Postings <span class="heading-detail heading-detail-desktop">A Rolling 30-Day Snapshot<\/span><\/h3>/,
   'state the window in the title');
  // Cache generations are independent of editorial case; require a versioned asset without freezing its generation.
  assert.match(html,/next-journey-masthead\.css\?v=mode-rail-\d+"/);

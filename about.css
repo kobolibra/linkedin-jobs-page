@@ -493,3 +493,8 @@ body.about-page .reader-intro :is(h2,h3){letter-spacing:-.015em}
  body.about-page .reader-contents nav a{min-height:46px;justify-content:space-between;color:var(--reader-ink);border-bottom:1px solid var(--reader-line);font-weight:500}
  body.about-page .reader-contents nav a:is(:hover,[aria-current]){color:var(--reader-accent)}
 }
+
+.about-page .about-brand{font-family:"Next Journey Serif",serif;font-synthesis:none;font-size:22px;font-weight:600;letter-spacing:-.048em}
+@media(max-width:760px){.about-page .about-brand{font-size:18px;gap:7px}}
+@media(max-width:360px){.about-page .about-brand{font-size:16px;gap:6px}}
+[data-theme=dark] .about-page .about-brand img{content:url("/assets/next-journey-mark-light.svg?v=9")}

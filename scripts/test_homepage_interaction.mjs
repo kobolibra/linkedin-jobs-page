@@ -136,7 +136,7 @@ async function checkPostingsTitle(page){
   rows:Math.round(h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight)),
   overflow:h.scrollWidth>h.clientWidth+1
  }));
- assert.equal(title.lines.join(' '),'New Postings: A Rolling 30-Day Snapshot');
+ assert.equal(title.lines.join(' '),'New Postings A Rolling 30-Day Snapshot');
  assert.ok(title.rows>=1&&title.rows<=3&&!title.overflow,'the baseline title wraps cleanly');
 }
 
@@ -194,19 +194,23 @@ async function desktop(browser,engine,theme){
   assert.match(editorial.top30Dek,/The dashed line marks where the two are equal/);
   assert.match(editorial.top30Dek,/leading market or a mix of markets/);
   assert.equal(editorial.sparkMeanOverlayCount,0,'New Postings no longer renders a 7-day mean overlay');
-  assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)');
-  assert.equal(editorial.stampInk,theme==='light'?'rgb(41, 56, 75)':editorial.marketTrendInk);
-  assert.equal(editorial.dateInk,theme==='light'?'rgb(20, 38, 65)':'rgb(243, 239, 231)');
+  assert.equal(editorial.marketTrendInk,theme==='light'?'rgb(38, 79, 121)':'rgb(181, 212, 234)');
+  assert.equal(editorial.stampInk,theme==='light'?'rgb(40, 61, 80)':'rgb(211, 220, 228)');
+  assert.equal(editorial.dateInk,theme==='light'?'rgb(82, 98, 115)':'rgb(173, 189, 201)');
   if(theme==='light'){
-   const colors=await page.evaluate(()=>Object.fromEntries(['.job:not(.read):not(.expired) .job-title','.job-sub-link','.job-city','.age','.closed-date','.co-count'].map(selector=>{
+   const colors=await page.evaluate(()=>Object.fromEntries(['.job:not(.read):not(.expired) .job-title','.job:not(.expired) .job-sub-link','.job:not(.expired) .job-city','.job:not(.expired) .age','.closed-date','.job:not(.expired) .co-count'].map(selector=>{
     const node=document.querySelector('#jobs '+selector);
     return [selector,node?getComputedStyle(node).color:null];
    })));
-   assert.equal(colors['.job:not(.read):not(.expired) .job-title'],'rgb(27, 43, 66)','Dec 16 title ink');
-   assert.equal(colors['.job-sub-link'],'rgb(63, 63, 63)');
-   for(const key of ['.job-city','.age','.closed-date','.co-count'])if(colors[key]){
-    const [r,g,b]=colors[key].match(/\d+/g).map(Number);
-    assert.ok(r===g&&g===b&&r<=101,key+' neutral secondary ink '+colors[key]);
+   assert.equal(colors['.job:not(.read):not(.expired) .job-title'],'rgb(20, 44, 70)','unread role title');
+   assert.equal(colors['.job:not(.expired) .job-sub-link'],'rgb(40, 61, 80)');
+   for(const field of ['.job-city','.age','.co-count']){
+    const color=colors['.job:not(.expired) '+field];
+    if(color)assert.equal(color,'rgb(82, 98, 115)',field+' uses secondary ink');
+   }
+   if(colors['.closed-date']){
+    const [r,g,b]=colors['.closed-date'].match(/\d+/g).map(Number);
+    assert.ok(r===g&&g===b&&r<=101,'closed dates keep neutral ink');
    }
   }
   assert.equal(editorial.marketPointInk,editorial.marketTrendInk,'Market Breadth marker matches its blue line');
@@ -451,9 +455,11 @@ async function phone(browser,engine,theme){
  const width=390,{context,page,errors,timing}=await open(browser,{width,theme,touch:true});
  try{
   await checkPostingsTitle(page);
-  // Check all original chart titles in their actual painted scenes.
+  const activeIcon=await page.locator('.njw-destinations [aria-current] svg').first().evaluate(n=>getComputedStyle(n).color);
+  assert.equal(activeIcon,theme==='dark'?'rgb(227, 190, 131)':'rgb(137, 96, 38)','mobile destination uses the gold icon outside the masthead');
+  // Check the titles and retained subtitles in their painted scenes.
   const titlesByScene={
-   overview:{distTitle:'How Active Roles Are Distributed: Mapping Geographic Density Over Time',postingsTitle:'New Postings: A Rolling 30-Day Snapshot',marketWidthTitle:'Market Breadth: 18 institutions we watch closely'},
+   overview:{distTitle:'How Active Roles Are Distributed Mapping Geographic Density Over Time',postingsTitle:'New Postings A Rolling 30-Day Snapshot',marketWidthTitle:'Market Breadth 18 institutions we watch closely'},
    top:{top50Title:'Top 30 Institutions by Active Roles: Who Is Hiring and Where?'},
    city:{cnCityMapTitle:'Citywalk: A City-Level View of CN Roles'}
   };
@@ -1216,7 +1222,7 @@ async function rolesPalette(browser,engine,theme){
   assert.ok(ratio(...all)>=4.5,'All label retains text contrast');
   const idle=await appearance('#age');
   if(theme==='dark'){
-   assert.deepEqual(all,['rgb(19, 35, 51)','rgb(232, 226, 214)'],'dark "all" selection is warm paper, not pale blue');
+   assert.deepEqual(all,['rgb(18, 40, 61)','rgb(192, 215, 229)'],'dark All uses the shared Jobs and Saved selection');
    assert.equal(await page.locator('#totop').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(34, 54, 74)','corner actions share the original raised dark surface');
   }
   assert.notDeepEqual(all,idle,'market selection is visible beyond text weight');
@@ -1338,6 +1344,12 @@ async function bilingualMasthead(browser,engine){
    assert.match(state.chart,/首次收录不晚于/);
    assert.ok(state.gap>=15,engine+' '+width+' Chinese headline crosses into coverage: '+JSON.stringify(state));
   }
+  // First transition from a one-column Chinese masthead to tablet coverage.
+  for(const width of [390,768]){
+   await page.setViewportSize({width,height:850});await settle(page);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  assert.equal(await page.locator('.nj-title em').evaluate(n=>getComputedStyle(n).fontStyle),'normal');
   assert.deepEqual(errors,[]);
   evidence.push({engine,width:1280,case:'bilingual-masthead',timing});
  }finally{await context.close();}

@@ -601,13 +601,14 @@ try{
    const page=await make(width,theme);
    await page.evaluate(([rows,dates])=>window.MarketWidth.render(rows,dates),[regular,days]);
    await renderLeft(page,regular,theme);
-   assert.equal(await page.locator('#marketWidthTitle').textContent(),'Market Breadth: 18 institutions we watch closely');
+   assert.equal(await page.locator('#marketWidthTitle').textContent(),'Market Breadth 18 institutions we watch closely');
    assert.equal(await page.locator('#marketWidthDate').getAttribute('aria-label'),days[29].key);
    assert.equal(await summary(page),'0 new roles across 0 of 18 firms');
    await inspectMosaic(page,0);
    for(const [span,n] of [[7,84],[30,406],[1,0]]){
      await page.locator('[data-span="'+span+'"]').click();
      assert.equal(await page.locator('#marketWidthCount').textContent(),String(n));
+     assert.match(await page.locator('#marketWidthDaily').textContent(),/ · 0 new/,'changing the window keeps the single-day value');
    }
    // CSS-pixel coordinates are stable in WebKit even when classic scrollbar
    // gutters make the automation backend's content-quad centre drift by a day.
@@ -618,6 +619,7 @@ try{
    assert.ok(point.reachable,'target day must own its visible hitbox');await page.mouse.click(point.x,point.y);
    assert.equal(await page.locator('#marketWidthDate').getAttribute('aria-label'),days[27].key);
    assert.equal(await summary(page),'14 new roles across 4 of 18 firms');
+   assert.match(await page.locator('#marketWidthDaily').textContent(),/ · 14 new/);
    assert.equal(await page.locator('.mw-encoding').textContent(),'Tile area shows actual additions; colour intensity compares institutions within the selected window. Reposts excluded.');
    const trend=await page.evaluate(()=>{
     const chart=document.querySelector('#marketWidthStrip .mw-trend-svg');
@@ -634,10 +636,10 @@ try{
    });
    assert.ok(trend.line?.startsWith('M ')&&((trend.line.match(/ C /g)||[]).length===29),
     '30 daily readings form a smooth cubic trend, not a histogram');
-   assert.equal(trend.stroke,theme==='light'?'rgb(51, 78, 172)':'rgb(186, 214, 235)',
-    'Market Breadth 30-day line uses the HISTORICAL Porcelain blue DATA / dark chart pigment in '+theme+' theme');
-   assert.equal(trend.strokeWidth,2.2,'Market Breadth line remains crisp and visually distinct');
-   assert.equal(trend.pointInk,trend.stroke,'selected dot matches the same porcelain blue as the line');
+   assert.equal(trend.stroke,theme==='light'?'rgb(38, 79, 121)':'rgb(181, 212, 234)',
+    'Market Breadth 30-day line matches the daily label in '+theme+' theme');
+   assert.equal(trend.strokeWidth,1.65,'Market Breadth line remains crisp and visually distinct');
+   assert.equal(trend.pointInk,trend.stroke,'selected dot matches the line');
    assert.equal(trend.hitTargets,30,'line chart preserves full 30-day manual inspection');
    assert.equal(trend.markerDay,27,'point starts on the displayed latest complete day');
    assert.match(trend.markerTransform,/translate\([\d.]+ [\d.]+\)/);

@@ -347,7 +347,10 @@
  #marketCharts .mw-outside-counts b{font-weight:600;color:var(--h-ink)}
  #marketCharts .mw-strip{height:46px;border:0;padding:0;margin-top:0}
  #marketCharts .mw-trend-svg{height:44px}
- #marketCharts .mw-strip-caption{display:flex;justify-content:space-between;gap:12px;color:var(--h-muted);font:400 12px/1.4 var(--sans);margin-top:-6px}
+ #marketCharts .mw-strip-caption{display:flex;justify-content:space-between;gap:4px 9px;color:var(--ui-note);font:400 12px/1.4 var(--sans);flex-wrap:wrap;align-items:baseline}
+ #marketWidthDaily{font-size:12px;font-weight:620;color:var(--ui-action);font-variant-numeric:tabular-nums;white-space:nowrap}
+ #marketWidthDaily:empty{display:none}
+ @media(max-width:1080px){#marketWidthDaily{width:100%;text-align:right}}
  #marketCharts .mw-ledger{border:0;color:var(--h-muted)}
  #marketCharts .mw-ledger:not([open]){margin-top:0}
  #marketCharts .mw-ledger summary{min-height:30px;font-weight:500}

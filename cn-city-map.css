@@ -18,7 +18,11 @@
   --cm-tint:color-mix(in srgb,var(--cm-data) 22%,var(--cm-land));
   --cm-bleed:24px;
 }
-[data-theme="dark"] .analytics-card > .ac-col-cn-map{--cm-land:#2a2724}
+[data-theme="dark"] #marketCharts .ac-col-cn-map{--cm-land:#2e485d;--cm-border:#193246}
+[data-theme="dark"] #marketCharts .cn-map-city-label{stroke:#193043}
+[data-theme="dark"] #marketCharts .cn-map-city-count{fill:#c9d6df}
+[data-theme="dark"] #marketCharts .cn-map-size-title{font-weight:500}
+[data-theme="dark"] #marketCharts .cn-map-inset-frame{stroke:#71879b}
 .cn-map-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .cn-map-head .top50-toggle{flex:0 0 auto}
 #cnCityMap[hidden]{display:none}

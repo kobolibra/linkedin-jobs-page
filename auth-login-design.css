@@ -127,3 +127,9 @@ body.auth-page .auth-intro{line-height:1.65;text-wrap:balance;margin-bottom:26px
 body.auth-page .auth-note{margin-top:14px}
 html:not([data-theme=dark]) body.auth-page .auth-provider{box-shadow:inset 0 0 0 1px #c5cbd1}
 body.auth-page .auth-brand{letter-spacing:-.04em}
+
+@font-face{font-family:"Next Journey Serif";font-weight:600;font-display:swap;src:url("/assets/fonts/next-journey-serif-roman.woff2?v=1") format("woff2")}
+body.auth-page .auth-brand{font-family:"Next Journey Serif",serif;font-synthesis:none;font-size:22px;font-weight:600;letter-spacing:-.048em}
+@media(max-width:760px){body.auth-page .auth-brand{font-size:18px;gap:7px}}
+@media(max-width:360px){body.auth-page .auth-brand{font-size:16px;gap:6px}}
+[data-theme=dark] body.auth-page .auth-brand img{content:url("/assets/next-journey-mark-light.svg?v=9")}

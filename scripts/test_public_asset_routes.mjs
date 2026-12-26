@@ -20,9 +20,9 @@ test('homepage /about link points to a registered public page and no invented NJ
   const about=readFileSync(new URL('../about.html',import.meta.url),'utf8');
   const published=readFileSync(new URL('./browser_assets.mjs',import.meta.url),'utf8');
   assert.match(home,/class="nj-top-nav"[^>]*>\s*<a class="nj-about-link nav-control" href="\/about">About<\/a>/);
-  assert.match(about,/href="\/" class="about-brand"[^>]*><img src="\/assets\/next-journey-mark\.svg\?v=8"/);
+  assert.match(about,/href="\/" class="about-brand"[^>]*><img src="\/assets\/next-journey-mark\.svg\?v=9"/);
   assert.doesNotMatch(about,/about-brand-mark/);
-  assert.match(home,/class="nj-brand-mark" src="\/assets\/next-journey-mark\.svg\?v=8"/);
+  assert.match(home,/class="nj-brand-mark" src="\/assets\/next-journey-mark\.svg\?v=9"/);
   assert.match(about,/id="guestbook"/);
   assert.match(about,/href="\/\?guestbook=1"/);
   assert.match(readFileSync(new URL("../guestbook.js",import.meta.url),"utf8"),/url\.searchParams\.get\("guestbook"\) === "1"/);
@@ -124,23 +124,37 @@ test('About preserves all external routes and private asset boundaries',()=>{
  const published=readFileSync(new URL('./browser_assets.mjs',import.meta.url),'utf8');
  assert.match(home,/class="nj-top-nav"[^>]*>\s*<a class="nj-about-link nav-control" href="\/about">About<\/a>/);
  for(const link of ['\/','\/login','\/privacy','\/\?guestbook=1'])assert.ok(about.includes('href="'+link+'"'),link);
- assert.match(about,/href="\/" class="about-brand"[^>]*><img src="\/assets\/next-journey-mark\.svg\?v=8"/);
+ assert.match(about,/href="\/" class="about-brand"[^>]*><img src="\/assets\/next-journey-mark\.svg\?v=9"/);
  assert.match(readFileSync(new URL('../guestbook.js',import.meta.url),'utf8'),/url\.searchParams\.get\("guestbook"\) === "1"/);
  for(const asset of ['about.html','about.css','about.js'])assert.ok(published.includes("'\/"+asset+"'"));
  assert.doesNotMatch(about,/JEV|about-brand-mark/);
+});
+
+test('NJ wordmark keeps the same outline across themes and a separate small icon',()=>{
+  const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
+  const paths=name=>[...read('assets/next-journey-'+name+'.svg').matchAll(/<path [^>]*d="([^"]+)"/g)].map(m=>m[1]);
+  const mark=paths('mark');
+  assert.equal(mark.length,2);
+  assert.deepEqual(paths('mark-light'),mark);
+  assert.deepEqual(paths('mark-mono'),mark);
+  assert.match(read('assets/next-journey-favicon.svg'),/viewBox="0 0 16 16"/);
+  assert.notDeepEqual(paths('favicon'),mark);
+  for(const css of ['workspace.css','about.css','auth-login-design.css'])
+    assert.ok(read(css).includes('/assets/next-journey-mark-light.svg?v=9'),css);
 });
 
 test('NJ tab and installed icons use the same version and fallback artwork',()=>{
   const read=path=>readFileSync(new URL('../'+path,import.meta.url));
   for(const page of ['index','about','login','privacy']){
     const html=read(page+'.html').toString();
-    assert.ok(html.includes('rel="icon" type="image/svg+xml" sizes="any" href="/assets/next-journey-mark.svg?v=8"'),page);
+    assert.ok(html.includes('src="/assets/next-journey-mark.svg?v=9"'),page);
+    assert.ok(html.includes('rel="icon" type="image/svg+xml" sizes="any" href="/assets/next-journey-favicon.svg?v=9"'),page);
     for(const [,url] of html.matchAll(/href="(\/(?:assets\/next-journey-[^"]+\.png|site\.webmanifest)[^"]*)"/g)){
-      assert.ok(url.endsWith('?v=8'),page+' '+url);
+      assert.ok(url.endsWith('?v=9'),page+' '+url);
     }
   }
   for(const {src} of JSON.parse(read('site.webmanifest')).icons){
-    assert.ok(src.endsWith('?v=8'),src);
+    assert.ok(src.endsWith('?v=9'),src);
     assert.ok(read(src.slice(1).split('?')[0]).length>0);
   }
   assert.deepEqual(read('apple-touch-icon.png'),read('assets/next-journey-apple-touch-icon.png'));

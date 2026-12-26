@@ -390,7 +390,7 @@ function render(rows,days){
  const listen=(node,type,handler)=>node?.addEventListener(type,e=>{if(guest()&&!['languagechangeui','resize','toggle'].includes(type))return;handler(e);},{signal:events.signal});
  listen(el('marketWidthLedger'),'toggle',()=>{const ledger=el('marketWidthLedger');if(guest()&&ledger.open){ledger.open=false;return;}});
  const history=periodSeries(rows,days),series={keys:history.keys.slice(29),counts:Object.fromEntries(REGIONS.map(r=>[r,history.counts[r].slice(29)]))},last=series.keys.length-1;
- const strip=el('marketWidthStrip');
+ const strip=el('marketWidthStrip'),dailyLabel=el('marketWidthDaily');
  const updatedAt=latestUpdate(rows);
  const earliest=(rows||[]).reduce((first,r)=>{const k=dates.key(r?.firstSeen);return k&&(!first||k<first)?k:first},'');
  let day=initialDay(series,updatedAt);
@@ -517,6 +517,13 @@ function render(rows,days){
  const stopMarker=()=>{if(markerRaf!==null){cancelAnimationFrame(markerRaf);markerRaf=null;}};
  function drawStrip(){
   const totals=series.counts[region].map(line=>line.reduce((sum,n)=>sum+n,0));
+  // The treemap can span multiple days. The marker always represents just one.
+  if(dailyLabel){
+   const key=series.keys[day],value=fmt(totals[day]),partial=!isComplete(key,updatedAt);
+   dailyLabel.textContent=guest()?'':zh()
+    ?key.slice(5).replace('-','/')+' 当日新增 '+value+(partial?' · 截至更新':'')
+    :prettyDate(key)+' · '+value+' new'+(partial?' so far':'');
+  }
   let svg=strip.querySelector('.mw-trend-svg');
   if(!svg){
    svg=document.createElementNS(svgNS,'svg');

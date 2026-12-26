@@ -222,7 +222,7 @@ test('reviewed market views preserve the chart titles and put period, summary an
  assert.ok(pos('class="analytics-left"')<pos('id="dist"')&&pos('id="dist"')<pos('id="spark"'));
  assert.ok(pos('id="spark"')<pos('id="marketWidth"')&&pos('id="marketWidth"')<pos('id="top50"'));
  assert.ok(pos('id="top50"')<pos('id="cnCityMap"'));
- assert.match(html,/<h3 id="marketWidthTitle"><span class="mw-heading-label">Market Breadth:<\/span> <span class="mw-title-phrase">18 institutions we watch closely<\/span><\/h3>/);
+ assert.match(html,/<h3 id="marketWidthTitle"><span class="mw-heading-label">Market Breadth<\/span> <span class="mw-title-phrase">18 institutions we watch closely<\/span><\/h3>/);
  assert.equal((html.match(/data-market-region=/g)||[]).length,4);
  assert.ok(pos('id="marketWidthRegions"')<pos('id="marketWidthPeriods"')&&pos('id="marketWidthPeriods"')<pos('id="marketWidthCount"'));
  assert.ok(pos('id="marketWidthCount"')<pos('id="marketWidthMap"')&&pos('id="marketWidthMap"')<pos('id="marketWidthSmall"')&&pos('id="marketWidthSmall"')<pos('id="marketWidthZeros"')&&pos('id="marketWidthZeros"')<pos('id="marketWidthStrip"'));
@@ -401,8 +401,8 @@ test('editorial cleanup: masthead folio has no top rule and Fig. 1 has no duplic
  assert.match(porcelain,/FAINTDATA #BAD6EB/,'historical Porcelain design explicitly defines the pale blue');
  assert.match(home,/--h-market-porcelain-data:#334eac/,'light mode restores the original Porcelain DATA pigment');
  assert.match(home,/--h-market-porcelain-data:#bad6eb/,'dark mode restores the original Porcelain --chart pigment');
- assert.match(home,/\.mw-trend-line\{[^}]*stroke:var\(--h-market-porcelain-data\)/);
- assert.match(home,/\.mw-trend-point\{[^}]*fill:var\(--h-market-porcelain-data\)/);
+ assert.match(home,/\.mw-trend-line\{[^}]*stroke:var\(--ui-action\)/);
+ assert.match(home,/\.mw-trend-point\{[^}]*fill:var\(--ui-action\)/);
  assert.doesNotMatch(home,/#63bbc8|#8ed4dc|--h-market-celadon/,
   'eliminate the invented teal color names and values');
  assert.doesNotMatch(read('app.js'),/rhythm-avg|rhythm-avg-halo|rhythm-avg-label|\+average\+/,

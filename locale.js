@@ -199,10 +199,10 @@ Exclude keywords in job titles|屏蔽标题关键词
 Clear all|全部清除
 Compact view|紧凑排列
 Toggle list density|切换密度
-How Active Roles Are Distributed: Mapping Geographic Density Over Time|有效职位如何分布：各地招聘密度与时间变化
-New Postings:|新增发布：
+How Active Roles Are Distributed Mapping Geographic Density Over Time|有效职位如何分布各地招聘密度与时间变化
+New Postings|新增发布
 A Rolling 30-Day Snapshot|滚动 30 日概览
-Market Breadth:|招聘广度：
+Market Breadth|招聘广度
 18 institutions we watch closely|重点跟踪的 18 家机构
 Top 30 Institutions by Active Roles: Who Is Hiring and Where?|有效职位数前 30 家机构：谁在招聘，在哪里招聘？
 Citywalk: A City-Level View of CN Roles|城市漫步：中国大陆城市招聘分布
@@ -521,7 +521,7 @@ Citywalk:|城市漫步：
 Who Is Hiring and Where?|谁在招聘，在哪里招聘？
 Top 30 Institutions by Active Roles:|有效职位数前 30 家机构：
 Mapping Geographic Density Over Time|各地招聘密度与时间变化
-How Active Roles Are Distributed:|有效职位如何分布：
+How Active Roles Are Distributed|有效职位如何分布
 View options|视图设置
 Continue with Google|使用 Google 登录
 Continue with GitHub|使用 GitHub 登录
@@ -584,8 +584,8 @@ Save role|收藏职位
 Remove from saved roles|从收藏中移除
 Feedback|反馈
 Open feedback|打开反馈
-New Postings: A Rolling 30-Day Snapshot|新增发布：滚动 30 日概览
-Market Breadth: 18 institutions we watch closely|招聘广度：重点跟踪的 18 家机构`.split('\n').map(line=>line.split('|'));
+New Postings A Rolling 30-Day Snapshot|新增发布滚动 30 日概览
+Market Breadth 18 institutions we watch closely|招聘广度重点跟踪的 18 家机构`.split('\n').map(line=>line.split('|'));
 pairs.push(...[
  [
   "Skip to content",

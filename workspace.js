@@ -159,9 +159,18 @@
  function alignHero(){
    if(!hero.offsetWidth||innerWidth<=760)return;
    const top=firstBaseline($('.nj-title'))-firstBaseline($('#nj-coverage-total'))+parseFloat(getComputedStyle(marketPanel).paddingTop);
-   marketPanel.style.setProperty('--hero-offset',Math.max(0,top)+'px');
+   const offset=Math.max(0,top)+'px';
+   if(marketPanel.style.getPropertyValue('--hero-offset')!==offset)
+    marketPanel.style.setProperty('--hero-offset',offset);
  }
- const heroSize=new ResizeObserver(alignHero);
+ // Align at the layout breakpoint before observer delivery. Font and content
+ // changes may resize the grid too, so never write padding inside the observer.
+ let heroFrame=0;
+ function queueHeroAlignment(){
+   if(!heroFrame)heroFrame=requestAnimationFrame(()=>{heroFrame=0;alignHero();});
+ }
+ const heroSize=new ResizeObserver(queueHeroAlignment);
+ addEventListener('resize',alignHero);
  for(const node of [$('.nj-hero-left'),$('.nj-market-heading')])heroSize.observe(node);
  document.fonts.ready.then(alignHero);addEventListener('languagechangeui',alignHero);
  function searchHero(){
