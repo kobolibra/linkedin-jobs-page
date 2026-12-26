@@ -1501,7 +1501,7 @@ async function localizedSupportPages(browser,engine){
   const checkSupportTheme=async(path,theme)=>{
    const dark=theme==='dark';
    assert.equal(await page.locator('html').getAttribute('data-theme'),theme,path+' theme');
-   const canvas=dark?'rgb(19, 35, 51)':path==='/privacy.html'?'rgb(248, 249, 246)':'rgb(246, 246, 246)';
+   const canvas=dark?'rgb(19, 35, 51)':path==='/privacy.html'?'rgb(248, 249, 246)':'rgb(250, 250, 248)';
    await page.waitForFunction(color=>getComputedStyle(document.body).backgroundColor===color,canvas,{timeout:2000});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' overflow');
    await page.screenshot({path:resolve(out,path.slice(1,-5)+'-'+engine+'-320-'+theme+'.png'),animations:'disabled'});
