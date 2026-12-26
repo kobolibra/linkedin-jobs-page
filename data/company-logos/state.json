@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-26T04:11:10.828910+00:00",
+    "checkedAt": "2026-12-26T10:02:15.759936+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-26T04:11:09.515736+00:00",
+    "checkedAt": "2026-12-26T10:02:12.615273+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -16335,5 +16335,17 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQENhxqr4TY7vQ/company-logo_100_100/company-logo_100_100/0/1631351580315?e=2147483647&v=beta&t=4iEq4x7X-SniDulVdGm1ftCPv1hU8sbjHF3bmWPHCZk",
     "companyUrl": "https://www.linkedin.com/company/glen-canyon-institute",
     "sourceJobId": "4506364940"
+  },
+  "台州官方网站设计": {
+    "name": "台州官方网站设计",
+    "checkedAt": "2026-12-26T10:02:11.311625+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "a4d55d3708c74c4766f32bd2.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQE39sQshxZEtg/company-logo_100_100/company-logo_100_100/0/1631308606475?e=2147483647&v=beta&t=REzTz-ACAw6tdzPaFtmyj6_BqchDJUOKzgDrhGECFRI",
+    "companyUrl": "https://www.linkedin.com/showcase/%E5%8F%B0%E5%B7%9E%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99%E8%AE%BE%E8%AE%A1/",
+    "sourceJobId": "4504268950"
   }
 }
