@@ -221,7 +221,7 @@
  const more=el('details','njw-site-menu'),summary=el('summary'),links=el('div'),feedback=el('a'),siteAbout=el('a');
  const siteAccount=button('',e=>{e.stopPropagation();more.open=false;if(prefs)$('.account-trigger')?.click();else $('.auth-guest-sign')?.click()}),siteLanguage=button('',()=>{$('#language')?.click();more.open=false}),siteTheme=button('',()=>{$('#themeToggle')?.click();more.open=false});
  siteAbout.href='/about';feedback.href='/?guestbook=1';feedback.dataset.openGuestbook='';links.append(siteAbout,feedback,siteAccount,siteLanguage,siteTheme);more.append(summary,links);$('#headerTools').append(more);
- const paths={market:'M4 20v-6m5 6V8m5 12V4m5 16V10',roles:'M3 8h18v13H3z M8 8V5h8v3 M3 13q9 4 18 0 M11 14h2',personal:'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21a8 8 0 0 1 16 0'};
+ const paths={market:'M4 19.5v-6 M9.3 19.5V8 M14.6 19.5V4 M20 19.5v-9',roles:'M5 7.5h14a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.5a2 2 0 0 1 2-2ZM8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5q9 2 18 0M12 13.8v2',personal:'M8 7.5a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 20.5c0-3.9 3.6-6.4 8-6.4s8 2.5 8 6.4'};
  function navIcon(node,key,label){node.replaceChildren();const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');path.setAttribute('d',paths[key]);svg.append(path);node.append(svg,el('span','',label));}
  function mountNav(){
    if(narrowNav.matches)siteAbout.after(feedback);else $('.nj-top-nav').append(feedback);

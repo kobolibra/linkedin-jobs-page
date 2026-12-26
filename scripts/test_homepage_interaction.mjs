@@ -1575,6 +1575,20 @@ async function reviewedJourney(browser,engine,width){
    assert.equal(await scope.isVisible(),true,'Active-only remains available in the heading while searching');
    assert.equal(await page.locator('#roles .njw-save-here').count(),0);
    assert.match(await rail.locator('.njw-chip[data-filter-key=q]').textContent(),/zzzz-unmatched-phrase/);
+   if(width===390){
+     const original=page.viewportSize();
+     for(const landscape of [720,844]){
+       await page.setViewportSize({width:landscape,height:390});
+       await page.evaluate(()=>window.scrollTo(0,0));await settle(page);
+       for(const control of [reset,save]){
+         assert.ok(await control.evaluate(el=>{
+           const {left,top,width,height}=el.getBoundingClientRect();
+           return el.contains(document.elementFromPoint(left+width/2,top+height/2));
+         }),`Toolbar must not cover search actions at ${landscape}×390`);
+       }
+     }
+     await page.setViewportSize(original);await settle(page);
+   }
    await save.scrollIntoViewIfNeeded();await waitScrollRest(page);await save.click();
    await page.locator('.njw-modal[open]').waitFor();await dismissNative(page,page.locator('.njw-modal[open]'),()=>page.locator('.njw-close').click());
    await page.locator('#empty button').filter({hasText:/Clear search|清除搜索词/}).click();assert.equal(await page.locator('#search').inputValue(),'');
