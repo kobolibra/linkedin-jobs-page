@@ -719,8 +719,14 @@ async function checkClosedActions(page,engine,hasHover){
  const atRest=await sample('rest');
  await row.hover();assert.ok(Math.abs(await sample('hover')-atRest)<1,'the closing date does not shift');
  await page.mouse.move(0,0);
- await row.locator('.job-actions .star').focus();await page.keyboard.press('Tab');
- assert.ok(await row.locator('.job-actions .ban').evaluate(el=>el===document.activeElement),'keyboard reaches the block action');
+ const star=row.locator('.job-actions .star'),block=row.locator('.job-actions .ban');
+ await star.focus();await page.keyboard.press('Tab');
+ // Safari on macOS skips buttons by default. Option+Tab includes them when
+ // full keyboard access is off. Require the same destination in either mode.
+ if(engine==='webkit'&&process.platform==='darwin'&&!await block.evaluate(el=>el===document.activeElement)){
+   await star.focus();await page.keyboard.press('Alt+Tab');
+ }
+ assert.ok(await block.evaluate(el=>el===document.activeElement),'keyboard reaches the block action');
  assert.ok(Math.abs(await sample('keyboard')-atRest)<1,'keyboard focus does not move the date');
  await row.locator('.job-actions .ban').blur();await sample('restored');
 }
@@ -781,21 +787,18 @@ async function mobileDisclosure(browser,engine){
   const body=reader.locator('.job-jd-text[data-loaded="true"]');
   const action=reader.locator('.njw-analyze');
   assert.equal(await reader.count(),0);
-  // The JD control is a single triangle in the row's market ink: no text
-  // label, and a different ink from the muted city beside it.
-  const metadataType=()=>card.evaluate(el=>{
-   const toggle=el.querySelector('.job-jd-toggle, .job-jd summary'),swatch=document.createElement('span');
-   swatch.style.color='var(--r-ink)';el.append(swatch);const market=getComputedStyle(swatch).color;swatch.remove();
-   const label=[...toggle.childNodes].filter(n=>n.nodeType===3||(n.nodeType===1&&!n.matches('.job-jd-analytics')&&getComputedStyle(n).display!=='none'&&!n.hidden)).map(n=>n.textContent).join('').trim();
-   return {city:getComputedStyle(el.querySelector('.job-city')).color,toggle:getComputedStyle(toggle).color,market,label,glyph:getComputedStyle(toggle,'::before').maskImage||getComputedStyle(toggle,'::before').webkitMaskImage};
-  });
-  const assertTriangle=(type,where)=>{
-   // The JD triangle is one neutral grey on every market, never the market ink.
-   assert.notEqual(type.toggle,type.market,where+' JD triangle does not use the market ink');
-   assert.equal(type.label,'',where+' JD control has no visible text label');
-   assert.match(type.glyph,/svg/,where+' JD control draws its triangle glyph');
-  };
-  assertTriangle(await metadataType(),'mobile');
+  async function assertReaderLabel(where){
+   const control=card.locator('.job-jd-toggle, .job-jd summary');
+   const label=control.locator('.jd-label');
+   assert.equal(await label.isVisible(),true,where+' JD label');
+   assert.equal(await label.textContent(),'JD');
+   const glyph=await control.evaluate(el=>{
+     const arrow=getComputedStyle(el,'::before');
+     return [parseFloat(arrow.borderRightWidth),parseFloat(arrow.borderTopWidth),arrow.transform];
+   });
+   assert.ok(glyph[0]>0&&glyph[1]>0&&glyph[2]!=='none',where+' directional stroke');
+  }
+  await assertReaderLabel('mobile');
   for(const lang of ['en','zh','en']){
    if((await page.locator('html').getAttribute('lang')).split('-')[0]!==lang)await switchLanguage(page);
    await toggle.tap();await body.waitFor();
@@ -845,7 +848,7 @@ async function mobileDisclosure(browser,engine){
   await settle(page);
   await card.locator('details summary').waitFor();
   assert.ok((await reader.boundingBox()).width<768);
-  assertTriangle(await metadataType(),'desktop');
+  await assertReaderLabel('desktop');
   await reader.locator('.njw-close').click();await reader.waitFor({state:'hidden'});
   const wrapped=await page.locator('.job[data-id="ln:4444304390"]').evaluate(row=>{
    const title=row.querySelector('.job-title').getBoundingClientRect();
@@ -884,7 +887,17 @@ async function mobileDisclosure(browser,engine){
   await reader.locator('.ri-value blockquote').waitFor();
   assert.match(await reader.locator('.ri-value blockquote').innerText(),/custody settlement/);
   await checkRoleAnalysisGrid(page,brief,engine,width);
-  assert.ok(await reader.evaluate(c=>c.querySelector('.ri').getBoundingClientRect().bottom<=c.querySelector('.job-jd-text').getBoundingClientRect().top));
+  const views=reader.locator('.njw-reading-views button');
+  assert.equal(await views.count(),2);assert.equal(await body.isVisible(),false);
+  const viewport=reader.locator('.njw-body');
+  const top=await viewport.evaluate(el=>{el.scrollTop=120;return el.scrollTop});
+  assert.ok(top>0,'the expanded evidence is scrollable');
+  await views.first().focus();await page.keyboard.press('Enter');await body.waitFor();
+  assert.equal(await brief.isVisible(),false);
+  await views.last().tap();await brief.waitFor();
+  assert.ok(Math.abs(await viewport.evaluate(el=>el.scrollTop)-top)<=1,'focusing a sticky view keeps the reading position');
+  assert.equal(await reader.locator('.ri-value blockquote').isVisible(),true,'switching preserves evidence');
+  assert.equal(await action.isVisible(),false);
   await reader.locator('.njw-close').tap();
   await action.waitFor({state:'hidden'});
   await body.waitFor({state:'hidden'});
@@ -1613,7 +1626,8 @@ async function reviewedJourney(browser,engine,width){
      assert.equal(await page.locator('#company').inputValue(),firm);
      const insight=page.locator('.njw-company-line .njw-firm-insight');await insight.click();
      const detailDialog=page.locator('.njw-modal[open]');await detailDialog.locator('#coPanel').waitFor();
-     await dismissNative(page,detailDialog,()=>page.locator('.njw-close').click());
+     assert.equal(await detailDialog.locator('header button:visible').count(),1);
+     await dismissNative(page,detailDialog,()=>detailDialog.locator('.njw-firm-back').click());
      assert.equal(await page.locator('.content-row #coPanel').count(),1);
      assert.equal(await page.locator('.njw-modal #coPanel').count(),0);
      assert.ok(await insight.isVisible());assert.equal(await insight.evaluate(n=>document.activeElement===n),true,'dismissed insight panel restores focus to the visible trigger');

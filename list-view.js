@@ -147,6 +147,11 @@
   // Keep the calendar's UTC+8 date key and render the local display order,
   // not a word-by-word translation of the English month/day/year string.
   window.addEventListener?.('languagechangeui',()=>{
+   for(const marker of document.querySelectorAll('.job-history-current'))marker.textContent=zh()?'当前':'Current';
+   for(const original of document.querySelectorAll('.job-history-item .job-history-link')){
+    const caption=original.closest('.job-history-item').querySelector('.job-history-role span').textContent;
+    original.setAttribute('aria-label',(zh()?'原帖 ':'Original post ')+caption);
+   }
    for(const time of document.querySelectorAll('.job-history-list :is(.job-history-date,.job-history-closed-date)[datetime]')){
     const label=date(time.getAttribute('datetime'));time.textContent=label;
     if(time.classList.contains('job-history-closed-date')){time.title=closureLabel();time.setAttribute('aria-label',closureLabel()+': '+label);}
@@ -154,14 +159,20 @@
   },{signal:events.signal});
   function historyList(group,current){
    const ol=document.createElement('ol');ol.className='job-history-list';
+   // The group key already includes the exact title. Show it once, retaining
+   // one distinct original link per listing, even on the same calendar day.
+   ol.setAttribute('aria-label',group.entries[0].title);
    for(const job of group.entries){
     const closed=job.jobStatus==='expired',identity=id(job),href=link(job.link),chinese=zh();
     const li=document.createElement('li');li.className='job-history-item'+(closed?' is-closed':'');li.dataset.historyId=identity;
-    if(current&&identity===current)li.setAttribute('aria-current','true');
+    const selected=identity===current,number=identity.match(/^(?:ln:)?(\d+)$/)?.[1];
+    if(selected)li.setAttribute('aria-current','true');
+    const caption=number?'#'+number:job.title;
+    const marker=selected?'<b class="job-history-current">'+(chinese?'当前':'Current')+'</b>':'';
     const posted=job.pushTime||job.firstSeen,closedLabel=closureLabel();
     const postedAttr=Number.isFinite(Date.parse(posted))?' datetime="'+escape(posted)+'"':'';
     const closedDate=closed&&job.expiredAt&&Number.isFinite(Date.parse(job.expiredAt))?'<time class="job-history-closed-date" datetime="'+escape(job.expiredAt)+'" data-source-language="1" title="'+closedLabel+'" aria-label="'+closedLabel+': '+escape(date(job.expiredAt))+'">'+escape(date(job.expiredAt))+'</time>':'';
-    li.innerHTML='<time class="job-history-date"'+postedAttr+' data-source-language="1">'+escape(date(posted))+'</time><span class="job-history-role">'+escape(job.title)+'</span><div class="job-history-status"><span class="job-history-state'+(closed?' is-closed':'')+'">'+(closed?(chinese?'已关闭':'Closed'):(chinese?'有效':'Active'))+'</span>'+closedDate+'</div><a class="job-history-link" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+(chinese?'原帖 ↗':'Original post ↗')+'</a>';
+    li.innerHTML='<time class="job-history-date"'+postedAttr+' data-source-language="1">'+escape(date(posted))+'</time><span class="job-history-role"><span data-source-language>'+escape(caption)+'</span>'+marker+'</span><div class="job-history-status"><span class="job-history-state'+(closed?' is-closed':'')+'">'+(closed?(chinese?'已关闭':'Closed'):(chinese?'有效':'Active'))+'</span>'+closedDate+'</div><a class="job-history-link" aria-label="'+escape((chinese?'原帖 ':'Original post ')+caption)+'" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+(chinese?'原帖 ↗':'Original post ↗')+'</a>';
     ol.append(li);
    }
    return ol;
@@ -171,7 +182,9 @@
    panel=document.createElement('section');panel.className='job-history-panel';panel.id=card.querySelector(".job-history-toggle").getAttribute("aria-controls");panel.hidden=true;panel.setAttribute('role','region');panel.setAttribute('aria-label','Listings with the same title');
    const context=group.company+' · '+group.region+(group.city?' · '+group.city:'');
    panel.innerHTML='<header class="job-history-heading"><div><h3>Role history</h3><p>'+escape(context)+'</p></div><span>'+group.entries.length+' listings</span></header>';
-   panel.append(historyList(group,card.dataset.id));
+   const list=historyList(group,card.dataset.id),title=document.createElement('div');
+   title.className='job-history-title';title.dataset.sourceLanguage='';title.textContent=group.entries[0].title;
+   panel.append(title,list);
    card.appendChild(panel);return panel;
   }
   function set(card,expanded,{focus=false}={}){

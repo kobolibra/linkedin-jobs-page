@@ -99,6 +99,20 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  await tab('search');
  const q='#my-jobs .njw-page-body article';const count=()=>page.locator(q+' .njw-result').count();
  assert.equal(await count(),1);
+ async function acknowledge(){
+   const card=one(q),toggle=card.locator('.njw-alert-toggle'),matches=card.locator('.njw-alert-results');
+   const original=await page.evaluate(()=>AccountPreferences.snapshot().workspace);
+   assert.equal(await matches.isVisible(),false);
+   await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+   assert.equal(await matches.isVisible(),true);
+   await toggle.press('Enter');assert.equal(await matches.isVisible(),false);
+   assert.deepEqual(await page.evaluate(()=>AccountPreferences.snapshot().workspace),original);
+   await toggle.click();await matches.locator('.njw-group button').click();
+ }
+ const centers=await one(q+' .njw-card-heading').evaluate(row=>[...row.querySelectorAll('.njw-kicker,.njw-bell,svg')].map(n=>{
+   const r=n.getBoundingClientRect();return r.y+r.height/2;
+ }));
+ assert.equal(centers.length,3);assert.ok(Math.max(...centers)-Math.min(...centers)<=1);
  async function options(h,c){
    await page.locator(q+' .njw-card-actions').first().locator('button').nth(1).click();
    const checks=page.locator('.njw-alert-options input');await checks.nth(0).setChecked(h);await checks.nth(1).setChecked(c);await one('.njw-modal footer .njw-primary').click();
@@ -106,7 +120,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  await options(true,false);assert.equal(await count(),2);
  await options(false,true);assert.equal(await count(),2);
  await options(true,true);assert.equal(await count(),4);
- await page.locator(q+' .njw-group:not(.njw-card-actions)').first().locator('button').click();assert.equal(await count(),0);
+ await acknowledge();assert.equal(await count(),0);
  assert.equal(await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).find(r=>r.type==='search').since),since);
  await options(false,false);assert.equal(await count(),0);
  await options(true,true);assert.equal(await count(),0);
@@ -120,7 +134,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
    await page.evaluate(()=>window.dispatchEvent(new Event('njw-open-my-jobs')));await tab('search');
    assert.equal(await count(),2);
    assert.deepEqual((await page.locator(q+' .njw-result').allTextContents()).map(x=>x.match(/Late [BC]/)?.[0]).sort(),['Late B','Late C']);
-   await page.locator(q+' .njw-group:not(.njw-card-actions)').first().locator('button').click();assert.equal(await count(),0);
+   await acknowledge();assert.equal(await count(),0);
  }
  await page.locator(q+' .njw-card-actions').first().locator('button').nth(1).click();
  await one('.njw-check input').setChecked(false);await one('.njw-modal footer .njw-primary').click();assert.equal(await count(),0);
@@ -147,6 +161,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),engines=require
  await page.getByRole('button',{name:'Follow up',exact:true}).click();await one('.njw-editor').waitFor();
  assert.equal(await page.locator('.njw-editor input').nth(1).inputValue(),jobs[0].title);await page.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(await one('.njw-reader h2').textContent(),before);
  await page.getByRole('button',{name:'Follow up',exact:true}).click();await one('.njw-editor .njw-primary').click();let linked=await page.evaluate(()=>AccountPreferences.snapshot().workspace.map(JSON.parse).find(r=>r.job));assert.equal(linked.job,'ln:123456789');assert.equal(linked.source,'role');
+ await tab('task');
+ const linkedCard=page.locator('#my-jobs article').filter({hasText:jobs[0].title});
+ assert.match(await linkedCard.locator('.njw-muted').innerText(),/BNY · Hong Kong · /);
+ assert.equal(Object.hasOwn(linked,'city'),false);
  }
  const box=await one('#my-jobs').boundingBox();assert.ok(box.width<=width+1);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await close();

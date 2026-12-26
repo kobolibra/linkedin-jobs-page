@@ -88,6 +88,22 @@ async function run(){
    const applyFilter=async()=>{await one('.njw-saved-filter-sheet footer .njw-primary').click();await page.waitForFunction(()=>!document.querySelector('.njw-saved-filter-sheet')?.open)};
    const bounds=async()=>{assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);const close=await page.locator('.njw-saved-filter-sheet[open] footer .njw-primary').count()?await one('.njw-saved-filter-sheet[open] footer .njw-primary').boundingBox():null;if(close){assert.ok(close.x>=-1&&close.x+close.width<=width+1);assert.ok(close.y+close.height<=await page.evaluate(()=>innerHeight)+1);}};
    await railCounts({all:7,CN:2,HK:2,SG:2,OTHER:1});await marketColor('all','.njw-saved-market-pick[data-market="all"]');await bounds();assert.equal(jdRequests.length,0);
+   const active=one('#saved-activeOnlyToggle');
+   assert.equal(await one('#saved-activeJobCountLabel').textContent(),zh?'个有效职位':'active roles');
+   assert.equal(await one('#saved-city option[value=all]').textContent(),zh?'城市':'City');
+   assert.equal(await one('#saved-company option[value=all]').textContent(),zh?'全部机构':'All organizations');
+   await active.click();await count(4);
+   assert.equal(await active.getAttribute('aria-pressed'),'true');
+   assert.equal(await active.getAttribute('title'),zh?'取消仅显示有效职位':'Show closed roles too');
+   assert.equal(await one('.saved-scope').textContent(),zh?'按收录或重发日期排列':'By date recorded or reposted');
+   const chip=one('#my-jobs [data-filter-key=activeOnly]');
+   assert.equal(await chip.locator('span').innerText(),zh?'仅看有效':'Active only');
+   await pick('HK');await count(1);
+   assert.equal(await one('#saved-activeJobCountLabel').textContent(),zh?'个有效职位':'active role');
+   await chip.press('Enter');await count(2);
+   assert.equal(await active.getAttribute('aria-pressed'),'false');
+   assert.equal(await one('#activeOnlyToggle').getAttribute('aria-pressed'),'false');
+   await pick('all');await count(7);
    assert.equal(await page.locator('.njw-saved-row .job-state-closed').count(),3);
    for(const i of [1,3,5]){assert.equal(await row(i).locator('.job-state-closed').count(),1);assert.equal(await row(i).locator('.njw-saved-close-date').count(),i===5?0:1);}
    for(const i of [0,2,4,6])assert.equal(await row(i).locator('.job-state-closed,.njw-saved-close-date').count(),0);
@@ -124,6 +140,10 @@ async function run(){
      assert.equal(await panel.isVisible(),true);
      assert.equal(await panel.getAttribute('id'),await toggle.getAttribute('aria-controls'));
      assert.equal(await panel.locator('.job-history-item').count(),2);
+     assert.equal(await panel.locator('.job-history-title').textContent(),roles[1].title);
+     assert.equal(await panel.locator('.job-history-current').textContent(),zh?'当前':'Current');
+     assert.equal(await panel.locator('[aria-current=true] .job-history-role span').textContent(),'#910000002');
+     assert.equal(await toggle.locator('path').getAttribute('d'),'M4 12h.01M12 12h.01M20 12h.01');
      assert.equal(await panel.locator('.job-history-item[aria-current=true]').getAttribute('data-history-id'),roleID(1));
      assert.equal(await panel.locator('[aria-current=true] .job-history-date').getAttribute('datetime'),roles[1].pushTime);
      assert.equal(await page.locator('dialog[open]').count(),0);

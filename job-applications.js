@@ -186,7 +186,7 @@
  }
  // The SVG needs a reading-size floor rather than being squeezed into
  // a fixed height. This cue is present only when the actual chart can pan.
- function observeFlow(chart,{chinese=false}={}){
+ function observeFlow(chart,{chinese=false,onResize}={}){
   chart._apPanObserver?.disconnect();
   let cue=chart.previousElementSibling;
   if(!cue?.classList.contains('ap-flow-pan')){
@@ -199,6 +199,7 @@
    if(!chart.isConnected){chart._apPanObserver?.disconnect();return;}
    const horizontal=chart.scrollWidth>chart.clientWidth+2,vertical=chart.scrollHeight>chart.clientHeight+2;
    cue.hidden=!(horizontal||vertical);
+   onResize?.();
    const touch=matchMedia('(pointer:coarse)').matches;
    cue.textContent=horizontal&&!vertical
     ?(chinese?'左右滑动查看全部阶段':touch?'Swipe sideways to see every stage':'Scroll horizontally to see every stage')

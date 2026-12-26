@@ -39,7 +39,8 @@ test('history presentation keeps one real status and its recorded closure date w
  const ui=context.window.JobRoleHistory.bind({addEventListener(){}},{get:()=>group,id:helpers.id,link:value=>value});
  for(const lang of ['en','zh-CN']){
   context.document.documentElement.lang=lang;
-  const nodes=ui.historyList(group.owner).children;
+  const list=ui.historyList(group.owner),nodes=list.children;
+  assert.equal(list.getAttribute('aria-label'),title);
   assert.deepEqual(nodes.map(n=>n.dataset.historyId),Array.from(group.entries,helpers.id));
   assert.deepEqual(nodes.map(n=>n.getAttribute('aria-current')),['true',null,null]);
   const middleId=helpers.id(group.entries[1]);
@@ -53,7 +54,7 @@ test('history presentation keeps one real status and its recorded closure date w
   if(lang==='zh-CN'){assert.ok(latest.includes('2026年10月3日'));assert.ok(latest.includes('2026年10月24日'));}
   assert.ok(active.includes('>'+valid+'<'));assert.ok(!active.includes('job-history-closed-date'),'active status is not overridden by stale closure metadata');
   assert.equal((old.match(new RegExp(status,'g'))||[]).length,1);assert.ok(!old.includes('job-history-closed-date'),'invalid closure date is not fabricated');
-  assert.ok(nodes.every(n=>n.innerHTML.includes(title)&&!n.innerHTML.includes('job-history-latest')&&!n.innerHTML.includes('Latest record')));
+  assert.ok(nodes.every(n=>n.innerHTML.includes('>#'+n.dataset.historyId+'<')&&!n.innerHTML.includes(title)&&!n.innerHTML.includes('job-history-latest')&&!n.innerHTML.includes('Latest record')));
  }
  ui.dispose();
 });

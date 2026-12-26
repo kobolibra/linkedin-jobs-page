@@ -619,7 +619,7 @@
 .nj-market-count,.nj-source span{color:var(--h-muted)}
 .stat-note,.nj-numbers-foot .k{color:var(--h-muted)}
 
-/* JD disclosure: a clear 24px hit area around the 5px triangle. */
+/* JD disclosure: extend the hit area beyond the label. */
 .job-jd summary{position:relative}
 .job-jd summary::after{content:"";position:absolute;inset:-8px -10px}
 
@@ -991,40 +991,34 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
 :is(#jobs,.njw-saved-results) .job .age{color:var(--desk-meta);font:500 11.5px var(--sans);font-variant-numeric:tabular-nums}
 :is(#jobs,.njw-saved-results) .job .tag{background:color-mix(in srgb,var(--r-dot) 10%,var(--surface));border-radius:4px;font:650 10.5px/1.4 var(--sans);letter-spacing:.035em}
 :is(#jobs,.njw-saved-results) .job .job-city{color:var(--desk-meta);font:400 12px/18px var(--sans);letter-spacing:0}
-/* JD disclosure: one glyph, no label. The same small neutral triangle on
-   Jobs and My Jobs sits after the city; it turns a quarter on open. Drawn
-   as a vector mask, so it stays crisp and centred while it rotates; the
-   hit area is 32px+. */
+/* Give JD its own label and a directional stroke. The hit area extends
+   beyond the text without changing the salary or the metadata baseline. */
 :is(#jobs,.njw-saved-results) :is(.job-jd summary,.job-jd-toggle),#my-jobs .njw-saved-jd-toggle{
-  --jd-ink:var(--h-muted);
-  display:inline-flex;align-items:center;gap:6px;position:relative;flex:none;
-  /* The glyph is centred in a 20px wash circle; pull it back so the
-     visible gap after the city matches the gaps between other metadata. */
-  height:20px;min-width:0;margin:0 0 0 -5px;padding:0;border:0;border-radius:0;background:none;
-  color:var(--jd-ink);font:400 12px/18px var(--sans);letter-spacing:0;
+  --jd-ink:var(--h-accent);
+  display:inline-flex;align-items:center;justify-content:flex-start;gap:3px;position:relative;flex:none;
+  height:20px;min-width:36px;margin:0 0 0 5px;padding:0;border:0;border-radius:0;background:none;
+  color:var(--jd-ink);font:600 11px/18px var(--sans);letter-spacing:.025em;
   white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
   appearance:none;list-style:none;align-self:center
 }
 :is(#jobs,.njw-saved-results) .job-jd summary::-webkit-details-marker{display:none}
-:is(#jobs,.njw-saved-results) .job-jd summary .jd-label{display:none}
-/* Phones: a 44px touch box, glyph at its leading edge so the visible gap
-   after the salary stays the same as on desktop. */
-:is(#jobs,.njw-saved-results) .job-jd-toggle{width:44px;justify-content:flex-start;font-size:0}
-:is(#jobs,.njw-saved-results) :is(.job-jd summary,.job-jd-toggle)::before,#my-jobs .njw-saved-jd-toggle::before{
-  content:"";order:0;flex:none;width:20px;height:20px;border:0;background:currentColor;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8'%3E%3Cpath d='M1.2.6 6.3 3.55a.52.52 0 0 1 0 .9L1.2 7.4A.52.52 0 0 1 .4 6.95V1.05A.52.52 0 0 1 1.2.6Z'/%3E%3C/svg%3E") 50% 50%/6.5px 7.5px no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8'%3E%3Cpath d='M1.2.6 6.3 3.55a.52.52 0 0 1 0 .9L1.2 7.4A.52.52 0 0 1 .4 6.95V1.05A.52.52 0 0 1 1.2.6Z'/%3E%3C/svg%3E") 50% 50%/6.5px 7.5px no-repeat;
-  transform:rotate(0);transform-origin:50% 50%
+:is(#jobs,.njw-saved-results) :is(.job-jd summary,.job-jd-toggle) .jd-label{display:inline}
+:is(#jobs,.njw-saved-results) :is(.job-jd summary,.job-jd-toggle)::before{
+  content:"";order:1;flex:none;width:5px;height:5px;box-sizing:border-box;
+  border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)
 }
-:is(#jobs,.njw-saved-results) .job-jd[open] summary::before,:is(#jobs,.njw-saved-results) .job-jd-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
-/* Generous, invisible hit area around the glyph only. */
-:is(#jobs,.njw-saved-results) .job-jd summary::after{content:"";position:absolute;left:-6px;top:-7px;width:32px;height:34px}
+:is(#jobs,.njw-saved-results) .job-jd[open] summary::before,:is(#jobs,.njw-saved-results) .job-jd-toggle[aria-expanded="true"]::before{transform:rotate(135deg)}
+@media(hover:hover){
+ :is(#jobs,#my-jobs) .job :is(.job-jd summary,.job-jd-toggle):hover{color:var(--folio-metal)}
+}
+/* Generous, invisible hit area around the label and arrow. */
+:is(#jobs,.njw-saved-results) .job-jd summary::after{content:"";position:absolute;left:-4px;top:-7px;width:40px;height:34px}
 :is(#jobs,.njw-saved-results) .job-jd-toggle::after{content:"";position:absolute;inset:-7px -6px}
 :is(#jobs,.njw-saved-results) :is(.job-jd summary,.job-jd-toggle):focus-visible,#my-jobs .njw-saved-jd-toggle:focus-visible{outline:2px solid var(--desk-focus);outline-offset:1px;border-radius:3px}
 @media(prefers-reduced-motion:no-preference){
   :is(#jobs,.njw-saved-results) :is(.job-jd-toggle,.job-jd summary)::before{transition:transform .18s cubic-bezier(.2,.7,.2,1)}
 }
-/* Closed rows keep the triangle in the closed slate, like their text. */
+/* Keep the disclosure in the closed row's slate. */
 :is(#jobs,.njw-saved-results) .job.expired :is(.job-jd summary,.job-jd-toggle){--jd-ink:var(--closed-ink)}
 :is(#jobs,.njw-saved-results) .job-jd-analytics{position:relative;z-index:1;order:2;font:550 11.5px/18px var(--sans);letter-spacing:0;color:var(--desk-subject)}
 :is(#jobs,.njw-saved-results) .job-jd-analytics:hover{text-decoration:underline;text-underline-offset:3px}
@@ -1132,7 +1126,7 @@ html body :is(.gb-fab,#totop):hover{background:var(--h-accent)}
   }
   :is(#jobs,.njw-saved-results) .salary-history-panel span:last-child{color:var(--h-body)}
   :is(#jobs,.njw-saved-results) .job-city + .salary-ref-mobile{margin-inline-start:6px}
-  :is(#jobs,.njw-saved-results) .job-jd-toggle,:is(#jobs,.njw-saved-results) .job-jd summary{grid-column:3;grid-row:1;justify-self:start}
+  :is(#jobs,.njw-saved-results) .job-jd-toggle,:is(#jobs,.njw-saved-results) .job-jd summary{grid-column:3;grid-row:1;justify-self:start;width:44px;padding-left:4px;box-sizing:border-box}
   :is(#jobs,.njw-saved-results) :is(.job-city,.salary-ref-mobile,.salary-history-panel) + :is(.job-jd-toggle,.job-jd){margin-inline-start:5px}
   :is(#jobs,.njw-saved-results) .job-jd-row>.closed-date{display:block;grid-column:5;grid-row:1;padding-left:6px;justify-self:end}
   :is(#jobs,.njw-saved-results) .job-jd-text,#jobs .jev-analysis-tools{grid-column:1/-1;grid-row:3;order:9}

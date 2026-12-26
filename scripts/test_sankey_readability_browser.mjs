@@ -109,6 +109,21 @@ async function capture(browser,engine,width,theme,language){
    if(!captureOnly)verify(s,name);
    await page.screenshot({path:resolve(out,name+'.png'),animations:'disabled'});
    const chart=touch?page.locator('dialog.application-journey[open] .ap-chart'):page.locator('#my-jobs .njw-inline-flow .ap-chart');
+   if(!touch&&!captureOnly){
+    const pan=page.locator('#my-jobs .njw-flow-pan');
+    const overflow=s.chartScroll[0]>s.chartClient[0]+2;
+    assert.equal(await pan.isVisible(),overflow,name+' horizontal controls only when needed');
+    if(overflow){
+     const buttons=pan.locator('button');
+     assert.ok(await buttons.first().isDisabled());
+     await buttons.last().click();
+     await page.waitForFunction(()=>document.querySelector('#my-jobs .ap-chart').scrollLeft>0);
+     await page.waitForFunction(()=>!document.querySelector('#my-jobs .njw-flow-pan button').disabled);
+     await buttons.first().click();
+     await page.waitForFunction(()=>document.querySelector('#my-jobs .njw-flow-pan button').disabled);
+     assert.ok(await chart.evaluate(el=>el.scrollLeft<=1));
+    }
+   }
    if(s.chartScroll.some((n,i)=>n>s.chartClient[i]+2)){
     const pos=await chart.evaluate(el=>{el.scrollLeft=el.scrollWidth;el.scrollTop=el.scrollHeight;return [el.scrollLeft,el.scrollTop]});
     assert.ok(pos.some(n=>n>0),name+' full graph is reachable using native scroll');

@@ -73,7 +73,8 @@
     const toggle=document.createElement('button');
     toggle.type='button';
     toggle.className='job-jd-toggle';
-    // The triangle is the whole control; its name is in aria-label.
+    // Preserve the same visible reader label when replacing native details.
+    toggle.append(details.querySelector('.jd-label').cloneNode(true));
     if(document.getElementById('njw-dialog')){
       toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-controls','njw-dialog');
     }else if(body?.id)toggle.setAttribute('aria-controls',body.id);

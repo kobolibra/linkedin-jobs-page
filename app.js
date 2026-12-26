@@ -215,6 +215,7 @@ function renderRoleAnalysisResult(container,result){
     '<footer>点按结论查看原文</footer></div>';
   container.querySelector(".ri").addEventListener("click",event=>event.stopPropagation());
   container.hidden=false;
+  container.dispatchEvent?.(new Event("roleanalysisready",{bubbles:true}));
 }
 function roleErrorMessage(status,body){
   if(status===401)return "请重新登录后分析。";
