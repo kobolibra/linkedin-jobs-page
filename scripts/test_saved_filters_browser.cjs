@@ -79,9 +79,22 @@ async function run(){
        const probe=document.createElement('span');probe.style.backgroundColor=jobs.getPropertyValue('--region-on');probe.style.color=jobs.getPropertyValue('--region-on-ink');document.body.append(probe);
        const expected=getComputedStyle(probe),a=[saved.backgroundColor,saved.color],e=[expected.backgroundColor,expected.color];probe.remove();return {a,e};
      },{k,selector});assert.deepEqual(actual.a,actual.e,'Saved market selection must match Jobs region palette for '+k);
+     // Snapshot of actual rendered b60fbc8 colors: parity alone would let a
+     // coordinated but unintended recolor on both pages slip through.
+     const fills=dark?{all:[192,215,229],CN:[238,160,154],HK:[229,189,104],SG:[173,208,132]}:{all:[25,56,82],CN:[161,59,56],HK:[148,100,28],SG:[81,110,42]};
+     const ink=dark?(k==='all'?[18,40,61]:[18,35,52]):[255,255,255];
+     const rgb=channels=>'rgb('+channels.join(', ')+')';
+     assert.deepEqual(actual.a,[rgb(fills[k]),rgb(ink)],'retain the approved foreground and fill for '+k);
    }
    const pick=async k=>{const selector='.njw-saved-market-pick[data-market="'+k+'"]';await one(selector).click();assert.equal(await one(selector).getAttribute('aria-pressed'),'true');await marketColor(k,selector)};
    const railCounts=async expected=>{for(const [k,n] of Object.entries(expected))assert.equal(await one('.njw-saved-market-pick[data-market="'+k+'"] .njw-market-pick-count').textContent(),String(n));};
+   for(const key of ['search','task','journey','saved']){
+     const tab=one('#my-jobs .njw-sections [data-key="'+key+'"]');await tab.click();
+     assert.equal(await tab.getAttribute('aria-current'),'page');
+     assert.equal(await page.locator('#my-jobs .njw-sections [aria-current]').count(),1);
+     const rule=await tab.evaluate(el=>getComputedStyle(el).boxShadow);
+     assert.ok(rule.includes(dark?'rgb(171, 195, 255)':'rgb(51, 78, 172)')&&rule.includes('0px -2px 0px 0px')&&rule.includes('inset'),'historical My Jobs active underline: '+key+' '+rule);
+   }
    const compact=await page.evaluate(()=>matchMedia("(max-width:760px)").matches);
    // Both toolbars share Jobs’ resting All dates face. For a transparent region
    // or mobile input, compare its painted ancestor rather than transparent black.
@@ -95,7 +108,7 @@ async function run(){
      }));
    });
    assert.ok(neutral.age,'Jobs All dates must have a real painted surface');
-   if(!dark)assert.equal(neutral.age,'rgb(255, 255, 255)','resting reference is white, not another pale grey');
+   assert.equal(neutral.age,dark?'rgb(26, 43, 58)':'rgb(255, 255, 255)','resting reference is the original Jobs All dates surface');
    for(const [control,face] of Object.entries(neutral))assert.equal(face,neutral.age,'neutral surface '+control+' at '+width+'px '+(dark?'dark':'light'));
    const filters=async()=>{await one(!compact?'.saved-scope':'.njw-saved-tool[aria-haspopup="dialog"]').click();await one('.njw-saved-filter-sheet[open]').waitFor()};
    const select=async (group,key)=>{const selector='.njw-saved-filter-sheet [data-'+group+'="'+key+'"]';await one(selector+' input').check();if(group==='market')await marketColor(key,selector);};

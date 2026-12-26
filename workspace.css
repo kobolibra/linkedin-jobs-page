@@ -1451,13 +1451,13 @@ html[data-theme=dark] .nj-global .nj-brand img{content:url("/assets/next-journey
 :root .njw-destinations>[aria-current]{color:var(--h-accent);font-weight:650}
 :root #my-jobs .njw-sections [aria-current],:root #marketViews [role=tab][aria-selected=true]{color:var(--ui-ink);font-weight:650}
 :root #marketViews [role=tab][aria-selected=true]:after{background:var(--ui-gold-rule)}
-:root #my-jobs .njw-sections [aria-current]{box-shadow:inset 0 -2px var(--ui-gold-rule)}
 :root .nj-global .njw-destinations>:not([aria-current]):hover,:root #my-jobs .njw-sections button:not([aria-current]):hover,:root #marketViews [role=tab]:hover{color:var(--ui-gold)}
 :root #market .njw-find button:last-child,:root .njw-actions .njw-save-here,:root #my-jobs .njw-page-toolbar .njw-primary,:root .njw-modal.njw-reader>footer a.njw-primary,:root #market .cn-map-summary a,:root #marketCharts .cn-map-detail button.cn-map-open{background-color:var(--ui-primary);color:var(--ui-on)}
 :root #market .njw-find button:last-child:hover,:root .njw-actions .njw-save-here:hover,:root #my-jobs .njw-page-toolbar .njw-primary:hover,:root .njw-modal.njw-reader>footer a.njw-primary:hover{background:color-mix(in srgb,var(--ui-primary) 88%,var(--ui-on))}
 :root #market .nj-by-market,:root #market .nj-region-arrow,:root #marketViews #chartsToggle,:root #market .stat-week .stat-link{color:var(--ui-action)}
 :root .nj-global .njw-destinations svg{stroke-width:1.7}
-:root :is(#market,#my-jobs,#roles,.nj-global) :is(a,button,summary,input):focus-visible{outline:2px solid var(--ui-action);outline-offset:2px}
+/* Market search draws its input focus on the complete form, not twice. */
+:root :is(#market,#my-jobs,#roles,.nj-global) :is(a,button,summary,input):not(:where(#market .njw-find input)):focus-visible{outline:2px solid var(--ui-action);outline-offset:2px}
 @media(hover:hover){:root #market button.nj-market-row:hover .nj-region-arrow{color:var(--ui-gold);transform:translate(1px,-1px)}}
 :root .njw-actions .njw-result-controls .njw-save-here:not([hidden]){color:var(--ui-on);background-color:var(--ui-primary)}
 :root #market #marketCharts .cn-map-aside .cn-map-detail .cn-map-visit{color:var(--ui-on);background:var(--ui-primary)}

@@ -1590,7 +1590,19 @@ async function localizedSupportPages(browser,engine){
 async function reviewedJourney(browser,engine,width){
  const {page,context,errors,timing}=await open(browser,{width,touch:width<=720});
  try{
-   const hero=page.locator('.njw-find input');await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
+   const hero=page.locator('#market .njw-find input[type=search]');
+   assert.equal(await hero.count(),1);
+   const focusRings=()=>hero.evaluate(input=>[input.closest('form'),input].map(el=>{const s=getComputedStyle(el);return [s.outlineStyle,s.outlineWidth];}));
+   assert.deepEqual(await focusRings(),[['none','0px'],['none','0px']],'Market search is unframed at rest');
+   await hero.focus();
+   assert.deepEqual(await focusRings(),[['solid','2px'],['none','0px']],'one visible focus indicator around the whole search, never inside it');
+   // WebKit's macOS keyboard-navigation preference may skip buttons on Tab.
+   // Check the actual native button focus state without assuming a Tab order.
+   const help=page.locator('#market .njw-find .njw-help');await help.focus();
+   assert.equal(await help.evaluate(el=>el===document.activeElement),true);
+   if(await help.evaluate(el=>el.matches(':focus-visible')))
+     assert.notEqual(await help.evaluate(el=>getComputedStyle(el).outlineStyle),'none','the separate help action keeps its visible keyboard focus');
+   await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
    await page.locator('#empty.show').waitFor();
    const rail=page.locator('.njw-actions'),save=rail.locator('.njw-save-here'),reset=rail.locator('.njw-query-reset'),scope=page.locator('#roles .desk-heading #activeOnlyToggle');
    await save.waitFor();await reset.waitFor();await scope.waitFor();
