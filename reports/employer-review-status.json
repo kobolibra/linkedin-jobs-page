@@ -6,308 +6,17 @@
     "indexJobs": 16910,
     "websiteJobs": 6100,
     "trackedCompanies": 552,
-    "reviewQueue": 11,
-    "deferredCompanies": 10,
+    "reviewQueue": 0,
+    "deferredCompanies": 12,
     "deferredByStatus": {
-      "inconclusive": 10
+      "inconclusive": 12
     },
-    "queueByStatus": {
-      "not_started": 11
-    },
-    "queueBySource": {
-      "unlisted": 11
-    },
+    "queueByStatus": {},
+    "queueBySource": {},
     "stagingNotCanonical": 0,
     "indexNotCanonical": 0
   },
-  "reviewQueue": [
-    {
-      "company": "Atlantic Lining Company, Inc.",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-26",
-      "observedFirstOn": "2026-12-26",
-      "observedLastOn": "2026-12-26",
-      "observedJobIds": [
-        "4506380374"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4506380374"
-      ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
-    },
-    {
-      "company": "Bentley Systems",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-26",
-      "observedFirstOn": "2026-12-25",
-      "observedLastOn": "2026-12-25",
-      "observedJobIds": [
-        "4504241664"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504241664"
-      ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
-    },
-    {
-      "company": "Chinese Student and Scholar Association At GWU (GWU CSSA)",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-26",
-      "observedFirstOn": "2026-12-26",
-      "observedLastOn": "2026-12-26",
-      "observedJobIds": [
-        "4506363977"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4506363977"
-      ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
-    },
-    {
-      "company": "DELLA Auto Group",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-26",
-      "observedFirstOn": "2026-12-26",
-      "observedLastOn": "2026-12-26",
-      "observedJobIds": [
-        "4504252061"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4504252061"
-      ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
-    },
-    {
-      "company": "Eventtime",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-26",
-      "observedFirstOn": "2026-12-26",
-      "observedLastOn": "2026-12-26",
-      "observedJobIds": [
-        "4505266819"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4505266819"
-      ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
-    },
-    {
-      "company": "Formación",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-26",
-      "observedFirstOn": "2026-12-26",
-      "observedLastOn": "2026-12-26",
-      "observedJobIds": [
-        "4506383198"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4506383198"
-      ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
-    },
-    {
-      "company": "Glen Canyon Institute",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-26",
-      "observedFirstOn": "2026-12-26",
-      "observedLastOn": "2026-12-26",
-      "observedJobIds": [
-        "4506364940"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4506364940"
-      ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
-    },
-    {
-      "company": "Nium",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-26",
-      "observedFirstOn": "2026-12-26",
-      "observedLastOn": "2026-12-26",
-      "observedJobIds": [
-        "4498231918"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4498231918"
-      ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
-    },
-    {
-      "company": "Typeable",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-26",
-      "observedFirstOn": "2026-12-25",
-      "observedLastOn": "2026-12-25",
-      "observedJobIds": [
-        "4505172059"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4505172059"
-      ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
-    },
-    {
-      "company": "UCloud",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-26",
-      "observedFirstOn": "2026-12-26",
-      "observedLastOn": "2026-12-26",
-      "observedJobIds": [
-        "4506353013"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4506353013"
-      ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
-    },
-    {
-      "company": "WEKA",
-      "sourceStatuses": [
-        "unlisted"
-      ],
-      "activeJobsForKey": 1,
-      "websiteJobsForKey": 1,
-      "historicalPendingDates": [],
-      "stagingNotCanonical": false,
-      "indexNotCanonical": false,
-      "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
-      "firstQueuedOn": "2026-12-26",
-      "observedFirstOn": "2026-12-26",
-      "observedLastOn": "2026-12-26",
-      "observedJobIds": [
-        "4497358606"
-      ],
-      "reviewedJobIds": [],
-      "candidateJobIds": [
-        "4497358606"
-      ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
-    }
-  ],
+  "reviewQueue": [],
   "companies": [
     {
       "company": "129Knots",
@@ -3659,20 +3368,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "环境施工（垃圾填埋场衬垫）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-26",
       "observedFirstOn": "2026-12-26",
       "observedLastOn": "2026-12-26",
       "observedJobIds": [
         "4506380374"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4506380374"
+      ],
       "candidateJobIds": [
         "4506380374"
       ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
+      "queries": [
+        "WebSearch: \"Atlantic Lining Company\" manufacturer business"
+      ],
+      "lastReviewedOn": "2026-12-26",
+      "identityStatus": "confirmed",
+      "industry": "环境施工（垃圾填埋场衬垫）",
+      "industryEvidence": [
+        {
+          "url": "https://atlanticliningcompany.com/",
+          "note": "官网确认为美国环境施工企业（Atlantic Lining Company, Inc.，ALCO），主营垃圾填埋场衬垫设计安装与土工合成材料（geosynthetics）服务，自营业务招聘，非金融/招聘服务行业"
+        }
+      ]
     },
     {
       "company": "Atlassian",
@@ -4600,20 +4323,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "基础设施工程软件",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-26",
       "observedFirstOn": "2026-12-25",
       "observedLastOn": "2026-12-25",
       "observedJobIds": [
         "4504241664"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504241664"
+      ],
       "candidateJobIds": [
         "4504241664"
       ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
+      "queries": [
+        "WebSearch: Bentley Systems infrastructure engineering software company"
+      ],
+      "lastReviewedOn": "2026-12-26",
+      "identityStatus": "confirmed",
+      "industry": "基础设施工程软件",
+      "industryEvidence": [
+        {
+          "url": "https://www.bentley.com/en/company/about-us/",
+          "note": "官网及 SEC 文件确认为基础设施工程软件公司（Bentley Systems, Incorporated，纳斯达克 BSY），自营工程软件业务，非金融/招聘服务行业"
+        }
+      ]
     },
     {
       "company": "Bess Broadway",
@@ -6603,20 +6340,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "学生组织（非营利社团）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-26",
       "observedFirstOn": "2026-12-26",
       "observedLastOn": "2026-12-26",
       "observedJobIds": [
         "4506363977"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4506363977"
+      ],
       "candidateJobIds": [
         "4506363977"
       ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
+      "queries": [
+        "WebSearch: Chinese Student and Scholar Association GWU CSSA George Washington University"
+      ],
+      "lastReviewedOn": "2026-12-26",
+      "identityStatus": "confirmed",
+      "industry": "学生组织（非营利社团）",
+      "industryEvidence": [
+        {
+          "url": "https://hellogwu.com/article-84-1.html",
+          "note": "确认为乔治华盛顿大学中国学生学者联合会（GWU CSSA），1997 年成立、以服务中国留学生为宗旨的非营利学生社团，非金融/招聘服务行业"
+        }
+      ]
     },
     {
       "company": "CI&T",
@@ -8242,20 +7993,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "汽车经销商",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-26",
       "observedFirstOn": "2026-12-26",
       "observedLastOn": "2026-12-26",
       "observedJobIds": [
         "4504252061"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4504252061"
+      ],
       "candidateJobIds": [
         "4504252061"
       ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
+      "queries": [
+        "WebSearch: DELLA Auto Group car dealership"
+      ],
+      "lastReviewedOn": "2026-12-26",
+      "identityStatus": "confirmed",
+      "industry": "汽车经销商",
+      "industryEvidence": [
+        {
+          "url": "https://www.dellacars.com/aboutus.aspx",
+          "note": "官网确认为美国纽约州汽车经销集团（DELLA Auto Group），由 Della Bella 家族经营多家品牌 4S 店，自营业务，非金融/招聘服务行业"
+        }
+      ]
     },
     {
       "company": "DFX Labs",
@@ -9075,7 +8840,7 @@
       "indexNotCanonical": false,
       "existingRecord": null,
       "existingIndustry": null,
-      "investigationStatus": "not_started",
+      "investigationStatus": "inconclusive",
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-12-26",
       "observedFirstOn": "2026-12-26",
@@ -9083,11 +8848,19 @@
       "observedJobIds": [
         "4505266819"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4505266819"
+      ],
       "candidateJobIds": [
         "4505266819"
       ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
+      "queries": [
+        "WebSearch: \"Eventtime\" company LinkedIn",
+        "WebSearch: \"Eventtime\" Singapore OR Hong Kong events company"
+      ],
+      "lastReviewedOn": "2026-12-26",
+      "remainingQuestion": "无法唯一确认 LinkedIn 上「Eventtime」的准确招聘发布主体与主营业务。检索仅发现土耳其旅游/活动组织公司 Eventtime（eventtime.com.tr，隶属 Times Turizm），无法确认其与新加坡「Customer Service Representative (Remote)」职位的发布主体为同一实体，该职位疑为使用通用公司名的远程客服岗。"
     },
     {
       "company": "Everest Global (EVG)",
@@ -10521,7 +10294,7 @@
       "indexNotCanonical": false,
       "existingRecord": null,
       "existingIndustry": null,
-      "investigationStatus": "not_started",
+      "investigationStatus": "inconclusive",
       "protectionDecision": "undetermined",
       "firstQueuedOn": "2026-12-26",
       "observedFirstOn": "2026-12-26",
@@ -10529,11 +10302,19 @@
       "observedJobIds": [
         "4506383198"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4506383198"
+      ],
       "candidateJobIds": [
         "4506383198"
       ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
+      "queries": [
+        "WebSearch: \"Formación\" empresa formación España",
+        "WebSearch: \"Formación\" LinkedIn company data entry"
+      ],
+      "lastReviewedOn": "2026-12-26",
+      "remainingQuestion": "无法唯一确认「Formación」的准确招聘发布主体与主营业务。该名称是西班牙语「培训/教育」的通用词，LinkedIn 职位为香港「Data Entry Clerk (Fully Remote)」远程数据录入岗，无官网、监管登记或企业主页可对应具体主体，无法判定行业及 protect/delete。"
     },
     {
       "company": "FormFactor Inc.",
@@ -11004,20 +10785,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "环保非营利组织",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-26",
       "observedFirstOn": "2026-12-26",
       "observedLastOn": "2026-12-26",
       "observedJobIds": [
         "4506364940"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4506364940"
+      ],
       "candidateJobIds": [
         "4506364940"
       ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
+      "queries": [
+        "WebSearch: Glen Canyon Institute nonprofit organization"
+      ],
+      "lastReviewedOn": "2026-12-26",
+      "identityStatus": "confirmed",
+      "industry": "环保非营利组织",
+      "industryEvidence": [
+        {
+          "url": "https://glencanyon.org/",
+          "note": "官网确认为美国非营利环保组织（Glen Canyon Institute，GCI），致力于格兰峡谷与科罗拉多河生态修复，非金融/招聘服务行业"
+        }
+      ]
     },
     {
       "company": "Global ReachNetworks Co Ltd",
@@ -17285,21 +17080,53 @@
       "historicalPendingDates": [],
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
-      "existingRecord": null,
+      "existingRecord": {
+        "company": "Nium",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.nium.com/about-us",
+          "reviewedOn": "2026-12-26",
+          "note": "官网确认为跨境支付金融科技公司 Nium（Nium Pte. Ltd.，2014 年成立，联合总部位于新加坡与旧金山），自营全球支付基础设施业务并自聘员工，属金融科技"
+        }
+      },
       "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "investigationStatus": "verified",
+      "protectionDecision": "protect",
       "firstQueuedOn": "2026-12-26",
       "observedFirstOn": "2026-12-26",
       "observedLastOn": "2026-12-26",
       "observedJobIds": [
         "4498231918"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4498231918"
+      ],
       "candidateJobIds": [
         "4498231918"
       ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
+      "queries": [
+        "WebSearch: Nium fintech cross-border payments Singapore company"
+      ],
+      "lastReviewedOn": "2026-12-26",
+      "identityStatus": "confirmed",
+      "industry": "金融科技（跨境支付）",
+      "industryEvidence": [
+        {
+          "url": "https://www.nium.com/about-us",
+          "note": "官网确认为跨境支付金融科技公司 Nium（Nium Pte. Ltd.，2014 年成立，联合总部位于新加坡与旧金山），自营全球支付基础设施业务并自聘员工，属金融科技"
+        }
+      ],
+      "employerType": "direct_employer",
+      "protectedRecord": {
+        "company": "Nium",
+        "employerType": "direct_employer",
+        "evidence": {
+          "url": "https://www.nium.com/about-us",
+          "reviewedOn": "2026-12-26",
+          "note": "官网确认为跨境支付金融科技公司 Nium（Nium Pte. Ltd.，2014 年成立，联合总部位于新加坡与旧金山），自营全球支付基础设施业务并自聘员工，属金融科技"
+        }
+      }
     },
     {
       "company": "No deviation",
@@ -24690,20 +24517,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "定制软件开发",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-26",
       "observedFirstOn": "2026-12-25",
       "observedLastOn": "2026-12-25",
       "observedJobIds": [
         "4505172059"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4505172059"
+      ],
       "candidateJobIds": [
         "4505172059"
       ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
+      "queries": [
+        "WebSearch: Typeable.io software development company"
+      ],
+      "lastReviewedOn": "2026-12-26",
+      "identityStatus": "confirmed",
+      "industry": "定制软件开发",
+      "industryEvidence": [
+        {
+          "url": "https://typeable.io/",
+          "note": "官网确认为定制软件开发公司 Typeable（Haskell/Rust/Kubernetes 等功能编程软件服务），自营软件业务，非金融/招聘服务行业"
+        }
+      ]
     },
     {
       "company": "TÜV Rheinland Group",
@@ -24797,20 +24638,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "云计算服务",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-26",
       "observedFirstOn": "2026-12-26",
       "observedLastOn": "2026-12-26",
       "observedJobIds": [
         "4506353013"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4506353013"
+      ],
       "candidateJobIds": [
         "4506353013"
       ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
+      "queries": [
+        "WebSearch: UCloud cloud computing company 优刻得 China"
+      ],
+      "lastReviewedOn": "2026-12-26",
+      "identityStatus": "confirmed",
+      "industry": "云计算服务",
+      "industryEvidence": [
+        {
+          "url": "https://www.ucloud.cn/en/",
+          "note": "官网确认为中国云计算服务商 UCloud（优刻得科技股份有限公司，科创板 688158），自营公有云/私有云/AI 智算平台，非金融/招聘服务行业"
+        }
+      ]
     },
     {
       "company": "Ultima Markets",
@@ -25807,20 +25662,34 @@
       "stagingNotCanonical": false,
       "indexNotCanonical": false,
       "existingRecord": null,
-      "existingIndustry": null,
-      "investigationStatus": "not_started",
-      "protectionDecision": "undetermined",
+      "existingIndustry": "数据平台（AI/HPC 存储）",
+      "investigationStatus": "verified",
+      "protectionDecision": "delete",
       "firstQueuedOn": "2026-12-26",
       "observedFirstOn": "2026-12-26",
       "observedLastOn": "2026-12-26",
       "observedJobIds": [
         "4497358606"
       ],
-      "reviewedJobIds": [],
+      "reviewedJobIds": [
+        "4497358606"
+      ],
       "candidateJobIds": [
         "4497358606"
       ],
-      "observationAt": "2026-12-26T04:05:48.056997+00:00"
+      "observationAt": "2026-12-26T04:05:48.056997+00:00",
+      "queries": [
+        "WebSearch: WEKA data platform company parallel file system AI"
+      ],
+      "lastReviewedOn": "2026-12-26",
+      "identityStatus": "confirmed",
+      "industry": "数据平台（AI/HPC 存储）",
+      "industryEvidence": [
+        {
+          "url": "https://www.weka.io/",
+          "note": "官网确认为企业数据平台公司 WEKA（WekaFS 并行文件系统，服务 AI/HPC 等数据密集型场景），自营存储软件业务，非金融/招聘服务行业"
+        }
+      ]
     },
     {
       "company": "Wellesley Partners",
@@ -28071,5 +27940,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-26T04:05:56.637029+00:00"
+  "generatedAt": "2026-12-26T04:10:17.136881+00:00"
 }
