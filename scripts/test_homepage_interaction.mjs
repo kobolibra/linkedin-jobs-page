@@ -189,6 +189,9 @@ async function desktop(browser,engine,theme){
    marketTrendInk:getComputedStyle(document.querySelector('.mw-trend-line')).stroke,
    marketPointInk:getComputedStyle(document.querySelector('.mw-trend-point')).fill
   }));
+  const activeNav=await page.locator('.njw-destinations [aria-current]').evaluate(n=>[getComputedStyle(n).color,getComputedStyle(n,'::after').backgroundColor]);
+  const blue=theme==='dark'?'rgb(186, 214, 235)':'rgb(51, 78, 172)';
+  assert.deepEqual(activeNav,[blue,blue],'active navigation text and rule share the original blue');
   assert.equal(editorial.folioBorder,'0px','source/landscape folio must have no top separator');
   assert.equal(editorial.redundantLegend,0,'region colors are identified inside Fig. 01, not repeated above it');
   assert.match(editorial.top30Dek,/The dashed line marks where the two are equal/);
@@ -456,7 +459,7 @@ async function phone(browser,engine,theme){
  try{
   await checkPostingsTitle(page);
   const activeIcon=await page.locator('.njw-destinations [aria-current] svg').first().evaluate(n=>getComputedStyle(n).color);
-  assert.equal(activeIcon,theme==='dark'?'rgb(227, 190, 131)':'rgb(137, 96, 38)','mobile destination uses the gold icon outside the masthead');
+  assert.equal(activeIcon,theme==='dark'?'rgb(186, 214, 235)':'rgb(51, 78, 172)','mobile icon follows the blue current destination');
   // Check the titles and retained subtitles in their painted scenes.
   const titlesByScene={
    overview:{distTitle:'How Active Roles Are Distributed Mapping Geographic Density Over Time',postingsTitle:'New Postings A Rolling 30-Day Snapshot',marketWidthTitle:'Market Breadth 18 institutions we watch closely'},
@@ -1587,7 +1590,19 @@ async function localizedSupportPages(browser,engine){
 async function reviewedJourney(browser,engine,width){
  const {page,context,errors,timing}=await open(browser,{width,touch:width<=720});
  try{
-   const hero=page.locator('.njw-find input');await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
+   const hero=page.locator('#market .njw-find input[type=search]');
+   assert.equal(await hero.count(),1);
+   const focusRings=()=>hero.evaluate(input=>[input.closest('form'),input].map(el=>{const s=getComputedStyle(el);return [s.outlineStyle,s.outlineWidth];}));
+   assert.deepEqual(await focusRings(),[['none','0px'],['none','0px']],'Market search is unframed at rest');
+   await hero.focus();
+   assert.deepEqual(await focusRings(),[['solid','2px'],['none','0px']],'one visible focus indicator around the whole search, never inside it');
+   // WebKit's macOS keyboard-navigation preference may skip buttons on Tab.
+   // Check the actual native button focus state without assuming a Tab order.
+   const help=page.locator('#market .njw-find .njw-help');await help.focus();
+   assert.equal(await help.evaluate(el=>el===document.activeElement),true);
+   if(await help.evaluate(el=>el.matches(':focus-visible')))
+     assert.notEqual(await help.evaluate(el=>getComputedStyle(el).outlineStyle),'none','the separate help action keeps its visible keyboard focus');
+   await hero.fill('zzzz-unmatched-phrase');await page.locator('.njw-find button:last-child').click();
    await page.locator('#empty.show').waitFor();
    const rail=page.locator('.njw-actions'),save=rail.locator('.njw-save-here'),reset=rail.locator('.njw-query-reset'),scope=page.locator('#roles .desk-heading #activeOnlyToggle');
    await save.waitFor();await reset.waitFor();await scope.waitFor();
