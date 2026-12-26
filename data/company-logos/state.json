@@ -2688,7 +2688,7 @@
   },
   "hire feed": {
     "name": "Hire Feed",
-    "checkedAt": "2026-12-25T22:02:09.424093+00:00",
+    "checkedAt": "2026-12-26T04:02:47.609920+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -5398,7 +5398,7 @@
   },
   "sun union family office limited": {
     "name": "Sun Union Family Office Limited",
-    "checkedAt": "2026-12-25T22:02:06.506192+00:00",
+    "checkedAt": "2026-12-26T04:02:44.642377+00:00",
     "status": "missing",
     "parserVersion": 6,
     "attempts": [
@@ -16275,5 +16275,65 @@
     "sourceUrl": "https://media.licdn.com/dms/image/v2/D4E0BAQF93adEvkgyUw/company-logo_100_100/B4EZ8e6uaLIcAI-/0/1782930138969/weka_io_logo?e=2147483647&v=beta&t=8ZAMfaG8RrInAD-YQM1vW3oKf85In7BgZd1A9KX90ns",
     "companyUrl": "https://www.linkedin.com/company/weka-io",
     "sourceJobId": "4497358606"
+  },
+  "atlantic lining company, inc.": {
+    "name": "Atlantic Lining Company, Inc.",
+    "checkedAt": "2026-12-26T04:02:31.386987+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "2dc9fa1a6415833ed569b37e.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQFcNkP2OCMHjw/company-logo_100_100/company-logo_100_100/0/1631366337065/atlantic_lining_company_inc__logo?e=2147483647&v=beta&t=BRueM5Ab51NPCGGGTo3lytd1tR8yZtvRMECWCcynx7Y",
+    "companyUrl": "https://www.linkedin.com/company/atlantic-lining-company-inc-",
+    "sourceJobId": "4506380374"
+  },
+  "chinese student and scholar association at gwu (gwu cssa)": {
+    "name": "Chinese Student and Scholar Association At GWU (GWU CSSA)",
+    "checkedAt": "2026-12-26T04:02:32.699782+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "d33c17fdbf3acc49c97f3d5a.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C510BAQFh9sKGCNNGtg/company-logo_100_100/company-logo_100_100/0/1631310697865?e=2147483647&v=beta&t=Y3kurLHlSLb_42s9aFf6lRtUtXP6yFhA3qIcmiv5MuI",
+    "companyUrl": "https://www.linkedin.com/company/cssa-at-gwu",
+    "sourceJobId": "4506363977"
+  },
+  "eventtime": {
+    "name": "Eventtime",
+    "checkedAt": "2026-12-26T04:02:35.636065+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "8f9c320487ddfbf1643610ab.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQHFDDENFKcVxQ/company-logo_100_100/company-logo_100_100/0/1631320823754?e=2147483647&v=beta&t=PuFqIEjSRKHQCAZ2MX5lG-_1XW9oulDuEW-AsoPfk4s",
+    "companyUrl": "https://tr.linkedin.com/company/eventtime",
+    "sourceJobId": "4505266819"
+  },
+  "formación": {
+    "name": "Formación",
+    "checkedAt": "2026-12-26T04:02:38.665818+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "9e68768e828f56a411cc1d52.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C4E0BAQGAC-Wv_fwNZg/company-logo_100_100/company-logo_100_100/0/1631330542365?e=2147483647&v=beta&t=DiVFsX5VYESF50DNCD1XRmFmFB6CjJXKNc6vzCBaGLQ",
+    "companyUrl": "https://es.linkedin.com/company/gestas-formaci%C3%B3n",
+    "sourceJobId": "4506383198"
+  },
+  "glen canyon institute": {
+    "name": "Glen Canyon Institute",
+    "checkedAt": "2026-12-26T04:02:41.632134+00:00",
+    "status": "ready",
+    "parserVersion": 6,
+    "attempts": [],
+    "asset": "c850582ab31426e754c319bd.webp",
+    "imageKind": "company",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C560BAQENhxqr4TY7vQ/company-logo_100_100/company-logo_100_100/0/1631351580315?e=2147483647&v=beta&t=4iEq4x7X-SniDulVdGm1ftCPv1hU8sbjHF3bmWPHCZk",
+    "companyUrl": "https://www.linkedin.com/company/glen-canyon-institute",
+    "sourceJobId": "4506364940"
   }
 }
