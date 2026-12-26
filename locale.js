@@ -1,6 +1,7 @@
 // Interface strings only. Job and company data retain their source spelling.
 (()=>{
-const pairs=`Find and review roles|查找与查看职位
+const pairs=`Browse the full list, search across markets and keep your saved roles in sync.|浏览全部职位，跨市场搜索，并同步收藏的职位。
+Find and review roles|查找与查看职位
 Totals cover roles still marked active and the organizations listing them. Listing age is measured from the first recorded date. Last Updated shows the most recent successful data update (UTC+8).|总数包括仍标为有效的职位及发布这些职位的机构。职位天数从首次收录日算起。最后更新显示最近一次成功更新数据的时间（UTC+8）。
 Each bar counts roles first recorded that day. Reposts do not add to the count. Closed listings still count if their records are retained; removing records can revise past totals.|每根柱表示当天首次收录的职位。重发不重复计入。已关闭但仍保留记录的职位继续计入；移除记录可能改变历史数字。
 Larger bubbles represent more active roles. The axes show average and median days since first recorded; reposting does not reset listing age. If a bubble moves to avoid overlap, a line points to its plotted position. Select an institution to see its roles, or switch to the table.|气泡越大，有效职位越多。横轴和纵轴分别为自首次收录起的平均和中位天数，重发不重新计时。若为避免重叠而挪动气泡，细线指向其实际位置。可选中机构查看其职位，也可切换到表格。

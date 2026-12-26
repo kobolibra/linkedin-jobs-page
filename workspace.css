@@ -57,6 +57,7 @@ html[data-input=pointer] :is(*,#_#_):focus-visible:not(input,textarea,select){ou
 .njw-reader .njw-copy .job-jd-text :is(h2,h3,h4){font:650 16px/1.4 var(--sans,system-ui);margin:21px 0 9px}
 .njw-reader .job-jd-text p{margin:0 0 12px}
 .njw-reader .job-jd-text li{margin:0 0 7px}
+html[data-theme=dark] .njw-reader .jev-error{color:#ffadaa}
 .njw-reader .jev-result:not([hidden]){margin-bottom:22px}
 .njw-toast{position:fixed;inset:auto 50% 32px auto;transform:translateX(50%);z-index:9999;padding:12px 20px;background:var(--nj-action);color:var(--nj-on-action);border-radius:8px;max-width:94vw;font:500 14px/1.5 var(--sans,system-ui);pointer-events:none}
 @media(max-width:720px){
@@ -354,6 +355,7 @@ body[data-njw-route=roles] #roles{scroll-margin-top:var(--njw-global-header-heig
  html{scrollbar-gutter:stable both-edges}
  #headerTools .njw-site-menu{position:absolute;inset:0 auto auto calc(var(--rail-about) - 22px);margin:0;z-index:2}
 }
+html[data-njw-gutter]{scrollbar-gutter:stable both-edges}
 .nj-global .nj-brand:hover .nj-brand-name{color:var(--h-accent)}
 .njw-rule-form :is(input,select):focus-visible{outline:2px solid var(--h-accent);outline-offset:1px}
 @media(min-width:761px){
@@ -768,7 +770,16 @@ body:has(.njw-company-line) #coPanel .njw-firm-deep{display:block;width:100%;min
  :is(#roles,#saved-roles).njw-member-toolbar .toolbar-inner :is(:is(#city,#saved-city),:is(#age,#saved-age),.comp-group,.desk-quick){display:none}
  :is(#roles,#saved-roles).njw-member-toolbar,:is(#roles,#saved-roles).njw-guest-toolbar{padding-bottom:6px;margin-bottom:0}
  body[data-njw-route=roles] .content-row{margin-top:0;padding-top:0}
- #roles.njw-member-toolbar~.content-row :is(#jobs,.njw-saved-results) .day:first-child,#roles.njw-guest-toolbar~.content-row :is(#jobs,.njw-saved-results) .day:first-child{padding-top:0;margin-top:0}
+ #roles.njw-member-toolbar~.content-row #jobs .day:first-child{padding-top:10px;margin-top:0}
+ #roles.njw-guest-toolbar~.content-row :is(#jobs,.njw-saved-results) .day:first-child{padding-top:0;margin-top:0}
+}
+/* Keep the empty search hint clear of the native cancel affordance. */
+@media(max-width:374px),(min-width:761px) and (max-width:844px){
+ #market .njw-find input:placeholder-shown::-webkit-search-cancel-button{display:none}
+ #market .njw-find button:last-child{padding-inline:8px}
+}
+@media(max-width:355px){
+ #market .njw-find input::placeholder{font-size:14px}
 }
 @media(max-width:355px){#market .stat-week .stat-link span{display:none}#market .stats>.stat .v{font-size:26px}}
 :is(#roles,#saved-roles) .search .njw-clear-input{appearance:none;position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:33px;height:36px;background:transparent;border:0;color:var(--h-muted);font:400 20px/1 var(--sans);cursor:pointer}
@@ -1134,7 +1145,14 @@ body:has(.njw-company-line) #coPanel .njw-firm-recent b{color:inherit}
 
  #headerTools .njw-site-menu summary{font:550 13px var(--sans);min-width:40px}
  .njw-find .njw-help,:is(#roles,#saved-roles) .search .njw-help{width:44px;height:44px}
+ body>.njw-toast:not(:has(.njw-undo)){bottom:calc(76px + env(safe-area-inset-bottom));width:max-content}
  .njw-toast:has(.njw-undo){bottom:90px;width:max-content}
+}
+
+@media(max-width:370px){
+ :is(#jobs,#my-jobs) .company-name:has(.co-count){display:flex;align-items:baseline;min-width:0}
+ .company-name .company-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .company-name .co-count{flex:none}
 }
 
 #headerTools .nj-top-nav,#headerTools .nj-top-nav a{white-space:nowrap;flex-shrink:0;width:max-content}
@@ -1190,6 +1208,10 @@ body:has(.njw-company-line) #coPanel .njw-firm-recent b{color:inherit}
  .job .job-right-mobile .tag{grid-area:1/3;justify-self:center}
  :is(#jobs,#my-jobs) .job .job-jd-row{grid-area:2/1/3/3;align-items:center;margin:0;min-width:0}
  :is(#jobs,#my-jobs) .job .job-jd-row>.closed-date{width:var(--time-col);text-align:center;padding:0}
+ /* Saved uses display:contents on details. Space its summary instead,
+    and start the 44px target at the preceding field's right edge. */
+ #my-jobs .job-jd-row :is(.job-city,.salary-ref-mobile,.salary-history-panel) + .job-jd summary{margin-inline-start:5px}
+ #my-jobs .job-jd-row :is(.job-city,.salary-ref-mobile,.salary-history-panel) + .job-jd summary::after{left:-5px;top:50%;width:44px;height:44px;transform:translateY(-50%)}
  #my-jobs .job .njw-tracking :is(.status-expired-company,.njw-stage){display:none}
  #jobs .job .job-more-mobile,#my-jobs .job .njw-actions-trigger{grid-area:2/3;justify-self:center;width:var(--action-col);height:26px;min-height:0;margin:0;position:relative}
  #jobs .job:not(.is-favorite) :is(.job-more-mobile,.closed-date){display:none}

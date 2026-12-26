@@ -195,6 +195,29 @@
  const nav=el('nav','njw-destinations'),market=el('a'),roles=el('a'),personal=button('',()=>openPersonal());
  market.href='#market';roles.href='#roles';nav.append(market,roles,personal);
  const narrowNav=matchMedia('(max-width:760px)');
+ // With classic scrollbars WebKit includes the second gutter in media
+ // queries. Pin both edges only where adding that gutter flips the layout.
+ function stabilizeNavGutter(){
+   const root=document.documentElement, width=innerWidth;
+   if(width<=760||width>820){root.removeAttribute('data-njw-gutter');return;}
+   const pinned=root.hasAttribute('data-njw-gutter');
+   root.setAttribute('data-njw-gutter','');
+   const gutter=(width-root.clientWidth)/2;
+   root.toggleAttribute('data-njw-gutter',width-gutter>760&&width-2*gutter<=760);
+   // When widening from mobile, WebKit can keep desktop rules active
+   // after the viewport has settled. Re-evaluate only a stale navigation.
+   if(!pinned&&root.hasAttribute('data-njw-gutter'))requestAnimationFrame(()=>{
+     if(!root.hasAttribute('data-njw-gutter')||!narrowNav.matches||getComputedStyle(nav).position==='fixed')return;
+     const sheet=document.createElement('style');
+     sheet.textContent='@media(max-width:760px){.njw-destinations{position:fixed}}';
+     document.head.append(sheet);
+     void nav.offsetHeight;
+     sheet.remove();
+   });
+ }
+ stabilizeNavGutter();
+ window.addEventListener('resize',stabilizeNavGutter);
+ narrowNav.addEventListener('change',stabilizeNavGutter);
  const more=el('details','njw-site-menu'),summary=el('summary'),links=el('div'),feedback=el('a'),siteAbout=el('a');
  const siteAccount=button('',e=>{e.stopPropagation();more.open=false;if(prefs)$('.account-trigger')?.click();else $('.auth-guest-sign')?.click()}),siteLanguage=button('',()=>{$('#language')?.click();more.open=false}),siteTheme=button('',()=>{$('#themeToggle')?.click();more.open=false});
  siteAbout.href='/about';feedback.href='/?guestbook=1';feedback.dataset.openGuestbook='';links.append(siteAbout,feedback,siteAccount,siteLanguage,siteTheme);more.append(summary,links);$('#headerTools').append(more);
@@ -528,9 +551,9 @@
    foot.append(button(t('Back to filters','返回筛选'),back),button(t('Done','完成'),()=>modal.close(),'njw-primary'));
  }
  $('#kwToggle').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(renderReady){const source=e.currentTarget;source.setAttribute('aria-expanded','true');source.setAttribute('aria-controls',modal.id);modal.addEventListener('close',()=>source.setAttribute('aria-expanded','false'),{once:true});ruleSheet(true,{...state(),compact:document.body.classList.contains('compact')});}},true);
- function showCompany(){
+ function showCompany(event){
    const panel=$('#coPanel'),place=document.createComment('Company Insight position');
-   const origin=document.activeElement;
+   const origin=event.currentTarget;
    panel.before(place);modal.classList.add('njw-company-detail');
    show(companyEl.value+t(' results',' 职位结果'));
    const back=button('←',()=>modal.close(),'njw-firm-back');
