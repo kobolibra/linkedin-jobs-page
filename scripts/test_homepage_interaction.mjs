@@ -189,6 +189,9 @@ async function desktop(browser,engine,theme){
    marketTrendInk:getComputedStyle(document.querySelector('.mw-trend-line')).stroke,
    marketPointInk:getComputedStyle(document.querySelector('.mw-trend-point')).fill
   }));
+  const activeNav=await page.locator('.njw-destinations [aria-current]').evaluate(n=>[getComputedStyle(n).color,getComputedStyle(n,'::after').backgroundColor]);
+  const blue=theme==='dark'?'rgb(186, 214, 235)':'rgb(51, 78, 172)';
+  assert.deepEqual(activeNav,[blue,blue],'active navigation text and rule share the original blue');
   assert.equal(editorial.folioBorder,'0px','source/landscape folio must have no top separator');
   assert.equal(editorial.redundantLegend,0,'region colors are identified inside Fig. 01, not repeated above it');
   assert.match(editorial.top30Dek,/The dashed line marks where the two are equal/);
@@ -456,7 +459,7 @@ async function phone(browser,engine,theme){
  try{
   await checkPostingsTitle(page);
   const activeIcon=await page.locator('.njw-destinations [aria-current] svg').first().evaluate(n=>getComputedStyle(n).color);
-  assert.equal(activeIcon,theme==='dark'?'rgb(227, 190, 131)':'rgb(137, 96, 38)','mobile destination uses the gold icon outside the masthead');
+  assert.equal(activeIcon,theme==='dark'?'rgb(186, 214, 235)':'rgb(51, 78, 172)','mobile icon follows the blue current destination');
   // Check the titles and retained subtitles in their painted scenes.
   const titlesByScene={
    overview:{distTitle:'How Active Roles Are Distributed Mapping Geographic Density Over Time',postingsTitle:'New Postings A Rolling 30-Day Snapshot',marketWidthTitle:'Market Breadth 18 institutions we watch closely'},

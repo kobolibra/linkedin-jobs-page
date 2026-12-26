@@ -83,6 +83,20 @@ async function run(){
    const pick=async k=>{const selector='.njw-saved-market-pick[data-market="'+k+'"]';await one(selector).click();assert.equal(await one(selector).getAttribute('aria-pressed'),'true');await marketColor(k,selector)};
    const railCounts=async expected=>{for(const [k,n] of Object.entries(expected))assert.equal(await one('.njw-saved-market-pick[data-market="'+k+'"] .njw-market-pick-count').textContent(),String(n));};
    const compact=await page.evaluate(()=>matchMedia("(max-width:760px)").matches);
+   // Both toolbars share Jobs’ resting All dates face. For a transparent region
+   // or mobile input, compare its painted ancestor rather than transparent black.
+   const neutral=await page.evaluate(()=>{
+     const bg=el=>{for(;el;el=el.parentElement){const c=getComputedStyle(el).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;}return null;};
+     return Object.fromEntries(['','saved-'].flatMap(prefix=>{
+       const root=document.getElementById(prefix+'roles');
+       const fields=['age','company','search','regions','densityToggle','kwToggle'].map(id=>[prefix+id,bg(root.querySelector('#'+prefix+id))]);
+       for(const region of ['CN','HK','SG'])fields.push([prefix+region,bg(root.querySelector('[data-region="'+region+'"]'))]);
+       return fields;
+     }));
+   });
+   assert.ok(neutral.age,'Jobs All dates must have a real painted surface');
+   if(!dark)assert.equal(neutral.age,'rgb(255, 255, 255)','resting reference is white, not another pale grey');
+   for(const [control,face] of Object.entries(neutral))assert.equal(face,neutral.age,'neutral surface '+control+' at '+width+'px '+(dark?'dark':'light'));
    const filters=async()=>{await one(!compact?'.saved-scope':'.njw-saved-tool[aria-haspopup="dialog"]').click();await one('.njw-saved-filter-sheet[open]').waitFor()};
    const select=async (group,key)=>{const selector='.njw-saved-filter-sheet [data-'+group+'="'+key+'"]';await one(selector+' input').check();if(group==='market')await marketColor(key,selector);};
    const applyFilter=async()=>{await one('.njw-saved-filter-sheet footer .njw-primary').click();await page.waitForFunction(()=>!document.querySelector('.njw-saved-filter-sheet')?.open)};
@@ -138,6 +152,9 @@ async function run(){
      const toggle=row(1).locator('.job-history-toggle'),panel=row(1).locator(':scope > .job-history-panel');
      await toggle.click();
      assert.equal(await panel.isVisible(),true);
+     const frame=await panel.evaluate(el=>{const s=getComputedStyle(el);return [s.borderTopStyle,s.borderTopWidth,s.borderRadius,s.paddingTop,s.paddingLeft,s.paddingBottom,s.borderLeftWidth];});
+     assert.deepEqual(frame,['solid','1px','4px','14px','20px','4px','1px'],'same-title history retains its single historical card frame');
+     await shot('06-history-card');
      assert.equal(await panel.getAttribute('id'),await toggle.getAttribute('aria-controls'));
      assert.equal(await panel.locator('.job-history-item').count(),2);
      assert.equal(await panel.locator('.job-history-title').textContent(),roles[1].title);
